@@ -13,6 +13,7 @@ from solveur.compatibility.descriptors import (
     normalize_element_name,
 )
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
+from solveur.loads.entities import Quad8NodalTraction
 from solveur.mesh.quality_contract import INVALID, MeshQualityAssessment, assess_model
 from solveur.paths import project_path
 
@@ -304,6 +305,17 @@ def check_compatibility(
             formulation_or_route,
             result.registry_maturity,
         )
+    if "surface_traction_nodal" in load_categories and normalized_analysis != "linear_static":
+        return _result(
+            "UNSUPPORTED_ROUTE",
+            "LOAD_NOT_SUPPORTED",
+            "surface_traction_nodal requires linear_static analysis.",
+            descriptor.canonical_name,
+            normalized_analysis,
+            normalized_material,
+            formulation_or_route,
+            result.registry_maturity,
+        )
     return result
 
 
@@ -321,6 +333,8 @@ def explain_compatibility(**kwargs: Any) -> dict[str, str | None]:
 def _load_categories(model: Any) -> tuple[str, ...]:
     categories: list[str] = ["nodal"] if getattr(model, "loads", []) else []
     for load in getattr(model, "distributed_loads", []):
+        if isinstance(load, Quad8NodalTraction):
+            continue  # Checked only against its target element.
         load_type = str(getattr(load, "type", "")).lower()
         categories.append("surface_traction" if load_type == "surface_traction" else load_type)
     if getattr(model, "contacts", []):
@@ -344,9 +358,12 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
         else analysis
     )
     loads = _load_categories(model)
+    nodal_traction_targets = {
+        load.element for load in getattr(model, "distributed_loads", []) if isinstance(load, Quad8NodalTraction)
+    }
     results: list[CompatibilityResult] = []
     quality_report = assess_model(model)
-    for element in getattr(model, "elements", []):
+    for index, element in enumerate(getattr(model, "elements", [])):
         material_data = getattr(model, "materials", {}).get(element.material)
         if not isinstance(material_data, dict):
             results.append(
@@ -366,7 +383,7 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             analysis,
             str(material_data.get("type", "")),
             formulation_or_route=route,
-            load_categories=loads,
+            load_categories=(*loads, "surface_traction_nodal") if index in nodal_traction_targets else loads,
         )
         results.append(result)
     eas_scope_errors = hex8_eas_scope_errors(model)

@@ -112,7 +112,8 @@ DESCRIPTORS: dict[str, ElementCapabilityDescriptor] = {
     ),
     "HEX20": ElementCapabilityDescriptor(
         "HEX20", ("HEX20", "HEXA20"), 3, 20, ("UX", "UY", "UZ"), "hexahedron",
-        ("QUAD8",), "quadratic hexahedron", _SOLID_MATERIALS, _SOLID_ANALYSES, _SOLID_LOADS,
+        ("QUAD8",), "quadratic hexahedron", _SOLID_MATERIALS, _SOLID_ANALYSES,
+        (*_SOLID_LOADS, "surface_traction_nodal"),
         "consistent", "Gauss-point stress", "Gmsh hexahedron20", ("scipy_sparse",),
         ("finite_kinematic_j2 is not qualified",), ("ELE-HEX20",),
     ),

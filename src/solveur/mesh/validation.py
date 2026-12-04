@@ -13,7 +13,7 @@ from solveur.core.model import FiniteElementModel
 from solveur.elements.registry import ElementRegistry
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
 from solveur.elements.shell.frames import director_frame, rotation_subspace_is_invariant
-from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, SurfaceLoad
+from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad
 from solveur.materials.factory import MaterialFactory
 from solveur.mesh.constraint_validation import multipoint_constraint_errors
 from solveur.mesh.contact_validation import frictionless_contact_errors
@@ -513,6 +513,14 @@ class MeshValidator:
                             errors.append(
                                 f"{path}: gravity requires positive density on element {element_index}."
                             )
+                continue
+            if isinstance(load, Quad8NodalTraction):
+                if not _valid_element_index(load.element, len(model.elements)):
+                    errors.append(f"{path}: surface load references invalid element {load.element!r}.")
+                elif model.elements[load.element].type != "HEX20":
+                    errors.append(f"{path}: surface_traction_nodal requires a HEX20 QUAD8 face.")
+                if model.analysis.type != "linear_static":
+                    errors.append(f"{path}: surface_traction_nodal requires linear_static analysis.")
                 continue
             if isinstance(load, SurfaceLoad):
                 if not _valid_element_index(load.element, len(model.elements)):

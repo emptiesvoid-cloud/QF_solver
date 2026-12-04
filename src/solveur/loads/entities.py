@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from numbers import Integral
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from math import isfinite
+from numbers import Integral, Real
 from typing import Any, TypeAlias
 
 Vector3 = tuple[float, float, float]
@@ -44,6 +46,47 @@ class SurfaceLoad:
         return self.kind
 
 
+def quad8_nodal_vectors(values: object) -> tuple[Vector3, ...]:
+    """Validate eight real, finite vectors in canonical QUAD8 order."""
+    message = "nodal_values must contain eight vectors of three finite real components"
+    if not isinstance(values, Sequence) or isinstance(values, (str, bytes)) or len(values) != 8:
+        raise ValueError(message)
+    result = []
+    for row in values:
+        if not isinstance(row, Sequence) or isinstance(row, (str, bytes)) or len(row) != 3:
+            raise ValueError(message)
+        if any(isinstance(v, bool) or not isinstance(v, Real) for v in row):
+            raise ValueError(message)
+        try:
+            x, y, z = (float(v) for v in row)
+        except OverflowError as exc:
+            raise ValueError(message) from exc
+        if not all(map(isfinite, (x, y, z))):
+            raise ValueError(message)
+        result.append((x, y, z))
+    return tuple(result)
+
+
+@dataclass(frozen=True)
+class Quad8NodalTraction:
+    """Prescribed global traction per unit reference area on a HEX20 face."""
+
+    element: int
+    face: int
+    nodal_values: tuple[Vector3, ...]
+    type: str = field(default="surface_traction_nodal", init=False)
+
+    def __post_init__(self) -> None:
+        element = _element_index(self.element)
+        if element < 0:
+            raise ValueError("element must be nonnegative")
+        if isinstance(self.face, bool) or not isinstance(self.face, Integral) or not 0 <= self.face <= 5:
+            raise ValueError("face must be an integer from 0 to 5")
+        object.__setattr__(self, "element", element)
+        object.__setattr__(self, "face", int(self.face))
+        object.__setattr__(self, "nodal_values", quad8_nodal_vectors(self.nodal_values))
+
+
 @dataclass(frozen=True)
 class EdgeLoad:
     """Constant line traction on one MITC3 or MITC4 edge."""
@@ -65,7 +108,7 @@ class LineLoad:
     type: str = "line_load"
 
 
-DistributedLoad: TypeAlias = GravityLoad | BodyLoad | SurfaceLoad | EdgeLoad | LineLoad
+DistributedLoad: TypeAlias = GravityLoad | BodyLoad | SurfaceLoad | Quad8NodalTraction | EdgeLoad | LineLoad
 
 
 def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[DistributedLoad]:
@@ -87,6 +130,8 @@ def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[Distrib
                     )
                 )
             elif load_type in {"pressure", "surface_traction"}:
+                if "nodal_values" in item:
+                    raise ValueError("nodal_values requires surface_traction_nodal")
                 value: float | Vector3
                 value = float(item["value"]) if load_type == "pressure" else _vector(item["value"])
                 parsed.append(
@@ -99,6 +144,10 @@ def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[Distrib
                         follower=bool(item.get("follower", False)),
                     )
                 )
+            elif load_type == "surface_traction_nodal":
+                if set(item) - {"type", "element", "face", "nodal_values"}:
+                    raise ValueError("surface_traction_nodal accepts only element, face and nodal_values")
+                parsed.append(Quad8NodalTraction(item["element"], item["face"], item["nodal_values"]))
             elif load_type == "edge_traction":
                 parsed.append(
                     EdgeLoad(

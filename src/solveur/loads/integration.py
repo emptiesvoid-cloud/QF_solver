@@ -22,7 +22,9 @@ from solveur.elements.solid.tet4 import Tet4Element
 from solveur.elements.solid.tet10 import Tet10Element
 from solveur.elements.solid.wedge6 import Wedge6Element
 from solveur.elements.solid.pyramid5 import Pyramid5Element
-from solveur.loads.entities import BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, SurfaceLoad
+from solveur.loads.entities import (
+    BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad,
+)
 from solveur.materials.factory import MaterialFactory
 from solveur.materials.laminate import LaminateShellMaterial
 from solveur.mesh.topology import (
@@ -99,7 +101,7 @@ class DistributedLoadIntegrator:
                 element_index = _validated_element_index(element_index, len(model.elements))
                 local = self._body_vector(model, element_index, load)
                 contributions.append((element_index, local))
-        elif isinstance(load, SurfaceLoad):
+        elif isinstance(load, (SurfaceLoad, Quad8NodalTraction)):
             element_index = _validated_element_index(load.element, len(model.elements))
             local = self._surface_vector(model, load)
             contributions.append((element_index, local))
@@ -194,9 +196,18 @@ class DistributedLoadIntegrator:
         raise InputValidationError(f"Body loads are unsupported for element {definition.type}.")
 
     @staticmethod
-    def _surface_vector(model: FiniteElementModel, load: SurfaceLoad) -> np.ndarray:
+    def _surface_vector(model: FiniteElementModel, load: SurfaceLoad | Quad8NodalTraction) -> np.ndarray:
         definition = model.elements[load.element]
         coords = model.nodes[list(definition.nodes)]
+        if isinstance(load, Quad8NodalTraction):
+            if definition.type != "HEX20":
+                raise InputValidationError("surface_traction_nodal requires a HEX20 QUAD8 face.")
+            if model.analysis.type != "linear_static":
+                raise InputValidationError("surface_traction_nodal requires linear_static analysis.")
+            return _solid_face_vector(
+                coords, HEX20_FACES[load.face], None, None, "global",
+                nodal_traction=np.asarray(load.nodal_values, dtype=float),
+            )
         pressure = float(load.value) if load.kind == "pressure" else None
         traction = None if pressure is not None else np.asarray(load.value, dtype=float)
         if definition.type == "TET4":
@@ -417,6 +428,8 @@ def _solid_face_vector(
     traction: np.ndarray | None,
     pressure: float | None,
     coordinate_system: str,
+    *,
+    nodal_traction: np.ndarray | None = None,
 ) -> np.ndarray:
     local = np.zeros(coords.shape[0] * 3, dtype=float)
     face_coords = coords[list(face_nodes)]
@@ -445,7 +458,9 @@ def _solid_face_vector(
                 if pressure is not None:
                     weighted_traction = -pressure * area_vector
                 else:
-                    applied = np.asarray(traction, dtype=float)
+                    applied = (
+                        shape @ nodal_traction if nodal_traction is not None else np.asarray(traction, dtype=float)
+                    )
                     if coordinate_system == "local":
                         e1 = tangent_u / np.linalg.norm(tangent_u)
                         e3 = area_vector / measure

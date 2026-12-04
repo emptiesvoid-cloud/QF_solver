@@ -8,7 +8,7 @@ from solveur.elements.shell.mitc4 import MITC4Element
 
 from solveur.core.model import FiniteElementModel
 from solveur.elements.shell.mitc3 import Mitc3ShellElement
-from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, SurfaceLoad
+from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, Quad8NodalTraction, SurfaceLoad
 
 
 def shell_node_directors(model: FiniteElementModel) -> dict[int, np.ndarray]:
@@ -75,7 +75,7 @@ def distributed_target_elements(
 def distributed_element_indices(load: object, element_count: int) -> tuple[int, ...]:
     if isinstance(load, (GravityLoad, BodyLoad)):
         return tuple(range(element_count)) if load.elements is None else load.elements
-    if isinstance(load, (SurfaceLoad, EdgeLoad)):
+    if isinstance(load, (SurfaceLoad, Quad8NodalTraction, EdgeLoad)):
         return (load.element,)
     return ()
 

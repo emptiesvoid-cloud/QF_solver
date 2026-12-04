@@ -11,7 +11,7 @@ from solveur.core.constraints import LinearConstraint
 from solveur.core.rbe import Rbe2Definition, Rbe3Definition
 from solveur.elements.discrete import ConcentratedMass, RotatingDisk, SpringDefinition
 from solveur.io.manifest import write_json_file
-from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, SurfaceLoad
+from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad
 
 
 class JsonModelWriter:
@@ -150,6 +150,13 @@ def _distributed_load(load: object) -> dict[str, Any]:
         if load.elements is not None:
             item["elements"] = list(load.elements)
         return item
+    if isinstance(load, Quad8NodalTraction):
+        return {
+            "type": load.type,
+            "element": load.element,
+            "face": load.face,
+            "nodal_values": [list(vector) for vector in load.nodal_values],
+        }
     if isinstance(load, SurfaceLoad):
         value = load.value if isinstance(load.value, float) else list(load.value)
         item = {
