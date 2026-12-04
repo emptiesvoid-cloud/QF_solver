@@ -2,6 +2,7 @@ from copy import deepcopy
 from fractions import Fraction
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -9,7 +10,8 @@ import pytest
 from solveur.api import solve_model
 from solveur.compatibility import CompatibilityError, check_compatibility, preflight_model
 from solveur.core.assembly.assembler import GlobalAssembler
-from solveur.core.errors import InputValidationError
+from solveur.core.errors import InputValidationError, QualificationGateError
+from solveur.core.audit_checks import _equilibrium_checks
 from solveur.core.model import FiniteElementModel
 from solveur.core.solvers.static import LinearStaticSolver
 from solveur.io.json_reader import JsonModelReader
@@ -165,6 +167,31 @@ def test_public_dispatch_with_nodal_traction_and_untargeted_hex8(witness, monkey
     result = check_compatibility("HEX8", "linear_static", "isotropic_3d",
                                  load_categories=("surface_traction_nodal",))
     assert result.reason == "LOAD_NOT_SUPPORTED"
+
+
+def test_public_qualification_rejection_propagates_with_nodal_traction(witness, monkeypatch):
+    """The public policy rejects failed balances even after a successful solver result."""
+    from solveur.api import public
+
+    model = JsonModelReader().from_dict(witness["model"])
+    equilibrium = {"free_relative_residual": 0.0, "linear_energy_identity_relative_error": 0.0,
+                   "force_balance_relative_error": 3.313156334272424e-8,
+                   "moment_balance_relative_error": 3.366840597043583e-8}
+    checks = _equilibrium_checks("linear_static", equilibrium)
+    assert {row.name for row in checks if row.status == "FAIL"} == {
+        "equilibrium:global_force_balance", "equilibrium:global_moment_balance"}
+
+    class Audit:
+        def to_dict(self):
+            return {"checks": [{"name": row.name, "status": row.status} for row in checks]}
+
+    result = SimpleNamespace(status="PASS", audit=Audit())
+    monkeypatch.setattr(public.AnalysisRouter, "solve", lambda self, observed, **kwargs: result)
+    with pytest.raises(QualificationGateError) as caught:
+        solve_model(model)
+    assert caught.value.result is result
+    assert caught.value.summary["status"] == "FAIL"
+    assert "2 audit check(s) failed." in caught.value.summary["blocking_errors"]
 
 
 @pytest.mark.parametrize("analysis", ["modal", "transient_dynamic", "harmonic_response", "nonlinear_static"])

@@ -1,6 +1,7 @@
 # Revue d’intégration de la traction nodale QUAD8
 
-Le candidat est prêt pour une intégration locale sur la base `47767e67`.
+Le candidat est proposé pour une intégration locale sur la base `47767e67`,
+avec la limite de qualification publique décrite ci-dessous.
 La branche locale `0.3.0` diverge de cette base et demanderait une décision
 de réconciliation avant d’y intégrer le port.
 
@@ -83,4 +84,43 @@ SciPy 1.15.2). Les 82 cas ont réussi.
 
 Les quatre tests de `test_distributed_loads.py` qui appellent un solveur
 ont été exclus. La mission couvre les tests hors résolution et la wheel
-installée sur Windows. Aucun nouveau résultat FEM ne porte le SHA du candidat.
+installée sur Windows. Les nombres ci-dessus décrivent la revue initiale.
+
+## Confirmation du candidat et limite publique
+
+Une tentative ultérieure sur `5acc4aba23dfcb1d94e4a9c81ed1ece62f9707a7`
+a capturé les dix faces, F, K, les appuis et la solution du même appel.
+Le solveur interne a retourné `PASS` avec convergence; les six contrôles
+figés de faces, assemblage, K·u, appuis, solveur et identité des 54 points
+de Gauss sont satisfaits. Les comparaisons du déplacement, des contraintes et
+de l'énergie restent diagnostiques selon le contrat de cette tentative.
+
+La route publique a rejeté le résultat avec `QualificationGateError` : les
+bilans globaux de force et de moment valent respectivement `3.3131563343e-8`
+et `3.3668405970e-8`, pour des dénominateurs de 1 N et 1 N·m. La limite
+supérieure de `WARNING` est `1e-8`. L'archive de capture est complète et
+valide; le processus et son ledger restent `PYTEST_FAILED`. La capture ne
+transforme pas ce rejet en acceptation publique. Un test synthétique vérifie
+la propagation de l'exception et du résultat joint sans lancer de FEM.
+
+La comparaison des sommes en précision exacte sur les valeurs binaires
+stockées révèle une sensibilité aux annulations, sans borner les erreurs
+de chargement, d'assemblage ou de solution. Elle ne justifie pas une nouvelle
+règle ou un changement de seuil. Le verdict historique R4 reste `FAIL`.
+L'intégration de cette fonctionnalité conserve donc la limite connue : un
+cas similaire peut être rejeté par la qualification publique malgré un
+solveur interne convergé. Le manifeste de capture de cette confirmation a
+pour SHA-256 `76c0f9c56ca68db9f6a934a6394698372bf62904219c8e8f5ccd7a185a756dd3`.
+
+## Vérification finale hors résolution
+
+Sur la branche de finalisation, 23 cas ciblés QUAD8, dont le test de rejet
+public, et 20 cas de régression de chargement, compatibilité et éléments ont
+réussi. Chaque fonction a été exécutée séparément. La wheel a été construite
+sur Windows avec Python 3.13 puis installée dans un environnement isolé;
+`pip check` a réussi. Le lecteur JSON et le constructeur Python ont chacun
+reproduit les dix faces et leur assemblage face à l'oracle, et le dispatch
+public a atteint l'assembleur produit avec un solveur substitué, sans FEM.
+Le SHA-256 de cette wheel est
+`ec3e4205d7031d9cd769539062e6a8cfd7a29065bf5d51a622812e22c2887c6e`.
+Ces essais d'installation ne couvrent que cet environnement Windows.
