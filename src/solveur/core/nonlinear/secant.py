@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+from solveur.experimental.tet10_update import DisplacementPair, LOW, two_sum
 from solveur.core.errors import InputValidationError
 from solveur.core.nonlinear.state import NonlinearState
 
@@ -61,7 +62,17 @@ def secant_trial(
     if not math.isfinite(ratio) or ratio <= 0.0:
         raise InputValidationError("The secant predictor produced an invalid step ratio.")
     trial = accepted.detached_copy()
-    trial.displacement = accepted.displacement + ratio * (accepted.displacement - previous.displacement)
-    trial.displacement[fixed_values] = accepted.displacement[fixed_values]
+    if LOW in accepted.continuation_state or LOW in previous.continuation_state:
+        current = DisplacementPair.from_state(accepted)
+        prior = DisplacementPair.from_state(previous)
+        if np.any(current.low[fixed_values]) or np.any(prior.low[fixed_values]):
+            raise InputValidationError("Fixed degrees of freedom carry displacement compensation.")
+        # Retain the low part of the secant direction through the addition.
+        delta_high, subtraction_error = two_sum(current.high, -prior.high)
+        delta_low = subtraction_error + (current.low - prior.low)
+        current.advance(ratio * delta_high).advance(ratio * delta_low).copy_to(trial)
+    else:
+        trial.displacement = accepted.displacement + ratio * (accepted.displacement - previous.displacement)
+        trial.displacement[fixed_values] = accepted.displacement[fixed_values]
     trial.validate()
     return trial, ratio

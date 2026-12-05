@@ -12,6 +12,7 @@ from typing import Any, Protocol
 import numpy as np
 from scipy.sparse import csr_matrix
 
+from solveur.experimental.tet10_update import DisplacementPair
 from solveur.core.errors import NumericalConvergenceError
 from solveur.core.nonlinear.contracts import NonlinearFailureReason
 from solveur.core.nonlinear.robustness import UnifiedNonlinearRobustnessController
@@ -396,7 +397,7 @@ class UnifiedNewtonResult:
 
 LinearSolve = Callable[[csr_matrix, np.ndarray], tuple[np.ndarray, Mapping[str, Any] | None]]
 LineSearch = Callable[
-    [NonlinearState, np.ndarray, np.ndarray, np.ndarray, float], tuple[np.ndarray, int, Mapping[str, Any] | None]
+    [NonlinearState, np.ndarray, np.ndarray, np.ndarray, float], tuple[np.ndarray | DisplacementPair, int, Mapping[str, Any] | None]
 ]
 TrialStateApplier = Callable[[NonlinearState, CompositeContributionResponse], None]
 FinalTrialStateApplier = Callable[[NonlinearState, CompositeContributionResponse], None]
@@ -905,6 +906,7 @@ class UnifiedNewtonEngine:
                     diagnostics=diagnostics,
                 )
 
+            physical_delta = None
             before_displacement = trial.displacement[free].copy()
             line_diagnostics: Mapping[str, Any] | None = None
             if line_search is None:
@@ -1091,7 +1093,11 @@ class UnifiedNewtonEngine:
                     add_robustness_diagnostics(diagnostics)
                     raise NumericalConvergenceError(str(exc), reason=exc.reason, diagnostics=diagnostics) from exc
                 line_search_seconds += perf_counter() - line_started
-                trial.displacement = np.array(updated, dtype=float, copy=True)
+                if isinstance(updated, DisplacementPair):
+                    physical_delta = updated.difference(DisplacementPair.from_state(trial))[free]
+                    updated.copy_to(trial)
+                else:
+                    trial.displacement = np.array(updated, dtype=float, copy=True)
                 if line_diagnostics is not None:
                     line_search_events.append(dict(line_diagnostics))
                     contribution_diagnostics = {
@@ -1101,7 +1107,9 @@ class UnifiedNewtonEngine:
                     factor = line_diagnostics.get("factor")
                     if factor is not None:
                         line_search_factors.append(float(factor))
-            correction_norms.append(float(np.linalg.norm(trial.displacement[free] - before_displacement)))
+            if physical_delta is None:
+                physical_delta = trial.displacement[free] - before_displacement
+            correction_norms.append(float(np.linalg.norm(physical_delta)))
             line_search_iterations += int(reductions)
             rss_bytes, private_bytes = process_memory_bytes()
             effective_alpha = 1.0

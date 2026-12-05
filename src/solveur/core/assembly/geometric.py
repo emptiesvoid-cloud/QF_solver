@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix
 
+from solveur.experimental.tet10_update import DisplacementPair, OPTION
 from solveur.core.model import FiniteElementModel
 from solveur.core.assembly.sparse import SparseCsrAccumulator
 from solveur.elements.solid.hex8_total_lagrangian_batch import TotalLagrangianHex8Assembly
@@ -36,6 +37,7 @@ class TotalLagrangianHighOrderAssembly:
     ) -> None:
         self.nodes = np.asarray(model.nodes, dtype=float)
         self.elements = np.asarray([element.nodes for element in model.elements], dtype=int)
+        self.compensated_update = model.analysis.parameters.get(OPTION, False) is True
         self.material = material
         self.element_type = model.elements[0].type
         if self.element_type not in self._element_classes:
@@ -86,7 +88,7 @@ class TotalLagrangianHighOrderAssembly:
         for index, kernel in enumerate(self._kernels):
             edofs = self.element_dofs[index]
             local_internal, local_tangent, _ = kernel.internal_force_tangent_state(
-                self.nodes[self.elements[index]], values[edofs]
+                self.nodes[self.elements[index]], self._local(values, edofs)
             )
             np.add.at(internal, edofs, local_internal)
             if tangent_required:
@@ -145,7 +147,7 @@ class TotalLagrangianHighOrderAssembly:
             local_size = int(edofs.size)
             local_tangent = np.zeros((local_size, local_size), dtype=float)
             coords = self.nodes[self.elements[index]]
-            points = kernel.integration_point_results(coords, values[edofs])
+            points = kernel.integration_point_results(coords, self._local(values, edofs))
             for (measure, gradients), point in zip(
                 kernel._cached_reference_data(coords), points, strict=True
             ):
@@ -174,7 +176,7 @@ class TotalLagrangianHighOrderAssembly:
         total = 0.0
         for index, kernel in enumerate(self._kernels):
             points = kernel.integration_point_results(
-                self.nodes[self.elements[index]], values[self.element_dofs[index]]
+                self.nodes[self.elements[index]], self._local(values, self.element_dofs[index])
             )
             total += sum(
                 float(point["weight"])
@@ -190,7 +192,7 @@ class TotalLagrangianHighOrderAssembly:
         output = []
         for index, kernel in enumerate(self._kernels):
             points = kernel.integration_point_results(
-                self.nodes[self.elements[index]], values[self.element_dofs[index]]
+                self.nodes[self.elements[index]], self._local(values, self.element_dofs[index])
             )
             output.append(min(float(point["det_f"]) for point in points))
         return np.asarray(output, dtype=float)
@@ -211,7 +213,7 @@ class TotalLagrangianHighOrderAssembly:
         determinants: list[float] = []
         for index, kernel in enumerate(self._kernels):
             points = kernel.integration_point_results(
-                self.nodes[self.elements[index]], values[self.element_dofs[index]]
+                self.nodes[self.elements[index]], self._local(values, self.element_dofs[index])
             )
             measure = sum(float(point["weight"]) for point in points)
             if measure <= 0.0 or not np.isfinite(measure):
@@ -240,7 +242,15 @@ class TotalLagrangianHighOrderAssembly:
             "det_f": np.asarray(determinants),
         }
 
-    def _validate_displacement(self, displacement: np.ndarray) -> np.ndarray:
+    @staticmethod
+    def _local(values, dofs):
+        return values.local(dofs) if isinstance(values, DisplacementPair) else values[dofs]
+
+    def _validate_displacement(self, displacement):
+        if self.compensated_update:
+            if self.element_type != "TET10" or not isinstance(displacement, DisplacementPair) or displacement.high.size != self.ndof:
+                raise ValueError("Compensated TET10 assembly requires the complete displacement pair.")
+            return displacement
         values = np.asarray(displacement, dtype=float)
         if values.shape != (self.ndof,) or not np.all(np.isfinite(values)):
             raise ValueError(f"{self.element_type}-TL displacement must be a finite vector of size {self.ndof}.")

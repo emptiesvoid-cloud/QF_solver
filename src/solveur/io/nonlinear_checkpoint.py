@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from solveur.experimental.tet10_update import validate_checkpoint_representation
+
 import json
 import os
 import shutil
@@ -167,6 +169,7 @@ class NpzNonlinearCheckpointStore:
                     )
                     model_signature = expected_model_signature
                     topology = expected_topology
+                    validate_checkpoint_representation(model, checkpoint.accepted_state)
                     if model is not None:
                         model_signature = model_signature_v2(model, checkpoint.state_topology)
                         topology = build_state_topology(model, checkpoint.accepted_state)

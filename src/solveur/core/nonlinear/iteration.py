@@ -8,6 +8,7 @@ import warnings
 
 import numpy as np
 
+from solveur.experimental.tet10_update import DisplacementPair
 from solveur.core.dofs import DofManager
 from solveur.core.errors import NumericalConvergenceError
 from solveur.core.nonlinear.material_state import MaterialStateTable
@@ -144,7 +145,8 @@ class _AssemblyContribution:
         self.assembly = assembly
 
     def evaluate(self, state: NonlinearState) -> ContributionResponse:
-        internal, tangent = self.assembly.assemble(state.displacement)
+        values = DisplacementPair.from_state(state) if getattr(self.assembly, "compensated_update", False) else state.displacement
+        internal, tangent = self.assembly.assemble(values)
         if tangent is None:
             raise ValueError("Full Newton assembly returned no tangent.")
         internal_values = np.asarray(internal, dtype=float)
@@ -175,7 +177,7 @@ def solve_full_newton(
     trial_state_initializer: Callable[[NonlinearState, int, float], NonlinearState] | None = None,
     telemetry_observer: NonlinearTelemetryObserver | None = None,
     floor_aware_evidence: FloorAwareEvidence | None = None,
-) -> tuple[np.ndarray, dict[str, object]]:
+) -> tuple[np.ndarray | DisplacementPair, dict[str, object]]:
     """Compatibility adapter into the authoritative unified Newton engine."""
 
     if increments < 1 or max_iterations < 1:
@@ -191,6 +193,10 @@ def solve_full_newton(
         return linear_adapter.solve(matrix, rhs)
 
     use_line_search = robustness_options is None or robustness_options.line_search != "off"
+    compensated = getattr(assembly, "compensated_update", False)
+    if compensated and (not use_line_search or floor_aware_evidence is not None
+                        or (robustness_options is not None and robustness_options.floor_aware_termination)):
+        raise ValueError("Compensated Newton requires residual convergence and an active line search.")
     robustness_controller = UnifiedNonlinearRobustnessController.from_options(
         robustness_options,
         line_search_enabled=use_line_search,
@@ -202,7 +208,7 @@ def solve_full_newton(
         correction: np.ndarray,
         target: np.ndarray,
         residual_norm: float,
-    ) -> tuple[np.ndarray, int, Mapping[str, object] | None]:
+    ) -> tuple[np.ndarray | DisplacementPair, int, Mapping[str, object] | None]:
         try:
             result = _line_search_assembly_with_result(
                 assembly,
@@ -212,9 +218,13 @@ def solve_full_newton(
                 target,
                 residual_norm,
                 controller=robustness_controller,
+                pair=DisplacementPair.from_state(state) if compensated else None,
             )
             updated = result.payload
-            if not isinstance(updated, np.ndarray):
+            if compensated:
+                if not isinstance(updated, DisplacementPair):
+                    raise ValueError("Line search lost displacement compensation.")
+            elif not isinstance(updated, np.ndarray):
                 raise NumericalConvergenceError(
                     "Unified line search did not return a displacement trial.",
                     reason=NonlinearFailureReason.STATE_CORRUPTION,
@@ -315,7 +325,8 @@ def solve_full_newton(
                 "floor_aware": raw.get("floor_aware"),
             }
         )
-    return result.state.displacement.copy(), {
+    final = DisplacementPair.from_state(result.state) if compensated else result.state.displacement.copy()
+    return final, {
         "converged": True,
         "newton_iterations": result.diagnostics["newton_iterations"],
         "final_relative_residual": result.diagnostics["final_relative_residual"],
@@ -725,6 +736,7 @@ def _line_search_assembly_with_result(
     max_reductions: int = 12,
     armijo_c: float | None = None,
     controller: UnifiedNonlinearRobustnessController | None = None,
+    pair: DisplacementPair | None = None,
 ) -> LineSearchResult:
     """Evaluate assembly merit values using the one common alpha policy."""
     policy = controller or UnifiedNonlinearRobustnessController(
@@ -746,8 +758,11 @@ def _line_search_assembly_with_result(
     supplemental_alphas = _contact_event_refinement_alphas(activation_factors, policy)
 
     def evaluate(alpha: float) -> LineSearchEvaluation:
-        trial = displacement.copy()
-        trial[free] += alpha * correction
+        if pair is None:
+            trial = displacement.copy()
+            trial[free] += alpha * correction
+        else:
+            trial = pair.advance(alpha * direction)
         try:
             trial_internal, _ = assembly.assemble(trial, tangent_required=False)
         except ValueError as exc:

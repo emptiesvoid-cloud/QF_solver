@@ -76,6 +76,9 @@ class AnalysisRouter:
         if not isinstance(model.analysis, AnalysisSettings):
             model.analysis = AnalysisSettings.from_raw(model.analysis)
         model.analysis.validate()
+        from solveur.experimental.tet10_update import OPTION
+        if OPTION in model.analysis.parameters and model.analysis.type != "geometric_nonlinear_static":
+            raise InputValidationError(f"{OPTION} requires geometric nonlinear statics.")
         pause_option = "experimental_pause_after_accepted_increments"
         if pause_option in model.analysis.parameters and model.analysis.type != "geometric_nonlinear_static":
             raise InputValidationError(f"{pause_option} requires geometric_nonlinear_static.")

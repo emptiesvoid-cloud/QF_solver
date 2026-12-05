@@ -37,6 +37,7 @@ from solveur.core.nonlinear.robustness import (
 )
 from solveur.core.nonlinear.state import NonlinearState
 from solveur.core.nonlinear.secant import secant_trial
+from solveur.experimental.tet10_update import DisplacementPair, LOW, OPTION
 from solveur.core.nonlinear.telemetry import NonlinearTelemetryObserver
 from solveur.core.model import FiniteElementModel
 from solveur.core.results import SolveResult
@@ -255,6 +256,14 @@ class GeometricNonlinearStaticSolver:
                     raise InputValidationError("The f36_hammer4 exact profile requires Hammer4 quadrature.")
             except ValueError as error:
                 raise InputValidationError(str(error)) from error
+        compensated = parameters.get(OPTION, False)
+        if type(compensated) is not bool or compensated and (
+            any(element.type != "TET10" for element in model.elements)
+            or model.contacts
+            or parameters.get("adaptive_load_steps", False)
+            or model.analysis.method != "newton_raphson"
+        ):
+            raise InputValidationError(f"{OPTION} requires stateless fixed-step TET10 Newton.")
         report = MeshValidator().validate(model)
         if report.status == "FAIL":
             raise MeshValidationError("; ".join(report.errors))
@@ -328,6 +337,8 @@ class GeometricNonlinearStaticSolver:
             displacement=np.zeros(dofs.ndof, dtype=float),
             continuation_state={"accepted_step": 0} if adaptive_controls is not None else {},
         )
+        if compensated:
+            initial.continuation_state = {LOW: np.zeros(dofs.ndof)}
         if extension_steps:
             restored, secant_previous = _restore_extension(
                 model, self.checkpoint_store, checkpoint_session.settings, initial, controls.load_increments, fixed
@@ -348,6 +359,18 @@ class GeometricNonlinearStaticSolver:
                 ),
                 allow_variable_step_count=adaptive_controls is not None,
             )
+        if compensated:
+            for state in (restored, secant_previous):
+                if state is None:
+                    continue
+                try:
+                    pair = DisplacementPair.from_state(state)
+                except ValueError as error:
+                    raise InputValidationError(str(error)) from error
+                if np.any(pair.high[fixed]) or np.any(pair.low[fixed]):
+                    raise InputValidationError("Restored displacement violates the fixed DOFs.")
+        elif LOW in restored.continuation_state:
+            raise InputValidationError("Restored checkpoint requires compensated Newton.")
         if planned_segment_steps is not None and not extension:
             if (
                 checkpoint_session.settings.path is None
@@ -390,12 +413,17 @@ class GeometricNonlinearStaticSolver:
             if secant_history is None:
                 return accepted_state
             expected = secant_history["accepted"]
+            matching_continuation = (
+                np.array_equal(accepted_state.continuation_state[LOW], expected.continuation_state[LOW])
+                if compensated
+                else accepted_state.continuation_state == expected.continuation_state
+            )
             if (
                 accepted_state.load_factor != expected.load_factor
                 or not np.array_equal(accepted_state.displacement, expected.displacement)
                 or accepted_state.material_state != expected.material_state
                 or accepted_state.contact_state != expected.contact_state
-                or accepted_state.continuation_state != expected.continuation_state
+                or not matching_continuation
             ):
                 raise InputValidationError("Secant accepted-state identity changed during the fixed path.")
             started = perf_counter()
@@ -522,6 +550,9 @@ class GeometricNonlinearStaticSolver:
             diagnostics["sparse_assembly"] = assembly_diagnostics()
         if contact_assembly is not None:
             diagnostics["contact"] = dict(contact_assembly.last_details)
+        if compensated:
+            diagnostics[LOW] = displacement.low.tolist()
+            displacement = displacement.high
         return SolveResult(
             status="PAUSED" if planned_pause else "success",
             displacements=displacement,
