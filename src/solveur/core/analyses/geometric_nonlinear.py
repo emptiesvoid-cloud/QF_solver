@@ -29,7 +29,12 @@ from solveur.core.nonlinear.iteration import (
     solve_full_newton,
 )
 from solveur.core.nonlinear.controls import AdaptiveLoadControls
-from solveur.core.nonlinear.robustness import NEWTON_EXACT_OPTION, NonlinearRobustnessOptions
+from solveur.core.nonlinear.robustness import (
+    NEWTON_EXACT_OPTION,
+    NEWTON_EXACT_PROFILE_OPTION,
+    NEWTON_EXACT_PROFILE_F36,
+    NonlinearRobustnessOptions,
+)
 from solveur.core.nonlinear.state import NonlinearState
 from solveur.core.nonlinear.secant import secant_trial
 from solveur.core.nonlinear.telemetry import NonlinearTelemetryObserver
@@ -229,7 +234,7 @@ class GeometricNonlinearStaticSolver:
     def solve(self, model: FiniteElementModel) -> SolveResult:
         self._validate_scope(model)
         parameters = model.analysis.parameters
-        if parameters.get(NEWTON_EXACT_OPTION, False) is not False:
+        if parameters.get(NEWTON_EXACT_OPTION, False) is not False or NEWTON_EXACT_PROFILE_OPTION in parameters:
             if (
                 parameters.get(NEWTON_EXACT_OPTION) is not True
                 or any(element.type != "TET10" for element in model.elements)
@@ -241,7 +246,15 @@ class GeometricNonlinearStaticSolver:
                 or parameters.get("experimental_direct_refinement_steps", 0) != 0
             ):
                 raise InputValidationError(f"{NEWTON_EXACT_OPTION} requires fixed-step TET10 geometric Newton, without contact and with SciPy.")
-            NonlinearRobustnessOptions.from_parameters(parameters)
+            try:
+                NonlinearRobustnessOptions.from_parameters(parameters)
+                if (
+                    parameters.get(NEWTON_EXACT_PROFILE_OPTION) == NEWTON_EXACT_PROFILE_F36
+                    and parameters.get("tet10_nonlinear_quadrature", "hammer4") != "hammer4"
+                ):
+                    raise InputValidationError("The f36_hammer4 exact profile requires Hammer4 quadrature.")
+            except ValueError as error:
+                raise InputValidationError(str(error)) from error
         report = MeshValidator().validate(model)
         if report.status == "FAIL":
             raise MeshValidationError("; ".join(report.errors))

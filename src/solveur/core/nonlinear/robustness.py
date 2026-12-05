@@ -20,6 +20,9 @@ from solveur.core.nonlinear.controls import AdaptiveLoadControls, ArcLengthContr
 
 NEWTON_EXACT_OPTION = "experimental_newton_exact_residual"
 NEWTON_EXACT_MAX_CHECKS_OPTION = "experimental_newton_exact_residual_max_checks"
+NEWTON_EXACT_PROFILE_OPTION = "experimental_newton_exact_residual_profile"
+NEWTON_EXACT_PROFILE_PRODUCT = "product"
+NEWTON_EXACT_PROFILE_F36 = "f36_hammer4"
 NEWTON_EXACT_MAX_CHECKS_LIMIT = 48
 
 _PARAMETER_KEYS = {
@@ -47,6 +50,7 @@ _PARAMETER_KEYS = {
     "experimental_line_search_c",
     "experimental_floor_aware_termination",
     NEWTON_EXACT_MAX_CHECKS_OPTION,
+    NEWTON_EXACT_PROFILE_OPTION,
 }
 _PERMUTATIONS = {"NATURAL", "MMD_ATA", "MMD_AT_PLUS_A", "COLAMD"}
 
@@ -1391,6 +1395,7 @@ class NonlinearRobustnessOptions:
     floor_aware_termination: bool = False
     exact_residual: bool = False
     exact_residual_max_checks: int = 8
+    exact_residual_profile: str = NEWTON_EXACT_PROFILE_PRODUCT
 
     @classmethod
     def from_parameters(cls, parameters: dict[str, object]) -> "NonlinearRobustnessOptions | None":
@@ -1403,11 +1408,20 @@ class NonlinearRobustnessOptions:
             raise ValueError(f"{NEWTON_EXACT_MAX_CHECKS_OPTION} must be an integer from 1 to 48.")
         if NEWTON_EXACT_MAX_CHECKS_OPTION in parameters and not exact_residual:
             raise ValueError(f"{NEWTON_EXACT_MAX_CHECKS_OPTION} requires {NEWTON_EXACT_OPTION}=true.")
+        exact_profile = parameters.get(NEWTON_EXACT_PROFILE_OPTION, NEWTON_EXACT_PROFILE_PRODUCT)
+        if type(exact_profile) is not str or exact_profile not in {
+            NEWTON_EXACT_PROFILE_PRODUCT,
+            NEWTON_EXACT_PROFILE_F36,
+        }:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} must be 'product' or 'f36_hammer4'.")
+        if NEWTON_EXACT_PROFILE_OPTION in parameters and not exact_residual:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} requires {NEWTON_EXACT_OPTION}=true.")
         if not exact_residual and not _PARAMETER_KEYS.intersection(parameters):
             return None
         options = cls(
             exact_residual=exact_residual,
             exact_residual_max_checks=exact_max_checks,
+            exact_residual_profile=exact_profile,
             linear_solver=str(parameters.get("experimental_linear_solver", "spsolve")).lower(),
             linear_preconditioner=str(parameters.get("experimental_linear_preconditioner", "none")).lower(),
             linear_assume_spd=bool(parameters.get("experimental_linear_assume_spd", False)),
@@ -1444,6 +1458,13 @@ class NonlinearRobustnessOptions:
     def validate(self) -> None:
         if type(self.exact_residual_max_checks) is not int or not 1 <= self.exact_residual_max_checks <= NEWTON_EXACT_MAX_CHECKS_LIMIT:
             raise ValueError(f"{NEWTON_EXACT_MAX_CHECKS_OPTION} must be an integer from 1 to 48.")
+        if type(self.exact_residual_profile) is not str or self.exact_residual_profile not in {
+            NEWTON_EXACT_PROFILE_PRODUCT,
+            NEWTON_EXACT_PROFILE_F36,
+        }:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} must be 'product' or 'f36_hammer4'.")
+        if self.exact_residual_profile != NEWTON_EXACT_PROFILE_PRODUCT and not self.exact_residual:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} requires {NEWTON_EXACT_OPTION}=true.")
         if self.linear_solver not in {"spsolve", "splu", "direct", "auto", "cg", "minres", "gmres"}:
             raise ValueError("experimental_linear_solver is not a supported nonlinear linear method.")
         if self.exact_residual and (
@@ -1520,6 +1541,11 @@ class NonlinearRobustnessOptions:
             **(
                 {"exact_residual_max_checks": self.exact_residual_max_checks}
                 if self.exact_residual and self.exact_residual_max_checks != 8
+                else {}
+            ),
+            **(
+                {"exact_residual_profile": self.exact_residual_profile}
+                if self.exact_residual and self.exact_residual_profile != NEWTON_EXACT_PROFILE_PRODUCT
                 else {}
             ),
         }

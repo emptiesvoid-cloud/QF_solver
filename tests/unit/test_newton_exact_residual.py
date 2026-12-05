@@ -293,7 +293,8 @@ def test_input_changed_after_check_is_not_authorized(monkeypatch):
     candidate = np.ones(2)
 
     def altered(target, args, timeout, rss_limit):
-        arrays, shape, threshold, request_id = args
+        arrays, shape, threshold, request_id, profile = args
+        assert profile == "product"
         assert arrays[3][0] == 0.0
         b[0] = 1e-6
         return (

@@ -90,11 +90,14 @@ class AnalysisRouter:
             raise InputValidationError(f"{secant_option} requires geometric_nonlinear_static.")
         exact_residual_enabled = model.analysis.parameters.get("experimental_newton_exact_residual", False)
         exact_budget_present = "experimental_newton_exact_residual_max_checks" in model.analysis.parameters
-        if (exact_residual_enabled is not False or exact_budget_present) and model.analysis.type != "geometric_nonlinear_static":
+        exact_profile_present = "experimental_newton_exact_residual_profile" in model.analysis.parameters
+        if (exact_residual_enabled is not False or exact_budget_present or exact_profile_present) and model.analysis.type != "geometric_nonlinear_static":
             option = (
                 "experimental_newton_exact_residual"
                 if exact_residual_enabled is not False
                 else "experimental_newton_exact_residual_max_checks"
+                if exact_budget_present
+                else "experimental_newton_exact_residual_profile"
             )
             raise InputValidationError(f"{option} requires geometric_nonlinear_static.")
         source_sha_route = (model.analysis.type, model.analysis.method) in {

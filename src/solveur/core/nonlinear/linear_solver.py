@@ -31,10 +31,11 @@ class NonlinearLinearSolverAdapter:
 
     @cached_property
     def _exact_solver(self):
-        from solveur.experimental.newton_residual import ExactNewtonLinearSolver
+        from solveur.experimental.newton_residual import ExactNewtonLinearSolver, PRODUCT_PROFILE
 
         max_checks = self.options.exact_residual_max_checks if self.options is not None else 8
-        return ExactNewtonLinearSolver(max_checks=max_checks)
+        profile = self.options.exact_residual_profile if self.options is not None else PRODUCT_PROFILE
+        return ExactNewtonLinearSolver(max_checks=max_checks, profile=profile)
 
     def configured_backend(self) -> str:
         """Return the configured backend label for diagnostics before a solve.

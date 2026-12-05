@@ -14,6 +14,13 @@ MAX_DIMENSION = 4096
 MAX_TERMS = 300_000
 MAX_ROW_TERMS = 512
 
+# This profile is a separate, explicitly selected research envelope.  The
+# product defaults above remain unchanged.
+F36_EXPERIMENTAL_MAX_DIMENSION = 12_000
+F36_EXPERIMENTAL_MAX_TERMS = 1_000_000
+F36_EXPERIMENTAL_MAX_ROW_TERMS = 512
+F36_EXPERIMENTAL_MAX_SECONDS = 30.0
+
 
 @dataclass(frozen=True)
 class Limits:
@@ -21,6 +28,14 @@ class Limits:
     terms: int = MAX_TERMS
     row_terms: int = MAX_ROW_TERMS
     seconds: float = 8.0
+
+
+@dataclass(frozen=True)
+class F36ExperimentalLimits:
+    dimension: int = F36_EXPERIMENTAL_MAX_DIMENSION
+    terms: int = F36_EXPERIMENTAL_MAX_TERMS
+    row_terms: int = F36_EXPERIMENTAL_MAX_ROW_TERMS
+    seconds: float = F36_EXPERIMENTAL_MAX_SECONDS
 
 
 def _inconclusive(reason):
@@ -36,17 +51,17 @@ def _vector(array, dtypes):
     return type(array) is np.ndarray and array.ndim == 1 and array.dtype in dtypes
 
 
-def check_residual(data, indices, indptr, b, x, *, tolerance=DEFAULT_TOLERANCE, limits=Limits()):
-    """Compare squared norms exactly, without forming rounded CSR duplicates.
+def _check_residual(data, indices, indptr, b, x, *, tolerance, limits, hard_caps, seconds_cap):
+    """Shared exact kernel with separately fixed product and F36 envelopes.
 
     A zero denominator means b and the exact product are both zero, so the
     residual is zero and the guard's zero convention applies.
     """
     started = monotonic()
-    caps = ((limits.dimension, MAX_DIMENSION), (limits.terms, MAX_TERMS), (limits.row_terms, MAX_ROW_TERMS))
+    caps = tuple(zip((limits.dimension, limits.terms, limits.row_terms), hard_caps))
     if any(type(value) is not int or not 0 < value <= cap for value, cap in caps):
         return _inconclusive("INVALID_LIMITS")
-    if type(limits.seconds) not in (int, float) or not 0 <= limits.seconds <= 8:
+    if type(limits.seconds) not in (int, float) or not 0 <= limits.seconds <= seconds_cap:
         return _inconclusive("INVALID_LIMITS")
     if type(tolerance) is not float or not np.isfinite(tolerance) or tolerance <= 0:
         return _inconclusive("INVALID_TOLERANCE")
@@ -106,3 +121,39 @@ def check_residual(data, indices, indptr, b, x, *, tolerance=DEFAULT_TOLERANCE, 
     if elapsed >= limits.seconds:
         return _inconclusive("COOPERATIVE_TIME_LIMIT")
     return dict(result, verifier_seconds=elapsed)
+
+
+def check_residual(data, indices, indptr, b, x, *, tolerance=DEFAULT_TOLERANCE, limits=Limits()):
+    """Compare squared norms exactly under the unchanged product limits."""
+    return _check_residual(
+        data,
+        indices,
+        indptr,
+        b,
+        x,
+        tolerance=tolerance,
+        limits=limits,
+        hard_caps=(MAX_DIMENSION, MAX_TERMS, MAX_ROW_TERMS),
+        seconds_cap=8.0,
+    )
+
+
+def check_f36_experimental_residual(
+    data, indices, indptr, b, x, *, tolerance=DEFAULT_TOLERANCE, limits=F36ExperimentalLimits()
+):
+    """Check a larger captured F36 system under its named local research envelope."""
+    return _check_residual(
+        data,
+        indices,
+        indptr,
+        b,
+        x,
+        tolerance=tolerance,
+        limits=limits,
+        hard_caps=(
+            F36_EXPERIMENTAL_MAX_DIMENSION,
+            F36_EXPERIMENTAL_MAX_TERMS,
+            F36_EXPERIMENTAL_MAX_ROW_TERMS,
+        ),
+        seconds_cap=F36_EXPERIMENTAL_MAX_SECONDS,
+    )
