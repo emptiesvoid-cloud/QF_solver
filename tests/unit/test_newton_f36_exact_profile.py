@@ -97,7 +97,11 @@ def test_f36_profile_refuses_other_public_routes():
         AnalysisRouter().solve(model)
 
 
-def test_f36_profile_keeps_fixed_step_tet10_scope(monkeypatch):
+@pytest.mark.parametrize(
+    ("element", "quadrature", "message"),
+    [("TET4", "hammer4", "fixed-step TET10"), ("TET10", "degree4", "requires Hammer4")],
+)
+def test_f36_profile_keeps_fixed_step_tet10_scope(monkeypatch, element, quadrature, message):
     monkeypatch.setattr(GeometricNonlinearStaticSolver, "_validate_scope", lambda *_: None)
     model = SimpleNamespace(
         analysis=SimpleNamespace(
@@ -105,12 +109,13 @@ def test_f36_profile_keeps_fixed_step_tet10_scope(monkeypatch):
             parameters={
                 NEWTON_EXACT_OPTION: True,
                 NEWTON_EXACT_PROFILE_OPTION: NEWTON_EXACT_PROFILE_F36,
+                "tet10_nonlinear_quadrature": quadrature,
             },
         ),
-        elements=[SimpleNamespace(type="TET4")],
+        elements=[SimpleNamespace(type=element)],
         contacts=[],
     )
-    with pytest.raises(InputValidationError, match="fixed-step TET10"):
+    with pytest.raises(InputValidationError, match=message):
         GeometricNonlinearStaticSolver().solve(model)
 
 
