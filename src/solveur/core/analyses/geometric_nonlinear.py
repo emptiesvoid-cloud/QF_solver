@@ -16,6 +16,12 @@ from solveur.core.dofs import DofManager
 from solveur.core.errors import InputValidationError, MeshValidationError
 from solveur.core.analyses.geometric_nonlinear_controls import GeometricNonlinearControls
 from solveur.core.nonlinear.checkpoint import NonlinearCheckpointSession, NonlinearCheckpointStore
+from solveur.core.nonlinear.compensated_transition import (
+    EXTENSION_OPTION as EXPERIMENTAL_FIXED_PATH_EXTENSION,
+    SCHEMA as COMPENSATED_TRANSITION_SCHEMA,
+    restore_transition,
+    validate_request,
+)
 from solveur.core.assembly.geometric import (
     TotalLagrangianHighOrderAssembly,
     build_total_lagrangian_assembly,
@@ -46,7 +52,6 @@ from solveur.elements.solid.hex8_total_lagrangian_batch import TotalLagrangianHe
 from solveur.mesh.validation import MeshValidator
 
 EXPERIMENTAL_PAUSE_AFTER_ACCEPTED_INCREMENTS = "experimental_pause_after_accepted_increments"
-EXPERIMENTAL_FIXED_PATH_EXTENSION = "experimental_fixed_path_extension"
 EXPERIMENTAL_SECANT_PREDICTOR = "experimental_secant_predictor"
 
 _LEGACY_EXTENSION_FIELDS = {"start_factor", "target_factor", "steps", "checkpoint_sha256"}
@@ -76,6 +81,8 @@ def _extension_factors(parameters, original_steps):
     request = parameters.get(EXPERIMENTAL_FIXED_PATH_EXTENSION)
     if not isinstance(request, dict) or parameters.get(NEWTON_EXACT_OPTION) is not True:
         raise InputValidationError("Fixed-path extension requires an identified checkpoint on exact-residual Newton.")
+    if request.get("schema") == COMPENSATED_TRANSITION_SCHEMA:
+        return validate_request(parameters, request, original_steps)
     fields = set(request)
     if fields == _LEGACY_EXTENSION_FIELDS:
         if (
@@ -274,7 +281,9 @@ class GeometricNonlinearStaticSolver:
         secant_enabled = parameters.get(EXPERIMENTAL_SECANT_PREDICTOR, False)
         if secant_option_present and type(secant_enabled) is not bool:
             raise InputValidationError(f"{EXPERIMENTAL_SECANT_PREDICTOR} must be an explicit boolean.")
-        continued_extension = extension and set(parameters[EXPERIMENTAL_FIXED_PATH_EXTENSION]) == _CONTINUED_EXTENSION_FIELDS
+        extension_request = parameters[EXPERIMENTAL_FIXED_PATH_EXTENSION] if extension else {}
+        compensated_transition = extension_request.get("schema") == COMPENSATED_TRANSITION_SCHEMA
+        continued_extension = compensated_transition or set(extension_request) == _CONTINUED_EXTENSION_FIELDS
         if secant_enabled and (
             not continued_extension
             or parameters.get(NEWTON_EXACT_OPTION) is not True
@@ -339,7 +348,12 @@ class GeometricNonlinearStaticSolver:
         )
         if compensated:
             initial.continuation_state = {LOW: np.zeros(dofs.ndof)}
-        if extension_steps:
+        if compensated_transition:
+            restored, secant_previous = restore_transition(
+                model, checkpoint_session, initial, controls.load_increments, fixed
+            )
+            checkpoint_session.restart_step = extension_request["start_step"]
+        elif extension_steps:
             restored, secant_previous = _restore_extension(
                 model, self.checkpoint_store, checkpoint_session.settings, initial, controls.load_increments, fixed
             )
@@ -388,19 +402,21 @@ class GeometricNonlinearStaticSolver:
                 )
 
         global_start_step = checkpoint_session.restart_step
-        full_target_factors = [
-            step / controls.load_increments
-            for step in range(global_start_step + 1, controls.load_increments + 1)
-        ]
-        selected_target_factors = (
-            [step / controls.load_increments for step in extension_steps]
-            if extension_steps
-            else full_target_factors[:planned_segment_steps]
-            if planned_segment_steps is not None
-            else full_target_factors
-        )
+        if extension_steps:
+            target_steps = extension_steps
+        else:
+            end_step = controls.load_increments if planned_segment_steps is None else global_start_step + planned_segment_steps
+            target_steps = range(global_start_step + 1, end_step + 1)
+        selected_target_factors = [step / controls.load_increments for step in target_steps]
         global_end_step = extension_steps[-1] if extension_steps else global_start_step + len(selected_target_factors)
-        planned_pause = not extension and planned_segment_steps is not None and global_end_step < controls.load_increments
+        full_path_end_step = (
+            extension_request["campaign_target_step"] if compensated_transition else controls.load_increments
+        )
+        planned_pause = (
+            (not extension or compensated_transition)
+            and planned_segment_steps is not None
+            and global_end_step < full_path_end_step
+        )
 
         secant_history = (
             {"previous": secant_previous.detached_copy(), "accepted": restored.detached_copy()}
@@ -543,8 +559,13 @@ class GeometricNonlinearStaticSolver:
                 }
             )
         if extension_steps:
-            diagnostics["target_load_factor"] = selected_target_factors[-1]
-            diagnostics["fixed_path_extension"] = dict(parameters[EXPERIMENTAL_FIXED_PATH_EXTENSION])
+            diagnostics["target_load_factor"] = (
+                full_path_end_step / controls.load_increments
+                if compensated_transition else selected_target_factors[-1]
+            )
+            if compensated_transition:
+                diagnostics["segment_target_load_factor"] = selected_target_factors[-1]
+            diagnostics["fixed_path_extension"] = dict(extension_request)
         assembly_diagnostics = getattr(geometric_assembly, "assembly_diagnostics", None)
         if callable(assembly_diagnostics):
             diagnostics["sparse_assembly"] = assembly_diagnostics()
@@ -563,7 +584,7 @@ class GeometricNonlinearStaticSolver:
             analysis="geometric_nonlinear_static",
             method="newton_raphson",
             message=(
-                f"Planned pause after accepted increment {global_end_step}/{controls.load_increments}; "
+                f"Planned pause after accepted increment {global_end_step}/{full_path_end_step}; "
                 f"load factor {global_end_step / controls.load_increments:.17g}."
                 if planned_pause
                 else "Total-Lagrangian dead-load equilibrium converged."
@@ -699,7 +720,7 @@ def _newton_dead_load(
     trial_state_initializer: Callable[[NonlinearState, int, float], NonlinearState] | None = None,
     telemetry_observer: NonlinearTelemetryObserver | None = None,
     floor_aware_evidence: FloorAwareEvidence | None = None,
-) -> tuple[np.ndarray, dict[str, object]]:
+) -> tuple[np.ndarray | DisplacementPair, dict[str, object]]:
     if fixed.size == 0:
         raise MeshValidationError("geometric_nonlinear_static requires constrained dofs.")
     if adaptive_controls is None:

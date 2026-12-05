@@ -6,6 +6,7 @@ checkpoint identity, while its force/tangent operator is a one-matrix double.
 
 from copy import deepcopy
 from hashlib import sha256
+import json
 from unittest.mock import patch
 
 import numpy as np
@@ -16,6 +17,9 @@ from solveur.core.analyses.settings import AnalysisSettings
 from solveur.core.errors import InputValidationError
 from solveur.core.model import FiniteElementModel
 from solveur.core.router import AnalysisRouter
+from solveur.core.nonlinear.compensated_transition import SCHEMA
+from solveur.experimental.tet10_update import DisplacementPair, LOW, OPTION
+from solveur.io.model_writer import model_to_dict
 from solveur.io.nonlinear_checkpoint import NpzNonlinearCheckpointStore
 
 
@@ -59,6 +63,105 @@ class SyntheticAssembly:
     def strain_energy(self, displacement):
         del displacement
         return 0.0
+
+
+class CompensatedSyntheticAssembly(SyntheticAssembly):
+    def __init__(self, model):
+        super().__init__(model.dof_manager().ndof)
+        self.compensated_update = model.analysis.parameters.get(OPTION, False)
+
+    def assemble(self, displacement, *, tangent_required=True):
+        if self.compensated_update:
+            assert isinstance(displacement, DisplacementPair)
+            displacement = displacement.high + displacement.low
+        return super().assemble(displacement, tangent_required=tangent_required)
+
+
+def _reference_file(path, model):
+    path.write_text(json.dumps(model_to_dict(model)), encoding="utf-8")
+    return {"path": str(path), "sha256": sha256(path.read_bytes()).hexdigest()}
+
+
+def _compensated_transition(output, prior, source, prior_model, source_model, steps):
+    previous_step, start_step, target_step, campaign_target_step = steps
+    model = _model(output, restart_from=source, load_increments=8, pause_after=1)
+    model.analysis.parameters.update({
+        OPTION: True,
+        "experimental_secant_predictor": True,
+        "experimental_fixed_path_extension": {
+            "schema": SCHEMA,
+            "predecessor_step": previous_step,
+            "start_step": start_step,
+            "target_step": target_step,
+            "campaign_target_step": campaign_target_step,
+            "checkpoint_sha256": sha256(source.read_bytes()).hexdigest(),
+            "predecessor_checkpoint_sha256": sha256(prior.read_bytes()).hexdigest(),
+            "predecessor_checkpoint_path": str(prior),
+            "source_model": source_model,
+            "predecessor_model": prior_model,
+            "allow_binary64_promotion": False,
+        },
+    })
+    return model
+
+
+def test_generic_compensated_transition_at_absolute_load_and_refusals(tmp_path, monkeypatch):
+    from solveur.core.analyses import geometric_nonlinear
+
+    monkeypatch.setattr(geometric_nonlinear, "build_total_lagrangian_assembly", CompensatedSyntheticAssembly)
+    for folder in ("source", "segment", "end"):
+        (tmp_path / folder).mkdir()
+    initial = _model(tmp_path / "source" / "state.npz", load_increments=8, pause_after=3)
+    assert AnalysisRouter().solve(initial).status == "PAUSED"
+    previous = tmp_path / "source" / "state.step00000002.npz"
+    current = tmp_path / "source" / "state.step00000003.npz"
+    input_ref = _reference_file(tmp_path / "source" / "model.json", initial)
+    initial_digests = [sha256(path.read_bytes()).hexdigest() for path in (previous, current)]
+    output = tmp_path / "segment" / "state.npz"
+    model = _compensated_transition(output, previous, current, input_ref, input_ref, (2, 3, 7, 9))
+    with pytest.raises(InputValidationError, match="complete stateless"):
+        AnalysisRouter().solve(model)
+    assert not output.exists()
+    key = "experimental_fixed_path_extension"
+    model.analysis.parameters[key]["allow_binary64_promotion"] = True
+    for field, value, message in (
+        ("checkpoint_sha256", "0" * 64, "digest"),
+        ("start_step", 4, "declared load"),
+        ("target_step", 10, "step sequence"),
+        ("predecessor_checkpoint_path", str(tmp_path / "missing.npz"), "Cannot read"),
+    ):
+        invalid = deepcopy(model)
+        invalid.analysis.parameters[key][field] = value
+        with pytest.raises(InputValidationError, match=message):
+            AnalysisRouter().solve(invalid)
+        assert not output.exists()
+    invalid = deepcopy(model)
+    invalid.loads[0] = type(invalid.loads[0])(node=9, dof="UZ", value=1.5)
+    with pytest.raises(InputValidationError, match="physical model"):
+        AnalysisRouter().solve(invalid)
+    resumed = AnalysisRouter().solve(model)
+    assert resumed.status == "PAUSED"
+    assert resumed.solver["converged"] is False
+    assert resumed.solver["segment_end_load_factor"] == 7 / 8
+    assert resumed.solver["target_load_factor"] == 9 / 8
+    assert resumed.displacements[-1] == pytest.approx(7 / 8)
+    predictor = resumed.solver["experimental_secant_predictor"]
+    assert predictor["predictions"][0]["ratio"] == pytest.approx(4)
+
+    middle = tmp_path / "segment" / "state.step00000007.npz"
+    middle_ref = _reference_file(tmp_path / "segment" / "model.json", model)
+    restored = NpzNonlinearCheckpointStore().load(middle, model=model).accepted_state
+    np.testing.assert_array_equal(restored.continuation_state[LOW], resumed.solver[LOW])
+    following = _compensated_transition(
+        tmp_path / "end" / "state.npz", current, middle, input_ref, middle_ref, (3, 7, 9, 9)
+    )
+    following.analysis.parameters[key]["allow_binary64_promotion"] = True
+    result = AnalysisRouter().solve(following)
+    assert result.status == "success"
+    assert result.solver["continuation_status"] == "CONVERGED"
+    assert result.displacements[-1] == pytest.approx(9 / 8)
+    np.testing.assert_array_equal(result.displacements[:-1], np.zeros(29))
+    assert initial_digests == [sha256(path.read_bytes()).hexdigest() for path in (previous, current)]
 
 
 def _model(
