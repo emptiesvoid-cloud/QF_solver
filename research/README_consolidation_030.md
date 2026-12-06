@@ -6,6 +6,7 @@ Keep the separately held evidence in a directory outside the repository. When ru
 
 | Replay | External dependencies and entry point |
 |---|---|
+| HEX20 nodal bending | The [0.3.0 integration register](hex20_nodal_bending_port/REGISTRE.md) identifies the three confirmations on newly assembled systems, the six installed-wheel replays, and the QUAD8 and activation-scope regressions. |
 | J7 distorted | The explicit experimental route and the wheel readback results for the 108-free-DOF witness at ν = 0.495 are recorded in the [J7 register](j7_distorted_port/REGISTRE.md). |
 | J8 | In recover_method_archive, pass input_root pointing to the two J7 result/state pairs. Supply the original J8 diagnostic snapshot, method vectors, execution manifest and frozen contract separately. |
 | J11 HEX8 | Run python -m research.j11_hex8.postprocess_archive with the public contract and the archived raw NPZ and result JSON. Use --help for the named input and output options. |
