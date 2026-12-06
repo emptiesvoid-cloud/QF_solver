@@ -15,8 +15,8 @@ Le label OCI du dérivé pointe sur la base
 `simvia/code_aster@sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435`,
 qui est le digest de l'exécution F36 (SHA-256 de son manifeste
 `c53334e38e4cab40623800a90156aae6fde8e43265556dc425f8eb91609fca01`).
-Les deux images exécutent le même préflight J23. Les commandes de calcul
-ci-dessous retiennent le dérivé J7. [Registre du pilote J7](campagne-multi-modeles-0.3.0.md#hex8-sri-j7) · [Dossier F36](../../examples/f36_tet10/README.md)
+Les deux images exécutent le même préflight d’assemblage J23. Le lanceur du
+transitoire utilise l’image F36 et exige un paquet préparé pour cette image. [Registre du pilote J7](campagne-multi-modeles-0.3.0.md#hex8-sri-j7) · [Dossier F36](../../examples/f36_tet10/README.md)
 
 ## Correspondance mécanique
 
@@ -106,20 +106,59 @@ python -m research.j23.code_aster.validate --case "$case" --native "$check" --ou
 if ($LASTEXITCODE -ne 0) { throw 'Rejeu synthétique en échec' }
 ~~~
 
-### Transitoire sous mandat distinct
+### Démarrage Docker F36 et transitoire sous mandat distinct
+
+Exécuter depuis la racine du worktree avec PowerShell 7.3 ou ultérieur.
+Le paquet F36 de départ peut être repris tel quel. Pour le reconstruire,
+utiliser la commande de préparation avec `--image "$imageF36"` et un
+répertoire neuf. Vérifier les empreintes des fichiers du paquet avant
+d'utiliser le lanceur.
 
 ~~~powershell
-python -c 'from pathlib import Path; import sys; from research.j23.code_aster.validate import verify_bundle; verify_bundle(Path(sys.argv[1]))' "$case"
+$imageF36 = 'simvia/code_aster@sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435'
+$caseF36 = (Resolve-Path 'tmp/j23-aster-case-f36-image').Path
+docker image inspect $imageF36 --format '{{.Id}} {{.Os}}/{{.Architecture}}'
+if ($LASTEXITCODE -ne 0) { throw 'Image F36 épinglée indisponible' }
+python -c 'from pathlib import Path; import sys; from research.j23.code_aster.validate import verify_bundle; verify_bundle(Path(sys.argv[1]))' "$caseF36"
 if ($LASTEXITCODE -ne 0) { throw 'SHA-256 du paquet incorrect' }
-$run = (New-Item -ItemType Directory 'tmp/j23-aster-transient' -ErrorAction Stop).FullName
-docker run --rm --pull=never --network none --cpus 1 --memory 4g --mount "type=bind,source=$case,target=/case,readonly" --mount "type=bind,source=$run,target=/results" --env OMP_NUM_THREADS=1 --env OPENBLAS_NUM_THREADS=1 $image --no-mpi /case/transient.export
-if ($LASTEXITCODE -ne 0) { throw 'Transitoire Code_Aster en échec' }
+if ((Get-Content (Join-Path $caseF36 'manifest.json') -Raw | ConvertFrom-Json).image -ne $imageF36) { throw 'Paquet non préparé pour F36' }
+$launcher = (Resolve-Path 'research/j23/code_aster/launch.ps1').Path
+$startup = (New-Item -ItemType Directory 'tmp/j23-aster-startup-f36' -ErrorAction Stop).FullName
+pwsh -NoProfile -File $launcher -Case $caseF36 -Results $startup -Mode preflight 1> "$startup.stdout.log" 2> "$startup.stderr.log"
+if ($LASTEXITCODE -ne 0) { throw "Échec de démarrage. Voir $startup.stderr.log" }
+~~~
+
+Bash reçoit le chemin du script monté en lecture seule et le mode. Ce
+script charge `/opt/activate.sh`, vérifie Code_Aster 18.1.0, l'accès
+à l'EXPORT et l'écriture effective sous `/results`. Le préflight s'arrête
+après ces contrôles. Le mode calcul partage le même script et les mêmes
+montages. Le conteneur utilise 1 CPU, 4 Gio sans swap, un plafond de 256
+processus et aucun réseau. Les codes 20 à 24 et le préfixe stderr
+`J23 startup:` situent les erreurs du script de démarrage. Le code 20
+signale l’activation absente ou illisible. Le code 125 de Docker peut
+signaler un échec avant le démarrage du conteneur.
+
+La tentative 001 est consommée avec `retry_allowed=false`. Pour un
+nouveau mandat Owner, rapprocher les empreintes du manifeste de lancement
+et du reçu de préflight, puis utiliser une réservation distincte et un
+dossier neuf. Le superviseur de cette tentative doit appliquer les limites
+du contrat, dont 1 800 s de temps mur, 1 024 Mio d’archive observée, 128 Mio
+par flux et le seuil de 4 Gio de disque libre en cours de calcul. Il peut
+arrêter le conteneur par son nom. La commande à exécuter sous ce superviseur
+après réservation est la suivante.
+
+~~~powershell
+$run = (New-Item -ItemType Directory 'tmp/j23-aster-transient-f36' -ErrorAction Stop).FullName
+pwsh -NoProfile -File $launcher -Case $caseF36 -Results $run -Mode transient -ContainerName 'j23-code-aster-transient-f36' 1> "$run.stdout.log" 2> "$run.stderr.log"
+if ($LASTEXITCODE -ne 0) { throw "Transitoire Code_Aster en échec. Voir $run.stderr.log" }
 ~~~
 
 ### Valider la sortie du calcul autorisé
 
 ~~~powershell
-python -m research.j23.code_aster.validate --case "$case" --native "$run" --output "$run/comparison.json"
+$origin = Get-Content (Join-Path $run 'native-origin.json') -Raw -ErrorAction Stop | ConvertFrom-Json
+if ($origin.sample_origin -ne 'DYNA_VIBRA') { throw 'Origine native non transitoire' }
+python -m research.j23.code_aster.validate --case "$caseF36" --native "$run" --output "$run/comparison.json"
 if ($LASTEXITCODE -ne 0) { throw 'Comparaison J23 refusée' }
 ~~~
 

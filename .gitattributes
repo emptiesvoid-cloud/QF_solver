@@ -88,3 +88,4 @@ examples/hex20_regular_l2/data/*-assessment.json -text whitespace=cr-at-eol
 examples/f36_tet10/data/common-loads.csv -text whitespace=cr-at-eol
 examples/f36_tet10/data/terminal-summary.json -text whitespace=cr-at-eol
 examples/f36_tet10/resume/accepted-inputs.zip binary
+research/j23/code_aster/launch.sh text eol=lf
