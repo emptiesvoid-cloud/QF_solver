@@ -89,3 +89,9 @@ examples/f36_tet10/data/common-loads.csv -text whitespace=cr-at-eol
 examples/f36_tet10/data/terminal-summary.json -text whitespace=cr-at-eol
 examples/f36_tet10/resume/accepted-inputs.zip binary
 research/j23/code_aster/launch.sh text eol=lf
+research/j23/transient_flexure_reference/compare_external_history.py text eol=lf
+research/j23/code_aster/validate.py text eol=lf
+examples/j23_tet10_transient/replay.py text eol=lf
+examples/j23_tet10_transient/data/*.csv text eol=lf
+examples/j23_tet10_transient/data/*.json text eol=lf
+examples/j23_tet10_transient/data/*.zip binary

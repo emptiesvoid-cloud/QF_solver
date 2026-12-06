@@ -1,8 +1,8 @@
 # J23 Code_Aster sur la maille J13
 
-**Préflight hors résolution transitoire.** Code_Aster transitoire et la
-corrélation historique J23/Abaqus restent `NOT_RUN`. La comparaison physique
-Code_Aster relève du mandat suivant. Le dossier Aster s'ajoute au
+**Préflight hors résolution transitoire.** Cette fiche décrit le banc avant calcul.
+Le [rejeu de la tentative 002](../../examples/j23_tet10_transient/README.md)
+documente les résultats Code_Aster et le statut J23/Abaqus `NOT_RUN`. Le dossier Aster s'ajoute au
 [candidat de couverture J23](j23-c3d10-couverture-temporelle.md).
 
 ## Runtime

@@ -48,6 +48,8 @@ explain how to select and interpret a route.
 - [Regular HEX20 pure bending](hex20_regular_l2/README.md) includes the frozen regular-l2 input, the manufactured reference, and the L1–L3 archive comparison.
 - [F36 TET10 bending](f36_tet10/README.md) includes the QF Solver and Code_Aster archive comparison and the experimental high/low restart example.
 
+- [J23 TET10 transient bending](j23_tet10_transient/README.md) includes the archived J13 QF and Code_Aster histories, support reactions and offline replay.
+
 ## Inspect a result
 
 The public Python workflow uses the `qf_solver` namespace:

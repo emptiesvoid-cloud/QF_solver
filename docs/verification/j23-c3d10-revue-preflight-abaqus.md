@@ -142,7 +142,7 @@ Sur un hôte équipé, renseigner `J23_ABAQUS` avec le chemin du lanceur
 Abaqus/Standard voulu. Si ce lanceur est déjà sur le PATH, le résoudre ainsi.
 
 ~~~powershell
-$env:J23_ABAQUS = (Get-Command abaqus -CommandType Application -ErrorAction Stop).Source
+$env:J23_ABAQUS = Get-Command abaqus -CommandType Application -ErrorAction Stop | Select-Object -First 1 -ExpandProperty Source
 ~~~
 
 Si le lanceur est hors du PATH, saisir son chemin complet via PowerShell.
@@ -182,7 +182,7 @@ if (-not $configuredAbaqus -or -not (Test-Path -LiteralPath $configuredAbaqus -P
     throw 'BLOQUE: renseigner J23_ABAQUS avec le chemin du lanceur Abaqus/Standard'
 }
 $abaqus = (Resolve-Path -LiteralPath $configuredAbaqus -ErrorAction Stop).Path
-$python = (Get-Command python -CommandType Application -ErrorAction Stop).Source
+$python = Get-Command python -CommandType Application -ErrorAction Stop | Select-Object -First 1 -ExpandProperty Source
 & $abaqus information=release
 if ($LASTEXITCODE -ne 0) { throw 'Version Abaqus non vérifiée' }
 ~~~
