@@ -1,4 +1,4 @@
-"""Compare an Abaqus ODB export with archived QF histories at common times."""
+"""Validate J23 time coverage and compare Abaqus and QF at matched physical times."""
 
 from __future__ import annotations
 
@@ -15,13 +15,86 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
+DISPLACEMENT_TIMES_S = np.arange(1, 801) * 0.0001  # TRANSIENT deck and J13 Newmark grid.
+REACTION_STRIDE = 8  # Every eighth increment in the archived J13 wrenches.
+REACTION_TIMES_S = DISPLACEMENT_TIMES_S[REACTION_STRIDE - 1 :: REACTION_STRIDE]
+QF_TIME_ATOL_S = 1e-12  # Archived time check in prepare_abaqus_case.py.
+# OdbFrame.frameValue is a C++ float. At 80 ms, half a binary32 ULP is < 4 ns.
+ODB_TIME_ATOL_S = 5e-9
+PROBES = ("midspan", "tip")
+FORCE_COLUMNS = ("reaction_fx_n", "reaction_fy_n", "reaction_fz_n")
+MOMENT_COLUMNS = ("reaction_mx_nm", "reaction_my_nm", "reaction_mz_nm")
+
+
 def read_rows(path: Path) -> dict[str, np.ndarray]:
     with path.open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream))
-    if not rows:
-        raise ValueError(f"no rows in {path}")
-    columns = rows[0].keys()
-    return {name: np.asarray([float(row[name]) for row in rows], dtype=np.float64) for name in columns}
+        reader = csv.DictReader(stream)
+        columns = reader.fieldnames or []
+        if len(set(columns)) != len(columns):
+            raise ValueError(f"{path}: ambiguous duplicate column names")
+        values: dict[str, list[float]] = {name: [] for name in columns}
+        for row in reader:
+            if None in row:
+                raise ValueError(f"{path}: extra fields at time {row.get('time_s')} s, line {reader.line_num}")
+            for name in columns:
+                try:
+                    values[name].append(float(row[name]) if (row[name] or "").strip() else np.nan)
+                except ValueError as exc:
+                    raise ValueError(
+                        f"{path}: invalid {name} at time {row.get('time_s')} s, line {reader.line_num}"
+                    ) from exc
+    return {name: np.asarray(column, dtype=np.float64) for name, column in values.items()}
+
+
+def _format_times(times: np.ndarray) -> str:
+    return ", ".join(f"{time:.12g}" for time in times)
+
+
+def _read_times(rows: dict[str, np.ndarray], series: str) -> np.ndarray:
+    if "time_s" not in rows:
+        raise ValueError(f"{series}: missing time_s column")
+    times = rows["time_s"]
+    if not np.all(np.isfinite(times)):
+        lines = ", ".join(str(index + 1) for index in np.flatnonzero(~np.isfinite(times)))
+        raise ValueError(f"{series}: missing or non-finite times at data rows {lines}")
+    return times
+
+
+def _check_grid(times: np.ndarray, expected: np.ndarray, atol: float, series: str) -> None:
+    # Midpoints locate the nearest contractual instant. Match windows are disjoint.
+    midpoints = (expected[:-1] + expected[1:]) / 2
+    nearest = np.searchsorted(midpoints, times)
+    matched = np.abs(times - expected[nearest]) <= atol
+    counts = np.bincount(nearest[matched], minlength=len(expected))
+    missing = expected[counts == 0]
+    ambiguous = expected[counts > 1]
+    nonmonotone = np.flatnonzero(np.diff(times) < 0)
+    issues = []
+    if missing.size:
+        issues.append(f"missing times (s): {_format_times(missing)}")
+    if not np.all(matched):
+        issues.append(f"unexpected times (s): {_format_times(times[~matched])}")
+    if ambiguous.size:
+        issues.append(f"ambiguous times with multiple rows (s): {_format_times(ambiguous)}")
+    if nonmonotone.size:
+        pairs = ", ".join(_format_times(times[i : i + 2]) for i in nonmonotone)
+        issues.append(f"non-monotone time pairs (s): {pairs}")
+    if issues:
+        raise ValueError(f"{series}: " + "; ".join(issues))
+
+
+def _require_values(rows: dict[str, np.ndarray], columns: tuple[str, ...], series: str) -> None:
+    issues = []
+    times = rows["time_s"]
+    for column in columns:
+        if column not in rows:
+            issues.append(f"missing column {column} at all {len(times)} times ({times[0]:.12g} to {times[-1]:.12g} s)")
+        else:
+            invalid = ~np.isfinite(rows[column])
+            if np.any(invalid):
+                issues.append(f"missing or non-finite {column} at times (s): {_format_times(times[invalid])}")
+    if issues:
+        raise ValueError(f"{series}: " + "; ".join(issues))
 
 
 def compare_histories(
@@ -29,31 +102,46 @@ def compare_histories(
     external_csv: Path,
     output_json: Path,
     output_plot: Path,
-    qf_reactions_csv: Path | None = None,
+    qf_reactions_csv: Path,
 ) -> dict[str, Any]:
     qf = read_rows(qf_csv)
     external = read_rows(external_csv)
-    qf_t = qf["time_s"]
-    ext_t = external["time_s"]
-    start = max(float(qf_t[0]), float(ext_t[0]))
-    end = min(float(qf_t[-1]), float(ext_t[-1]))
-    common_mask = (qf_t >= start) & (qf_t <= end)
-    common_t = qf_t[common_mask]
-    if len(common_t) < 2:
-        raise ValueError("fewer than two shared physical-time samples")
+    qf_reactions = read_rows(qf_reactions_csv)
+    qf_t = _read_times(qf, "QF displacements")
+    ext_t = _read_times(external, "external UZ/RF frames")
+    reaction_times = _read_times(qf_reactions, "QF support reactions")
+    _check_grid(qf_t, np.r_[0.0, DISPLACEMENT_TIMES_S], QF_TIME_ATOL_S, "QF displacements")
+    if qf_t[0] != 0.0:
+        raise ValueError(f"QF displacements: initial time must be 0 s, got {qf_t[0]:.12g} s")
+    common_t = qf_t[1:]
+    if ext_t.size and ext_t[0] == 0.0:
+        external = {name: values[1:] for name, values in external.items()}
+    _check_grid(external["time_s"], DISPLACEMENT_TIMES_S, ODB_TIME_ATOL_S, "external UZ/RF frames")
+
+    # The archive can have one exact repeat of the final checkpoint.
+    if reaction_times.size >= 2 and reaction_times[-2] == reaction_times[-1] == REACTION_TIMES_S[-1]:
+        if any(values[-1] != values[-2] for values in qf_reactions.values()):
+            raise ValueError("QF support reactions: ambiguous terminal checkpoint at 0.08 s with differing values")
+        qf_reactions = {name: values[:-1] for name, values in qf_reactions.items()}
+    _check_grid(qf_reactions["time_s"], REACTION_TIMES_S, QF_TIME_ATOL_S, "QF support reactions")
+    _require_values(qf, tuple(f"qf_{probe}_uz_m" for probe in PROBES), "QF displacements")
+    _require_values(external, tuple(f"{probe}_uz_m" for probe in PROBES), "external UZ probes")
+    _require_values(qf_reactions, tuple(f"qf_{name}" for name in FORCE_COLUMNS + MOMENT_COLUMNS), "QF support reactions")
+    _require_values(external, FORCE_COLUMNS + MOMENT_COLUMNS, "external support reactions")
 
     metrics: dict[str, Any] = {
         "status": "DESCRIPTIVE_EXTERNAL_COMPARISON",
         "sample_count": int(len(common_t)),
-        "common_time_interval_s": [start, end],
-        "external_interpolation": "linear interpolation from exported Abaqus field times onto the archived QF time grid; no extrapolation",
-        "normalization": "RMS and maximum absolute displacement differences divided by the QF peak absolute displacement at the same probe over the common interval; no pointwise division near zero.",
+        "common_time_interval_s": [float(common_t[0]), float(common_t[-1])],
+        "time_alignment": "one-to-one pairing to the contractual positive physical-time grid",
+        "external_time_atol_s": ODB_TIME_ATOL_S,
+        "normalization": "RMS and maximum absolute displacement differences divided by the QF peak absolute displacement at the same probe over the paired interval; no pointwise division near zero.",
         "probes": {},
     }
     figure, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True, constrained_layout=True)
-    for axis, probe in zip(axes, ("midspan", "tip")):
-        qf_values = qf[f"qf_{probe}_uz_m"][common_mask]
-        ext_values = np.interp(common_t, ext_t, external[f"{probe}_uz_m"])
+    for axis, probe in zip(axes, PROBES):
+        qf_values = qf[f"qf_{probe}_uz_m"][1:]
+        ext_values = external[f"{probe}_uz_m"]
         difference = ext_values - qf_values
         denominator = float(np.max(np.abs(qf_values)))
         if denominator == 0.0:
@@ -81,48 +169,31 @@ def compare_histories(
     figure.savefig(output_plot, dpi=160)
     plt.close(figure)
 
-    if qf_reactions_csv is not None:
-        qf_reactions = read_rows(qf_reactions_csv)
-        raw_reaction_times = qf_reactions["time_s"]
-        repeated_time_mask = np.concatenate(([False], np.diff(raw_reaction_times) == 0.0))
-        for duplicate_index in np.flatnonzero(repeated_time_mask):
-            for name, values in qf_reactions.items():
-                if float(values[duplicate_index]) != float(values[duplicate_index - 1]):
-                    raise ValueError("duplicate QF reaction checkpoint time has differing values")
-        unique_mask = np.concatenate(([True], np.diff(raw_reaction_times) != 0.0))
-        qf_reactions = {name: values[unique_mask] for name, values in qf_reactions.items()}
-        reaction_mask = (qf_reactions["time_s"] >= start) & (qf_reactions["time_s"] <= end)
-        reaction_times = qf_reactions["time_s"][reaction_mask]
-        if len(reaction_times) < 2:
-            raise ValueError("fewer than two shared archived reaction checkpoints")
-        reaction_metrics: dict[str, Any] = {
-            "sample_count": int(len(reaction_times)),
-            "checkpoint_stride_s": 0.0008,
-            "external_interpolation": "linear interpolation onto the 0.8 ms archived QF checkpoint times",
-            "force_normalization": "maximum Euclidean norm of the archived QF support reaction vector over the common interval",
-            "moment_normalization": "maximum Euclidean norm of the archived QF support reaction moment vector over the common interval",
-            "components": {},
+    reaction_metrics: dict[str, Any] = {
+        "sample_count": len(REACTION_TIMES_S),
+        "checkpoint_stride_s": 0.0008,
+        "time_alignment": "paired Abaqus frames at each archived QF reaction checkpoint",
+        "force_normalization": "maximum Euclidean norm of the archived QF support reaction vector over the paired interval",
+        "moment_normalization": "maximum Euclidean norm of the archived QF support reaction moment vector over the paired interval",
+        "components": {},
+    }
+    for label, ext_columns in (("force", FORCE_COLUMNS), ("moment", MOMENT_COLUMNS)):
+        qf_vector = np.column_stack([qf_reactions[f"qf_{column}"] for column in ext_columns])
+        ext_vector = np.column_stack([external[column][REACTION_STRIDE - 1 :: REACTION_STRIDE] for column in ext_columns])
+        vector_difference = ext_vector - qf_vector
+        qf_norm = np.linalg.norm(qf_vector, axis=1)
+        error_norm = np.linalg.norm(vector_difference, axis=1)
+        scale = float(np.max(qf_norm))
+        if scale == 0.0:
+            raise ValueError(f"QF support reaction {label} scale is zero; normalized difference is undefined")
+        reaction_metrics["components"][label] = {
+            "qf_peak_vector_norm": scale,
+            "rms_vector_difference": float(np.sqrt(np.mean(error_norm**2))),
+            "max_vector_difference": float(np.max(error_norm)),
+            "rms_difference_normalized_to_qf_peak": float(np.sqrt(np.mean(error_norm**2)) / scale),
+            "max_difference_normalized_to_qf_peak": float(np.max(error_norm) / scale),
         }
-        for label, qf_columns, ext_columns in (
-            ("force", ("qf_reaction_fx_n", "qf_reaction_fy_n", "qf_reaction_fz_n"), ("reaction_fx_n", "reaction_fy_n", "reaction_fz_n")),
-            ("moment", ("qf_reaction_mx_nm", "qf_reaction_my_nm", "qf_reaction_mz_nm"), ("reaction_mx_nm", "reaction_my_nm", "reaction_mz_nm")),
-        ):
-            qf_vector = np.column_stack([qf_reactions[column][reaction_mask] for column in qf_columns])
-            ext_vector = np.column_stack([np.interp(reaction_times, ext_t, external[column]) for column in ext_columns])
-            vector_difference = ext_vector - qf_vector
-            qf_norm = np.linalg.norm(qf_vector, axis=1)
-            error_norm = np.linalg.norm(vector_difference, axis=1)
-            scale = float(np.max(qf_norm))
-            if scale == 0.0:
-                raise ValueError(f"QF support reaction {label} scale is zero; normalized difference is undefined")
-            reaction_metrics["components"][label] = {
-                "qf_peak_vector_norm": scale,
-                "rms_vector_difference": float(np.sqrt(np.mean(error_norm**2))),
-                "max_vector_difference": float(np.max(error_norm)),
-                "rms_difference_normalized_to_qf_peak": float(np.sqrt(np.mean(error_norm**2)) / scale),
-                "max_difference_normalized_to_qf_peak": float(np.max(error_norm) / scale),
-            }
-        metrics["support_reactions"] = reaction_metrics
+    metrics["support_reactions"] = reaction_metrics
     output_json.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     return metrics
 
@@ -135,7 +206,13 @@ def main() -> None:
     parser.add_argument("--output-json", type=Path, default=Path("site_assets/qf_abaqus_comparison_metrics.json"))
     parser.add_argument("--output-plot", type=Path, default=Path("site_assets/qf_abaqus_history_comparison.png"))
     args = parser.parse_args()
-    print(json.dumps(compare_histories(args.qf_csv, args.external_csv, args.output_json, args.output_plot, args.qf_reactions_csv), indent=2))
+    try:
+        metrics = compare_histories(
+            args.qf_csv, args.external_csv, args.output_json, args.output_plot, args.qf_reactions_csv,
+        )
+    except ValueError as exc:
+        parser.exit(2, f"{exc}\n")
+    print(json.dumps(metrics, indent=2))
 
 
 if __name__ == "__main__":
