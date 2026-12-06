@@ -6,6 +6,7 @@ Keep the separately held evidence in a directory outside the repository. When ru
 
 | Replay | External dependencies and entry point |
 |---|---|
+| J7 distorted | The explicit experimental route and the wheel readback results for the 108-free-DOF witness at ν = 0.495 are recorded in the [J7 register](j7_distorted_port/REGISTRE.md). |
 | J8 | In recover_method_archive, pass input_root pointing to the two J7 result/state pairs. Supply the original J8 diagnostic snapshot, method vectors, execution manifest and frozen contract separately. |
 | J11 HEX8 | Run python -m research.j11_hex8.postprocess_archive with the public contract and the archived raw NPZ and result JSON. Use --help for the named input and output options. |
 | J11 TET10 | Run python -m research.j11_transient.j10_spatial_pairwise_v3 with --result, --states and --output. Supply the archived J10 result JSON and time histories. The public contract uses the historical corrected v3 time grid. |

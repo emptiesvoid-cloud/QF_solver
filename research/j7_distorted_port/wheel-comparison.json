@@ -18,7 +18,6 @@
         "num_threads": 1
       }
     ],
-    "site_packages": "C:\\Users\\fari\\Documents\\qf_j7_distorted_port_evidence_030\\venv\\Lib\\site-packages",
     "modules": {
       "qf_solver/__init__.py": "736fb906bb1f924f4a4f5e25a5d9f073c1e7a5d1981697bde8f7fa6552b1ac57",
       "solveur/__init__.py": "12219bb1a5aab5d17e7fb53ba6c2d25653e8ee18951e8f4604926c7e4783da3b",
