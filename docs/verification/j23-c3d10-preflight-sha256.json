@@ -1,0 +1,42 @@
+{
+  "schema": "qf-j23-offline-input-freeze-v1",
+  "reviewed_revision": "5058e7ca5233720d6a85026d12f246245cb548e7",
+  "verified_base_revision": "0e9bcbf25b7d290315f5db8947f6332d52f391af",
+  "scope": "Offline input identity; external execution and runtime binding are pending",
+  "files": {
+    "j23_tet10_transient_flexure.inp": {
+      "sha256": "dfd394d87bde65ef3e264ff5b5871def30ff0453cf1fb2af0d9c935a31d8da12",
+      "size_bytes": 109113,
+      "source": "research/j23/transient_flexure_reference/j23_tet10_transient_flexure.inp"
+    },
+    "extract_abaqus_history.py": {
+      "sha256": "b8f45ecf987dfe6abe6850bfaa87d99bf4209c5131c751d14591e637bc679586",
+      "size_bytes": 5722,
+      "source": "research/j23/transient_flexure_reference/extract_abaqus_history.py"
+    },
+    "compare_external_history.py": {
+      "sha256": "bf9c89b3b87ad045d348a9f8d844027b2b2b467b273bc1a030d42b385f9815f0",
+      "size_bytes": 11089,
+      "source": "research/j23/transient_flexure_reference/compare_external_history.py"
+    },
+    "j23_tet10_transient_flexure_800.inp": {
+      "sha256": "0363fe9cf21ce30170d15af679d324eafcf5c520f08d140a13e964d774f8b9ff",
+      "size_bytes": 109122,
+      "source": "historical deck with one byte-level insertion: , INC=800 before the TRANSIENT *STEP LF"
+    },
+    "expected-displacement-times.csv": {
+      "sha256": "78fda17b234901d82dfe0484550bc620ae9a051fa39bff20237233f64c99346c",
+      "size_bytes": 23613,
+      "points": 800,
+      "step_stride": 1,
+      "source": "J13 history NPZ times_s"
+    },
+    "expected-reactions-times.csv": {
+      "sha256": "ed07d77c186f69611f73d5769ca874026b67285186bd2410fa6eb04abdd1d4cd",
+      "size_bytes": 3006,
+      "points": 100,
+      "step_stride": 8,
+      "source": "J13 public equilibrium checkpoint_wrenches, sorted with exact terminal repeat removed"
+    }
+  }
+}

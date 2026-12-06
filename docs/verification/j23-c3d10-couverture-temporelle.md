@@ -209,4 +209,6 @@ Le JSON attendu porte `DESCRIPTIVE_EXTERNAL_COMPARISON` avec 800 et 100
 échantillons et donne les écarts sur les mêmes temps physiques. L'équilibre
 dynamique externe et l'appréciation mécanique selon les budgets prospectifs
 relèvent de la validation de campagne. La réservation, le datacheck et le
-calcul externe restent `NOT_RUN`. Le paquet hors FEM est prêt pour Luna.
+calcul externe restent `NOT_RUN`. La couverture temporelle et le paquet
+ont été vérifiés hors FEM. Le lanceur, le build et la licence Abaqus sont à
+vérifier sur l'hôte retenu. [Revue et dépendances de l'hôte](j23-c3d10-revue-preflight-abaqus.md)
