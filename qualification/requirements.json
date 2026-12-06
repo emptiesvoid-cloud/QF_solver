@@ -10,7 +10,7 @@
   },
   "scopes": {
     "hex20-regular-l2": {
-      "status": "candidate",
+      "status": "qualified",
       "requirements": ["REQ-SOL-HEX20-L2", "REQ-CMP-HEX20-L2", "REQ-EVD-HEX20-L2"]
     },
     "tet4-linear-static": {
@@ -675,7 +675,7 @@
       "code": ["src/solveur/verification/traceability.py", "src/solveur/core/qualification.py"],
       "functions": ["scope_for_model", "qualification_readiness", "qualification_summary"],
       "tests": ["qualification/hex20_regular_l2/verify_archived.py"],
-      "artifacts": ["qualification/hex20_regular_l2/scope.json"]
+      "artifacts": ["qualification/hex20_regular_l2/scope.json", "qualification/hex20_regular_l2/owner_promotion.json"]
     },
     {
       "id": "REQ-IO-001",

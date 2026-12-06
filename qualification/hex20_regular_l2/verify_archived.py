@@ -103,7 +103,7 @@ def main():
     summary = qualification_summary(result, model)
     assert readback["status"] == trace["status"] == summary["status"] == "PASS"
     assert enforce_qualification_policy(result, model) is result
-    assert readback["scope_status"] == "candidate"
+    assert readback["scope_status"] == scope["status"]
     print(json.dumps({
         "readiness": readback, "traceability": trace, "offline_policy": summary,
         "cases_outside_scope": list(negatives), "mechanical_criteria": assessment["checks"],

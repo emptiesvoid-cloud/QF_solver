@@ -130,6 +130,7 @@ qualification = [
 "qualification/0_2_7" = ["qualification/0_2_7/capability_registry_v2.json"]
 "qualification/hex20_regular_l2" = [
   "qualification/hex20_regular_l2/scope.json",
+  "qualification/hex20_regular_l2/owner_promotion.json",
   "qualification/hex20_regular_l2/criteria.json",
   "qualification/hex20_regular_l2/verify_archived.py"
 ]

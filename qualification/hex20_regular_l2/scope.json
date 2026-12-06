@@ -1,7 +1,7 @@
 {
   "schema": "qf-hex20-regular-l2-scope-v1",
   "scope": "hex20-regular-l2",
-  "status": "candidate",
+  "status": "qualified",
   "case": "regular-l2",
   "definition": "The exact frozen SI manufactured 3D pure bending witness with 128 regular isotropic HEX20 elements and nodal forces only.",
   "identity": {
@@ -31,6 +31,30 @@
     "confirmed_audit": {"PASS": 28687, "WARNING": 0, "FAIL": 0},
     "archive_state": "COMPLETE",
     "criteria_passed": 12
+  },
+  "promotion": {
+    "review_id": "hex20-regular-l2-0.3.0-v2-promotion",
+    "review_record": "qualification/hex20_regular_l2/owner_promotion.json",
+    "review_record_sha256": "e65ce575679d76766daeca503f0f5b8d62fccbc58b1e6db8bb8833b705097459",
+    "tested_candidate_commit": "92ede5a60dcf26c651c79558ee1afdbe30926ab6",
+    "tested_wheel_sha256": "266c641d4457e7a9732739026ef74c081759cd577037ab73e1724d5e9553f310",
+    "verification_profile": "qualification",
+    "public_verdict": "PASS",
+    "readiness": "PASS (3/3)",
+    "criteria_passed": 12,
+    "audit": {
+      "PASS": 28687,
+      "WARNING": 0,
+      "FAIL": 0
+    },
+    "child_return_code": 0,
+    "archive_state": "COMPLETE",
+    "archive_valid": true,
+    "archive_index_sha256": "3d6844578346a6bd234b1db70b19944e28e5243ccf27b51218294521c077e10e",
+    "execution_manifest_sha256": "cedf3be8e1b801ed67435bf43682e24cb860c4fac1aed6cfb292a0707c2e783e",
+    "ledger_state": "CONSUMED_FAILED",
+    "ledger_sha256": "50e8e92dffc90f0a882c9cdde32e7cf9addce27b723680d1b2639b095ba7eb3e",
+    "parent_validation": "Initial import failure preserved. Separate validation on the sealed capture passed."
   },
   "reference": {
     "description": "Manufactured 3D elasticity solution and independent work/reaction/stress comparison",
