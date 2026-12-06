@@ -15,6 +15,7 @@ from solveur.core.audit import static_equilibrium_summary
 from solveur.core.errors import MeshValidationError, NumericalConvergenceError
 from solveur.core.solvers.linear import LinearSystemSolver, validate_residual_failure_tolerance
 from solveur.core.solvers.policy import LinearSolverPolicy, linear_execution_settings
+from solveur.core.solvers import hex20_refinement
 from solveur.core.model import FiniteElementModel
 from solveur.core.results import SolveResult
 from solveur.core.solvers.backend import select_backend
@@ -120,6 +121,8 @@ class LinearStaticSolver:
         contact_details: dict[str, object] | None = None
         solver_info: dict[str, Any]
         constraint_transform = None
+        hex20_correction = None
+        quadrature_residual = None
         if model.contacts:
             contact_started = perf_counter()
             emit_route_event_best_effort(
@@ -211,9 +214,16 @@ class LinearStaticSolver:
                     f"Linear method {info.method} did not converge; residual={info.residual_norm:.6e}."
                 )
             displacement = reduction.expand(solution)
-            internal = stiffness @ displacement
+            if hex20_refinement.supports_refinement(model, info):
+                displacement, internal, quadrature_residual, info, hex20_correction = hex20_refinement.refine(
+                    model, plan, reduction, loads, displacement, linear_solver, info
+                )
+            else:
+                internal = stiffness @ displacement
             constraint_transform = reduction.transform
             solver_info = info.to_dict()
+            if hex20_correction is not None:
+                solver_info["hex20_quadrature_refinement"] = hex20_correction
             if exact_option and linear_solver.acceptance is not None:
                 solver_info["experimental_eas_exact_residual_acceptance"] = linear_solver.acceptance
             solver_info["selection"] = selection.to_dict(used_method=info.method)
@@ -262,7 +272,7 @@ class LinearStaticSolver:
             if include_detail
             else []
         )
-        residual = internal - loads
+        residual = internal - loads if quadrature_residual is None else quadrature_residual
         reactions = np.zeros_like(residual)
         reactions[fixed] = residual[fixed]
         ground_reactions = -self.assembler.ground_spring_internal_force(model, dofs, displacement)
@@ -274,7 +284,7 @@ class LinearStaticSolver:
             dofs,
             model.linear_constraints(),
             fixed,
-            residual_override=residual if model.contacts else None,
+            residual_override=residual if model.contacts else quadrature_residual,
         )
         equilibrium = static_equilibrium_summary(
             model=model,
