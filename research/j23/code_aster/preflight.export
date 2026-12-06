@@ -1,0 +1,9 @@
+P actions make_etude
+P time_limit 120
+P memory_limit 2048
+P ncpus 1
+P mpi_nbcpu 1
+P mpi_nbnoeud 1
+F comm /case/preflight.comm D 1
+F mail /case/j13.mail D 20
+F mess /results/preflight.mess R 6

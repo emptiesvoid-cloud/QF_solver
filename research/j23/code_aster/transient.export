@@ -1,0 +1,9 @@
+P actions make_etude
+P time_limit 1800
+P memory_limit 4096
+P ncpus 1
+P mpi_nbcpu 1
+P mpi_nbnoeud 1
+F comm /case/transient.comm D 1
+F mail /case/j13.mail D 20
+F mess /results/transient.mess R 6

@@ -1,0 +1,73 @@
+from code_aster.Cata import Commands as catalog
+from code_aster.Cata.Syntax import _F
+from code_aster.Cata.Language.SyntaxChecker import checkCommandSyntax
+from code_aster.Commands import CREA_RESU, DEBUT, FIN
+
+DEBUT()
+
+import json
+import sys
+import numpy as np
+sys.path.insert(0, "/case")
+from aster_model import RESULTS, build_model, field_from_vector, matrix_action, recover, result_frames, write_native
+
+case = build_model()
+checkCommandSyntax(catalog.DYNA_VIBRA, case["keywords"])
+idx = case["idx"]
+masses = []
+for axis in range(3):
+    rigid = np.zeros_like(case["rhs"])
+    rigid[idx[:, axis]] = 1.
+    masses.append(float(rigid @ matrix_action(case["mass"], field_from_vector(case, rigid))))
+np.testing.assert_allclose(masses, [156.] * 3, rtol=1e-8, atol=0)
+cells = case["cells"]
+mass_column = np.zeros_like(case["rhs"])
+left, right = cells[0, 4:6]
+mass_column[idx[right, 2]] = 1.
+off_diagonal = float(matrix_action(case["mass"], field_from_vector(case, mass_column))[idx[left, 2]])
+corners = case["xyz"][cells[:, :4]]
+volumes = np.linalg.det(corners[:, 1:] - corners[:, :1]) / 6.
+common = np.any(cells == left, axis=1) & np.any(cells == right, axis=1)
+# On affine tetrahedra, the volume mean of the product of adjacent edge
+# shape functions is 4/105 by direct barycentric monomial integration.
+exact_off_diagonal = float(case["data"]["density_kg_m3"] * volumes[common].sum() * (4 / 105))
+np.testing.assert_allclose(off_diagonal, exact_off_diagonal, rtol=1e-12, atol=0)
+rhs = case["rhs"][idx]
+force = rhs.sum(axis=0)
+moment = np.cross(case["xyz"], rhs).sum(axis=0)
+np.testing.assert_allclose(force, [0., 0., 100.], rtol=0, atol=1e-12)
+np.testing.assert_allclose(moment, [5., -200., 0.], rtol=0, atol=1e-12)
+
+# Prescribed, non-equilibrated fields exercise native readout without dynamics.
+u = np.zeros_like(case["rhs"])
+u[idx[case["probes"], 2]] = [0.00001, 0.00003]
+a = np.zeros_like(u)
+a[idx[:, 2]] = 0.125
+uf = field_from_vector(case, u)
+af = field_from_vector(case, a)
+time = case["positive_times"][7]
+sample = CREA_RESU(
+    OPERATION="AFFE", TYPE_RESU="DYNA_TRANS",
+    AFFE=(_F(CHAM_GD=uf, NOM_CHAM="DEPL", INST=time),
+          _F(CHAM_GD=af, NOM_CHAM="ACCE", INST=time)),
+)
+native_time, native_u, native_a = next(result_frames(sample))
+assert native_time == time
+probe, reaction = recover(case, native_time, native_u, native_a)
+np.testing.assert_array_equal(probe, [0.00001, 0.00003])
+assert np.isfinite(reaction).all() and np.count_nonzero(reaction)
+write_native(case, ((stamp, uf, af) for stamp in case["positive_times"]), "PRESCRIBED_SYNTHETIC_FIELDS")
+
+audit = dict(status="PREFLIGHT_OFFLINE_PASS", code_aster_transient="NOT_RUN", abaqus_j23="NOT_RUN",
+             nodes=len(case["xyz"]), tetra10=case["mesh"].getNumberOfCells(), clamp_nodes=len(case["clamp"]),
+             probe_names=[f"N{i + 1}" for i in case["probes"]],
+             physical_dofs=int(idx.size), free_physical_dofs=int(idx.size - 3 * len(case["clamp"])),
+             max_coordinate_readback_delta_m=case["coordinate_delta"],
+             assembled_dofs=len(case["rhs"]), mass_kg=masses, force_n=force.tolist(), moment_nm=moment.tolist(),
+             consistent_mass_entry_kg=off_diagonal, exact_mass_entry_kg=exact_off_diagonal,
+             native_frames=800, synthetic_data=True)
+with (RESULTS / "preflight.json").open("x", encoding="utf-8") as stream:
+    json.dump(audit, stream, indent=2)
+    stream.write("\n")
+print(audit)
+FIN()
