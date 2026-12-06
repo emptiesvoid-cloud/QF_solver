@@ -1,0 +1,9 @@
+{
+  "schema": "qf-j23-public-replay-v1",
+  "historical_contract_sha256": "61c961f38eacd196fa930e9548c4480dc90c539b3b9e20d42dfd61bdb49ce0f6",
+  "external_solver_status": "NOT_RUN",
+  "model_input_sha256": "c2bc590c8bbadaf1497b8c7f005c062f416ab9844d85fc130bb19523f02476ae",
+  "qf_history_sha256": "7bb5da33a9e1625a76a54194087ee960868eede297a8aba1d66dcabf56090b33",
+  "public_equilibrium_sha256": "e5659bd266a3095773a0a811f8fc236b18b2e4c16dc26c6beb39a2944ed93b8d",
+  "deck_sha256": "dfd394d87bde65ef3e264ff5b5871def30ff0453cf1fb2af0d9c935a31d8da12"
+}

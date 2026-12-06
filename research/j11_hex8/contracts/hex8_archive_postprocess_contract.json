@@ -1,0 +1,26 @@
+{
+  "classification": "DETERMINISTIC_ARCHIVE_POSTPROCESSING_NOT_QUALIFICATION",
+  "contract_id": "QF_SOLVER_0.3.0_J11_HEX8_ARCHIVE_KEY_NORMALIZATION_2026-11-16_PUBLIC_REPLAY",
+  "inputs": {
+    "runner_csv_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/hex8_global_reconstruction.csv",
+    "runner_csv_sha256_raw": "0aed1fc454dc647df2e8a77329bb3148a402906654ff4464c168a63103d37a17",
+    "runner_output_npz_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/hex8_global_reconstruction_states_raw.npz",
+    "runner_output_npz_sha256_raw": "457b95f3b1223e228d3f57389ec85a60b7fc728b71de3b1c1879f00d69af34df",
+    "runner_result_json_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/result.json",
+    "runner_result_json_sha256_raw": "fd284661c9ea90a075b1af4d4f3c43a8dfef187e72cc9b02c2f5816d43da7278"
+  },
+  "schema": "qf-j11-hex8-archive-postprocess-contract-v1",
+  "source_identity": [
+    {
+      "path": "research/j11_hex8/postprocess_archive.py",
+      "canonical_sha256": "ad2205221191f805ef1474f6330ad9f279e0af26ec64746dbc8bae2a80515d67"
+    }
+  ],
+  "source_run": {
+    "execution_status": "COMPLETED_EXPLORATORY",
+    "nodeid": "tests/verification/test_j11_hex8_j7_reconstruction.py::test_j11_hex8_global_and_independent_reconstruction_corrective_v2",
+    "source_fingerprint": "5037085d25761b3923a5c692fc76e05db570276d4e75c1744b0a786fa84e1958",
+    "source_head": "50ad6fa506f478f9e2e5c2b97ecf205721dfef7c"
+  },
+  "historical_contract_sha256": "6b2247e810d70a361cabf44c7f2937c094d2703ce22faeee8103937ab8528088"
+}
