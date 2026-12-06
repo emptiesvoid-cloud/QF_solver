@@ -56,7 +56,7 @@ def write_mesh(path: Path, coords: np.ndarray, cells: np.ndarray, clamp: list[in
     path.write_text("\n".join(lines), encoding="ascii", newline="\n")
 
 
-def prepare(archive_root: Path, output: Path) -> None:
+def prepare(archive_root: Path, output: Path, image: str = IMAGE) -> None:
     with (REPO / "docs/verification/j23-c3d10-preflight-sha256.json").open(encoding="utf-8") as stream:
         frozen = json.load(stream)["files"]
     local_sources = (J23 / "j23_tet10_transient_flexure.inp", J23 / "compare_external_history.py", QF_RESULT)
@@ -124,7 +124,7 @@ def prepare(archive_root: Path, output: Path) -> None:
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
         "coverage_revision": "5058e7ca5233720d6a85026d12f246245cb548e7",
         "status": {"code_aster_transient": "NOT_RUN", "abaqus_j23": "NOT_RUN"},
-        "image": IMAGE, "base_image": BASE_IMAGE, "platform": "linux/amd64",
+        "image": image, "base_image": BASE_IMAGE, "platform": "linux/amd64",
         "inputs_and_tools": {
             path.name: sha256_file(path)
             for path in (*local_sources, archive / MODEL_INPUTS.name, archive / QF_HISTORY.name,
@@ -142,5 +142,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--image", choices=(IMAGE, BASE_IMAGE), default=IMAGE)
     args = parser.parse_args()
-    prepare(args.archive_root, args.output)
+    prepare(args.archive_root, args.output, args.image)

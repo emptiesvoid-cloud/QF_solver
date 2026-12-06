@@ -9,11 +9,14 @@ Code_Aster relève du mandat suivant. Le dossier Aster s'ajoute au
 
 Le banc utilise Code_Aster **18.1.0, spack-local, linux/amd64** dans
 `qf-solver/code-aster-headless@sha256:df70aa569db65f952cdfd4b1391acac4819d0afa46d0788ee756683b87fac579`.
-Le digest est celui du reçu du pilote J7. Le label OCI du dérivé pointe sur la
-base `simvia/code_aster@sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435`.
-Cette base a également servi au contrôle de développement de la translation.
-La référence publiée F36 atteste Code_Aster 18.1.0 et FPG5. Son dossier publié
-ne donne pas le digest du conteneur d'exécution. [Registre du pilote J7](campagne-multi-modeles-0.3.0.md#hex8-sri-j7) · [Dossier F36](../../examples/f36_tet10/README.md)
+Ce digest est celui du reçu du pilote J7 (SHA-256 du reçu
+`8574dd7b788ca3bb0033dd876d8b5ec536527f54a21a3cb840a5c502b0e9b94c`).
+Le label OCI du dérivé pointe sur la base
+`simvia/code_aster@sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435`,
+qui est le digest de l'exécution F36 (SHA-256 de son manifeste
+`c53334e38e4cab40623800a90156aae6fde8e43265556dc425f8eb91609fca01`).
+Les deux images exécutent le même préflight J23. Les commandes de calcul
+ci-dessous retiennent le dérivé J7. [Registre du pilote J7](campagne-multi-modeles-0.3.0.md#hex8-sri-j7) · [Dossier F36](../../examples/f36_tet10/README.md)
 
 ## Correspondance mécanique
 
@@ -126,3 +129,10 @@ QF. `manifest.json` consigne le SHA source, les SHA des deux historiques,
 du deck, du comparateur, des scripts et des fichiers générés, ainsi que
 l'identité des deux images. Conserver les traces natives et le fichier
 `native-origin.json` avec le résultat comparatif.
+
+Pour rejouer le préflight avec l'image F36, ajouter `--image "$image"`
+à la préparation avec le digest de la base Simvia, dans un répertoire
+distinct. Dans la commande Docker de préflight, ajouter
+`--entrypoint bash` avant `$image` et passer
+`-lc 'source /opt/activate.sh; run_aster --no-mpi /case/preflight.export'`
+après `$image`. La validation des CSV suit la même commande.
