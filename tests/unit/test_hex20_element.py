@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -153,6 +156,45 @@ def test_hex20_geometry_still_rejects_degenerate_and_inverted_elements() -> None
         Hex20Element.validate_geometry(degenerate)
     with pytest.raises(ValueError, match="Invalid HEX20 Jacobian determinant"):
         Hex20Element.validate_geometry(inverted)
+
+
+@pytest.mark.parametrize(
+    ("scale", "warp", "expected", "undefined_metric"),
+    [
+        ((1.0, 1.0, 0.0), False, "det(J) must be finite and > 0", "sampled_jacobian_ratio"),
+        ((-1.0, 1.0, 1.0), False, "determinant -1.250000e-01", "sampled_jacobian_ratio"),
+        ((1.0, 1.0, 1.0e-15), False, "observed minimum 1.000000e-15", None),
+        ((1.0e-108,) * 3, False, "determinant 0.000000e+00", "sampled_jacobian_ratio"),
+        ((1.0e-107,) * 3, False, "det(J) must be >= 2.22507385850720138e-308", None),
+        ((1.1e103,) * 3, True, "non-finite Gauss value(s), first inf", "sampled_jacobian_max"),
+    ],
+    ids=("collapsed", "inverted", "normalized", "underflow", "subnormal", "partial-overflow"),
+)
+def test_hex20_rejection_diagnostic_matches_api_and_cli(tmp_path, capsys, scale, warp, expected, undefined_metric):
+    from qf_solver import check_mesh, load_model
+    from solveur.cli.main import main
+
+    example = Path(__file__).resolve().parents[2] / "examples/hex20_g06_static.json"
+    raw = json.loads(example.read_bytes())
+    coords = unit_hex20()
+    if warp:
+        coords[:, 0] *= 1 + 0.25 * (2 * coords[:, 1] - 1)
+    raw["nodes"] = (coords * scale).tolist()
+    src = tmp_path / "model.json"
+    dst = tmp_path / "report.json"
+    src.write_text(json.dumps(raw), encoding="utf-8")
+
+    with np.errstate(over="ignore"):
+        report = check_mesh(load_model(src)).to_dict()
+        assert main(["check-mesh", "--input", str(src), "--json-report", str(dst)]) == 2
+
+    assert report["status"] == "FAIL"
+    diagnostic = next(message for message in report["errors"] if "HEX20 Jacobian determinant" in message)
+    assert expected in diagnostic and "m^3 in SI" in diagnostic
+    assert f"ERROR: {diagnostic}" in capsys.readouterr().out
+    assert json.loads(dst.read_bytes()) == report
+    if undefined_metric:
+        assert report["details"]["element_quality"][0][undefined_metric] is None
 
 
 def test_hex20_integration_validates_geometry_once(monkeypatch: pytest.MonkeyPatch) -> None:

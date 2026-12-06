@@ -10,7 +10,7 @@ F36 est une barre de 1 m suivant X, de section carrée 31,25 mm × 31,25 mm. Le 
 
 ![Écarts signés entre Code_Aster et QF Solver sur la flèche et l’énergie](data/common-load-differences.png)
 
-Les archives donnent **57 charges communes** strictement ordonnées, origine comprise. Chaque écart est calculé directement à la charge de la ligne, sans interpolation. L’axe de flèche représente UZ moyen sur les mêmes 49 nœuds de bout. Le CSV source donne aussi la moyenne surfacique P2, intégrée sur 18 TRI6.
+Le CSV contient **57 états à charge commune**. La première ligne de données (`increment=0`, `step=0`, `p=0`) est l’état initial nul. Les 56 lignes suivantes correspondent aux incréments acceptés par Code_Aster. La colonne `increment` numérote les états comparés alors que `step` désigne le pas de la grille QF. Les abscisses `p = step / 2512` sont strictement croissantes et non uniformes. La dernière ligne est `increment=56`, `step=3768`, `p=1,5`. Chaque écart est calculé directement entre les deux valeurs de la ligne, sans interpolation. L’axe de flèche représente UZ moyen sur les mêmes 49 nœuds de bout. Le CSV source donne aussi la moyenne surfacique P2, intégrée sur 18 TRI6.
 
 | Observable à p = 1,5 | QF Solver | Code_Aster | Code_Aster − QF Solver |
 | --- | ---: | ---: | ---: |
@@ -25,7 +25,7 @@ L’écart maximal terminal d’une composante de déplacement est de 2,0702 µm
 
 - **QF Solver** résout avec Hammer4, quatre points de permutations barycentriques de `(a,b,b,b)` où `a ≈ 0,5854101966`, `b ≈ 0,1381966011`, de poids 1/24 sur le tétraèdre de référence. La voie TET10 Total Lagrangien et la reprise compensée high/low sont expérimentales. Les états du chemin QF viennent de campagnes successives, avec provenance par capture ou rejeu. Le terminal high/low est conservé dans le checkpoint du pas 3768.
 - **Code_Aster 18.1.0** résout avec `RIGI=FPG5`, cinq points pour le TETRA10. Le barycentre a un poids de −2/15. Les quatre permutations de `(1/2,1/6,1/6,1/6)` ont un poids de 3/40. Le calcul part de l’état nul et converge aux 56 incréments enregistrés.
-- Les champs comparatifs et la courbe principale d’énergie évaluent les deux déplacements sur Hammer4. La courbe d’écarts montre aussi l’énergie Code_Aster sur FPG5 moins l’énergie QF sur Hammer4. Les contraintes (Pa), les déplacements (m), l’énergie (J) et `det(F)` (sans dimension) sont exprimés en SI. Ces écarts documentent un seul maillage et un seul trajet de charge expérimental.
+- Les champs volumiques comparés et la courbe principale d’énergie sont calculés aux mêmes points Hammer4 à partir des deux champs de déplacement. La courbe d’écarts montre aussi l’énergie Code_Aster sur FPG5 moins l’énergie QF sur Hammer4. Les contraintes (Pa), les déplacements (m), l’énergie (J) et `det(F)` (sans dimension) sont exprimés en SI. Ces écarts documentent un seul maillage et un seul trajet de charge expérimental.
 
 ## Données et régénération
 
@@ -45,7 +45,7 @@ Le SHA-256 du checkpoint QF terminal d’origine est `31b6c7d2e949df91813b7292da
 
 ## Exemple de reprise high/low
 
-Le segment HL05 reprend l’état accepté 1507, avec l’état 1472 pour le prédicteur sécant, et calcule un seul incrément jusqu’à 1630. Le [modèle de reprise](resume/model.json) contient des références portables. Les deux modèles d’origine et leurs deux checkpoints sont dans [l’archive d’entrées](resume/accepted-inputs.zip). Les modèles historiques conservent leurs métadonnées et leurs empreintes. Leurs anciens chemins internes n’interviennent pas lors de la restauration de ces états.
+L’exemple HL05 restaure l’état accepté 1507 et l’état précédent 1472. La vérification locale hors FEM va jusqu’à la construction du prédicteur sécant du pas 1630. Le [modèle de reprise](resume/model.json) contient des références portables. Les deux modèles d’origine et leurs deux checkpoints sont dans [l’archive d’entrées](resume/accepted-inputs.zip). Les modèles historiques conservent leurs métadonnées et leurs empreintes. Leurs anciens chemins internes n’interviennent pas lors de la restauration de ces états.
 
 Depuis un checkout installé avec `python -m pip install -e .`, contrôler l’identité des entrées, les appuis et la construction du prédicteur sans résoudre :
 
@@ -53,10 +53,10 @@ Depuis un checkout installé avec `python -m pip install -e .`, contrôler l’i
 python examples/f36_tet10/resume.py
 ```
 
-La commande doit afficher les pas 1472 et 1507, la cible 1630 et un rapport de prédiction voisin de 3,51428571429. Pour exécuter le segment utilisateur, utiliser un nouveau dossier de sortie :
+La commande affiche les pas 1472 et 1507, la cible 1630 et un rapport de prédiction voisin de 3,51428571429. L’option `--run` lance la résolution FEM de cet incrément. Les résultats décrits ci-dessous proviennent de la capture archivée. La commande de résolution requiert un nouveau dossier de sortie.
 
 ```sh
 python examples/f36_tet10/resume.py --run results/f36-hl05
 ```
 
-La capture HL05 archivée donne un segment convergé à `p = 0,6488853503184714`, quatre corrections, 10 584 mots bas non nuls, UZ moyen = 0,206858127338 m et une énergie de 10,9492767743 J. Le résidu libre restauré vaut 6,81e−11 avec les deux mots et 1,36e−9 avec le mot haut seul, pour une tolérance Newton de 1e−9. Le garde direct a accepté les quatre corrections. Le contrôleur complémentaire exact est configuré, avec recours conditionnel à `psutil` s’il doit être déclenché. La reprise produit un JSON et un checkpoint retenu au pas 1630. Le script contrôle le segment, la convergence, la présence du checkpoint et du mot bas, le déterminant positif, le résidu et les deux bornes du témoin Code_Aster (2 µm sur la flèche, 3e−5 relatif sur l’énergie Hammer4).
+La capture HL05 archivée donne un segment convergé à `p = 0,6488853503184714`, quatre corrections, 10 584 mots bas non nuls, UZ moyen = 0,206858127338 m et une énergie de 10,9492767743 J. Le résidu libre restauré vaut 6,81e−11 avec les deux mots et 1,36e−9 avec le mot haut seul, pour une tolérance Newton de 1e−9. Le garde direct a accepté les quatre corrections. Le contrôleur complémentaire exact est configuré, avec recours conditionnel à `psutil` s’il doit être déclenché. Lors d’une résolution, l’exemple écrit un JSON et un checkpoint retenu au pas 1630. Le script contrôle le segment, la convergence, la présence du checkpoint et du mot bas, le déterminant positif, le résidu et les deux bornes du témoin Code_Aster (2 µm sur la flèche, 3e−5 relatif sur l’énergie Hammer4).

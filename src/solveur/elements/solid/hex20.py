@@ -153,11 +153,18 @@ class Hex20Element:
         ):
             minimum = float(np.min(determinants))
             scaled_minimum = float(np.min(scaled_determinants))
+            nonfinite_details = []
+            for name, values in (("det(J)", determinants), ("det(J / ||J||_2)", scaled_determinants)):
+                nonfinite = [value for value in values if not np.isfinite(value)]
+                if nonfinite:
+                    nonfinite_details.append(
+                        f" {name} has {len(nonfinite)} non-finite Gauss value(s), first {nonfinite[0]:.6e}."
+                    )
             raise ValueError(
                 f"Invalid HEX20 Jacobian determinant {minimum:.6e}. "
                 "At Gauss points, det(J) must be finite and > 0 (model length cubed, m^3 in SI), "
                 f"and det(J / ||J||_2) must be finite and > {scaled_limit:.0e} "
-                f"(dimensionless, observed minimum {scaled_minimum:.6e})."
+                f"(dimensionless, observed minimum {scaled_minimum:.6e})." + "".join(nonfinite_details)
             )
         # Subnormal determinants have fixed absolute spacing, so their relative
         # error can dominate the integration weight even when the sign is positive.

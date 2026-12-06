@@ -18,8 +18,15 @@ ASTER = "#b45d16"
 def load_plots(out):
     data = np.genfromtxt(DATA / "common-loads.csv", delimiter=",", names=True, dtype=None, encoding="utf-8")
     p = data["p"]
-    if len(p) != 57 or p[0] != 0.0 or p[-1] != 1.5 or np.any(np.diff(p) <= 0):
-        raise ValueError("Unexpected common load grid")
+    steps = data["step"]
+    if (
+        not np.array_equal(data["increment"], np.arange(57))
+        or steps[0] != 0
+        or steps[-1] != 3768
+        or np.any(np.diff(steps) <= 0)
+        or not np.array_equal(p, steps / 2512)
+    ):
+        raise ValueError("Expected the initial state and 56 increments on the archived F36 load grid")
 
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 4), layout="constrained")
     fig.suptitle("F36 TET10 • mêmes charges archivées", weight="bold")

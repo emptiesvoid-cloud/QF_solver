@@ -45,7 +45,10 @@ def quality_details(
             f"Element {index}: high HEX20 Jacobian variation; sampled ratio "
             f"{metrics['sampled_jacobian_ratio']:.3e}."
         )
-    return {"index": index, "type": element_type, **metrics}, warnings
+    # Keep rejection reports serializable when a quality metric is undefined.
+    # Preserve the measured non-finite value in the geometry error message.
+    reported_metrics = {key: value if np.isfinite(value) else None for key, value in metrics.items()}
+    return {"index": index, "type": element_type, **reported_metrics}, warnings
 
 
 def geometry_error(index: int, element_type: str, coords: np.ndarray) -> str | None:
