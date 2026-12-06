@@ -5,6 +5,7 @@ from scipy.sparse import eye
 
 from solveur.core.solvers import hex20_refinement as refinement
 from solveur.core.solvers.linear import LinearSolveInfo
+from solveur.core.model import NodalLoad
 from solveur.loads import Quad8NodalTraction
 
 
@@ -63,6 +64,8 @@ def test_scope_keeps_other_stiffness_terms_and_backends_on_existing_path():
         elements=[SimpleNamespace(type="HEX20", material="m")],
         materials={"m": {"type": "isotropic_3d"}},
         distributed_loads=[Quad8NodalTraction(0, 0, ((0.0, 0.0, 1.0),) * 8)],
+        loads=[],
+        concentrated_masses=[],
         contacts=[],
         springs=[],
         linear_constraints=lambda: [],
@@ -76,5 +79,21 @@ def test_scope_keeps_other_stiffness_terms_and_backends_on_existing_path():
         ("linear_constraints", lambda: [object()]),
         ("distributed_loads", []),
         ("elements", [SimpleNamespace(type="TET10", material="m")]),
+    ):
+        assert not refinement.supports_refinement(SimpleNamespace(**(vars(model) | {name: value})), info)
+
+    model.distributed_loads = []
+    model.loads = [NodalLoad(0, "UX", 1.0)]
+    assert refinement.supports_refinement(model, info)
+    assert refinement.supports_refinement(model, LinearSolveInfo("spsolve", 1, 0.0, True))
+    for name, value in (
+        ("loads", [NodalLoad(0, "UX", 0.0)]),
+        ("distributed_loads", [object()]),
+        ("concentrated_masses", [object()]),
+        ("contacts", [object()]),
+        ("springs", [object()]),
+        ("linear_constraints", lambda: [object()]),
+        ("elements", [*model.elements, SimpleNamespace(type="TET10", material="m")]),
+        ("materials", {"m": {"type": "orthotropic_3d"}}),
     ):
         assert not refinement.supports_refinement(SimpleNamespace(**(vars(model) | {name: value})), info)

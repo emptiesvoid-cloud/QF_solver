@@ -17,7 +17,14 @@ def supports_refinement(model, info):
     return (
         info.method in {"direct", "spsolve"}
         and info.backend == "scipy"
-        and any(isinstance(load, Quad8NodalTraction) for load in model.distributed_loads)
+        and (
+            any(isinstance(load, Quad8NodalTraction) for load in model.distributed_loads)
+            or (
+                not model.distributed_loads
+                and not model.concentrated_masses
+                and any(load.value != 0.0 for load in model.loads)
+            )
+        )
         and not (model.contacts or model.springs or model.linear_constraints())
         and all(
             el.type == "HEX20" and model.materials[el.material]["type"].lower() == "isotropic_3d"
