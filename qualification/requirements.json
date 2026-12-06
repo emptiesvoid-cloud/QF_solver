@@ -9,6 +9,10 @@
     "path": "qualification/evidence/release_vv_artifacts_2026-08-14-r14/artifact_aliases.json"
   },
   "scopes": {
+    "hex20-regular-l2": {
+      "status": "candidate",
+      "requirements": ["REQ-SOL-HEX20-L2", "REQ-CMP-HEX20-L2", "REQ-EVD-HEX20-L2"]
+    },
     "tet4-linear-static": {
       "status": "qualified",
       "requirements": [
@@ -644,6 +648,35 @@
     }
   },
   "requirements": [
+    {
+      "id": "REQ-SOL-HEX20-L2",
+      "title": "Equilibrium of the frozen regular L2 HEX20 witness",
+      "design": ["qualification/hex20_regular_l2/scope.json"],
+      "code": ["src/solveur/core/solvers/hex20_refinement.py", "src/solveur/core/solvers/static.py"],
+      "functions": ["hex20_refinement.refine", "LinearStaticSolver.solve"],
+      "tests": ["qualification/hex20_regular_l2/verify_archived.py"],
+      "artifacts": ["qualification/hex20_regular_l2/scope.json"],
+      "independent_references": ["Manufactured 3D pure bending solution and independent virtual work, bound in scope.json"]
+    },
+    {
+      "id": "REQ-CMP-HEX20-L2",
+      "title": "Twelve frozen independent mechanical comparators for regular L2",
+      "design": ["qualification/hex20_regular_l2/criteria.json"],
+      "code": ["qualification/hex20_regular_l2/verify_archived.py"],
+      "functions": ["verify_archived.assess_capture"],
+      "tests": ["qualification/hex20_regular_l2/verify_archived.py"],
+      "artifacts": ["qualification/hex20_regular_l2/scope.json"],
+      "independent_references": ["Analytic displacement, energy, Cauchy stresses and support tractions, bound in scope.json"]
+    },
+    {
+      "id": "REQ-EVD-HEX20-L2",
+      "title": "Exact input binding and public qualification policy for regular L2",
+      "design": ["qualification/hex20_regular_l2/scope.json"],
+      "code": ["src/solveur/verification/traceability.py", "src/solveur/core/qualification.py"],
+      "functions": ["scope_for_model", "qualification_readiness", "qualification_summary"],
+      "tests": ["qualification/hex20_regular_l2/verify_archived.py"],
+      "artifacts": ["qualification/hex20_regular_l2/scope.json"]
+    },
     {
       "id": "REQ-IO-001",
       "title": "JSON v1 strict, versionne et documente",

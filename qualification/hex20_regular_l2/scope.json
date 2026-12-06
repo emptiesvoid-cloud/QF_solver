@@ -1,0 +1,50 @@
+{
+  "schema": "qf-hex20-regular-l2-scope-v1",
+  "scope": "hex20-regular-l2",
+  "status": "candidate",
+  "case": "regular-l2",
+  "definition": "The exact frozen SI manufactured 3D pure bending witness with 128 regular isotropic HEX20 elements and nodal forces only.",
+  "identity": {
+    "model_sha256": "97b589bd793697c5d6513cf390bb250459f66b0d4fa3f5fc8491ba436ba3eb78",
+    "normalized_model_sha256_without_verification_profile": "c3a8b0ee8a20db6e7ac1f05692fdb79047315189706f03729cc05ac800b35301",
+    "fixed_dofs": 68,
+    "free_dofs": 2287,
+    "nodes": 785,
+    "elements": 128,
+    "analysis": "linear_static",
+    "linear_method": "direct",
+    "selected_backend": "scipy"
+  },
+  "source": {
+    "review_base_commit": "1007d0bed6a1e9d43023de874deea90d378614b7",
+    "engineering_wheel_sha256": "a482562cb7aa9bf2581f2c9ca9912db84943d4f4a7751e4e97b41d06c20692e9",
+    "physical_registration_commit": "8742c0447fc35441eb15e3a5d0a4aaead214f9e9",
+    "physical_execution_manifest_sha256": "ee50d1720b0bdbf2509259be08122ed416ce08643a9612a8f596147a3e13d7d9",
+    "physical_capture_manifest_sha256": "40da975185224fb23c6c0156301f95080186b84d21c9704c33ed4e130753f358",
+    "historical_failure_manifest_sha256": "48a8d0a61c2f6040c8f9ac9226e5308a3b049475e11caf2695afb6648c7a1fc3",
+    "engineering_replay_manifest_sha256": "b90af21fb611c1dc28437e5a66cb1ce3359061bfb24b87ac5d49f4ef839948eb"
+  },
+  "archive": {
+    "historical_verdict": "FAIL",
+    "confirmed_solver": "PASS",
+    "confirmed_public_verdict": "WARNING",
+    "confirmed_audit": {"PASS": 28687, "WARNING": 0, "FAIL": 0},
+    "archive_state": "COMPLETE",
+    "criteria_passed": 12
+  },
+  "reference": {
+    "description": "Manufactured 3D elasticity solution and independent work/reaction/stress comparison",
+    "displacement_tip_m": 0.000072,
+    "internal_energy_J": 0.096768,
+    "support_moment_z_Nm": -1612.8,
+    "files": {
+      "criteria.json": "23a130311e3ed2102843a293485a0959316320051a889452889dddcec76c0b97",
+      "reference.py": "c5e5494bb209bca83e333cc151aaf081879b884fbe9d01228fb3ccc9ac08ac75",
+      "compare.py": "3aaae76d315170aa5eac57cc13902c583447212424cb05caa54bc88ce96f757a",
+      "prepare.py": "a3bfd0fa287ccc1faecce36b2358ccf8ea8084c91179c5e35f96f476990246ff",
+      "references.json": "203a94acd5270fd26d8d56a5ed4d73f87af60af4e2add38016c900bf28381291",
+      "geometry.json": "cf77b734c7a249243ea5a408117bf3ef570c2b65682d3414e9370bb94757652e"
+    }
+  },
+  "exclusions": ["Other mesh levels or shapes", "Distributed loading including QUAD8", "Other analyses, materials, supports or solver settings"]
+}

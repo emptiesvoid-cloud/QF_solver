@@ -128,6 +128,11 @@ qualification = [
   "qualification/technical_content_coverage.json"
 ]
 "qualification/0_2_7" = ["qualification/0_2_7/capability_registry_v2.json"]
+"qualification/hex20_regular_l2" = [
+  "qualification/hex20_regular_l2/scope.json",
+  "qualification/hex20_regular_l2/criteria.json",
+  "qualification/hex20_regular_l2/verify_archived.py"
+]
 "qualification/0_2_8" = [
   "qualification/0_2_8/consolidated_registry.json",
   "qualification/0_2_8/wp10_hex8_sri_owner_gate_final.json",
