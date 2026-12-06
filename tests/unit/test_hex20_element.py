@@ -135,8 +135,12 @@ def test_hex20_rejects_extremely_distorted_positive_geometry() -> None:
     distorted = unit_hex20()
     distorted[:, 2] *= 1.0e-15
 
-    with pytest.raises(ValueError, match="Invalid HEX20 Jacobian determinant"):
+    with pytest.raises(ValueError, match="Invalid HEX20 Jacobian determinant") as caught:
         Hex20Element.validate_geometry(distorted)
+    message = str(caught.value)
+    assert "1.250000e-16" in message and "m^3 in SI" in message
+    assert "det(J / ||J||_2) must be finite and > 1e-14" in message
+    assert "dimensionless, observed minimum 1.000000e-15" in message
 
 
 def test_hex20_geometry_still_rejects_degenerate_and_inverted_elements() -> None:

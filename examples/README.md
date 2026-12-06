@@ -43,6 +43,11 @@ additional controlled cases. The [elements map](https://emptiesvoid-cloud.github
 [technical limitations](https://emptiesvoid-cloud.github.io/QF_solver/etat/limites/)
 explain how to select and interpret a route.
 
+## Technical examples for 0.3.0
+
+- [Regular HEX20 pure bending](hex20_regular_l2/README.md) includes the frozen regular-l2 input, the manufactured reference, and the L1–L3 archive comparison.
+- [F36 TET10 bending](f36_tet10/README.md) includes the QF Solver and Code_Aster archive comparison and the experimental high/low restart example.
+
 ## Inspect a result
 
 The public Python workflow uses the `qf_solver` namespace:

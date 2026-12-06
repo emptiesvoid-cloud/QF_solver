@@ -81,3 +81,10 @@ research/j24/tet10_torsion/results/preflight-003/torsion_tet10_h2.setup.json tex
 research/j24/tet10_torsion/results/preflight-003/torsion_tet10_h3.setup.json text eol=crlf
 research/j24/tet10_torsion/results/preflight-003/torsion_tet10_h4.setup.json text eol=crlf
 research/j23/transient_flexure_reference/data/j13_tet10_8x4x4_qf_equilibrium.json text eol=lf
+# Preserve byte-identical inputs and source tables for the 0.3.0 examples.
+examples/hex20_regular_l2/regular-l2.json -text
+examples/hex20_regular_l2/reference.py -text
+examples/hex20_regular_l2/data/*-assessment.json -text whitespace=cr-at-eol
+examples/f36_tet10/data/common-loads.csv -text whitespace=cr-at-eol
+examples/f36_tet10/data/terminal-summary.json -text whitespace=cr-at-eol
+examples/f36_tet10/resume/accepted-inputs.zip binary

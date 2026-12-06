@@ -144,20 +144,29 @@ class Hex20Element:
             scaled_determinant = relative_determinant(jacobian)
             determinants.append(determinant)
             scaled_determinants.append(scaled_determinant)
+        scaled_limit = 1.0e-14
         if (
             not np.all(np.isfinite(determinants))
             or np.any(np.asarray(determinants) <= 0.0)
             or not np.all(np.isfinite(scaled_determinants))
-            or np.any(np.asarray(scaled_determinants) <= 1.0e-14)
+            or np.any(np.asarray(scaled_determinants) <= scaled_limit)
         ):
             minimum = float(np.min(determinants))
-            raise ValueError(f"Invalid HEX20 Jacobian determinant {minimum:.6e}.")
+            scaled_minimum = float(np.min(scaled_determinants))
+            raise ValueError(
+                f"Invalid HEX20 Jacobian determinant {minimum:.6e}. "
+                "At Gauss points, det(J) must be finite and > 0 (model length cubed, m^3 in SI), "
+                f"and det(J / ||J||_2) must be finite and > {scaled_limit:.0e} "
+                f"(dimensionless, observed minimum {scaled_minimum:.6e})."
+            )
         # Subnormal determinants have fixed absolute spacing, so their relative
         # error can dominate the integration weight even when the sign is positive.
-        if np.any(np.asarray(determinants) < np.finfo(float).tiny):
+        raw_limit = np.finfo(float).tiny
+        if np.any(np.asarray(determinants) < raw_limit):
             minimum = float(np.min(determinants))
             raise ValueError(
-                f"HEX20 Jacobian determinant {minimum:.6e} is subnormal and not representable with reliable precision."
+                f"HEX20 Jacobian determinant {minimum:.6e} is subnormal and not representable with reliable precision. "
+                f"Minimum det(J) must be >= {raw_limit:.17e} (model length cubed, m^3 in SI)."
             )
 
     @classmethod
