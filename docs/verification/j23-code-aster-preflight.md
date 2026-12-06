@@ -66,7 +66,8 @@ les frames. Le validateur exige une ligne par sonde et un vecteur fini pour
 chaque appui à chaque temps, valide les deux grilles à `1e-12 s` et appelle le
 comparateur J23 figé. Une éventuelle frame initiale à zéro reste dans la
 capture native et est exclue des écarts. Le JSON garde les métriques
-descriptives, l'identité Code_Aster et l'origine du jeu de données. Le
+descriptives, les 100 torseurs aux temps natifs, l'identité Code_Aster et
+l'origine du jeu de données. Le
 préflight écrit `PRESCRIBED_SYNTHETIC_FIELDS`, le futur transitoire
 `DYNA_VIBRA`.
 
@@ -106,7 +107,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Rejeu synthétique en échec' }
 
 ~~~powershell
 python -c 'from pathlib import Path; import sys; from research.j23.code_aster.validate import verify_bundle; verify_bundle(Path(sys.argv[1]))' "$case"
-if ($LASTEXITCODE -ne 0) { throw 'Le manifeste d’entrée ne concorde pas' }
+if ($LASTEXITCODE -ne 0) { throw 'SHA-256 du paquet incorrect' }
 $run = (New-Item -ItemType Directory 'tmp/j23-aster-transient' -ErrorAction Stop).FullName
 docker run --rm --pull=never --network none --cpus 1 --memory 4g --mount "type=bind,source=$case,target=/case,readonly" --mount "type=bind,source=$run,target=/results" --env OMP_NUM_THREADS=1 --env OPENBLAS_NUM_THREADS=1 $image --no-mpi /case/transient.export
 if ($LASTEXITCODE -ne 0) { throw 'Transitoire Code_Aster en échec' }

@@ -110,6 +110,10 @@ def validate(case: Path, native: Path, result: Path) -> dict:
     metrics["abaqus_j23"] = "NOT_RUN"
     metrics["sample_origin"] = origin["sample_origin"]
     metrics["support_reactions"]["time_alignment"] = "paired native Code_Aster frames at each archived QF reaction checkpoint"
+    metrics["support_reactions"]["history"] = {
+        "columns": ["time_s", *j23.FORCE_COLUMNS, *j23.MOMENT_COLUMNS],
+        "samples": np.column_stack((rf_times[7::8], wrenches[7::8])).tolist(),
+    }
     with result.open("x", encoding="utf-8") as stream:
         json.dump(metrics, stream, indent=2, allow_nan=False)
         stream.write("\n")
