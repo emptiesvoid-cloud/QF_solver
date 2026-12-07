@@ -6,6 +6,7 @@ from solveur.core.analyses.settings import AnalysisSettings
 from solveur.core.analyses.dynamic import NewmarkDynamicSolver
 from solveur.core.analyses.harmonic import HarmonicResponseSolver
 from solveur.core.analyses.modal import ModalAnalysisSolver
+from solveur.core.analyses.mitc4_modal_exact import OPTION as MITC4_MODAL_EXACT_OPTION
 from solveur.core.model import FiniteElementModel
 from solveur.core.errors import InputValidationError
 from solveur.elements.discrete import RotatingDisk
@@ -81,6 +82,8 @@ class AnalysisRouter:
             raise InputValidationError("experimental_exact_mitc3_guard must be a boolean.")
         if exact_mitc3 and (model.analysis.type, model.analysis.method) != ("harmonic_response", "direct_frequency"):
             raise InputValidationError("experimental_exact_mitc3_guard requires harmonic_response/direct_frequency.")
+        if model.analysis.type != "modal" and MITC4_MODAL_EXACT_OPTION in model.analysis.parameters:
+            raise InputValidationError(f"{MITC4_MODAL_EXACT_OPTION} requires modal/eigh.")
         from solveur.experimental.tet10_update import OPTION
         if OPTION in model.analysis.parameters and model.analysis.type != "geometric_nonlinear_static":
             raise InputValidationError(f"{OPTION} requires geometric nonlinear statics.")
