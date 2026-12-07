@@ -2,19 +2,33 @@
   "case": "MITC3-FRF-030-24x6",
   "evidence_case": "MITC3-FRF-030-EXACT-R2",
   "lot": "9b3a9e34e1c9",
-  "review_status": "OWNER_DECISION_PENDING",
-  "owner_decision": null,
-  "recommendation": "Accept the archived four-point mean global tip UZ comparison on the frozen experimental route.",
+  "review_status": "OWNER_DECISION_RECORDED",
+  "owner_decision": "ACCEPT_ARCHIVED_WITNESS",
+  "decision_date": "2026-12-07",
+  "decision_source": "Owner's explicit acceptance in the mission to record the MITC3-FRF-030-24x6 decision",
   "applies_to": "archived_witness_only",
   "product_promotion_applied": false,
+  "public_route_status": "EXPERIMENTAL_ROUTE",
   "product_base": "aa5678f23d969465d2b89956a462fb8041a1f5b0",
   "scientific_head": "0c894169ed036e8f9e4653d2c72b258768e9fbc6",
   "manifest_sha256": "e6a064903fb73761cd07deb083865a5b0968484eb4c8ceb1b8ba05d72a697ac5",
   "model_sha256": "9e068369f5f744562ffcdf89ce72089f2e7c197ca7fd35cdb6192fc6d0a665a7",
+  "method": "direct_frequency",
   "activation": "experimental_exact_mitc3_guard=True",
   "internal_limit": 1e-7,
   "frequency_Hz": [0.8225, 2.0563, 4.1126, 6.1689],
+  "observable": "signed complex mean global UZ at QF nodes 168 through 174",
+  "reference": "Code_Aster 18.1.0 DKT/TRIA3",
   "comparison_limit": 0.01,
   "normalized_complex_rms": 0.0009423943145594353,
-  "archived_mechanical_verdict": "PASS"
+  "archived_mechanical_verdict": "PASS",
+  "exact_residual_evidence": {
+    "recalculable_from_r1_capture_Hz": 0.8225,
+    "r1_capture_sha256": "2034f523bfde992babb0737723dd495094f1f8c61da2aeafb47ce297296074ac",
+    "sealed_r2_logs_only_Hz": [2.0563, 4.1126, 6.1689]
+  },
+  "historical_outcomes": {
+    "f0adf0cb1c85": "TECHNICAL_STOP",
+    "c2e4e71b388c": "TECHNICAL_STOP"
+  }
 }

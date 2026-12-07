@@ -1,8 +1,8 @@
-# Décision proposée pour MITC3-FRF-030-24x6
+# Décision Owner pour MITC3-FRF-030-24x6
 
-**Décision Owner en attente.** Enregistrer comme témoin comparatif qualifié dans son périmètre le déplacement moyen signé en pointe de la console isotrope plane 24 × 6, aux quatre fréquences du lot R2, avec le garde exact du banc scientifique `0c894169ed036e8f9e4653d2c72b258768e9fbc6`. L’objet de la décision est l’exécution archivée. La qualification de la route CLI ou API par défaut demanderait un candidat produit qui reproduise les décisions du banc.
+Le 7 décembre 2026, l’Owner a accepté le témoin comparatif archivé dans son périmètre gelé. La décision porte sur le déplacement complexe moyen signé en pointe de la console isotrope plane 24 × 6, aux quatre fréquences du lot R2, avec le garde exact du banc scientifique `0c894169ed036e8f9e4653d2c72b258768e9fbc6`. Elle est consignée dans le [registre du témoin](owner-review.json).
 
-## Contrat soumis à l’Owner
+## Périmètre accepté
 
 | Paramètre | Valeur |
 |---|---|
@@ -38,17 +38,18 @@ La capture R1 du premier point contient A, b et x. Son rejeu algébrique retrouv
 | Diff scientifique R2 → produit | Cinq fichiers diffèrent sous `src`. Le noyau MITC3, l’assemblage, la masse, la réduction des DDL, le routeur et le post-traitement sont identiques par blob Git. Les différences déterminantes sont dans `harmonic.py`, `linear.py` et l’absence de `exact_residual.py`. Le changement de descripteur touche les matériaux orthotropes. L’autre différence concerne le comparateur de la campagne historique, hors du chemin R2. |
 | Refus hors portée | Le rattachement exige le SHA du banc, le mode de garde et les octets exacts du modèle. Tests négatifs sur la géométrie, la connectivité, la famille, le matériau, l’épaisseur, l’appui, la force, l’amortissement, la grille et la méthode. Sur le solveur expérimental, des sondes arrêtées avant assemblage confirment le refus de MITC4, de l’alias `harmonic_direct` et d’une modification de chacun des deux seuils. Son constructeur filtre type d’élément, méthode et seuils. La restriction au maillage et au matériau précis relève du banc gelé et du rattachement documentaire. |
 
-**Recommandation.** Approuver le témoin R2 à partir de l’archive existante. Sa référence indépendante et son critère préétabli répondent à la question mécanique posée. La branche locale ajoute la preuve et sa relecture à 0.3.0. Pour transférer l’admission à une route produit, il faudrait y intégrer l’activation bornée du garde et vérifier l’identité du chemin effectivement appelé. La maturité générale du garde reste expérimentale. Le mandat de calcul consigné au reçu R2 autorisait l’exécution. La présente décision de portée appartient à l’Owner.
+L’acceptation s’appuie sur l’archive R2 et son critère préétabli. Sur la base produit contrôlée, le préflight de la route publique rapporte `EXPERIMENTAL_ROUTE`. Le garde exact du banc conserve son statut expérimental hors du périmètre du témoin. Le mandat de calcul figure dans le reçu R2 et la décision sur le témoin dans son registre.
 
 ## Pièces et rejeu
 
 Le ZIP de 37 fichiers, le reçu du lot `9b3a9e34e1c9` et le ledger 1/1 sont joints octet pour octet. Le manifeste exact_guard est dans `native/manifest.json`. Le reçu lie le SHA scientifique, le contrôleur `a4895eff3f9ea26ced0542cba6097e4aa30ade3c`, le child, le nodeid, l’inventaire et le préflight `pf-358eb67b85c9`. Le rejeu vérifie chaque taille et SHA-256. Les deux lots historiques `f0adf0cb1c85` et `c2e4e71b388c` conservent le verdict TECHNICAL_STOP. Leurs ledgers correspondent aux empreintes du manifeste. Les deux ZIP historiques ont été relus par SHA-256 (respectivement `bf03d82c372475dca380042cefc4adbd033db5f261dccaa97ce75c74a6a897b8` et `94f4e6d7b1e92026df2c2a57a7edc9dfe963443e0369db7b9d6ec47961600ffe`).
 
-Depuis la racine du candidat, la bibliothèque standard Python suffit pour le rejeu de l’archive et des refus de rattachement.
+Depuis la racine du checkout, la bibliothèque standard Python suffit pour le rejeu de l’archive, le contrôle du registre et les refus de rattachement.
 
 ~~~powershell
 python -B research/mitc3_frf_030_owner/replay.py
 python -B research/mitc3_frf_030_owner/test_scope.py -v
+python -B research/mitc3_frf_030_owner/check_decision.py
 ~~~
 
 Pour contrôler également les worktrees d’origine, les sources et les coefficients R1 sur le poste du lot, utiliser l’environnement scientifique enregistré.
