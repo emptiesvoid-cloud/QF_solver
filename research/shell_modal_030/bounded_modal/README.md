@@ -47,3 +47,25 @@ $receipt = 'C:/qf_shell030_evidence/MITC4-MODAL-030-16x4-closure/validation-rece
 & $python -B wheel_replay.py --arm api --archive $zip --receipt $receipt --output api-wheel.json
 & $python -B wheel_replay.py --arm cli --archive $zip --receipt $receipt --output cli-wheel.json
 ```
+
+## Décision Owner R2
+
+Le lot `dev-b2bd6ea59a09` a confirmé le parcours CLI sur la wheel installée.
+Le registre `src/solveur/compatibility/mitc4_modal_030_owner_promotion.json`
+lie `QUALIFIED_BOUNDED` au seul modèle gelé avec ses quatre modes `eigh`,
+une itération de raffinement et le garde exact activé à `1e-8`.
+Les autres modèles continuent à recevoir leur statut de compatibilité habituel.
+
+Depuis un dossier hors checkout, avec la wheel reconstruite installée dans
+un environnement Python 3.13.1 (NumPy 2.2.6, SciPy 1.15.2) et les pièces
+scellées à leurs chemins gelés, lancer le contrôle hors FEM :
+
+~~~powershell
+$python = 'C:/qf_shell030_modal_owner_evidence/venv/Scripts/python.exe'
+& $python -B C:/qf_shell030_modal_owner/research/shell_modal_030/bounded_modal/verify_owner_promotion.py `
+  --evidence C:/qf_shell030_wheel_evidence `
+  --controller C:/qf_shell030_wheel_ctl/scripts/development_autonomous_mitc4_wheel.py `
+  --original C:/qf_shell030_bound_evidence/wheels/qf_solver-0.3.0-py3-none-any.whl `
+  --wheel C:/qf_shell030_modal_owner_evidence/wheels/qf_solver-0.3.0-py3-none-any.whl `
+  --output MITC4-MODAL-030-16x4-qualification-verification.json
+~~~

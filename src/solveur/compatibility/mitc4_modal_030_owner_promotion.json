@@ -1,0 +1,47 @@
+{
+  "scope_id": "MITC4-MODAL-030-16x4-REFINE1",
+  "status": "QUALIFIED_BOUNDED",
+  "owner_decision": "ACCEPT_INSTALLED_PUBLIC_WITNESS",
+  "decision_date": "2026-12-07",
+  "decision_source": "Owner's explicit approval to record the bounded MITC4 modal 16x4 qualification for lot dev-b2bd6ea59a09",
+  "loaded_model_sha256": "c50e924d8b7a4fae670d49634438240481adb25d0c489c54630c12b6a3d38190",
+  "input_json_sha256": "bc9f29c1a25fcbf7d72aee9442536bd86da907c5df918003b4385861930d6e2e",
+  "model": "Frozen isotropic planar 1 m x 0.2 m MITC4 cantilever, clamped at x=0, 85 nodes and 64 elements, 400 reduced coordinates",
+  "analysis": "modal",
+  "method": "eigh",
+  "modes": 4,
+  "modal_eigenpair_refinement_iterations": 1,
+  "experimental_exact_mitc4_modal_guard": true,
+  "exact_guard_tolerance": 1e-8,
+  "modal_residual_failure_tolerance": 0.000001,
+  "reduced_operator_digests": {
+    "reduced_stiffness": "c806e1020234cbb83e44ddebd59f20bce7d87b1353cd80b67f0768ab90724dab",
+    "reduced_mass": "b315b195bfbd699366ca3a2823226aa2b08594b29fce8baef9a79e96e24bd266"
+  },
+  "public_execution": {
+    "case": "MITC4-MODAL-030-16x4-WHEEL-EXACT-R2",
+    "lot": "dev-b2bd6ea59a09",
+    "candidate": "6b11f571e7c4d68de81db844c00321589ee2ddd5",
+    "wheel_sha256": "b9dabfcb1d9cd1488e0ed6711388d97a331b0f7b57159079431b9d1be6755f85",
+    "manifest_sha256": "6363c07401a61e1c21c9ef9d1ace4d5369ffa12de8bd39b53959c33fc5a05d16",
+    "archive_sha256": "9d2de4493278682147c59b4f8172a36f67701aeb547648db756b48ef505806a2",
+    "receipt_sha256": "cbf17d636d08a0e057becc80da9b84652fb94bff87e352c854774c02ae5d134b",
+    "preflight_id": "pf-8e296e9fff85",
+    "preflight_receipt_sha256": "0cbba32b0838fa694ec9434fe7b6fd117d0631c0fcd075341e2e720beceed7c2",
+    "ledger_sha256": "f3a7029839ba9130c516b903227b403e15a9ffc4e442b5407b3614e51292b712",
+    "offline_validation_receipt_sha256": "fb7938b3fc3bd473b5f28efed388725f53e0bd90b467d6bfdaab626cfadd3bef",
+    "native_result_sha256": "6945ebc8ab2b34b4ec413964801c3f4c6f1cfbbe0b76e5bf9166d23c37688caa",
+    "coverage": 4,
+    "public_result": "PASS",
+    "exact_guard_result": "PASS_CERTIFIED",
+    "mechanical_verdict": "PASS"
+  },
+  "historical_outcome": {
+    "lot": "dev-8ecf834742f7",
+    "status": "TECHNICAL_STOP",
+    "archive_sha256": "c0c74e7e312377ec7ad4953bf59371bfad822681aad2ceaeb0f036fad3602027",
+    "receipt_sha256": "b11f814e8b61cbddf5157a7dbfba66348b8bb4fbbf21f38f7d64adce08d30280",
+    "ledger_sha256": "9c50b67b343dcb2a678d3d842966a822d945c34756c0c4653e4bc9f14600dd0f",
+    "attempts": 1
+  }
+}
