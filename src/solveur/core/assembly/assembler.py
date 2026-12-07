@@ -12,6 +12,10 @@ from solveur.core.dofs import DOF_ORDER, DofManager, normalize_dof_name
 from solveur.core.errors import InputValidationError
 from solveur.core.model import FiniteElementModel
 from solveur.core.assembly.sparse import SparseCsrAccumulator
+from solveur.core.assembly.mitc3_factorized import (
+    FactorizedMitc3ElementAction,
+    FactorizedMitc3StaticOperator,
+)
 from solveur.elements.registry import ElementRegistry
 from solveur.elements.solid.hex8_eas_experimental import require_hex8_eas_scope
 from solveur.loads.integration import DistributedLoadIntegrator, load_balance
@@ -38,6 +42,32 @@ class GlobalAssembler:
         plan: AssemblyPlan | None = None,
     ) -> csr_matrix:
         return self._assemble_matrix(model, dofs, "stiffness", plan=plan)
+
+    def assemble_factorized_mitc3_stiffness(
+        self,
+        model: FiniteElementModel,
+        dofs: DofManager,
+        *,
+        plan: AssemblyPlan | None = None,
+    ) -> tuple[csr_matrix, FactorizedMitc3StaticOperator]:
+        """Assemble the bounded MITC3 candidate and retain its action factors."""
+        if not model.elements or any(item.type != "MITC3" for item in model.elements):
+            raise InputValidationError("Factorized MITC3 assembly requires a non-empty MITC3-only mesh.")
+        if model.springs or model.contacts or model.concentrated_masses or model.linear_constraints():
+            raise InputValidationError(
+                "Factorized MITC3 assembly excludes springs, contacts, concentrated masses, and linear constraints."
+            )
+        actions: list[FactorizedMitc3ElementAction] = []
+        matrix = self._assemble_matrix(
+            model,
+            dofs,
+            "stiffness",
+            plan=plan,
+            factorized_actions=actions,
+        )
+        if len(actions) != len(model.elements):
+            raise InputValidationError("Factorized MITC3 assembly did not capture every element action.")
+        return matrix, FactorizedMitc3StaticOperator(dofs.ndof, actions)
 
     def assemble_mass(
         self,
@@ -279,6 +309,7 @@ class GlobalAssembler:
         matrix_name: str,
         *,
         plan: AssemblyPlan | None,
+        factorized_actions: list[FactorizedMitc3ElementAction] | None = None,
     ) -> csr_matrix:
         require_hex8_eas_scope(model)
         chunk_size = self._configured_chunk_size(model)
@@ -312,6 +343,7 @@ class GlobalAssembler:
                 matrix_name,
                 material_cache=material_cache,
                 element_cache=element_cache,
+                factorized_actions=factorized_actions,
             )
             element_kernel_seconds += kernel_seconds
             sparse_conversion_seconds += conversion_seconds
@@ -401,6 +433,7 @@ class GlobalAssembler:
         *,
         material_cache: dict[str, object],
         element_cache: dict[tuple[str, str], object],
+        factorized_actions: list[FactorizedMitc3ElementAction] | None = None,
     ) -> tuple[csr_matrix, int, float, float]:
         entry_count = sum(definition.entry_count for definition in definitions)
         index_dtype = _assembly_index_dtype(dofs.ndof)
@@ -432,8 +465,21 @@ class GlobalAssembler:
                 element = spec.factory(material)
             if matrix_name == "mass" and not hasattr(element, "mass"):
                 raise InputValidationError(f"Element {definition.type} does not provide a mass matrix.")
-            local = element.stiffness(coords) if matrix_name == "stiffness" else element.mass(coords)
             edofs = entry.global_dofs
+            if factorized_actions is not None:
+                if matrix_name != "stiffness" or definition.type != "MITC3":
+                    raise InputValidationError("Factorized actions are supported only for MITC3 stiffness assembly.")
+                local, q_r, complement_stiffness = element.stiffness_factorized(coords)
+                factorized_actions.append(
+                    FactorizedMitc3ElementAction(
+                        global_dofs=np.asarray(edofs, dtype=int).copy(),
+                        q_r=q_r,
+                        complement_stiffness=complement_stiffness,
+                        reconstructed_stiffness=local,
+                    )
+                )
+            else:
+                local = element.stiffness(coords) if matrix_name == "stiffness" else element.mass(coords)
             local_size = edofs.size
             next_offset = offset + local_size**2
             rows[offset:next_offset] = np.repeat(edofs, local_size)

@@ -54,6 +54,15 @@ class LinearStaticSolver:
         exact_option = model.analysis.parameters.get("experimental_eas_exact_residual_acceptance", False)
         if not isinstance(exact_option, bool):
             raise ValueError("experimental_eas_exact_residual_acceptance must be a boolean.")
+        factorized_mitc3_option = model.analysis.parameters.get(
+            "experimental_mitc3_factorized_static_action", False
+        )
+        if not isinstance(factorized_mitc3_option, bool):
+            raise ValueError("experimental_mitc3_factorized_static_action must be a boolean.")
+        if factorized_mitc3_option:
+            from solveur.experimental.mitc3_factorized_static import require_factorized_static_scope
+
+            require_factorized_static_scope(model)
         linear_solver = self.linear_solver
         if exact_option:
             if diagnostic_option:
@@ -100,7 +109,13 @@ class LinearStaticSolver:
             },
         )
         plan = self.assembler.prepare_plan(model, dofs)
-        stiffness = self.assembler.assemble_stiffness(model, dofs, plan=plan)
+        factorized_operator = None
+        if factorized_mitc3_option:
+            stiffness, factorized_operator = self.assembler.assemble_factorized_mitc3_stiffness(
+                model, dofs, plan=plan
+            )
+        else:
+            stiffness = self.assembler.assemble_stiffness(model, dofs, plan=plan)
         loads = self.assembler.assemble_loads(model, dofs)
         fixed = self.assembler.fixed_indices(model, dofs)
         assembly_seconds = perf_counter() - assembly_started
@@ -203,12 +218,22 @@ class LinearStaticSolver:
                 solver_backend=backend_selection.selected,
             )
             linear_started = perf_counter()
-            solution, info = linear_solver.solve(
-                reduced,
-                reduction.rhs,
-                method=effective_method,
-                parameters=model.analysis.parameters,
-            )
+            reusable_factorization = None
+            if factorized_operator is not None:
+                if backend_selection.selected != "scipy":
+                    raise ValueError("The MITC3 factorized static pilot requires the SciPy sparse direct backend.")
+                reusable_factorization = linear_solver.factorize(
+                    reduced,
+                    parameters=model.analysis.parameters,
+                )
+                solution, info = reusable_factorization.solve(reduction.rhs)
+            else:
+                solution, info = linear_solver.solve(
+                    reduced,
+                    reduction.rhs,
+                    method=effective_method,
+                    parameters=model.analysis.parameters,
+                )
             if not info.converged:
                 raise NumericalConvergenceError(
                     f"Linear method {info.method} did not converge; residual={info.residual_norm:.6e}."
@@ -218,6 +243,21 @@ class LinearStaticSolver:
                 displacement, internal, quadrature_residual, info, hex20_correction = hex20_refinement.refine(
                     model, plan, reduction, loads, displacement, linear_solver, info
                 )
+            elif factorized_operator is not None:
+                target_tolerance = validate_residual_failure_tolerance(model.analysis.parameters)
+                from solveur.core.assembly.mitc3_factorized import correct_factorized_static_displacement
+
+                displacement, internal, factorized_residual, factorized_correction_summary = (
+                    correct_factorized_static_displacement(
+                        factorized_operator,
+                        displacement,
+                        loads,
+                        reduction,
+                        reusable_factorization,
+                        tolerance=target_tolerance,
+                        reason="solver_residual",
+                    )
+                )
             else:
                 internal = stiffness @ displacement
             constraint_transform = reduction.transform
@@ -226,17 +266,25 @@ class LinearStaticSolver:
                 solver_info["hex20_quadrature_refinement"] = hex20_correction
             if exact_option and linear_solver.acceptance is not None:
                 solver_info["experimental_eas_exact_residual_acceptance"] = linear_solver.acceptance
-            solver_info["selection"] = selection.to_dict(used_method=info.method)
+            solver_info["selection"] = selection.to_dict(
+                used_method=effective_method if factorized_operator is not None else info.method
+            )
             solver_info["execution"] = linear_execution_settings(
                 requested_method,
                 model.analysis.parameters,
-                used_method=info.method,
+                used_method=effective_method if factorized_operator is not None else info.method,
             )
-            solver_info["execution"]["used_method"] = info.method
+            solver_info["execution"]["used_method"] = (
+                effective_method if factorized_operator is not None else info.method
+            )
             solver_info["execution"]["backend_used"] = info.backend
             solver_info["execution"]["fallback_used"] = backend_selection.fallback_used
             solver_info["execution"]["linear_solve_seconds"] = perf_counter() - linear_started
             solver_info["backend"] = backend_selection.to_dict()
+            if factorized_operator is not None:
+                solver_info["method"] = effective_method
+                solver_info["linear_factorization"] = info.method
+                solver_info["factorized_mitc3_static_action"] = factorized_correction_summary
             emit_route_event_best_effort(
                 telemetry,
                 EventType.LINEAR_SOLVE_END,
@@ -284,7 +332,11 @@ class LinearStaticSolver:
             dofs,
             model.linear_constraints(),
             fixed,
-            residual_override=residual if model.contacts else quadrature_residual,
+            residual_override=(
+                residual
+                if model.contacts or factorized_operator is not None
+                else quadrature_residual
+            ),
         )
         equilibrium = static_equilibrium_summary(
             model=model,
@@ -333,6 +385,7 @@ class LinearStaticSolver:
             load_assembly=self.assembler.last_load_diagnostics,
             matrices={"stiffness": stiffness, "reduced_stiffness": reduced},
             equilibrium=equilibrium,
+            factorized_operator=factorized_operator,
             post_results=post_results,
             solver_selection=dict(solver_info.get("selection", {})),
             include_element_audits=include_detail,

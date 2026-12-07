@@ -206,6 +206,14 @@ class JsonSchemaAnalysisMixin:
         method: str | None = None,
     ) -> None:
         errors.extend(reduced_damping_projection_errors(analysis_type, method, dict(params)))
+        factorized_mitc3 = params.get("experimental_mitc3_factorized_static_action")
+        if factorized_mitc3 is not None:
+            if not isinstance(factorized_mitc3, bool):
+                errors.append("analysis.parameters.experimental_mitc3_factorized_static_action must be a boolean.")
+            elif factorized_mitc3 and (analysis_type != "linear_static" or method != "direct"):
+                errors.append(
+                    "analysis.parameters.experimental_mitc3_factorized_static_action requires linear_static/direct."
+                )
         if analysis_type == "rotating_modal":
             self._reject_unknown("analysis.parameters", params, {"rotation", "modes"}, errors)
             self._positive_int("analysis.parameters.modes", params.get("modes", 6), errors)
