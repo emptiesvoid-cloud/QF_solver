@@ -1,0 +1,45 @@
+{
+  "scope_id": "MITC3-FRF-030-24x6",
+  "status": "QUALIFIED_BOUNDED",
+  "owner_decision": "ACCEPT_INSTALLED_PUBLIC_WITNESS",
+  "decision_date": "2026-12-07",
+  "decision_source": "Owner's explicit approval in the mission to record the public promotion of MITC3-FRF-030-24x6",
+  "loaded_model_sha256": "ed220ea11dcc0431b7753ae1a8ea46f89e64ea0dffd5ec8b9ff6775b73b161b0",
+  "input_json_sha256": "ce8ff60ed7438fa63fc0b266a001cc33567b7d349db0c2e57fddd85c9d72273b",
+  "analysis": "harmonic_response",
+  "method": "direct_frequency",
+  "formulation": "MITC3+",
+  "model": "Frozen planar isotropic undamped 24x6 cantilever, including the contract supports and load",
+  "experimental_exact_mitc3_guard": true,
+  "internal_residual_limit": 1e-7,
+  "frequencies_Hz": [0.8225, 2.0563, 4.1126, 6.1689],
+  "observable": "signed complex mean global UZ at nodes 168 through 174",
+  "public_execution": {
+    "lot": "a6e927e05070",
+    "candidate": "f7e13474354c4ac1b74af229df1b2ba1074f3a4e",
+    "wheel_sha256": "8a59b52bc24fef74a2e4e3dc2ea0c3e9b70e94ff964a286acc7becfd9cc4678c",
+    "bundle_sha256": "1e517908868c61d7af6ad7ae423e01d653776c1e3b2d4605773f4a7ae4dab8ad",
+    "native_result_sha256": "5dd131417c3a75062842e2f053fc99006a68a64777d0c9f7b1eb298f52385c8a",
+    "receipt_sha256": "5a2e863cc4f69687911f1131d7d291ec5b6cfde3fa609ebbfefa3aa2ac00542e",
+    "preflight_sha256": "ceb085295933bf6167f3f0240813991d6a9fdabab019091dcd47ea386100280b",
+    "ledger_sha256": "0afda845b587457214d9db7e8e6bcdfdad40ed7944663ee0dc7d1df219dd767c"
+  },
+  "reference": {
+    "lot": "9b3a9e34e1c9",
+    "scientific_head": "0c894169ed036e8f9e4653d2c72b258768e9fbc6",
+    "code_aster": "18.1.0 DKT/TRIA3",
+    "bundle_sha256": "01123f06c0e4d22b76a7af02d9da99a30b74edb519834ce643929c91c2422656",
+    "origin": "Archived R2 comparison, distinct from the installed QF execution"
+  },
+  "comparison": {
+    "coverage": 4,
+    "max_abs_delta_vs_qf_r2_m": 0.0,
+    "normalized_complex_rms": 0.0009423943145594353,
+    "limit": 0.01,
+    "verdict": "PASS"
+  },
+  "historical_outcomes": {
+    "f0adf0cb1c85": "TECHNICAL_STOP",
+    "c2e4e71b388c": "TECHNICAL_STOP"
+  }
+}

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from typing import Any
 
@@ -13,6 +13,7 @@ from solveur.compatibility.descriptors import (
     normalize_element_name,
 )
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
+from solveur.compatibility.mitc3_public_scope import mitc3_public_scope
 from solveur.loads.entities import Quad8NodalTraction
 from solveur.mesh.quality_contract import INVALID, MeshQualityAssessment, assess_model
 from solveur.paths import project_path
@@ -85,6 +86,7 @@ class ModelCompatibilityReport:
 
     results: tuple[CompatibilityResult, ...]
     mesh_quality: MeshQualityAssessment | None = None
+    qualified_scope: str | None = None
 
     @property
     def status(self) -> str:
@@ -430,4 +432,14 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
                     route,
                 )
             )
-    return ModelCompatibilityReport(tuple(results), quality_report)
+    scope = None
+    if all(result.status == "EXPERIMENTAL_ROUTE" for result in results):
+        scope = mitc3_public_scope(model)
+        if scope is not None:
+            results = [
+                replace(result, status="SUPPORTED_ROUTE", reason="OWNER_QUALIFIED_BOUNDED",
+                        message=f"Owner accepted the frozen public witness {scope}.",
+                        registry_maturity="QUALIFIED_BOUNDED")
+                for result in results
+            ]
+    return ModelCompatibilityReport(tuple(results), quality_report, scope)

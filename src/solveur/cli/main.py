@@ -65,6 +65,10 @@ class SolverCli:
         check.add_argument("--strict-schema", action="store_true", help="accepted for explicit v1 strict JSON validation")
         check.set_defaults(func=standard_cli.command_check_mesh)
 
+        scope = sub.add_parser("qualification-scope", help="check the model against registered bounded Owner scopes")
+        scope.add_argument("--input", required=True, type=Path)
+        scope.set_defaults(func=standard_cli.command_qualification_scope)
+
         inspect = sub.add_parser("inspect", help="write a white-box audit for a JSON model")
         inspect.add_argument("--input", required=True, type=Path)
         inspect.add_argument("--output", type=Path, default=None)

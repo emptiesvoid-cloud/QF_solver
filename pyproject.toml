@@ -109,6 +109,9 @@ mitc4-solver = "solveur.compat.mitc4.cli:main"
 where = ["src"]
 include = ["qf_solver*", "solveur*"]
 
+[tool.setuptools.package-data]
+"solveur.compatibility" = ["mitc3_frf_030_owner_promotion.json"]
+
 [tool.setuptools.data-files]
 examples = ["examples/*.json", "examples/wp_d02_dynamic_stress.py"]
 "examples/vnv_026_g06" = ["examples/vnv_026_g06/*.json"]

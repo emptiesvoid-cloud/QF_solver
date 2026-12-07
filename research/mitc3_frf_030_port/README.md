@@ -1,5 +1,31 @@
 # Port du garde exact pour le témoin MITC3-FRF-030-24x6
 
+## Décision Owner sur la confirmation publique
+
+Le 7 décembre 2026, l’Owner a accepté le seul modèle gelé du lot installé
+`a6e927e05070`. Le registre est embarqué dans la wheel. La CLI
+`qf-solver qualification-scope --input public-model.json` et l’API
+`solveur.api.preflight_model(solveur.api.load_model(path))` lisent la même
+décision. Le préflight rend `SUPPORTED_ROUTE` avec le scope
+`MITC3-FRF-030-24x6` et la maturité `QUALIFIED_BOUNDED` pour ce modèle.
+La commande retourne 1 lorsqu’aucun scope Owner enregistré ne correspond.
+
+La décision compare l’empreinte de la représentation canonique du modèle
+chargé. L’ordre des clés JSON et les espaces sont libres. Les coordonnées,
+les propriétés, les connectivités, les charges, les appuis et les paramètres
+sont liés au gel. La décision porte sur le témoin et son observable FRF.
+Les verdicts numériques et les gates d’audit gardent leurs propres critères.
+Le JSON d’exécution historique porte `RUN VERDICT: WARNING`.
+
+Le contrôle hors FEM s’exécute avec le Python de la wheel reconstruite
+depuis un dossier extérieur au checkout.
+
+~~~powershell
+python -I -B <checkout>/research/mitc3_frf_030_port/verify_public_promotion.py <wheel-executed> <wheel-rebuilt> <public-evidence.zip> <R2-evidence.zip>
+~~~
+
+## Port numérique et préparation de la confirmation
+
 La CLI et l’API partagent le même routeur. Pour demander le garde exact, mettre le booléen `experimental_exact_mitc3_guard` à `true` dans `analysis.parameters` du JSON, ou dans `model.analysis.parameters` en Python. L’option absente ou `false` sélectionne le solveur historique. Une valeur d’un autre type provoque une erreur. L’activation exige `harmonic_response/direct_frequency`, des éléments MITC3 et les deux seuils internes de `1e-7`. Le préflight produit déclare `EXPERIMENTAL_ROUTE`.
 
 Le [registre Owner](../mitc3_frf_030_owner/owner-review.json) rattache l’exécution archivée au banc `0c894169ed036e8f9e4653d2c72b258768e9fbc6`. Le champ public active le même chemin numérique que le constructeur du banc. Le domaine accepté couvre la console plane isotrope non amortie 24 × 6, le matériau, les appuis et la charge gelés, et la moyenne complexe d’UZ aux sept nœuds de pointe aux quatre fréquences du contrat. Les conditions techniques de l’option et les critères de rattachement à cette preuve sont différents. Le contrôle de portée Owner exige le modèle et le banc gelés.

@@ -1,5 +1,7 @@
 """Public API namespace."""
 
+from solveur.compatibility import preflight_model
+
 from solveur.api.public import (
     assess_result,
     analyze_large_scaling,
@@ -82,6 +84,7 @@ from solveur.verification.tet4_structured_convergence import (
 )
 
 __all__ = [
+    "preflight_model",
     "assess_result",
     "analyze_large_scaling",
     "analyze_petsc_tuning",
