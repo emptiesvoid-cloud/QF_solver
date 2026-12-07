@@ -13,6 +13,7 @@ from solveur.compatibility.descriptors import (
     normalize_element_name,
 )
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
+from solveur.compatibility.mitc3_modal_public_scope import mitc3_modal_public_scope
 from solveur.compatibility.mitc3_public_scope import mitc3_public_scope
 from solveur.compatibility.mitc4_public_scope import mitc4_public_scope
 from solveur.loads.entities import Quad8NodalTraction
@@ -435,7 +436,7 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             )
     scope = None
     if all(result.status == "EXPERIMENTAL_ROUTE" for result in results):
-        scope = mitc3_public_scope(model) or mitc4_public_scope(model)
+        scope = mitc3_public_scope(model) or mitc4_public_scope(model) or mitc3_modal_public_scope(model)
         if scope is not None:
             results = [
                 replace(result, status="SUPPORTED_ROUTE", reason="OWNER_QUALIFIED_BOUNDED",

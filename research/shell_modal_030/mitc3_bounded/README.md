@@ -83,3 +83,24 @@ doivent également satisfaire les critères gelés de fréquence et de
 corrélation face à la capture Code_Aster R2, avec le septième mode comme
 garde de couverture. Une divergence d’empreinte ou de verdict doit
 être conservée pour instruction du périmètre.
+
+## Qualification Owner du modele public
+
+La decision `QUALIFIED_BOUNDED` couvre le seul modele gele du lot
+`dev-9ba18475a174` en `modal/eigh`, six modes cibles et un mode de
+garde, zero raffinement, avec `experimental_exact_mitc3_modal_guard=true`
+au seuil inclusif de `1e-7`. Le registre est embarque dans la wheel.
+
+`qf-solver qualification-scope --input <modele.json>` et
+`solveur.compatibility.preflight_model` reconnaissent le meme modele.
+Sa readiness vaut `PASS`. Le verdict de calcul reevalue hors FEM reste
+`WARNING` pour la maturite experimentale sous le profil `quick`.
+Le JSON historique conserve aussi son avertissement de readiness.
+
+Le controle `verify_owner_promotion.py` se lance hors checkout avec
+la wheel reconstruite installee. Indiquer l'archive de confirmation
+(`--archive`), l'archive Code_Aster R2 (`--reference`), le harnais
+`mitc3_modal_wheel_capture.py` du controleur gele (`--harness`), les
+deux wheels (`--original`, `--wheel`) et le chemin du recu (`--output`).
+Utiliser les variables de threads du manifeste (un thread) pour
+reproduire les metriques octet pour octet.

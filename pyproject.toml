@@ -113,6 +113,7 @@ include = ["qf_solver*", "solveur*"]
 "solveur.compatibility" = [
   "mitc3_frf_030_owner_promotion.json",
   "mitc4_modal_030_owner_promotion.json",
+  "mitc3_modal_030_owner_promotion.json",
 ]
 
 [tool.setuptools.data-files]
