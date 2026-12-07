@@ -76,6 +76,11 @@ class AnalysisRouter:
         if not isinstance(model.analysis, AnalysisSettings):
             model.analysis = AnalysisSettings.from_raw(model.analysis)
         model.analysis.validate()
+        exact_mitc3 = model.analysis.parameters.get("experimental_exact_mitc3_guard", False)
+        if type(exact_mitc3) is not bool:
+            raise InputValidationError("experimental_exact_mitc3_guard must be a boolean.")
+        if exact_mitc3 and (model.analysis.type, model.analysis.method) != ("harmonic_response", "direct_frequency"):
+            raise InputValidationError("experimental_exact_mitc3_guard requires harmonic_response/direct_frequency.")
         from solveur.experimental.tet10_update import OPTION
         if OPTION in model.analysis.parameters and model.analysis.type != "geometric_nonlinear_static":
             raise InputValidationError(f"{OPTION} requires geometric nonlinear statics.")
@@ -178,5 +183,7 @@ class AnalysisRouter:
                 from solveur.core.analyses.reduced_harmonic import ReducedHarmonicResponseSolver
 
                 return ReducedHarmonicResponseSolver().solve(model, source_sha=source_sha)
+            if exact_mitc3:
+                return HarmonicResponseSolver(experimental_exact_mitc3_guard=True).solve(model)
             return HarmonicResponseSolver().solve(model)
         raise ValueError(f"Unsupported analysis type {model.analysis.type!r}.")

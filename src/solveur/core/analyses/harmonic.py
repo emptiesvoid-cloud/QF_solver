@@ -31,7 +31,9 @@ class HarmonicResponseSolver:
 
     supported_methods = ("direct_frequency", "harmonic_direct")
 
-    def __init__(self) -> None:
+    def __init__(self, *, experimental_exact_mitc3_guard=False, observer=None) -> None:
+        self.experimental_exact_mitc3_guard = experimental_exact_mitc3_guard
+        self.observer = observer
         self.validator = MeshValidator()
         self.assembler = GlobalAssembler()
         self.linear_solver = LinearSystemSolver()
@@ -43,6 +45,12 @@ class HarmonicResponseSolver:
             model.analysis.parameters,
             "harmonic_residual_failure_tolerance",
         )
+        if self.experimental_exact_mitc3_guard and (
+            model.analysis.method != "direct_frequency" or residual_limit != 1e-7
+            or validate_residual_failure_tolerance(model.analysis.parameters) != 1e-7
+            or any(element.type != "MITC3" for element in model.elements)
+        ):
+            raise InputValidationError("Experimental residual countercheck requires MITC3 direct_frequency at 1e-7.")
         report = self.validator.validate(model)
         if report.status == "FAIL":
             raise MeshValidationError("Mesh validation failed: " + "; ".join(report.errors))
@@ -75,7 +83,14 @@ class HarmonicResponseSolver:
         solve_seconds: list[float] = []
         linear_iterations: list[int] = []
         linear_relative_residuals: list[float] = []
-        for frequency in frequencies:
+        for frequency_index, frequency in enumerate(frequencies):
+            options = {}
+            if self.experimental_exact_mitc3_guard:
+                options["experimental_exact_residual"] = True
+            if self.observer is not None:
+                def observe_guard(record):
+                    self.observer(frequency_index, float(frequency), "linear_guard", record)
+                options["guard_observer"] = observe_guard
             omega = 2.0 * math.pi * frequency
             dynamic_stiffness = reduced_stiffness + (1j * omega) * reduced_damping
             dynamic_stiffness = dynamic_stiffness - (omega**2) * reduced_mass
@@ -86,6 +101,7 @@ class HarmonicResponseSolver:
                 dynamic_stiffness.tocsr(),
                 reduced_loads.astype(complex),
                 parameters={**model.analysis.parameters, "backend": "scipy"},
+                **options,
             )
             linear_iterations.append(int(linear_info.iterations))
             linear_relative_residuals.append(float(linear_info.relative_residual_norm))
@@ -104,12 +120,19 @@ class HarmonicResponseSolver:
             relative_residual = relative_residual_ratio(residual_norm, reference)
             limit = residual_limit
             if not np.isfinite(relative_residual) or relative_residual > limit:
+                if self.observer is not None:
+                    self.observer(frequency_index, float(frequency), "full_guard",
+                                  dict(decision="REJECT", relative=relative_residual, limit=limit))
                 raise NumericalConvergenceError(
                     f"Harmonic residual is abnormal at {frequency:.9g} Hz: "
                     f"relative={relative_residual:.6e}, allowed={limit:.6e}."
                 )
             residuals.append(residual_norm)
             relative_residuals.append(relative_residual)
+            if self.observer is not None:
+                self.observer(frequency_index, float(frequency), "full_guard",
+                              dict(decision="ACCEPT", relative=relative_residual, limit=limit))
+                self.observer(frequency_index, float(frequency), "response", (response,dofs))
 
         audit = SolverAudit.from_state(
             model=model,
