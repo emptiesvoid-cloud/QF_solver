@@ -1,0 +1,72 @@
+{
+  "case": "MITC4-MODAL-030-16x4-REFINE1",
+  "status": "PROPOSED_NOT_REGISTERED_NOT_RESERVED",
+  "scientific_source_sha": "de837f9460bcdd0dccd3469935832b40723ea299",
+  "nodeid": "research/shell_modal_030/monitored_case.py::test_mitc4_modal_refine1",
+  "controller": "scripts/development_autonomous.py (dedicated registration and fresh single-attempt ledger pending)",
+  "canonical_model_sha256": "9d253f9ff5e59fc1e93914763783966ae85edced5b7c7f93b379451fd00f3ccc",
+  "files_sha256": {
+    "research/shell_modal_030/monitored_case.py": "ef41505c68742000d9490174bc5cc0c24c998f3d1fee8e4b2e1d565ecb1aec1b",
+    "research/shell_modal_030/assess_trial.py": "d22d82fe626c50271d627eca06791485d8cdc9ecf22d2210745a6711335819ea",
+    "research/shell_modal_030/equation_partition.py": "1df694d57a0768b138924d9ffbe685f415b68ed6317f81c760ef81d54c34f12c",
+    "src/solveur/core/analyses/modal.py": "119c163e0dcb1a6f72cb7b09de3d2cd78b84eb126dbccf9806ce19b557564aa9",
+    "src/solveur/core/analyses/modal_residual_validation.py": "84f3d0c4f54b0f31db9823de96767751d8cea93770bfad0f488791c05f14760a",
+    "src/solveur/verification/mitc4_modal.py": "e9147dbfb37daeb112455adc5dfbd27e6e6984b6db6efffe82eb575031674136"
+  },
+  "text_digest_representation": "UTF-8 Git LF",
+  "operator_digests": {
+    "global_mass": "4f941c35a77c95f9c27333ba1e89756ee92d966a9e5b3488b425373992fb5d27",
+    "global_stiffness": "3e4db067ac096259bd80d236d0d02f46410438b2546b5e2b8e248aaee2ed865f",
+    "reduced_mass": "b315b195bfbd699366ca3a2823226aa2b08594b29fce8baef9a79e96e24bd266",
+    "reduced_stiffness": "c806e1020234cbb83e44ddebd59f20bce7d87b1353cd80b67f0768ab90724dab"
+  },
+  "reference_npz_sha256": "29be07a3d93222c81b4565dce618e3e67521f912bd58295e61a96a3aca8c15ed",
+  "environment": {
+    "python": "3.13.1",
+    "python_executable_sha256": "03573716a7fcbd8b7fed8fe0163bbfbd3a852546920d6a666123f307c8dac7d9",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "pytest": "8.4.1"
+  },
+  "question": "Does one existing inverse/Rayleigh refinement on the full four computed pairs meet all fixed 16x4 criteria?",
+  "model": "WP13-08, 16x4, modal/eigh, 4 modes, 1 refinement, strict validation (default), unchanged solver failure parameter 1e-6",
+  "count": {
+    "physical_modal_analyses": 1,
+    "eigenvalue_extractions": 1,
+    "refinement_iterations": 1,
+    "shifted_linear_systems_inside_refinement": 4,
+    "reference_analyses": 0,
+    "max_attempts": 1,
+    "retries": 0
+  },
+  "proposed_limits": {
+    "wall_seconds": 180,
+    "observed_rss_MiB": 2048,
+    "archive_MiB": 64,
+    "processes": 4
+  },
+  "required_outputs": [
+    "before.npz",
+    "after.npz",
+    "native.json",
+    "controller receipt, resource log and evidence hashes",
+    "offline assessment"
+  ],
+  "criteria": {
+    "residual": "exact rational squared 2-norm <= (1e-8)^2 * max(||K phi||^2, ||lambda M phi||^2, 1) for each of the 4 returned pairs",
+    "first_frequency_error_EB_max": 0.02,
+    "first_UZ_MAC_EB_min": 0.999,
+    "mass_gram_off_diagonal_max": 1e-08,
+    "mass_normalization_max": 1e-08,
+    "diagnostic_same_mode_identity": "unique global mass-MAC assignment to the 4 archived (well-separated) oracle modes, ordered identities, min matched MAC >= .999",
+    "refinement_trend": "not evaluated by a single mesh",
+    "public_status": "strict dimension_budget expected; retain error and full computed_result separately"
+  },
+  "stop": [
+    "pre-reservation input/provenance mismatch or official monitored preflight failure: do not reserve",
+    "mismatch of runtime reduced matrix digests, stop before correction; preserve receipt",
+    "any solver failure or declared monitored limit, stop and retain partial outputs; do not retry",
+    "a dimension_budget exception terminates the public route; compare archived pairs offline only if native identity and coverage agree",
+    "failed criterion remains a failed criterion, no scope or historical status change"
+  ]
+}
