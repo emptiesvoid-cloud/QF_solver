@@ -1,0 +1,5 @@
+*.py text eol=lf
+*.md text eol=lf
+*.zip -text
+receipt.json -text whitespace=cr-at-eol
+ledger.json -text whitespace=cr-at-eol

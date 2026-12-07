@@ -1,0 +1,317 @@
+{
+  "archive_bytes": 117545,
+  "archive_dir": "C:\\qf_mitc030_exact_controller\\.codex\\development-runs\\worktrees\\mitc3_frf_030_exact_r2\\physical\\9b3a9e34e1c9",
+  "aster_completed_files": [
+    "aster-00.json",
+    "aster-01.json",
+    "aster-02.json",
+    "aster-03.json"
+  ],
+  "aster_exit": 0,
+  "attempt": [
+    "DEVELOPMENT_AUTONOMOUS-MITC3-FRF-030-EXACT-R2:mitc3_frf_030_exact_r2:research/mitc3_frf_030/exact_guard/witness.py::run",
+    1
+  ],
+  "binding": {
+    "case": "MITC3-FRF-030-EXACT-R2",
+    "controller": {
+      "identity": {
+        "branch": "diagnostic/mitc3-frf-exact-controller",
+        "head": "a4895eff3f9ea26ced0542cba6097e4aa30ade3c",
+        "root": "C:\\qf_mitc030_exact_controller",
+        "status_short": "",
+        "tree": "7250a9846c88e1b05601f88cb0fb5f932388485e"
+      },
+      "runtime": {
+        "psutil_version": "7.2.2",
+        "pytest_version": "8.4.1",
+        "python_executable": "C:\\Python313\\python.exe",
+        "python_version": "3.13.1"
+      },
+      "sha256": {
+        "aster_wrapper": "e610eea332f1c972d8372f7da9c6b4b09c73adee67a2a3f6a03b1db50e6b2b99",
+        "exact_controller": "b36746eaad762ed9b6adc45270c18828efc4066b608ab6ebea2047473e277ed4",
+        "policy": "0c32e8d7b6f93275e16cf550ca2edd8ba8f93938ab8407cfac06a6c28741277f",
+        "pytest_plugin": "c1cf6238bba05fa24de5c455beac9ddd6844935999e8b4556d3b13e5f6e9ee16",
+        "runner": "7cb1f6ecd3d0c66b2b3c9b6b7453b1855284c70d8d60b39f0e060e3c046a1561"
+      }
+    },
+    "docker": {
+      "context": "desktop-linux",
+      "daemon": "0fe27a36-393f-4a01-ab6d-e30a3f14160e 2",
+      "executable": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+      "image": "sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435"
+    },
+    "historical_ledgers": {
+      "c2e4e71b388c": {
+        "path": "C:\\Users\\fari\\Documents\\qf_solver\\.codex\\development-runs\\node-attempt-ledger-mitc3-frf-030-capture-r1.json",
+        "sha256": "418158ba1c07b2d4249c894123b682bfe783611e231e5580bfdd9de02b4ea9b0"
+      },
+      "f0adf0cb1c85": {
+        "path": "C:\\Users\\fari\\Documents\\qf_solver\\.codex\\development-runs\\node-attempt-ledger-mitc3-frf-030.json",
+        "sha256": "4106c5cf9e5e959cb0e771e83c0dcf46cadeca3fff626af65e7c2e3998c86298"
+      }
+    },
+    "manifest_sha256": "e6a064903fb73761cd07deb083865a5b0968484eb4c8ceb1b8ba05d72a697ac5",
+    "native_guard": {
+      "active_markers": [],
+      "values": {
+        "QF_SOLVER_NO_NATIVE_EXECUTION": "UNSET",
+        "WPC01_NO_NATIVE_EXECUTION": "UNSET",
+        "WPC01_SPATIAL_NO_FEM_TEST": "UNSET",
+        "WPC01_SPATIAL_TERMINAL_REHEARSAL": "UNSET"
+      }
+    },
+    "nodeid": "research/mitc3_frf_030/exact_guard/witness.py::run",
+    "source": {
+      "branch": "diagnostic/mitc3-frf-exact-guard",
+      "head": "0c894169ed036e8f9e4653d2c72b258768e9fbc6",
+      "root": "C:\\qf_mitc030_exact",
+      "src_sha256": "e3749c7c9188d53d876eaef9e6e6f0398a5d6d44e0f59c0897f9386edf9854ad",
+      "status_short": "",
+      "tree": "b8f9bfc1e7e55cbe096497c7f509212894b8b560"
+    }
+  },
+  "command": [
+    "C:\\Python313\\python.exe",
+    "-B",
+    "C:\\qf_mitc030_exact_controller\\scripts\\development_autonomous_mitc3_exact.py",
+    "_child",
+    "execute",
+    "C:\\qf_mitc030_exact_controller\\.codex\\development-runs\\worktrees\\mitc3_frf_030_exact_r2\\physical\\9b3a9e34e1c9\\capture",
+    "qf-mitc3-exact-9b3a9e34e1c9",
+    "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE"
+  ],
+  "container_memory": {
+    "peak_anon_plus_shmem_bytes": 309354496,
+    "samples": 10
+  },
+  "finished_at_utc": "2026-12-07T06:47:46.793386+00:00",
+  "inventory": [
+    {
+      "bytes": 1317,
+      "path": "child.json",
+      "sha256": "fb88b7f9aa5c7e4ebeea0e0c32adb1f957a0cf0eeaa5149e1546a9e3d1c27085"
+    },
+    {
+      "bytes": 2136,
+      "path": "metrics.json",
+      "sha256": "500ebadfe4f0969a382e0b27c935910efc494cdc32df5c9bfe83daad230d6b61"
+    },
+    {
+      "bytes": 69,
+      "path": "native/aster-00.json",
+      "sha256": "7f18ddcbcb37989807081a3db0d6e00dce93ea6f2e650ad1e70346b6e2272ee5"
+    },
+    {
+      "bytes": 69,
+      "path": "native/aster-01.json",
+      "sha256": "bfa60f11ca827ee7e2de5b0a55ddab05e7d77996854420e7c66eb6140bba04e2"
+    },
+    {
+      "bytes": 68,
+      "path": "native/aster-02.json",
+      "sha256": "69b385faaf84b932542c9d63f041dcfe2d9c7b9cbe48ff252ce0a28ebb9b674c"
+    },
+    {
+      "bytes": 68,
+      "path": "native/aster-03.json",
+      "sha256": "1458f76cb71778e7f076507c0c67b26803f9869e7dbf96a36be26292546dc0a6"
+    },
+    {
+      "bytes": 282,
+      "path": "native/aster.json",
+      "sha256": "c727364d8a6f8818db3a614429b99b0b8f62a950f025d003449e6002616170a4"
+    },
+    {
+      "bytes": 2697,
+      "path": "native/cantilever.comm",
+      "sha256": "b951ee8c0afb3b80683f0773d0d7e7916e440dc305b4519b1c4fa6fdbaec5293"
+    },
+    {
+      "bytes": 13408,
+      "path": "native/cantilever.mail",
+      "sha256": "842f5bae800a8137237c8ed527afa81e84f3b49aa1fc1b9810d34548540fc675"
+    },
+    {
+      "bytes": 146,
+      "path": "native/code_aster_stderr.log",
+      "sha256": "37a7793e664f49fbbfde578e6e960f8c5869a52c95f7d9dfa216c84c2029bdb0"
+    },
+    {
+      "bytes": 40792,
+      "path": "native/code_aster_stdout.log",
+      "sha256": "198d50f24b2ca4e6e7c3769f3debda339713786ea6605ff034ef2cc9a6beabf3"
+    },
+    {
+      "bytes": 407,
+      "path": "native/comparison.json",
+      "sha256": "eca876e50d79ade9a8c13527ed44f312493855023b953d99f6756e46c4555051"
+    },
+    {
+      "bytes": 1450,
+      "path": "native/docker_command.json",
+      "sha256": "705b6201209d52088974e86303142fa41b06e8daa9bd717aedf3c0bda6282e4f"
+    },
+    {
+      "bytes": 18,
+      "path": "native/docker_exit.json",
+      "sha256": "caef2212c53d67a9e7806d11a4da1288f0a8f653b9412c4dec7434ae1285d196"
+    },
+    {
+      "bytes": 11244,
+      "path": "native/fort.15",
+      "sha256": "404ed6f8bc47a70b59965eb0ad33c1fef0f9c5b335f8e93cab1ef214f453aec6"
+    },
+    {
+      "bytes": 13408,
+      "path": "native/fort.20",
+      "sha256": "842f5bae800a8137237c8ed527afa81e84f3b49aa1fc1b9810d34548540fc675"
+    },
+    {
+      "bytes": 0,
+      "path": "native/fort.8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native/fort.9",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3209,
+      "path": "native/manifest.json",
+      "sha256": "e6a064903fb73761cd07deb083865a5b0968484eb4c8ceb1b8ba05d72a697ac5"
+    },
+    {
+      "bytes": 23787,
+      "path": "native/model.json",
+      "sha256": "9e068369f5f744562ffcdf89ce72089f2e7c197ca7fd35cdb6192fc6d0a665a7"
+    },
+    {
+      "bytes": 140,
+      "path": "native/qf-00-full_guard.json",
+      "sha256": "9bcd7f6552b2e8da6bca3d2e1b7a5bb9129512775de992d4f2ee8c42206658a0"
+    },
+    {
+      "bytes": 313,
+      "path": "native/qf-00-linear_guard.json",
+      "sha256": "00cea076c1cc9e6974968f637417dc0771501eb24d4f7b62d2c4b3b957a3f9ab"
+    },
+    {
+      "bytes": 118,
+      "path": "native/qf-00-response.json",
+      "sha256": "a89f6f8bce2243bd544ae3a7c3ffee1ad2ea8a06710807f439b2c357797d8666"
+    },
+    {
+      "bytes": 140,
+      "path": "native/qf-01-full_guard.json",
+      "sha256": "bc22def503e1173b3b6cef1ccd2852778c6def8998b15555fb17c9ae200dff34"
+    },
+    {
+      "bytes": 313,
+      "path": "native/qf-01-linear_guard.json",
+      "sha256": "20c7f21c578f65e349d824c61d73ce14533fd01b92f12d499b4d2c9955185098"
+    },
+    {
+      "bytes": 118,
+      "path": "native/qf-01-response.json",
+      "sha256": "5eeefc5ae94754809cca582f0a13273721dbe295d74e0575bdb56dfe116847fb"
+    },
+    {
+      "bytes": 140,
+      "path": "native/qf-02-full_guard.json",
+      "sha256": "3b4254a6272cc70d34ddc30abc2cca8fe6798d70bff613e0fc9e3c83a32d7fd5"
+    },
+    {
+      "bytes": 313,
+      "path": "native/qf-02-linear_guard.json",
+      "sha256": "3d33de89149f98d52452c09953c24da2253ba6c85a606582caeea0cb7755a0f3"
+    },
+    {
+      "bytes": 118,
+      "path": "native/qf-02-response.json",
+      "sha256": "6e3fbf447d0151f641814ecc51b0b588f695b90d1ec016c63f2470885e60dd5d"
+    },
+    {
+      "bytes": 140,
+      "path": "native/qf-03-full_guard.json",
+      "sha256": "fa67966dc7d0f1c166b6d3245d0a186d9ffd481ed4b837e869982f2de36a2229"
+    },
+    {
+      "bytes": 313,
+      "path": "native/qf-03-linear_guard.json",
+      "sha256": "d4356fa9d85924df15b70dc96833a118af0b7da11509230cda33a650c2d8b3d5"
+    },
+    {
+      "bytes": 118,
+      "path": "native/qf-03-response.json",
+      "sha256": "deb2963a40c4419f7fbdd16e0ec82482bba70660f9ca5271637985ed444aef12"
+    },
+    {
+      "bytes": 441,
+      "path": "native/qf.json",
+      "sha256": "f8610c7b3316220eb26614bf5516d37173bd4ed42a7d38fe29af1a862f80b79b"
+    },
+    {
+      "bytes": 139,
+      "path": "native/qf_start.json",
+      "sha256": "0176a8729083712c6fddf20c45b0b57e2238101281348be766e79489634beccb"
+    },
+    {
+      "bytes": 106,
+      "path": "native/request.json",
+      "sha256": "0bf8f94a458fce92523048ed31f4a994bbf20302beec181ea948fa7b30dccabf"
+    },
+    {
+      "bytes": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ledger_path": "C:\\qf_mitc030_exact_controller\\.codex\\development-runs\\node-attempt-ledger-mitc3-frf-030-exact-r2.json",
+  "mechanics": "PASS",
+  "owner_receipt": {
+    "receipt": {
+      "attempts": 1,
+      "case": "MITC3-FRF-030-EXACT-R2",
+      "controller_head": "a4895eff3f9ea26ced0542cba6097e4aa30ade3c",
+      "decision": "AUTHORIZE_ONE_PAIRED_FEM_ATTEMPT",
+      "manifest_sha256": "e6a064903fb73761cd07deb083865a5b0968484eb4c8ceb1b8ba05d72a697ac5",
+      "nodeid": "research/mitc3_frf_030/exact_guard/witness.py::run",
+      "preflight_id": "pf-358eb67b85c9",
+      "preflight_sha256": "549325268c9d3d7618cf9c07cb921621f20ee9afb195c4ce0396d2922030e941",
+      "retries": 0,
+      "scientific_head": "0c894169ed036e8f9e4653d2c72b258768e9fbc6"
+    },
+    "sha256": "ba0ad9a69a503d6276f675d514b6534b658e7d5a09c159c794d967880f97359f"
+  },
+  "physical_ledger_exists": true,
+  "process": {
+    "archive_bytes": 115409,
+    "elapsed_seconds": 22.929126399976667,
+    "peak_process_count": 2,
+    "peak_rss_bytes": 465133568,
+    "return_code": 0,
+    "status": "PASS",
+    "stderr_bytes": 0,
+    "stdout_bytes": 0,
+    "stop_reason": null,
+    "temporary_bytes": 115409
+  },
+  "qf_completed_files": [
+    "qf-00-response.json",
+    "qf-01-response.json",
+    "qf-02-response.json",
+    "qf-03-response.json"
+  ],
+  "receipt_id": "9b3a9e34e1c9",
+  "stage": "execute",
+  "started_at_utc": "2026-12-07T06:47:21.261312+00:00",
+  "state": "EXECUTED"
+}

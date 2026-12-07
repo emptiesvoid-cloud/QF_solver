@@ -1,0 +1,21 @@
+{
+  "entries": {
+    "DEVELOPMENT_AUTONOMOUS-MITC3-FRF-030-EXACT-R2:mitc3_frf_030_exact_r2:research/mitc3_frf_030/exact_guard/witness.py::run": [
+      {
+        "attempt": 1,
+        "attempt_basis": null,
+        "controller_fingerprint": "96ed14927e7b8b4c619b65ec98697d6696712b5b2e3195bd58b2848a5033b44a",
+        "finished_at_utc": "2026-12-07T06:47:46.793386+00:00",
+        "hypothesis_id": null,
+        "post_source_fingerprint": "e3749c7c9188d53d876eaef9e6e6f0398a5d6d44e0f59c0897f9386edf9854ad",
+        "reason": "Owner exact FRF four-frequency paired witness",
+        "series_id": "9b3a9e34e1c9",
+        "source_fingerprint": "e3749c7c9188d53d876eaef9e6e6f0398a5d6d44e0f59c0897f9386edf9854ad",
+        "started_at_utc": "2026-12-07T06:47:21.262024+00:00",
+        "state": "EXECUTED"
+      }
+    ]
+  },
+  "mandate_id": "DEVELOPMENT_AUTONOMOUS-MITC3-FRF-030-EXACT-R2",
+  "schema": "qfsolver-development-node-ledger-v1"
+}
