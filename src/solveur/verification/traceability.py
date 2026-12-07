@@ -440,8 +440,13 @@ def model_traceability_summary(model: object) -> dict[str, Any]:
     """Return compact evidence metadata for the model's declared scope."""
     from solveur.compatibility.mitc3_modal_public_scope import mitc3_modal_public_scope
     from solveur.compatibility.mitc3_newmark_public_scope import mitc3_newmark_public_scope
+    from solveur.compatibility.mitc3_static_wp04_public_scope import mitc3_static_wp04_public_scope
 
-    bounded_scope = mitc3_modal_public_scope(model) or mitc3_newmark_public_scope(model)
+    bounded_scope = (
+        mitc3_modal_public_scope(model)
+        or mitc3_newmark_public_scope(model)
+        or mitc3_static_wp04_public_scope(model)
+    )
     if bounded_scope is not None:
         return {"status": "PASS", "scope": bounded_scope, "scope_status": "QUALIFIED_BOUNDED"}
     scope = scope_for_model(model)

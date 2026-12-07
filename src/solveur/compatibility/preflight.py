@@ -15,6 +15,7 @@ from solveur.compatibility.descriptors import (
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
 from solveur.compatibility.mitc3_modal_public_scope import mitc3_modal_public_scope
 from solveur.compatibility.mitc3_newmark_public_scope import mitc3_newmark_public_scope
+from solveur.compatibility.mitc3_static_wp04_public_scope import mitc3_static_wp04_public_scope
 from solveur.compatibility.mitc3_public_scope import mitc3_public_scope
 from solveur.compatibility.mitc4_public_scope import mitc4_public_scope
 from solveur.loads.entities import Quad8NodalTraction
@@ -442,6 +443,7 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             or mitc4_public_scope(model)
             or mitc3_modal_public_scope(model)
             or mitc3_newmark_public_scope(model)
+            or mitc3_static_wp04_public_scope(model)
         )
         if scope is not None:
             results = [

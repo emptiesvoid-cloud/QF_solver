@@ -1,0 +1,88 @@
+{
+  "status": "QUALIFIED_BOUNDED",
+  "owner_decision": "ACCEPT_THREE_FROZEN_FACTORIZED_WP04_WITNESSES",
+  "decision_source": "Explicit Owner instruction to record QUALIFIED_BOUNDED for the three frozen MITC3 static WP04 consoles.",
+  "analysis": "linear_static",
+  "method": "direct",
+  "parameters": {
+    "backend": "scipy",
+    "experimental_mitc3_factorized_static_action": true,
+    "residual_failure_tolerance": 1e-07
+  },
+  "transfer": {
+    "port_commit": "f22a53977bf2ffa6469316c111eae02dc2647496",
+    "port_wheel_sha256": "c7fdac84977797b893f1c8e18a4a2ab70683ad0ba99cb13399ac9d8d1bf60b6d",
+    "dossier": "research/mitc3_factorized_static/owner-transfer-030.md",
+    "dossier_sha256": "a850ca1cdf48664ccd0f698c91c35fbbb0adb742ef1fbd6df3bdee88bd28b460",
+    "verification_receipt_sha256": "88c79c3fc7e376982cb896e31741c41f3fe3ce113adcdcc983077064e1e3c66e",
+    "sealed_series_replay_receipt_sha256": "acb8ec43da43825d115f0d952bb711c441423e40bcf174936166a8f447847882",
+    "mechanical_series_verdict": "PASS",
+    "increment_8x2_to_16x4": 0.006714795183912202,
+    "fine_16x4_tip_ratio": 0.9753689493931619
+  },
+  "cases": [
+    {
+      "scope_id": "MITC3-STATIC-WP04-030-4x1",
+      "case": "locking-4x1",
+      "input_json_sha256": "e4eb0431f9437a8af1f703c06388f404e1955798076f4b1af263efe4d0baa361",
+      "loaded_model_sha256": "8242c75b416fb5e7775a3412b7cca05716f1459792606631a9ba49c437bc7c6b",
+      "capture": {
+        "scientific_commit": "606e8ed95cd25da7a6d19f13485f9eb3d1957f4e",
+        "native_sha256": "b8281def120408614e9c4f8a3233222d7c47718c7601a5bf76301fb51465b335",
+        "seal_sha256": "c34e91a2d1bce6b8f5c82be8324e7759e21b7bfedfb14a97b2a8fdfd5fab7a44",
+        "linked_receipt_sha256": "2dbfd061a8ff4e975bdd814f751cba49da32ed2fd9ba1e24b6da830312f9d03f",
+        "native_cli_code": 0,
+        "native_solve_status": "PASS",
+        "native_public_verdict": "WARNING",
+        "native_public_warnings": [
+          "1 audit warning(s) present.",
+          "Maturity 'experimental' is used under profile 'quick'."
+        ],
+        "mesh_validation_warnings": [
+          "Reduced stiffness has 3 near-zero modes; constraints may be insufficient."
+        ]
+      }
+    },
+    {
+      "scope_id": "MITC3-STATIC-WP04-030-8x2",
+      "case": "locking-8x2",
+      "input_json_sha256": "87d3b1bf78ef7a431feceafc47180a3fd9d78d927bb6f1c2b6400ba112554de9",
+      "loaded_model_sha256": "edcd8c248a20a41808433eecf1cc72a1151679bc0db7a7cf932b57236a0ceec1",
+      "capture": {
+        "scientific_commit": "606e8ed95cd25da7a6d19f13485f9eb3d1957f4e",
+        "native_sha256": "f3c8f43345047875613f482dfcc94bb37331ae9255cc85b23890239a366531c9",
+        "seal_sha256": "f4619d70cd6c0c340f2cb62575ba99b91009b182649761354f87eeb45bd34520",
+        "linked_receipt_sha256": "28e533e453a12433b3d274b9ea636c626d4535293d5630863c2e6e0bb1c0b8e6",
+        "native_cli_code": 0,
+        "native_solve_status": "PASS",
+        "native_public_verdict": "WARNING",
+        "native_public_warnings": [
+          "1 audit warning(s) present.",
+          "Maturity 'experimental' is used under profile 'quick'."
+        ],
+        "mesh_validation_warnings": [
+          "Reduced stiffness has 8 near-zero modes; constraints may be insufficient."
+        ]
+      }
+    },
+    {
+      "scope_id": "MITC3-STATIC-WP04-030-16x4",
+      "case": "locking-16x4",
+      "input_json_sha256": "59d0dc0ff07bcbdd29255c65ca2712cd062bbbd96ac7bdfd70fe1ce23009e006",
+      "loaded_model_sha256": "a15b461dade0389fe15248b31d917c386f10743e4ef3193870cd77bc27e34ec0",
+      "capture": {
+        "scientific_commit": "6df303cb4a3fce90f6722464e521e130d3ad1d61",
+        "native_sha256": "b79119e0038bafbc132b9f4af94513320cd1559e3323db472f6233165c1805f3",
+        "seal_sha256": "3e869eaf005805d56106ac28b537acf9ae0b2e91cc2e1bee35702568f75b5c13",
+        "linked_receipt_sha256": "579ca03a829fcaf271a600ef7b05a6dc883d5793bfe7351badb37c673e34de78",
+        "native_cli_code": 0,
+        "native_solve_status": "PASS",
+        "native_public_verdict": "WARNING",
+        "native_public_warnings": [
+          "Maturity 'experimental' is used under profile 'quick'."
+        ],
+        "mesh_validation_warnings": []
+      }
+    }
+  ]
+}
