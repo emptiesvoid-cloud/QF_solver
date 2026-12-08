@@ -13,6 +13,7 @@ from solveur.core.analyses import navier_modal_exact as navier
 from solveur.core.analyses.bounded_modal_exact import ResidualLimits
 from solveur.core.errors import InputValidationError
 from solveur.io.json_reader import JsonModelReader
+from solveur.verification.traceability import model_traceability_summary
 
 
 MODEL_PATH = (
@@ -199,12 +200,19 @@ def test_model_opt_in_is_exact_and_default_scope_is_unchanged() -> None:
     model = JsonModelReader().read(MODEL_PATH)
     assert navier.witness_requested(model) is True
     opt_in_report = preflight_model(model)
+    assert opt_in_report.status == "SUPPORTED_ROUTE"
+    assert opt_in_report.qualified_scope == navier.SCOPE
+    assert model_traceability_summary(model) == {
+        "status": "PASS",
+        "scope": navier.SCOPE,
+        "scope_status": "QUALIFIED_BOUNDED",
+    }
+
     model.analysis.parameters.pop(navier.OPTION)
     assert navier.witness_requested(model) is False
     default_report = preflight_model(model)
 
-    assert opt_in_report.status == default_report.status == "EXPERIMENTAL_ROUTE"
-    assert opt_in_report.qualified_scope is None
+    assert default_report.status == "EXPERIMENTAL_ROUTE"
     assert default_report.qualified_scope is None
 
 
