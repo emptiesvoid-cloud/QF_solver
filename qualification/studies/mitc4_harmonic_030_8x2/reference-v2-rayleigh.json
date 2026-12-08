@@ -1,0 +1,105 @@
+{
+  "frequency_hz": [
+    0.0,
+    4.181750354183745,
+    7.945325672949115,
+    8.36350070836749,
+    8.781675743785865,
+    12.545251062551234,
+    16.72700141673498
+  ],
+  "alpha": 2.1019769906960266,
+  "beta": 0.0,
+  "zeta_first": 0.02,
+  "convention": "exp(+i omega t); real nodal load (imaginary amplitude zero)",
+  "monomodal": [
+    [
+      0.00031294674336512454,
+      0.0
+    ],
+    [
+      0.00041696581637000555,
+      -1.111908853388712e-05
+    ],
+    [
+      0.0027864486007866214,
+      -0.0010860005534490615
+    ],
+    [
+      -1.2843834755122785e-09,
+      -0.007823668532752561
+    ],
+    [
+      -0.0026142123852521356,
+      -0.0010711893965508047
+    ],
+    [
+      -0.00024978189425456414,
+      -1.1989530861234184e-05
+    ],
+    [
+      -0.00010424145295325987,
+      -2.779772072668994e-06
+    ]
+  ],
+  "full_spectral": [
+    [
+      0.0003129467433651245,
+      0.0
+    ],
+    [
+      0.00041696581637000544,
+      -1.1119088533887115e-05
+    ],
+    [
+      0.0027864486007866205,
+      -0.001086000553449061
+    ],
+    [
+      -1.2843834755142807e-09,
+      -0.00782366853275256
+    ],
+    [
+      -0.0026142123852521343,
+      -0.0010711893965508039
+    ],
+    [
+      -0.00024978189425456414,
+      -1.1989530861234184e-05
+    ],
+    [
+      -0.00010424145295325985,
+      -2.7797720726689938e-06
+    ]
+  ],
+  "max_relative_omitted_modes": 5.534752900143566e-16,
+  "phase_floor_m": 7.823668532752772e-05,
+  "kind": "frf",
+  "source": "WP04 8x2; F=M phi1 from target unloaded wheel K/M",
+  "ratios": [
+    0.0,
+    0.5,
+    0.95,
+    1.0,
+    1.05,
+    1.5,
+    2.0
+  ],
+  "probes": [
+    25
+  ],
+  "limits": {
+    "complex": 1e-06,
+    "static": 1e-09,
+    "residual": 1e-07,
+    "phase_deg": 0.0001
+  },
+  "revision": {
+    "id": "MITC4-8X2-SPECTRAL-RAYLEIGH-V2",
+    "historical_reference_sha256": "96c615b78ec08f8e3db95d8aa724fc1a4f01a7b07c4711a784b5ef56a13c7f98",
+    "reference_capture_archive_sha256": "d591f7e20ac97391c5ba07b2eeddacd0f0c7528b2f14926522cffdb98cf3b4ed",
+    "reference_operands_sha256": "14d6f001f20f8457cb258695e5921470782cdefd920080d701e2d4eef483f234",
+    "rule": "Replace the first eigenvalue alone with its generalized Rayleigh quotient on the stored pair and operators; apply its spectral increment at every frozen frequency, with all other terms fixed.",
+    "lambda_1_s2": "2761.44202525126343561314390452478244607704203279"
+  }
+}
