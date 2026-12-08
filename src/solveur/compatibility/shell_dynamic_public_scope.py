@@ -1,4 +1,4 @@
-"""Owner decisions for the frozen shell Newmark and damped FRF witnesses."""
+"""Owner decisions for the frozen shell dynamic witnesses."""
 
 import json
 from functools import lru_cache

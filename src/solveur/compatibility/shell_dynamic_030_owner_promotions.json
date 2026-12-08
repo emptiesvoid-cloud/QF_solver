@@ -305,6 +305,71 @@
           "guard_replay_receipt_sha256": "2c7a61c56cae9a07db8dadf09a2463480bdcdbeae2d2894ceaec6224fc310c5c"
         }
       }
+    },
+    {
+      "scope_id": "NAVIER-MITC4-MODAL-030-16x16",
+      "status": "QUALIFIED_BOUNDED",
+      "owner_decision": "ACCEPT_INSTALLED_PUBLIC_WITNESS_WITH_NATIVE_WARNING",
+      "decision_date": "2026-12-08",
+      "decision_source": "Owner explicitly approved the frozen model and accepted the native warning about generic mitc4-modal traceability after the audited end-to-end execution.",
+      "analysis": "modal",
+      "method": "eigh",
+      "scope": "Only the frozen planar isotropic MITC4 Navier 16x16 plate with the recorded supports and SciPy eigh settings. Six computed pairs with zero refinement are covered by exact residual and mass-orthogonality checks. Navier comparison covers the first four frequencies and the UZ groups 1, 2–3 and 4. No exhaustive spectral count is claimed.",
+      "input_json": "research/navier_guard_030/model-optin.json",
+      "input_json_sha256": "8dfad2d189613679dcb83b966bd4b3f5a1295e632747e58a074f023b79f141e4",
+      "loaded_model_sha256": "637f54a804589edf233bec30e89592f83751123bfb01898b58bdd93ebb76278a",
+      "base_model_without_opt_in_sha256": "5daabc9a9ae745a9d20555aaf6b567bc6e0c522c176832273fd6c691fb04a450",
+      "recorded_parameters": {
+        "backend": "scipy",
+        "eigenpairs": 6,
+        "refinement_iterations": 0,
+        "experimental_exact_navier_modal_guard": true,
+        "configured_native_tolerance": 1e-6,
+        "certified_comparative_tolerance": 1e-7,
+        "verification_profile": "quick"
+      },
+      "executed_source_commit": "3be70a138048e45eb47cfb1411434513277ecb1f",
+      "executed_wheel_sha256": "1499b47216b6f4212270856d77779ed456f42c18f9fc905d022f776e4571ed51",
+      "guard": {
+        "module": "solveur/core/analyses/navier_modal_exact.py",
+        "executed_module_sha256": "b92e52cffeacd289d15c0566875c50e9f79145ee324453d9a6563c51309e5666",
+        "threshold_inclusive": 1e-7,
+        "canonical_csr_sha256": {
+          "stiffness": "fe04a534e22d21dc3c4accbe1473be3199f0faca07c7826e61d93fb92c5b9307",
+          "mass": "d5a2760fc4fbe48adecc6d2591815a979440cd76e86e99b808872adc3dbd06b9"
+        }
+      },
+      "native_execution": {
+        "solve_status": "PASS",
+        "run_verdict": "WARNING",
+        "warning": "Qualification scope 'mitc4-modal' is not readiness PASS.",
+        "warning_accepted_by_owner": true,
+        "cli_exit": 0,
+        "guard_result": "PASS_CERTIFIED",
+        "certified_pairs": 6,
+        "mechanical_verdict": "PASS",
+        "max_relative_residual": 2.878374786837896e-9,
+        "max_relative_frequency_error": 0.015125317582572073,
+        "doublet_subspace_mac": 0.9999999231701934,
+        "max_mass_gram_error": 1.3322676295501878e-15
+      },
+      "evidence": {
+        "lot": "20261208T184528.027908Z",
+        "archive": "MITC4-NAVIER-16x16-E2E-evidence.zip",
+        "archive_sha256": "a2a275ec3b78cc28eb4931477dcd3b90299751cc45fa574b7de5d00a6017e596",
+        "manifest_sha256": "9cffe410a8a4fd6e56fcbe4e7a31234167b07369f950575f3139cf97d2985710",
+        "receipt_sha256": "8ec5aba9413f6ef35ac72b6e2a249b9bf56e2efbaa81ce0e59f17ab7df5f8d29",
+        "seal_sha256": "170469755a2a04ae16b76dfa0d496502857eeca41c29fefabd4f55c5b0766d0b",
+        "ledger_sha256": "6f52505b75b2c69db067d71b32bfe799130bcd743ae1c148b27278ecb5cb4c54",
+        "attempts_used": 1,
+        "maximum_attempts": 1,
+        "native_sha256": "af7b3be16a0aa1e75bb45181d9c9aa092e4eb0957190782212df0899e71a6762",
+        "operands_sha256": "a3e4cb39890765f3a4815781237ad66d007048ce3d12edf448221a28f99714ae",
+        "mapping_sha256": "0de3512ba51c823b521400e894f6c78f2cb4c298931977f724ef02a6932aba9f",
+        "terra_audit_member": "audit/terra.md",
+        "terra_audit_sha256": "3b81aec4018d92362edf0c42fd3c838f8732f93cf13edce05efd47f326082ec1",
+        "terra_exact_sha256": "9ef430a43f68753b6e3664a61cb6ee40c2019753d6aa3281d3a55f598f224c7c"
+      }
     }
   ]
 }
