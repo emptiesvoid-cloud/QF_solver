@@ -151,6 +151,160 @@
           ]
         }
       }
+    },
+    {
+      "scope_id": "MITC4-FRF-DAMPED-030-8x2",
+      "status": "QUALIFIED_BOUNDED",
+      "owner_decision": "APPROVE_WITH_LIMITATIONS",
+      "analysis": "harmonic_response",
+      "method": "direct_frequency",
+      "scope": "Only the frozen planar isotropic MITC4 8x2 cantilever in direct harmonic response, with the recorded mass-proportional Rayleigh damping and the bounded exact guard enabled. The revised spectral reference covers signed complex UZ at node 25 for the seven recorded frequencies.",
+      "input_json_sha256": "656440ffd471a9ecb88ae0f68c012162d22594e4e89e9bf2f5962a334e946386",
+      "loaded_model_sha256": "8ed6d246b4b753754ad02c32208291695c497dbfc83aedbee68fd6e35d7ff014",
+      "recorded_parameters": {
+        "backend": "scipy",
+        "frequencies_hz": [
+          0.0,
+          4.181750354183745,
+          7.945325672949115,
+          8.36350070836749,
+          8.781675743785865,
+          12.545251062551234,
+          16.72700141673498
+        ],
+        "rayleigh_alpha": 2.1019769906960266,
+        "rayleigh_beta": 0.0,
+        "experimental_exact_mitc4_harmonic_guard": true
+      },
+      "observable": {
+        "node": 25,
+        "dof": "UZ",
+        "quantity": "signed complex nodal displacement",
+        "unit": "m",
+        "reduced_dof_index_zero_based": 112,
+        "phase_convention": "exp(+i omega t); real nodal load (imaginary amplitude zero)",
+        "phase_floor_m": 7.823668532752772e-05
+      },
+      "guard": {
+        "option": "experimental_exact_mitc4_harmonic_guard",
+        "enabled": true,
+        "reduced_residual_limit_inclusive": 1e-07,
+        "global_residual_limit_inclusive": 1e-07,
+        "max_exact_checks": 7,
+        "dimension": 120,
+        "max_csr_terms": 14400,
+        "max_csr_terms_per_row": 120,
+        "cooperative_seconds_per_check": 2.0
+      },
+      "executed_source_commit": "8afe6c6f954fd1a98edfc2a6716ce9cc41201e18",
+      "executed_wheel_sha256": "90a25ab224de258ac1d014c16a5f2c986adf9cfc9396c1d966ead70f46398f60",
+      "evidence": {
+        "sweep": {
+          "source_commit": "8afe6c6f954fd1a98edfc2a6716ce9cc41201e18",
+          "wheel_sha256": "90a25ab224de258ac1d014c16a5f2c986adf9cfc9396c1d966ead70f46398f60",
+          "manifest_sha256": "381c0c0b08ac4c644028120f091b7fe837526a295ebb3410be83f1cb498d8232",
+          "archive_sha256": "4d87954de58a8d63e98a9aa092f0e051fc696de0b69b650155aad156e84ada83",
+          "receipt_sha256": "429dc5cfaf4416b80fc55be692f3e6957f94458b01db1af4247948ab6d5dc197",
+          "native_member": "native.json",
+          "native_sha256": "247b4214a525ccab267e95b29f9ad8accd7b232b80e634452e1b776f5ce5222d",
+          "native_solve_status": "PASS",
+          "native_run_verdict": "WARNING",
+          "cli_exit": 0,
+          "launcher_status": "CAPTURE_DIAGNOSTIC",
+          "coverage": "7/7",
+          "journals": [
+            {
+              "frequency_hz": 0.0,
+              "journal_member": "frequency-00/events.json",
+              "sha256": "27e1e456ad1bfc20ed7d81192ba06f734008b4aa33a420ac9105958daf2bda1f"
+            },
+            {
+              "frequency_hz": 4.181750354183745,
+              "journal_member": "frequency-01/events.json",
+              "sha256": "d1e758cf17e016383150cde6fe557067094f93d1160bdae5a90cd805e7934e40"
+            },
+            {
+              "frequency_hz": 7.945325672949115,
+              "journal_member": "frequency-02/events.json",
+              "sha256": "b4e8e70750a9cada9581838e6b227b069df2ad42662bff9f8c7c931493be9240"
+            },
+            {
+              "frequency_hz": 8.36350070836749,
+              "journal_member": "frequency-03/events.json",
+              "sha256": "9c1d2a58274382cb2845597ae07d4c6dffbae20cbbaf9ea36dbbaaae340b6a06"
+            },
+            {
+              "frequency_hz": 8.781675743785865,
+              "journal_member": "frequency-04/events.json",
+              "sha256": "e367c50ffd1c85a9d4c44cd814752a0280021ff38b1bfe580df67266275b30ae"
+            },
+            {
+              "frequency_hz": 12.545251062551234,
+              "journal_member": "frequency-05/events.json",
+              "sha256": "db77ed422d6030be17dcc3f9bb68f276adb6e50af7659984de41c6581ca5ff7a"
+            },
+            {
+              "frequency_hz": 16.72700141673498,
+              "journal_member": "frequency-06/events.json",
+              "sha256": "8ef358384425bd9d6dc473da600ce47095a8c633e86774aff67d7eb234387c9e"
+            }
+          ]
+        },
+        "reference_generation_certificate": {
+          "repo_path": "qualification/studies/mitc4_harmonic_030_8x2/reference-generation-certificate.json",
+          "sha256": "617e7849c9ce653c4d5e7e704f731a4f1a99f0b3634a3620da42ac950e53701b"
+        },
+        "reference_revision": "MITC4-8X2-SPECTRAL-RAYLEIGH-V2",
+        "historical_reference_sha256": "96c615b78ec08f8e3db95d8aa724fc1a4f01a7b07c4711a784b5ef56a13c7f98",
+        "reference_v2_sha256": "24546f47c119ecfd38dd493c02c79962f9b7051923ab8dd6255cccd622dbe2cc",
+        "reference_capture_archive_sha256": "d591f7e20ac97391c5ba07b2eeddacd0f0c7528b2f14926522cffdb98cf3b4ed",
+        "reference_capture_operands_sha256": "14d6f001f20f8457cb258695e5921470782cdefd920080d701e2d4eef483f234",
+        "zero_hz_rejected_candidate_archive_sha256": "653134b183dcc94aa19dd9138d05a800a013fbc3436c6899c66bc95355e9db90",
+        "offline_replay": {
+          "comparator_sha256": "c8bcb5ef8606c2dc074985ec6af39612d683561edc7bb0aafeaddce45b1692b0",
+          "receipt_sha256": "1b314b95b2fe143087c976100ecbc944b44cb9d43d6609694f37e0ec4b315454",
+          "ledger_sha256": {
+            "harmonic": "42917807a9d398a071ec568986d1f1ac20ab1a5575f89315a9b9ac1cd9bbd4e1",
+            "reference_capture": "9e7ee5fda31eac01069c11abb0559ad5b5d32efcefd030defb4f0a7effac0d17"
+          },
+          "phase_amplitude_floor_m": 7.823668532752772e-05,
+          "limits": {
+            "complex": 1e-06,
+            "static": 1e-09,
+            "residual": 1e-07,
+            "phase_deg": 0.0001
+          },
+          "historical": {
+            "verdict": "FAIL",
+            "metrics": {
+              "complex": 1.646907679100351e-07,
+              "phase_deg": 9.436079830401859e-06,
+              "static": 6.383506400167944e-09,
+              "residual": 1.6573512691308693e-09
+            }
+          },
+          "revised": {
+            "verdict": "PASS",
+            "metrics": {
+              "complex": 6.739928823076417e-10,
+              "phase_deg": 3.003837176211467e-08,
+              "static": 1.8314927249718505e-10,
+              "residual": 1.6573512691308693e-09
+            }
+          },
+          "reference_review": {
+            "reviewer_role": "Terra counter-review",
+            "result": "Favorable to Owner review of this bounded reference revision",
+            "checked": "Independent Rayleigh calculation and eigenpair residual; all fourteen complex increments, resonance, unchanged criteria, boundaries"
+          }
+        },
+        "reviewed_transfer": {
+          "source_commit": "d7c392709db275f1102ef3b82c72ffcab6e7a3e5",
+          "wheel_sha256": "f419a7dab460926f5593f11e24183660117c6eca82e5ba48cb8b6582c772f51b",
+          "wheel_identity_receipt_sha256": "88270df444b59541e25a36b1fd402040267d4c87b23f0aa84411b9f2d012d8d4",
+          "guard_replay_receipt_sha256": "2c7a61c56cae9a07db8dadf09a2463480bdcdbeae2d2894ceaec6224fc310c5c"
+        }
+      }
     }
   ]
 }

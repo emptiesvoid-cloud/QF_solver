@@ -9,10 +9,15 @@ from solveur.compatibility.mitc3_public_scope import model_sha256
 
 
 @lru_cache(maxsize=1)
-def _decisions() -> dict[tuple[str, str], dict[str, Any]]:
+def _decisions() -> dict[tuple[str, str], dict[str, str]]:
     resource = files("solveur.compatibility").joinpath("shell_dynamic_030_owner_promotions.json")
     document = json.loads(resource.read_bytes())
-    return {(case["analysis"], case["method"]): case for case in document["cases"]}
+    scopes_by_route: dict[tuple[str, str], dict[str, str]] = {}
+    for case in document["cases"]:
+        if case["status"] == "QUALIFIED_BOUNDED":
+            route = case["analysis"], case["method"]
+            scopes_by_route.setdefault(route, {})[case["loaded_model_sha256"]] = case["scope_id"]
+    return scopes_by_route
 
 
 def shell_dynamic_public_scope(model: Any) -> str | None:
@@ -21,11 +26,11 @@ def shell_dynamic_public_scope(model: Any) -> str | None:
 
     if not isinstance(model, FiniteElementModel):
         return None
-    record = _decisions().get((model.analysis.type, model.analysis.method))
-    if record is None or record["status"] != "QUALIFIED_BOUNDED":
+    scopes = _decisions().get((model.analysis.type, model.analysis.method))
+    if scopes is None:
         return None
     try:
         fingerprint = model_sha256(model)
     except (TypeError, ValueError):
         return None
-    return record["scope_id"] if fingerprint == record["loaded_model_sha256"] else None
+    return scopes.get(fingerprint)
