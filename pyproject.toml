@@ -117,6 +117,7 @@ include = ["qf_solver*", "solveur*"]
   "mitc3_newmark_030_owner_promotion.json",
   "mitc3_static_wp04_030_owner_promotion.json",
   "mitc4_static_wp04_030_owner_promotion.json",
+  "shell_dynamic_030_owner_promotions.json",
 ]
 
 [tool.setuptools.data-files]

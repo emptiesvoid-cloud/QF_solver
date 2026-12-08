@@ -1,0 +1,156 @@
+{
+  "schema": "qfsolver-public-owner-promotion-v1",
+  "executed_source_commit": "615f8b665e7593fca414048acdeaa076bc7fdc54",
+  "executed_wheel_sha256": "e4e528b2ef4233f69dc138ba15da22ec8ac34af133d0d8724f3c7b9339633667",
+  "cases": [
+    {
+      "scope_id": "MITC4-NEWMARK-WP04-030-8x2",
+      "status": "QUALIFIED_BOUNDED",
+      "owner_decision": "APPROVE_WITH_LIMITATIONS",
+      "analysis": "transient_dynamic",
+      "method": "newmark",
+      "scope": "Only the frozen MITC4 8x2 console in undamped free vibration of its first QF mode. The comparison covers signed tip UZ and time integration at the tested step over 160 steps. The QF-mode reference provides no independent evidence of spatial accuracy.",
+      "input_json_sha256": "e38d50f6af3c643f4763b2e60434c49037da958490b7d42c5832f229410d250c",
+      "loaded_model_sha256": "c3bec54d679466a23cf6718f256ff8fc50d82c37894108eae57b4e5295c9a53f",
+      "recorded_parameters": {
+        "backend": "scipy",
+        "time_step": 0.0014945894591117854,
+        "steps": 160,
+        "newmark_beta": 0.25,
+        "newmark_gamma": 0.5,
+        "rayleigh_alpha": 0.0,
+        "rayleigh_beta": 0.0
+      },
+      "observable": {
+        "name": "tip_uz",
+        "quantity": "signed UZ",
+        "unit": "m",
+        "initial_amplitude_m": 0.0001,
+        "reference_frequency_hz": 8.36350070836749,
+        "time_samples": 160
+      },
+      "evidence": {
+        "campaign_case": "a-mitc4-newmark",
+        "archive": "a-mitc4-newmark-execution-evidence.zip",
+        "archive_sha256": "460e18e31c580df5de979181bc9d4e733a7f70e86a6d81eb7d1b843fb11a3cee",
+        "archive_member_sha256": {
+          "model.json": "e38d50f6af3c643f4763b2e60434c49037da958490b7d42c5832f229410d250c",
+          "reference.json": "0620d014cb45cdbf6ea1577df613fe7eac7b3c0ce696c17c76558a8a633633e5",
+          "manifest.json": "ba0d6e2d8f6e1b687e9ffffdb0c303a437f548e6aaab75cc7d9fa80f16aaf378",
+          "ledger.json": "e45891e0bb4a8c3a1efb1d6c147f367b2168ef26fc66ad0aefd8fb7f1192fcdb",
+          "preflight/receipt.json": "d26355641d52588649d3c171f6ccddd7a4e52748ce15024f8699eae77dfbb051",
+          "execute/route.json": "b7c36d0fff13aafaa24d0c557cc0e80272982ee478373574c38c2f0ceb572353",
+          "execute/receipt.json": "b54c741be67cca69593cb9b600da1eb87070d440b7059c40be089f0d3c9bdead",
+          "execute/cli.json": "2005016b8e82ae401e9b7d736bc13482310d6914c5420889314310d11b94dbe3",
+          "execute/native.json": "951bd26b2a5d2b53740b037cb73be19a8669a309e7de012080c0ba94258306b6",
+          "execute/seal.json": "88e57d3b341c7a6021b69ffe52713be1bf037dd68a67cdfacedca4b1c404985b"
+        },
+        "offline_replay_sha256": "f437a7f2cf59b3a70a587fc6239c926a5400117d7b545a088dd52302fe8e810f",
+        "ledger_state": "1/1",
+        "launcher_status": "PASS",
+        "mechanical_status": "PASS",
+        "cli_return_code": 0,
+        "native_solve_status": "PASS",
+        "native_public_verdict": "WARNING",
+        "native_warnings": [
+          "Qualification scope 'mitc4-transient-dynamic' is not readiness PASS."
+        ],
+        "metrics": {
+          "rms": 0.0026231792670129215,
+          "discrete_rms": 1.6693959296605326e-08,
+          "return_error": 2.0825361158450075e-05,
+          "energy_drift": 3.6024285657799156e-11,
+          "dynamic_residual": 2.4342601916244137e-11
+        },
+        "limits": {
+          "rms": 0.003,
+          "return_error": 0.02,
+          "energy_drift": 1e-08,
+          "dynamic_residual": 1e-07,
+          "discrete_rms": 1e-06
+        }
+      }
+    },
+    {
+      "scope_id": "MITC3-FRF-DAMPED-030-24x6",
+      "status": "QUALIFIED_BOUNDED",
+      "owner_decision": "APPROVE_WITH_LIMITATIONS",
+      "analysis": "harmonic_response",
+      "method": "direct_frequency",
+      "scope": "Only the frozen planar isotropic MITC3 24x6 console at the three recorded frequencies, with mass-proportional Rayleigh damping and the exact MITC3 guard enabled. The comparison covers signed mean complex UZ at seven tip probes against the full QF spectral response of the discrete system.",
+      "input_json_sha256": "ebb567b4f4e5339c3d6686ee39634747134981d34c3c5b80e75322afaa6f4e42",
+      "loaded_model_sha256": "3dae6949eac547c2f889f5a708a71c311c4c0ad71e288614a2458cf944951862",
+      "recorded_parameters": {
+        "frequencies_hz": [
+          7.92162457862216,
+          8.338552188023328,
+          8.755479797424496
+        ],
+        "rayleigh_alpha": 2.0957067436375345,
+        "rayleigh_beta": 0.0,
+        "experimental_exact_mitc3_guard": true
+      },
+      "observable": {
+        "quantity": "signed complex spatial mean UZ",
+        "unit": "m",
+        "probe_nodes": [
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174
+        ],
+        "phase_convention": "exp(+i omega t); real nodal load (imaginary amplitude zero)",
+        "phase_floor_m": 6.785444431556094e-05
+      },
+      "evidence": {
+        "campaign_case": "c-mitc3-harmonic",
+        "archive": "evidence.zip",
+        "archive_sha256": "fd59d5beff8b1ef91b2aa8a6a33bff5be2b963116f463ff225a70473dbb65d87",
+        "archive_member_sha256": {
+          "model.json": "ebb567b4f4e5339c3d6686ee39634747134981d34c3c5b80e75322afaa6f4e42",
+          "reference.json": "0644486cbd3d8cb278e622873d4184d305fc8459aa28f7a8ed334f1f32fa3b62",
+          "manifest.json": "479e26bbb0d8e563051965696d3c97553b521a8c6edaa7a14282b9762dedadf5",
+          "ledger.json": "b29486bad4324922a2ca73609893e85dbb04fab812be8b28c2bdd5984812d188",
+          "preflight/receipt.json": "bbd473cb230d7ce289a7742bc3bf354d7bc8a58291531367a9e95e0cc98ae9c2",
+          "execute/route.json": "a4c6c597e79cca66d458fe7a930e5d3e2b885a5e7eb90604cd44d1b92e266406",
+          "execute/receipt.json": "16a30b814274f577c3a025108e44e914f79a7a503450f6dab8848f1c0a97bbdd",
+          "execute/cli.json": "2005016b8e82ae401e9b7d736bc13482310d6914c5420889314310d11b94dbe3",
+          "execute/native.json": "8cd1e2821ed5ce02d559cc848d506f3ef693d8749cac0132c31bd122ecae15d5",
+          "execute/seal.json": "b2115a2a69d892ba65a6a98cbb707f959b74abca0ae7bdb53bbb415860780cd2"
+        },
+        "offline_replay_sha256": "f437a7f2cf59b3a70a587fc6239c926a5400117d7b545a088dd52302fe8e810f",
+        "ledger_state": "1/1",
+        "launcher_status": "PASS",
+        "mechanical_status": "PASS",
+        "cli_return_code": 0,
+        "native_solve_status": "PASS",
+        "native_public_verdict": "WARNING",
+        "native_warnings": [
+          "Maturity 'experimental' is used under profile 'quick'.",
+          "Qualification scope 'mitc3-harmonic-response' is not readiness PASS."
+        ],
+        "metrics": {
+          "complex": 4.149422612267652e-08,
+          "phase_deg": 2.377434324195245e-06,
+          "relative_residual": 8.782662176849236e-09
+        },
+        "limits": {
+          "complex": 1e-05,
+          "phase_deg": 0.001,
+          "relative_residual": 1e-07
+        },
+        "spectral_reference_provenance": {
+          "modal_archive_sha256": "db4adbc7dceae264710251f4ce7e0e5a9330c2ed6e4fdd0a597269010c56f30d",
+          "reference_operand_sha256": "7a70ae7c47142101240234a99e143906428a9c3a20ce33eaa35a016824673941",
+          "relative_target_matrix_differences": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ]
+}
