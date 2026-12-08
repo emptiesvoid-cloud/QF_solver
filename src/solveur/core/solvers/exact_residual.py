@@ -1,11 +1,12 @@
 """Bounded exact arithmetic for the opt-in complex residual countercheck."""
 from decimal import Decimal, localcontext
 from fractions import Fraction
+from time import perf_counter
 
 import numpy as np
 
 
-def exact_complex_residual(matrix, rhs, solution, limit):
+def exact_complex_residual(matrix, rhs, solution, limit, *, deadline=None):
     """Compare squared norms of the represented binary64 system, with no new solve."""
     if (matrix.nnz > 250_000 or max(matrix.shape) > 4_096
             or matrix.dtype != np.complex128 or rhs.dtype != np.complex128
@@ -23,6 +24,8 @@ def exact_complex_residual(matrix, rhs, solution, limit):
     x = [parts(z) for z in solution]
     residual_sq = rhs_sq = product_sq = Fraction(0)
     for row, value in enumerate(rhs):
+        if deadline is not None and perf_counter() >= deadline:
+            raise TimeoutError("Exact residual evaluation deadline exceeded")
         pr = pi = Fraction(0)
         for k in range(matrix.indptr[row], matrix.indptr[row + 1]):
             ar, ai = parts(matrix.data[k])
@@ -40,9 +43,12 @@ def exact_complex_residual(matrix, rhs, solution, limit):
     denominator_sq = max(rhs_sq, product_sq)
     accepted = residual_sq <= Fraction(limit)**2 * denominator_sq
     if denominator_sq == 0:
-        return accepted, "0" if residual_sq == 0 else "Infinity"
-    ratio_sq = residual_sq / denominator_sq
-    with localcontext() as context:
-        context.prec = 40
-        precise_ratio = (Decimal(ratio_sq.numerator) / Decimal(ratio_sq.denominator)).sqrt()
+        precise_ratio = "0" if residual_sq == 0 else "Infinity"
+    else:
+        ratio_sq = residual_sq / denominator_sq
+        with localcontext() as context:
+            context.prec = 40
+            precise_ratio = (Decimal(ratio_sq.numerator) / Decimal(ratio_sq.denominator)).sqrt()
+    if deadline is not None and perf_counter() >= deadline:
+        raise TimeoutError("Exact residual evaluation deadline exceeded")
     return accepted, str(precise_ratio)

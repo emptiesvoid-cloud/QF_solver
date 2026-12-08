@@ -365,6 +365,16 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
         if analysis == "transient_dynamic" and method == "modal_newmark"
         else analysis
     )
+    from solveur.core.analyses.mitc4_harmonic_exact import OPTION, witness_requested
+    from solveur.core.errors import InputValidationError
+
+    if OPTION in getattr(analysis_settings, "parameters", {}):
+        try:
+            witness_requested(model)
+        except InputValidationError as exc:
+            failure = _result("UNSUPPORTED_ROUTE", "MITC4_HARMONIC_EXACT_SCOPE", str(exc),
+                              None, _normalize_analysis(analysis), None, route)
+            return ModelCompatibilityReport((failure,))
     loads = _load_categories(model)
     nodal_traction_targets = {
         load.element for load in getattr(model, "distributed_loads", []) if isinstance(load, Quad8NodalTraction)

@@ -12,6 +12,7 @@ from solveur.core.assembly.assembler import GlobalAssembler
 from solveur.core.audit import SolverAudit
 from solveur.core.analyses.dynamic_reduction import DynamicDofReducer
 from solveur.core.analyses.dynamic_controls import rayleigh_damping_definition
+from solveur.core.analyses.mitc4_harmonic_exact import SweepExactResidual, witness_requested
 from solveur.core.errors import InputValidationError, MeshValidationError, NumericalConvergenceError
 from solveur.core.solvers.linear import (
     LinearSystemSolver,
@@ -41,6 +42,7 @@ class HarmonicResponseSolver:
     def solve(self, model: FiniteElementModel) -> HarmonicResult:
         if model.analysis.method not in self.supported_methods:
             raise InputValidationError(f"Unsupported harmonic method {model.analysis.method!r}.")
+        exact_check = SweepExactResidual() if witness_requested(model) else None
         residual_limit = validate_residual_failure_tolerance(
             model.analysis.parameters,
             "harmonic_residual_failure_tolerance",
@@ -85,12 +87,25 @@ class HarmonicResponseSolver:
         linear_relative_residuals: list[float] = []
         for frequency_index, frequency in enumerate(frequencies):
             options = {}
+            if exact_check is not None:
+                options["exact_residual_check"] = exact_check
             if self.experimental_exact_mitc3_guard:
                 options["experimental_exact_residual"] = True
             if self.observer is not None:
+                guard_seen = False
+
                 def observe_guard(record):
+                    nonlocal guard_seen
+                    guard_seen = True
                     self.observer(frequency_index, float(frequency), "linear_guard", record)
                 options["guard_observer"] = observe_guard
+                if exact_check is not None:
+                    def observe_rejection(matrix, rhs, candidate, error):
+                        if not guard_seen:
+                            observe_guard(dict(decision="REJECT_INVALID", reason=str(error), limit=residual_limit))
+                        self.observer(frequency_index, float(frequency), "linear_rejected_operands",
+                                      dict(matrix=matrix, rhs=rhs, candidate=candidate))
+                    options["rejected_operands_observer"] = observe_rejection
             omega = 2.0 * math.pi * frequency
             dynamic_stiffness = reduced_stiffness + (1j * omega) * reduced_damping
             dynamic_stiffness = dynamic_stiffness - (omega**2) * reduced_mass
@@ -123,6 +138,10 @@ class HarmonicResponseSolver:
                 if self.observer is not None:
                     self.observer(frequency_index, float(frequency), "full_guard",
                                   dict(decision="REJECT", relative=relative_residual, limit=limit))
+                    if exact_check is not None:
+                        self.observer(frequency_index, float(frequency), "full_rejected_operands",
+                                      dict(stiffness=stiffness, mass=mass, damping=damping,
+                                           loads=loads, response=response, free=free, omega=omega))
                 raise NumericalConvergenceError(
                     f"Harmonic residual is abnormal at {frequency:.9g} Hz: "
                     f"relative={relative_residual:.6e}, allowed={limit:.6e}."
