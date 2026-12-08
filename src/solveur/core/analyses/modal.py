@@ -24,6 +24,7 @@ from solveur.core.assembly.assembler import GlobalAssembler
 from solveur.core.audit import SolverAudit
 from solveur.core.analyses.dynamic_reduction import DynamicDofReducer
 from solveur.core.analyses import mitc3_modal_exact
+from solveur.core.analyses import navier_modal_exact
 from solveur.core.analyses.mitc4_modal_exact import validate_witness, witness_requested
 from solveur.core.errors import (
     InputValidationError,
@@ -68,6 +69,7 @@ class ModalAnalysisSolver:
         run_started = perf_counter()
         exact_mitc3 = mitc3_modal_exact.witness_requested(model)
         exact_mitc4 = witness_requested(model)
+        exact_navier = navier_modal_exact.witness_requested(model)
         report = self.validator.validate(model)
         if report.status == "FAIL":
             raise MeshValidationError("Mesh validation failed: " + "; ".join(report.errors))
@@ -267,7 +269,8 @@ class ModalAnalysisSolver:
         frequencies = np.sqrt(values) / (2.0 * math.pi)
         full_modes = np.column_stack([reducer.expand_state(vectors[:, index]) for index in range(values.size)])
         preflight_reason, preflight_operations = (
-            (None, 0) if exact_mitc3 or exact_mitc4 else _modal_eigenpair_preflight(kff, mff, values, vectors)
+            (None, 0) if exact_mitc3 or exact_mitc4 or exact_navier
+            else _modal_eigenpair_preflight(kff, mff, values, vectors)
         )
         preflight_validation = (
             None
@@ -326,6 +329,11 @@ class ModalAnalysisSolver:
             validation = validate_witness(
                 kff, mff, values, vectors, method=used_method,
                 iterations=refinement["iterations_performed"],
+            )
+        elif exact_navier:
+            validation = navier_modal_exact.validate_witness(
+                kff, mff, values, vectors, method=used_method,
+                iterations=refinement["iterations_performed"], tolerance=residual_limit,
             )
         else:
             validation = validate_modal_eigenpairs(

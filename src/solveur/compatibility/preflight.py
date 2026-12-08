@@ -375,6 +375,25 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             failure = _result("UNSUPPORTED_ROUTE", "MITC4_HARMONIC_EXACT_SCOPE", str(exc),
                               None, _normalize_analysis(analysis), None, route)
             return ModelCompatibilityReport((failure,))
+    from solveur.core.analyses.navier_modal_exact import (
+        OPTION as NAVIER_MODAL_OPTION,
+        witness_requested as navier_modal_witness_requested,
+    )
+
+    if NAVIER_MODAL_OPTION in getattr(analysis_settings, "parameters", {}):
+        try:
+            navier_modal_witness_requested(model)
+        except InputValidationError as exc:
+            failure = _result(
+                "UNSUPPORTED_ROUTE",
+                "NAVIER_MODAL_EXACT_SCOPE",
+                str(exc),
+                None,
+                _normalize_analysis(analysis),
+                None,
+                route,
+            )
+            return ModelCompatibilityReport((failure,))
     loads = _load_categories(model)
     nodal_traction_targets = {
         load.element for load in getattr(model, "distributed_loads", []) if isinstance(load, Quad8NodalTraction)

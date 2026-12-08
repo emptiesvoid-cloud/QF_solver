@@ -178,7 +178,8 @@ def _pair_check(stiffness, mass, coefficients, value, vector, tolerance, operati
 
 
 def evaluate_bounded(stiffness, mass, values, vectors, *, limits, tolerance,
-                     seconds, operator_digests=None, digest=dense_operator_digest):
+                     seconds, operator_digests=None, digest=dense_operator_digest,
+                     allow_equal_eigenvalues=False, strict_order_pairs=()):
     """Evaluate every pair or return INCONCLUSIVE when any guard is reached."""
     deadline = perf_counter() + min(seconds, limits.seconds)
     work = 0
@@ -214,7 +215,18 @@ def evaluate_bounded(stiffness, mass, values, vectors, *, limits, tolerance,
         if operator_digests is not None:
             if tuple(digest(matrix) for matrix in (stiffness, mass)) != operator_digests:
                 raise _Refuse("witness_operator_identity")
-            if values[0] <= 0 or not np.all(values[1:] > values[:-1]):
+            if not isinstance(allow_equal_eigenvalues, bool):
+                raise _Refuse("witness_pair_order")
+            if not isinstance(strict_order_pairs, tuple) or any(
+                isinstance(index, bool) or not isinstance(index, int)
+                or index < 0 or index + 1 >= count
+                for index in strict_order_pairs
+            ):
+                raise _Refuse("witness_pair_order")
+            ordered = (np.all(values[1:] >= values[:-1]) if allow_equal_eigenvalues
+                       else np.all(values[1:] > values[:-1]))
+            strict_pairs_pass = all(values[index] < values[index + 1] for index in strict_order_pairs)
+            if values[0] <= 0 or not ordered or not strict_pairs_pass:
                 raise _Refuse("witness_pair_order")
         matrix_budget = _IntegerBudget(limits.bits)
         coefficients = tuple(_scaled(matrix.data, deadline, matrix_budget) for matrix in (stiffness, mass))
