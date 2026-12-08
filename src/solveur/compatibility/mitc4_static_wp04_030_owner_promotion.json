@@ -1,0 +1,69 @@
+{
+  "schema": "qfsolver-public-owner-promotion-v1",
+  "scope_id": "MITC4-STATIC-WP04-030-4x1",
+  "status": "QUALIFIED_BOUNDED",
+  "owner_decision": "APPROVE_WITH_LIMITATIONS",
+  "analysis": "linear_static",
+  "method": "direct",
+  "parameters": {
+    "backend": "scipy"
+  },
+  "input_json_sha256": "e3c3ea1fa51adbb6b1056e343a07c777695914bbebd2b11a02a5549a25b612f4",
+  "loaded_model_sha256": "be1afcfb1aa0ccaefcafa5a4a9c79e42b06bab7d2629ad14350aaa1744085748",
+  "scope": "Only the frozen WP04 isotropic flat MITC4 4x1 cantilever on the direct static SciPy route. Evidence covers free residual, linear energy identity and UZ support reactions.",
+  "executed_source_commit": "e8735d730bc86f133c8baad1dbddc0bb34577e37",
+  "executed_wheel_sha256": "c448eb41f117107a01c23be2fc269414215d2a2b4d25b0051a9cac17a65b5482",
+  "evidence": {
+    "archive": "MITC4-WP04-030-4x1-R1-evidence.zip",
+    "archive_sha256": "8a3ddf86e524c8055138ad265eae5c29ce5fe1cf6f79b0bad38b1665abed7f9d",
+    "offline_receipt": "offline-closure-receipt.json",
+    "offline_receipt_sha256": "37164adcc33763ff36d3f7a8258c1ccfdae2d3809beba9b7220cd37108748327",
+    "native_output_sha256": "e7bb2879358d033566801fdc52ebbc20a20f369aecc5485e087a26af6ee2d183",
+    "capture_seal_sha256": "b1bc043a4eed59ef1bf8195e3db231f422e7194001c33adde212b4a9252100d3",
+    "original_manifest_sha256": "eb1b439c04e266754e9afd69c191cdcf415d71e09df954c4319292f3df025c68",
+    "execution_manifest_sha256": "55fd41f73473d187015be662fc20874c452a44336818e5bf4b9278b51d5ef07a",
+    "preflight_receipt_sha256": "02587402daecd76217b300c21484f1fd1d2173d056eb475274f13a4fd2f7d745",
+    "series_id": "dev-4182ea81197f",
+    "run_receipt_sha256": "abc3532c319813aff8708263d9b22a26d159f5428f1122af95b0f064d8a4fe8b",
+    "launcher_status": "PYTEST_FAILED",
+    "cli_return_code": 0,
+    "native_solve_status": "PASS",
+    "native_public_verdict": "PASS",
+    "metrics": {
+      "energy_identity_error": 1.219542170133158e-11,
+      "free_residual_ratio": 3.217393686168142e-11,
+      "reaction_relative_error": 3.259629011154175e-12
+    },
+    "limits": {
+      "energy_identity_error": 1e-10,
+      "free_residual_ratio": 1e-10,
+      "reaction_relative_error": 1e-10
+    },
+    "reaction_total_n": 999.9999999967404,
+    "executed_harness": {
+      "nodeid": "tests/unit/test_mitc4_wp04_execution.py::test_mitc4_static_wp04_4x1_execution",
+      "archive_member": "source/tests/unit/test_mitc4_wp04_execution.py",
+      "sha256": "9764e59152c9b47d4784b22e36647183fb4ecadb969e1adbf8e18669d037d09e"
+    },
+    "execution_ledger": {
+      "archive_member": "ledger-final.json",
+      "mandate_id": "DEVELOPMENT_AUTONOMOUS-MITC4-WP04-030-EXEC-2026-12-07",
+      "state": "1/1",
+      "sha256": "c6250b66aa1f6fb87158bd0656ea631352afe72879300d2f9852eb1e27cc9dac"
+    },
+    "inherited_manifest_fields": {
+      "harness.sha256": {
+        "value": "89e7426a2a0955021a70e9dfdaef9efc3cd90ebb0bc1d4543fe1d5058879fa3c",
+        "authoritative_field": "files.test_module.sha256 and executed registration/preflight"
+      },
+      "ledger": {
+        "preparation_mandate_id": "DEVELOPMENT_AUTONOMOUS-MITC4-WP04-030-PREFLIGHT-2026-12-07",
+        "authoritative_field": "execution registration and ledger-final.json"
+      }
+    }
+  },
+  "historical_wp04": {
+    "announced_passes": 14,
+    "individually_traceable_checks": 13
+  }
+}

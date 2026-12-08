@@ -441,11 +441,13 @@ def model_traceability_summary(model: object) -> dict[str, Any]:
     from solveur.compatibility.mitc3_modal_public_scope import mitc3_modal_public_scope
     from solveur.compatibility.mitc3_newmark_public_scope import mitc3_newmark_public_scope
     from solveur.compatibility.mitc3_static_wp04_public_scope import mitc3_static_wp04_public_scope
+    from solveur.compatibility.mitc4_static_wp04_public_scope import mitc4_static_wp04_public_scope
 
     bounded_scope = (
         mitc3_modal_public_scope(model)
         or mitc3_newmark_public_scope(model)
         or mitc3_static_wp04_public_scope(model)
+        or mitc4_static_wp04_public_scope(model)
     )
     if bounded_scope is not None:
         return {"status": "PASS", "scope": bounded_scope, "scope_status": "QUALIFIED_BOUNDED"}

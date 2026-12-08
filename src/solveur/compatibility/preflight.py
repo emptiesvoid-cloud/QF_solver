@@ -18,6 +18,7 @@ from solveur.compatibility.mitc3_newmark_public_scope import mitc3_newmark_publi
 from solveur.compatibility.mitc3_static_wp04_public_scope import mitc3_static_wp04_public_scope
 from solveur.compatibility.mitc3_public_scope import mitc3_public_scope
 from solveur.compatibility.mitc4_public_scope import mitc4_public_scope
+from solveur.compatibility.mitc4_static_wp04_public_scope import mitc4_static_wp04_public_scope
 from solveur.loads.entities import Quad8NodalTraction
 from solveur.mesh.quality_contract import INVALID, MeshQualityAssessment, assess_model
 from solveur.paths import project_path
@@ -444,6 +445,7 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             or mitc3_modal_public_scope(model)
             or mitc3_newmark_public_scope(model)
             or mitc3_static_wp04_public_scope(model)
+            or mitc4_static_wp04_public_scope(model)
         )
         if scope is not None:
             results = [
