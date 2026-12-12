@@ -13,9 +13,10 @@ def _decisions() -> dict[tuple[str, str], dict[str, str]]:
     resources = files("solveur.compatibility")
     dynamic = json.loads(resources.joinpath("shell_dynamic_030_owner_promotions.json").read_bytes())
     lot07 = json.loads(resources.joinpath("mitc4_static_lot07_030_owner_promotion.json").read_bytes())
+    lot07_t2 = json.loads(resources.joinpath("mitc4_static_lot07_t2_030_owner_promotion.json").read_bytes())
     membrane = json.loads(resources.joinpath("mitc3_static_membrane_030_owner_promotion.json").read_bytes())
     scopes_by_route: dict[tuple[str, str], dict[str, str]] = {}
-    for case in (*dynamic["cases"], lot07, membrane):
+    for case in (*dynamic["cases"], lot07, lot07_t2, membrane):
         if case["status"] == "QUALIFIED_BOUNDED":
             route = case["analysis"], case["method"]
             scopes_by_route.setdefault(route, {})[case["loaded_model_sha256"]] = case["scope_id"]

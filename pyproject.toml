@@ -119,6 +119,7 @@ include = ["qf_solver*", "solveur*"]
   "mitc3_static_membrane_030_owner_promotion.json",
   "mitc4_static_wp04_030_owner_promotion.json",
   "mitc4_static_lot07_030_owner_promotion.json",
+  "mitc4_static_lot07_t2_030_owner_promotion.json",
   "shell_dynamic_030_owner_promotions.json",
 ]
 
