@@ -423,6 +423,22 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             load_categories=(*loads, "surface_traction_nodal") if index in nodal_traction_targets else loads,
         )
         results.append(result)
+    if any(e.type == "HEX8_L1_EXPERIMENTAL" for e in getattr(model, "elements", [])):
+        from solveur.experimental.j7_l1.scope import matches_witness
+
+        if not matches_witness(model):
+            results.append(
+                _result(
+                    "UNSUPPORTED_ROUTE",
+                    "EXPERIMENTAL_SCOPE_UNSUPPORTED",
+                    "HEX8_L1_EXPERIMENTAL requires the frozen J7 16x2x2 model, loads and direct options.",
+                    "HEX8_L1_EXPERIMENTAL",
+                    _normalize_analysis(analysis),
+                    "isotropic_3d",
+                    route,
+                    "EXPERIMENTAL_NOT_QUALIFIED",
+                )
+            )
     eas_scope_errors = hex8_eas_scope_errors(model)
     if eas_scope_errors:
         results.append(

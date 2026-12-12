@@ -37,6 +37,11 @@ class ElementSpec:
     factory: Callable[[object], ElementProtocol]
 
 
+def _paired_l1_only(material: object) -> ElementProtocol:
+    # A single 24-dof brick has no independent L1 stiffness.
+    raise ValueError("HEX8_L1_EXPERIMENTAL requires the paired J7 static assembler.")
+
+
 class ElementRegistry:
     """Central list of element families supported by the solver."""
 
@@ -82,6 +87,9 @@ class ElementRegistry:
                 "von_mises_elastoplastic_3d",
             ),
             Hex8Element,
+        ),
+        "HEX8_L1_EXPERIMENTAL": ElementSpec(
+            "HEX8_L1_EXPERIMENTAL", 8, SOLID_DOFS, ("isotropic_3d",), _paired_l1_only,
         ),
         HEX8_EAS_EXPERIMENTAL: ElementSpec(
             HEX8_EAS_EXPERIMENTAL,

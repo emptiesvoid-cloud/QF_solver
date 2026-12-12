@@ -48,6 +48,10 @@ class LinearStaticSolver:
             raise ValueError("detail_level must be 'full' or 'summary'.")
         if not model.contacts:
             validate_residual_failure_tolerance(model.analysis.parameters)
+        if any(element.type == "HEX8_L1_EXPERIMENTAL" for element in model.elements):
+            from solveur.experimental.j7_l1.solver import solve_paired
+
+            return solve_paired(model, self.validator, self.assembler, telemetry)
         diagnostic_option = model.analysis.parameters.get("experimental_eas_exact_residual_diagnostic", False)
         if not isinstance(diagnostic_option, bool):
             raise ValueError("experimental_eas_exact_residual_diagnostic must be a boolean.")

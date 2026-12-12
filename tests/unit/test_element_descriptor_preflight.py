@@ -15,7 +15,8 @@ from solveur.core.model import FiniteElementModel
 
 def test_all_existing_element_descriptors_are_complete() -> None:
     assert set(DESCRIPTORS) == {
-        "BEAM2", "MITC3", "MITC4", "TET4", "TET10", "HEX8", "HEX8_EAS_EXPERIMENTAL", "HEX20", "WEDGE6", "DISCRETE"
+        "BEAM2", "MITC3", "MITC4", "TET4", "TET10", "HEX8", "HEX8_EAS_EXPERIMENTAL",
+        "HEX8_L1_EXPERIMENTAL", "HEX20", "WEDGE6", "DISCRETE",
     }
     for descriptor in DESCRIPTORS.values():
         assert descriptor.canonical_name
@@ -48,6 +49,8 @@ def test_supported_and_experimental_routes_remain_distinct() -> None:
     assert get_maturity("TET4", "linear_static") == "QUALIFIED_BOUNDED"
     eas = check_compatibility("HEX8_EAS_EXPERIMENTAL", "linear_static", "isotropic_3d")
     assert eas.status == "EXPERIMENTAL_ROUTE"
+    l1 = check_compatibility("HEX8_L1_EXPERIMENTAL", "linear_static", "isotropic_3d")
+    assert l1.status == "EXPERIMENTAL_ROUTE" and l1.registry_maturity is None
     assert eas.registry_maturity is None
     assert "not qualified" in " ".join(get_element_descriptor("HEX8_EAS_EXPERIMENTAL").route_restrictions)
 

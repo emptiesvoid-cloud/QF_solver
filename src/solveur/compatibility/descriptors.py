@@ -97,6 +97,13 @@ DESCRIPTORS: dict[str, ElementCapabilityDescriptor] = {
         "consistent", "Gauss-point stress", "Gmsh hexahedron8", ("scipy_sparse",),
         ("finite_kinematic_j2 is not qualified",), ("ELE-HEX8",),
     ),
+    "HEX8_L1_EXPERIMENTAL": ElementCapabilityDescriptor(
+        "HEX8_L1_EXPERIMENTAL", ("HEX8_L1_EXPERIMENTAL",), 3, 8, ("UX", "UY", "UZ"), "hexahedron",
+        ("QUAD4",), "L1 paired curvature constraint, mean divergence", ("isotropic_3d",),
+        ("linear_static",), ("nodal",), "none", "paired internal recovery", "no Gmsh alias",
+        ("scipy_dense",), ("J7 16x2x2 only, explicit disjoint axial pairs and frozen nodal loads",),
+        ("EXP-HEX8-L1-J7-16",),
+    ),
     "HEX8_EAS_EXPERIMENTAL": ElementCapabilityDescriptor(
         "HEX8_EAS_EXPERIMENTAL", ("HEX8_EAS_EXPERIMENTAL",), 3, 8, ("UX", "UY", "UZ"), "hexahedron",
         ("QUAD4",), "six-mode incompatible-strain EAS with mean divergence", ("isotropic_3d",),
