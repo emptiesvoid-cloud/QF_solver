@@ -1,0 +1,7 @@
+{
+  "reservation": "7e3565edb168038f378abf0233db165e9b57026fb6d570041056b23b142781aa",
+  "pid": 18980,
+  "start": "zero",
+  "factor": "one LU64",
+  "dispatch": "qf_solver.solve_model -> AnalysisRouter -> LinearStaticSolver -> solve_paired -> _solve_reduced"
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 import json
 from functools import lru_cache
 from hashlib import sha256
@@ -16,11 +17,20 @@ from solveur.io.json_reader import JsonModelReader
 
 
 @lru_cache(maxsize=1)
-def _scordelis_lo_decision() -> dict[str, Any]:
-    resource = files("solveur.compatibility").joinpath(
-        "mitc4_static_scordelis_lo_030_owner_promotion.json"
-    )
-    return json.loads(resource.read_bytes())
+def _observation_decisions() -> dict[str, dict[str, Any]]:
+    """Index the explicitly approved observation records by exact input bytes."""
+    root = files("solveur.compatibility")
+    decisions = {}
+    for filename in (
+        "mitc4_static_scordelis_lo_030_owner_promotion.json",
+        "j7_hex8_l1_16_030_owner_promotion.json",
+    ):
+        decision = json.loads(root.joinpath(filename).read_bytes())
+        key = decision["input_json_sha256"]
+        if key in decisions:
+            raise ValueError(f"Duplicate observation decision for input {key}")
+        decisions[key] = decision
+    return decisions
 
 
 def qualification_scope(path: str | Path) -> dict[str, Any]:
@@ -35,11 +45,10 @@ def qualification_scope(path: str | Path) -> dict[str, Any]:
         raw = source.read_bytes()
     except OSError as exc:
         raise InputValidationError(f"Cannot read model input {source}: {exc}") from exc
-    decision = _scordelis_lo_decision()
-    exact_input = sha256(raw).hexdigest() == decision["input_json_sha256"]
+    decision = _observation_decisions().get(sha256(raw).hexdigest())
     reader = JsonModelReader()
     # Parse the very bytes that matched. Only the pinned, validated JSON uses this path.
-    model = reader.from_dict(json.loads(raw)) if exact_input else reader.read(source)
+    model = reader.from_dict(json.loads(raw)) if decision is not None else reader.read(source)
     report = preflight_model(model)
     result: dict[str, Any] = {
         "route_status": report.status,
@@ -47,12 +56,11 @@ def qualification_scope(path: str | Path) -> dict[str, Any]:
         "verdict": "QUALIFIED_BOUNDED" if report.qualified_scope else "NOT_QUALIFIED_BY_SCOPE",
     }
     if (
-        exact_input
+        decision is not None
         and report.status == "EXPERIMENTAL_ROUTE"
         and report.qualified_scope is None
         and decision["status"] == "QUALIFIED_BOUNDED"
-        and (model.analysis.type, model.analysis.method)
-        == (decision["analysis"], decision["method"])
+        and (model.analysis.type, model.analysis.method) == (decision["analysis"], decision["method"])
         and model_sha256(model) == decision["loaded_model_sha256"]
     ):
         result["observable_qualification"] = {
@@ -66,6 +74,6 @@ def qualification_scope(path: str | Path) -> dict[str, Any]:
             "input_json_sha256": decision["input_json_sha256"],
             "loaded_model_sha256": decision["loaded_model_sha256"],
             "exclusions": list(decision["exclusions"]),
-            "observations": [dict(row) for row in decision["observations"]],
+            "observations": deepcopy(decision["observations"]),
         }
     return result

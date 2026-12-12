@@ -98,3 +98,8 @@ examples/j23_tet10_transient/data/*.zip binary
 
 # Preserve the original Scordelis–Lo evidence bytes and accept CRLF for diff checks.
 qualification/studies/mitc4_static_030_scordelis_lo_40x40/*.json whitespace=cr-at-eol
+
+# Preserve original native J7 receipt and output bytes on Windows.
+qualification/studies/j7_distorted_hex8_l1_16_native_030/data/public-result.json whitespace=cr-at-eol
+qualification/studies/j7_distorted_hex8_l1_16_native_030/data/weak-native.json whitespace=cr-at-eol
+qualification/studies/j7_distorted_hex8_l1_16_native_030/data/RECU-TERRA.md whitespace=cr-at-eol
