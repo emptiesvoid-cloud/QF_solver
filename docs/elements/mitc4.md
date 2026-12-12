@@ -22,8 +22,9 @@ approver: ""
 <span class="maturity stable">stable - statique lineaire bornee</span>
 
 Cette fiche technique est un document historique detaille. Le mot `stable`
-est un raccourci documentaire; le statut actif 0.2.7 est defini au niveau
-combinaison par le registry v2 et les preuves associees.
+est un raccourci documentaire pour les périmètres historiques. Les décisions
+de qualification de la branche 0.3.0, dont le témoin statique lot 07, figurent
+dans l’[index des capacités](../capabilities/index.md#capability-matrix).
 
 MITC4 est une facette quadrangulaire a quatre noeuds fondee sur la theorie de
 Reissner-Mindlin. Chaque noeud porte trois translations et trois rotations.
@@ -164,7 +165,7 @@ champ extrapole complet.
 
 --8<-- "docs/generated/mitc4_results.md"
 
-## Domaine de validite et limites
+## Domaine de validite et limites de la fiche 0.2.0
 
 - coque plane isotrope lineaire en statique;
 - pas de masse MITC4 dans le solveur generique, donc pas de modal/dynamique;
