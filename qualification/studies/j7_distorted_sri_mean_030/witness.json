@@ -1,0 +1,138 @@
+{
+  "schema": "qf-j7-dx-traction-study-v1",
+  "product_commit": "144bd73fd0cb09740735e99466d0ac6e2e63b309",
+  "requested_label": "HEX R8",
+  "identity": "J7-DX-TRACTION-SRI-MEAN-4X2X2-030",
+  "mesh_file": "mesh.json",
+  "mesh_sha256": "c3356558b6f3594679490dab647c589a7b1ff33f48fef66d4ccaf9a830630c58",
+  "model_use": "Q1 mesh, material, clamp and consistent nodal loads only. The JSON HEX8 factory uses full integration and does not select SRI.",
+  "api": "qf_solver.experimental.j7_distorted.solve_distorted_j7",
+  "formulation": "mean",
+  "integration": "Gauss 2x2x2 deviatoric, bulk rank one from physical-volume-weighted mean divergence on the same eight points",
+  "mesh": [
+    4,
+    2,
+    2
+  ],
+  "free_dofs": 108,
+  "material": {
+    "E_Pa": 1000000,
+    "nu": "99/200"
+  },
+  "map_m": "x=20*xi, y=eta, z=w/25+3*x*(y-1/2)/10000 on [0,1]^3",
+  "fixed": "x=0, UX=UY=UZ=0",
+  "traction": "-rho*e_z N/m^2 at x=20; rho=400*abs(y-1/2)*abs(w-1/2); no body force",
+  "resultant_N": [
+    0,
+    0,
+    -1
+  ],
+  "moment_origin_Nm": [
+    "-1/2",
+    "20",
+    "0"
+  ],
+  "output": "Integral of rho*u_z over x=20, negative in metres. Not the uniform area mean.",
+  "weights": [
+    {
+      "node": 4,
+      "zero_based_uz": 14,
+      "weight": "1/9"
+    },
+    {
+      "node": 9,
+      "zero_based_uz": 29,
+      "weight": "1/9"
+    },
+    {
+      "node": 14,
+      "zero_based_uz": 44,
+      "weight": "1/9"
+    },
+    {
+      "node": 19,
+      "zero_based_uz": 59,
+      "weight": "1/9"
+    },
+    {
+      "node": 24,
+      "zero_based_uz": 74,
+      "weight": "1/9"
+    },
+    {
+      "node": 29,
+      "zero_based_uz": 89,
+      "weight": "1/9"
+    },
+    {
+      "node": 34,
+      "zero_based_uz": 104,
+      "weight": "1/9"
+    },
+    {
+      "node": 39,
+      "zero_based_uz": 119,
+      "weight": "1/9"
+    },
+    {
+      "node": 44,
+      "zero_based_uz": 134,
+      "weight": "1/9"
+    }
+  ],
+  "reference": {
+    "id": "J7-DX-TRACTION-REPARTIE-FLECHE-V1",
+    "lower_m": "39668036121770942941526160240439197/81129638414606681695789005144064",
+    "upper_m": "331275693871094010811811673401478299863850100656179516490567/670840697640778999272055336284979200000000000000000000000",
+    "evidence": {
+      "certificat-final.json": "8e1c91d0cddc8fcf264ac4e3eb14fbed768cbaaa33800186eb565e7abb26a608",
+      "manifeste-preuves.json": "f017a689ae9c7799394588a5806e965d137011512f1a6d6acf422b7ea496c776",
+      "recu-rejeu.json": "afbdadb89b539bd20a5ce18bfbfc87f9173966e765dbf2a496dd215ef030703e",
+      "luna/cas02/champ.json": "df6be048c4b2eedce1027c4a8ae4c268c088201a8a0aeeee62f410a02f4d85c9",
+      "terra/recu-final.json": "ceb106f1becf1b7b7449bd6fd1beddcc8d138bd7d099e39bf2070df1e3456ce3"
+    }
+  },
+  "precision": {
+    "relative_tolerance": "1/50",
+    "sign": "negative",
+    "continuous_denominator": true,
+    "certified_closed_interval_m": [
+      "331275693871094010811811673401478299863850100656179516490567/684531324123243876808219730903040000000000000000000000000",
+      "2023069842210318090017834172262399047/4056481920730334084789450257203200"
+    ],
+    "compatible_closed_interval_m": [
+      "1943733769966776204134781851781520653/4056481920730334084789450257203200",
+      "5631686795808598183800798447825131097685451711155051780339639/11180678294012983321200922271416320000000000000000000000000"
+    ],
+    "decision": "CERTIFIED if maximum <= 1/50; EXCLUDED if minimum > 1/50; otherwise INDETERMINATE. Compare exact fractions, endpoints included."
+  },
+  "criteria": {
+    "j7": 1e-10,
+    "j7_norms": [
+      "abs(u.Ku-u.F)/2 / max(1 J,abs(u.F)/2)",
+      "norm2((Ku-F)_free)/max(1 N,norm2(F))",
+      "norm2(sum(R+F))/max(1 N,norm2(F))",
+      "norm2(sum(x cross (R+F)))/max(1 N m,20 m*norm2(F))"
+    ],
+    "internal_residual_N": 1e-22,
+    "maximum_corrections": 4,
+    "rigid_modes": 6,
+    "element_rank": 18,
+    "rank_rule": "SVD threshold max(shape)*epsilon64*sigma_max; test sampled strain factor, stored matrix and free system",
+    "free_rank": 108,
+    "positive_deformable_spectrum": true,
+    "determinant_nominal_m3": "1/160",
+    "max_relative_jacobian_error": 1e-12,
+    "max_rigid_relative_action": 1e-12,
+    "max_relative_block_symmetry_error": 1e-12,
+    "max_relative_stiffness_factor_discrepancy": 1e-12,
+    "independent_residual_tolerance_N": 1e-17,
+    "independent_reaction_component_discrepancy_N": 1e-17,
+    "independent_work_discrepancy_J": 1e-17,
+    "independent_nominal_geometry_rounding_m": 1e-16,
+    "fresh_readback": true,
+    "require_two_words": true
+  },
+  "gate": "Conjunction of input identity, genuine mean dispatch, admissibility/stability, fresh readback, J7 4/4 and certified weighted displacement. No alias, registry or inherited promotion.",
+  "selection": "Only the frozen distributed-load distorted J7 product mesh. No repeat or automatic switch to centre, EAS, full HEX8, Q2 or a refined mesh."
+}
