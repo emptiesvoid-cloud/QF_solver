@@ -8,10 +8,12 @@ import numpy as np
 import pytest
 from scipy.sparse import eye
 
+from solveur.compatibility import preflight_model
 from solveur.core.errors import NumericalConvergenceError
 from solveur.core.solvers import mitc4_static_lot07 as witness
 from solveur.core.solvers.linear import LinearSystemSolver
 from solveur.io.json_reader import JsonModelReader
+from solveur.verification.traceability import model_traceability_summary
 
 
 @pytest.mark.parametrize("defect, ineffective", [(4e-8, False), (1e-9, False), (4e-8, True)])
@@ -61,3 +63,27 @@ def test_scope_is_complete_loaded_model():
     assert not witness.applies(reader.read(models / "plate2mm_20x16/model.json"))
     exact.nodes[100, 0] += 1e-9
     assert not witness.applies(exact)
+
+
+def test_qualified_scope_for_lot07_thin_plate():
+    models = (
+        Path(__file__).resolve().parents[2]
+        / "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs"
+    )
+    reader = JsonModelReader()
+    exact = reader.read(models / "plate2mm_40x32/model.json")
+    scope = "MITC4-STATIC-SINUS-030-T2-LOT07-40x32"
+    preflight = preflight_model(exact)
+    assert preflight.status == "SUPPORTED_ROUTE"
+    assert preflight.qualified_scope == scope
+    assert model_traceability_summary(exact) == {
+        "status": "PASS",
+        "scope": scope,
+        "scope_status": "QUALIFIED_BOUNDED",
+    }
+
+    exact.analysis.parameters["backend"] = "scipy"
+    assert preflight_model(exact).qualified_scope is None
+    assert not witness.applies(exact)
+    thick = reader.read(models / "plate20mm_40x32/model.json")
+    assert preflight_model(thick).qualified_scope == "MITC4-STATIC-SINUS-030-T20-LOT07-40x32"
