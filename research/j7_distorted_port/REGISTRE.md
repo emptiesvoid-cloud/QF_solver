@@ -2,6 +2,10 @@
 
 **Intégré à titre expérimental dans 0.3.0 pour le témoin distordu à 108 DDL libres et ν = 0,495.** Dans la wheel, chacun des deux bras reconstruit sa rigidité à partir du maillage, calcule le déplacement avec trois corrections de raffinement et retrouve 4/4 après relecture. Le nouveau point d’entrée reste expérimental. La référence mécanique indépendante de flèche reste à établir pour QUALIFICATION_RELEASE. [Comparaison de la wheel](wheel-comparison.json)
 
+## Comparaison distincte sous traction répartie
+
+Pour le bras `mean` sur ce maillage, la [comparaison avec le continu sous traction répartie](../../qualification/studies/j7_distorted_sri_mean_030/README.md) retrouve 4/4 en équilibre et exclut une précision de 2 % sur la flèche pondérée. La charge et la lecture ont les mêmes neuf poids de 1/9 sur la trace de bout. Cette décision conserve le statut expérimental et les verdicts historiques. Elle ne s’étend pas à une charge ponctuelle dans le continu.
+
 ## Port et activation
 
 Le serveur annonçait `a8101383622e58b0acfce20959af31703a222e8d` avant l’intégration. Le push en avance rapide et la lecture distante de contrôle donnent `bfe0ad9dc5e9e5ef73e393141b3878f2ac27fd73` pour `refs/heads/0.3.0`. Le commit produit `bc7c79149783fd0fe85112d9f64a468673c5b255` ajoute six fichiers expérimentaux identiques à ceux exécutés au HEAD prototype `9dfbae48beca38f93db1c280f869c16f80c0edd2`. Les sources de l’élément HEX8 commun au prototype et au port concordent également. [Interface expérimentale](../../src/qf_solver/experimental/j7_distorted.py)
