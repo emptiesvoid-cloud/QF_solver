@@ -1,0 +1,49 @@
+{
+  "schema": "qfsolver-public-owner-promotion-v1",
+  "status": "QUALIFIED_BOUNDED",
+  "owner_decision": "APPROVE_WITH_LIMITATIONS",
+  "scope_id": "MITC3-STATIC-MEMBRANE-030-ONE-TRIANGLE",
+  "scope": "Only the frozen planar isotropic single-triangle membrane patch, three free DOFs, +140 kN nodal UX load and the recorded constraints, using ordinary MITC3 assembly and direct static SciPy.",
+  "analysis": "linear_static",
+  "method": "direct",
+  "parameters": {},
+  "backend_requested": "auto",
+  "backend_used": "scipy",
+  "verification_profile": "quick",
+  "factorized_mitc3_action": false,
+  "input_json_sha256": "a89ccd596e6fa8d5706cddb62dfea46011b2a1e15879bd79a570fb8dab016656",
+  "loaded_model_sha256": "b6a215a0d6d58d1c20b94eb646df8c32d2eb20676b3776a67ac543beb08f06bc",
+  "executed_source_commit": "2bdf3467daa7c944466ca42f466a7678e5c7e3ac",
+  "executed_wheel_sha256": "3a1c268bde5347ab6aaab0f484cb5aa9ee8209cb94155285aa7b0677406c6465",
+  "evidence": {
+    "archive": "MITC3-STATIC-WHEEL-execute-caae307ef76f.zip",
+    "input_member": "capture/patch.json",
+    "lot": "execute-caae307ef76f",
+    "archive_sha256": "d7a979f4e569f6e9a2306e7e42c017386767a94bce640e34e8d58af2750672ee",
+    "ledger_sha256": "b095e8e25e6003b2a9cb5e8a6cd249bb47c134e7e6d6c8250662b47a31257fc6",
+    "ledger": "1/1",
+    "native_sha256": "28baf4cfe314a5f5445dfb81614631253099a373d5bdc321fd6ba4eec88afcf3",
+    "execution_receipt_sha256": "5baeab72817d4c81efcfd5a70e97fb92e9350324bded29486cd15fd183a0f4d9",
+    "fresh_process_replay_sha256": "dec91cfbbe8f3fe25662c856db0f55b6ccd57d541eebb26e53b3978f364725f6",
+    "native_verdict": "WARNING",
+    "native_warnings": [
+      "Maturity 'experimental' is used under profile 'quick'.",
+      "Qualification scope 'mitc3-linear-static' is not readiness PASS."
+    ],
+    "native_warnings_accepted_by_owner": true,
+    "native_route_status": "EXPERIMENTAL_ROUTE",
+    "native_solve_status": "PASS",
+    "native_process_exit": 0,
+    "offline_criteria_passed": 12
+  },
+  "transfer": {
+    "source_commit": "1802b4b66ce10dd8cbf7ff23b90ffc18f706ab56",
+    "wheel_sha256": "ed3ffb350a9d18e44acd5a64ae5bc9f09715c5445b101666bf9a1489b53aa827",
+    "receipt_sha256": {
+      "replay-receipt.json": "462040ae0cb9e4d206b1b5d2413a4f2ff612327b4a603111ec3730f3e13b6c6a",
+      "wheel-comparison.json": "5171f8a4a381391056e2267a46ec2344b752da645812e42e68a050a527bb57fa",
+      "active-path-receipt.json": "f0320e5ea64f9745f544801a7e5599c0d3f598d2839a477991c7dffdb91ea428",
+      "scope-receipt.json": "a363a256b05a0f2390f1c8d27bb89288ad18dae776ad292cda017f17ed3be717"
+    }
+  }
+}
