@@ -1,0 +1,124 @@
+{
+  "scope_id": "MITC4-SCORD-SOFT-030-A-40x40",
+  "status": "QUALIFIED_BOUNDED",
+  "scope": "SIGNED_OBSERVATIONS_ONLY",
+  "analysis": "linear_static",
+  "method": "direct",
+  "backend": "scipy",
+  "requested_backend": "auto",
+  "verification_profile": "engineering",
+  "input_json_sha256": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+  "loaded_model_sha256": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc",
+  "contract_sha256": "052cf82ee33baacac1576408f7a473f195b0c17e248189565d36011474a94c06",
+  "evaluation_sha256": "b2f8763739e13f3572ecee5dbb34c63d07f820e0606d9575d28c4899a51a60dd",
+  "evidence_path": "qualification/studies/mitc4_static_030_scordelis_lo_40x40",
+  "observations": [
+    {
+      "point": "A-",
+      "node_zero_based": 820,
+      "component": "UZ",
+      "frame": "global",
+      "unit": "mm",
+      "signed": true,
+      "archived_value": -302.60873556480374,
+      "relative_distance": 0.001883105638049523
+    },
+    {
+      "point": "A+",
+      "node_zero_based": 860,
+      "component": "UZ",
+      "frame": "global",
+      "unit": "mm",
+      "signed": true,
+      "archived_value": -302.6087355722687,
+      "relative_distance": 0.0018831056627663034
+    }
+  ],
+  "geometry": {
+    "unit": "m",
+    "radius": 25,
+    "length": 50,
+    "angle_range_deg": [
+      -40,
+      40
+    ],
+    "thickness": 0.25,
+    "E_Pa": 432000000.0,
+    "nu": 0.0,
+    "rho": 1.0,
+    "mesh": [
+      40,
+      40
+    ],
+    "nodes": 1681,
+    "cells": 1600,
+    "free_dofs": 9921
+  },
+  "conditions": {
+    "traction_global_N_m2": [
+      0,
+      0,
+      -90
+    ],
+    "nonfollower": true,
+    "facet_integration": true,
+    "diaphragms": "UY=UZ=0 at x=0,50",
+    "gauge": "UX=0 at node 0 only",
+    "fixed_rotation_count": 0
+  },
+  "distance": {
+    "band_mm": [
+      -302.04,
+      -302.0
+    ],
+    "normalizer_mm": 302.02,
+    "max_fraction": 0.01,
+    "each_independently": true
+  },
+  "historical_execution": {
+    "source": "351c33af08610772c60c47d35d8ad8ad9dde134d",
+    "wheel_sha256": "c0f8cfdefed430a7bb3f38c5826b3f3c6b033a03a05f482d147a09d1821edb3a",
+    "archive_sha256": "8afdfeee93e97d22daea92ae0a51b20190932af777c6991479edc9141c3778e6",
+    "receipt_sha256": "b3ca9b6d3d8695fa55be5862cda36859a6cd79147da80ad703518c45e3bf9459",
+    "ledger_sha256": "9b57faa1c49719773eb696b92c3f4636d1e03ac549d05ce99245e9a5eda5e2c1",
+    "displacement_sha256": "478d5472e68cd1456d3c0fd141a60f240b5e9a87f0670a7133096787fecd6cb2",
+    "verdict_sha256": "3428fce0c87bf7b5f7a0d857adf6b19b1550019778d87e8efe4a118c596655fb",
+    "solve_status": "PASS",
+    "run_verdict": "WARNING",
+    "warning": "Qualification scope 'mitc4-linear-static' is not readiness PASS.",
+    "owner_acceptance": "Owner accepted the recorded generic readiness WARNING for these two observations only.",
+    "warning_source": "Readiness of the generic mitc4-linear-static traceability scope"
+  },
+  "transfer": {
+    "base": "d32cdbe2775e5930e4b54451b6da9df157b1936c",
+    "target_wheel_sha256": "1668fe76ac3dd89bfdc7a56f1bae7ad58c013d6bc132b5ed620df8f26d7628aa",
+    "unchanged_historical_python_modules": 543,
+    "historical_python_modules": 545,
+    "static_path_ast_sha256": "e084238c143bacf7ea34d2fc5a247a1d7307f63b6b60286c1699fdf4e1c45a3a",
+    "activation": "conditional on applies(model) == False",
+    "reference_archive_sha256": "1b5085847554157281a10b5f07dc1a49f4e2cc1e17bcd04cf7122c5118b8a367",
+    "proposal_sha256": "fd291a976dd5bf9001626917145a297bc87257b564a384d7285ac331f92ceb58",
+    "terra_review_sha256": "20b7fd33974c609aafd84a05c54ec8f9c2872c19269424326299eb7c5d212a5f",
+    "offline_verification_sha256": "8df2d057aa93c85b02be1c6cc398858c53afe0b2d4f51b0908e605ba1defcd84",
+    "retrospective_selection_approved": true,
+    "qualification_level": "Observation-only"
+  },
+  "convergence": {
+    "status": "FAIL",
+    "growth_pp": 0.47151212759827243,
+    "limit_pp": 0.25
+  },
+  "fields_NMQ": "DIAGNOSTIC_ONLY",
+  "trials": {
+    "C80": "SINGLE_CORRECTION_OF_ARCHIVED_REDUCED_SYSTEM",
+    "X6040": "DIRECTIONAL_CONTRAST_ONLY"
+  },
+  "exclusions": [
+    "all other displacements and aggregates",
+    "all rotations, reactions, stresses and N/M/Q",
+    "profiles and cuts",
+    "convergence and any other grid or JSON",
+    "C80 corrected state and X6040",
+    "other methods, options and backends"
+  ]
+}

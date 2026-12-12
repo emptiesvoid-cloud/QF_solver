@@ -21,7 +21,7 @@ from solveur.api.public import (
     save_result_vtu,
     solve_model,
 )
-from solveur.compatibility import preflight_model
+from solveur.api.qualification_scope import qualification_scope
 from solveur.core.audit_checks import audit_gate_failed, check_status_counts
 from solveur.core.errors import ExitCode
 from solveur.core.qualification import RunVerdict, qualification_summary, verification_profile
@@ -88,13 +88,9 @@ def command_check_mesh(args: argparse.Namespace) -> int:
 
 
 def command_qualification_scope(args: argparse.Namespace) -> int:
-    report = preflight_model(load_model(args.input))
-    print(json.dumps({
-        "route_status": report.status,
-        "qualified_scope": report.qualified_scope,
-        "verdict": "QUALIFIED_BOUNDED" if report.qualified_scope else "NOT_QUALIFIED_BY_SCOPE",
-    }, indent=2))
-    return 0 if report.qualified_scope else 1
+    report = qualification_scope(args.input)
+    print(json.dumps(report, indent=2))
+    return 0 if report["qualified_scope"] or "observable_qualification" in report else 1
 
 
 def command_inspect(args: argparse.Namespace) -> int:
