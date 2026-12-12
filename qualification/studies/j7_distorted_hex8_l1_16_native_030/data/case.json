@@ -1,0 +1,72 @@
+{
+  "identity": "l1-native-16",
+  "nx": 16,
+  "ny": 2,
+  "nz": 2,
+  "formulation": "HEX8_L1_EXPERIMENTAL",
+  "assembly": "32 disjoint ordered pairs; high-precision gradients on original vertices; only one link per pair",
+  "solver": "qf_solver.solve_model -> AnalysisRouter -> LinearStaticSolver -> solve_paired -> _solve_reduced",
+  "contract_sha256": "c600fe56fd65a55dafbe7c39e271ca420b2461bdcdce9188e1882dfb82a70f5b",
+  "physical_attempts": 1,
+  "retries": 0,
+  "native_load_solves": 1,
+  "tolerances": {
+    "historical_j7": "1e-10 each on condensed and reconstructed actions",
+    "pair_internal_N": "1e-38",
+    "pair_action_gap_N": "1e-38",
+    "free_rank": 432,
+    "negative_signed_D_only": true,
+    "exact_error": "max(abs(d/L-1),abs(d/U-1)) <= 1/50. min = max(0,1-d/L,d/U-1).",
+    "signed_increment": "none",
+    "changed_slope_shear": "NOT_SUPPORTED",
+    "new_solver_result": true,
+    "qualification_change": "conditional on independent review, only D",
+    "local_work_J": "1e-38",
+    "link_m_inv": "1e-35",
+    "global_gap_N": "1e-38",
+    "J7_interval_checked": true
+  },
+  "limits": {
+    "start": "zero, no injection",
+    "precision_digits": 70,
+    "one_factor": true,
+    "max_updates_including_initial": 8,
+    "internal_target_N": "1e-22",
+    "stop_on_stagnation": true,
+    "save_words": 2,
+    "reader_new_process": true,
+    "BLAS_threads": 1,
+    "resources": {
+      "timeout_seconds": 240,
+      "rss_soft_limit_mib": 1024,
+      "process_tree_limit": 7,
+      "output_total_limit_mib": 8,
+      "output_stream_limit_mib": 4,
+      "temporary_limit_mib": 128,
+      "archive_size_limit_mib": 64,
+      "minimum_free_disk_mib": 1024
+    },
+    "includes": "monitored capture + first readback, not preparatory preflight",
+    "prerequisites": [
+      "new registered audited controller and independent dedicated ledger at 0/1",
+      "active preflight through solver entry, before reservation",
+      "two-word double and rejection of altered low word",
+      "pair kernel and force derivative verified, projected rank and SPD proof",
+      "explicit Owner authorization"
+    ]
+  },
+  "analysis": "native linear_static/direct scipy",
+  "unsupported": [
+    "alternating physical shear slope",
+    "full-law prescribed bending work"
+  ],
+  "prototype_contract_sha256": "261100490f1a89bf5a3a36898f58e0ded97ede2dde2ee213a388f124575db7a1",
+  "input_sha256": "827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a",
+  "loaded_sha256": "852a2b35f6909fd87f7500438a579114a84f35305859f298174c3ff39f70757e",
+  "prior_operator_inventory": {
+    "operators.json.gz": "61ccbbbdbfd96c1129c7d7530b65b6337d030a56fdb325073b6857a5c5463688",
+    "operators.npz": "a97457e734e7afd4bd6cd44c5b5c731e96e0161f66ee39419e4f0f9387967d78",
+    "reduced.json.gz": "965321d902b9294ee6ae6484cba98422d477ed99ab5f553d42fcec4b225dcdb8",
+    "rhs.npy": "e7f045ea1c2b530b2fb4ea5dd7d156592bb3742cc13e0c6f3cd0537ed29765d7"
+  }
+}

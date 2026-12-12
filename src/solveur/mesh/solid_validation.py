@@ -67,6 +67,7 @@ def geometry_error(index: int, element_type: str, coords: np.ndarray) -> str | N
         return None
     element = {
         "HEX8": Hex8Element,
+        "HEX8_L1_EXPERIMENTAL": Hex8Element,
         "HEX8_EAS_EXPERIMENTAL": Hex8EASExperimentalElement,
         "HEX20": Hex20Element,
         "PYRAMID5": Pyramid5Element,

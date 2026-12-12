@@ -2,6 +2,10 @@
 
 ## 0.3.0 - Technical candidate (not published)
 
+- Add the experimental paired `HEX8_L1_EXPERIMENTAL` route for the frozen J7
+  16×2×2 input. CLI and API qualification queries recognize only its
+  [archived signed weighted tip displacement](qualification/studies/j7_distorted_hex8_l1_16_native_030/).
+  The full model remains experimental and the generic rank guard is unchanged.
 - `qf_solver` is the supported Python facade. Import documented symbols such as
   `solve_model` from `qf_solver`. The wheel still contains `solveur` as the
   implementation package, with the top-level 0.2.x compatibility exports removed.

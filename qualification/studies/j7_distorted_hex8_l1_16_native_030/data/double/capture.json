@@ -1,0 +1,319 @@
+{
+  "runtime": {
+    "python": "3.13.1",
+    "version": "0.3.0",
+    "wheel_sha256": "6ac218b31290dc95e67ba59c61b014daa63caeb7c0afbdb2862f92f61cc43e11",
+    "modules": {
+      "solveur/__init__.py": "12219bb1a5aab5d17e7fb53ba6c2d25653e8ee18951e8f4604926c7e4783da3b",
+      "qf_solver/__init__.py": "736fb906bb1f924f4a4f5e25a5d9f073c1e7a5d1981697bde8f7fa6552b1ac57",
+      "solveur/experimental/j7_l1/solver.py": "52d81db02733376e059d4ebe1a64b2f0b3933090712474e4ff0ca9b97e458ead",
+      "solveur/experimental/j7_l1/pair.py": "d1a31d1bfc26fd2abc84de342e29e145875545aa817373c3df82e86287729284",
+      "solveur/experimental/j7_l1/assembly.py": "3e465cee545635cfedc6e7220cf185287002cf7492ebd1a260d3f371f44c9cc0",
+      "solveur/experimental/j7_l1/scope.py": "ffc911eedc08151b6b7f11c3763d44af49cc24083b4a12f2acc397d67c03deb0",
+      "solveur/experimental/j7_l1/recovery.py": "04ac9e3ab058b80ed41e1389f05afd64a8f7218cb4144197e272db61460ad799",
+      "solveur/experimental/j7_l1/stability.py": "24b0dda1f81d4f13b238145f6056ecfff4c334ab78dd4c6ad045688b96d6c945",
+      "solveur/core/assembly/assembler.py": "fad6b6c55213a8c62d26f2f87895c09d90e6757274d10d85536da5c25d326179",
+      "solveur/core/solvers/static.py": "779eaaeff8fd159bcfff4f596b331caae5aa7edc6dcf1ee94f42c670a3e05e11",
+      "solveur/core/router.py": "12dc521f10e0dba3cb120973248ca639742704090f08a089a5db1c7b10c3c0bd",
+      "solveur/api/public.py": "576f68494139ef8f56d5d3eedfe46f9f540efd6281f359b36b980408231a22b8"
+    },
+    "blas": [
+      1,
+      1
+    ]
+  },
+  "system": {
+    "formulation": "HEX8_L1_EXPERIMENTAL",
+    "native_port": "3801e7d25d7c336654a4ed3bba238113ff66deb0",
+    "loaded_hash": "852a2b35f6909fd87f7500438a579114a84f35305859f298174c3ff39f70757e",
+    "kernel": "827d35934219c9ab675d15485f2ef597082ec0001fbe57d8dec90a77d7ddbf2d",
+    "basis": "cd508088d75bc04085afaabb72b47c4d74f37e26bba72daf3c91b869c1375323",
+    "link": "523e960cf97de7f6f435dd531884152670f9a5341dd78ee5309d46a49cfe2060",
+    "contract": "c600fe56fd65a55dafbe7c39e271ca420b2461bdcdce9188e1882dfb82a70f5b",
+    "model": "827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a",
+    "coefficients": "61ccbbbdbfd96c1129c7d7530b65b6337d030a56fdb325073b6857a5c5463688",
+    "reduced": "965321d902b9294ee6ae6484cba98422d477ed99ab5f553d42fcec4b225dcdb8",
+    "operators_npz": "a97457e734e7afd4bd6cd44c5b5c731e96e0161f66ee39419e4f0f9387967d78",
+    "force_file": "e7f045ea1c2b530b2fb4ea5dd7d156592bb3742cc13e0c6f3cd0537ed29765d7",
+    "force": "ebf8b94847c674b3fe6108425d4844cce281a772feaf5522236e57fab4509ac8",
+    "seed": "zero",
+    "preconditioner": "0f44cd090fbdd2d611065c154572e43c6d351b5b414fe21d7318f7fcd818c246",
+    "local_proof": "6a7a5a76602e2f9c7e2b904fed710cc405974f3e33c1405d804be42e25fa6089",
+    "old_state_seed": false
+  },
+  "geometry": {
+    "nominal_gap_m": 3.469446951953614e-18,
+    "nx": 16,
+    "cell_count": 64,
+    "tip_nodes": [
+      16,
+      33,
+      50,
+      67,
+      84,
+      101,
+      118,
+      135,
+      152
+    ],
+    "uz": [
+      50,
+      101,
+      152,
+      203,
+      254,
+      305,
+      356,
+      407,
+      458
+    ],
+    "weights": [
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9"
+    ],
+    "force_N": [
+      0.0,
+      0.0,
+      -1.0000000000000002
+    ],
+    "moment_Nm": [
+      -0.49999999999999994,
+      19.999999999999996,
+      0.0
+    ],
+    "fixed": [
+      0,
+      1,
+      2,
+      51,
+      52,
+      53,
+      102,
+      103,
+      104,
+      153,
+      154,
+      155,
+      204,
+      205,
+      206,
+      255,
+      256,
+      257,
+      306,
+      307,
+      308,
+      357,
+      358,
+      359,
+      408,
+      409,
+      410
+    ],
+    "load_sha256": "ebf8b94847c674b3fe6108425d4844cce281a772feaf5522236e57fab4509ac8",
+    "exact_nominal_gap_m": "63/18014398509481984000",
+    "shared_Q1_faces": 124,
+    "pairs": 32,
+    "physical_cells_integrated_once": 64,
+    "stored_scale": "18014398509481983/18014398509481984",
+    "force_stored_exact_N": [
+      0,
+      0,
+      "-18014398509481983/18014398509481984"
+    ],
+    "moment_stored_exact_Nm": [
+      "-18014398509481983/36028797018963968",
+      "90071992547409915/4503599627370496",
+      "0"
+    ],
+    "nominal_force_N": [
+      0,
+      0,
+      -1
+    ],
+    "nominal_moment_Nm": [
+      -0.5,
+      20,
+      0
+    ],
+    "source_formulation": "HEX8_L1_EXPERIMENTAL",
+    "formulation_used": "HEX8_L1_EXPERIMENTAL",
+    "load_and_read": [
+      {
+        "node": 16,
+        "uz": 50,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 33,
+        "uz": 101,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 50,
+        "uz": 152,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 67,
+        "uz": 203,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 84,
+        "uz": 254,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 101,
+        "uz": 305,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 118,
+        "uz": 356,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 135,
+        "uz": 407,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 152,
+        "uz": 458,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      }
+    ],
+    "continuous_bounds": [
+      "39668036121770942941526160240439197/81129638414606681695789005144064",
+      "331275693871094010811811673401478299863850100656179516490567/670840697640778999272055336284979200000000000000000000000"
+    ]
+  },
+  "patch_sha256": "629df71f8779e762640e1274b93963727893129dff78d4443bb7806fd804e2bb",
+  "stability": {
+    "SPD_rank": 432,
+    "factor_rank": 432,
+    "factor_tau": 3.379414165265347e-08,
+    "factor_sigma_min": 0.007240174585041497,
+    "free_rank": 431,
+    "free_threshold": 0.00022593018274854134,
+    "historical_SVD_pass": false,
+    "free_min": 5.2420042406533115e-05,
+    "free_max": 2355321960.2733283,
+    "decimal_spd_lower": 5.060719764386968e-05,
+    "ideal_spd_lower": 5.060719764386968e-05,
+    "exact_rounding_inf": 1.503900807723978e-07,
+    "interval_vs_assembled_inf": 1.1266905467932316e-59,
+    "factor_gap": 2.353074365337863e-16,
+    "positive_sha256": "14fc3b934938089c7e983414f57a68056298c0ba470618cf1bd10bee2943e378",
+    "spectrum_sha256": "d1dbee1e85d7088dc8abf2c275e600605283c0df2239da69db19becb8a052149",
+    "coupled_rank_min": 11,
+    "max_cond_H": 3906.4260546875003,
+    "pair_rank_min": 30,
+    "pair_gram_max": 4.3610229259456846e-16,
+    "pair_rigid_max": 4.701667594518491e-17,
+    "jacobian_min": "0.001562499999999999818755241596316697592424559698645210622949668740520419",
+    "jacobian_max": "0.001562500000000000246296888752813568448022608353551292062597206259479579",
+    "smallest_local_deformable": 0.17108870767293324,
+    "native": {
+      "certified_rank": 432,
+      "residual_frobenius_upper": "124928388226487182220872573832566667818891342770744316193654039288551306686558011158982165/2085924839766513752338888384931203236916703635113918720651407820138886450957656787131798913024",
+      "w_frobenius_squared": "58966082195333810656679271443372159027921193109649283371/2993155353253689176481146537402947624255349848014848",
+      "rounding_inf_N_m": "2018501495500771470967912465813017686465952926108853611064293435481/13421772800000000000000000000000000000000000000000000000000000000000000000",
+      "lambda_min_lower_N_m": "5636820972533942414294299086834374920228215068376068899347550308963421379123401233224731202933866988102335818852925072037629867868271223447/111383780074152374159205429388376916779813486431660219271607441847514621699686400000000000000000000000000000000000000000000000000000000000000000",
+      "svd_rank_K64": 431,
+      "svd_threshold_N_m": 0.00022593018274854134,
+      "sigma_min_N_m": 5.2428557651270417e-05
+    }
+  },
+  "dispatch": "qf_solver.solve_model -> AnalysisRouter -> LinearStaticSolver -> solve_paired -> _solve_reduced",
+  "nodeid": "test_case.py::test_j7_l1_native_16",
+  "manifest": "4eeb620e94b43dfcb8fa2e6724166512c47b086d1eb50f2842b5ac61d16264f3",
+  "pid": 45824,
+  "mode": "double",
+  "solves": 0,
+  "wheel_loaded_solves": 0,
+  "assembly_and_native_guard_s": 13.39967049995903,
+  "independent_capture_s": 8.342945000040345,
+  "entry_sha256": "1e491666ceb651f57795a2296d36cd9904a4f1903833d764f2c3e0b922e900d1",
+  "stage": "PRESCRIBED",
+  "history_N": [],
+  "updates": 0,
+  "public_sha256": "13e54d7254489038263b09e43247338841c3dd9f5b4d6724ad4fde1b666677c2",
+  "state_sha256": "a1a41e26f66d4a64693890076a9cede940257bdca6652989034fa10f9597b158",
+  "words": 2,
+  "hi_hash": "5f94aa5bf0bd42845bd97a7d710d2b566bb662d617067d2143263c10dab8fafd",
+  "lo_hash": "5be547220306a3bb59d1a2c9d73b9b13d429e991a629b07e9c04b3a217990c1a",
+  "returned_status": "FAIL",
+  "profile": {
+    "status": "FAIL",
+    "run_verdict": "FAIL",
+    "blocking_errors": [
+      "1 audit check(s) failed."
+    ],
+    "warnings": [
+      "Maturity 'experimental' is used under profile 'engineering'.",
+      "Qualification scope 'unscoped' is not readiness PASS."
+    ],
+    "trust_score": 0.4,
+    "trust_score_non_certifying": true,
+    "evidence_level": "engineering_review",
+    "verification_profile": "engineering",
+    "maturity": {
+      "overall": "experimental",
+      "analysis": "stable",
+      "method": "stable",
+      "elements": {
+        "HEX8_L1_EXPERIMENTAL": "experimental"
+      },
+      "discrete_entities": {}
+    },
+    "qualification_domain": {
+      "name": "tet4-linear-static-v1",
+      "status": "NOT_APPLICABLE",
+      "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+      "limits": {
+        "material_type": "isotropic_3d",
+        "young_modulus": {
+          "minimum_exclusive": 0.0,
+          "unit": "Pa"
+        },
+        "poisson_ratio": {
+          "minimum": 0.0,
+          "maximum": 0.45
+        },
+        "tet_min_quality": 0.05,
+        "tet_min_radius_ratio": 0.05,
+        "tet_max_aspect_ratio": 20.0,
+        "reduced_stiffness_condition_estimate_max": 1000000000000.0
+      }
+    }
+  },
+  "elapsed_to_return_s": 22.021622400032356
+}

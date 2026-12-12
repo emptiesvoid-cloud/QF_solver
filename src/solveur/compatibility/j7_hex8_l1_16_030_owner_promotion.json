@@ -1,0 +1,86 @@
+{
+  "scope_id": "J7-HEX8-L1-030-D-16x2x2",
+  "status": "QUALIFIED_BOUNDED",
+  "scope": "SIGNED_OBSERVATIONS_ONLY",
+  "analysis": "linear_static",
+  "method": "direct",
+  "backend": "scipy",
+  "requested_backend": "scipy",
+  "verification_profile": "engineering",
+  "input_json_sha256": "827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a",
+  "loaded_model_sha256": "852a2b35f6909fd87f7500438a579114a84f35305859f298174c3ff39f70757e",
+  "evidence_path": "qualification/studies/j7_distorted_hex8_l1_16_native_030",
+  "contract_sha256": "c600fe56fd65a55dafbe7c39e271ca420b2461bdcdce9188e1882dfb82a70f5b",
+  "observations": [
+    {
+      "point": "weighted end face, x=20 m",
+      "component": "UZ",
+      "frame": "global",
+      "unit": "m",
+      "signed": true,
+      "nodes_zero_based": [
+        16,
+        33,
+        50,
+        67,
+        84,
+        101,
+        118,
+        135,
+        152
+      ],
+      "weight_per_node": "1/9",
+      "archived_value": -493.33639546238555,
+      "exact_m": "-5628403600400917593648650025939893/11408855402054064613470328848384",
+      "relative_error_upper": 0.00897869654460484,
+      "relative_error_limit": 0.02
+    }
+  ],
+  "conditions": {
+    "formulation": "HEX8_L1_EXPERIMENTAL",
+    "mesh": [
+      16,
+      2,
+      2
+    ],
+    "free_dofs": 432,
+    "pairs": 32,
+    "material": {
+      "type": "isotropic_3d",
+      "E": 1000000,
+      "nu": 0.495
+    },
+    "clamp": "all three displacement components at x=0",
+    "traction": "J7 Hxy distributed end traction, applied as its consistent Q1 nodal loads",
+    "integration": "8 Gauss points per brick, mean divergence, zeta xz only",
+    "link": "sum(V h^2 (q-kappa))=0 per disjoint pair",
+    "representation": "displacements + displacements_low (binary64 per word)",
+    "continuous_certificate_sha256": "8e1c91d0cddc8fcf264ac4e3eb14fbed768cbaaa33800186eb565e7abb26a608"
+  },
+  "historical_execution": {
+    "source": "3801e7d25d7c336654a4ed3bba238113ff66deb0",
+    "wheel_sha256": "6ac218b31290dc95e67ba59c61b014daa63caeb7c0afbdb2862f92f61cc43e11",
+    "manifest_sha256": "4eeb620e94b43dfcb8fa2e6724166512c47b086d1eb50f2842b5ac61d16264f3",
+    "ready_sha256": "09fef0de171e0e701dd941e72a2f064366261bd7657fdd2000a0ff992651d151",
+    "archive_sha256": "b10c3424cfcf09baa149bff8a93eadce4b90017bd942a2a000589149ea8bd345",
+    "receipt_sha256": "fc3f9bfee6999f433f4554e2e43da65a1ae1bce43c89b9bd7db591a098424569",
+    "ledger_sha256": "ab02a03e6c093aff68b1b4ed113020436784e31fac788fe25d5f28e1b64bce7d",
+    "state_sha256": "757b0744308f805fce8aa5ab5394cb84341f387e0257bc8afb4f27660d21fa35",
+    "public_result_sha256": "4f4ccf148497a5f91b5728a9e9bbe4a02cbba734a5aa5e4e9ee68beb2a929c3b",
+    "readback_sha256": "4cf030cf85f2e52c92708b22b86f9f5e0360fabbc8f4aeeebca1b3c29d061adb",
+    "terra_review_sha256": "31f91561bae3152ef5e6950cc8bad112e8057a935de45cb46e17d2f6f34e9c82",
+    "solve_status": "PASS",
+    "run_verdict": "WARNING",
+    "warnings": [
+      "Maturity 'experimental' is used under profile 'engineering'.",
+      "Qualification scope 'unscoped' is not readiness PASS."
+    ]
+  },
+  "decision": "Owner-authorized bounded observation conditional on the native controls and independent review. The experimental model and its warnings remain unchanged.",
+  "exclusions": [
+    "all other inputs, including reserialized JSON",
+    "all new solves and all other displacement values",
+    "reactions, stresses, energies and other observables",
+    "generic HEX8-L1 readiness, other meshes, loads and formulations including HEX8-SRI"
+  ]
+}

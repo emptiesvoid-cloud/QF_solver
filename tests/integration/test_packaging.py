@@ -101,6 +101,7 @@ def test_runtime_distribution_excludes_repository_only_trees():
         "qualification",
         "qualification/0_2_7",
         "qualification/0_2_8",
+        "qualification/hex20_regular_l2",
         "requirements",
     }
     assert {
@@ -126,7 +127,16 @@ def test_runtime_distribution_excludes_repository_only_trees():
         "qualification/0_2_8/wp13_06d_mixed_hdf5_capability_record.json",
         "qualification/0_2_8/wp13_07d_contact_capability_record.json",
     }
-    serialized = repr(data_files)
+    assert set(data_files["qualification/hex20_regular_l2"]) == {
+        "qualification/hex20_regular_l2/scope.json",
+        "qualification/hex20_regular_l2/owner_promotion.json",
+        "qualification/hex20_regular_l2/criteria.json",
+        "qualification/hex20_regular_l2/verify_archived.py",
+    }
+    package_data = data["tool"]["setuptools"]["package-data"]
+    assert "j7_hex8_l1_16_030_owner_promotion.json" in package_data["solveur.compatibility"]
+    serialized = repr((data_files, package_data))
+    assert "qualification/studies" not in serialized
     assert "tests/" not in serialized
     assert "docs/" not in serialized
     assert "qualification/reviews" not in serialized
