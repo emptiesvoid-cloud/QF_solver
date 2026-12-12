@@ -6,7 +6,7 @@ Deux contrôles fondent cette conclusion. Le maillage C48 complet a été évalu
 
 ## État et traçabilité
 
-Base `51404377`, worktree `C:/qf_c48_cauchy_diag`. Données de cette contre-épreuve dans `E:/qf_c48_aster_51404377`. Le rejeu des scripts de `research/c48_cauchy` retrouve les 49 pièces du manifeste, dont les trois sources reconstituées, et les quatre empreintes de `R1-sealed`. État accepté 471, p = 1,5, facteur 1. Les 23 571 composantes du déplacement nodal lu par Aster sont celles de l’état scellé, sans changement de charge, de conditions d’appui ou de trajectoire. Les 7 857 nœuds sont entièrement prescrits. Aucune charge n’est appliquée dans cette évaluation.
+Base `51404377`, worktree `C:/qf_c48_cauchy_diag`. Données de cette contre-épreuve dans `E:/qf_c48_aster_51404377`. Le rejeu des scripts de `research/c48_cauchy` retrouve les 49 pièces du manifeste, dont les trois sources reconstituées, et les quatre empreintes de `R1-sealed`. État accepté 471, p = 1,5, facteur 1. Les 23 571 composantes du déplacement nodal lu par Aster sont celles de l’état scellé, au pas 471. Les 7 857 nœuds sont entièrement prescrits et aucune charge n’est appliquée dans cette évaluation. L’inventaire des archives et les commandes depuis un checkout propre figurent dans [REJEU.md](REJEU.md).
 
 Le seuil reste `|Δσᵢⱼ| ≤ 10⁻⁴ Pa + 10⁻¹⁰ |σ_archive,ij|` aux positions Basix, y compris entre deux autres champs. Les neuf entrées du tenseur sont comptées, cisaillements symétriques inclus. La norme L² relative porte sur les entrées non pondérées, divisées par la norme du second champ. C’est un indicateur séparé du critère ponctuel.
 
