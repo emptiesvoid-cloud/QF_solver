@@ -1,4 +1,4 @@
-"""Owner decisions for the frozen shell dynamic witnesses."""
+"""Owner decisions for frozen shell witnesses."""
 
 import json
 from functools import lru_cache
@@ -10,10 +10,11 @@ from solveur.compatibility.mitc3_public_scope import model_sha256
 
 @lru_cache(maxsize=1)
 def _decisions() -> dict[tuple[str, str], dict[str, str]]:
-    resource = files("solveur.compatibility").joinpath("shell_dynamic_030_owner_promotions.json")
-    document = json.loads(resource.read_bytes())
+    resources = files("solveur.compatibility")
+    dynamic = json.loads(resources.joinpath("shell_dynamic_030_owner_promotions.json").read_bytes())
+    lot07 = json.loads(resources.joinpath("mitc4_static_lot07_030_owner_promotion.json").read_bytes())
     scopes_by_route: dict[tuple[str, str], dict[str, str]] = {}
-    for case in document["cases"]:
+    for case in (*dynamic["cases"], lot07):
         if case["status"] == "QUALIFIED_BOUNDED":
             route = case["analysis"], case["method"]
             scopes_by_route.setdefault(route, {})[case["loaded_model_sha256"]] = case["scope_id"]
