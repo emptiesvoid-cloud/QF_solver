@@ -1,0 +1,268 @@
+{
+  "runtime": {
+    "python": "3.13.1",
+    "version": "0.3.0",
+    "wheel_sha256": "2c58f96a7a2367eaf470653ac8987fe1651fa6c61b4e5cd08c66c63c3f82c6c9",
+    "modules": {
+      "solveur/__init__.py": "12219bb1a5aab5d17e7fb53ba6c2d25653e8ee18951e8f4604926c7e4783da3b",
+      "qf_solver/__init__.py": "736fb906bb1f924f4a4f5e25a5d9f073c1e7a5d1981697bde8f7fa6552b1ac57",
+      "solveur/experimental/eas_residual/experimental_acceptance.py": "e385c9b6510318d2157808d6db46a7d690f8ed689ec53e47786b00449c0c2f35",
+      "solveur/core/solvers/static.py": "a3981898aca89f3526bef4655360a40508d7a07995c162898786f1be6ccb6117",
+      "solveur/core/solvers/linear.py": "c35925c47e0c5329e8a2f9aaa62a47d6d3a0beed5112e9bef29231da52bb3fc3",
+      "solveur/elements/solid/hex8_eas_experimental.py": "eb19ca3d510aafd3e0a0d925e342994c0ae2f78bb360972f45bca7cf7a82cb69",
+      "solveur/elements/solid/hex8.py": "02e7a649bc585c8fd579e619592d5b2fd7a77eb04e861f78b4e3a63240f84bb9"
+    },
+    "blas": [
+      1,
+      1
+    ]
+  },
+  "system": {
+    "formulation": "research-J7-L1-weighted-pair-zeta-xz-only-mean-divergence-v1",
+    "source_wheel_formulation": "HEX8_EAS_EXPERIMENTAL",
+    "kernel": "4245a8fe15cc97815ee4ca9fa218cd4bbc9a774d692b83b918f16941e6f4e8c6",
+    "basis": "cd508088d75bc04085afaabb72b47c4d74f37e26bba72daf3c91b869c1375323",
+    "link": "523e960cf97de7f6f435dd531884152670f9a5341dd78ee5309d46a49cfe2060",
+    "contract": "261100490f1a89bf5a3a36898f58e0ded97ede2dde2ee213a388f124575db7a1",
+    "model": "d520beaa32c15bfd7c5e13a5ad1e2bd0ef9d474c8ec493a8f66f0920005bb4e5",
+    "coefficients": "61ccbbbdbfd96c1129c7d7530b65b6337d030a56fdb325073b6857a5c5463688",
+    "reduced": "965321d902b9294ee6ae6484cba98422d477ed99ab5f553d42fcec4b225dcdb8",
+    "operators_npz": "a97457e734e7afd4bd6cd44c5b5c731e96e0161f66ee39419e4f0f9387967d78",
+    "force_file": "e7f045ea1c2b530b2fb4ea5dd7d156592bb3742cc13e0c6f3cd0537ed29765d7",
+    "force": "ebf8b94847c674b3fe6108425d4844cce281a772feaf5522236e57fab4509ac8",
+    "seed": "zero",
+    "preconditioner": "0f44cd090fbdd2d611065c154572e43c6d351b5b414fe21d7318f7fcd818c246",
+    "local_proof": "6a7a5a76602e2f9c7e2b904fed710cc405974f3e33c1405d804be42e25fa6089",
+    "old_state_seed": false
+  },
+  "geometry": {
+    "nominal_gap_m": 3.469446951953614e-18,
+    "nx": 16,
+    "cell_count": 64,
+    "tip_nodes": [
+      16,
+      33,
+      50,
+      67,
+      84,
+      101,
+      118,
+      135,
+      152
+    ],
+    "uz": [
+      50,
+      101,
+      152,
+      203,
+      254,
+      305,
+      356,
+      407,
+      458
+    ],
+    "weights": [
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9",
+      "1/9"
+    ],
+    "force_N": [
+      0.0,
+      0.0,
+      -1.0000000000000002
+    ],
+    "moment_Nm": [
+      -0.49999999999999994,
+      19.999999999999996,
+      0.0
+    ],
+    "fixed": [
+      0,
+      1,
+      2,
+      51,
+      52,
+      53,
+      102,
+      103,
+      104,
+      153,
+      154,
+      155,
+      204,
+      205,
+      206,
+      255,
+      256,
+      257,
+      306,
+      307,
+      308,
+      357,
+      358,
+      359,
+      408,
+      409,
+      410
+    ],
+    "load_sha256": "ebf8b94847c674b3fe6108425d4844cce281a772feaf5522236e57fab4509ac8",
+    "exact_nominal_gap_m": "63/18014398509481984000",
+    "shared_Q1_faces": 124,
+    "pairs": 32,
+    "physical_cells_integrated_once": 64,
+    "stored_scale": "18014398509481983/18014398509481984",
+    "force_stored_exact_N": [
+      0,
+      0,
+      "-18014398509481983/18014398509481984"
+    ],
+    "moment_stored_exact_Nm": [
+      "-18014398509481983/36028797018963968",
+      "90071992547409915/4503599627370496",
+      "0"
+    ],
+    "nominal_force_N": [
+      0,
+      0,
+      -1
+    ],
+    "nominal_moment_Nm": [
+      -0.5,
+      20,
+      0
+    ],
+    "source_formulation": "HEX8_EAS_EXPERIMENTAL",
+    "formulation_used": "research-J7-L1-weighted-pair-zeta-xz-only-mean-divergence-v1",
+    "load_and_read": [
+      {
+        "node": 16,
+        "uz": 50,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 33,
+        "uz": 101,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 50,
+        "uz": 152,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 67,
+        "uz": 203,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 84,
+        "uz": 254,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 101,
+        "uz": 305,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 118,
+        "uz": 356,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 135,
+        "uz": 407,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      },
+      {
+        "node": 152,
+        "uz": 458,
+        "load_N": "-1/9",
+        "stored_binary64_hex": "-0x1.c71c71c71c71cp-4",
+        "reading": "1/9"
+      }
+    ],
+    "continuous_bounds": [
+      "39668036121770942941526160240439197/81129638414606681695789005144064",
+      "331275693871094010811811673401478299863850100656179516490567/670840697640778999272055336284979200000000000000000000000"
+    ]
+  },
+  "patch_sha256": "629df71f8779e762640e1274b93963727893129dff78d4443bb7806fd804e2bb",
+  "stability": {
+    "SPD_rank": 432,
+    "factor_rank": 432,
+    "factor_tau": 3.379414165265347e-08,
+    "factor_sigma_min": 0.007240174585041497,
+    "free_rank": 431,
+    "free_threshold": 0.00022593018274854134,
+    "historical_SVD_pass": false,
+    "free_min": 5.2420042406533115e-05,
+    "free_max": 2355321960.2733283,
+    "decimal_spd_lower": 5.060719764386968e-05,
+    "ideal_spd_lower": 5.060719764386968e-05,
+    "exact_rounding_inf": 1.503900807723978e-07,
+    "interval_vs_assembled_inf": 1.1266905467932316e-59,
+    "factor_gap": 2.353074365337863e-16,
+    "positive_sha256": "14fc3b934938089c7e983414f57a68056298c0ba470618cf1bd10bee2943e378",
+    "spectrum_sha256": "d1dbee1e85d7088dc8abf2c275e600605283c0df2239da69db19becb8a052149",
+    "coupled_rank_min": 11,
+    "max_cond_H": 3906.4260546875003,
+    "pair_rank_min": 30,
+    "pair_gram_max": 4.3610229259456846e-16,
+    "pair_rigid_max": 4.701667594518491e-17,
+    "jacobian_min": "0.001562499999999999818755241596316697592424559698645210622949668740520419",
+    "jacobian_max": "0.001562500000000000246296888752813568448022608353551292062597206259479579",
+    "smallest_local_deformable": 0.17108870767293324
+  },
+  "dispatch": "Wheel load model, loads and constraints only. Research patch36 + liaison.pair, one zero-seeded kernel.correction, LU64, Decimal70.",
+  "nodeid": "test_case.py::test_j7_l1_16",
+  "manifest": "9228929db09181fce52a3f325d5430f09605598aba9b75309472b314091654d4",
+  "pid": 43696,
+  "mode": "physical",
+  "solves": 1,
+  "wheel_loaded_solves": 0,
+  "assembly_seconds": 7.104492999962531,
+  "stability_and_sealing_seconds": 7.895211299997754,
+  "entry_sha256": "1347359673115787670757ad22f5c587831065bb0b79a8c6916118be54978c90",
+  "stage": "INTERNAL_PASS",
+  "correction_s": 0.5144412000663579,
+  "history_N": [
+    "0.3333333333333333148296162562473909929394721984863281250000000000000000",
+    "0.0009101921172180534503148958640489284895789603789920212753645110376054437",
+    "0.000001200796940158244621764780647845035357672091752077062672514755659099510",
+    "8.590684182056582990744697638862783443336238227787066336016263594718740E-10",
+    "9.820703382490536320309316897219988331173266862359438674686340930823234E-13",
+    "8.168893049971691966357942430283162234139908699094855178055649605968880E-16",
+    "5.870197690455646187178260479405413685217799837873639608027101138285232E-19",
+    "5.599945960239449460997727336598970860387462290131935928462160225581308E-22",
+    "5.876633208853075360594649043839325592844948323551318183329934161047346E-25"
+  ],
+  "updates": 8,
+  "after_first": 7,
+  "state_sha256": "757b0744308f805fce8aa5ab5394cb84341f387e0257bc8afb4f27660d21fa35",
+  "words": 2,
+  "hi_hash": "6a3b6cda0678f6a0c677d0adec2563a8493784d3caeacfb9276fb145f5739438",
+  "lo_hash": "dcaac94395f498725ca1ef3ea57282839296cb4d506f49331217432aa6d8dad3"
+}
