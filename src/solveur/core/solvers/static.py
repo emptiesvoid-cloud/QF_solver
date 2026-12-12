@@ -15,7 +15,7 @@ from solveur.core.audit import static_equilibrium_summary
 from solveur.core.errors import MeshValidationError, NumericalConvergenceError
 from solveur.core.solvers.linear import LinearSystemSolver, validate_residual_failure_tolerance
 from solveur.core.solvers.policy import LinearSolverPolicy, linear_execution_settings
-from solveur.core.solvers import hex20_refinement
+from solveur.core.solvers import hex20_refinement, mitc4_static_lot07
 from solveur.core.model import FiniteElementModel
 from solveur.core.results import SolveResult
 from solveur.core.solvers.backend import select_backend
@@ -137,6 +137,7 @@ class LinearStaticSolver:
         solver_info: dict[str, Any]
         constraint_transform = None
         hex20_correction = None
+        lot07_correction = None
         quadrature_residual = None
         if model.contacts:
             contact_started = perf_counter()
@@ -238,7 +239,12 @@ class LinearStaticSolver:
                 raise NumericalConvergenceError(
                     f"Linear method {info.method} did not converge; residual={info.residual_norm:.6e}."
                 )
-            displacement = reduction.expand(solution)
+            if backend_selection.selected == "scipy" and mitc4_static_lot07.applies(model):
+                displacement, info, lot07_correction = mitc4_static_lot07.correct(
+                    stiffness, loads, reduction, solution, info, linear_solver, model.analysis.parameters
+                )
+            else:
+                displacement = reduction.expand(solution)
             if hex20_refinement.supports_refinement(model, info):
                 displacement, internal, quadrature_residual, info, hex20_correction = hex20_refinement.refine(
                     model, plan, reduction, loads, displacement, linear_solver, info
@@ -264,6 +270,8 @@ class LinearStaticSolver:
             solver_info = info.to_dict()
             if hex20_correction is not None:
                 solver_info["hex20_quadrature_refinement"] = hex20_correction
+            if lot07_correction is not None:
+                solver_info[mitc4_static_lot07.DIAGNOSTIC] = lot07_correction
             if exact_option and linear_solver.acceptance is not None:
                 solver_info["experimental_eas_exact_residual_acceptance"] = linear_solver.acceptance
             solver_info["selection"] = selection.to_dict(
