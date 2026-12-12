@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "return_code": 0,
+  "elapsed_seconds": 27.31398880004417,
+  "peak_rss_bytes": 448716800,
+  "peak_process_count": 4,
+  "stdout_bytes": 101,
+  "stderr_bytes": 0,
+  "archive_bytes": 7629865,
+  "temporary_bytes": 0,
+  "stop_reason": null
+}

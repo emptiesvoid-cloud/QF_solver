@@ -1,0 +1,38 @@
+{
+  "status": "READY",
+  "identity": {
+    "manifest": "9228929db09181fce52a3f325d5430f09605598aba9b75309472b314091654d4",
+    "host": "6d73f85b58e5f38ccd0a36da495901993568738c1e895339dc1a88d7ab99637a",
+    "policy": "bf1076b1447062921f1a23039f63d2262e854bf99c37907e7f8b4e1186dcdd2c",
+    "legacy_policy": "eaffe2359bc5b93d33b4bc437d0eea6e5b2793d751e6b904673d64ed9fe2364e",
+    "dispatch": "6090d028b4a072ea9a163b79f4cd159e7eec8a1eda6fda00b5e730eb652b715c",
+    "nodeid": "test_case.py::test_j7_l1_16",
+    "case": "l1-16",
+    "worktree": "j7_l1_owner_16",
+    "preflight_id": "pf-l1-16-run-02",
+    "series": "owner-j7-l1-l1-16",
+    "head": "1401d8e786b6ffeaff36ba82372f0201fff1a76e",
+    "wheel": "2c58f96a7a2367eaf470653ac8987fe1651fa6c61b4e5cd08c66c63c3f82c6c9",
+    "python": "E:\\QF-J7-HEX8-EAS-030\\luna\\wheel\\venv\\Scripts\\python.exe",
+    "host_python": "C:\\Python313\\python.exe"
+  },
+  "preflight": "edbb7406728f88460f85225a47962d8dbbd5e3f2503c5a05b4ac8a0b60455ef1",
+  "double": "55f96e83777c3ab661446fea978a752a811d7bcdbeffaec12302415c2317b465",
+  "initial_ledger": "ea849aa9ad9d18a32b17cf7df32383c146e174e613a08855ec507637b093dbd1",
+  "reserved": false,
+  "entry": "1347359673115787670757ad22f5c587831065bb0b79a8c6916118be54978c90",
+  "contract": "261100490f1a89bf5a3a36898f58e0ded97ede2dde2ee213a388f124575db7a1",
+  "limits": {
+    "timeout_seconds": 240,
+    "rss_soft_limit_mib": 1024,
+    "process_tree_limit": 7,
+    "output_total_limit_mib": 8,
+    "output_stream_limit_mib": 4,
+    "temporary_limit_mib": 128,
+    "archive_size_limit_mib": 64,
+    "minimum_free_disk_mib": 1024
+  },
+  "attempts": 0,
+  "maximum": 1,
+  "retries": 0
+}
