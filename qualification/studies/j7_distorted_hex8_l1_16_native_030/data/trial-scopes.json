@@ -1,0 +1,301 @@
+{
+  "wheel_sha256": "6ac218b31290dc95e67ba59c61b014daa63caeb7c0afbdb2862f92f61cc43e11",
+  "source": "3801e7d25d7c336654a4ed3bba238113ff66deb0",
+  "cases": {
+    "MITC3-FRF-030-24x6": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-FRF-030-24x6",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "ce8ff60ed7438fa63fc0b266a001cc33567b7d349db0c2e57fddd85c9d72273b",
+      "loaded": "ed220ea11dcc0431b7753ae1a8ea46f89e64ea0dffd5ec8b9ff6775b73b161b0"
+    },
+    "MITC3-MODAL-030-24x6": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-MODAL-030-24x6",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "f09e6dbb0abe8c6d04e19352f5705d231cefa1233f68643357034432ab8004ca",
+      "loaded": "72975a281f8fbbb8e84c96c5482db31f5f70ea1173490cdaab2289bb192ff074"
+    },
+    "MITC3-NEWMARK-030-24x6": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-NEWMARK-030-24x6",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "318842ac28b1e95c9646b182b19bb42e7bc12e7dd7e5a1cb925dc7e2ebee9f7d",
+      "loaded": "2a40f9943b3a1d1413afffcfb880609e682fb7bd5b175b96458d91ff5e636842"
+    },
+    "MITC3-STATIC-MEMBRANE-030-ONE-TRIANGLE": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-STATIC-MEMBRANE-030-ONE-TRIANGLE",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "a89ccd596e6fa8d5706cddb62dfea46011b2a1e15879bd79a570fb8dab016656",
+      "loaded": "b6a215a0d6d58d1c20b94eb646df8c32d2eb20676b3776a67ac543beb08f06bc"
+    },
+    "MITC3-STATIC-WP04-030-4x1": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-STATIC-WP04-030-4x1",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "e4eb0431f9437a8af1f703c06388f404e1955798076f4b1af263efe4d0baa361",
+      "loaded": "8242c75b416fb5e7775a3412b7cca05716f1459792606631a9ba49c437bc7c6b"
+    },
+    "MITC3-STATIC-WP04-030-8x2": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-STATIC-WP04-030-8x2",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "87d3b1bf78ef7a431feceafc47180a3fd9d78d927bb6f1c2b6400ba112554de9",
+      "loaded": "edcd8c248a20a41808433eecf1cc72a1151679bc0db7a7cf932b57236a0ceec1"
+    },
+    "MITC3-STATIC-WP04-030-16x4": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-STATIC-WP04-030-16x4",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "59d0dc0ff07bcbdd29255c65ca2712cd062bbbd96ac7bdfd70fe1ce23009e006",
+      "loaded": "a15b461dade0389fe15248b31d917c386f10743e4ef3193870cd77bc27e34ec0"
+    },
+    "MITC4-MODAL-030-16x4-REFINE1": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC4-MODAL-030-16x4-REFINE1",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "bc9f29c1a25fcbf7d72aee9442536bd86da907c5df918003b4385861930d6e2e",
+      "loaded": "c50e924d8b7a4fae670d49634438240481adb25d0c489c54630c12b6a3d38190"
+    },
+    "MITC4-STATIC-SINUS-030-T20-LOT07-40x32": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC4-STATIC-SINUS-030-T20-LOT07-40x32",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "94701babc23b3b51c15e8d034610d3daefb960f1af0467848d1c5dbe41805a46",
+      "loaded": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388"
+    },
+    "MITC4-STATIC-SINUS-030-T2-LOT07-40x32": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC4-STATIC-SINUS-030-T2-LOT07-40x32",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "a20a5140cd2ec133d37efeb0a576c1af620ddd88a3e43ca2edb4c8c4c28db7e8",
+      "loaded": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992"
+    },
+    "MITC4-SCORD-SOFT-030-A-40x40": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "EXPERIMENTAL_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE",
+      "observable_qualification": {
+        "scope_id": "MITC4-SCORD-SOFT-030-A-40x40",
+        "verdict": "QUALIFIED_BOUNDED",
+        "evidence_kind": "ARCHIVED_NATIVE",
+        "analysis": "linear_static",
+        "method": "direct",
+        "backend": "scipy",
+        "scope": "SIGNED_OBSERVATIONS_ONLY",
+        "input_json_sha256": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+        "loaded_model_sha256": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc",
+        "exclusions": [
+          "all other displacements and aggregates",
+          "all rotations, reactions, stresses and N/M/Q",
+          "profiles and cuts",
+          "convergence and any other grid or JSON",
+          "C80 corrected state and X6040",
+          "other methods, options and backends"
+        ],
+        "observations": [
+          {
+            "point": "A-",
+            "node_zero_based": 820,
+            "component": "UZ",
+            "frame": "global",
+            "unit": "mm",
+            "signed": true,
+            "archived_value": -302.60873556480374,
+            "relative_distance": 0.001883105638049523
+          },
+          {
+            "point": "A+",
+            "node_zero_based": 860,
+            "component": "UZ",
+            "frame": "global",
+            "unit": "mm",
+            "signed": true,
+            "archived_value": -302.6087355722687,
+            "relative_distance": 0.0018831056627663034
+          }
+        ]
+      },
+      "raw": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+      "loaded": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc"
+    },
+    "MITC4-STATIC-WP04-030-4x1": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC4-STATIC-WP04-030-4x1",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "e3c3ea1fa51adbb6b1056e343a07c777695914bbebd2b11a02a5549a25b612f4",
+      "loaded": "be1afcfb1aa0ccaefcafa5a4a9c79e42b06bab7d2629ad14350aaa1744085748"
+    },
+    "MITC4-NEWMARK-WP04-030-8x2": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC4-NEWMARK-WP04-030-8x2",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "e38d50f6af3c643f4763b2e60434c49037da958490b7d42c5832f229410d250c",
+      "loaded": "c3bec54d679466a23cf6718f256ff8fc50d82c37894108eae57b4e5295c9a53f"
+    },
+    "MITC3-FRF-DAMPED-030-24x6": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC3-FRF-DAMPED-030-24x6",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "ebb567b4f4e5339c3d6686ee39634747134981d34c3c5b80e75322afaa6f4e42",
+      "loaded": "3dae6949eac547c2f889f5a708a71c311c4c0ad71e288614a2458cf944951862"
+    },
+    "MITC4-FRF-DAMPED-030-8x2": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "MITC4-FRF-DAMPED-030-8x2",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "656440ffd471a9ecb88ae0f68c012162d22594e4e89e9bf2f5962a334e946386",
+      "loaded": "8ed6d246b4b753754ad02c32208291695c497dbfc83aedbee68fd6e35d7ff014"
+    },
+    "NAVIER-MITC4-MODAL-030-16x16": {
+      "cli_exit": 0,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": "NAVIER-MITC4-MODAL-030-16x16",
+      "verdict": "QUALIFIED_BOUNDED",
+      "raw": "8dfad2d189613679dcb83b966bd4b3f5a1295e632747e58a074f023b79f141e4",
+      "loaded": "637f54a804589edf233bec30e89592f83751123bfb01898b58bdd93ebb76278a"
+    }
+  },
+  "variants": {
+    "format": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "EXPERIMENTAL_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "node": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "E": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "nu": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "load": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "support": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "order": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "elements": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "type_eas": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "EXPERIMENTAL_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "type_hex8": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "SUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "profile": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "backend": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "extra_option": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    },
+    "unit": {
+      "cli_exit": 1,
+      "matches_api": true,
+      "route_status": "UNSUPPORTED_ROUTE",
+      "qualified_scope": null,
+      "verdict": "NOT_QUALIFIED_BY_SCOPE"
+    }
+  },
+  "loaded_solves": 0,
+  "j7": {
+    "cli_exit": 1,
+    "matches_api": true,
+    "route_status": "EXPERIMENTAL_ROUTE",
+    "qualified_scope": null,
+    "verdict": "NOT_QUALIFIED_BY_SCOPE"
+  },
+  "installed_console_script": true,
+  "status": "PASS"
+}

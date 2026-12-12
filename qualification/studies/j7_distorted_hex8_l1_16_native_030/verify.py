@@ -273,6 +273,39 @@ def words(rows):
     return tuple(row["dofs"][d] for row in rows for d in ("UX", "UY", "UZ"))
 
 
+def check_transfer(record):
+    """Only the inspection API, the new record and wheel RECORD may differ."""
+    a, b = item("build.json"), item("public-build.json")
+    assert b["head"] == "e8cfc317952d33bf8f44eeeeaade9af8a0691de6" and b["clean"]
+    assert sha("REVUE-PUBLICATION.md") == "e1a0eff0b485cf5b2920b288977c25132560558a49ec3238fb0aab8dedf56247"
+    changed = {k for k in a["members"].keys() | b["members"].keys() if a["members"].get(k) != b["members"].get(k)}
+    decision = "solveur/compatibility/" + REGISTRY.name
+    assert changed == {decision, "solveur/api/qualification_scope.py", "qf_solver-0.3.0.dist-info/RECORD"}
+    assert b["installed_files"][decision] == b["members"][decision] == digest(REGISTRY.read_bytes())
+    for name in item("capture.json")["runtime"]["modules"]:
+        assert b["installed_files"][name] == a["installed_files"][name]
+    assert not any("qualification/studies/" in name or name.endswith((".npz", ".h5")) for name in b["members"])
+    before, after = item("trial-scopes.json"), item("public-scopes.json")
+    for result, build in ((before, a), (after, b)):
+        assert result["source"] == build["head"] and result["wheel_sha256"] == build["wheel_sha256"]
+        assert result["status"] == "PASS" and result["installed_console_script"] and result["loaded_solves"] == 0
+        assert all(row["cli_exit"] == 0 and row["matches_api"] for row in result["cases"].values())
+    assert len(before["cases"]) == 16 and after["cases"].keys() - before["cases"].keys() == {record["scope_id"]}
+    assert all(after["cases"][k] == v for k, v in before["cases"].items())
+    assert len(before["variants"]) == 14 and before["variants"] == after["variants"]
+    for row in after["variants"].values():
+        assert row["cli_exit"] == 1 and row["matches_api"] and "observable_qualification" not in row
+    assert before["j7"]["cli_exit"] == 1 and "observable_qualification" not in before["j7"]
+    case = after["j7"]
+    assert case["cli_exit"] == 0 and case["route_status"] == "EXPERIMENTAL_ROUTE"
+    assert case["qualified_scope"] is None and case["verdict"] == "NOT_QUALIFIED_BY_SCOPE"
+    obs = case["observable_qualification"]
+    assert obs["verdict"] == record["status"] and obs["evidence_kind"] == "ARCHIVED_NATIVE"
+    for k in ("input_json_sha256", "loaded_model_sha256", "scope_id", "scope", "observations", "exclusions"):
+        assert obs[k] == record[k]
+    return {"wheel": b["wheel_sha256"], "previous_scopes": 16, "excluded_variants": 14}
+
+
 def run():
     for line in (HERE / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines():
         expected, name = line.split("  ", 1)
@@ -385,6 +418,7 @@ def run():
     assert Q(str(obs["relative_error_limit"])) == Q(1, 50) and e <= Q(1, 50)
     return dict(
         observation=record["scope_id"],
+        transfer=check_transfer(record),
         signed_tip_m=rb["D_interval_m"],
         status=record["status"],
         weighted_tip_2pct=rb["decision"],
