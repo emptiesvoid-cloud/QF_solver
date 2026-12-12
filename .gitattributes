@@ -95,3 +95,6 @@ examples/j23_tet10_transient/replay.py text eol=lf
 examples/j23_tet10_transient/data/*.csv text eol=lf
 examples/j23_tet10_transient/data/*.json text eol=lf
 examples/j23_tet10_transient/data/*.zip binary
+
+# Preserve the original Scordelis–Lo evidence bytes and accept CRLF for diff checks.
+qualification/studies/mitc4_static_030_scordelis_lo_40x40/*.json whitespace=cr-at-eol
