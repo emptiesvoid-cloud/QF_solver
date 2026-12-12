@@ -53,13 +53,20 @@ deformation de cisaillement d'un verrouillage numerique.
 - [Scordelis-Lo](../../demonstrations/benchmarks/scordelis.md): coque courbe sous charge repartie;
 - [Cylindre pince](../../demonstrations/benchmarks/pinched.md): flexion severe et action membrane.
 
-## Domaine de maturite
+## Domaine de maturité
 
-Le MITC4 statique est `candidate` dans le perimetre V&V renforce. Le modal et
-Newmark restent `development` jusqu'a correlation Abaqus et Owner review. Le
-noyau actuel reste une facette plane en petits deplacements. Grandes rotations,
-contact, flambement non lineaire, composites multicouches et offset de coque
-ne sont pas qualifies.
+Dans la campagne V&V historique décrite ici, le MITC4 statique était
+`candidate`. Le modal et Newmark étaient `development` dans l’attente
+d’une corrélation Abaqus et d’une revue Owner. La campagne portait sur
+des facettes planes en petits déplacements. Grandes rotations, contact,
+flambement non linéaire, composites multicouches et offset de coque
+restaient hors de sa qualification.
+
+Sur la branche 0.3.0, le témoin statique lot 07 est `QUALIFIED_BOUNDED`
+pour le seul JSON gelé de la plaque plane isotrope de 20 mm, au maillage
+40×32, avec la charge sinusoïdale et les appuis prescrits, en
+`linear_static/direct` avec SciPy. Les portées et réserves du lot figurent
+dans l’[index des capacités](../../capabilities/index.md#capability-matrix).
 
 Le perimetre complet et les criteres sont decrits dans le
 [plan de validation MITC4](../../verification/mitc4_validation.md).
