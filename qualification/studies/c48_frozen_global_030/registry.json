@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "scope_id": "C48_FROZEN_GLOBAL_030",
+  "proposed_maturity": "QUALIFIED_BOUNDED",
+  "decision_state": "PENDING_OWNER",
+  "evidence_kind": "ARCHIVED_NATIVE_PAIR",
+  "model": {
+    "input_json_sha256": "0cfe76d795d6f6382c6e2346c488216952b64373d6decb7ffaf353311e09e80d",
+    "loaded_model_sha256": "7aef9536e2541ab95eddb638b8e255b835c49dcc537d55ad4a9f4beba566267d",
+    "element": "TET10",
+    "cells": 4608,
+    "nodes": 7857,
+    "formulation": "Total Lagrangian Saint-Venant–Kirchhoff",
+    "young_modulus_Pa": 2100000000,
+    "poisson_ratio": 0,
+    "dimensions_m": [
+      1,
+      0.03125,
+      0.03125
+    ],
+    "support": "x=0 fully clamped",
+    "load": "dead traction 256347.65625 Pa in +Z on x=1 at factor 1",
+    "analysis": "nonlinear_static",
+    "method": "newton_raphson",
+    "linear_backend": "SciPy direct",
+    "increments": 471,
+    "initial_p": 0,
+    "terminal_p": 1.5,
+    "restarts": 0,
+    "retries": 0
+  },
+  "producers": {
+    "qf": {
+      "version": "0.3.0",
+      "source": "555891fd0e9aa4e0d4b0ce0577788d2243447339",
+      "wheel_sha256": "13082e1f8097b008749bf3e40358c400256d7fb66fee3a8bd24e9b41f6845708",
+      "quadrature": "Basix14",
+      "ledger": "evidence/qf-ledger.json",
+      "receipt": "evidence/qf-receipt.json",
+      "artifacts": "evidence/qf-artifacts.json",
+      "manifest_sha256": "d97aa7ecb8b197631321768f36f7a0c6b86f10deb1b6d41770e91d837a2cbfa7"
+    },
+    "aster": {
+      "version": "18.1.0",
+      "image_digest": "sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435",
+      "quadrature": "FPG5",
+      "native_newton_relative_limit": 2e-10,
+      "ledger": "evidence/aster-ledger.json",
+      "receipt": "evidence/aster-receipt.json",
+      "artifacts": "evidence/aster-artifacts.json",
+      "manifest_sha256": "af549471f4056242471ecb864c9ffaa1292b82412dc72736dce2cf9343787ad6"
+    }
+  },
+  "covered_levels": [
+    {
+      "step": 0,
+      "p": 0,
+      "factor": 0
+    },
+    {
+      "step": 12,
+      "p": 0.003125,
+      "factor": 0.0020833333333333333
+    },
+    {
+      "step": 437,
+      "p": 0.37083333333333335,
+      "factor": 0.24722222222222223
+    },
+    {
+      "step": 453,
+      "p": 0.7375,
+      "factor": 0.4916666666666667
+    },
+    {
+      "step": 463,
+      "p": 1.125,
+      "factor": 0.75
+    },
+    {
+      "step": 471,
+      "p": 1.5,
+      "factor": 1
+    }
+  ],
+  "acceptance": {
+    "relation": "error <= atol + rtol * abs(reference)",
+    "checks": 91,
+    "passed": 91,
+    "observables": {
+      "tip_uz_m": {
+        "criterion": "tip_uz_m",
+        "units": "m",
+        "metric": "Absolute difference of TRI6 area-averaged tip UZ",
+        "reference": "Absolute QF mean tip UZ",
+        "atol": 2e-06,
+        "rtol": 0.0002,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "clamp_force_L2_N": {
+        "criterion": "clamp_force_L2_N",
+        "units": "N",
+        "metric": "L2 difference of support reactions",
+        "reference": "L2 norm of QF support reactions",
+        "atol": 0.0001,
+        "rtol": 0.005,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "cross_resultant_N": {
+        "criterion": "resultant_N",
+        "units": "N",
+        "metric": "L2 difference of support resultants",
+        "reference": "L2 norm of applied force resultant",
+        "atol": 2e-05,
+        "rtol": 1e-07,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "cross_current_moment_Nm": {
+        "criterion": "current_moment_Nm",
+        "units": "N m",
+        "metric": "L2 difference of current support moments about the common origin",
+        "reference": "L2 norm of QF current support moment",
+        "atol": 0.0003,
+        "rtol": 0.0002,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "energy_common_J": {
+        "criterion": "energy_J",
+        "units": "J",
+        "metric": "Absolute internal stored-energy difference with Basix14 on both states",
+        "reference": "Absolute QF Basix14 stored energy",
+        "atol": 1e-07,
+        "rtol": 0.0005,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "energy_native_rules_J": {
+        "criterion": "energy_J",
+        "units": "J",
+        "metric": "Absolute internal stored-energy difference, QF Basix14 and Aster FPG5",
+        "reference": "Absolute QF Basix14 stored energy",
+        "atol": 1e-07,
+        "rtol": 0.0005,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "aster_force_export_L2_N": {
+        "criterion": "native_force_recovery_L2_N",
+        "units": "N",
+        "metric": "L2 force recovery discrepancy against exported Aster nodal net force",
+        "reference": "L2 norm of reconstructed Aster FPG5 internal force",
+        "atol": 2e-05,
+        "rtol": 1e-08,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "left_terminal_force_export_L2_N": {
+        "criterion": "native_force_recovery_L2_N",
+        "units": "N",
+        "metric": "L2 force recovery discrepancy against exported QF terminal residual vector",
+        "reference": "L2 norm of reconstructed QF Basix14 internal force",
+        "atol": 2e-05,
+        "rtol": 1e-08,
+        "levels": [
+          471
+        ]
+      },
+      "left_work_balance_J": {
+        "criterion": "work_balance_J",
+        "units": "J",
+        "metric": "Absolute QF work minus stored-energy imbalance, accumulated by trapezoidal work on the full path",
+        "reference": "Absolute QF internal energy under its native quadrature",
+        "atol": 2e-07,
+        "rtol": 0.005,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "left_resultant_balance_N": {
+        "criterion": "resultant_N",
+        "units": "N",
+        "metric": "L2 norm of QF total applied force plus support resultant",
+        "reference": "L2 norm of applied force resultant",
+        "atol": 2e-05,
+        "rtol": 1e-07,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "left_current_moment_balance_Nm": {
+        "criterion": "moment_balance_Nm",
+        "units": "N m",
+        "metric": "L2 norm of QF external and support moments with current lever arms about the common origin",
+        "reference": "L2 norm of QF current support moment",
+        "atol": 2e-05,
+        "rtol": 1e-07,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "left_free_L2_N": {
+        "criterion": "free_L2_N",
+        "units": "N",
+        "metric": "L2 norm of QF free force residual at the comparison level (from reconstructed Basix14 internal force)",
+        "reference": "L2 norm of applied nodal loads on free DOFs",
+        "atol": 1e-07,
+        "rtol": 1e-08,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "aster_work_balance_J": {
+        "criterion": "work_balance_J",
+        "units": "J",
+        "metric": "Absolute Code_Aster work minus stored-energy imbalance, accumulated by trapezoidal work on the full path",
+        "reference": "Absolute Code_Aster internal energy under its native quadrature",
+        "atol": 2e-07,
+        "rtol": 0.005,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "aster_resultant_balance_N": {
+        "criterion": "resultant_N",
+        "units": "N",
+        "metric": "L2 norm of Code_Aster total applied force plus support resultant",
+        "reference": "L2 norm of applied force resultant",
+        "atol": 2e-05,
+        "rtol": 1e-07,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "aster_current_moment_balance_Nm": {
+        "criterion": "moment_balance_Nm",
+        "units": "N m",
+        "metric": "L2 norm of Code_Aster external and support moments with current lever arms about the common origin",
+        "reference": "L2 norm of Code_Aster current support moment",
+        "atol": 2e-05,
+        "rtol": 1e-07,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      },
+      "aster_free_L2_N": {
+        "criterion": "free_L2_N",
+        "units": "N",
+        "metric": "L2 norm of Code_Aster free force residual at the comparison level (from native exported net force)",
+        "reference": "L2 norm of applied nodal loads on free DOFs",
+        "atol": 1e-07,
+        "rtol": 1e-08,
+        "levels": [
+          0,
+          12,
+          437,
+          453,
+          463,
+          471
+        ]
+      }
+    }
+  },
+  "excluded": {
+    "cross_trajectory_cauchy": {
+      "verdict": "FAIL",
+      "condition": "Compare both predicted fields at the same Basix14 positions using the reconstructed Aster field as reference",
+      "atol_Pa": 0.0001,
+      "rtol": 1e-10,
+      "component_entries_per_level": 580608,
+      "outside_by_level": [
+        0,
+        0,
+        570352,
+        578368,
+        579919,
+        580271
+      ],
+      "terminal_max_delta_Pa": 935.6121719926596
+    },
+    "historical_dolfinx_cauchy": {
+      "verdict": "FAIL",
+      "outside": 768,
+      "revision": "C48-R1-fixed-H has a separate identity"
+    },
+    "other": [
+      "Cauchy and other local fields",
+      "Export verification at prescribed displacement as a qualification claim",
+      "Observations at other levels or inputs",
+      "New solves, rebuilt wheels or another version",
+      "General TET10 or StVK route maturity",
+      "Runtime qualification_scope and CLI observable qualification"
+    ]
+  },
+  "full_replay": {
+    "confirmation_report_sha256": "2a12a55d04424b076568a822a3fa3e9a7e8a41005a0ea0342741a3e98623523c",
+    "confirmation_index_sha256": "42bd0077361a62f96dc837d31740c84506eac1fe722b14b8cc190d568b317248",
+    "terra_audit_sha256": "aaa91fdd9cce59df76f0c328e88bbe4979ff8afb3ee230315e512d3628eb50eb",
+    "sealed_curve_sha256": "536ef51f254153e75d302003892fca9e4b958468d5c1bb8412c620dc4b5230c9"
+  },
+  "evidence_sha256": {
+    "evidence/aster-artifacts.json": "5089e20b2790acc76de0e984a66e6814406556b8675299ad280dd077084fd721",
+    "evidence/aster-ledger.json": "b8b8d199568581227533613e1bff64cc7f764d1ed54d82147d445d86e201d327",
+    "evidence/aster-receipt.json": "d44e971346ffea0e1e47a8385d4cbcbf30bbd2636314a3003f5265c58f119236",
+    "evidence/global-agreement.json": "837c73e3bb91ca5315f2b1dca8fe067b87dc636f17409ada1b13ac8975d2ead8",
+    "evidence/qf-artifacts.json": "ba9a44f7a402fbf6575b60ea17fe95f441414579f0bfb109c8858928565915e5",
+    "evidence/qf-ledger.json": "cfa41fb559428656d1e56d8b734739611f7c98d45ea11cbdbe0ece867ea4fc12",
+    "evidence/qf-receipt.json": "048c9db6520e6db16fea31b54da247bc5b28948d9a3d9c460b687ee1574782cc",
+    "evidence/summary.json": "89420cf51789e23264c1bfd0d5813c35da5b1c7853ec9cbbedf76c91bc6f3e62",
+    "evidence/levels.json": "b1a257a1c18b32dc51cf10afa45b520e6e9b12f78c24e3e08f856ba76410ba87"
+  }
+}

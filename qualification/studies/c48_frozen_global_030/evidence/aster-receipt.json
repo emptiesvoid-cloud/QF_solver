@@ -1,0 +1,113 @@
+{
+  "accepted": 471,
+  "artifact_sha256": "5089e20b2790acc76de0e984a66e6814406556b8675299ad280dd077084fd721",
+  "budget": {
+    "aster_memory_MiB": 7168,
+    "cpus": 1,
+    "log_bytes": 67108864,
+    "max_processes": 128,
+    "minimum_free": 17179869184,
+    "minimum_initial_free": 34359738368,
+    "native_max_iterations": 15,
+    "period_s": 4,
+    "rss_bytes": 8589934592,
+    "swap_bytes": 0,
+    "tpmax": 1740,
+    "wall_s": 2400,
+    "work_bytes": 8589934592
+  },
+  "budget_stop": null,
+  "cgroups": {
+    "cpu.max": [
+      "100000 100000"
+    ],
+    "cpu.stat": [
+      "usage_usec 782867363",
+      "user_usec 648562909",
+      "system_usec 134304453",
+      "nice_usec 0",
+      "nr_periods 8519",
+      "nr_throttled 691",
+      "throttled_usec 3848834",
+      "nr_bursts 0",
+      "burst_usec 0"
+    ],
+    "memory.events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0"
+    ],
+    "memory.max": [
+      "8589934592"
+    ],
+    "memory.peak": [
+      "1950830592"
+    ],
+    "memory.swap.max": [
+      "0"
+    ],
+    "pids.max": [
+      "128"
+    ],
+    "pids.peak": [
+      "10"
+    ]
+  },
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "c48-030-aster-rela-v2",
+    "--pull=never",
+    "--network=none",
+    "--cpus=1",
+    "--memory=8g",
+    "--memory-swap=8g",
+    "--pids-limit=128",
+    "--log-driver=none",
+    "-e",
+    "C48_MODE=execute",
+    "-v",
+    "E:\\qf_c48_qualification_v2\\packet:/packet:ro",
+    "-v",
+    "E:\\qf_c48_owner_load_v1\\input:/input:ro",
+    "-v",
+    "E:\\qf_c48_qualification_v2\\aster\\run:/work",
+    "-w",
+    "/work",
+    "--entrypoint",
+    "/bin/bash",
+    "simvia/code_aster@sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435",
+    "/packet/aster-entry.sh"
+  ],
+  "disk_min": 410715537408,
+  "ended": "2026-12-12T23:51:01Z",
+  "exit_code": 0,
+  "files": 13,
+  "final_work_bytes": 179728485,
+  "manifest_sha256": "af549471f4056242471ecb864c9ffaa1292b82412dc72736dce2cf9343787ad6",
+  "peaks": {
+    "cgroup_cpu_s": 779.769109,
+    "cgroup_memory": 1756766208,
+    "cgroup_peak": 1767497728,
+    "log_bytes": 975380,
+    "process_tree_cpu_s": 0.515625,
+    "processes": 2,
+    "rss": 34660352,
+    "tasks": 4,
+    "work_bytes": 1440748554
+  },
+  "pid": 19516,
+  "reservation_sha256": "155c8c5caf85727cbd4c7410f938b70fd8b8511967b772bbf2bab0c6621e9e7a",
+  "samples": 206,
+  "scope": "C48_030_ASTER_RELA2E10_471_V2",
+  "seal_wall_s": 0.15606109995860606,
+  "sealed": "2026-12-12T23:51:01Z",
+  "started": "2026-12-12T23:36:48Z",
+  "status": "COMPLETE",
+  "wall_s": 852.4634584999876
+}

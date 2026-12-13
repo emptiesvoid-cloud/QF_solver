@@ -1,0 +1,79 @@
+{
+  "aster_job": {
+    "cpu": 776.2,
+    "system": 132.11,
+    "user": 644.09,
+    "wall": 846.79
+  },
+  "checks": 91,
+  "export_QF": "PASS",
+  "global_QF": "PASS",
+  "left": "QF candidate",
+  "levels": [
+    0,
+    12,
+    437,
+    453,
+    463,
+    471
+  ],
+  "local_QF": "FAIL",
+  "local_outside_by_level": [
+    0,
+    0,
+    570352,
+    578368,
+    579919,
+    580271
+  ],
+  "max_ratios": {
+    "aster_current_moment_balance_Nm": 4.267237030603805e-06,
+    "aster_force_export_L2_N": 0.011915722393818358,
+    "aster_free_L2_N": 0.24321519502227837,
+    "aster_resultant_balance_N": 1.8778672452044776e-07,
+    "aster_work_balance_J": 0.01221691134614469,
+    "clamp_force_L2_N": 0.004795182566685185,
+    "cross_current_moment_Nm": 0.00719403520781241,
+    "cross_resultant_N": 1.5133093315548464e-07,
+    "energy_common_J": 0.02648856433157154,
+    "energy_native_rules_J": 0.0180550918297335,
+    "left_current_moment_balance_Nm": 4.245247673778007e-06,
+    "left_free_L2_N": 0.005166397227969888,
+    "left_resultant_balance_N": 6.461422297508552e-08,
+    "left_terminal_force_export_L2_N": 1.6933657483350258e-10,
+    "left_work_balance_J": 0.012217197378724438,
+    "tip_uz_m": 0.029237947144503503
+  },
+  "mode": "SEALED_QF_ASTER",
+  "native": {
+    "aster": {
+      "historical_outside": [
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399
+      ],
+      "max_ratio": 0.43683070198811874,
+      "outside": [],
+      "worst": 389
+    },
+    "left": {
+      "historical_outside": [],
+      "max_ratio": 0.19064020927691191,
+      "outside": [],
+      "worst": 434
+    }
+  },
+  "out_of_scale": [],
+  "qualification": "NOT_QUALIFIED_BY_SCOPE",
+  "right": "Code_Aster v2",
+  "rows": 472
+}
