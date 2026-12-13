@@ -1,5 +1,7 @@
 # Registre final de consolidation de 0.3.0
 
+**État opérationnel actualisé :** voir la [décision du 13 décembre 2026 sur les références distantes](README_nettoyage_distant_20261213.md). Les tableaux ci-dessous restent l'instantané historique de la consolidation.
+
 Revue des deltas sur la base historique de chaque PR. La tête distante de
 départ était `8f5c5fb893e0a5afd17563a913c217da629f9861`, après #176 et
 #177. Les [instantanés précédents](README_branch_consolidation_030.md)
