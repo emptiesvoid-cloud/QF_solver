@@ -2,9 +2,9 @@ name: Quality and verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, '0.3.0']
   pull_request:
-    branches: [main]
+    branches: [main, '0.3.0']
   workflow_dispatch:
     inputs:
       include_extended_jobs:
@@ -59,13 +59,13 @@ jobs:
           github.repository != 'emptiesvoid-cloud/QF_solver' ||
           (github.event_name == 'pull_request' && (
             github.event.pull_request.head.repo.full_name != github.repository ||
-            github.event.pull_request.base.ref != 'main'
+            !contains(fromJSON('["main","0.3.0"]'), github.event.pull_request.base.ref)
           )) ||
-          (github.event_name == 'push' && github.ref != 'refs/heads/main') ||
-          (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+          (github.event_name == 'push' && !contains(fromJSON('["refs/heads/main","refs/heads/0.3.0"]'), github.ref)) ||
+          (github.event_name == 'workflow_dispatch' && !contains(fromJSON('["refs/heads/main","refs/heads/0.3.0"]'), github.ref))
         shell: bash
         run: |
-          echo "::error::CI is limited to same-repository PRs targeting main, main pushes, and main dispatches."
+          echo "::error::CI is limited to same-repository PRs targeting main or 0.3.0, and pushes or dispatches on those branches."
           exit 1
       - uses: actions/checkout@v4
         with:
@@ -116,7 +116,7 @@ jobs:
           src/solveur/io/manifest.py
           src/solveur/verification/traceability.py
       - name: Tests and branch coverage
-        if: ${{ matrix.validation == 'reference' }}
+        if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
         # Scientific/native nodes with registered execution controls need a separate exact scope.
         env:
           QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_CI_QUALITY_MANIFEST_JSON }}
@@ -135,10 +135,10 @@ jobs:
           --cov-report=xml:coverage.xml
           --cov-fail-under=80
       - name: Targeted compatibility contracts
-        if: ${{ matrix.validation == 'compatibility' }}
+        if: ${{ matrix.validation == 'compatibility' && (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
         run: python scripts/run_wp13_compatibility.py
       - name: P0 module coverage gate
-        if: ${{ matrix.validation == 'reference' }}
+        if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
         env:
           QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_CI_QUALITY_MANIFEST_JSON }}
           QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_CI_QUALITY_MANIFEST_AUTH_SECRET }}
@@ -147,11 +147,24 @@ jobs:
           python -B scripts/ci_run_bounded_step.py --profile quality-p0 -- -m coverage run --rcfile=.coveragerc-p0 -m pytest tests/unit/test_traceability.py
           python -m coverage json --rcfile=.coveragerc-p0 -o coverage-p0.json
           python scripts/check_p0_coverage.py coverage.json coverage-p0.json
+      - name: Candidate software contracts
+        if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == '0.3.0' || github.ref == 'refs/heads/0.3.0') }}
+        env:
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_CI_QUALITY_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_CI_QUALITY_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_QUALITY_MANIFEST_SIGNATURE }}
+        run: >-
+          python -B scripts/ci_run_bounded_step.py --profile quality-030-software -- -m pytest -q
+          tests/unit/test_ci_verify_pr_identity.py
+          tests/unit/test_result_serialization_contracts.py
+          tests/unit/test_dynamic_checkpoint.py::test_npz_checkpoint_round_trip_and_versioned_copy
+          tests/unit/test_nonlinear_checkpoint.py::test_nonlinear_checkpoint_round_trip_and_versioned_copy
+          --junitxml=junit.xml
       - name: Compile all Python sources
         run: python -m compileall -q src scripts tests qf_solver.py mitc4_solver.py
       - name: Quick verification
         # Standalone mechanical verification is outside the approved WP13 pytest matrix.
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_quick_verification && matrix.validation == 'reference' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_quick_verification && matrix.validation == 'reference' }}
         run: |
           python qf_solver.py verify --quick
           python mitc4_solver.py verify --quick
@@ -169,7 +182,7 @@ jobs:
   engineering-campaign:
     environment: qf-fem-ci-approval
     name: Full engineering campaign
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.include_extended_jobs }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.include_extended_jobs }}
     runs-on: ubuntu-latest
     needs: [standard-baseline, wp14-recovered-evidence]
     steps:
@@ -222,7 +235,7 @@ jobs:
   wp14-recovered-evidence:
     environment: qf-fem-ci-approval
     name: WP14 recovered evidence / targeted checks
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.include_extended_jobs }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.include_extended_jobs }}
     runs-on: ubuntu-latest
     needs: standard-baseline
     steps:
@@ -282,7 +295,7 @@ jobs:
   documentation-evidence:
     environment: qf-fem-ci-approval
     name: Documentation evidence / ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.include_extended_jobs }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.include_extended_jobs }}
     runs-on: ubuntu-latest
     needs: standard-baseline
     steps:

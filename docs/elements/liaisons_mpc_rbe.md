@@ -12,6 +12,12 @@ review_date: "2026-10-21"
 
 ## Perimetre et statut V1
 
+L'[Owner review documentaire du 1er août 2026](../verification/owner_review_pages_techniques.md)
+inclut la page MPC/RBE dans le manuel accepté avec recommandations, sans effet
+sur la qualification ni sur la maturité. La décision WP13-RBE du 21 octobre
+2026, citée ci-dessous, porte sur les maturités bornées des configurations
+examinées.
+
 Le proprietaire a approuve des maturites bornees pour les configurations
 lineaires statiques explicitement enumerees ci-dessous. L'approbation est
 liee a l'implementation source examinee et aux configurations verifiees; elle

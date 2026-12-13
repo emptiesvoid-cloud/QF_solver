@@ -56,7 +56,8 @@ def _runtime(event: str, ref: str, sha: str) -> dict[str, str]:
     }
 
 
-def test_check_accepts_approved_same_repository_pull_request(tmp_path: Path) -> None:
+@pytest.mark.parametrize("base_ref", ["main", "0.3.0"])
+def test_check_accepts_approved_same_repository_pull_request(tmp_path: Path, base_ref: str) -> None:
     root, base = _repo(tmp_path)
     _git(root, "checkout", "-b", "feature")
     (root / "source.txt").write_text("head\n", encoding="utf-8")
@@ -70,7 +71,7 @@ def test_check_accepts_approved_same_repository_pull_request(tmp_path: Path) -> 
         "number": 42,
         "pull_request": {
             "head": {"sha": head, "ref": "feature", "repo": {"full_name": REPOSITORY}},
-            "base": {"sha": base, "ref": "main"},
+            "base": {"sha": base, "ref": base_ref},
         },
     }
     manifest = {
@@ -79,21 +80,30 @@ def test_check_accepts_approved_same_repository_pull_request(tmp_path: Path) -> 
         "merge_tree": tree, "parents": [base, head], "run_id": 500, "run_attempt": 2,
         "workflow_sha256": _workflow_hashes(root, merge),
     }
-    check(root, event, manifest, _runtime("pull_request", "refs/pull/42/merge", merge))
+    runtime = _runtime("pull_request", "refs/pull/42/merge", merge)
+    if base_ref == "0.3.0":
+        with pytest.raises(ValueError, match="PR base branch"):
+            check(root, event, manifest, runtime)
+        manifest["base_ref"] = base_ref
+    check(root, event, manifest, runtime)
+    event["pull_request"]["head"]["repo"]["full_name"] = "fork/QF_solver"
+    with pytest.raises(ValueError, match="same-repository"):
+        check(root, event, manifest, runtime)
 
 
-def test_check_accepts_approved_main_push(tmp_path: Path) -> None:
+@pytest.mark.parametrize("ref", ["refs/heads/main", "refs/heads/0.3.0"])
+def test_check_accepts_approved_branch_push(tmp_path: Path, ref: str) -> None:
     root, before = _repo(tmp_path)
     (root / "source.txt").write_text("updated\n", encoding="utf-8")
     after = _commit(root, "main update")
-    event = {"repository": {"full_name": REPOSITORY}, "ref": "refs/heads/main", "before": before, "after": after}
+    event = {"repository": {"full_name": REPOSITORY}, "ref": ref, "before": before, "after": after}
     manifest = {
-        "event": "push", "repository": REPOSITORY, "ref": "refs/heads/main",
+        "event": "push", "repository": REPOSITORY, "ref": ref,
         "sha": after, "before": before, "tree": _git(root, "rev-parse", "HEAD^{tree}"),
         "parents": [before], "run_id": 500, "run_attempt": 2,
         "workflow_sha256": _workflow_hashes(root, after),
     }
-    check(root, event, manifest, _runtime("push", "refs/heads/main", after))
+    check(root, event, manifest, _runtime("push", ref, after))
 
 
 def test_check_rejects_push_outside_main(tmp_path: Path) -> None:
@@ -107,5 +117,22 @@ def test_check_rejects_push_outside_main(tmp_path: Path) -> None:
         "parents": [before], "run_id": 500, "run_attempt": 2,
         "workflow_sha256": _workflow_hashes(root, after),
     }
-    with pytest.raises(ValueError, match="outside the approved main update"):
+    with pytest.raises(ValueError, match="outside the approved branch update"):
         check(root, event, manifest, _runtime("push", "refs/heads/feature", after))
+
+def test_candidate_dispatch_binds_privacy_base(tmp_path: Path) -> None:
+    root, base = _repo(tmp_path)
+    (root / "source.txt").write_text("candidate\n", encoding="utf-8")
+    sha = _commit(root, "candidate update")
+    event = {"repository": {"full_name": REPOSITORY}, "inputs": {"privacy_base_sha": base}}
+    ref = "refs/heads/0.3.0"
+    manifest = {
+        "event": "workflow_dispatch", "repository": REPOSITORY, "ref": ref, "sha": sha,
+        "tree": _git(root, "rev-parse", "HEAD^{tree}"), "parents": [base],
+        "run_id": 500, "run_attempt": 2, "workflow_sha256": _workflow_hashes(root, sha),
+    }
+    runtime = _runtime("workflow_dispatch", ref, sha)
+    with pytest.raises(ValueError, match="dispatch privacy base differs"):
+        check(root, event, manifest, runtime)
+    manifest["privacy_base_sha"] = base
+    check(root, event, manifest, runtime)
