@@ -78,3 +78,18 @@ This path-level snapshot compares each PR head to 0.3.0 at db640e3532e81cd220ba8
 | [#135](https://github.com/emptiesvoid-cloud/QF_solver/pull/135) | 0 | 1 | 30 |
 
 The J16 plotter and J21 verifier core have matching blobs in the current branch. J22 adds public provenance controls and recovered J19/J21 inputs. J23 and J24 public readers have adapted archive locations. These observations do not cover every remaining historical result or dependent PR.
+
+## Verified equivalences
+
+- PR #153's three TET refinement files are byte-identical to 0.3.0 at
+  `afe1217b6745c5a709e3506cf24d694622778c6b`. The integrated change is
+  `a6a3df130797936fe23e0757ce3a8b8c21f1a6d1`.
+- PR #154's stable Green strain expression was integrated by
+  `bc18ec23c80fa8b2b99b14e675b0b56d79e49bfd` and the displacement
+  gradient was subsequently centered by
+  `0ace7e32e87d3a3a35c478222108ba11fade6ec5`.
+- PR #151's two E01 LF rules are present in 0.3.0. Their integration is
+  `e81c7241f6ea8aa8948a84113b1a5f05926120c2`.
+
+These PRs were closed as already carried into 0.3.0. Their source branches
+remain available for the active local worktrees and were not merged into main.
