@@ -31,7 +31,8 @@ def main() -> None:
     commit = payload["commit"]
     output.mkdir()
     for entry in payload["files"]:
-        url = f"https://raw.githubusercontent.com/emptiesvoid-cloud/QF_solver/{commit}/{quote(entry['source_path'])}"
+        source_commit = entry.get("source_commit", commit)
+        url = f"https://raw.githubusercontent.com/emptiesvoid-cloud/QF_solver/{source_commit}/{quote(entry['source_path'])}"
         with urlopen(url, timeout=60) as response:
             source = response.read(entry["source_bytes"] + 1)
         if len(source) != entry["source_bytes"] or hashlib.sha256(source).hexdigest() != entry["source_sha256"]:

@@ -17,8 +17,9 @@ original and replay hashes are recorded. The three guard frequency inputs
 are stored under J16 in the source commit and reproduced at the J17 paths
 required by the J22 contract.
 
-J22 also requires its exact historical J19 replay JSON and the contracts
-listed in `research/j22/contracts/nafems13h_public_replay.json`. These
-files are not included in this recovery set. Recovery of the three NPZ
-files alone does not establish a complete J22 replay. No new solve or
-qualification is implied by these files or their recovery.
+The J19 replay JSON and historical J19 and J21 contracts are retrieved
+from commit `8c3e927a7c7cd51be9a5c2cb76fb72ceabf8b579`. The J19 contract
+also requires LF-to-CRLF reconstruction. J22 additionally verifies its
+source code hashes, matrix and vector fingerprints and execution limits.
+Recovering the inputs does not execute the supervised replay or establish
+a new qualification.
