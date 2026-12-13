@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/emptiesvoid-cloud/QF_solver",
+  "commit": "de3f39c536da73cf43cd19bae58b27a78bb528b2",
+  "files": [
+    {
+      "source_path": "research/j24b/results/diagnostic-2026-11-17/raw_results.zip",
+      "target_path": "research/j24b/results/diagnostic-2026-11-17/raw_results.zip",
+      "source_sha256": "61a916e5dce3d09804ab2b8110f41eeba4c449257f7ea1f80536c64616dae6ff",
+      "output_sha256": "61a916e5dce3d09804ab2b8110f41eeba4c449257f7ea1f80536c64616dae6ff",
+      "source_bytes": 25473419,
+      "transform": "identity"
+    }
+  ]
+}
