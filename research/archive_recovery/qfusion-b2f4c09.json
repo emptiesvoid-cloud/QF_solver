@@ -1,0 +1,121 @@
+{
+  "repository": "https://github.com/emptiesvoid-cloud/QF_solver",
+  "commit": "b2f4c09ab0f0308fd7f6aaf775141deb7a263dbf",
+  "files": [
+    {
+      "source_path": "research/j10_transient/contracts/tet10_fixed_excitation_contract.json",
+      "target_path": "research/j10_transient/contracts/tet10_fixed_excitation_contract.json",
+      "source_sha256": "259bf55a010bf94048c6b51edb1d4705056f1f9600a0e6300757e6a63bdfcdf3",
+      "output_sha256": "259bf55a010bf94048c6b51edb1d4705056f1f9600a0e6300757e6a63bdfcdf3",
+      "source_bytes": 7504,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j10/results/diagnostic-2026-11-16/tet10_fixed_excitation/tet10_fixed_excitation_states.npz",
+      "target_path": "research/j10/results/diagnostic-2026-11-16/tet10_fixed_excitation/tet10_fixed_excitation_states.npz",
+      "source_sha256": "cb4b31eb040413ff6559c1c3129726e2f30973a2226479c8b16d5fb31e6e354c",
+      "output_sha256": "cb4b31eb040413ff6559c1c3129726e2f30973a2226479c8b16d5fb31e6e354c",
+      "source_bytes": 411243,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j10/results/diagnostic-2026-11-16/tet10_fixed_excitation/result.json",
+      "target_path": "research/j10/results/diagnostic-2026-11-16/tet10_fixed_excitation/result.json",
+      "source_sha256": "7e76187141a8936ec6e9324927ab72d048dcc07d97c0acf9820b1b1ceb0f00d3",
+      "output_sha256": "29d72af104728513ea932c4d0474fbeb73306010351c1ebc1e4d6d608b336457",
+      "source_bytes": 22979,
+      "transform": "lf_to_crlf"
+    },
+    {
+      "source_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/hex8_global_reconstruction_states_raw.npz",
+      "target_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/hex8_global_reconstruction_states_raw.npz",
+      "source_sha256": "457b95f3b1223e228d3f57389ec85a60b7fc728b71de3b1c1879f00d69af34df",
+      "output_sha256": "457b95f3b1223e228d3f57389ec85a60b7fc728b71de3b1c1879f00d69af34df",
+      "source_bytes": 132833,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/result.json",
+      "target_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/result.json",
+      "source_sha256": "fd284661c9ea90a075b1af4d4f3c43a8dfef187e72cc9b02c2f5816d43da7278",
+      "output_sha256": "fd284661c9ea90a075b1af4d4f3c43a8dfef187e72cc9b02c2f5816d43da7278",
+      "source_bytes": 21925,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/hex8_global_reconstruction.csv",
+      "target_path": "research/j11/results/diagnostic-2026-11-16/hex8/raw/hex8_global_reconstruction.csv",
+      "source_sha256": "ea21b7e0c1637f555da626413f9b9f00fe3e0288168e0a52b983adb05ea36ebf",
+      "output_sha256": "0aed1fc454dc647df2e8a77329bb3148a402906654ff4464c168a63103d37a17",
+      "source_bytes": 1374,
+      "transform": "lf_to_crlf"
+    },
+    {
+      "source_path": "research/j16/results/diagnostic-2026-11-17/guard_resolution_001/guard_frequency_2p375818178.npz",
+      "target_path": "research/j17/inputs/guard_resolution_001/guard_frequency_2p375818178.npz",
+      "source_sha256": "bdf0ada904d800ae51e0afb39745633aea21186626741dfc0112ef5072eb97d0",
+      "output_sha256": "bdf0ada904d800ae51e0afb39745633aea21186626741dfc0112ef5072eb97d0",
+      "source_bytes": 11072,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j16/results/diagnostic-2026-11-17/guard_resolution_001/guard_frequency_2p417000000.npz",
+      "target_path": "research/j17/inputs/guard_resolution_001/guard_frequency_2p417000000.npz",
+      "source_sha256": "89fdef8c3811d8ceade2356a96c76227c51c88a278f6b287548629ecaef4a863",
+      "output_sha256": "89fdef8c3811d8ceade2356a96c76227c51c88a278f6b287548629ecaef4a863",
+      "source_bytes": 11112,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j16/results/diagnostic-2026-11-17/guard_resolution_001/guard_frequency_2p418000000.npz",
+      "target_path": "research/j17/inputs/guard_resolution_001/guard_frequency_2p418000000.npz",
+      "source_sha256": "a68c24ea120b49ae57fedc684c8ffd363b2f29830bc4e806948a95fe9878a1eb",
+      "output_sha256": "a68c24ea120b49ae57fedc684c8ffd363b2f29830bc4e806948a95fe9878a1eb",
+      "source_bytes": 11423,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j23/transient_flexure_reference/data/j13_tet10_8x4x4_model_inputs.npz",
+      "target_path": "research/j23/transient_flexure_reference/data/j13_tet10_8x4x4_model_inputs.npz",
+      "source_sha256": "c2bc590c8bbadaf1497b8c7f005c062f416ab9844d85fc130bb19523f02476ae",
+      "output_sha256": "c2bc590c8bbadaf1497b8c7f005c062f416ab9844d85fc130bb19523f02476ae",
+      "source_bytes": 15835,
+      "transform": "identity"
+    },
+    {
+      "source_path": "research/j23/transient_flexure_reference/data/j13_tet10_8x4x4_qf_history.npz",
+      "target_path": "research/j23/transient_flexure_reference/data/j13_tet10_8x4x4_qf_history.npz",
+      "source_sha256": "7bb5da33a9e1625a76a54194087ee960868eede297a8aba1d66dcabf56090b33",
+      "output_sha256": "7bb5da33a9e1625a76a54194087ee960868eede297a8aba1d66dcabf56090b33",
+      "source_bytes": 124729,
+      "transform": "identity"
+    },
+    {
+      "source_commit": "8c3e927a7c7cd51be9a5c2cb76fb72ceabf8b579",
+      "source_path": "research/j19/results/harmonic_replay_003/replay.json",
+      "target_path": "research/j19/results/harmonic_replay_003/replay.json",
+      "source_sha256": "3290128c69116e54cf816bc24e8674ef66489a7fb09635446faef4480174b12f",
+      "output_sha256": "3290128c69116e54cf816bc24e8674ef66489a7fb09635446faef4480174b12f",
+      "source_bytes": 73385,
+      "transform": "identity"
+    },
+    {
+      "source_commit": "8c3e927a7c7cd51be9a5c2cb76fb72ceabf8b579",
+      "source_path": "research/j19/contracts/harmonic_replay_003.json",
+      "target_path": "research/j19/contracts/harmonic_replay_003.json",
+      "source_sha256": "65e2b33b26351b21bc288d956c01ef75b51470d3b230d42a8daf1e27bfca399c",
+      "output_sha256": "2bb36a1a205792979a96cae9baa2208e1304e6ffdeec139b4ae770af7b8a0c1a",
+      "source_bytes": 6897,
+      "transform": "lf_to_crlf"
+    },
+    {
+      "source_commit": "8c3e927a7c7cd51be9a5c2cb76fb72ceabf8b579",
+      "source_path": "research/j21/contracts/nafems13h_supervised_verification_prep_001.json",
+      "target_path": "research/j21/contracts/nafems13h_supervised_verification_prep_001.json",
+      "source_sha256": "5618c575a055bbcd0bb176fd5144f28ee9f78ccf1176fe40ba6df459ba9da564",
+      "output_sha256": "5618c575a055bbcd0bb176fd5144f28ee9f78ccf1176fe40ba6df459ba9da564",
+      "source_bytes": 5100,
+      "transform": "identity"
+    }
+  ]
+}
