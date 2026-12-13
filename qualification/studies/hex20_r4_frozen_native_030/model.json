@@ -1,0 +1,267 @@
+{
+  "distributed_loads": [
+    {
+      "coordinate_system": "global",
+      "element": 0,
+      "face": 0,
+      "type": "surface_traction",
+      "value": [
+        0.0,
+        0.0,
+        -12115384.615384616
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "element": 0,
+      "face": 1,
+      "type": "surface_traction",
+      "value": [
+        0.0,
+        0.0,
+        12115384.615384616
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "element": 0,
+      "face": 2,
+      "type": "surface_traction",
+      "value": [
+        0.0,
+        -12115384.615384616,
+        0.0
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "element": 0,
+      "face": 3,
+      "type": "surface_traction",
+      "value": [
+        28269230.769230768,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "element": 0,
+      "face": 4,
+      "type": "surface_traction",
+      "value": [
+        0.0,
+        12115384.615384616,
+        0.0
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "material": "steel",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "type": "HEX20"
+    }
+  ],
+  "fixed_dofs": [
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 0
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 3
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 4
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 7
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 9
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 10
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 15
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "node": 17
+    }
+  ],
+  "materials": {
+    "steel": {
+      "E": 210000000000.0,
+      "nu": 0.3,
+      "type": "isotropic_3d"
+    }
+  },
+  "nodes": [
+    [
+      0.0,
+      -0.5,
+      -0.5
+    ],
+    [
+      1.0,
+      -0.5,
+      -0.5
+    ],
+    [
+      1.0,
+      0.5,
+      -0.5
+    ],
+    [
+      0.0,
+      0.5,
+      -0.5
+    ],
+    [
+      0.0,
+      -0.5,
+      0.5
+    ],
+    [
+      1.0,
+      -0.5,
+      0.5
+    ],
+    [
+      1.0,
+      0.5,
+      0.5
+    ],
+    [
+      0.0,
+      0.5,
+      0.5
+    ],
+    [
+      0.5,
+      -0.5,
+      -0.5
+    ],
+    [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    [
+      0.0,
+      -0.5,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      -0.5
+    ],
+    [
+      1.0,
+      -0.5,
+      0.0
+    ],
+    [
+      0.5,
+      0.5,
+      -0.5
+    ],
+    [
+      1.0,
+      0.5,
+      0.0
+    ],
+    [
+      0.0,
+      0.5,
+      0.0
+    ],
+    [
+      0.5,
+      -0.5,
+      0.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.5
+    ],
+    [
+      1.0,
+      0.0,
+      0.5
+    ],
+    [
+      0.5,
+      0.5,
+      0.5
+    ]
+  ],
+  "units": {
+    "force": "N",
+    "length": "m",
+    "stress": "Pa"
+  }
+}

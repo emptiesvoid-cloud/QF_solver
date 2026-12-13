@@ -1,0 +1,55 @@
+{
+  "capture_contract": {
+    "dofs": 60,
+    "elements": 1,
+    "faces": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fixed_dofs": 24,
+    "force_reference": "global coordinates at original nodes",
+    "free_dofs": 36,
+    "loads": "60 global nodal force entries plus same-call 60-entry vector per face",
+    "moment_reference_point_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nodes": 20,
+    "same_call_required": true,
+    "schema": "qf-r4-same-call-capture-v1",
+    "solution": "60 displacement entries, recovered six-component Voigt stress, 24 labelled reaction records, energy/work/residual fields",
+    "stiffness": "full sorted 60x60 binary64 CSR before boundary reduction"
+  },
+  "criteria_provenance": {
+    "criteria_source": "historical execution manifest criteria; exact match to locally versioned case.CRITERIA",
+    "historical_case_source_sha256": "e7128fe177e8e0d1d359efe12f57e87325c6b07780726cb06cfa3679897bc520",
+    "historical_execution_manifest_sha256": "c48921b2f422777153664ab8d1b1147f97bd192dc9a21a604820d3e9bfa55dad"
+  },
+  "historical_comparators": {
+    "displacement_m": {
+      "atol": 1e-13,
+      "rtol": 1e-10
+    },
+    "energy_relative_to_reference": 1e-10,
+    "force_balance_relative_error": 1e-12,
+    "free_relative_residual": 1e-10,
+    "linear_energy_identity_relative_error": 1e-10,
+    "moment_balance_relative_error": 1e-12,
+    "stress_Pa": {
+      "atol": 0.0001,
+      "rtol": 1e-10
+    }
+  },
+  "historical_state": {
+    "R4": "FAIL_PRESERVED",
+    "moment_balance_relative_error": 5.8535610343047555e-09,
+    "moment_threshold": 1e-12
+  },
+  "older_same_call_draft_state_is_not_current_authority": "DESCRIBED_ONLY_NO_AUTHORIZATION_NO_PREFLIGHT was the field in the 2026-12-03 draft; current one-shot mandate is the explicit Owner instruction in this task.",
+  "schema": "qf-r4-hex20-native-contract-v1",
+  "target": "research/r4_hex20/test_r4_hex20_patch.py::test_r4_hex20_complete_patch"
+}
