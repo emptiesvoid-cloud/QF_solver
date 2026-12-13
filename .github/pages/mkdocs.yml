@@ -2,7 +2,7 @@
 site_name: QF Solver
 site_description: Open-source Python FEM/FEA solver for structural mechanics and dynamics
 site_author: Quentin Farinazzo
-site_url: https://qfsolver.org/
+site_url: https://emptiesvoid-cloud.github.io/QF_solver/
 
 repo_name: emptiesvoid-cloud/QF_solver
 repo_url: https://github.com/emptiesvoid-cloud/QF_solver
@@ -22,6 +22,7 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   features:
     - navigation.tabs
