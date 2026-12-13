@@ -22,12 +22,14 @@ def safe_path(root: Path, value: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path, help="new directory outside the checkout")
+    parser.add_argument("--collection", choices=("qfusion", "j24b"), default="qfusion")
     args = parser.parse_args()
     output = args.output.resolve()
     checkout = MANIFEST.resolve().parents[2]
     if output == checkout or checkout in output.parents:
         raise ValueError("Output must be outside the checkout")
-    payload = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest = MANIFEST if args.collection == "qfusion" else MANIFEST.with_name("j24b-de3f39c.json")
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
     commit = payload["commit"]
     output.mkdir()
     for entry in payload["files"]:

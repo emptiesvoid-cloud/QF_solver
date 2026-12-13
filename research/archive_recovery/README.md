@@ -23,3 +23,14 @@ also requires LF-to-CRLF reconstruction. J22 additionally verifies its
 source code hashes, matrix and vector fingerprints and execution limits.
 Recovering the inputs does not execute the supervised replay or establish
 a new qualification.
+
+For the J24B archive, use a separate new output directory:
+
+```text
+python -m research.archive_recovery.recover --collection j24b --output <new-external-directory>
+```
+
+This recovers the historical ZIP from the commit on `work/0.3.0-j24b-targeted`
+and checks it against the current J24 public replay manifest. The ZIP is
+the input expected by the J24B, J24C and J24D archive tools. It is not
+extracted or altered by the recovery command.
