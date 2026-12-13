@@ -55,3 +55,25 @@ def test_recovery_refuses_tampered_source(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Source bytes differ"):
         recover.main()
     assert not (out / "replay-root/result.json").exists()
+
+def test_j24_collection_uses_its_own_manifest(tmp_path, monkeypatch):
+    raw = b"archived zip"
+    manifest_dir = tmp_path / "checkout/research/archive_recovery"
+    manifest_dir.mkdir(parents=True)
+    (manifest_dir / "j24b-de3f39c.json").write_text(json.dumps({
+        "commit": "b" * 40,
+        "files": [{
+            "source_path": "j24/raw.zip",
+            "target_path": "j24/raw.zip",
+            "source_sha256": hashlib.sha256(raw).hexdigest(),
+            "output_sha256": hashlib.sha256(raw).hexdigest(),
+            "source_bytes": len(raw),
+            "transform": "identity",
+        }],
+    }), encoding="utf-8")
+    monkeypatch.setattr(recover, "MANIFEST", manifest_dir / "qfusion-b2f4c09.json")
+    monkeypatch.setattr(recover, "urlopen", lambda *args, **kwargs: BytesIO(raw))
+    out = tmp_path / "archive"
+    monkeypatch.setattr("sys.argv", ["recover", "--collection", "j24b", "--output", str(out)])
+    recover.main()
+    assert (out / "replay-root/j24/raw.zip").read_bytes() == raw
