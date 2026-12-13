@@ -9,6 +9,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+APPROVED_BRANCHES = {"main", "0.3.0"}
+APPROVED_REFS = {f"refs/heads/{branch}" for branch in APPROVED_BRANCHES}
 WORKFLOWS = (".github/workflows/quality.yml", ".github/workflows/docs-tests.yml")
 
 
@@ -44,8 +46,12 @@ def check(
         pr_number = event.get("number")
         if type(pr_number) is not int or pr_number != manifest.get("pr"):
             raise ValueError("PR number mismatch")
-        if pr["base"].get("ref") != "main" or pr["head"].get("repo", {}).get("full_name") != manifest["repository"]:
-            raise ValueError("only same-repository PRs targeting main are permitted")
+        base_ref = pr["base"].get("ref")
+        if base_ref not in APPROVED_BRANCHES or pr["head"].get("repo", {}).get("full_name") != manifest["repository"]:
+            raise ValueError("only same-repository PRs targeting main or 0.3.0 are permitted")
+        # Existing main manifests predate base_ref. Candidate manifests must bind it.
+        if manifest.get("base_ref", "main") != base_ref:
+            raise ValueError("PR base branch differs from the approved manifest")
         if head != manifest.get("head") or base != manifest.get("base"):
             raise ValueError("head/base mismatch")
         if runtime.get("ref") != f"refs/pull/{pr_number}/merge":
@@ -56,22 +62,29 @@ def check(
             raise ValueError("merge tree mismatch")
     elif event_name == "push":
         before, after = event.get("before"), event.get("after")
-        if (event.get("ref") != "refs/heads/main" or runtime.get("ref") != event.get("ref")
+        if (event.get("ref") not in APPROVED_REFS or runtime.get("ref") != event.get("ref")
                 or manifest.get("before") != before):
-            raise ValueError("push is outside the approved main update")
+            raise ValueError("push is outside the approved branch update")
         if after != manifest.get("sha") or after != runtime.get("sha"):
             raise ValueError("push tip differs from approved SHA")
         if not before or before == "0" * 40:
-            raise ValueError("main push has no verifiable prior commit")
+            raise ValueError("push has no verifiable prior commit")
         try:
             git("merge-base", "--is-ancestor", before, after)
         except subprocess.CalledProcessError as exc:
-            raise ValueError("approved main base is not an ancestor of the push tip") from exc
+            raise ValueError("approved push base is not an ancestor of the push tip") from exc
         if git("rev-parse", "HEAD^{tree}") != manifest.get("tree"):
             raise ValueError("push tree mismatch")
     else:
-        if runtime.get("ref") != "refs/heads/main" or git("rev-parse", "HEAD^{tree}") != manifest.get("tree"):
-            raise ValueError("manual CI dispatch is limited to the approved main tree")
+        if runtime.get("ref") not in APPROVED_REFS or git("rev-parse", "HEAD^{tree}") != manifest.get("tree"):
+            raise ValueError("manual CI dispatch is limited to an approved branch tree")
+        if runtime["ref"] == "refs/heads/0.3.0":
+            privacy_base = event.get("inputs", {}).get("privacy_base_sha")
+            if not privacy_base or privacy_base != manifest.get("privacy_base_sha"):
+                raise ValueError("dispatch privacy base differs from the approved manifest")
+            if len(privacy_base) != 40 or any(char not in "0123456789abcdef" for char in privacy_base):
+                raise ValueError("dispatch privacy base must be an exact commit SHA")
+            git("merge-base", "--is-ancestor", privacy_base, merge)
 
     status = git("status", "--porcelain=v1", "-z", "--untracked-files=all")
     permitted = {f"?? {path}" for path in allowed_untracked}

@@ -7,10 +7,14 @@ import re
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 from solveur.core.errors import InputValidationError
 from solveur.paths import PACKAGE_PARENT, project_path, project_root
+
+if TYPE_CHECKING:
+    from solveur.core.model import FiniteElementModel
+
 
 PROJECT_ROOT = project_root()
 DEFAULT_REGISTRY = project_path("qualification/requirements.json")
@@ -421,7 +425,7 @@ def scope_for_model(model: object) -> str | None:
 
 def _is_hex20_regular_l2(model: object) -> bool:
     """Bind this candidate scope to the exact manufactured regular L2 model."""
-    if getattr(model, "node_count", None) != 785 or len(model.elements) != 128:
+    if getattr(model, "node_count", None) != 785 or len(cast("FiniteElementModel", model).elements) != 128:
         return False
     from solveur.io.model_writer import model_to_dict
 

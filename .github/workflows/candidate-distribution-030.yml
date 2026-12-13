@@ -1,0 +1,71 @@
+name: Candidate distribution 0.3.0
+
+on:
+  pull_request:
+    branches: ['0.3.0']
+  push:
+    branches: ['0.3.0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: candidate-distribution-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installed:
+    if: >-
+      github.repository == 'emptiesvoid-cloud/QF_solver' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.ref == '0.3.0') ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/0.3.0'))
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record and verify checkout identity
+        shell: bash
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_HEAD: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            read -r merge_base merge_head extra <<< "$(git show -s --format=%P HEAD)"
+            test -z "${extra:-}"
+            test "$merge_head" = "$PR_HEAD"
+            test "$merge_base" = "$(git rev-parse refs/remotes/origin/0.3.0)"
+            git merge-base --is-ancestor "$BASE_SHA" "$merge_base"
+            echo "event_base=$BASE_SHA actual_merge_base=$merge_base"
+          else
+            test "$PUSH_HEAD" = "$GITHUB_SHA"
+          fi
+          printf 'event=%s ref=%s pr_head=%s executed_sha=%s\n' "$GITHUB_EVENT_NAME" "$GITHUB_REF" "$PR_HEAD" "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build, inspect and verify both installed wheels
+        run: |
+          python -m pip install build==1.6.1 tomli==2.2.1
+          python scripts/validate_030_distribution.py --sha "${{ github.sha }}" --output "${{ runner.temp }}/qf-030-distribution"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: distribution-${{ matrix.os }}-py${{ matrix.python }}-${{ github.sha }}
+          path: ${{ runner.temp }}/qf-030-distribution
+          retention-days: 7
+          if-no-files-found: warn

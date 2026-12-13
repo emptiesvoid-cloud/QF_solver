@@ -1,0 +1,112 @@
+name: Software checks 0.3.0
+
+on:
+  pull_request:
+    branches: ['0.3.0']
+  push:
+    branches: ['0.3.0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: software-030-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    if: >-
+      github.repository == 'emptiesvoid-cloud/QF_solver' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.ref == '0.3.0') ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/0.3.0'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and record Git identity
+        shell: bash
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_HEAD: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            read -r merge_base merge_head extra <<< "$(git show -s --format=%P HEAD)"
+            test -z "${extra:-}"
+            test "$merge_head" = "$PR_HEAD"
+            test "$merge_base" = "$(git rev-parse refs/remotes/origin/0.3.0)"
+            git merge-base --is-ancestor "$BASE_SHA" "$merge_base"
+            echo "event_base=$BASE_SHA actual_merge_base=$merge_base"
+          else
+            test "$PUSH_HEAD" = "$GITHUB_SHA"
+          fi
+          echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF base=$BASE_SHA head=$PR_HEAD executed=$GITHUB_SHA tree=$(git rev-parse HEAD^{tree})"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install software dependencies
+        run: |
+          python -m pip install -r requirements/baseline-standard.txt
+          python -m pip install -e . --no-deps
+          python -m pip install -r requirements/baseline-docs.txt
+          python -m pip install 'mkdocs>=1.6,<2' 'mkdocs-material>=9.5,<10'
+      - name: Ruff
+        run: python -m ruff check src/qf_solver src/solveur tests scripts
+      - name: Privacy additions
+        env:
+          PRIVACY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python scripts/check_privacy_diff.py --base "$PRIVACY_BASE_SHA"
+      - name: Progressive typing
+        run: >-
+          python -m mypy src/solveur/core/errors.py src/solveur/core/qualification.py
+          src/solveur/io/manifest.py src/solveur/verification/traceability.py
+      - name: Compile sources
+        run: python -m compileall -q src scripts tests qf_solver.py mitc4_solver.py
+      - name: Bounded software and documentation contracts
+        run: >-
+          python -B scripts/ci_linux_bounded_step.py
+          --seconds 600 --memory-bytes 4294967296 --pids 256
+          --cpu-quota-us 200000 --cpu-period-us 100000 --
+          python -m pytest -q -rs
+          tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_same_repository_pull_request
+          tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
+          tests/unit/test_ci_verify_pr_identity.py::test_check_rejects_push_outside_main
+          tests/unit/test_ci_verify_pr_identity.py::test_candidate_dispatch_binds_privacy_base
+          tests/unit/test_result_serialization_contracts.py::test_nodal_and_modal_serialization_are_sorted_and_named
+          tests/unit/test_result_serialization_contracts.py::test_complex_serialization_exposes_real_imag_amplitude_and_phase
+          tests/unit/test_result_serialization_contracts.py::test_legacy_six_dof_vector_pads_missing_shell_dofs
+          tests/unit/test_result_serialization_contracts.py::test_versioned_experimental_result_dtos_round_trip_without_solver_execution
+          tests/unit/test_result_serialization_contracts.py::test_reduced_harmonic_json_round_trip_preserves_signed_zero_phase_metadata
+          tests/unit/test_result_serialization_contracts.py::test_harmonic_result_rejects_mismatched_frequency_and_response_counts
+          tests/unit/test_dynamic_checkpoint.py::test_npz_checkpoint_round_trip_and_versioned_copy
+          tests/unit/test_nonlinear_checkpoint.py::test_nonlinear_checkpoint_round_trip_and_versioned_copy
+          tests/documentation/test_engineering_page_contracts.py::test_documentation_review_registry_is_safe_and_complete
+          tests/documentation/test_engineering_page_contracts.py::test_every_registered_page_contains_the_engineering_contract
+          tests/documentation/test_engineering_page_contracts.py::test_owner_review_page_records_the_explicit_decision_without_qualification
+          tests/documentation/test_engineering_page_contracts.py::test_final_owner_review_pins_the_accepted_pdf
+          tests/documentation/test_docs_generation.py::test_public_release_status_copy_distinguishes_release_and_tagged_source
+          tests/documentation/test_docs_generation.py::test_current_public_surfaces_use_consistent_version_without_promotion
+          tests/documentation/test_docs_generation.py::test_candidate_api_contracts_are_not_backdated_to_published_release
+          tests/documentation/test_docs_generation.py::test_generated_status_matches_its_template_without_running_campaign
+          tests/documentation/test_docs_generation.py::test_every_controlled_page_is_registered_with_consistent_review_fields
+          tests/documentation/test_docs_generation.py::test_complete_review_metadata_is_not_itself_an_owner_decision
+          tests/integration/test_packaging.py::test_pyproject_declares_installable_solver_package
+          tests/integration/test_packaging.py::test_runtime_distribution_excludes_repository_only_trees
+          --junitxml=junit-software-030.xml
+      - name: MkDocs strict
+        run: mkdocs build --strict -f .github/pages/mkdocs.yml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: software-030-${{ github.sha }}
+          path: junit-software-030.xml
+          if-no-files-found: warn
