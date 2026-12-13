@@ -10,6 +10,7 @@ from urllib.request import urlopen
 
 
 MANIFEST = Path(__file__).with_name("qfusion-b2f4c09.json")
+COLLECTION_MANIFESTS = {"j8": "j8-737538d.json", "j24b": "j24b-de3f39c.json"}
 
 
 def safe_path(root: Path, value: str) -> Path:
@@ -22,13 +23,15 @@ def safe_path(root: Path, value: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path, help="new directory outside the checkout")
-    parser.add_argument("--collection", choices=("qfusion", "j24b"), default="qfusion")
+    parser.add_argument("--collection", choices=("qfusion", *COLLECTION_MANIFESTS), default="qfusion")
     args = parser.parse_args()
     output = args.output.resolve()
     checkout = MANIFEST.resolve().parents[2]
     if output == checkout or checkout in output.parents:
         raise ValueError("Output must be outside the checkout")
-    manifest = MANIFEST if args.collection == "qfusion" else MANIFEST.with_name("j24b-de3f39c.json")
+    manifest = MANIFEST
+    if args.collection != "qfusion":
+        manifest = MANIFEST.with_name(COLLECTION_MANIFESTS[args.collection])
     payload = json.loads(manifest.read_text(encoding="utf-8"))
     commit = payload["commit"]
     output.mkdir()

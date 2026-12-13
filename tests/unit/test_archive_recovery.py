@@ -56,11 +56,12 @@ def test_recovery_refuses_tampered_source(tmp_path, monkeypatch):
         recover.main()
     assert not (out / "replay-root/result.json").exists()
 
-def test_j24_collection_uses_its_own_manifest(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("collection", "filename"), [("j24b", "j24b-de3f39c.json"), ("j8", "j8-737538d.json")])
+def test_named_collection_uses_its_own_manifest(tmp_path, monkeypatch, collection, filename):
     raw = b"archived zip"
     manifest_dir = tmp_path / "checkout/research/archive_recovery"
     manifest_dir.mkdir(parents=True)
-    (manifest_dir / "j24b-de3f39c.json").write_text(json.dumps({
+    (manifest_dir / filename).write_text(json.dumps({
         "commit": "b" * 40,
         "files": [{
             "source_path": "j24/raw.zip",
@@ -74,6 +75,6 @@ def test_j24_collection_uses_its_own_manifest(tmp_path, monkeypatch):
     monkeypatch.setattr(recover, "MANIFEST", manifest_dir / "qfusion-b2f4c09.json")
     monkeypatch.setattr(recover, "urlopen", lambda *args, **kwargs: BytesIO(raw))
     out = tmp_path / "archive"
-    monkeypatch.setattr("sys.argv", ["recover", "--collection", "j24b", "--output", str(out)])
+    monkeypatch.setattr("sys.argv", ["recover", "--collection", collection, "--output", str(out)])
     recover.main()
     assert (out / "replay-root/j24/raw.zip").read_bytes() == raw
