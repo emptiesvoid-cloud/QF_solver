@@ -40,7 +40,7 @@ TESTS = [
     "tests/unit/test_j7_l1_observation_scope.py",
     "tests/unit/test_result_serialization_contracts.py",
     "tests/unit/test_dynamic_checkpoint.py::test_npz_checkpoint_round_trip_and_versioned_copy",
-    "tests/unit/test_nonlinear_checkpoint.py::test_nonlinear_checkpoint_round_trip_and_versioned_copy",
+    "tests/unit/test_wp02_b_checkpoint_v2.py::test_t02b_01_v2_simple_accepted_state_round_trip",
 ]
 MAX_MEMBER_BYTES = 16 * 1024**2
 MAX_EXPANDED_BYTES = 64 * 1024**2
