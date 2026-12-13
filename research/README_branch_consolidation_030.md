@@ -100,3 +100,15 @@ PR #173 integrated the verified J24B ZIP recovery at merge commit
 `14b92bdecc4cdf4e7359b4559d37ca4b80c6234b`. Its source worktree remains
 active, and the historical J24B source branch remains available. The branch
 containing this register is retained for review and traceability.
+
+The source and test files for PR #141's J16 plotter are identical to the
+version integrated by `3be48bf80a0396b35e850b4e9a70c719218185ef`. Its
+15 historical files absent at their old locations were verified byte for
+byte against the public commit `15bcc3a34f6323e1e4cb5f09d230ee0b4f3a8841`
+and retained in the verified Git backup. Two targeted plotter/replay unit
+tests passed. PR #141 was closed; its source branch remains the base of #142.
+
+PR #146's overflow fix and regression test are present in
+`3be48bf80a0396b35e850b4e9a70c719218185ef`. The current verifier also
+handles TypeError for the same scalar conversions. The overflow unit test
+passed. PR #146 was closed; its source branch remains the base of #147.
