@@ -30,7 +30,7 @@ For the J24B archive, use a separate new output directory:
 python -m research.archive_recovery.recover --collection j24b --output <new-external-directory>
 ```
 
-This recovers the historical ZIP from the commit on `work/0.3.0-j24b-targeted`
+This recovers the historical ZIP from commit `de3f39c536da73cf43cd19bae58b27a78bb528b2`
 and checks it against the current J24 public replay manifest. The ZIP is
 the input expected by the J24B, J24C and J24D archive tools. It is not
 extracted or altered by the recovery command.
