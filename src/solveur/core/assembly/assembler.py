@@ -424,6 +424,10 @@ class GlobalAssembler:
         result.eliminate_zeros()
         return result
 
+    def _element_stiffness(self, element, entry: AssemblyElementPlan) -> np.ndarray:
+        """Evaluate the local stiffness immediately before sparse scattering."""
+        return element.stiffness(entry.coordinates)
+
     def _matrix_chunk(
         self,
         model: FiniteElementModel,
@@ -479,7 +483,7 @@ class GlobalAssembler:
                     )
                 )
             else:
-                local = element.stiffness(coords) if matrix_name == "stiffness" else element.mass(coords)
+                local = self._element_stiffness(element, entry) if matrix_name == "stiffness" else element.mass(coords)
             local_size = edofs.size
             next_offset = offset + local_size**2
             rows[offset:next_offset] = np.repeat(edofs, local_size)

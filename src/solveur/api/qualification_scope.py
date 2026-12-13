@@ -18,12 +18,13 @@ from solveur.io.json_reader import JsonModelReader
 
 @lru_cache(maxsize=1)
 def _observation_decisions() -> dict[str, dict[str, Any]]:
-    """Index the explicitly approved observation records by exact input bytes."""
+    """Index the registered observation records by exact input bytes."""
     root = files("solveur.compatibility")
     decisions = {}
     for filename in (
         "mitc4_static_scordelis_lo_030_owner_promotion.json",
         "j7_hex8_l1_16_030_owner_promotion.json",
+        "hex20_r4_030_owner_candidate.json",
     ):
         decision = json.loads(root.joinpath(filename).read_bytes())
         key = decision["input_json_sha256"]
@@ -57,7 +58,7 @@ def qualification_scope(path: str | Path) -> dict[str, Any]:
     }
     if (
         decision is not None
-        and report.status == "EXPERIMENTAL_ROUTE"
+        and report.status == decision.get("route_status", "EXPERIMENTAL_ROUTE")
         and report.qualified_scope is None
         and decision["status"] == "QUALIFIED_BOUNDED"
         and (model.analysis.type, model.analysis.method) == (decision["analysis"], decision["method"])
@@ -76,4 +77,8 @@ def qualification_scope(path: str | Path) -> dict[str, Any]:
             "exclusions": list(decision["exclusions"]),
             "observations": deepcopy(decision["observations"]),
         }
+        if "representation" in decision:
+            observation = result["observable_qualification"]
+            for key in ("decision_state", "representation", "historical_execution", "evidence_path"):
+                observation[key] = deepcopy(decision[key])
     return result

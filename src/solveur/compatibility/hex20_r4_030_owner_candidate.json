@@ -1,0 +1,130 @@
+{
+  "scope_id": "HEX20-R4-030-FROZEN-TWO-WORD",
+  "status": "QUALIFIED_BOUNDED",
+  "route_status": "SUPPORTED_ROUTE",
+  "scope": "ARCHIVED_R4_TWO_WORD_OBSERVATIONS_ONLY",
+  "analysis": "linear_static",
+  "method": "direct",
+  "backend": "scipy",
+  "input_json_sha256": "687a8193f65123976fb2bdef3536da1e9c847938e538a3be317dba2cd2fa4cd1",
+  "loaded_model_sha256": "a1a26576a230622472d68ed3209e55d7813bd00a0f1eb5f12d65bb2284b52142",
+  "evidence_path": "qualification/studies/hex20_r4_frozen_native_030",
+  "contract_sha256": "e4165523efa29cb605ef8ace762131349f8dc3b56d2758992f728bdaf0130476",
+  "representation": {
+    "schema": "qf-r4-two-word-v1",
+    "kernel": "solveur.experimental.r4_two_word.R4TwoWordSolver",
+    "operator_source": "wheel_generated",
+    "stiffness_sha256": "a9d1e399ade5fe03ee5e160e2cdbe4afc59998996dffd24b7b3abd4850760976",
+    "solver": "SciPy SuperLU with one residual correction using the same factorization",
+    "displacements": "solver.r4_two_word.U_m.high + U_m.low",
+    "reactions": "solver.r4_two_word.R_N.high + R_N.low",
+    "single_word_moment_status": "FAIL",
+    "single_word_displacement_ratio": 4.2636432714664184e-10,
+    "single_word_reaction_ratio": 2.3283064365386963e-10,
+    "legacy_binary64_moment_ratio": 2.159967007497264e-09,
+    "moment_limit": 1e-12
+  },
+  "observations": [
+    {
+      "quantity": "moment_balance_about_origin",
+      "frame": "global",
+      "reference_point_m": [
+        0,
+        0,
+        0
+      ],
+      "unit": "N*m",
+      "signed_components": [
+        -8.312893822063526e-25,
+        9.273470148543709e-24,
+        -1.1890721305449773e-24
+      ],
+      "ratio": 9.386276320487217e-24,
+      "limit": 1e-12
+    },
+    {
+      "quantity": "force_balance",
+      "frame": "global",
+      "unit": "N",
+      "signed_components": [
+        -1.5258789062499978e-09,
+        -3.286648841095884e-24,
+        -4.625875945499417e-24
+      ],
+      "ratio": 5.3976668792516946e-17,
+      "limit": 1e-12
+    },
+    {
+      "quantity": "historical_r4_checks",
+      "criteria": {
+        "result_status": true,
+        "mesh_status": true,
+        "case_size": true,
+        "finite_displacements": true,
+        "affine_displacements": true,
+        "recovered_stress": true,
+        "internal_energy": true,
+        "external_work": true,
+        "free_relative_residual": true,
+        "force_balance_relative_error": true,
+        "moment_balance_relative_error": true,
+        "linear_energy_identity_relative_error": true,
+        "solver_converged": true
+      }
+    }
+  ],
+  "historical_execution": {
+    "source": "c14152aee0c9a729257b16aa53144675b82d446e",
+    "harness": "abf647ab15cddb5ec251fa13895c27150b24c061",
+    "controller": "10eafe84a47eb719da8597b5bd9eda9e927deb36",
+    "wheel_sha256": "6c0bf147a96ea309fcaf5b9f1718502f594c0f057c83981a8c8a185dc9165cf1",
+    "manifest_sha256": "a0ff251d097936e94f0e574af1b58f163b5e9363e78f137d615e17508132ea15",
+    "ledger_sha256": "a3a83fcf8c1432c23123e2b26e876e2f433c407905313e47e5c29f815cd1af7d",
+    "capture_sha256": "a20612cb4904098193860dc4822fad1e9664ba965db21533e9d60f240d1d44f3",
+    "seal_sha256": "f4f03cf3b4a8ef990da8f28cc65be6dc999ce6315ebe83b041442d46ed247f9e",
+    "archive_sha256": "cde240ec9978ba178b64ec319a6731d95b6638373022b0542c98b8c32e374270",
+    "attempts_reserved": 1,
+    "attempts_executed": 1,
+    "retry_allowed": false,
+    "mechanical_status": "PASS_HISTORICAL_COMPARATORS"
+  },
+  "history": [
+    {
+      "attempt": "native-r4-70b69516",
+      "ledger_sha256": "28a27e3c07aaef84bd7fe4cf7663112470313c6917f87cb1940d95ba6f07d893",
+      "controller_state": "INFRA_ERROR_NO_RETRY"
+    },
+    {
+      "attempt": "native-r4-r2-70b69516",
+      "ledger_sha256": "4ce872541d6b00fc7c3d73f4f475b4cc0e54edbcba27dd5e942a8dce45380a2e",
+      "controller_state": "CAPTURE_PROTOCOL_COMPLETE"
+    },
+    {
+      "attempt": "native-r4-full",
+      "ledger_sha256": "71c88908bda0c5bebab3bc95e556037953eb3dab7ed26fc481096495295ff324",
+      "controller_state": "INFRA_ERROR_NO_RETRY"
+    },
+    {
+      "attempt": "native-r4-refinement",
+      "ledger_sha256": "51ef2bd62ccf20313748df6098ec5c1d9a44ccc275e038e0a6b85cc08d51e2e2",
+      "controller_state": "CAPTURE_PROTOCOL_COMPLETE"
+    },
+    {
+      "attempt": "native-r4-generated",
+      "ledger_sha256": "6e7881cfe938ff2c87b76bdc194b469ef1ba16bc36c7c1b41ef73943981fd868",
+      "controller_state": "INFRA_ERROR_NO_RETRY"
+    }
+  ],
+  "exclusions": [
+    "all other JSON bytes, including reserialized equivalent models",
+    "the ordinary CLI/API solve route and any new solve",
+    "force and moment acceptance from rounded single-word outputs alone",
+    "general HEX20 qualification, variants and other meshes, loads or materials"
+  ],
+  "decision_state": "PROPOSED_FOR_OWNER",
+  "historical_moment_failures": {
+    "R2_public": 5.8535610343047555e-09,
+    "full_injected_unrefined_public": 8.85847167210165e-09,
+    "confirmed_legacy_binary64_path": 2.159967007497264e-09
+  }
+}
