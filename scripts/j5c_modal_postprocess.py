@@ -391,8 +391,8 @@ def _run_campaign_body(input_dir: Path, output_dir: Path) -> dict[str, Any]:
         "classification": "DEVELOPMENT_DIAGNOSTIC_ONLY",
         "status": "DIAGNOSTIC_ONLY",
         "historical_execution_source_commit": execution["source_commit"],
-        "historical_execution_manifest_sha256": sha256_file(EXECUTION_MANIFEST_PATH),
-        "contract_sha256": sha256_file(CONTRACT_PATH),
+        "historical_execution_manifest_git_blob_sha256": sha256_file(EXECUTION_MANIFEST_PATH),
+        "historical_contract_git_blob_sha256": sha256_file(CONTRACT_PATH),
         "input_sha256": input_hashes,
         "archived_attempt": {
             "attempt_id": attempt["attempt_id"],
@@ -464,8 +464,8 @@ def _run_campaign_body(input_dir: Path, output_dir: Path) -> dict[str, Any]:
         "schema": "qf-j5c-artifact-manifest-v1",
         "classification": "DEVELOPMENT_DIAGNOSTIC_ONLY",
         "historical_execution_source_commit": execution["source_commit"],
-        "historical_execution_manifest_sha256": sha256_file(EXECUTION_MANIFEST_PATH),
-        "contract_sha256": sha256_file(CONTRACT_PATH),
+        "historical_execution_manifest_git_blob_sha256": sha256_file(EXECUTION_MANIFEST_PATH),
+        "historical_contract_git_blob_sha256": sha256_file(CONTRACT_PATH),
         "input_sha256": input_hashes,
         "artifacts": {
             name: {"sha256": sha256_file(output_dir / name), "bytes": (output_dir / name).stat().st_size}
@@ -479,8 +479,8 @@ def _run_campaign_body(input_dir: Path, output_dir: Path) -> dict[str, Any]:
         "execution_kind": "NEW_DIAGNOSTIC_SPECTRAL_CALCULATION",
         "status": "COMPLETED_DIAGNOSTIC_ONLY",
         "historical_execution_source_commit": execution["source_commit"],
-        "contract_sha256": sha256_file(CONTRACT_PATH),
-        "historical_execution_manifest_sha256": sha256_file(EXECUTION_MANIFEST_PATH),
+        "historical_contract_git_blob_sha256": sha256_file(CONTRACT_PATH),
+        "historical_execution_manifest_git_blob_sha256": sha256_file(EXECUTION_MANIFEST_PATH),
         "input_sha256": input_hashes,
         "external_solver_calls": 0,
         "fem_calls": 0,

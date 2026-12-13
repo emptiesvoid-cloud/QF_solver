@@ -110,3 +110,6 @@ src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json text eol=lf
 qualification/studies/hex20_r4_frozen_native_030/model.json -text whitespace=cr-at-eol
 qualification/studies/hex20_r4_frozen_native_030/contract.json -text
 qualification/studies/hex20_r4_frozen_native_030/native-evidence.zip binary
+
+# Preserve the historical J5C contract Git blobs across platforms.
+research/j5c/contracts/** -text

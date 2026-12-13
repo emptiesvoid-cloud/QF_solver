@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import hashlib
+import json
+from pathlib import Path
 
 import pytest
 
@@ -24,3 +26,12 @@ def test_output_directory_must_be_new_and_separate_from_inputs(tmp_path):
     existing.mkdir()
     with pytest.raises(FileExistsError):
         run_campaign(inputs, existing)
+
+
+def test_historical_contract_git_blob_reconstructs_frozen_pre_run_bytes():
+    root = Path(__file__).resolve().parents[2] / "research/j5c/contracts"
+    raw = (root / "independent_modal_postprocess.json").read_bytes()
+    manifest = json.loads((root / "execution_manifest.json").read_bytes())
+    assert hashlib.sha256(raw).hexdigest() == "f0b2024a4a13504ed0aaa290c2f8df2657bb61a5f5b22a5176e9cc660bddabdb"
+    windows_bytes = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    assert hashlib.sha256(windows_bytes).hexdigest() == manifest["pre_run_contract_sha256"]
