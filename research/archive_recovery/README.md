@@ -1,8 +1,10 @@
 # Recovery of archived research inputs
 
 The manifest identifies Git blobs in the public commit
-`b2f4c09ab0f0308fd7f6aaf775141deb7a263dbf` of `qfusion-method`.
-Keep the source branch while the broader historical corpus remains unaudited.
+`b2f4c09ab0f0308fd7f6aaf775141deb7a263dbf`, formerly the head of
+`qfusion-method`. The annotated tag `archive/20261213/qfusion-method`
+preserves that commit and its history; recovery URLs remain pinned to the
+commit itself. See the [archive decision](../README_archivage_sept_branches_20261213.md).
 
 ```text
 python -m research.archive_recovery.recover --output <new-directory-outside-checkout>

@@ -1,5 +1,7 @@
 # Nettoyage des références distantes — 13 décembre 2026
 
+**État opérationnel ultérieur :** voir la [décision d'archivage des sept branches](README_archivage_sept_branches_20261213.md). Le tableau ci-dessous reste l'instantané historique de cette première opération.
+
 Cette décision complète [le registre final précédent](README_consolidation_finale_030.md), dont les tableaux sont des instantanés historiques. Pour les références ci-dessous, elle prévaut sur les mentions antérieures « conservée ». Aucun worktree, fichier ou branche locale préexistante n'a été modifié.
 
 La première lecture a relevé 28 branches et aucune PR ouverte ; toutes les têtes candidates correspondaient aux SHA du mandat. Pendant la préparation, les deux références du groupe A sont devenues absentes avant notre opération, sans que nous les ayons supprimées. Les 16 autres ont été supprimées en une opération Git atomique avec un bail explicite sur chaque SHA. Une seconde lecture avant l'opération ne montrait aucune PR ouverte.
