@@ -58,6 +58,7 @@ jobs:
           python -m pip install -r requirements/baseline-standard.txt
           python -m pip install -e . --no-deps
           python -m pip install -r requirements/baseline-docs.txt
+          python -m pip install 'mkdocs>=1.6,<2' 'mkdocs-material>=9.5,<10'
       - name: Ruff
         run: python -m ruff check src/qf_solver src/solveur tests scripts
       - name: Privacy additions
