@@ -93,3 +93,10 @@ The J16 plotter and J21 verifier core have matching blobs in the current branch.
 
 These PRs were closed as already carried into 0.3.0. Their source branches
 remain available for the active local worktrees and were not merged into main.
+
+## Changes after this snapshot
+
+PR #173 integrated the verified J24B ZIP recovery at merge commit
+`14b92bdecc4cdf4e7359b4559d37ca4b80c6234b`. Its source worktree remains
+active, and the historical J24B source branch remains available. The branch
+containing this register is retained for review and traceability.
