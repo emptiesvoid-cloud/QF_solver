@@ -1,0 +1,9 @@
+{
+  "manifest_sha256": "d97aa7ecb8b197631321768f36f7a0c6b86f10deb1b6d41770e91d837a2cbfa7",
+  "max": 1,
+  "receipt_sha256": "048c9db6520e6db16fea31b54da247bc5b28948d9a3d9c460b687ee1574782cc",
+  "reservation_sha256": "57ee25e9a5b1ac2754bc58a4439a210a657dc9337f1437301b56c9173255ee34",
+  "scope": "C48_030_QF_ROUTE_FIX_471_CONFIRM",
+  "status": "COMPLETE",
+  "used": 1
+}
