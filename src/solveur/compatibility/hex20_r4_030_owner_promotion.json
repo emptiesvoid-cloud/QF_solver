@@ -121,10 +121,21 @@
     "force and moment acceptance from rounded single-word outputs alone",
     "general HEX20 qualification, variants and other meshes, loads or materials"
   ],
-  "decision_state": "PROPOSED_FOR_OWNER",
+  "decision_state": "QUALIFIED_BOUNDED",
   "historical_moment_failures": {
     "R2_public": 5.8535610343047555e-09,
     "full_injected_unrefined_public": 8.85847167210165e-09,
     "confirmed_legacy_binary64_path": 2.159967007497264e-09
+  },
+  "owner_decision": {
+    "source": "Explicit Owner approval for QF Solver 0.3.0",
+    "approval": "QUALIFIED_BOUNDED",
+    "scope_id": "HEX20-R4-030-FROZEN-TWO-WORD",
+    "scope": "ARCHIVED_R4_TWO_WORD_OBSERVATIONS_ONLY",
+    "input_json_sha256": "687a8193f65123976fb2bdef3536da1e9c847938e538a3be317dba2cd2fa4cd1",
+    "loaded_model_sha256": "a1a26576a230622472d68ed3209e55d7813bd00a0f1eb5f12d65bb2284b52142",
+    "seal_sha256": "f4f03cf3b4a8ef990da8f28cc65be6dc999ce6315ebe83b041442d46ed247f9e",
+    "operator_source": "wheel_generated",
+    "representation": "qf-r4-two-word-v1"
   }
 }

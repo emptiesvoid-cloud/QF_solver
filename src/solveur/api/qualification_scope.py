@@ -24,7 +24,7 @@ def _observation_decisions() -> dict[str, dict[str, Any]]:
     for filename in (
         "mitc4_static_scordelis_lo_030_owner_promotion.json",
         "j7_hex8_l1_16_030_owner_promotion.json",
-        "hex20_r4_030_owner_candidate.json",
+        "hex20_r4_030_owner_promotion.json",
     ):
         decision = json.loads(root.joinpath(filename).read_bytes())
         key = decision["input_json_sha256"]
@@ -61,6 +61,7 @@ def qualification_scope(path: str | Path) -> dict[str, Any]:
         and report.status == decision.get("route_status", "EXPERIMENTAL_ROUTE")
         and report.qualified_scope is None
         and decision["status"] == "QUALIFIED_BOUNDED"
+        and decision.get("decision_state", decision["status"]) == "QUALIFIED_BOUNDED"
         and (model.analysis.type, model.analysis.method) == (decision["analysis"], decision["method"])
         and model_sha256(model) == decision["loaded_model_sha256"]
     ):

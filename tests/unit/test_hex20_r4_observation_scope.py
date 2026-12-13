@@ -47,7 +47,7 @@ def test_r4_exact_archive_admission_and_exclusions(tmp_path, capsys, monkeypatch
     assert scope["scope_id"] == "HEX20-R4-030-FROZEN-TWO-WORD"
     assert scope["verdict"] == "QUALIFIED_BOUNDED"
     assert scope["evidence_kind"] == "ARCHIVED_NATIVE"
-    assert scope["decision_state"] == "PROPOSED_FOR_OWNER"
+    assert scope["decision_state"] == "QUALIFIED_BOUNDED"
     assert scope["input_json_sha256"] == INPUT_SHA
     assert scope["loaded_model_sha256"] == LOADED_SHA
     rep = scope["representation"]

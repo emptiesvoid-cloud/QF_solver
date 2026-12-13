@@ -11,7 +11,7 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from historical_checks import historical_checks, model_inputs
-RECORD = HERE.parents[2] / "src/solveur/compatibility/hex20_r4_030_owner_candidate.json"
+RECORD = HERE.parents[2] / "src/solveur/compatibility/hex20_r4_030_owner_promotion.json"
 
 
 def digest(data):
