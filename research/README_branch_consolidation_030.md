@@ -1,5 +1,7 @@
 # Branch consolidation register
 
+See the [final dispositions and completed actions](README_consolidation_finale_030.md).
+
 Comparison base `0.3.0@79f9e6571e6936c9431ad8aee055a1be3f9ffcce`. Snapshot of remote branch heads after integration of PRs #169–#172. Counts are Git ancestry counts and path comparisons, not behavioral equivalence claims.
 
 | Branch | Audited SHA | Common ancestor | Own commits | PR | Decision |
