@@ -34,3 +34,19 @@ This recovers the historical ZIP from the commit on `work/0.3.0-j24b-targeted`
 and checks it against the current J24 public replay manifest. The ZIP is
 the input expected by the J24B, J24C and J24D archive tools. It is not
 extracted or altered by the recovery command.
+
+## J8 HEX8-SRI method archive
+
+```text
+python -m research.archive_recovery.recover --collection j8 --output <new-external-directory>
+```
+
+Under `replay-root/research/j8_hex8`, use `inputs/` as `input_root` for
+`research.j8_hex8.recovery.recover_method_archive`. For each case key
+(`regular` or `near_degenerate`), use its subdirectory under
+`results/diagnostic-2026-11-16/`. Pass `original_diagnostic_snapshot.json`,
+`method_solutions.npz`, `frozen_execution_manifest.json` and
+`frozen_contract.json` in that order, then a fresh output file path.
+The function reads the saved vectors and associated J7 states. Historical
+geometry-contrast calculations and their outputs are held in the
+[original J8 inventory](../README_j8_j22_original_pr_files.md).
