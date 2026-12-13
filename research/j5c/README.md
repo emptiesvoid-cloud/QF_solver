@@ -5,8 +5,10 @@ The code comes from PR #135, commit
 this directory document that historical attempt. Their authorization and
 one-attempt budget belong to the historical execution.
 
-Recover the input blobs from the commit above using the paths and hashes in
-`copied_inputs.files_sha256` within `independent_modal_postprocess.json`.
+Recover and verify the input blobs using
+`python -m research.j5c.recover_inputs --output <new-external-directory>`.
+The expected hashes are in `copied_inputs.files_sha256` within
+`independent_modal_postprocess.json`.
 The historical result is available at the same commit under
 `research/j5c/results/diagnostic-2026-11-16/postprocess-0001/`.
 
