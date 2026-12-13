@@ -31,6 +31,7 @@ concurrency:
 
 jobs:
   standard-baseline:
+    if: ${{ github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main' }}
     environment: qf-fem-ci-approval
     name: ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}

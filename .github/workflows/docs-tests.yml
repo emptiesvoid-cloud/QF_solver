@@ -26,6 +26,7 @@ permissions:
 
 jobs:
   docs-tests:
+    if: ${{ github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main' }}
     environment: qf-fem-ci-approval
     runs-on: ubuntu-latest
     timeout-minutes: 45

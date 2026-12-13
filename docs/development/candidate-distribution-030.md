@@ -20,27 +20,27 @@ servent à interroger les décisions enregistrées. Aucun solve n'est lancé.
 Les versions installées figurent dans `report.json`. Les environnements
 temporaires sont supprimés à la fin de la validation.
 
-Quality et Documentation conservent l'environnement `qf-fem-ci-approval`
-et leurs signatures. En PR vers 0.3.0, les deux manifestes doivent inclure
-`base_ref: "0.3.0"` en plus des SHA du head, de la base et de la fusion
-synthétique, de l'arbre, des parents, des empreintes des deux workflows,
-du run et du numéro de tentative. Pour le dispatch Quality, le
-`privacy_base_sha` signé doit correspondre à l'entrée et être un ancêtre du
-candidat. L'environnement doit aussi autoriser `refs/heads/0.3.0` pour les
-pushs et dispatchs. La branche doit contenir le workflow avant de pouvoir
-dispatcher cette version sur la branche cible.
+## Contrôles logiciels automatiques
 
-| Manifeste | Profil 0.3.0 | Python |
-| --- | --- | --- |
-| Quality | `quality-030-software` | 3.13 |
-| Documentation | `docs-030-contracts` | 3.12 |
+Le workflow `.github/workflows/software-030.yml` s'exécute sur les PR du
+même dépôt vers 0.3.0 et sur les pushs de 0.3.0. Il vérifie le SHA et les
+parents de la fusion synthétique, puis lance Ruff, mypy, le contrôle de
+confidentialité, la compilation, MkDocs strict et les nodeids explicitement
+énumérés dans son étape de tests. La sélection couvre l'identité CI, les
+contrats documentaires, les déclarations de packaging et les sérialisations
+et sauvegardes sans solve. Le résultat pytest est archivé au format JUnit.
 
-Pour chaque profil, `python_args` reprend les arguments exacts qui suivent
-`--` dans le workflow correspondant. L'Owner fournit les cinq limites
-requises par `scripts/ci_run_bounded_step.py` et autorise la tentative exacte.
-Une relance exige un manifeste lié à son nouveau numéro de tentative.
-Le workflow de distribution, à lecture seule, vérifie le SHA GitHub et
-les parents de la fusion synthétique pour les PR du même dépôt.
+Les tests utilisent le superviseur Linux existant, avec 600 secondes,
+4 Gio de mémoire, 256 processus et deux CPU. Le job est limité à 45 minutes.
+Les contrôles de distribution s'exécutent séparément dans la matrice
+Linux/Windows de `candidate-distribution-030.yml`.
+
+Pour 0.3.0 ces deux workflows remplacent le contrôle logiciel P0 prévu
+initialement dans Quality et Documentation. Leur sélection est explicitement
+plus restreinte que les anciens ensembles. Elle ne fournit pas les mesures de
+couverture générales et ne reprend pas les scénarios scientifiques. Les jobs
+protégés restent actifs pour main. Les campagnes et la publication conservent
+leurs autorisations existantes.
 
 Le profil historique `PYPI_0212_BOUNDED` reste lié au tag 0.2.12. Une publication
 ultérieure de 0.3.0 nécessiterait une décision Owner, un contrat de publication
