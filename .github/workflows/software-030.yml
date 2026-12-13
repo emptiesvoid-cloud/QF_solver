@@ -39,7 +39,12 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            test "$(git show -s --format=%P HEAD)" = "$BASE_SHA $PR_HEAD"
+            read -r merge_base merge_head extra <<< "$(git show -s --format=%P HEAD)"
+            test -z "${extra:-}"
+            test "$merge_head" = "$PR_HEAD"
+            test "$merge_base" = "$(git rev-parse refs/remotes/origin/0.3.0)"
+            git merge-base --is-ancestor "$BASE_SHA" "$merge_base"
+            echo "event_base=$BASE_SHA actual_merge_base=$merge_base"
           else
             test "$PUSH_HEAD" = "$GITHUB_SHA"
           fi
