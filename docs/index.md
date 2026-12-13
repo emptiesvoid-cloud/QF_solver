@@ -13,6 +13,12 @@ approver: ""
 **Published 0.2.11 DOI:** [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487)<br>
 **Project concept DOI:** [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897)
 
+The maintained project overview and release archive are available at
+[qfsolver.org](https://qfsolver.org/) and its
+[published versions](https://qfsolver.org/versions). This source branch
+contains the 0.3.0 development candidate. Check each technical page's
+version and scope when using historical evidence.
+
 QF Solver is an inspectable Python finite-element solver for structural
 mechanics and dynamics, intended for engineering-method development,
 research and reproducible FEM studies. It combines solid, beam and shell

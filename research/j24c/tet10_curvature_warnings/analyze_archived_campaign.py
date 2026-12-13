@@ -452,21 +452,21 @@ def _plot_localization(summaries: list[dict[str, Any]], edges_by_level: dict[str
         axis.set_yticks([0, 90, 180, 270, 360])
         axis.grid(True, alpha=0.22)
         axis.set_title(
-            f"{level.upper()}: {summary['archived_warning_element_count']}/{summary['element_count']} Ã©lÃ©ments; "
-            f"{summary['unique_physical_warning_edges_above_threshold']} arÃªtes uniques\n"
+            f"{level.upper()}: {summary['archived_warning_element_count']}/{summary['element_count']} éléments; "
+            f"{summary['unique_physical_warning_edges_above_threshold']} arêtes uniques\n"
             f"max ratio={summary['maximum_relative_mid_edge_deviation']:.4f}; "
-            f"max dÃ©viation={summary['maximum_absolute_mid_edge_deviation_mm']:.2f} mm"
+            f"max déviation={summary['maximum_absolute_mid_edge_deviation_mm']:.2f} mm"
         )
         if axis is axes[1, 0] or axis is axes[1, 1]:
             axis.set_xlabel("Position axiale x [m]")
         if axis is axes[0, 0] or axis is axes[1, 0]:
-            axis.set_ylabel("Î¸ du nÅ“ud milieu [Â°], atan2(z,y)")
+            axis.set_ylabel("θ du nœud milieu [°], atan2(z,y)")
     handles, labels = axes.flat[0].get_legend_handles_labels()
     if handles:
         figure.legend(handles, labels, loc="outside lower center", ncol=3, fontsize=8)
     figure.suptitle(
-        "ArÃªtes TET10 au-dessus du contrÃ´le de dÃ©viation (5 %) â€” maillages J24B\n"
-        "Position dÃ©roulÃ©e du cylindre ; symboles selon la localisation topologique"
+        "Arêtes TET10 au-dessus du contrôle de déviation (5 %) — maillages J24B\n"
+        "Position déroulée du cylindre ; symboles selon la localisation topologique"
     )
     figure.savefig(path, dpi=190)
     plt.close(figure)

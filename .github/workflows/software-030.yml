@@ -89,6 +89,8 @@ jobs:
           tests/unit/test_result_serialization_contracts.py::test_harmonic_result_rejects_mismatched_frequency_and_response_counts
           tests/unit/test_j5c_archive_safety.py::test_archived_input_hash_mismatch_is_rejected
           tests/unit/test_j5c_archive_safety.py::test_output_directory_must_be_new_and_separate_from_inputs
+          tests/unit/test_archive_recovery.py::test_recovery_keeps_raw_bytes_and_maps_crlf_to_replay
+          tests/unit/test_archive_recovery.py::test_recovery_refuses_tampered_source
           tests/unit/test_dynamic_checkpoint.py::test_npz_checkpoint_round_trip_and_versioned_copy
           tests/unit/test_nonlinear_checkpoint.py::test_nonlinear_checkpoint_round_trip_and_versioned_copy
           tests/documentation/test_engineering_page_contracts.py::test_documentation_review_registry_is_safe_and_complete
