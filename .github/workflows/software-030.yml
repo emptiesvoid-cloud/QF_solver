@@ -82,6 +82,13 @@ jobs:
           tests/l01/test_compare_tet4.py::test_rejects_counterexamples_with_complete_reactions
           tests/l01/test_compare_tet4.py::test_rejects_invalid_structure_and_fields
           tests/l01/test_compare_balance.py::test_balance_rejects_missing_or_perturbed_reaction
+          tests/l01/test_compare_restart.py::test_restart_accepts_coherent_and_rejects_one_percent
+          tests/l01/test_compare_restart.py::test_restart_rejects_nonfinite_primary_fields
+          tests/l01/test_compare_restart.py::test_restart_rejects_shifted_times
+          tests/l01/test_compare_restart.py::test_restart_rejects_missing_duplicate_or_reordered_steps
+          tests/l01/test_compare_restart.py::test_restart_rejects_wrong_checkpoint
+          tests/l01/test_compare_restart.py::test_restart_rejects_invalid_fields_or_suffix
+          tests/l01/test_compare_restart.py::test_checkpoint_reader_rejects_changed_bytes
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_same_repository_pull_request
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
           tests/unit/test_ci_verify_pr_identity.py::test_check_rejects_push_outside_main

@@ -42,3 +42,14 @@ One Windows installed-wheel execution of this witness is recorded under
 `evidence/restart-wheel-20261214`. It interrupted a running process after an
 intermediate checkpoint and resumed in a separate process. Both completed
 results report a qualification `WARNING`; this is development evidence only.
+
+The original restart reduction could hide nonfinite inputs and did not verify
+timestamps. The revised shared comparator checks both histories before any
+reduction, including step order, timestamps, required fields and final nodal
+dimensions. It checks the checkpoint digest captured before resume, the
+Newmark metadata and the checkpoint state against the continuous history.
+It also verifies the checkpoint remains unchanged after resume. The original
+and instrumentation-change restart archives were reread with the corrected
+checks; [the reread report](evidence/restart-corrected-reread.json) records
+993 and 992 matching suffix steps respectively. This is a reread, not another
+native solve, and the historical outputs and original reports are preserved.

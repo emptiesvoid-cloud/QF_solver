@@ -1,0 +1,45 @@
+{
+  "comparison_sha256": "f35995349c7c20154ee559da0c98689ae945e44507d39712a5b9ba49e8c9d19b",
+  "kind": "archive_reread_no_fem",
+  "review_sha256": "b5b934cb670d80dcdb9d266358619ef5dc54f453389cac1865d6dde35021dea0",
+  "runs": {
+    "remeasured-wheel-20261214": {
+      "raw_sha256": {
+        "continuous-result.json": "81a508d49a93f800a541850162d7db1c2716ce3004b85823f3ca9af829095d24",
+        "resumed-result.json": "210af72a45f13e486644cb2f09272fa75b948118d6f42b14205caf74c257c19e",
+        "state.npz": "39603c49cd213d628b5f53dee78ba78aa95a64dadf9ed08bb8fcaac95cdbca85"
+      },
+      "review": {
+        "checkpoint_sha256": "39603c49cd213d628b5f53dee78ba78aa95a64dadf9ed08bb8fcaac95cdbca85",
+        "compared_steps": 992,
+        "continuous_run_verdict": "WARNING",
+        "normalized_errors": {
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 8,
+        "resumed_run_verdict": "WARNING"
+      }
+    },
+    "restart-wheel-20261214": {
+      "raw_sha256": {
+        "continuous-result.json": "4d5225e1a51b04c52d4ea7fd886994c1bd8f6847c0c838e496e6dc55108369a8",
+        "resumed-result.json": "4fda3ab74c6e6b5cd69c6e9e93f023906ce473c240bfe1838c49fe5dd0548202",
+        "state.npz": "052b1d45f1d889d09cdd6dcfce2594c58c16ef424966ebd1241ceff83edee96e"
+      },
+      "review": {
+        "checkpoint_sha256": "052b1d45f1d889d09cdd6dcfce2594c58c16ef424966ebd1241ceff83edee96e",
+        "compared_steps": 993,
+        "continuous_run_verdict": "WARNING",
+        "normalized_errors": {
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 7,
+        "resumed_run_verdict": "WARNING"
+      }
+    }
+  }
+}

@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import json
-import math
+import hashlib
+import importlib.util
 import os
 from pathlib import Path
 import subprocess
@@ -14,7 +15,6 @@ import pytest
 
 @pytest.mark.skipif(os.environ.get("QF_L01_EXECUTE") != "1", reason="requires the registered L01 supervisor")
 def test_newmark_interruption_resume():
-    import numpy as np
     import psutil
 
     here = Path(__file__).resolve().parent
@@ -68,39 +68,21 @@ def test_newmark_interruption_resume():
         returncode = process.wait(timeout=5)
         if alive or returncode == 0 or (output / "interrupted-result.json").exists():
             raise RuntimeError("interruption did not stop the process tree before completion")
-    with np.load(checkpoint, allow_pickle=False) as archive:
-        metadata = json.loads(str(archive["metadata_json"].item()))
-    step = int(metadata["completed_step"])
-    if not 0 < step < source["analysis"]["steps"]:
-        raise RuntimeError("interrupted checkpoint is not an intermediate state")
+    checkpoint_sha256 = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    spec = importlib.util.spec_from_file_location("l01_compare_restart", here / "compare_restart.py")
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load the restart comparator")
+    comparator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(comparator)
+    saved = comparator.load_checkpoint(checkpoint, checkpoint_sha256)
+    if resumed["analysis"]["restart_from"] != str(checkpoint):
+        raise RuntimeError("resumed model does not name the captured checkpoint")
     with (output / "resumed-stdout.log").open("wb") as stdout, (output / "resumed-stderr.log").open("wb") as stderr:
         subprocess.run(command("resumed"), cwd=Path.cwd(), stdin=subprocess.DEVNULL, stdout=stdout,
                        stderr=stderr, timeout=50, check=True)
     full = json.loads((output / "continuous-result.json").read_text(encoding="utf-8"))
     restart = json.loads((output / "resumed-result.json").read_text(encoding="utf-8"))
-    if full["status"] != "PASS" or restart["status"] != "PASS":
-        raise ValueError("continuous or resumed solve did not pass")
-    if restart["solver"]["restart_used"] is not True or restart["solver"]["restart_step"] != step:
-        raise ValueError("resumed solve did not consume the interrupted checkpoint")
-    full_history = {r["step"]: r for r in full["solver"]["time_history"]}
-    resumed_history = restart["solver"]["time_history"]
-    if set(full_history) != set(range(1, 1001)) or [r["step"] for r in resumed_history] != list(range(step + 1, 1001)):
-        raise ValueError("continuous or resumed history is incomplete")
-    e, nu, rho = 210e9, 0.3, 7800.0
-    modulus = e*(1-nu)/((1+nu)*(1-2*nu))
-    omega = math.sqrt((modulus/6)/(rho/60))
-    energy = (modulus/6)*(1e-4)**2/2
-    errors = {"displacement": 0.0, "velocity": 0.0, "total_energy": 0.0}
-    for row in resumed_history:
-        ref = full_history[row["step"]]
-        for key, scale in (("displacement", 1e-4), ("velocity", 1e-4*omega)):
-            errors[key] = max(errors[key], abs(float(row["probes"]["vertex_ux"][key]) -
-                                              float(ref["probes"]["vertex_ux"][key])) / scale)
-        errors["total_energy"] = max(errors["total_energy"], abs(float(row["total_energy"]) -
-                                                                 float(ref["total_energy"])) / energy)
-    if not all(math.isfinite(value) and value <= 1e-8 for value in errors.values()):
-        raise ValueError(f"restart history mismatch: {errors}")
-    report = {"interruption_process_ids": pids, "interrupted_exit_code": returncode,
-              "restart_step": step, "total_steps": 1000, "normalized_errors": errors, "limit": 1e-8,
-              "continuous_run_verdict": full.get("run_verdict"), "resumed_run_verdict": restart.get("run_verdict")}
+    comparator.load_checkpoint(checkpoint, checkpoint_sha256)
+    report = comparator.compare(full, restart, saved, checkpoint_sha256)
+    report.update(interruption_process_ids=pids, interrupted_exit_code=returncode, total_steps=1000)
     (output / "restart-comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
