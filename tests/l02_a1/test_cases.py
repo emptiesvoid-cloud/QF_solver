@@ -3,6 +3,7 @@
 from copy import deepcopy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -16,6 +17,8 @@ import compare  # noqa: E402
 
 
 def _case(case):
+    if os.environ.get("L02_CASE") != case:
+        pytest.skip("L02-A1 native case requires its registered supervisor")
     spec = importlib.util.spec_from_file_location("l02_case_runner", BENCH / "run_case.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -83,6 +86,7 @@ def test_comparator_and_identity_refusals(tmp_path):
 
 
 def test_registration_refusals(tmp_path):
+    pytest.importorskip("msvcrt", reason="Windows Job Object registration")
     import sys
 
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -106,3 +110,9 @@ def test_bench_imports_without_solve():
         spec = importlib.util.spec_from_file_location("l02_import_" + name, BENCH / (name + ".py"))
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+
+
+def test_native_case_requires_supervisor(monkeypatch):
+    monkeypatch.delenv("L02_CASE", raising=False)
+    with pytest.raises(pytest.skip.Exception):
+        _case("A")
