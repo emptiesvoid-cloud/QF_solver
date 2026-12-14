@@ -1,0 +1,33 @@
+{
+  "command": [
+    "E:\\qf_l02_a1_20261214\\venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "E:\\qf_l02_a1_20261214\\source\\research\\l02_a1\\audit_primary.py",
+    "E:\\qf_l02_a1_20261214\\run",
+    "E:\\qf_l02_a1_20261214\\run\\audit\\primary\\independent-audit.json"
+  ],
+  "supervisor": {
+    "exit_code": 1,
+    "stop_reason": null,
+    "elapsed_seconds": 0.3661889999639243,
+    "active_processes_after": 0,
+    "peak_sampled_process_count": 3,
+    "peak_job_commit_bytes": 28192768,
+    "job_commit_limit_bytes": 4294967296,
+    "active_process_limit": 256,
+    "captured_bytes": {
+      "stdout": 0,
+      "stderr": 474,
+      "total": 474
+    },
+    "peak_sampled_temporary_bytes": 0,
+    "temporary_soft_limit_bytes": 268435456,
+    "peak_sampled_archive_bytes": 0,
+    "archive_soft_limit_bytes": 67108864,
+    "peak_sampled_rss_bytes": 45617152,
+    "rss_soft_limit_bytes": 4294967296,
+    "cpu_user_seconds": 0.15625,
+    "cpu_kernel_seconds": 0.09375
+  }
+}

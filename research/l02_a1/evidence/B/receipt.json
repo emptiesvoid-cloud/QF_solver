@@ -1,0 +1,58 @@
+{
+  "case": "B",
+  "command": [
+    "E:\\qf_l02_a1_20261214\\venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-m",
+    "pytest",
+    "-c",
+    "E:\\qf_l02_a1_20261214\\source\\research\\l02_a1\\pytest.ini",
+    "--rootdir",
+    "E:\\qf_l02_a1_20261214\\source",
+    "--import-mode=importlib",
+    "-q",
+    "--basetemp",
+    "E:\\qf_l02_a1_20261214\\run\\B\\tmp\\pytest",
+    "--junitxml",
+    "E:\\qf_l02_a1_20261214\\run\\B\\junit.xml",
+    "E:\\qf_l02_a1_20261214\\source\\tests\\l02_a1\\test_cases.py::test_l02_a1_B_hex8_16"
+  ],
+  "failure": "ValueError: supervisor or child failed",
+  "files_sha256": {
+    "junit.xml": "a7722c97bcaf15550e2cc0c69a5cc83b1b36b88fa9800b927aae477f08b9b879",
+    "logs/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/stdout.log": "8bab5ab0adaa3b483147a9724ec92278cb799f512d105e01c435ad51837997b8",
+    "primary/identity.json": "1f8209b455021f26da6096d774f86ff1ad81007674a028bfa0de40eca309d871",
+    "primary/reservation.json": "f0bafe6556b947c626e320141820e93512c95c81f3416e23ea66b3bdf732743b",
+    "tmp/fontlist-v3.11.0.json": "37e2f48da04fb77fe579e3528a9dba6031e8f8bb27a6c70760bbb0dbcaf39a04"
+  },
+  "manifest_sha256": "ec10f730146192dccc9190c84d4f081bc037499d23e7860d1c2b97cdcfb3c6c1",
+  "no_automatic_retry": true,
+  "nodeid": "tests/l02_a1/test_cases.py::test_l02_a1_B_hex8_16",
+  "process_state": "FAILED",
+  "qualification": "NOT_PROMOTED",
+  "supervisor": {
+    "active_process_limit": 256,
+    "active_processes_after": 0,
+    "archive_soft_limit_bytes": 67108864,
+    "captured_bytes": {
+      "stderr": 0,
+      "stdout": 5775,
+      "total": 5775
+    },
+    "cpu_kernel_seconds": 0.71875,
+    "cpu_user_seconds": 2.1875,
+    "elapsed_seconds": 3.185264200088568,
+    "exit_code": 1,
+    "job_commit_limit_bytes": 4294967296,
+    "peak_job_commit_bytes": 187535360,
+    "peak_sampled_archive_bytes": 1771,
+    "peak_sampled_process_count": 3,
+    "peak_sampled_rss_bytes": 141447168,
+    "peak_sampled_temporary_bytes": 93657,
+    "rss_soft_limit_bytes": 4294967296,
+    "stop_reason": null,
+    "temporary_soft_limit_bytes": 268435456
+  }
+}

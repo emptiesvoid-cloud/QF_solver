@@ -1,0 +1,61 @@
+{
+  "case": "A",
+  "command": [
+    "E:\\qf_l02_a1_20261214\\venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-m",
+    "pytest",
+    "-c",
+    "E:\\qf_l02_a1_20261214\\source\\research\\l02_a1\\pytest.ini",
+    "--rootdir",
+    "E:\\qf_l02_a1_20261214\\source",
+    "--import-mode=importlib",
+    "-q",
+    "--basetemp",
+    "E:\\qf_l02_a1_20261214\\run\\A\\tmp\\pytest",
+    "--junitxml",
+    "E:\\qf_l02_a1_20261214\\run\\A\\junit.xml",
+    "E:\\qf_l02_a1_20261214\\source\\tests\\l02_a1\\test_cases.py::test_l02_a1_A_l1_16"
+  ],
+  "failure": null,
+  "files_sha256": {
+    "junit.xml": "6e61acab7d0221c25f2000e7e3a5d01876047881471752d0720eb434aa178b35",
+    "logs/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/stdout.log": "b65d61f65811c542b6a98dbb252e76b7543b4dd3a3a81b1243145b5564dda01b",
+    "primary/capture.json": "748463526e9687cc7c9dd421ba7957aeed3841faaece6f4e94ceba3bbb2ce513",
+    "primary/identity.json": "61a708b266dad7929cfc91dbf60d1a78befa87409d14cd2fe22d8020199f2dc1",
+    "primary/readback.json": "4cacb52a0b2fb0dabf7ce73028536f89f9e08145a5087c161e96bd0a5ab4ef02",
+    "primary/reservation.json": "ba26900f06f54bd75d139e228952069572ad639302d7508f54b6e64a245c6000",
+    "primary/result.json": "4f4ccf148497a5f91b5728a9e9bbe4a02cbba734a5aa5e4e9ee68beb2a929c3b",
+    "tmp/fontlist-v3.11.0.json": "6d1f1b00fc9708fa5d8d9117bee92a82ffbee2fbb9815c27d437ffc61bc14579"
+  },
+  "manifest_sha256": "ec10f730146192dccc9190c84d4f081bc037499d23e7860d1c2b97cdcfb3c6c1",
+  "no_automatic_retry": true,
+  "nodeid": "tests/l02_a1/test_cases.py::test_l02_a1_A_l1_16",
+  "process_state": "COMPLETED",
+  "qualification": "NOT_PROMOTED",
+  "supervisor": {
+    "active_process_limit": 256,
+    "active_processes_after": 0,
+    "archive_soft_limit_bytes": 67108864,
+    "captured_bytes": {
+      "stderr": 0,
+      "stdout": 101,
+      "total": 101
+    },
+    "cpu_kernel_seconds": 1.0625,
+    "cpu_user_seconds": 29.03125,
+    "elapsed_seconds": 30.684851999976672,
+    "exit_code": 0,
+    "job_commit_limit_bytes": 4294967296,
+    "peak_job_commit_bytes": 513671168,
+    "peak_sampled_archive_bytes": 152336,
+    "peak_sampled_process_count": 5,
+    "peak_sampled_rss_bytes": 438996992,
+    "peak_sampled_temporary_bytes": 93657,
+    "rss_soft_limit_bytes": 4294967296,
+    "stop_reason": null,
+    "temporary_soft_limit_bytes": 268435456
+  }
+}

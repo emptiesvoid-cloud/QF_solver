@@ -1,0 +1,10 @@
+{
+  "attempt": 1,
+  "case": "C",
+  "manifest_sha256": "ec10f730146192dccc9190c84d4f081bc037499d23e7860d1c2b97cdcfb3c6c1",
+  "maximum": 1,
+  "nodeid": "tests/l02_a1/test_cases.py::test_l02_a1_C_mean_4",
+  "preflight_sha256": "ec73873da9ce135cd45b1e68fc617d30ebc750c6986b8a8b838a7e07a32292ff",
+  "reason": "Mesurer le chemin natif mean sur J7 exact quatre",
+  "retries": 0
+}

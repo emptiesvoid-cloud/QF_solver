@@ -1,0 +1,40 @@
+{
+  "command": [
+    "E:\\qf_l02_a1_20261214\\venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "E:\\qf_l02_a1_20261214\\source\\research\\l02_a1\\microchecks.py",
+    "E:\\qf_l02_a1_20261214\\run\\microchecks\\primary\\microchecks.json"
+  ],
+  "failure": null,
+  "files_sha256": {
+    "logs/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "primary/microchecks.json": "085699fbbe67656a731339d3dbe2be2408fd5f0f72d64b2314c778144e696157"
+  },
+  "series_seconds_used": 81.35585809999611,
+  "state": "COMPLETED",
+  "supervisor": {
+    "active_process_limit": 256,
+    "active_processes_after": 0,
+    "archive_soft_limit_bytes": 67108864,
+    "captured_bytes": {
+      "stderr": 0,
+      "stdout": 0,
+      "total": 0
+    },
+    "cpu_kernel_seconds": 0.25,
+    "cpu_user_seconds": 0.703125,
+    "elapsed_seconds": 1.1362761000636965,
+    "exit_code": 0,
+    "job_commit_limit_bytes": 4294967296,
+    "peak_job_commit_bytes": 55824384,
+    "peak_sampled_archive_bytes": 2284,
+    "peak_sampled_process_count": 3,
+    "peak_sampled_rss_bytes": 79781888,
+    "peak_sampled_temporary_bytes": 0,
+    "rss_soft_limit_bytes": 4294967296,
+    "stop_reason": null,
+    "temporary_soft_limit_bytes": 268435456
+  }
+}

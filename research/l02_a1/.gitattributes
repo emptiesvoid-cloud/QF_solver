@@ -1,0 +1,3 @@
+# Preserve receipt bytes; generated evidence is reviewed via its checksums.
+* -text whitespace=cr-at-eol
+evidence/** -diff
