@@ -1,8 +1,9 @@
 # L01: preliminary analytical TET4 contract
 
-This is an incomplete development contract, not qualification evidence. The
-remaining solid, shell, modal, transient, restart and refusal paths are not
-covered. No historical numerical result is transferred or claimed here.
+This is a development contract, not qualification evidence. A native
+installed-wheel TET4 pilot and the other prepared L01 witnesses are recorded
+under `evidence/`. The mechanical CI matrix and cross-platform comparison are
+not complete. No historical numerical result is transferred or claimed here.
 
 | Case | Public route and size | Independent reference | Observables and limits | Scope |
 | --- | --- | --- | --- | --- |
@@ -38,5 +39,6 @@ acceptance claim. A balanced but wrong set of reactions must not pass it.
 
 The fixture matches the topology and loading of `tests/helpers/models.py`'s
 `_tet4_static_model`; its derivation here is independent of QF assembly and
-post-processing. No historical run is reused. Candidate transfer still requires
-a clean, recorded source SHA, installed-wheel origin and actual execution.
+post-processing. No historical run is reused. Candidate transfer requires a
+clean, recorded source SHA, installed-wheel origin and actual execution; the
+pilot record supplies these for its one Windows case.

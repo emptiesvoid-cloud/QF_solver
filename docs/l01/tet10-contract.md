@@ -1,7 +1,8 @@
 # L01 preliminary analytical TET10 contract
 
-This case is prepared but has not been executed. It does not change any
-qualification or maturity decision. No historical numerical result is used.
+This case was executed as one bounded Windows development witness, with a
+qualification warning; its record is under `evidence/`. It does not change
+any qualification or maturity decision. No historical numerical result is used.
 
 | Case | Public route and size | Independent reference | Observables and limits | Scope |
 | --- | --- | --- | --- | --- |
@@ -27,5 +28,6 @@ mechanical reference. The free-residual norm itself is reported by the solver.
 
 The fixture's tetrahedron and node ordering follow `tests/helpers/models.py`;
 the supports and analytical load case are newly defined here. Candidate
-transfer still requires an authorized execution of the recorded installed
-wheel. No previous run is asserted to transfer.
+transfer requires an authorized execution of the recorded installed wheel;
+the recorded Windows run provides one such development observation. No
+previous run is asserted to transfer.

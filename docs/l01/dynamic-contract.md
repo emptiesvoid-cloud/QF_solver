@@ -1,9 +1,11 @@
 # L01 preliminary TET4 dynamic contracts
 
-These cases are prepared, not executed or qualified. They use no historical
-run. All nodes of the unit tetrahedron are clamped except node 1 UX, so each
-model has one free scalar coordinate. Density is 7800 kg/m³; E=210 GPa and
-nu=0.3. The models use the public JSON and solve interfaces.
+These cases were executed as bounded Windows development witnesses and are not
+qualification evidence; their records are under `evidence/`. They use no
+historical run. The single-mode and Newmark models leave only node 1 UX free;
+the three-mode model leaves all three translations at node 1 free. Density is
+7800 kg/m³; E=210 GPa and nu=0.3. The models use the public JSON and solve
+interfaces.
 
 | Case | Reference | Observables and limits | Scope |
 | --- | --- | --- | --- |
