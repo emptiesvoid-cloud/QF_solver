@@ -1,0 +1,296 @@
+name: L01 installed mechanical evidence
+
+on:
+  pull_request:
+    branches: ['0.3.0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: l01-mechanical-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'emptiesvoid-cloud/QF_solver' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == '0.3.0'
+    name: Build wheels / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and verify both distributions without FEM
+        run: |
+          python -m pip install build==1.6.1 tomli==2.2.1
+          python -B scripts/validate_030_distribution.py --sha "${{ github.sha }}" --output "${{ runner.temp }}/l01-build"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l01-wheels-${{ matrix.os }}__${{ matrix.python }}
+          path: ${{ runner.temp }}/l01-build
+          retention-days: 14
+          if-no-files-found: error
+
+  proposal:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: l01-wheels-*
+          path: ${{ runner.temp }}/l01-wheels
+      - name: Prepare unsigned run-bound manifest
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/l01-proposal"
+          python -B scripts/l01_ci_manifest.py prepare --artifacts "$RUNNER_TEMP/l01-wheels" --manifest "$RUNNER_TEMP/l01-proposal/manifest.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l01-unsigned-manifest
+          path: ${{ runner.temp }}/l01-proposal/manifest.json
+          retention-days: 14
+          if-no-files-found: error
+
+  preflight:
+    needs: proposal
+    name: No-FEM preflight / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: l01-wheels-${{ matrix.os }}__${{ matrix.python }}
+          path: ${{ runner.temp }}/l01-wheels
+      - uses: actions/download-artifact@v4
+        with:
+          name: l01-unsigned-manifest
+          path: ${{ runner.temp }}/l01-manifest
+      - name: Collect all eight exact nodes from each installed wheel
+        shell: bash
+        run: >-
+          python -B scripts/l01_ci_preflight.py
+          --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
+          --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
+          --cell "${{ matrix.os }}__${{ matrix.python }}" --output "$RUNNER_TEMP/l01-preflight"
+      - name: Exercise actual L01 supervisor on synthetic processes
+        shell: bash
+        run: |
+          python -m pip install 'psutil>=5.9'
+          python -B scripts/l01_ci_smoke.py --output "$RUNNER_TEMP/l01-smoke"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l01-preflight-${{ matrix.os }}__${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/l01-preflight/preflight.json
+            ${{ runner.temp }}/l01-smoke
+          retention-days: 14
+          if-no-files-found: warn
+
+  pilot:
+    needs: [proposal, preflight]
+    environment: qf-fem-ci-approval
+    name: Protected pilot / ${{ matrix.os }} / Python 3.13
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: l01-wheels-${{ matrix.os }}__${{ matrix.python }}
+          path: ${{ runner.temp }}/l01-wheels
+      - uses: actions/download-artifact@v4
+        with:
+          name: l01-unsigned-manifest
+          path: ${{ runner.temp }}/l01-manifest
+      - name: Authenticate exact manifest after protected-environment review
+        id: auth
+        env:
+          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
+          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
+        shell: bash
+        run: >-
+          python -B scripts/l01_ci_manifest.py authenticate --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
+          --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
+          --cell "${{ matrix.os }}__${{ matrix.python }}"
+      - name: Recreate isolated installed environments and collect without FEM
+        shell: bash
+        run: >-
+          python -B scripts/l01_ci_preflight.py --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
+          --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
+          --cell "${{ matrix.os }}__${{ matrix.python }}" --output "$RUNNER_TEMP/l01-preflight"
+      - name: Run both supervised installed-wheel paths
+        timeout-minutes: 12
+        env:
+          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
+          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
+          L01_AUTHORIZED_MANIFEST_SHA256: ${{ steps.auth.outputs.manifest_sha256 }}
+        shell: bash
+        run: >-
+          python -B scripts/l01_ci_suite.py --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
+          --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
+          --preflight "$RUNNER_TEMP/l01-preflight/preflight.json" --output "$RUNNER_TEMP/l01-suite"
+          --cell-os "${{ matrix.os }}" --cell-python "${{ matrix.python }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l01-result-${{ matrix.os }}__${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/l01-manifest/manifest.json
+            ${{ runner.temp }}/l01-preflight/preflight.json
+            ${{ runner.temp }}/l01-suite
+          retention-days: 14
+          if-no-files-found: warn
+
+  mechanical:
+    needs: [proposal, preflight, pilot]
+    environment: qf-fem-ci-approval
+    name: Protected matrix / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: l01-wheels-${{ matrix.os }}__${{ matrix.python }}
+          path: ${{ runner.temp }}/l01-wheels
+      - uses: actions/download-artifact@v4
+        with:
+          name: l01-unsigned-manifest
+          path: ${{ runner.temp }}/l01-manifest
+      - name: Authenticate exact manifest after protected-environment review
+        id: auth
+        env:
+          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
+          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
+        shell: bash
+        run: >-
+          python -B scripts/l01_ci_manifest.py authenticate --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
+          --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
+          --cell "${{ matrix.os }}__${{ matrix.python }}"
+      - name: Recreate isolated installed environments and collect without FEM
+        shell: bash
+        run: >-
+          python -B scripts/l01_ci_preflight.py --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
+          --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
+          --cell "${{ matrix.os }}__${{ matrix.python }}" --output "$RUNNER_TEMP/l01-preflight"
+      - name: Run both supervised installed-wheel paths
+        timeout-minutes: 12
+        env:
+          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
+          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
+          L01_AUTHORIZED_MANIFEST_SHA256: ${{ steps.auth.outputs.manifest_sha256 }}
+        shell: bash
+        run: >-
+          python -B scripts/l01_ci_suite.py --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
+          --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
+          --preflight "$RUNNER_TEMP/l01-preflight/preflight.json" --output "$RUNNER_TEMP/l01-suite"
+          --cell-os "${{ matrix.os }}" --cell-python "${{ matrix.python }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l01-result-${{ matrix.os }}__${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/l01-manifest/manifest.json
+            ${{ runner.temp }}/l01-preflight/preflight.json
+            ${{ runner.temp }}/l01-suite
+          retention-days: 14
+          if-no-files-found: warn
+
+  independent-review:
+    needs: [proposal, pilot, mechanical]
+    if: always() && needs.proposal.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: l01-result-*
+          path: ${{ runner.temp }}/l01-results
+      - name: Recompute reference errors and compare primary fields across cells
+        shell: bash
+        run: |
+          python -m pip install 'numpy>=1.24'
+          python -B scripts/l01_ci_matrix_review.py --artifacts "$RUNNER_TEMP/l01-results" --output "$RUNNER_TEMP/l01-review"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l01-independent-matrix-review
+          path: ${{ runner.temp }}/l01-review
+          retention-days: 14
+          if-no-files-found: warn

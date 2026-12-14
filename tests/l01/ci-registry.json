@@ -1,0 +1,49 @@
+{
+  "schema": "qf-l01-ci-registration-v1",
+  "scope": "DEVELOPMENT_L01_ONLY",
+  "cases": {
+    "tet4_uniaxial": "tests/l01/test_native_tet4.py::test_installed_wheel_tet4",
+    "tet10_vertex": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet10_vertex]",
+    "mitc4_membrane": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[mitc4_membrane]",
+    "tet4_modal": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_modal]",
+    "tet4_modal_three": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_modal_three]",
+    "tet4_newmark": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_newmark]",
+    "tet4_restart": "tests/l01/test_restart_wheel.py::test_newmark_interruption_resume",
+    "invalid_connectivity": "tests/l01/test_invalid_wheel.py::test_rejects_bad_connectivity"
+  },
+  "operating_systems": ["ubuntu-latest", "windows-latest"],
+  "python_versions": ["3.10", "3.11", "3.12", "3.13"],
+  "wheel_paths": ["direct", "from-sdist"],
+  "limits": {
+    "case_seconds": 60,
+    "suite_seconds_both_wheels": 600,
+    "memory_bytes": 4294967296,
+    "processes": 256,
+    "linux_cpu_quota_us": 200000,
+    "linux_cpu_period_us": 100000,
+    "captured_stream_bytes": 8388608,
+    "captured_total_bytes": 16777216,
+    "minimum_free_bytes": 1073741824
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OMP_THREAD_LIMIT": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "TBB_NUM_THREADS": "1"
+  },
+  "criteria": {
+    "nonzero_relative_max": 1e-8,
+    "restart_history_normalized_max": 1e-8,
+    "restart_time_absolute_s": 1e-14,
+    "tet4_zero_displacement_m": 1e-16,
+    "tet4_zero_strain": 1e-16,
+    "tet4_zero_stress_pa": 1e-6,
+    "balance_normalized_max": 1e-8,
+    "cross_platform_normalized_max": 1e-8
+  },
+  "qualification": "development only; numerical pass does not promote qualification"
+}

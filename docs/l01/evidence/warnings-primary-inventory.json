@@ -1,0 +1,470 @@
+{
+  "kind": "archive_reread_no_fem",
+  "schema": "qf-l01-warning-primary-inventory-v1",
+  "series": {
+    "initial": {
+      "mitc4_membrane": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "five-wheel-witnesses-20261214/mitc4_membrane/result.json",
+          "primary_sha256": "b25f45bc28f5223316afa092cf00a49efea41c34d3d5943321af33a00d7ca06c",
+          "stored_sha256": "b25f45bc28f5223316afa092cf00a49efea41c34d3d5943321af33a00d7ca06c"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 12,
+          "formula_count": 9,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 12,
+          "scope": "mitc4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "restart_continuous": {
+        "audit_non_pass_checks": [
+          {
+            "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+            "message": "Free dofs should satisfy the solved equilibrium equations.",
+            "name": "equilibrium:free_relative_residual",
+            "status": "WARNING",
+            "value": 1.30385160446167e-08
+          }
+        ],
+        "independent_dynamic_equilibrium": {
+          "audit_pass_limit": 1e-08,
+          "audit_reported_free_relative_residual": 1.30385160446167e-08,
+          "audit_warning_limit": 1e-06,
+          "load_reference_floor_n": 1.0,
+          "mass_times_acceleration_n": -3467880.144822973,
+          "residual_n": 1.210719347000122e-08,
+          "residual_over_internal_force": 3.4912375758070563e-15,
+          "stiffness_times_displacement_n": 3467880.144822985
+        },
+        "input": {
+          "path": "restart-wheel-20261214/continuous-result.json.gz",
+          "primary_sha256": "4d5225e1a51b04c52d4ea7fd886994c1bd8f6847c0c838e496e6dc55108369a8",
+          "stored_sha256": "689059ea280eaf3c92d2266fbad81c5ebee853af66abdffa5ff5172e24a36bd7"
+        },
+        "qualification_warnings": [
+          "1 audit warning(s) present.",
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 7,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet4-transient-dynamic",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "restart_resumed": {
+        "audit_non_pass_checks": [
+          {
+            "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+            "message": "Free dofs should satisfy the solved equilibrium equations.",
+            "name": "equilibrium:free_relative_residual",
+            "status": "WARNING",
+            "value": 1.30385160446167e-08
+          }
+        ],
+        "independent_dynamic_equilibrium": {
+          "audit_pass_limit": 1e-08,
+          "audit_reported_free_relative_residual": 1.30385160446167e-08,
+          "audit_warning_limit": 1e-06,
+          "load_reference_floor_n": 1.0,
+          "mass_times_acceleration_n": -3467880.144822973,
+          "residual_n": 1.210719347000122e-08,
+          "residual_over_internal_force": 3.4912375758070563e-15,
+          "stiffness_times_displacement_n": 3467880.144822985
+        },
+        "input": {
+          "path": "restart-wheel-20261214/resumed-result.json.gz",
+          "primary_sha256": "4fda3ab74c6e6b5cd69c6e9e93f023906ce473c240bfe1838c49fe5dd0548202",
+          "stored_sha256": "c549acf65181f18faf7c5ec1fa94e26fbfd38eaa07212282bb71058c1624b871"
+        },
+        "qualification_warnings": [
+          "1 audit warning(s) present.",
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 7,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet4-transient-dynamic",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet10_vertex": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "five-wheel-witnesses-20261214/tet10_vertex/result.json",
+          "primary_sha256": "a6413e80a1495f7c113d1f95b8b392274df0b9f064725536010b1dbdb16c1395",
+          "stored_sha256": "a6413e80a1495f7c113d1f95b8b392274df0b9f064725536010b1dbdb16c1395"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet10-linear-static' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 5,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet10-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_modal": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "five-wheel-witnesses-20261214/tet4_modal/result.json",
+          "primary_sha256": "6484cc03d3ef1e2a62d0a1185c0c2c2a8ae12a382bad1a427c8be0730abe283b",
+          "stored_sha256": "6484cc03d3ef1e2a62d0a1185c0c2c2a8ae12a382bad1a427c8be0730abe283b"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-modal' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 8,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 8,
+          "scope": "tet4-modal",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_modal_three": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "five-wheel-witnesses-20261214/tet4_modal_three/result.json",
+          "primary_sha256": "003550a969bea0a3e041a659474c0cce0178357f0bce0a8aa859c4e61a43a85a",
+          "stored_sha256": "003550a969bea0a3e041a659474c0cce0178357f0bce0a8aa859c4e61a43a85a"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-modal' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 8,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 8,
+          "scope": "tet4-modal",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_newmark": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "five-wheel-witnesses-20261214/tet4_newmark/result.json",
+          "primary_sha256": "a1af27796761be97f124a957f61c485e80abc1135e8c62364fca0978c23abacb",
+          "stored_sha256": "a1af27796761be97f124a957f61c485e80abc1135e8c62364fca0978c23abacb"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 7,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet4-transient-dynamic",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_uniaxial": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "tet4-wheel-pilot-20261214/result.json",
+          "primary_sha256": "d8e673658cf9a9c17bd5e164234647ec03db2bfff3551716638c220bf13d505a",
+          "stored_sha256": "d8e673658cf9a9c17bd5e164234647ec03db2bfff3551716638c220bf13d505a"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-linear-static' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      }
+    },
+    "remeasured": {
+      "mitc4_membrane": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "remeasured-wheel-20261214/mitc4_membrane/result.json.gz",
+          "primary_sha256": "914add1bfcd21ea6497af0f235f33e2cb5903697585d9634001280230ef89900",
+          "stored_sha256": "4b03cdbbf9824df987adb243b4d858c5d944c89c2b0ccfdeef94da4407d0ccc4"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 12,
+          "formula_count": 9,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 12,
+          "scope": "mitc4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "restart_continuous": {
+        "audit_non_pass_checks": [
+          {
+            "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+            "message": "Free dofs should satisfy the solved equilibrium equations.",
+            "name": "equilibrium:free_relative_residual",
+            "status": "WARNING",
+            "value": 1.30385160446167e-08
+          }
+        ],
+        "independent_dynamic_equilibrium": {
+          "audit_pass_limit": 1e-08,
+          "audit_reported_free_relative_residual": 1.30385160446167e-08,
+          "audit_warning_limit": 1e-06,
+          "load_reference_floor_n": 1.0,
+          "mass_times_acceleration_n": -3467880.144822973,
+          "residual_n": 1.210719347000122e-08,
+          "residual_over_internal_force": 3.4912375758070563e-15,
+          "stiffness_times_displacement_n": 3467880.144822985
+        },
+        "input": {
+          "path": "remeasured-wheel-20261214/tet4_restart/continuous-result.json.gz",
+          "primary_sha256": "81a508d49a93f800a541850162d7db1c2716ce3004b85823f3ca9af829095d24",
+          "stored_sha256": "84b3caced7b97f289c780de3d2112aa0fd4d4cde3c98f6ea2698006e35f6c11b"
+        },
+        "qualification_warnings": [
+          "1 audit warning(s) present.",
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 7,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet4-transient-dynamic",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "restart_resumed": {
+        "audit_non_pass_checks": [
+          {
+            "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+            "message": "Free dofs should satisfy the solved equilibrium equations.",
+            "name": "equilibrium:free_relative_residual",
+            "status": "WARNING",
+            "value": 1.30385160446167e-08
+          }
+        ],
+        "independent_dynamic_equilibrium": {
+          "audit_pass_limit": 1e-08,
+          "audit_reported_free_relative_residual": 1.30385160446167e-08,
+          "audit_warning_limit": 1e-06,
+          "load_reference_floor_n": 1.0,
+          "mass_times_acceleration_n": -3467880.144822973,
+          "residual_n": 1.210719347000122e-08,
+          "residual_over_internal_force": 3.4912375758070563e-15,
+          "stiffness_times_displacement_n": 3467880.144822985
+        },
+        "input": {
+          "path": "remeasured-wheel-20261214/tet4_restart/resumed-result.json.gz",
+          "primary_sha256": "210af72a45f13e486644cb2f09272fa75b948118d6f42b14205caf74c257c19e",
+          "stored_sha256": "0916bfd8c27709ee54ae0145296cf3756d5a790000ccb4351a10da804b1ddd38"
+        },
+        "qualification_warnings": [
+          "1 audit warning(s) present.",
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 7,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet4-transient-dynamic",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet10_vertex": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "remeasured-wheel-20261214/tet10_vertex/result.json.gz",
+          "primary_sha256": "0f1ee3714920a1578fe5ad48150c8241897b09c181a38a2a6466a73c96e3959e",
+          "stored_sha256": "664448b4e6e48dae3031c19d6205fb1bbd509d7a8142c83ede5f899c3789185f"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet10-linear-static' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 5,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet10-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_modal": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "remeasured-wheel-20261214/tet4_modal/result.json.gz",
+          "primary_sha256": "bf7cfca2c19fb0a2639dc84ed56890e36df969d7bace14e94e4b52259e286339",
+          "stored_sha256": "a4ae25e2d197cf600e2efda4c779b365134a7dc12cd9391695148663ebe8c3a7"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-modal' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 8,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 8,
+          "scope": "tet4-modal",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_modal_three": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "remeasured-wheel-20261214/tet4_modal_three/result.json.gz",
+          "primary_sha256": "c490603c0d45d9558b4b4b0670573065255ff53c9de00035b297c3734e3d292a",
+          "stored_sha256": "2daaf0008ed5d0c471d7e0b5aa4427971d429c83044826930fce6e1e6c110863"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-modal' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 8,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 8,
+          "scope": "tet4-modal",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_newmark": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "remeasured-wheel-20261214/tet4_newmark/result.json.gz",
+          "primary_sha256": "7b42d0dd4d77885c18b45490738d5e295896fa2c658bbc8eadbf5161f56b3a2d",
+          "stored_sha256": "be6af8e8d701681b241b6c7729743e6191abd1fb48042d3c8cd549ff1a761e2f"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 10,
+          "formula_count": 7,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 10,
+          "scope": "tet4-transient-dynamic",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      },
+      "tet4_uniaxial": {
+        "audit_non_pass_checks": [],
+        "input": {
+          "path": "remeasured-wheel-20261214/tet4_uniaxial/result.json.gz",
+          "primary_sha256": "2ab4aea57196fc1d3fbaa595be5027f19f7775bab2b0aa690fd6434a3fe26fcc",
+          "stored_sha256": "5c2989b553344d08120d3793d08ab46d0216904f336a30a263e4496a0c7b6c67"
+        },
+        "qualification_warnings": [
+          "Qualification scope 'tet4-linear-static' is not readiness PASS."
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        }
+      }
+    }
+  }
+}

@@ -28,6 +28,20 @@ the unresolved scope is reported as a warning; profiles configured to fail on
 warnings can reject the run. The records therefore cannot be treated as a
 qualification PASS or as release qualification evidence.
 
+There is a second warning in both the continuous and resumed 1,000-step
+restart results, in each historical series. The primary audit reports
+`equilibrium:free_relative_residual = 1.30385160446167e-08`, above its
+`1e-8` PASS limit and below its `1e-6` WARNING limit. The independently
+recomputed final-state terms are `K u = 3467880.144822986 N` and
+`M a = -3467880.144822973 N`, giving a residual of
+`1.30385160446167e-08 N`. The applied-load reference is floored at 1 N;
+relative to either internal force term, that residual is approximately
+`3.76e-15`. This alternative scale helps interpret the magnitude but does
+not replace the solver's audit criterion or remove the warning. The
+[per-result warning inventory](evidence/warnings-primary-inventory.json)
+identifies every reread primary by hash, records every non-PASS audit check,
+and includes this calculation. Rereading archives is not a new solve.
+
 The bounded locator correction in this PR binds resource lookup to the imported
 package's own checkout or installation prefix. An installed wheel no longer
 borrows a similarly named resource merely because the current working
@@ -37,3 +51,13 @@ even when an unrelated checkout contains a copy. This correction intentionally
 does not make the above warnings disappear. Resolving their effect on a release
 requires a separate decision about distributing and authenticating the required
 evidence resources under the existing qualification controls.
+
+A no-FEM check of the wheel built from commit
+`d52bb3a838d5a4999d8c6c229ffc27ef0a173d92` (tree
+`b7848c852346183bd43d28de2fee89e63cabcb4c`, wheel SHA-256
+`241b52e2cf84b75295b197c567589319d3d6813dcb936dac8acf1dd8f299cbdc`)
+was run outside the checkout in a fresh Windows virtual environment. From an
+unrelated fake checkout containing the missing document, the package resolved
+its own installation prefix, did not borrow that document, and still reported
+the genuinely missing TET4 scope resources: readiness FAIL, 0/6 formulas and
+50 missing paths. No qualification status was promoted.

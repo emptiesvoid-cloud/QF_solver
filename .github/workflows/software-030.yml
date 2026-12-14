@@ -91,6 +91,14 @@ jobs:
           tests/l01/test_compare_restart.py::test_checkpoint_reader_rejects_changed_bytes
           tests/l01/test_installed_paths.py::test_source_package_uses_its_own_checkout
           tests/l01/test_installed_paths.py::test_installed_package_does_not_borrow_checkout_resources
+          tests/l01/test_ci_registration.py::test_ci_registration_accepts_exact_synthetic_identity
+          tests/l01/test_ci_registration.py::test_ci_registration_rejects_wrong_checkout_and_wheel
+          tests/l01/test_ci_registration.py::test_ci_registration_rejects_wrong_node_and_synthetic_signature
+          tests/l01/test_ci_registration.py::test_ci_preflight_refuses_unregistered_node_and_low_space
+          tests/l01/test_ci_registration.py::test_ci_controller_preserves_native_guards_and_refuses_skipped_junit
+          tests/l01/test_ci_registration.py::test_ci_solver_environment_does_not_inherit_signing_secrets
+          tests/l01/test_ci_matrix_review.py::test_cross_platform_doublet_compares_subspaces_not_bases
+          tests/l01/test_ci_matrix_review.py::test_independent_restart_recalculates_and_rejects_bad_primary
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_same_repository_pull_request
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
           tests/unit/test_ci_verify_pr_identity.py::test_check_rejects_push_outside_main
