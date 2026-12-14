@@ -22,9 +22,9 @@ MODEL = json.loads(Path(__file__).with_name("tet4_uniaxial.json").read_text(enco
 def analytical():
     u = comparator.U
     transverse = comparator.VOLUME * comparator.LAMBDA * u
-    reactions = {(0, "UX"): -1000.0, (0, "UY"): transverse, (0, "UZ"): transverse,
-                 (2, "UX"): 0.0, (2, "UY"): -transverse, (2, "UZ"): 0.0,
-                 (3, "UX"): 0.0, (3, "UY"): 0.0, (3, "UZ"): -transverse}
+    reactions = {(0, "UX"): -1000.0, (0, "UY"): -transverse, (0, "UZ"): -transverse,
+                 (2, "UX"): 0.0, (2, "UY"): transverse, (2, "UZ"): 0.0,
+                 (3, "UX"): 0.0, (3, "UY"): 0.0, (3, "UZ"): transverse}
     return {"status": "PASS", "node_count": 4, "element_count": 1, "ndof": 12,
             "displacements": [{"node": n, "dofs": {"UX": u if n == 1 else 0.0, "UY": 0.0, "UZ": 0.0}} for n in range(4)],
             "element_results": [{"element": 0, "type": "TET4", "stress": [6000.0, comparator.LAMBDA * u, comparator.LAMBDA * u, 0.0, 0.0, 0.0],
@@ -42,6 +42,18 @@ def test_analytical_and_one_percent():
     check(data)
     data["displacements"][1]["dofs"]["UX"] *= 1.01
     with pytest.raises(ValueError):
+        check(data)
+
+
+def test_individual_reaction_error_even_if_resultant_and_moment_close():
+    data = analytical()
+    reactions = data["audit"]["equilibrium"]["reactions"]
+    for row in reactions:
+        if (row["node"], row["dof"]) == (0, "UY"):
+            row["value"] += 1
+        if (row["node"], row["dof"]) == (2, "UY"):
+            row["value"] -= 1
+    with pytest.raises(ValueError, match="equilibrium limit"):
         check(data)
 
 

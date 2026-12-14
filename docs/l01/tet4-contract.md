@@ -28,6 +28,14 @@ than a 1% perturbation. Mechanical accuracy is distinct from algebraic
 residual, force and moment balances, which are checked separately by
 `compare_balance.py` using the serialized reactions and residual.
 
+For this TET4 fixture the analytical individual reactions are additionally
+checked against `(-F, -r, -r)` at node 0, `(0, r, 0)` at node 2 and
+`(0, 0, r)` at node 3, with `r=F nu/(1-nu)`. The maximum component error is
+normalized by F and compared with 1e-8. This additional check was introduced
+after the first native pilot, so it is a post-hoc diagnostic for that run and a
+prospective criterion for later runs; it is not part of the pilot's original
+acceptance claim. A balanced but wrong set of reactions must not pass it.
+
 The fixture matches the topology and loading of `tests/helpers/models.py`'s
 `_tet4_static_model`; its derivation here is independent of QF assembly and
 post-processing. No historical run is reused. Candidate transfer still requires

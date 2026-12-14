@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "run_verdict": "WARNING",
+  "traceability": {
+    "status": "FAIL",
+    "scope": "tet4-linear-static",
+    "scope_status": "qualified",
+    "requirement_count": 13,
+    "covered_requirement_count": 13,
+    "formula_count": 6,
+    "covered_formula_count": 0,
+    "orphan_requirements": [],
+    "orphan_formulas": []
+  },
+  "ux_m": 2.122448979591837e-08,
+  "ux_relative_error": 0.0,
+  "maximum_stress_error_pa": 0.0,
+  "maximum_strain_compatibility_error": 0.0,
+  "maximum_support_displacement_m": 0.0,
+  "maximum_reaction_error_n": 5.684341886080801e-13,
+  "resultant_n": [
+    5.684341886080801e-13,
+    0.0,
+    0.0
+  ],
+  "moment_nm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "free_residual_n": 0.0,
+  "reconstructed_energy_j": 1.0612244897959184e-05,
+  "external_work_half_j": 1.0612244897959184e-05,
+  "reference_energy_j": 1.0612244897959184e-05
+}

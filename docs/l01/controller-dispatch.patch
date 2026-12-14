@@ -1,0 +1,37 @@
+diff --git a/scripts/development_autonomous.py b/scripts/development_autonomous.py
+index f9672d8..c1d063c 100644
+--- a/scripts/development_autonomous.py
++++ b/scripts/development_autonomous.py
+@@ -2924,6 +2924,32 @@ def run_pytest(
+ 
+ def main(argv: Sequence[str] | None = None) -> int:
+     args_in = list(sys.argv[1:] if argv is None else argv)
++    if "--worktree=l01_tet4" in args_in or any(
++        key == "--worktree" and value == "l01_tet4" for key, value in zip(args_in, args_in[1:])
++    ):
++        try:
++            # L01 is a separate envelope. Historical entries pin the *old*
++            # runner and must not be used as authorizations for this new one.
++            # Keep their complete policy bytes semantically identical; the
++            # unchanged load_policy() remains mandatory for historical routes.
++            policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
++            registration = policy.pop("l01_tet4")
++            frozen = json.dumps(policy, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
++            if hashlib.sha256(frozen).hexdigest() != "1de3c33d031a25d4fcd48d320b79c51b6fdd7739f6a3c62269de12945b0ae7a0":
++                raise PolicyError("the pre-existing development registry changed")
++            if policy.get("minimum_free_disk_mib") != 1024:
++                raise PolicyError("L01 must retain the 1024 MiB free-disk floor")
++            for name, key in (("development_autonomous_l01.py", "module_sha256"),
++                              ("development_autonomous_l01_windows.py", "windows_adapter_sha256"),
++                              ("ci_windows_job_synthetic.py", "windows_api_sha256")):
++                if _sha256(ROOT / "scripts" / name) != registration[key]:
++                    raise PolicyError(f"L01 registered controller digest differs: {name}")
++            from development_autonomous_l01 import main as l01_main
++
++            return l01_main(args_in, sys.modules[__name__], registration)
++        except (PolicyError, ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:
++            print(json.dumps({"state": "REFUSED", "reason": str(exc)}), file=sys.stderr)
++            return 2
+     if "--worktree=mitc3_frf_030_capture_r1" in args_in or any(
+         key == "--worktree" and value == "mitc3_frf_030_capture_r1" for key, value in zip(args_in, args_in[1:])
+     ):
