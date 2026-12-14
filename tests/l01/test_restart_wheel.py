@@ -13,10 +13,42 @@ import time
 import pytest
 
 
-@pytest.mark.skipif(os.environ.get("QF_L01_EXECUTE") != "1", reason="requires the registered L01 supervisor")
-def test_newmark_interruption_resume():
+def interrupt_process_tree(process):
+    """Stop a running subprocess and retain its real exit status on both OSes."""
     import psutil
 
+    if process.poll() is not None:
+        raise RuntimeError("interruption target already exited")
+    parent = psutil.Process(process.pid)
+    children = list(reversed(parent.children(recursive=True)))
+    tree = children + [parent]
+    pids = [item.pid for item in tree]
+    for item in tree:
+        try:
+            item.terminate()
+        except psutil.NoSuchProcess:
+            pass
+    # Popen must reap its direct child. psutil.wait_procs(parent) can reap it
+    # first on POSIX, causing a later Popen.wait() to report an artificial 0.
+    try:
+        returncode = process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        returncode = process.wait(timeout=5)
+    _, alive = psutil.wait_procs(children, timeout=5)
+    for item in alive:
+        try:
+            item.kill()
+        except psutil.NoSuchProcess:
+            pass
+    _, alive = psutil.wait_procs(alive, timeout=5)
+    if alive or returncode == 0:
+        raise RuntimeError(f"interruption failed: exit={returncode}, alive={[item.pid for item in alive]}")
+    return pids, returncode
+
+
+@pytest.mark.skipif(os.environ.get("QF_L01_EXECUTE") != "1", reason="requires the registered L01 supervisor")
+def test_newmark_interruption_resume():
     here = Path(__file__).resolve().parent
     checkout = here.parent.parent
     if Path.cwd().resolve() == checkout or checkout in Path.cwd().resolve().parents:
@@ -53,20 +85,8 @@ def test_newmark_interruption_resume():
             time.sleep(0.005)
         if not checkpoint.is_file() or process.poll() is not None:
             raise RuntimeError("first checkpoint was not observed while the process was running")
-        parent = psutil.Process(process.pid)
-        tree = list(reversed(parent.children(recursive=True))) + [parent]
-        pids = [p.pid for p in tree]
-        for item in tree:
-            try:
-                item.terminate()
-            except psutil.NoSuchProcess:
-                pass
-        _, alive = psutil.wait_procs(tree, timeout=5)
-        for item in alive:
-            item.kill()
-        _, alive = psutil.wait_procs(alive, timeout=5)
-        returncode = process.wait(timeout=5)
-        if alive or returncode == 0 or (output / "interrupted-result.json").exists():
+        pids, returncode = interrupt_process_tree(process)
+        if (output / "interrupted-result.json").exists():
             raise RuntimeError("interruption did not stop the process tree before completion")
     checkpoint_sha256 = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
     spec = importlib.util.spec_from_file_location("l01_compare_restart", here / "compare_restart.py")

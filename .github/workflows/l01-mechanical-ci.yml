@@ -172,6 +172,8 @@ jobs:
           --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
           --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
           --cell "${{ matrix.os }}__${{ matrix.python }}" --output "$RUNNER_TEMP/l01-preflight"
+      - name: Install supervisor dependency
+        run: python -m pip install 'psutil>=5.9'
       - name: Run both supervised installed-wheel paths
         timeout-minutes: 12
         env:
@@ -236,6 +238,8 @@ jobs:
           --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
           --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
           --cell "${{ matrix.os }}__${{ matrix.python }}" --output "$RUNNER_TEMP/l01-preflight"
+      - name: Install supervisor dependency
+        run: python -m pip install 'psutil>=5.9'
       - name: Run both supervised installed-wheel paths
         timeout-minutes: 12
         env:
