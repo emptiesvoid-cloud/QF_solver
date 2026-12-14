@@ -195,6 +195,7 @@ jobs:
             ${{ runner.temp }}/l01-suite
           retention-days: 14
           if-no-files-found: warn
+          include-hidden-files: true
 
   mechanical:
     needs: [proposal, preflight, pilot]
@@ -261,6 +262,7 @@ jobs:
             ${{ runner.temp }}/l01-suite
           retention-days: 14
           if-no-files-found: warn
+          include-hidden-files: true
 
   independent-review:
     needs: [proposal, pilot, mechanical]

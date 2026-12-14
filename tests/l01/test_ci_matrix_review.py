@@ -36,6 +36,19 @@ def test_cross_platform_doublet_compares_subspaces_not_bases():
         review.features("tet4_modal_three", rotated)
 
 
+def test_review_rejects_missing_hidden_output(tmp_path):
+    primary = tmp_path / "primary"
+    primary.mkdir()
+    hidden = primary / ".state.npz.tmp.npz"
+    hidden.write_bytes(b"synthetic temporary checkpoint")
+    (tmp_path / "receipt.json").write_text("{}", encoding="utf-8")
+    expected = {"primary/.state.npz.tmp.npz": review.registration.sha(hidden)}
+    review.verify_output_hashes(tmp_path, expected)
+    hidden.unlink()
+    with pytest.raises(ValueError, match="output or log hash differs"):
+        review.verify_output_hashes(tmp_path, expected)
+
+
 def test_independent_restart_recalculates_and_rejects_bad_primary(tmp_path):
     spec = importlib.util.spec_from_file_location("l01_synthetic_restart", ROOT / "tests/l01/test_compare_restart.py")
     assert spec is not None and spec.loader is not None

@@ -105,6 +105,7 @@ jobs:
           tests/l01/test_restart_supervision_synthetic.py::test_interruption_preserves_exit_code_and_stops_descendant
           tests/l01/test_restart_supervision_synthetic.py::test_interruption_rejects_already_completed_process
           tests/l01/test_ci_matrix_review.py::test_cross_platform_doublet_compares_subspaces_not_bases
+          tests/l01/test_ci_matrix_review.py::test_review_rejects_missing_hidden_output
           tests/l01/test_ci_matrix_review.py::test_independent_restart_recalculates_and_rejects_bad_primary
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_same_repository_pull_request
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
