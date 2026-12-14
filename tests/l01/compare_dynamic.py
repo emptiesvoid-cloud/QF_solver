@@ -45,6 +45,45 @@ def compare_modal(data: dict) -> dict:
             "mass_kg": MASS, "stiffness_n_per_m": STIFFNESS, "normalized_errors": errors, "limit": LIMIT}
 
 
+def compare_modal_three(data: dict) -> dict:
+    if data["status"] != "PASS" or len(data["modes"]) != 3:
+        raise ValueError("Modal status or mode count differs from the contract")
+    stiffness = (STIFFNESS, MU / 6, MU / 6)
+    eigenvalues = (stiffness[1] / MASS, stiffness[2] / MASS, stiffness[0] / MASS)
+    vectors = []
+    frequency_errors = []
+    residuals = []
+    frequencies = []
+    for mode, expected in zip(data["modes"], eigenvalues):
+        rows = {entry["node"]: entry["dofs"] for entry in mode["shape"]}
+        vector = [float(rows[1][name]) for name in ("UX", "UY", "UZ")]
+        value = float(mode["eigenvalue"])
+        frequency = float(mode["frequency_hz"])
+        if not all(math.isfinite(x) for x in [*vector, value, frequency]):
+            raise ValueError("Non-finite modal data")
+        reference_hz = math.sqrt(expected) / (2 * math.pi)
+        frequency_errors.append(abs(frequency - reference_hz) / reference_hz)
+        frequency_errors.append(abs(value - expected) / expected)
+        denominator = math.hypot(*(k * v for k, v in zip(stiffness, vector)))
+        if denominator == 0:
+            raise ValueError("Zero eigenvector")
+        residuals.append(math.hypot(*((k - value * MASS) * v for k, v in zip(stiffness, vector))) / denominator)
+        vectors.append(vector)
+        frequencies.append(frequency)
+    gram_error = max(abs(MASS * sum(a * b for a, b in zip(left, right)) - float(i == j))
+                     for i, left in enumerate(vectors) for j, right in enumerate(vectors))
+    projector = [[MASS * sum(vectors[n][i] * vectors[n][j] for n in (0, 1))
+                  for j in range(3)] for i in range(3)]
+    subspace_error = max(abs(projector[i][j] - float(i == j and i != 0))
+                         for i in range(3) for j in range(3))
+    errors = {"frequency_and_eigenvalue": max(frequency_errors), "modal_residual": max(residuals),
+              "mass_gram": gram_error, "doublet_projector": subspace_error}
+    _accept(errors)
+    return {"frequencies_hz": frequencies,
+            "reference_frequencies_hz": [math.sqrt(value) / (2 * math.pi) for value in eigenvalues],
+            "normalized_errors": errors, "limit": LIMIT}
+
+
 def compare_transient(data: dict) -> dict:
     if data["status"] != "PASS":
         raise ValueError("Transient status differs from the contract")
@@ -74,7 +113,7 @@ def compare_transient(data: dict) -> dict:
 
 def main() -> None:
     data = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
-    functions = {"modal": compare_modal, "transient": compare_transient}
+    functions = {"modal": compare_modal, "modal_three": compare_modal_three, "transient": compare_transient}
     print(json.dumps(functions[sys.argv[1]](data), indent=2))
 
 

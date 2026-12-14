@@ -24,3 +24,21 @@ def test_modal_comparator_rejects_perturbed_frequency():
     mode["frequency_hz"] *= 1.01
     with pytest.raises(ValueError, match="dynamic error"):
         dynamic.compare_modal(data)
+
+
+def test_modal_doublet_accepts_rotated_basis_and_rejects_nonorthogonality():
+    mass = 130.0
+    c = 210e9 * 0.7 / (1.3 * 0.4)
+    mu = 210e9 / (2 * 1.3)
+    scale = 1 / math.sqrt(2 * mass)
+    vectors = [(0.0, scale, scale), (0.0, -scale, scale), (1 / math.sqrt(mass), 0.0, 0.0)]
+    values = [mu / (6 * mass), mu / (6 * mass), c / (6 * mass)]
+    modes = []
+    for vector, value in zip(vectors, values):
+        modes.append({"eigenvalue": value, "frequency_hz": math.sqrt(value) / (2 * math.pi),
+                      "shape": [{"node": 1, "dofs": dict(zip(("UX", "UY", "UZ"), vector))}]})
+    data = {"status": "PASS", "modes": modes}
+    dynamic.compare_modal_three(data)
+    modes[1]["shape"][0]["dofs"]["UY"] = scale
+    with pytest.raises(ValueError, match="dynamic error"):
+        dynamic.compare_modal_three(data)
