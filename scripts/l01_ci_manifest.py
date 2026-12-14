@@ -1,4 +1,4 @@
-"""Prepare and validate the run-bound L01 CI proposal; this does not authorize FEM."""
+"""Prepare and validate a run-bound manifest for the L01 automatic CI policy."""
 from __future__ import annotations
 
 import argparse
@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from ci_verify_pr_identity import authenticate_manifest, check
+from ci_verify_pr_identity import check
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "tests/l01/ci-registry.json"
@@ -58,12 +58,14 @@ def actual_cell():
 
 def registry(root):
     data = json.loads((root / REGISTRY).read_text(encoding="utf-8"))
-    if (data.get("schema") != "qf-l01-ci-registration-v1" or data.get("cases") != CASES
+    if (data.get("schema") != "qf-l01-ci-registration-v1" or data.get("scope") != "DEVELOPMENT_L01_ONLY"
+            or data.get("cases") != CASES
             or data.get("limits") != LIMITS or data.get("operating_systems") != ["ubuntu-latest", "windows-latest"]
             or data.get("python_versions") != ["3.10", "3.11", "3.12", "3.13"]
             or data.get("wheel_paths") != ["direct", "from-sdist"]):
         raise ValueError("L01 registered cases, matrix or budgets differ")
-    if data.get("thread_environment") != THREADS or data.get("criteria") != CRITERIA:
+    if (data.get("thread_environment") != THREADS or data.get("criteria") != CRITERIA
+            or data.get("qualification") != "development only; numerical pass does not promote qualification"):
         raise ValueError("L01 numerical thread settings or prospective criteria differ")
     return data
 
@@ -94,42 +96,66 @@ def identity(root, event, runtime):
     if Path(_git(root, "rev-parse", "--show-toplevel")).resolve() != root.resolve():
         raise ValueError("L01 CI checkout is not the Git root")
     data = registry(root)
-    if (runtime.get("event") != "pull_request" or runtime.get("repository") != "emptiesvoid-cloud/QF_solver"
+    if (runtime.get("event") not in {"pull_request", "push"} or runtime.get("repository") != "emptiesvoid-cloud/QF_solver"
             or event.get("repository", {}).get("full_name") != "emptiesvoid-cloud/QF_solver"):
-        raise ValueError("L01 CI is limited to the specified same-repository PR")
-    pr = event.get("pull_request", {})
-    if pr.get("base", {}).get("ref") != "0.3.0" or pr.get("head", {}).get("repo", {}).get("full_name") != "emptiesvoid-cloud/QF_solver":
-        raise ValueError("L01 CI requires a same-repository PR targeting 0.3.0")
-    number, base, head = event.get("number"), pr["base"]["sha"], pr["head"]["sha"]
+        raise ValueError("L01 CI event or repository is not authorized")
     merge = _git(root, "rev-parse", "HEAD")
     parents = _git(root, "show", "-s", "--format=%P", "HEAD").split()
-    if (type(number) is not int or runtime.get("ref") != f"refs/pull/{number}/merge"
-            or runtime.get("sha") != merge or parents != [base, head]):
-        raise ValueError("L01 CI PR merge identity differs from its event")
+    if runtime.get("sha") != merge:
+        raise ValueError("L01 CI checkout differs from the event commit")
+    run_id, attempt = int(runtime["run_id"]), int(runtime["run_attempt"])
+    if run_id <= 0 or attempt <= 0:
+        raise ValueError("L01 CI run and attempt must be positive")
+    tree = _git(root, "rev-parse", "HEAD^{tree}")
+    if runtime["event"] == "pull_request":
+        pr = event.get("pull_request", {})
+        if (event.get("action") not in {"opened", "reopened", "synchronize"}
+                or pr.get("base", {}).get("ref") != "0.3.0"
+                or pr.get("base", {}).get("repo", {}).get("full_name") != "emptiesvoid-cloud/QF_solver"
+                or pr.get("head", {}).get("repo", {}).get("full_name") != "emptiesvoid-cloud/QF_solver"):
+            raise ValueError("L01 CI requires an authorized same-repository PR targeting 0.3.0")
+        number, base, head = event.get("number"), pr["base"]["sha"], pr["head"]["sha"]
+        if (type(number) is not int or number <= 0 or runtime.get("ref") != f"refs/pull/{number}/merge"
+                or parents != [base, head]):
+            raise ValueError("L01 CI PR merge identity differs from its event")
+        event_identity = {"pr": number, "base_ref": "0.3.0", "base": base, "head": head}
+    else:
+        before = event.get("before")
+        if (event.get("ref") != "refs/heads/0.3.0" or runtime.get("ref") != event.get("ref")
+                or event.get("after") != merge or event.get("created") is not False
+                or event.get("deleted") is not False or event.get("forced") is not False
+                or not isinstance(before, str) or len(before) != 40
+                or any(c not in "0123456789abcdef" for c in before) or before == "0" * 40):
+            raise ValueError("L01 CI push identity is not an allowed 0.3.0 update")
+        try:
+            _git(root, "merge-base", "--is-ancestor", before, merge)
+        except subprocess.CalledProcessError as exc:
+            raise ValueError("L01 CI push previous commit is not an ancestor") from exc
+        event_identity = {"pr": None, "base_ref": "0.3.0", "before": before, "tree": tree}
     if _git(root, "status", "--porcelain=v1", "--untracked-files=all"):
         raise ValueError("L01 CI checkout must be clean")
-    return {"schema": "qf-l01-ci-manifest-v1", "event": "pull_request", "repository": "emptiesvoid-cloud/QF_solver",
-            "pr": number, "base_ref": "0.3.0", "ref": runtime["ref"], "sha": merge, "base": base, "head": head,
-            "parents": parents, "merge_tree": _git(root, "rev-parse", "HEAD^{tree}"),
-            "run_id": int(runtime["run_id"]), "run_attempt": int(runtime["run_attempt"]),
+    return {"schema": "qf-l01-ci-manifest-v1", "event": runtime["event"], "repository": "emptiesvoid-cloud/QF_solver",
+            **event_identity, "ref": runtime["ref"], "sha": merge,
+            "parents": parents, "merge_tree": tree,
+            "run_id": run_id, "run_attempt": attempt,
             "workflow_sha256": {name: _blob_sha(root, name) for name in (".github/workflows/quality.yml", ".github/workflows/docs-tests.yml")},
             "l01_workflow_sha256": _blob_sha(root, WORKFLOW), "source_files_sha256": _files(root),
             "registry": data,
             "command_template": ["{venv_python}", "-I", "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider",
                                  "-o", "pythonpath=", "--rootdir", "{checkout}", "--basetemp", "{case_temp}",
                                  "--junitxml={junit}", "{exact_nodeid}"],
-            "authorization": "unsigned proposal; separate authenticated manifest and protected-environment review required"}
+            "authorization": "automatic L01 development CI policy; no signature or human approval claimed"}
 
 
 def wheel_info(root, wheel):
     path = Path(wheel).resolve(strict=True)
-    if root.resolve() in path.parents or path.suffix != ".whl":
-        raise ValueError("L01 wheels must be files outside the checkout")
+    if root.resolve() in path.parents or path.name != WHEEL_NAME or not path.is_file():
+        raise ValueError("L01 wheels must have the registered name and be files outside the checkout")
     return {"name": path.name, "sha256": sha(path), "bytes": path.stat().st_size}
 
 
 def prepare(root, event, runtime, wheels):
-    """Produce an unsigned proposal covering separately built wheels in every cell."""
+    """Produce a run-bound manifest covering separately built wheels in every cell."""
     if set(wheels) != set(CELLS):
         raise ValueError("all eight separately built L01 wheel pairs are required")
     proposal = identity(root, event, runtime)
@@ -152,7 +178,7 @@ def verify(root, event, runtime, proposal, direct, from_sdist, cell):
     for record in wheel_records.values():
         if (not isinstance(record, dict) or set(record) != {"direct", "from-sdist"}
                 or not all(isinstance(item, dict) and set(item) == {"name", "sha256", "bytes"}
-                           and isinstance(item["name"], str) and item["name"].endswith(".whl")
+                           and item["name"] == WHEEL_NAME
                            and isinstance(item["sha256"], str) and len(item["sha256"]) == 64
                            and all(c in "0123456789abcdef" for c in item["sha256"])
                            and type(item["bytes"]) is int and item["bytes"] > 0 for item in record.values())):
@@ -171,7 +197,7 @@ def runtime():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("prepare", "authenticate"))
+    parser.add_argument("action", choices=("prepare", "verify"))
     parser.add_argument("--direct", type=Path)
     parser.add_argument("--from-sdist", type=Path)
     parser.add_argument("--artifacts", type=Path)
@@ -188,10 +214,10 @@ def main(argv=None):
         with args.manifest.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(proposal, stream, indent=2, sort_keys=True)
             stream.write("\n")
-        print(json.dumps({"state": "UNSIGNED_PROPOSAL", "sha256": sha(args.manifest)}))
+        print(json.dumps({"state": "PREPARED", "sha256": sha(args.manifest)}))
         return 0
     raw = args.manifest.read_bytes()
-    manifest = authenticate_manifest(raw, os.environ["QF_CI_L01_AUTH_SECRET"], os.environ["QF_CI_L01_MANIFEST_SIGNATURE"])
+    manifest = json.loads(raw)
     if args.direct is None or args.from_sdist is None or args.cell is None:
         raise ValueError("both wheels and the exact matrix cell are required")
     verify(ROOT, event, runtime(), manifest, args.direct, args.from_sdist, args.cell)
@@ -200,7 +226,7 @@ def main(argv=None):
     if output:
         with Path(output).open("a", encoding="utf-8") as stream:
             stream.write(f"manifest_sha256={digest}\n")
-    print(json.dumps({"state": "AUTHENTICATED", "sha256": digest}))
+    print(json.dumps({"state": "VERIFIED_AUTOMATIC_L01", "sha256": digest}))
     return 0
 
 

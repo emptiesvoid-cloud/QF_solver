@@ -1,8 +1,8 @@
 """CI-only registered L01 adapter; one exact node per supervised invocation.
 
 This separate CI entry does not replace the local development controller or
-authorize qualification. Its protected workflow must authenticate the exact
-run-bound proposal before supplying the approved digest.
+authorize qualification. Its automatic L01 workflow validates the run-bound
+manifest and supplies its digest before each supervised case.
 """
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from ci_verify_pr_identity import authenticate_manifest
 import l01_ci_manifest as registration
 import l01_ci_preflight as preflight
 
@@ -143,7 +142,7 @@ def main(argv=None):
     parser.add_argument("--seconds", type=int, required=True)
     args = parser.parse_args(argv)
     if os.environ.get("GITHUB_ACTIONS") != "true" or len(args.reason.strip()) < 8:
-        raise ValueError("registered L01 CI requires the protected GitHub route and a diagnostic reason")
+        raise ValueError("registered L01 CI requires the GitHub route and a diagnostic reason")
     if registration.actual_cell() != args.cell:
         raise ValueError("case runtime differs from its registered matrix cell")
     guards = native_guards(os.environ)
@@ -151,11 +150,11 @@ def main(argv=None):
         raise ValueError(f"native execution guard is active: {guards}")
     if not 0 < args.seconds <= registration.LIMITS["case_seconds"]:
         raise ValueError("case deadline differs from the registered envelope")
-    approved = os.environ.get("L01_AUTHORIZED_MANIFEST_SHA256", "")
+    approved = os.environ.get("L01_VALIDATED_MANIFEST_SHA256", "")
     if not approved or approved != registration.sha(args.manifest):
-        raise ValueError("authenticated L01 manifest digest is absent or differs")
+        raise ValueError("verified L01 manifest digest is absent or differs")
     raw = args.manifest.read_bytes()
-    proposal = authenticate_manifest(raw, os.environ["QF_CI_L01_AUTH_SECRET"], os.environ["QF_CI_L01_MANIFEST_SIGNATURE"])
+    proposal = json.loads(raw)
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     registration.verify(ROOT, event, registration.runtime(), proposal, args.direct, args.from_sdist, args.cell)
     before = working_hashes(proposal)
