@@ -35,7 +35,35 @@ def sampled_job_rss(job):
 
 
 def sampled_size(directories):
-    return sum(p.stat().st_size for directory in directories for p in Path(directory).rglob("*") if p.is_file())
+    """Sample existing files while tolerating entries removed during the scan.
+
+    A missing monitored root is still an error. Directory symlinks are not
+    traversed, matching pathlib.rglob's default behaviour.
+    """
+    total = 0
+    for directory in directories:
+        root = Path(directory)
+        root.stat()
+        pending = [root]
+        while pending:
+            current = pending.pop()
+            try:
+                with os.scandir(current) as entries:
+                    for entry in entries:
+                        try:
+                            if entry.is_dir(follow_symlinks=False):
+                                pending.append(Path(entry.path))
+                            elif entry.is_file():
+                                total += entry.stat().st_size
+                        except FileNotFoundError:
+                            # A child was removed between enumeration and stat.
+                            continue
+            except FileNotFoundError:
+                # The root must remain present even if an ephemeral child was
+                # removed while scandir was opening or iterating it.
+                root.stat()
+        root.stat()
+    return total
 
 
 def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, processes,

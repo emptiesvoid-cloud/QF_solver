@@ -1,0 +1,1317 @@
+{
+  "schema": "l02-a3-bis-aggregate-v1",
+  "fem_solve_calls": 0,
+  "cases": [
+    {
+      "case": "TET4-1",
+      "origin": "A3-bis",
+      "total_dofs": 81,
+      "free_dofs": 3,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "507e14e2e0d9f7c4829ebbc0a3266977b9d4c3462f49fad365a77190acd359ea",
+      "errors": {
+        "e_u": 0.6606357695857915,
+        "e_E": 0.791694126768507,
+        "e_s": 0.6267795903597593,
+        "e_sigma": 0.788912729469559
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 1.233025348281044e-17,
+      "force_numerator_N": 1.1383332747656394e-13,
+      "force_scale_N": 1077.356537852817,
+      "force_relative": 1.0565984748506282e-16,
+      "moment_numerator_Nm": 5.684612930161882e-14,
+      "moment_scale_Nm": 1077.356537852817,
+      "reference_length_m": 1.0,
+      "moment_relative": 5.2764453831517803e-17,
+      "work_relative": 0.0,
+      "load_quadrature": 6.764003353493332e-14,
+      "post_quadrature": 1.7981748658473895e-14,
+      "internal_energy_J": 0.004870061991968582,
+      "work_J": 0.009740123983937164,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.0016548999992664903,
+        "assembly_seconds": 0.009470300003158627,
+        "total_seconds": 0.17205169999942882,
+        "resource_estimate": {
+          "nnz": 9,
+          "sparse_memory_bytes": 124,
+          "direct_memory_estimate_bytes": 1240,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 72
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.53125,
+        "cpu_user_seconds": 1.734375,
+        "elapsed_seconds": 2.7689901999983704,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 177819648,
+        "peak_sampled_archive_bytes": 153053,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 142962688,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.09878869999738527,
+      "native_seconds": 0.2594504999979108,
+      "receipt_sha256": "051d59ba0cd0f99fab967b4a3038cda7f91e63a296fa3534d312e72e35dad194",
+      "metrics_sha256": "d3cd1084801b19bffcbf75acc7d3e6aeb7ab024e7de761ee6277be80804faac7",
+      "native_sha256": "b033d968b6ea6e51b5626c427cb5b5cfd05d6b8be2a5e63f101a92aa5dd7e54c",
+      "primary_sha256": "51e27d09209c45d651475b0aa13c367645a05c710a69d333e81bb86adfb6001a"
+    },
+    {
+      "case": "TET10-1",
+      "origin": "A3-bis",
+      "total_dofs": 375,
+      "free_dofs": 81,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "b9276d47d6850ce19edc421035f6826614b93b51ca0500d06bd082d8838a1d69",
+      "errors": {
+        "e_u": 0.12400383787951431,
+        "e_E": 0.29372155568109604,
+        "e_s": 0.08627235227174657,
+        "e_sigma": 0.2884215001670625
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 9.665936887017272e-16,
+      "force_numerator_N": 2.291002527508386e-13,
+      "force_scale_N": 1077.3565378528174,
+      "force_relative": 2.126503573342932e-16,
+      "moment_numerator_Nm": 1.2739290367294428e-13,
+      "moment_scale_Nm": 1077.3565378528174,
+      "reference_length_m": 1.0,
+      "moment_relative": 1.1824581667907233e-16,
+      "work_relative": 2.9098753205504115e-16,
+      "load_quadrature": 1.1629965830455109e-12,
+      "post_quadrature": 1.4311137655564893e-11,
+      "internal_energy_J": 0.01192300896004492,
+      "work_J": 0.023846017920089835,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.007324600002903026,
+        "assembly_seconds": 0.08611680000103661,
+        "total_seconds": 0.6352783999973326,
+        "resource_estimate": {
+          "nnz": 2431,
+          "sparse_memory_bytes": 29500,
+          "direct_memory_estimate_bytes": 295000,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 52488
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.65625,
+        "cpu_user_seconds": 2.515625,
+        "elapsed_seconds": 3.4824583000008715,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 195403776,
+        "peak_sampled_archive_bytes": 310757,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 160727040,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.16792989999885322,
+      "native_seconds": 0.8357983999994758,
+      "receipt_sha256": "0e0bc73a2692f1b50bf079cf985e86529b53b595373d5f7d309a86847ad4967e",
+      "metrics_sha256": "51d5d36a924dd9df3270c18e010b584a06fbb8142e0ea7e20e33af477a4bda96",
+      "native_sha256": "4dacb204d6f367196caae1dc52d0c77eb848afd3266cbf8eb0ae771367eaa388",
+      "primary_sha256": "27cbbc595d04aa31335fc2f013814cc5c61e92c777d92ebed978605e500fe855"
+    },
+    {
+      "case": "HEX8-1",
+      "origin": "A3-bis",
+      "total_dofs": 81,
+      "free_dofs": 3,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "fdaedb4bfefd48508d35fe347afa44cfc1557376a043ff131e93c6dc6490544e",
+      "errors": {
+        "e_u": 0.27007818246384596,
+        "e_E": 0.4612069266196605,
+        "e_s": 0.21271182916197268,
+        "e_sigma": 0.4612069266196604
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 3.869486549361187e-18,
+      "force_numerator_N": 4.915166856007381e-15,
+      "force_scale_N": 1077.3565378528208,
+      "force_relative": 4.5622472072275564e-18,
+      "moment_numerator_Nm": 5.687221218162934e-14,
+      "moment_scale_Nm": 1077.3565378528208,
+      "reference_length_m": 1.0,
+      "moment_relative": 5.2788663904129693e-17,
+      "work_relative": 0.0,
+      "load_quadrature": 1.2230986151451783e-14,
+      "post_quadrature": 1.3048440100853068e-15,
+      "internal_energy_J": 0.010273131100254124,
+      "work_J": 0.020546262200508248,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.0017353000002913177,
+        "assembly_seconds": 0.025913100002071587,
+        "total_seconds": 0.1281829999970796,
+        "resource_estimate": {
+          "nnz": 9,
+          "sparse_memory_bytes": 124,
+          "direct_memory_estimate_bytes": 1240,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 72
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.53125,
+        "cpu_user_seconds": 1.796875,
+        "elapsed_seconds": 2.770175300000119,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 179232768,
+        "peak_sampled_archive_bytes": 152580,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 143556608,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.16064380000170786,
+      "native_seconds": 0.13297140000213403,
+      "receipt_sha256": "fac13c554ba018532e6fe875b2adce6e593bb14acec501ef00fad09454871349",
+      "metrics_sha256": "7a0358e9d7a199dc41bd2eca5dba33804401a47f38608f130316b987c7c9697b",
+      "native_sha256": "7e08ba295e96bbdbcc34eec0d3158c5cab441fc6f2993031f09c42957c7b8b77",
+      "primary_sha256": "6ed61eb557b1396096dfe045f5a862cf99bfb14e61c1acc9c520c71b9c9e076a"
+    },
+    {
+      "case": "HEX20-1",
+      "origin": "A3-bis",
+      "total_dofs": 243,
+      "free_dofs": 21,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "6f9372f05bfb36a97dfa8b376cfd7d456b647cca16699baf132525d753fc85c3",
+      "errors": {
+        "e_u": 0.04140323812545942,
+        "e_E": 0.12415693451080691,
+        "e_s": 0.015414944387143642,
+        "e_sigma": 0.12313204721059984
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 7.007500864195756e-17,
+      "force_numerator_N": 1.9044881137238203e-14,
+      "force_scale_N": 1077.3565378528206,
+      "force_relative": 1.7677417334093308e-17,
+      "moment_numerator_Nm": 1.271266236139428e-13,
+      "moment_scale_Nm": 1077.3565378528206,
+      "reference_length_m": 1.0,
+      "moment_relative": 1.1799865610627572e-16,
+      "work_relative": 1.3502304938876152e-16,
+      "load_quadrature": 9.075137383634158e-15,
+      "post_quadrature": 4.31009723170483e-14,
+      "internal_energy_J": 0.01284760997348053,
+      "work_J": 0.025695219946961063,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.6754829000019527,
+        "assembly_seconds": 0.2695887000008952,
+        "total_seconds": 4.089850000000297,
+        "resource_estimate": {
+          "nnz": 387,
+          "sparse_memory_bytes": 4732,
+          "direct_memory_estimate_bytes": 47320,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 3528
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.453125,
+        "cpu_user_seconds": 6.46875,
+        "elapsed_seconds": 7.1751089000026695,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 192331776,
+        "peak_sampled_archive_bytes": 241015,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 156315648,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.3012882000002719,
+      "native_seconds": 4.174126400001114,
+      "receipt_sha256": "90e7979ae865ee831b42fc0e651f629ffdb3a397741b9e281aec5c1ebd02100f",
+      "metrics_sha256": "00ed6fa143a0ba77d877d08eb5956faff6343074e5ac7281e6ea31b87e020de0",
+      "native_sha256": "08a5b23e95c22cfc92e93a073c06d79655b8823960b131e48b5bdb5d4b73b5a6",
+      "primary_sha256": "45afd982df0a6d0ea9f2a94913dbc2331f197de38f235aac77f6a6e4d26f196f"
+    },
+    {
+      "case": "TET4-2",
+      "origin": "A3-bis",
+      "total_dofs": 375,
+      "free_dofs": 81,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "23009054229061fbe94fb22abfbbee787e208e75916c8cc232d9d5118e51e00b",
+      "errors": {
+        "e_u": 0.2509345791725449,
+        "e_E": 0.4701449710162079,
+        "e_s": 0.22103629377185036,
+        "e_sigma": 0.4657719191416855
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 7.221486700694356e-16,
+      "force_numerator_N": 4.5484223578255e-13,
+      "force_scale_N": 1077.356537852817,
+      "force_relative": 4.221835760045188e-16,
+      "moment_numerator_Nm": 2.8422807163904733e-13,
+      "moment_scale_Nm": 1077.356537852817,
+      "reference_length_m": 1.0,
+      "moment_relative": 2.638198791697286e-16,
+      "work_relative": 0.0,
+      "load_quadrature": 1.2824017144567831e-14,
+      "post_quadrature": 7.150858471702535e-16,
+      "internal_energy_J": 0.010164507194238023,
+      "work_J": 0.020329014388476046,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.007204699999419972,
+        "assembly_seconds": 0.06020089999947231,
+        "total_seconds": 0.7229001999985485,
+        "resource_estimate": {
+          "nnz": 1743,
+          "sparse_memory_bytes": 21244,
+          "direct_memory_estimate_bytes": 212440,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 52488
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.578125,
+        "cpu_user_seconds": 3.109375,
+        "elapsed_seconds": 4.155307699998957,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 196308992,
+        "peak_sampled_archive_bytes": 312143,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 161931264,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.713701000000583,
+      "native_seconds": 0.8975926999992225,
+      "receipt_sha256": "33e9cfc69dd20d97ed0d9f54f18b6bf9fe15df3f3043c99d2782d6769ef1bb7b",
+      "metrics_sha256": "cd23ea9bfd89475f62e1058156f17c9093ee670e271d78ac8a27572936aaa4f1",
+      "native_sha256": "c52ca74303141d76b979f4588924a6fae9b5ab4cc80c1152df5cd769ef9ec296",
+      "primary_sha256": "1cc4e157d44f8f5595a6c3008c9236ea2f21ad758e10a1a853851e87590e4e31"
+    },
+    {
+      "case": "TET10-2",
+      "origin": "A3",
+      "total_dofs": 2187,
+      "free_dofs": 1029,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "d5d7243f5dc6bc2c60adf41a97dfd06f95e3b02c87e5208228e2023773c37713",
+      "errors": {
+        "e_u": 0.016770629502210033,
+        "e_E": 0.08692198147626048,
+        "e_s": 0.007555430863784414,
+        "e_sigma": 0.08571261689061224
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 4.384771629467617e-15,
+      "force_numerator_N": 9.103339755500417e-13,
+      "force_scale_N": 1077.3565378528147,
+      "force_relative": 8.449700201980942e-16,
+      "moment_numerator_Nm": 6.85294930888732e-13,
+      "moment_scale_Nm": 1077.3565378528147,
+      "reference_length_m": 1.0,
+      "moment_relative": 6.360892673975262e-16,
+      "work_relative": 8.037225295544222e-16,
+      "load_quadrature": 1.519631037992954e-14,
+      "post_quadrature": 1.0561578993122272e-13,
+      "internal_energy_J": 0.012950166846300976,
+      "work_J": 0.025900333692601973,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.08198930000071414,
+        "assembly_seconds": 0.6793151000001671,
+        "total_seconds": 4.243215800001053,
+        "resource_estimate": {
+          "nnz": 56879,
+          "sparse_memory_bytes": 686668,
+          "direct_memory_estimate_bytes": 6866680,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 8470728
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.78125,
+        "cpu_user_seconds": 7.78125,
+        "elapsed_seconds": 9.587453399999504,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 308584448,
+        "peak_sampled_archive_bytes": 1245660,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 272740352,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.9290400999998383,
+      "native_seconds": 5.388121400001182,
+      "receipt_sha256": "85c5bd4fc23c68a70a4bcb92f985550f47d641ade7e92709e06c075ff061fefa",
+      "metrics_sha256": "cca42e444737d01ccc1a8c30b7598fa98e4e68a07e18dac01c6c2176151a00b0",
+      "native_sha256": "bc767e04c899ba3dcabe16339feb5b46ac4cb70a09b2afb2baaaece3a84071df",
+      "primary_sha256": "ccdb1c066af5095d763669b6f29a7f18e9ca5e0c95d9480cb132997cd1199f99"
+    },
+    {
+      "case": "HEX8-2",
+      "origin": "A3-bis",
+      "total_dofs": 375,
+      "free_dofs": 81,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "5a059c03ffc4919acaf608b35c6d5f5e2dc9e25e7a2a868d88d6bdfbb6ee6a5b",
+      "errors": {
+        "e_u": 0.06763337659154471,
+        "e_E": 0.2266789456702916,
+        "e_s": 0.05138334441021556,
+        "e_sigma": 0.22635363262891936
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 3.547105114501545e-16,
+      "force_numerator_N": 1.1389556023227447e-13,
+      "force_scale_N": 1077.3565378528192,
+      "force_relative": 1.0571761179383502e-16,
+      "moment_numerator_Nm": 2.542492008060595e-13,
+      "moment_scale_Nm": 1077.3565378528192,
+      "reference_length_m": 1.0,
+      "moment_relative": 2.3599355633259563e-16,
+      "work_relative": 0.0,
+      "load_quadrature": 1.1486237082325189e-14,
+      "post_quadrature": 5.131584395196601e-15,
+      "internal_energy_J": 0.01237826710438841,
+      "work_J": 0.02475653420877682,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.007390099999611266,
+        "assembly_seconds": 0.18585410000014235,
+        "total_seconds": 0.7693247999995947,
+        "resource_estimate": {
+          "nnz": 3041,
+          "sparse_memory_bytes": 36820,
+          "direct_memory_estimate_bytes": 368200,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 52488
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.59375,
+        "cpu_user_seconds": 2.578125,
+        "elapsed_seconds": 3.54395829999703,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 192753664,
+        "peak_sampled_archive_bytes": 311047,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 158183424,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.23654890000034356,
+      "native_seconds": 0.7977496000021347,
+      "receipt_sha256": "ec3a24542c1398651bd6162b4b76e5117e30a0fc153e714831786db0f16ac82e",
+      "metrics_sha256": "e98ce6d85850015c48422bb2dfa053d4c499951628ece5b7c88419b105f09890",
+      "native_sha256": "b14cd15b3d3f52026358c6ed405cd8c1b5c9a23c11739837f969b1983ab37bfc",
+      "primary_sha256": "fd5a80828d6243bca714cf06b9e4e5714a3998514799562882d3c9c017c1498a"
+    },
+    {
+      "case": "HEX20-2",
+      "origin": "A3",
+      "total_dofs": 1275,
+      "free_dofs": 405,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "deaa2857c29d3efd52a5f16ab7f26971401bb66c6bc003dd0e93571ca34b0cf2",
+      "errors": {
+        "e_u": 0.004935185609554158,
+        "e_E": 0.02439526821037945,
+        "e_s": 0.0005951291110778431,
+        "e_sigma": 0.024211171805179343
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 2.1447249941420107e-16,
+      "force_numerator_N": 3.4106943367741634e-13,
+      "force_scale_N": 1077.3565378528183,
+      "force_relative": 3.1657990803784505e-16,
+      "moment_numerator_Nm": 1.27118295156814e-13,
+      "moment_scale_Nm": 1077.3565378528183,
+      "reference_length_m": 1.0,
+      "moment_relative": 1.179909256504462e-16,
+      "work_relative": 2.6604168233281895e-16,
+      "load_quadrature": 1.1396579580293072e-14,
+      "post_quadrature": 8.935895685576371e-13,
+      "internal_energy_J": 0.013040990124296856,
+      "work_J": 0.02608198024859372,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 5.499812200001543,
+        "assembly_seconds": 2.1342421999997896,
+        "total_seconds": 32.55954030000066,
+        "resource_estimate": {
+          "nnz": 37547,
+          "sparse_memory_bytes": 452188,
+          "direct_memory_estimate_bytes": 4521880,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 1312200
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 101,
+          "total": 101
+        },
+        "cpu_kernel_seconds": 0.546875,
+        "cpu_user_seconds": 35.421875,
+        "elapsed_seconds": 36.44642180000119,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 262500352,
+        "peak_sampled_archive_bytes": 787510,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 227008512,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 0.4763890000012907,
+      "native_seconds": 33.21047159999944,
+      "receipt_sha256": "d22c075f08787efa8aafcbfa913754481ab1229269ff33c8919a6a90ef2c6708",
+      "metrics_sha256": "a628c9af7143ab6d19e6c0c09eafcb25327bc2e117cb785fd42376db105047d1",
+      "native_sha256": "e343148c006d2b5824f87dfe822a7581c574f2edd77a21907826cd807862178c",
+      "primary_sha256": "e45403b259385b95f8d11730be327c904d8d1b6a680caae4ec658cf815c178d5"
+    },
+    {
+      "case": "TET4-3",
+      "origin": "A3",
+      "total_dofs": 2187,
+      "free_dofs": 1029,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "f00aab7671a33d6cbada594651f9c03021d6de78020ec63a05a95012de035f48",
+      "errors": {
+        "e_u": 0.07441612778113794,
+        "e_E": 0.24806464606439096,
+        "e_s": 0.061536068627070124,
+        "e_sigma": 0.24687763075856414
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 4.344221966757766e-15,
+      "force_numerator_N": 1.2712761043492274e-12,
+      "force_scale_N": 1077.3565378528174,
+      "force_relative": 1.1799957207136774e-15,
+      "moment_numerator_Nm": 7.279521907544946e-13,
+      "moment_scale_Nm": 1077.3565378528174,
+      "reference_length_m": 1.0,
+      "moment_relative": 6.756836434160512e-16,
+      "work_relative": 4.249764071282875e-16,
+      "load_quadrature": 1.2873992886287179e-14,
+      "post_quadrature": 6.540161817382924e-15,
+      "internal_energy_J": 0.012245786685187532,
+      "work_J": 0.024491573370375073,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.0797813999997743,
+        "assembly_seconds": 0.508134700001392,
+        "total_seconds": 5.071490000000267,
+        "resource_estimate": {
+          "nnz": 30627,
+          "sparse_memory_bytes": 371644,
+          "direct_memory_estimate_bytes": 3716440,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 8470728
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 101,
+          "total": 101
+        },
+        "cpu_kernel_seconds": 0.828125,
+        "cpu_user_seconds": 13.90625,
+        "elapsed_seconds": 15.10227599999962,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 353476608,
+        "peak_sampled_archive_bytes": 1252511,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 318423040,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 5.578166299999793,
+      "native_seconds": 6.116969799999424,
+      "receipt_sha256": "439586f12179b8bea2d383e399b4a4d3261a94e2b961f899a1f82f304c30cd9d",
+      "metrics_sha256": "be7a83d3f31fd13ea63b4caf5517bdf3d48fed4f2f5ea121c8a874a140c87c0e",
+      "native_sha256": "b02cd6de6e670535286676fccc554f076f10aa393aaa39e95ca1fbe860d6d3ea",
+      "primary_sha256": "2642b4e4c30ca68c1dea643ef881efae477aa5d5202a65c9db54fc7a672dacc3",
+      "level3_precision": {
+        "e_u": {
+          "value": 0.07441612778113794,
+          "limit": 0.1,
+          "passes": true
+        },
+        "e_E": {
+          "value": 0.24806464606439096,
+          "limit": 0.35,
+          "passes": true
+        },
+        "e_s": {
+          "value": 0.061536068627070124,
+          "limit": 0.05,
+          "passes": false
+        },
+        "e_sigma": {
+          "value": 0.24687763075856414,
+          "limit": 0.35,
+          "passes": true
+        }
+      }
+    },
+    {
+      "case": "TET10-3",
+      "origin": "A3",
+      "total_dofs": 14739,
+      "free_dofs": 10125,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "3f1bd5e697d8d948ab8e2f98c5c7db19c9c3d125ea4933090af9943ea5f494d6",
+      "errors": {
+        "e_u": 0.0020523014993292267,
+        "e_E": 0.023280502204358067,
+        "e_s": 0.0005419817829142724,
+        "e_sigma": 0.023142967453322203
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 2.09847817037784e-14,
+      "force_numerator_N": 1.1425297097104422e-12,
+      "force_scale_N": 1077.3565378528162,
+      "force_relative": 1.0604935966579057e-15,
+      "moment_numerator_Nm": 1.607887911316682e-13,
+      "moment_scale_Nm": 1077.3565378528162,
+      "reference_length_m": 1.0,
+      "moment_relative": 1.4924380693147513e-16,
+      "work_relative": 5.320550705215345e-16,
+      "load_quadrature": 1.2768827624018604e-14,
+      "post_quadrature": 7.359619674163648e-13,
+      "internal_energy_J": 0.01304168363080449,
+      "work_J": 0.026083367261608995,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 1.567701500000112,
+        "assembly_seconds": 5.099758700000166,
+        "total_seconds": 33.911882200000036,
+        "resource_estimate": {
+          "nnz": 711773,
+          "sparse_memory_bytes": 8581780,
+          "direct_memory_estimate_bytes": 85817800,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 820125000
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 101,
+          "total": 101
+        },
+        "cpu_kernel_seconds": 0.90625,
+        "cpu_user_seconds": 51.75,
+        "elapsed_seconds": 53.00906390000091,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 1267347456,
+        "peak_sampled_archive_bytes": 7520727,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 1225297920,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 7.1167602999994415,
+      "native_seconds": 41.961501199999475,
+      "receipt_sha256": "70f8b7b9ddf1a5ac17630a8e13f4bc9fcae9b3592c908cf5029eb53916c683ab",
+      "metrics_sha256": "4a026e01f8a995aff6f4232615f9921deba7ff1fc0457fffb9a03038c8f37700",
+      "native_sha256": "d1a06118673a222a22a3df579e8db42130d7d9ffbeba4d59a7fa5475a668e0ba",
+      "primary_sha256": "6dbb418eaa1a86207645cea2a1fda81cf4a6bf3662c8dbf93f73d7217571b048",
+      "level3_precision": {
+        "e_u": {
+          "value": 0.0020523014993292267,
+          "limit": 0.03,
+          "passes": true
+        },
+        "e_E": {
+          "value": 0.023280502204358067,
+          "limit": 0.15,
+          "passes": true
+        },
+        "e_s": {
+          "value": 0.0005419817829142724,
+          "limit": 0.05,
+          "passes": true
+        },
+        "e_sigma": {
+          "value": 0.023142967453322203,
+          "limit": 0.15,
+          "passes": true
+        }
+      }
+    },
+    {
+      "case": "HEX8-3",
+      "origin": "A3",
+      "total_dofs": 2187,
+      "free_dofs": 1029,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "f08a47a7bc05c6465e9d4cbcbf537e478f11411ada0a477345d2787fe387d883",
+      "errors": {
+        "e_u": 0.01711621379121981,
+        "e_E": 0.1133171633271068,
+        "e_s": 0.012840779504522455,
+        "e_sigma": 0.11325437551346235
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 2.5467419889051006e-15,
+      "force_numerator_N": 1.1456753714887506e-13,
+      "force_scale_N": 1077.3565378528178,
+      "force_relative": 1.0634133930927758e-16,
+      "moment_numerator_Nm": 2.3437326878226737e-13,
+      "moment_scale_Nm": 1077.3565378528178,
+      "reference_length_m": 1.0,
+      "moment_relative": 2.1754475936942434e-16,
+      "work_relative": 5.386838266059044e-16,
+      "load_quadrature": 1.1607626889036762e-14,
+      "post_quadrature": 1.0402305218555477e-14,
+      "internal_energy_J": 0.012881199622471029,
+      "work_J": 0.025762399244942072,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 0.08745570000064617,
+        "assembly_seconds": 1.4818412000004173,
+        "total_seconds": 5.8361483000007865,
+        "resource_estimate": {
+          "nnz": 61183,
+          "sparse_memory_bytes": 738316,
+          "direct_memory_estimate_bytes": 7383160,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 8470728
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.515625,
+        "cpu_user_seconds": 9.171875,
+        "elapsed_seconds": 10.10436269999991,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 303742976,
+        "peak_sampled_archive_bytes": 1243912,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 266776576,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 1.2299237000006542,
+      "native_seconds": 6.1438374999997905,
+      "receipt_sha256": "917631ea980191bd5ae22e1f42e0b1dbaf7025fb86518abb07e7f1c9a5ff4a89",
+      "metrics_sha256": "5178087679fcc02e40bfe00a083389d1621a94a4d5a95b13c3da4c9cf9978d7a",
+      "native_sha256": "e4cb006f861cffd24e233bc00cabd19cbdd272d1fecf0f2fa603fef189390d5b",
+      "primary_sha256": "8d5fff0f1682c916905a8af46b447359afc41d0269f0ee66e18120c227466d6d",
+      "level3_precision": {
+        "e_u": {
+          "value": 0.01711621379121981,
+          "limit": 0.1,
+          "passes": true
+        },
+        "e_E": {
+          "value": 0.1133171633271068,
+          "limit": 0.35,
+          "passes": true
+        },
+        "e_s": {
+          "value": 0.012840779504522455,
+          "limit": 0.05,
+          "passes": true
+        },
+        "e_sigma": {
+          "value": 0.11325437551346235,
+          "limit": 0.35,
+          "passes": true
+        }
+      }
+    },
+    {
+      "case": "HEX20-3",
+      "origin": "A3",
+      "total_dofs": 8019,
+      "free_dofs": 4557,
+      "state": "RETURNED_NATIVE",
+      "api_status": "PASS",
+      "attempts": 1,
+      "mesh_sha256": "85f5616f84a16be1e2b5ad8719c2ba9263a0520edb6461bd497ab3c5c6869621",
+      "errors": {
+        "e_u": 0.0006090856994693185,
+        "e_E": 0.005817087207208096,
+        "e_s": 3.3838503596493476e-05,
+        "e_sigma": 0.005794864415915206
+      },
+      "mechanical_gates": {
+        "free_residual": true,
+        "force": true,
+        "moment": true,
+        "work": true,
+        "loads": true,
+        "post": true,
+        "supports": true
+      },
+      "free_relative": 7.069596561730756e-16,
+      "force_numerator_N": 3.751678402307828e-12,
+      "force_scale_N": 1077.3565378528187,
+      "force_relative": 3.4822997498905576e-15,
+      "moment_numerator_Nm": 6.355291977109775e-13,
+      "moment_scale_Nm": 1077.3565378528187,
+      "reference_length_m": 1.0,
+      "moment_relative": 5.898968218799627e-16,
+      "work_relative": 0.0,
+      "load_quadrature": 1.1217342273188709e-14,
+      "post_quadrature": 1.1786093554979807e-11,
+      "internal_energy_J": 0.013048314268377218,
+      "work_J": 0.026096628536754436,
+      "fixed_max_abs": 0.0,
+      "execution": {
+        "requested_method": "direct",
+        "used_method": "direct",
+        "backend": "auto",
+        "preconditioner": "none",
+        "rtol": null,
+        "atol": null,
+        "maxiter": null,
+        "residual_failure_tolerance": 1e-07,
+        "fallback_used": false,
+        "backend_used": "scipy",
+        "linear_solve_seconds": 45.63203909999902,
+        "assembly_seconds": 16.883219900000768,
+        "total_seconds": 264.4005529999995,
+        "resource_estimate": {
+          "nnz": 610757,
+          "sparse_memory_bytes": 7347316,
+          "direct_memory_estimate_bytes": 73473160,
+          "direct_memory_budget_bytes": null,
+          "direct_budget_exceeded": false,
+          "dense_memory_estimate_bytes": 166129992
+        }
+      },
+      "execution_compatible_with_A3": true,
+      "method": "direct",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 268435456,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 112,
+          "total": 112
+        },
+        "cpu_kernel_seconds": 1.03125,
+        "cpu_user_seconds": 273.25,
+        "elapsed_seconds": 274.85861470000054,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 837320704,
+        "peak_sampled_archive_bytes": 4210082,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 797794304,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "post_seconds": 1.8951664000014716,
+      "native_seconds": 269.8170586000015,
+      "receipt_sha256": "e38e1b7127627e88897f688c346ccee48fe587f9904e64a085c8617dec5c2ddf",
+      "metrics_sha256": "b53dcdd832ca3aae76dbebb96145a19e00acb8234f6391eed5b8bfc02a023010",
+      "native_sha256": "ef441671c4fe20ccde8ab634daee15882f6bde7792e17f3999606ab73ac07dc6",
+      "primary_sha256": "a69e818793f4f7d2ff77e339ebadc923c2b7769e76d0ee206b432cfffdad2c3b",
+      "level3_precision": {
+        "e_u": {
+          "value": 0.0006090856994693185,
+          "limit": 0.03,
+          "passes": true
+        },
+        "e_E": {
+          "value": 0.005817087207208096,
+          "limit": 0.15,
+          "passes": true
+        },
+        "e_s": {
+          "value": 3.3838503596493476e-05,
+          "limit": 0.05,
+          "passes": true
+        },
+        "e_sigma": {
+          "value": 0.005794864415915206,
+          "limit": 0.15,
+          "passes": true
+        }
+      }
+    }
+  ],
+  "orders": {
+    "TET4": {
+      "1->2": {
+        "e_u": {
+          "value": 1.3965437952355326,
+          "minimum": 1.2,
+          "passes": true
+        },
+        "e_E": {
+          "value": 0.7518374627281291,
+          "minimum": 0.7,
+          "passes": true
+        }
+      },
+      "2->3": {
+        "e_u": {
+          "value": 1.753624062685947,
+          "minimum": 1.2,
+          "passes": true
+        },
+        "e_E": {
+          "value": 0.9223895476089607,
+          "minimum": 0.7,
+          "passes": true
+        }
+      }
+    },
+    "TET10": {
+      "1->2": {
+        "e_u": {
+          "value": 2.8863760242374252,
+          "minimum": 2.1,
+          "passes": true
+        },
+        "e_E": {
+          "value": 1.7566561785368242,
+          "minimum": 1.4,
+          "passes": true
+        }
+      },
+      "2->3": {
+        "e_u": {
+          "value": 3.0306222479635943,
+          "minimum": 2.1,
+          "passes": true
+        },
+        "e_E": {
+          "value": 1.9005988823802173,
+          "minimum": 1.4,
+          "passes": true
+        }
+      }
+    },
+    "HEX8": {
+      "1->2": {
+        "e_u": {
+          "value": 1.9975698132142077,
+          "minimum": 1.2,
+          "passes": true
+        },
+        "e_E": {
+          "value": 1.0247637829073255,
+          "minimum": 0.7,
+          "passes": true
+        }
+      },
+      "2->3": {
+        "e_u": {
+          "value": 1.9823717777407242,
+          "minimum": 1.2,
+          "passes": true
+        },
+        "e_E": {
+          "value": 1.0002840050682957,
+          "minimum": 0.7,
+          "passes": true
+        }
+      }
+    },
+    "HEX20": {
+      "1->2": {
+        "e_u": {
+          "value": 3.0685673547933723,
+          "minimum": 2.1,
+          "passes": true
+        },
+        "e_E": {
+          "value": 2.347491592330291,
+          "minimum": 1.4,
+          "passes": true
+        }
+      },
+      "2->3": {
+        "e_u": {
+          "value": 3.018387207299973,
+          "minimum": 2.1,
+          "passes": true
+        },
+        "e_E": {
+          "value": 2.068232507171928,
+          "minimum": 1.4,
+          "passes": true
+        }
+      }
+    }
+  },
+  "stress_scope": "stress independently reconstructed from native displacement; not native stress export"
+}
