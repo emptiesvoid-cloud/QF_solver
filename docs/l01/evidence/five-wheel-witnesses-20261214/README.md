@@ -45,4 +45,5 @@ differ slightly because the independent calculation orders the reference
 floating-point multiplications differently. This is a separate arithmetic
 check by the same author, not an external reviewer.
 
-The full native restart and cross-platform mechanical matrix remain open.
+The separate restart witness is recorded under `../restart-wheel-20261214`;
+the cross-platform mechanical matrix remains open.
