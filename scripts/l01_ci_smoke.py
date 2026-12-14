@@ -19,15 +19,16 @@ TIMEOUT = ("import pathlib,subprocess,sys,time; "
            "pathlib.Path(sys.argv[1]).write_text(str(p.pid)); time.sleep(30)")
 
 
-def gone(pid):
-    deadline = time.monotonic() + 5
-    while time.monotonic() < deadline:
+def gone(pid, *, clock=time.monotonic, sleep=time.sleep):
+    deadline = clock() + 5
+    while clock() < deadline:
         try:
-            if psutil.Process(pid).status() == psutil.STATUS_ZOMBIE:
-                return True
+            # A zombie has stopped executing but still retains its PID. Require
+            # the OS to reap it before claiming that no descendant remains.
+            psutil.Process(pid).status()
         except psutil.NoSuchProcess:
             return True
-        time.sleep(0.05)
+        sleep(0.05)
     return False
 
 

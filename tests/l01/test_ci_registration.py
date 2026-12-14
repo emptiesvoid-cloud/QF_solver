@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import l01_ci_manifest as manifest  # noqa: E402
 import l01_ci_preflight as preflight  # noqa: E402
 import development_autonomous as controller  # noqa: E402
+import l01_ci_smoke as smoke  # noqa: E402
 
 
 def git(root, *args):
@@ -130,3 +131,17 @@ def test_ci_solver_environment_does_not_inherit_signing_secrets(tmp_path, monkey
     assert "QF_CI_L01_AUTH_SECRET" not in env and "QF_CI_L01_MANIFEST_SIGNATURE" not in env
     assert controller.native_guards(env) == controller.native_guards(dict(os.environ))
     assert all(env[name] == "1" for name in manifest.THREADS)
+
+
+def test_ci_smoke_waits_for_zombie_pid_to_disappear(monkeypatch):
+    class Zombie:
+        def status(self):
+            return smoke.psutil.STATUS_ZOMBIE
+    monkeypatch.setattr(smoke.psutil, "Process", lambda pid: Zombie())
+    ticks = iter((0, 0, 6))
+    assert not smoke.gone(123, clock=lambda: next(ticks), sleep=lambda delay: None)
+    def missing(pid):
+        raise smoke.psutil.NoSuchProcess(pid)
+    monkeypatch.setattr(smoke.psutil, "Process", missing)
+    ticks = iter((0, 0))
+    assert smoke.gone(123, clock=lambda: next(ticks), sleep=lambda delay: None)
