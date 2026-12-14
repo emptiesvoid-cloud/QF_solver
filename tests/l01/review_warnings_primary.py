@@ -43,10 +43,31 @@ def item(relative, restart):
             return value
         ku, ma = stiffness * vertex("displacements"), mass * vertex("accelerations")
         residual = math.fsum((ku, ma))
+        vectors = {vector["name"]: vector for vector in audit["vectors"]}
+        if len(vectors) != len(audit["vectors"]) or audit["boundary"]["free_indices"] != [3]:
+            raise ValueError("unexpected dynamic audit vector or free DOF identity")
+        def component(name):
+            entries = vectors[name]["nonzero_entries"]
+            by_index = {entry["index"]: float(entry["value"]) for entry in entries}
+            if len(by_index) != len(entries) or not all(math.isfinite(value) for value in by_index.values()):
+                raise ValueError("invalid dynamic audit vector")
+            return by_index.get(3, 0.0)
+        internal = component("final_internal_force")
+        inertial = component("final_inertial_force")
+        damping = component("final_damping_force")
+        external = component("final_external_load")
+        assembled_residual = math.fsum((internal, inertial, damping, -external))
+        reported_residual = component("dynamic_residual")
+        if assembled_residual != reported_residual:
+            raise ValueError("serialized dynamic forces do not reproduce the serialized residual")
         result["independent_dynamic_equilibrium"] = {
             "stiffness_times_displacement_n": ku, "mass_times_acceleration_n": ma,
             "residual_n": residual, "load_reference_floor_n": 1.0,
             "audit_reported_free_relative_residual": audit["equilibrium"]["free_relative_residual"],
+            "serialized_internal_force_n": internal, "serialized_inertial_force_n": inertial,
+            "serialized_damping_force_n": damping, "serialized_external_load_n": external,
+            "serialized_force_residual_n": assembled_residual,
+            "assembled_minus_analytical_residual_n": assembled_residual - residual,
             "residual_over_internal_force": abs(residual) / max(abs(ku), abs(ma)),
             "audit_pass_limit": 1e-8, "audit_warning_limit": 1e-6,
         }

@@ -38,6 +38,7 @@
           }
         ],
         "independent_dynamic_equilibrium": {
+          "assembled_minus_analytical_residual_n": 9.313225746154785e-10,
           "audit_pass_limit": 1e-08,
           "audit_reported_free_relative_residual": 1.30385160446167e-08,
           "audit_warning_limit": 1e-06,
@@ -45,6 +46,11 @@
           "mass_times_acceleration_n": -3467880.144822973,
           "residual_n": 1.210719347000122e-08,
           "residual_over_internal_force": 3.4912375758070563e-15,
+          "serialized_damping_force_n": 0.0,
+          "serialized_external_load_n": 0.0,
+          "serialized_force_residual_n": 1.30385160446167e-08,
+          "serialized_inertial_force_n": -3467880.144822973,
+          "serialized_internal_force_n": 3467880.144822986,
           "stiffness_times_displacement_n": 3467880.144822985
         },
         "input": {
@@ -81,6 +87,7 @@
           }
         ],
         "independent_dynamic_equilibrium": {
+          "assembled_minus_analytical_residual_n": 9.313225746154785e-10,
           "audit_pass_limit": 1e-08,
           "audit_reported_free_relative_residual": 1.30385160446167e-08,
           "audit_warning_limit": 1e-06,
@@ -88,6 +95,11 @@
           "mass_times_acceleration_n": -3467880.144822973,
           "residual_n": 1.210719347000122e-08,
           "residual_over_internal_force": 3.4912375758070563e-15,
+          "serialized_damping_force_n": 0.0,
+          "serialized_external_load_n": 0.0,
+          "serialized_force_residual_n": 1.30385160446167e-08,
+          "serialized_inertial_force_n": -3467880.144822973,
+          "serialized_internal_force_n": 3467880.144822986,
           "stiffness_times_displacement_n": 3467880.144822985
         },
         "input": {
@@ -270,6 +282,7 @@
           }
         ],
         "independent_dynamic_equilibrium": {
+          "assembled_minus_analytical_residual_n": 9.313225746154785e-10,
           "audit_pass_limit": 1e-08,
           "audit_reported_free_relative_residual": 1.30385160446167e-08,
           "audit_warning_limit": 1e-06,
@@ -277,6 +290,11 @@
           "mass_times_acceleration_n": -3467880.144822973,
           "residual_n": 1.210719347000122e-08,
           "residual_over_internal_force": 3.4912375758070563e-15,
+          "serialized_damping_force_n": 0.0,
+          "serialized_external_load_n": 0.0,
+          "serialized_force_residual_n": 1.30385160446167e-08,
+          "serialized_inertial_force_n": -3467880.144822973,
+          "serialized_internal_force_n": 3467880.144822986,
           "stiffness_times_displacement_n": 3467880.144822985
         },
         "input": {
@@ -313,6 +331,7 @@
           }
         ],
         "independent_dynamic_equilibrium": {
+          "assembled_minus_analytical_residual_n": 9.313225746154785e-10,
           "audit_pass_limit": 1e-08,
           "audit_reported_free_relative_residual": 1.30385160446167e-08,
           "audit_warning_limit": 1e-06,
@@ -320,6 +339,11 @@
           "mass_times_acceleration_n": -3467880.144822973,
           "residual_n": 1.210719347000122e-08,
           "residual_over_internal_force": 3.4912375758070563e-15,
+          "serialized_damping_force_n": 0.0,
+          "serialized_external_load_n": 0.0,
+          "serialized_force_residual_n": 1.30385160446167e-08,
+          "serialized_inertial_force_n": -3467880.144822973,
+          "serialized_internal_force_n": 3467880.144822986,
           "stiffness_times_displacement_n": 3467880.144822985
         },
         "input": {

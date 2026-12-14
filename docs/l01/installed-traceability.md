@@ -32,11 +32,16 @@ There is a second warning in both the continuous and resumed 1,000-step
 restart results, in each historical series. The primary audit reports
 `equilibrium:free_relative_residual = 1.30385160446167e-08`, above its
 `1e-8` PASS limit and below its `1e-6` WARNING limit. The independently
-recomputed final-state terms are `K u = 3467880.144822986 N` and
-`M a = -3467880.144822973 N`, giving a residual of
-`1.30385160446167e-08 N`. The applied-load reference is floored at 1 N;
-relative to either internal force term, that residual is approximately
-`3.76e-15`. This alternative scale helps interpret the magnitude but does
+recomputed final-state terms are `K u = 3467880.144822985 N` and
+`M a = -3467880.144822973 N`, giving `1.210719347000122e-08 N` with the
+analytical stiffness evaluated by a different sequence of floating-point
+operations. The separately serialized assembled forces give
+`3467880.144822986 N` and `-3467880.144822973 N`, whose sum reproduces the
+audit's `1.30385160446167e-08 N`; the two reconstruction paths differ by
+about two floating-point units at the magnitude of the cancelling terms.
+The audit's applied-load reference is floored at 1 N; relative to either
+internal force term, the independently reconstructed residual is about
+`3.49e-15`. This alternative scale helps interpret the magnitude but does
 not replace the solver's audit criterion or remove the warning. The
 [per-result warning inventory](evidence/warnings-primary-inventory.json)
 identifies every reread primary by hash, records every non-PASS audit check,
