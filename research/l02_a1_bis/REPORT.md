@@ -63,7 +63,7 @@ comparaison au seuil.
 
 Pour B0 et D0, ‖b‖₂ = 1/3 N environ, alors que ‖|A||x|‖₂ vaut
 respectivement 1,77×10¹⁰ N et 2,06×10⁹ N. Cette échelle rend le calcul
-du résidu sensible à l'annulation. Les erreurs arrière normiques exactes en
+du résidu sensible à l'annulation. Les estimations des erreurs arrière fondées sur le résidu exact en
 norme infinie valent 7,35×10⁻¹⁷ et 3,62×10⁻¹⁷. Les rapports entre valeurs
 singulières extrêmes donnent des estimations de κ₂ de 1,46×10¹¹ et
 1,64×10¹⁰. Une mise à l'échelle diagonale symétrique, évaluée hors solveur
