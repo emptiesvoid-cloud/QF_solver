@@ -11,8 +11,6 @@ import time
 
 import l01_ci_manifest as registration
 import l01_ci_preflight as preflight
-from ci_verify_pr_identity import authenticate_manifest
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -27,16 +25,16 @@ def main(argv=None):
     parser.add_argument("--cell-python", choices=("3.10", "3.11", "3.12", "3.13"), required=True)
     args = parser.parse_args(argv)
     if os.environ.get("GITHUB_ACTIONS") != "true":
-        raise ValueError("L01 mechanical CI requires the protected GitHub route")
+        raise ValueError("L01 mechanical CI requires the registered GitHub route")
     expected_os = "windows-latest" if os.name == "nt" else "ubuntu-latest" if sys.platform.startswith("linux") else None
     if expected_os != args.cell_os or f"{sys.version_info.major}.{sys.version_info.minor}" != args.cell_python:
         raise ValueError("runtime does not match the registered matrix cell")
     cell = f"{args.cell_os}__{args.cell_python}"
     raw = args.manifest.read_bytes()
-    proposal = authenticate_manifest(raw, os.environ["QF_CI_L01_AUTH_SECRET"], os.environ["QF_CI_L01_MANIFEST_SIGNATURE"])
+    proposal = json.loads(raw)
     digest = registration.sha(args.manifest)
-    if os.environ.get("L01_AUTHORIZED_MANIFEST_SHA256") != digest:
-        raise ValueError("approved manifest digest differs")
+    if os.environ.get("L01_VALIDATED_MANIFEST_SHA256") != digest:
+        raise ValueError("verified manifest digest differs")
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     registration.verify(ROOT, event, registration.runtime(), proposal, args.direct, args.from_sdist, cell)
     collected = json.loads(args.preflight.read_text(encoding="utf-8"))

@@ -17,6 +17,7 @@ import l01_ci_manifest as manifest  # noqa: E402
 import l01_ci_preflight as preflight  # noqa: E402
 import development_autonomous as controller  # noqa: E402
 import l01_ci_smoke as smoke  # noqa: E402
+from ci_verify_pr_identity import authenticate_manifest  # noqa: E402
 
 
 def git(root, *args):
@@ -38,6 +39,7 @@ def proposal(tmp_path):
         else:
             target.write_text("name: synthetic\n", encoding="utf-8")
     (root / "base.txt").write_text("base\n")
+    (root / "tests/l01/tet4_uniaxial.json").write_text('{"synthetic": true}\n', encoding="utf-8")
     git(root, "add", ".")
     git(root, "commit", "-m", "base")
     git(root, "checkout", "-b", "feature")
@@ -52,8 +54,9 @@ def proposal(tmp_path):
     base = git(root, "rev-parse", "HEAD")
     git(root, "merge", "--no-ff", "feature", "-m", "synthetic merge")
     merge = git(root, "rev-parse", "HEAD")
-    event = {"number": 183, "repository": {"full_name": "emptiesvoid-cloud/QF_solver"},
-             "pull_request": {"base": {"ref": "0.3.0", "sha": base},
+    event = {"action": "synchronize", "number": 183, "repository": {"full_name": "emptiesvoid-cloud/QF_solver"},
+             "pull_request": {"base": {"ref": "0.3.0", "sha": base,
+                                       "repo": {"full_name": "emptiesvoid-cloud/QF_solver"}},
                               "head": {"sha": head, "repo": {"full_name": "emptiesvoid-cloud/QF_solver"}}}}
     runtime = {"event": "pull_request", "repository": "emptiesvoid-cloud/QF_solver", "ref": "refs/pull/183/merge",
                "sha": merge, "run_id": "123", "run_attempt": "1"}
@@ -87,6 +90,13 @@ def test_ci_registration_rejects_wrong_checkout_and_wheel(proposal, tmp_path):
         manifest.verify(root, event, runtime, data, direct, rebuilt, manifest.CELLS[0])
 
 
+def test_ci_registration_rejects_wrong_wheel_name(proposal):
+    root, event, runtime, direct, rebuilt, data = proposal
+    data["wheels"][manifest.CELLS[0]]["direct"]["name"] = "other-0.3.0-py3-none-any.whl"
+    with pytest.raises(ValueError, match="invalid wheel metadata"):
+        manifest.verify(root, event, runtime, data, direct, rebuilt, manifest.CELLS[0])
+
+
 def test_ci_registration_rejects_wrong_node_and_synthetic_signature(proposal):
     root, event, runtime, direct, rebuilt, data = proposal
     altered = copy.deepcopy(data)
@@ -96,9 +106,100 @@ def test_ci_registration_rejects_wrong_node_and_synthetic_signature(proposal):
     raw = json.dumps(data, sort_keys=True).encode()
     secret = "synthetic-test-only-key-with-32-characters"
     signature = hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
-    assert manifest.authenticate_manifest(raw, secret, signature) == data
+    assert authenticate_manifest(raw, secret, signature) == data
     with pytest.raises(ValueError, match="authentication failed"):
-        manifest.authenticate_manifest(raw + b" ", secret, signature)
+        authenticate_manifest(raw + b" ", secret, signature)
+
+
+@pytest.mark.parametrize("mutation", ["fork", "base_repo", "base_ref", "action", "event", "repository",
+                                      "ref", "sha", "run_id", "attempt", "tree", "parents", "source",
+                                      "budget", "model", "dirty"])
+def test_automatic_pr_rejects_mismatched_identity(proposal, mutation):
+    root, event, runtime, direct, rebuilt, data = proposal
+    event, runtime, data = copy.deepcopy(event), copy.deepcopy(runtime), copy.deepcopy(data)
+    if mutation == "fork":
+        event["pull_request"]["head"]["repo"]["full_name"] = "fork/QF_solver"
+    elif mutation == "base_repo":
+        event["pull_request"]["base"]["repo"]["full_name"] = "fork/QF_solver"
+    elif mutation == "base_ref":
+        event["pull_request"]["base"]["ref"] = "main"
+    elif mutation == "action":
+        event["action"] = "closed"
+    elif mutation == "event":
+        runtime["event"] = "workflow_dispatch"
+    elif mutation == "repository":
+        runtime["repository"] = "fork/QF_solver"
+    elif mutation == "ref":
+        runtime["ref"] = "refs/pull/184/merge"
+    elif mutation == "sha":
+        runtime["sha"] = "a" * 40
+    elif mutation == "run_id":
+        runtime["run_id"] = "124"
+    elif mutation == "attempt":
+        runtime["run_attempt"] = "2"
+    elif mutation == "tree":
+        data["merge_tree"] = "a" * 40
+    elif mutation == "parents":
+        data["parents"] = list(reversed(data["parents"]))
+    elif mutation == "source":
+        data["source_files_sha256"][manifest.WORKFLOW] = "a" * 64
+    elif mutation == "budget":
+        data["registry"]["limits"]["memory_bytes"] = 2**40
+    elif mutation == "model":
+        (root / "tests/l01/tet4_uniaxial.json").write_text("{}", encoding="utf-8")
+    else:
+        (root / manifest.REGISTRY).write_text("{}", encoding="utf-8")
+    with pytest.raises((ValueError, KeyError, subprocess.SubprocessError)):
+        manifest.verify(root, event, runtime, data, direct, rebuilt, manifest.CELLS[0])
+
+
+def push_identity(proposal):
+    root, _, _, direct, rebuilt, data = proposal
+    sha = git(root, "rev-parse", "HEAD")
+    before = git(root, "rev-parse", "HEAD^1")
+    event = {"repository": {"full_name": "emptiesvoid-cloud/QF_solver"},
+             "ref": "refs/heads/0.3.0", "before": before, "after": sha,
+             "created": False, "deleted": False, "forced": False}
+    runtime = {"event": "push", "repository": "emptiesvoid-cloud/QF_solver", "ref": event["ref"],
+               "sha": sha, "run_id": "123", "run_attempt": "1"}
+    push = manifest.identity(root, event, runtime)
+    push["wheels"] = copy.deepcopy(data["wheels"])
+    return root, event, runtime, direct, rebuilt, push
+
+
+def test_automatic_push_accepts_ancestor_and_binds_tree(proposal):
+    root, event, runtime, direct, rebuilt, data = push_identity(proposal)
+    assert manifest.verify(root, event, runtime, data, direct, rebuilt, manifest.CELLS[0]) == data
+    assert data["tree"] == data["merge_tree"] == git(root, "rev-parse", "HEAD^{tree}")
+    assert data["before"] == event["before"] and data["pr"] is None
+
+
+@pytest.mark.parametrize("mutation", ["branch", "before_zero", "nonancestor", "forced", "created", "deleted",
+                                      "after", "repository", "run", "wheel"])
+def test_automatic_push_rejects_invalid_update(proposal, mutation):
+    root, event, runtime, direct, rebuilt, data = push_identity(proposal)
+    if mutation == "branch":
+        event["ref"] = runtime["ref"] = "refs/heads/main"
+    elif mutation == "before_zero":
+        event["before"] = "0" * 40
+    elif mutation == "nonancestor":
+        event["before"] = git(root, "commit-tree", "HEAD^{tree}", "-m", "unrelated")
+    elif mutation in ("forced", "created", "deleted"):
+        event[mutation] = True
+    elif mutation == "after":
+        event["after"] = "a" * 40
+    elif mutation == "repository":
+        event["repository"]["full_name"] = "fork/QF_solver"
+    elif mutation == "run":
+        runtime["run_id"] = "0"
+    else:
+        direct.write_bytes(b"changed wheel")
+    # Keep the proposal coherent where necessary, so the event policy itself is exercised.
+    if mutation in ("branch", "before_zero", "nonancestor"):
+        data["ref"] = event["ref"]
+        data["before"] = event["before"]
+    with pytest.raises((ValueError, KeyError, subprocess.SubprocessError)):
+        manifest.verify(root, event, runtime, data, direct, rebuilt, manifest.CELLS[0])
 
 
 def test_ci_preflight_refuses_unregistered_node_and_low_space(tmp_path):

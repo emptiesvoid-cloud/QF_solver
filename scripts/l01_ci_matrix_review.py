@@ -39,6 +39,14 @@ def read(path):
                       parse_constant=lambda value: (_ for _ in ()).throw(ValueError(f"non-finite JSON: {value}")))
 
 
+def verify_output_hashes(directory, expected):
+    receipt = directory / "receipt.json"
+    files = {path.relative_to(directory).as_posix(): registration.sha(path)
+             for path in directory.rglob("*") if path.is_file() and path != receipt}
+    if files != expected:
+        raise ValueError("case primary output or log hash differs")
+
+
 def load_review(name):
     path = ROOT / "tests/l01" / f"review_{name}_primary.py"
     spec = importlib.util.spec_from_file_location(f"l01_independent_{name}", path)
@@ -280,10 +288,7 @@ def main():
                         or receipt["manifest_sha256"] != manifest_hash
                         or receipt["input_working_sha256_before"] != receipt["input_working_sha256_after"]):
                     raise ValueError("case receipt identity differs")
-                files = {path.relative_to(directory).as_posix(): registration.sha(path)
-                         for path in directory.rglob("*") if path.is_file() and path != receipt_path}
-                if files != receipt["outputs_sha256"]:
-                    raise ValueError("case primary output or log hash differs")
+                verify_output_hashes(directory, receipt["outputs_sha256"])
                 review, data = independent(case, directory / "primary")
                 entry = {"cell": cell, "wheel_path": label, "case": case, "review": review,
                          "run_verdict": data.get("run_verdict") if data else None}

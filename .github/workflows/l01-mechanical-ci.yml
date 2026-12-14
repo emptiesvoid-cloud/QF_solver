@@ -3,6 +3,9 @@ name: L01 installed mechanical evidence
 on:
   pull_request:
     branches: ['0.3.0']
+    types: [opened, reopened, synchronize]
+  push:
+    branches: ['0.3.0']
 
 permissions:
   contents: read
@@ -15,8 +18,11 @@ jobs:
   build:
     if: >-
       github.repository == 'emptiesvoid-cloud/QF_solver' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.base.ref == '0.3.0'
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.repo.full_name == github.repository &&
+        github.event.pull_request.base.ref == '0.3.0') ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/0.3.0'))
     name: Build wheels / ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -62,7 +68,7 @@ jobs:
         with:
           pattern: l01-wheels-*
           path: ${{ runner.temp }}/l01-wheels
-      - name: Prepare unsigned run-bound manifest
+      - name: Prepare run-bound L01 manifest
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/l01-proposal"
@@ -126,8 +132,7 @@ jobs:
 
   pilot:
     needs: [proposal, preflight]
-    environment: qf-fem-ci-approval
-    name: Protected pilot / ${{ matrix.os }} / Python 3.13
+    name: Automatic L01 pilot / ${{ matrix.os }} / Python 3.13
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -152,14 +157,11 @@ jobs:
         with:
           name: l01-unsigned-manifest
           path: ${{ runner.temp }}/l01-manifest
-      - name: Authenticate exact manifest after protected-environment review
-        id: auth
-        env:
-          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
-          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
+      - name: Verify the run-bound L01 manifest
+        id: identity
         shell: bash
         run: >-
-          python -B scripts/l01_ci_manifest.py authenticate --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          python -B scripts/l01_ci_manifest.py verify --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
           --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
           --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
           --cell "${{ matrix.os }}__${{ matrix.python }}"
@@ -170,12 +172,12 @@ jobs:
           --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
           --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
           --cell "${{ matrix.os }}__${{ matrix.python }}" --output "$RUNNER_TEMP/l01-preflight"
+      - name: Install supervisor dependency
+        run: python -m pip install 'psutil>=5.9'
       - name: Run both supervised installed-wheel paths
         timeout-minutes: 12
         env:
-          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
-          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
-          L01_AUTHORIZED_MANIFEST_SHA256: ${{ steps.auth.outputs.manifest_sha256 }}
+          L01_VALIDATED_MANIFEST_SHA256: ${{ steps.identity.outputs.manifest_sha256 }}
         shell: bash
         run: >-
           python -B scripts/l01_ci_suite.py --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
@@ -193,11 +195,11 @@ jobs:
             ${{ runner.temp }}/l01-suite
           retention-days: 14
           if-no-files-found: warn
+          include-hidden-files: true
 
   mechanical:
     needs: [proposal, preflight, pilot]
-    environment: qf-fem-ci-approval
-    name: Protected matrix / ${{ matrix.os }} / Python ${{ matrix.python }}
+    name: Automatic L01 matrix / ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -222,14 +224,11 @@ jobs:
         with:
           name: l01-unsigned-manifest
           path: ${{ runner.temp }}/l01-manifest
-      - name: Authenticate exact manifest after protected-environment review
-        id: auth
-        env:
-          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
-          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
+      - name: Verify the run-bound L01 manifest
+        id: identity
         shell: bash
         run: >-
-          python -B scripts/l01_ci_manifest.py authenticate --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
+          python -B scripts/l01_ci_manifest.py verify --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
           --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
           --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
           --cell "${{ matrix.os }}__${{ matrix.python }}"
@@ -240,12 +239,12 @@ jobs:
           --direct "$RUNNER_TEMP/l01-wheels/direct/qf_solver-0.3.0-py3-none-any.whl"
           --from-sdist "$RUNNER_TEMP/l01-wheels/from-sdist/qf_solver-0.3.0-py3-none-any.whl"
           --cell "${{ matrix.os }}__${{ matrix.python }}" --output "$RUNNER_TEMP/l01-preflight"
+      - name: Install supervisor dependency
+        run: python -m pip install 'psutil>=5.9'
       - name: Run both supervised installed-wheel paths
         timeout-minutes: 12
         env:
-          QF_CI_L01_AUTH_SECRET: ${{ secrets.QF_CI_L01_AUTH_SECRET }}
-          QF_CI_L01_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_L01_MANIFEST_SIGNATURE }}
-          L01_AUTHORIZED_MANIFEST_SHA256: ${{ steps.auth.outputs.manifest_sha256 }}
+          L01_VALIDATED_MANIFEST_SHA256: ${{ steps.identity.outputs.manifest_sha256 }}
         shell: bash
         run: >-
           python -B scripts/l01_ci_suite.py --manifest "$RUNNER_TEMP/l01-manifest/manifest.json"
@@ -263,6 +262,7 @@ jobs:
             ${{ runner.temp }}/l01-suite
           retention-days: 14
           if-no-files-found: warn
+          include-hidden-files: true
 
   independent-review:
     needs: [proposal, pilot, mechanical]
