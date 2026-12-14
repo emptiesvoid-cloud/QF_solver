@@ -153,7 +153,10 @@ def supervise(command, manifest, directory, seconds, output=None):
     return job.run(command, cwd=manifest["execution_cwd"], environment=environment(manifest, output),
                    output_dir=directory, disk_paths=paths, seconds=seconds, memory=lim["memory_bytes"],
                    processes=lim["processes"], stream_limit=lim["stream_bytes"], total_limit=lim["total_bytes"],
-                   disk_floor=lim["minimum_free_bytes"], temporary_dirs=[manifest["temp_dir"]])
+                   disk_floor=lim["minimum_free_bytes"], temporary_dirs=[manifest["temp_dir"]],
+                   temporary_limit=lim.get("temporary_bytes", 268435456),
+                   archive_dirs=[] if output is None else [output], archive_limit=lim.get("archive_bytes", 67108864),
+                   rss_soft_limit=lim.get("rss_soft_bytes", 4294967296))
 
 
 def probe_command(manifest):

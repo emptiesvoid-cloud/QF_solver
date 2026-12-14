@@ -1,0 +1,66 @@
+{
+  "compare_tet4": {
+    "reference": {
+      "ux_m": 2.122448979591837e-08,
+      "sxx_pa": 6000.0,
+      "syy_pa": 2571.4285714285716,
+      "szz_pa": 2571.4285714285716,
+      "strain_xx": 2.122448979591837e-08,
+      "reconstructed_energy_j": 1.0612244897959184e-05,
+      "external_work_half_j": 1.0612244897959184e-05
+    },
+    "observed": {
+      "ux_m": 2.122448979591837e-08,
+      "sxx_pa": 6000.0,
+      "syy_pa": 2571.4285714285716,
+      "szz_pa": 2571.4285714285716,
+      "strain_xx": 2.122448979591837e-08,
+      "reconstructed_energy_j": 1.0612244897959184e-05,
+      "external_work_half_j": 1.0612244897959184e-05
+    },
+    "relative_error": {
+      "ux_m": 0.0,
+      "sxx_pa": 0.0,
+      "syy_pa": 0.0,
+      "szz_pa": 0.0,
+      "strain_xx": 0.0,
+      "reconstructed_energy_j": 0.0,
+      "external_work_half_j": 0.0
+    },
+    "zero_absolute_error": {
+      "support_displacement_m": 0.0,
+      "free_transverse_displacement_m": 0.0,
+      "strain": 0.0,
+      "stress_pa": 0.0,
+      "strain_compatibility": 0.0
+    },
+    "relative_limit": 1e-08,
+    "absolute_limits": {
+      "displacement_m": 1e-16,
+      "strain": 1e-16,
+      "strain_compatibility": 1e-16,
+      "stress_pa": 1e-06
+    }
+  },
+  "compare_balance": {
+    "force_imbalance_n": [
+      5.684341886080801e-13,
+      0.0,
+      0.0
+    ],
+    "moment_imbalance_nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "free_residual_n": 0.0,
+    "maximum_individual_reaction_error_n": 5.684341886080801e-13,
+    "normalized_errors": {
+      "force": 5.684341886080802e-16,
+      "moment": 0.0,
+      "free_residual": 0.0,
+      "individual_reaction": 5.684341886080802e-16
+    },
+    "limit": 1e-08
+  }
+}

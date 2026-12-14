@@ -24,8 +24,9 @@ the native attempt receipt SHA-256 is
 The isolated controller commit was `a6c9a071af0c40b88be04926946e13c92eb564b1`;
 its manifest SHA-256 was
 `54213ebca0d9c95daaab2145db88068ce597fcb7b60fdaef6b41d6cb8914008b`.
-The L01 controller modules and Windows adapter are included under `scripts/`;
-the [dispatch patch](../../controller-dispatch.patch) applies to the isolated
+The L01 controller modules and Windows adapter under `scripts/` include later
+instrumentation changes; the controller commit above identifies the code used
+for this initial attempt. The [dispatch patch](../../controller-dispatch.patch) applies to the isolated
 snapshot of the existing development controller, not to this branch, which
 does not contain that controller. The machine-specific manifest and complete
 receipts stay with the isolated controller because they contain local paths.
@@ -43,6 +44,11 @@ and the sampled peak process count was three. Job commit is not RSS. There was
 no Windows CPU quota; numerical thread environment variables were set to one.
 The 60 s case deadline and capture caps were active. The 600 s suite budget
 was not separately exercised by this single-case run.
+This initial supervisor did not sample RSS or archive size, so this receipt
+does not satisfy those monitoring observations required by the development
+workflow. It remains preserved as an initial numerical observation; the
+[instrumentation-change series](../remeasured-wheel-20261214/README.md)
+records the added measurements.
 
 The primary [result](result.json) SHA-256 is
 `d8e673658cf9a9c17bd5e164234647ec03db2bfff3551716638c220bf13d505a`.

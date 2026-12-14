@@ -1,0 +1,17 @@
+{
+  "interruption_process_ids": [
+    21324,
+    32232
+  ],
+  "interrupted_exit_code": 15,
+  "restart_step": 8,
+  "total_steps": 1000,
+  "normalized_errors": {
+    "displacement": 0.0,
+    "velocity": 0.0,
+    "total_energy": 0.0
+  },
+  "limit": 1e-08,
+  "continuous_run_verdict": "WARNING",
+  "resumed_run_verdict": "WARNING"
+}

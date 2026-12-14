@@ -29,3 +29,8 @@ commit limit and 256-process limit, observed a peak of 171,651,072 commit
 bytes and five sampled processes, and had no processes left at completion.
 The case deadline was 60 s. No Windows CPU quota was imposed; numerical thread
 environment variables were set to one.
+The initial supervisor did not sample RSS or archive size, so this receipt
+does not satisfy those monitoring observations required by the development
+workflow. It remains preserved as an initial numerical observation; a separate
+[instrumentation-change series](../remeasured-wheel-20261214/README.md)
+records the added measurements.

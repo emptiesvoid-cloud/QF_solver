@@ -9,6 +9,9 @@ The seven local Windows pytest cases have an aggregated
 [original report hashes](evidence/l01-windows-junit-original-sha256.json) bind
 the unmodified local files. The per-witness JSON summaries are development
 machine reports, not a CI matrix.
+The instrumentation-change follow-up has its own
+[JUnit report](evidence/remeasured-wheel-20261214/junit-redacted.xml) and
+machine summary in the same directory.
 
 The existing protected quality workflow uses `qf-fem-ci-approval`, validates
 an externally authenticated manifest with `ci_verify_pr_identity.py`, and

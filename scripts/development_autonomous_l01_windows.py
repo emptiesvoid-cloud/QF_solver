@@ -10,11 +10,37 @@ import subprocess
 import threading
 import time
 
+import psutil
+
 import ci_windows_job_synthetic as win
 
 
+class PIDLIST(C.Structure):
+    _fields_ = [("assigned", win.W.DWORD), ("count", win.W.DWORD), ("ids", C.c_size_t * 256)]
+
+
+def sampled_job_rss(job):
+    members = PIDLIST()
+    if not win.query_job(job, 3, C.byref(members), C.sizeof(members), None):
+        raise C.WinError(C.get_last_error())
+    if members.count > len(members.ids):
+        raise RuntimeError("job process list exceeds the registered process limit")
+    total = 0
+    for pid in members.ids[:members.count]:
+        try:
+            total += psutil.Process(pid).memory_info().rss
+        except psutil.NoSuchProcess:
+            continue
+    return total
+
+
+def sampled_size(directories):
+    return sum(p.stat().st_size for directory in directories for p in Path(directory).rglob("*") if p.is_file())
+
+
 def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, processes,
-        stream_limit, total_limit, disk_floor, temporary_dirs=(), temporary_limit=268435456):
+        stream_limit, total_limit, disk_floor, temporary_dirs=(), temporary_limit=268435456,
+        archive_dirs=(), archive_limit=67108864, rss_soft_limit=4294967296):
     """Capture bounded streams and wait for an empty hard-limited Windows job."""
     if not argv or min(seconds, memory, processes, stream_limit, total_limit, disk_floor) <= 0:
         raise ValueError("command and limits must be positive")
@@ -98,6 +124,8 @@ def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, proc
         stop_reason = None
         peak_active = 0
         peak_temporary_bytes = 0
+        peak_archive_bytes = 0
+        peak_rss_bytes = 0
         while True:
             state = win.BASIC_ACCOUNTING()
             if not win.query_job(job, 1, C.byref(state), C.sizeof(state), None):
@@ -112,11 +140,18 @@ def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, proc
             elif any(shutil.disk_usage(path).free < disk_floor for path in disk_paths):
                 stop_reason = "MINIMUM_FREE_DISK_FLOOR_CROSSED"
             else:
-                temporary_bytes = sum(p.stat().st_size for directory in temporary_dirs
-                                      for p in Path(directory).rglob("*") if p.is_file())
+                temporary_bytes = sampled_size(temporary_dirs)
+                archive_bytes = sampled_size([output_dir, *archive_dirs])
+                rss_bytes = sampled_job_rss(job)
                 peak_temporary_bytes = max(peak_temporary_bytes, temporary_bytes)
+                peak_archive_bytes = max(peak_archive_bytes, archive_bytes)
+                peak_rss_bytes = max(peak_rss_bytes, rss_bytes)
                 if temporary_bytes > temporary_limit:
                     stop_reason = "TEMPORARY_SIZE_LIMIT_OBSERVED"
+                elif archive_bytes > archive_limit:
+                    stop_reason = "RUN_ARCHIVE_SIZE_LIMIT_OBSERVED"
+                elif rss_bytes > rss_soft_limit:
+                    stop_reason = "RSS_SOFT_LIMIT_EXCEEDED"
             if stop_reason:
                 if not win.terminate(job, 124):
                     raise C.WinError(C.get_last_error())
@@ -149,7 +184,9 @@ def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, proc
                 "peak_sampled_process_count": peak_active, "peak_job_commit_bytes": measured.PeakJobMemoryUsed,
                 "job_commit_limit_bytes": measured.JobMemoryLimit, "active_process_limit": processes,
                 "captured_bytes": counts, "peak_sampled_temporary_bytes": peak_temporary_bytes,
-                "temporary_soft_limit_bytes": temporary_limit, "cpu_user_seconds": state.TotalUserTime / 10_000_000,
+                "temporary_soft_limit_bytes": temporary_limit, "peak_sampled_archive_bytes": peak_archive_bytes,
+                "archive_soft_limit_bytes": archive_limit, "peak_sampled_rss_bytes": peak_rss_bytes,
+                "rss_soft_limit_bytes": rss_soft_limit, "cpu_user_seconds": state.TotalUserTime / 10_000_000,
                 "cpu_kernel_seconds": state.TotalKernelTime / 10_000_000}
     except BaseException:
         if pi.process:

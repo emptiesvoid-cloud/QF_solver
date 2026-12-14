@@ -1,0 +1,15 @@
+{
+  "compare_dynamic": {
+    "frequency_hz": 3029.910679374876,
+    "reference_frequency_hz": 3029.910679374876,
+    "mass_kg": 130.0,
+    "stiffness_n_per_m": 47115384615.38461,
+    "normalized_errors": {
+      "frequency": 0.0,
+      "eigenvalue": 1.644601627272003e-16,
+      "mass_normalization": 2.220446049250313e-16,
+      "scalar_residual": 0.0
+    },
+    "limit": 1e-08
+  }
+}

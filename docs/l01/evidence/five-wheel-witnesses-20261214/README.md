@@ -37,6 +37,11 @@ limit and a 256 active-process limit; peak job commit was 134–165 MiB and the
 sampled peak was three processes, with no active descendants afterwards. This
 is job commit, not RSS. No Windows CPU quota was imposed; the numerical
 thread environment was set to one. The 60 s per-case deadline was active.
+The initial supervisor did not sample RSS or archive size, so these receipts
+do not satisfy those monitoring observations required by the development
+workflow. They remain preserved as initial numerical observations; a separate
+[instrumentation-change series](../remeasured-wheel-20261214/README.md)
+records the added measurements.
 
 The separate `review_remaining_primary.py` script recalculates the reported
 metrics from the primary JSON without importing the solver or comparators;

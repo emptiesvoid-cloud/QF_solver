@@ -92,3 +92,17 @@ def test_job_enforces_memory_limit(tmp_path):
     assert receipt["exit_code"] == 0
     assert "memory-refused" in (logs / "stdout.log").read_text()
     assert receipt["job_commit_limit_bytes"] == 64*1024*1024
+
+
+def test_job_samples_rss_and_archive(tmp_path):
+    logs, archive = tmp_path / "logs", tmp_path / "archive"
+    logs.mkdir()
+    archive.mkdir()
+    code = "import pathlib,sys,time; pathlib.Path(sys.argv[1]).write_bytes(b'x'*8192); time.sleep(.4)"
+    receipt = job.run([sys.executable, "-c", code, str(archive / "sample")], cwd=tmp_path,
+                      environment=dict(os.environ), output_dir=logs, disk_paths=[tmp_path], seconds=5,
+                      memory=268435456, processes=4, stream_limit=65536, total_limit=131072,
+                      disk_floor=1024**3, archive_dirs=[archive])
+    assert receipt["exit_code"] == 0
+    assert receipt["peak_sampled_rss_bytes"] > 0
+    assert receipt["peak_sampled_archive_bytes"] >= 8192

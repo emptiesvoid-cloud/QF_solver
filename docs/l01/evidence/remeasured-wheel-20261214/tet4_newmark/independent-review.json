@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "run_verdict": "WARNING",
+  "signed_displacement_error": 1.2332799712022613e-14,
+  "signed_velocity_error": 1.2130085737945508e-14,
+  "total_energy_error": 6.032362817881666e-15
+}
