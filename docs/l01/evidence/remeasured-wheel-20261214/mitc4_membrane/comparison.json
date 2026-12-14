@@ -1,0 +1,32 @@
+{
+  "compare_mitc4": {
+    "displacement_reference_m": {
+      "1_UX": 0.02,
+      "2_UX": 0.02,
+      "2_UY": -0.005,
+      "3_UY": -0.005
+    },
+    "displacement_relative_errors": {
+      "1_UX": 0.0,
+      "2_UX": 1.734723475976807e-16,
+      "2_UY": 0.0,
+      "3_UY": 1.734723475976807e-16
+    },
+    "force_imbalance_n": [
+      -2.220446049250313e-16,
+      4.163336342344338e-17,
+      0.0
+    ],
+    "moment_imbalance_nm": [
+      0.0,
+      0.0,
+      2.0816173491953333e-16
+    ],
+    "balance_normalized_errors": {
+      "force": 1.1295700899707568e-16,
+      "moment": 1.0408086745976666e-16,
+      "free_residual": 1.15746490986309e-16
+    },
+    "limit": 1e-08
+  }
+}

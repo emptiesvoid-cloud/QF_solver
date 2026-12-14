@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "run_verdict": "WARNING",
+  "frequency_error": 0.0,
+  "eigenvalue_error": 1.644601627272003e-16,
+  "mass_normalization_error": 2.220446049250313e-16,
+  "residual_error": 0.0
+}

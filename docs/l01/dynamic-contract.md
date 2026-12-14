@@ -1,9 +1,11 @@
 # L01 preliminary TET4 dynamic contracts
 
-These cases are prepared, not executed or qualified. They use no historical
-run. All nodes of the unit tetrahedron are clamped except node 1 UX, so each
-model has one free scalar coordinate. Density is 7800 kg/m³; E=210 GPa and
-nu=0.3. The models use the public JSON and solve interfaces.
+These cases were executed as bounded Windows development witnesses and are not
+qualification evidence; their records are under `evidence/`. They use no
+historical run. The single-mode and Newmark models leave only node 1 UX free;
+the three-mode model leaves all three translations at node 1 free. Density is
+7800 kg/m³; E=210 GPa and nu=0.3. The models use the public JSON and solve
+interfaces.
 
 | Case | Reference | Observables and limits | Scope |
 | --- | --- | --- | --- |
@@ -19,6 +21,35 @@ trapezoidal rule to the two scalar state equations, rather than replaying a
 QF trajectory. Zero crossings are normalized by the fixed initial amplitude,
 not by a theoretical value near zero.
 
-No native interruption and restart has been implemented yet. In particular,
-serializing a checkpoint or resuming from a checkpoint left by an uninterrupted
-full run would not establish the requested interruption behavior.
+Serializing a checkpoint or resuming from a checkpoint left by an uninterrupted
+full run alone would not establish the requested interruption behavior.
+
+A prospective installed-wheel restart witness is prepared in
+`test_restart_wheel.py`: the same scalar Newmark model runs for 1000 steps in a
+continuous process, a second process writes atomic checkpoints and is stopped
+after an intermediate checkpoint is observed, and a third process resumes
+that checkpoint. The interrupted process must be alive when stopped, must not
+produce a final result, and all its observed descendants must terminate. The
+checkpoint step must be strictly between the initial and final steps. The
+resumed signed displacement, velocity and total energy histories are compared
+to the corresponding continuous steps, normalized respectively by the initial
+displacement, initial displacement times angular frequency, and initial
+energy; each maximum must be at most 1e-8. These criteria precede any execution
+of this restart witness. The existing 40-step Newmark comparison remains a
+separate check against the discrete integrator solution.
+
+One Windows installed-wheel execution of this witness is recorded under
+`evidence/restart-wheel-20261214`. It interrupted a running process after an
+intermediate checkpoint and resumed in a separate process. Both completed
+results report a qualification `WARNING`; this is development evidence only.
+
+The original restart reduction could hide nonfinite inputs and did not verify
+timestamps. The revised shared comparator checks both histories before any
+reduction, including step order, timestamps, required fields and final nodal
+dimensions. It checks the checkpoint digest captured before resume, the
+Newmark metadata and the checkpoint state against the continuous history.
+It also verifies the checkpoint remains unchanged after resume. The original
+and instrumentation-change restart archives were reread with the corrected
+checks; [the reread report](evidence/restart-corrected-reread.json) records
+993 and 992 matching suffix steps respectively. This is a reread, not another
+native solve, and the historical outputs and original reports are preserved.

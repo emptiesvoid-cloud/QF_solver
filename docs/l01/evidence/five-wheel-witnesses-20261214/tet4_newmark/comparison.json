@@ -1,0 +1,15 @@
+{
+  "compare_dynamic": {
+    "initial_energy_j": 235.57692307692307,
+    "mass_kg": 130.0,
+    "stiffness_n_per_m": 47115384615.38461,
+    "time_step_s": 2e-05,
+    "steps": 40,
+    "normalized_errors": {
+      "signed_displacement_history": 1.2332799712022613e-14,
+      "signed_velocity_history": 1.2130085737945508e-14,
+      "total_energy": 6.273657330596934e-15
+    },
+    "limit": 1e-08
+  }
+}

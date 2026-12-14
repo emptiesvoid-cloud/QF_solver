@@ -1,6 +1,7 @@
 # L01 preliminary planar MITC4 membrane contract
 
-This case is prepared and unexecuted. It adapts the one-element square,
+This case was executed as one bounded Windows development witness, with a
+qualification warning; its record is under `evidence/`. It adapts the one-element square,
 material and edge loads in `tests/helpers/models.py::write_shell_model`,
 changing the supports to permit the analytical affine plane-stress state.
 It is not a transferred historical qualification result.

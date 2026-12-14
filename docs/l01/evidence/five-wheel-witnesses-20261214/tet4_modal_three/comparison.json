@@ -1,0 +1,21 @@
+{
+  "compare_dynamic": {
+    "frequencies_hz": [
+      1619.5553821068938,
+      1619.5553821068938,
+      3029.910679374876
+    ],
+    "reference_frequencies_hz": [
+      1619.5553821068938,
+      1619.5553821068938,
+      3029.910679374876
+    ],
+    "normalized_errors": {
+      "frequency_and_eigenvalue": 1.4390264238630022e-16,
+      "modal_residual": 1.4168875558035715e-16,
+      "mass_gram": 2.220446049250313e-16,
+      "doublet_projector": 2.220446049250313e-16
+    },
+    "limit": 1e-08
+  }
+}

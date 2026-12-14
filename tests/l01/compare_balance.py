@@ -24,11 +24,13 @@ def compare(model: dict, result: dict) -> dict:
     found = set()
     forces = [[0.0, 0.0, 0.0] for _ in nodes]
     forces[1][0] = FORCE_SCALE
+    reaction_values = {}
     for entry in entries:
         key = (entry["node"], entry["dof"])
         if key in found or key not in expected or not math.isfinite(float(entry["value"])):
             raise ValueError("Invalid, duplicate or unexpected reaction")
         found.add(key)
+        reaction_values[key] = float(entry["value"])
         forces[key[0]][components[key[1]]] += float(entry["value"])
     if found != expected:
         raise ValueError("Missing reaction")
@@ -41,10 +43,24 @@ def compare(model: dict, result: dict) -> dict:
     ratios = {"force": math.hypot(*resultant) / FORCE_SCALE,
               "moment": math.hypot(*moment) / MOMENT_SCALE,
               "free_residual": residual / FORCE_SCALE}
+    reaction_error = None
+    if len(model["elements"]) == 1 and model["elements"][0]["type"] == "TET4":
+        if (nodes != [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]
+                or model["materials"] != {"solid": {"type": "isotropic_3d", "E": 210e9, "nu": 0.3}}):
+            raise ValueError("Unexpected TET4 reaction reference contract")
+        transverse = FORCE_SCALE * 0.3 / (1 - 0.3)
+        reference = {(0, "UX"): -FORCE_SCALE, (0, "UY"): -transverse, (0, "UZ"): -transverse,
+                     (2, "UX"): 0.0, (2, "UY"): transverse, (2, "UZ"): 0.0,
+                     (3, "UX"): 0.0, (3, "UY"): 0.0, (3, "UZ"): transverse}
+        if set(reaction_values) != set(reference):
+            raise ValueError("Unexpected TET4 support contract")
+        reaction_error = max(abs(reaction_values[key] - value) for key, value in reference.items())
+        ratios["individual_reaction"] = reaction_error / FORCE_SCALE
     if not all(math.isfinite(value) and 0 <= value <= LIMIT for value in ratios.values()):
         raise ValueError(f"Static equilibrium limit exceeded: {ratios}")
     return {"force_imbalance_n": resultant, "moment_imbalance_nm": moment,
-            "free_residual_n": residual, "normalized_errors": ratios, "limit": LIMIT}
+            "free_residual_n": residual, "maximum_individual_reaction_error_n": reaction_error,
+            "normalized_errors": ratios, "limit": LIMIT}
 
 
 def main() -> None:

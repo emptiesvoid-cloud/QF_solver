@@ -1,0 +1,250 @@
+{
+  "source_commit": "d947ca7b9df825dad19284c7fa25ac38bc10021a",
+  "source_tree": "89cd1d5189b1f6ceedfd3d815caf1e0c4bdb8712",
+  "wheel_sha256": "0c2bb86391bd866ac1daba5ac6b64ec1dd0b69c3f219b0b2c9d2a9e5fe0777a9",
+  "manifest_sha256": "6b70aa74d57995d9a4af2f26daf7e974d05400c89b40bab0e36ee0368fab7644",
+  "attempt_basis": "instrumentation_change",
+  "cases": {
+    "tet4_uniaxial": {
+      "nodeid": "tests/l01/test_native_tet4.py::test_installed_wheel_tet4",
+      "state": "PASS",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.5625,
+        "cpu_user_seconds": 1.46875,
+        "elapsed_seconds": 2.3960590000497177,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 139128832,
+        "peak_sampled_archive_bytes": 77820,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 134520832,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "receipt_sha256": "ddc160b4c1756c4b2c166180fb8772d397a319e9a414e5b891f15c40fe4a91e3",
+      "preflight_sha256": "b69b34530888557632c114d52dc1a57a1196e946aa45bd2aa2cbd132c83ed651",
+      "files_sha256": {
+        "comparison.json": "820970d3e0c74e8dd9bc657e2af9afcca5968739bb2207fcc74b6e6ba4501f0a",
+        "result.json": "2ab4aea57196fc1d3fbaa595be5027f19f7775bab2b0aa690fd6434a3fe26fcc"
+      },
+      "predecessor_receipt_sha256": "aaebd4878a2a887399bf09827b239be7a211486e6fdef82f5b5a180a86bd431c"
+    },
+    "tet10_vertex": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet10_vertex]",
+      "state": "PASS",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.625,
+        "cpu_user_seconds": 1.515625,
+        "elapsed_seconds": 2.445715199923143,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 140697600,
+        "peak_sampled_archive_bytes": 278506,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 135294976,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "receipt_sha256": "f0d1afc9ff2e5309d87af92e1ce9489ad9ea9eb5b7928f6ac6f02d2c049b4684",
+      "preflight_sha256": "6124e669ae560249637cb1ec1077b651b78243efd9d778466d14841df849c6cb",
+      "files_sha256": {
+        "comparison.json": "a90b59dda0f5bbe43dfc4b2990ddd71deebb2a4f14b909f80685043c8b095a59",
+        "result.json": "0f1ee3714920a1578fe5ad48150c8241897b09c181a38a2a6466a73c96e3959e"
+      },
+      "predecessor_receipt_sha256": "b6c99f5c26269e9d4f5521acc1466c5c3c7c7af9b99919f861a08a079ebc02d4"
+    },
+    "mitc4_membrane": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[mitc4_membrane]",
+      "state": "PASS",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.546875,
+        "cpu_user_seconds": 1.5,
+        "elapsed_seconds": 2.3962329999776557,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 172560384,
+        "peak_sampled_archive_bytes": 138889,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 134471680,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "receipt_sha256": "35720aebe50900e6efb245d6d3fdddb6d75bd465514964dc1666ef1b8d8c0cdf",
+      "preflight_sha256": "fa27eb8ce88132f1e0b98350c494b5173db3fff927c1d31bb1e0ec01e0a13377",
+      "files_sha256": {
+        "comparison.json": "280c587b372605856272b82b3bf31a7a3d4d38a28822750282372262b875f5bf",
+        "result.json": "914add1bfcd21ea6497af0f235f33e2cb5903697585d9634001280230ef89900"
+      },
+      "predecessor_receipt_sha256": "b36a8d5f16fdaaf89460534ed816d23f7253c63689724e157a69c278f27ea8fe"
+    },
+    "tet4_modal": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_modal]",
+      "state": "PASS",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.671875,
+        "cpu_user_seconds": 1.328125,
+        "elapsed_seconds": 2.4157102999743074,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 172691456,
+        "peak_sampled_archive_bytes": 50234,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 134520832,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "receipt_sha256": "7126d315d15410325900aaf0d43a82b2dee223f78bc3f455567aa9f8076ec9ba",
+      "preflight_sha256": "7a4a85114fb9d8dba7db85c29f87bb0b1ab8583e600c8c61c0a85cc7a247fdc4",
+      "files_sha256": {
+        "comparison.json": "edb56c8796542f1ee7efde84006d19220d7e34ed6431f769004191c087750b6f",
+        "result.json": "bf7cfca2c19fb0a2639dc84ed56890e36df969d7bace14e94e4b52259e286339"
+      },
+      "predecessor_receipt_sha256": "6db48246c7688e37936ccd623d192711b80ff9ac3ed53744d6f2917fc745c7d2"
+    },
+    "tet4_modal_three": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_modal_three]",
+      "state": "PASS",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.4375,
+        "cpu_user_seconds": 1.59375,
+        "elapsed_seconds": 2.3966873000608757,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 172507136,
+        "peak_sampled_archive_bytes": 53303,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 134479872,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "receipt_sha256": "4049850250ccf423bc0b3a257605eeb7d93ba9089c4e768a41f722c9dddc22d1",
+      "preflight_sha256": "65616236820046998c6699fdf3356f208105459a4f9f282a9de4b750f0f8a29f",
+      "files_sha256": {
+        "comparison.json": "d267593228195af92639f013f3c660332fcaf3d56b61d1c6647e4b725ee11932",
+        "result.json": "c490603c0d45d9558b4b4b0670573065255ff53c9de00035b297c3734e3d292a"
+      },
+      "predecessor_receipt_sha256": "564880860fefc80e2384e1749bfa580b7724732322da65cdbdf77f4ffb378661"
+    },
+    "tet4_newmark": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_newmark]",
+      "state": "PASS",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.65625,
+        "cpu_user_seconds": 1.390625,
+        "elapsed_seconds": 2.497834000037983,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 138309632,
+        "peak_sampled_archive_bytes": 109254,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 133832704,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "receipt_sha256": "a915499c17a5f0fffc5ea0924a841186b205cec1140c0851de54530b8edb37cf",
+      "preflight_sha256": "b23f6aaf5ffd0d7caf8191bd2cbc0ecf25ba3805681fac6fa6de55d4b873fa49",
+      "files_sha256": {
+        "comparison.json": "9fdd21547464fc25cf77d93b964a01776b6c7612ef18faf358e195ca0d49bd12",
+        "result.json": "7b42d0dd4d77885c18b45490738d5e295896fa2c658bbc8eadbf5161f56b3a2d"
+      },
+      "predecessor_receipt_sha256": "362f9b9915245104adb6974ec8d28fd6cda6f1a4f66e6955994c341de4fba489"
+    },
+    "tet4_restart": {
+      "nodeid": "tests/l01/test_restart_wheel.py::test_newmark_interruption_resume",
+      "state": "PASS",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 1.53125,
+        "cpu_user_seconds": 4.90625,
+        "elapsed_seconds": 7.402470799977891,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 170897408,
+        "peak_sampled_archive_bytes": 1786140,
+        "peak_sampled_process_count": 5,
+        "peak_sampled_rss_bytes": 176234496,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "receipt_sha256": "d35dcfb069ca09f14532bc422b29ea54db21aa757a3b57fa7539990e5d53f545",
+      "preflight_sha256": "5bc19fd3c068e6e54a04f720f0409363a8c2fcb72e016b5bf282d19ceae12ff4",
+      "files_sha256": {
+        "continuous-result.json": "81a508d49a93f800a541850162d7db1c2716ce3004b85823f3ca9af829095d24",
+        "restart-comparison.json": "4dd8569bceb41a0af5ef52a1dc55eb92d65357859e3b6047c4d6bc59bf459eb0",
+        "resumed-result.json": "210af72a45f13e486644cb2f09272fa75b948118d6f42b14205caf74c257c19e",
+        "state.npz": "39603c49cd213d628b5f53dee78ba78aa95a64dadf9ed08bb8fcaac95cdbca85"
+      },
+      "predecessor_receipt_sha256": "8b09bebd090022134b2de9033e7471996da8f23967a0a33cf4a7307f56d26cfe"
+    }
+  },
+  "controller_commit": "1d65635291c5f8466a54da90a4507da07416f810"
+}
