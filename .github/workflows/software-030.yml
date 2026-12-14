@@ -89,6 +89,8 @@ jobs:
           tests/l01/test_compare_restart.py::test_restart_rejects_wrong_checkpoint
           tests/l01/test_compare_restart.py::test_restart_rejects_invalid_fields_or_suffix
           tests/l01/test_compare_restart.py::test_checkpoint_reader_rejects_changed_bytes
+          tests/l01/test_installed_paths.py::test_source_package_uses_its_own_checkout
+          tests/l01/test_installed_paths.py::test_installed_package_does_not_borrow_checkout_resources
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_same_repository_pull_request
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
           tests/unit/test_ci_verify_pr_identity.py::test_check_rejects_push_outside_main
