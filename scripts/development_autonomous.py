@@ -232,6 +232,13 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "l02-a3":
+        import development_autonomous_l02_a3
+        try:
+            raise SystemExit(development_autonomous_l02_a3.main(sys.argv[2:]))
+        except (OSError, KeyError, ValueError, ET.ParseError, subprocess.SubprocessError) as exc:
+            print(f"L02-A3 development case refused: {exc}", file=sys.stderr)
+            raise SystemExit(2)
     if len(sys.argv) > 1 and sys.argv[1] == "l02-a2":
         import development_autonomous_l02_a2
         try:
