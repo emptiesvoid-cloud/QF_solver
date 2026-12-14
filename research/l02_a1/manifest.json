@@ -1,0 +1,51 @@
+{
+  "automatic_retries": 0,
+  "baseline_commit": "7414c468825078ca72c53fbd93d98589c7af1df2",
+  "baseline_tree": "ebe19c6a0802b9865b3dc417a39b2829f3581943",
+  "branch": "research/l02-a1-j7-controlled",
+  "budgets": {
+    "archive_soft_bytes": 67108864,
+    "blas_threads": 1,
+    "job_commit_bytes": 4294967296,
+    "job_processes": 256,
+    "minimum_free_bytes": 1073741824,
+    "seconds_per_case": 600,
+    "series_seconds": 3600,
+    "stream_bytes": 8388608,
+    "temporary_soft_bytes": 268435456,
+    "total_output_bytes": 16777216
+  },
+  "files_sha256": {
+    "research/l02_a1/CONTRACT.md": "2628b3bd23feb14ac9e6c3cd47570625d651a4f5cb7f3d9170aad7da009a8986",
+    "research/l02_a1/compare.py": "e6c3d7b68da3139a283153e7ed57c9753aab5d8a14b9036e2525db231a81b123",
+    "research/l02_a1/microchecks.py": "227902d11b545b52f0ec3a778949d6986920fc269605b6679f152c4762d18ad3",
+    "research/l02_a1/models/hex8_16.json": "fb9ca6808ec32bfb6729aad42db7a7dd49f0501509ab3d6e38164daeac4c5277",
+    "research/l02_a1/models/j7_4.json": "c3356558b6f3594679490dab647c589a7b1ff33f48fef66d4ccaf9a830630c58",
+    "research/l02_a1/models/l1_16.json": "827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a",
+    "research/l02_a1/preflight.py": "6fad88f10f6e75f783cec397ddfc4576f8bb4ea8b6ddcbd20c2f327d833ee011",
+    "research/l02_a1/pytest.ini": "b81d9323454f1f33d6110069cc270a0fee6b25aa4ac1cdb76c65d1343030c9db",
+    "research/l02_a1/reader.py": "bf562532e2a2f101fa9625c484188b83f814900767be98aedacc43deb2a8e2e3",
+    "research/l02_a1/run_case.py": "b278cef767784557ed51dc56166ce503f11f5925adc624d331891ff14a311bf0",
+    "scripts/ci_windows_job_synthetic.py": "8633b3147fdc92b303aa2e7ad821797e5827292836a8f92f7dce55bfaddcc435",
+    "scripts/development_autonomous.py": "537393c82face7292960ea3146ab41d9dc2ef26fd376235c313d004809383726",
+    "scripts/development_autonomous_l01_windows.py": "fd26b4779ddb63e0f7b84540e9d8f27d6cee4aa33d4314ea0f41e879dd4e2965",
+    "scripts/development_autonomous_l02_a1.py": "72ecc6be0a648916c46fa9fe7a6782dd8f7b2af9e72192701bf132a6753cfb51",
+    "tests/l02_a1/test_cases.py": "8030c3be33f92e7dcf5eda97928e9b58f2110c38dc781451a8b86d9154139eca"
+  },
+  "global_solves": 4,
+  "max_attempts_each": 1,
+  "mechanics_reference": "J7-DX-TRACTION-REPARTIE-FLECHE-V1",
+  "nodeids": {
+    "A": "tests/l02_a1/test_cases.py::test_l02_a1_A_l1_16",
+    "B": "tests/l02_a1/test_cases.py::test_l02_a1_B_hex8_16",
+    "C": "tests/l02_a1/test_cases.py::test_l02_a1_C_mean_4",
+    "D": "tests/l02_a1/test_cases.py::test_l02_a1_D_hex8_4"
+  },
+  "output_root": "E:\\qf_l02_a1_20261214\\run",
+  "python": "E:\\qf_l02_a1_20261214\\venv\\Scripts\\python.exe",
+  "qualification": "development only; no promotion",
+  "root": "E:\\qf_l02_a1_20261214\\source",
+  "schema": "qf-l02-a1-development-v1",
+  "wheel": "E:\\qf_l02_a1_20261214\\wheel\\qf_solver-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "c9d77d5826e0b99c4572634b68bde8b6eb8f52e98f5cde736fd55175c7650b94"
+}

@@ -1,0 +1,104 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________________________ test_l02_a1_B_hex8_16 ____________________________
+
+>   def test_l02_a1_B_hex8_16(): _case('B')
+                                 ^^^^^^^^^^
+
+..\source\tests\l02_a1\test_cases.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\source\tests\l02_a1\test_cases.py:20: in _case
+    module.main(case)
+..\source\research\l02_a1\run_case.py:54: in main
+    result = qf_solver.solve_model(m)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\venv\Lib\site-packages\solveur\api\public.py:176: in solve_model
+    result = AnalysisRouter().solve(model, telemetry=telemetry, source_sha=source_sha)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\venv\Lib\site-packages\solveur\core\router.py:66: in solve
+    return self._solve(model, telemetry=route_telemetry, source_sha=source_sha)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\venv\Lib\site-packages\solveur\core\router.py:155: in _solve
+    return LinearStaticSolver().solve(model, telemetry=telemetry)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\venv\Lib\site-packages\solveur\core\solvers\static.py:236: in solve
+    solution, info = linear_solver.solve(
+..\venv\Lib\site-packages\solveur\core\solvers\linear.py:605: in solve
+    residual, relative = self._validated_residual_metrics(matrix, rhs, solution, normalized, parameters)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+matrix = <Compressed Sparse Row sparse matrix of dtype 'float64'
+	with 20260 stored elements and shape (432, 432)>
+rhs = array([ 0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        , ...  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        , -0.11111111])
+solution = array([-2.64150407e-04, -1.76971584e-05, -8.22912442e-03, -5.25840479e-04,
+       -8.53072117e-06, -3.28180757e-02, -7...4775e+00,  2.45062835e-03,  1.54869654e-03,
+       -1.34810942e+00,  2.48116110e-03,  1.77188098e-03, -1.48758564e+00])
+method = 'direct', parameters = {'backend': 'scipy'}
+experimental_exact_residual = False, guard_observer = None
+exact_residual_check = None
+
+    @staticmethod
+    def _validated_residual_metrics(
+        matrix: csr_matrix,
+        rhs: np.ndarray,
+        solution: np.ndarray,
+        method: str,
+        parameters: dict[str, Any],
+        *,
+        experimental_exact_residual: bool = False,
+        guard_observer=None,
+        exact_residual_check=None,
+    ) -> tuple[float, float]:
+        solution_array = np.asarray(solution)
+        if not np.all(np.isfinite(solution_array)):
+            kind = "nan" if np.any(np.isnan(solution_array)) else "inf"
+            raise NumericalConvergenceError(
+                f"{method} produced a non-finite solution.", diagnostics={"nonfinite": kind}
+            )
+        matrix, rhs, solution = _promote_residual_inputs(matrix, rhs, solution, method)
+        product = matrix @ solution
+        residual_vector = product - rhs
+        residual = stable_l2_norm(residual_vector)
+        reference = max(stable_l2_norm(rhs), stable_l2_norm(product))
+        relative = relative_residual_ratio(residual, reference)
+        limit = validate_residual_failure_tolerance(parameters)
+        if not np.isfinite(residual) or not np.isfinite(relative):
+            raise NumericalConvergenceError(f"{method} produced a non-finite residual.")
+        if relative > limit:
+            if guard_observer is not None:
+                guard_observer(dict(decision="REJECT_RAW", relative=relative, limit=limit))
+            rhs_inf = float(np.max(np.abs(rhs), initial=0.0))
+            solution_inf = float(np.max(np.abs(solution), initial=0.0))
+            product_inf = float(np.max(np.abs(product), initial=0.0))
+            matrix_inf = float(np.max(np.asarray(np.abs(matrix).sum(axis=1)).ravel(), initial=0.0))
+            backward_denominator = matrix_inf * solution_inf + rhs_inf
+            backward_error = (
+                float(np.max(np.abs(residual_vector), initial=0.0)) / backward_denominator
+                if backward_denominator > 0.0
+                else float("inf")
+            )
+>           raise NumericalConvergenceError(
+                f"{method} residual is abnormal: relative={relative:.6e}, allowed={limit:.6e}.",
+                diagnostics={
+                    "matrix_shape": list(matrix.shape),
+                    "matrix_nnz": int(matrix.nnz),
+                    "matrix_inf_norm": matrix_inf,
+                    "rhs_inf_norm": rhs_inf,
+                    "solution_inf_norm": solution_inf,
+                    "product_inf_norm": product_inf,
+                    "residual_norm": residual,
+                    "relative_residual": relative,
+                    "residual_failure_tolerance": limit,
+                    "backward_error_eta_inf": backward_error,
+                },
+            )
+E           solveur.core.errors.NumericalConvergenceError: direct residual is abnormal: relative=5.126351e-06, allowed=1.000000e-07.
+
+..\venv\Lib\site-packages\solveur\core\solvers\linear.py:946: NumericalConvergenceError
+=========================== short test summary info ===========================
+FAILED ..\source\tests\l02_a1\test_cases.py::test_l02_a1_B_hex8_16 - solveur....
+1 failed in 2.47s
