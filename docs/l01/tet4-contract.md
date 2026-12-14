@@ -1,0 +1,27 @@
+# L01: preliminary analytical TET4 contract
+
+This is an incomplete development contract, not qualification evidence. The
+remaining solid, shell, modal, transient, restart and refusal paths are not
+covered. No historical numerical result is transferred or claimed here.
+
+| Case | Public route and size | Independent reference | Observables and limits | Scope |
+| --- | --- | --- | --- | --- |
+| TET4 axial | JSON load and linear_static direct solve; one unit tetrahedron, 4 nodes, 3 free DOFs | Constant-strain isotropic elasticity, homogeneous E=210 GPa, nu=0.3. The supports give strain xx=u, all other strains zero. Volume = 1/6 m³; lambda=E nu/((1+nu)(1-2nu)), mu=E/(2(1+nu)). Applied nodal force F=1000 N. | u=F/(V(lambda+2mu)) m; stress xx=F/V Pa; stress yy=stress zz=lambda u Pa; energy=Fu/2 J. For each nonzero observable, absolute error divided by the analytical magnitude <=1e-8. | This is an exact one-element constrained-strain problem, not a general element qualification. |
+
+TET4 does not expose a serialized element energy; the comparator derives it
+from the reported constant stress and strain as V sigma:epsilon/2. This is a
+field consistency check, not an independently reported solver energy.
+
+The reference follows directly from small-strain Hooke's law and virtual work:
+internal energy V (lambda+2mu) u²/2, differentiated with respect to the sole
+nonzero displacement, equals F. Zero shear and transverse free displacements
+are checked with absolute limits of 1e-6 Pa and 1e-16 m, respectively. Those
+absolute thresholds avoid division by a zero reference. The numerical tolerance
+is deliberately much larger than double precision roundoff and much smaller
+than a 1% perturbation. Mechanical accuracy is distinct from algebraic
+residual, force and moment balances, which remain to be implemented separately.
+
+The fixture matches the topology and loading of `tests/helpers/models.py`'s
+`_tet4_static_model`; its derivation here is independent of QF assembly and
+post-processing. No historical run is reused. Candidate transfer still requires
+a clean, recorded source SHA, installed-wheel origin and actual execution.

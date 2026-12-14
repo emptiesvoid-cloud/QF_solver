@@ -1,0 +1,24 @@
+# L01 preliminary TET4 dynamic contracts
+
+These cases are prepared, not executed or qualified. They use no historical
+run. All nodes of the unit tetrahedron are clamped except node 1 UX, so each
+model has one free scalar coordinate. Density is 7800 kg/m³; E=210 GPa and
+nu=0.3. The models use the public JSON and solve interfaces.
+
+| Case | Reference | Observables and limits | Scope |
+| --- | --- | --- | --- |
+| Modal TET4, one element | With C=lambda+2mu, k=C/6 and consistent mass m=rho/60, f=sqrt(k/m)/(2pi). These follow by integrating the linear vertex function and its square on the tetrahedron. | Frequency, eigenvalue, mass normalization and scalar residual all use 1e-8 normalized error. | One mode only. Cross-mode mass orthogonality is vacuous in this scalar case. |
+| Modal TET4, three free components | The x stiffness is C/6, the two transverse stiffnesses are mu/6, and each consistent mass is rho/60. The two transverse frequencies coincide. | Three frequencies and eigenvalues, independently reconstructed residuals, the mass Gram matrix and the doublet's mass-weighted projector have normalized error <=1e-8. | This model uses a single vertex of one tetrahedron. The doublet is checked as a two-dimensional subspace, without selecting a preferred basis. |
+| Newmark TET4, one element | Undamped free motion with initial q=1e-4 m, v=0. Average acceleration beta=1/4, gamma=1/2, dt=2e-5 s, 40 steps. Its independently solvable discrete phase is theta=2 atan(sqrt(k/m) dt/2); q_n=q_0 cos(n theta), v_n=-q_0 sqrt(k/m) sin(n theta). | Signed displacement history normalized by q_0, signed velocity normalized by q_0 sqrt(k/m), and total energy normalized by k q_0²/2 must each have maximum error <=1e-8. | This checks a single discrete mode and the stated consistent mass and integration parameters. It does not establish general transient accuracy. |
+
+For m, the unit tetrahedron has volume 1/6 m³ and integral of the squared
+vertex shape function is V/10. For k, the only nonzero strain is q in xx,
+so the strain-energy derivative gives k=C V. These expressions are independent
+of QF's assembled matrices. The discrete phase follows from applying the
+trapezoidal rule to the two scalar state equations, rather than replaying a
+QF trajectory. Zero crossings are normalized by the fixed initial amplitude,
+not by a theoretical value near zero.
+
+No native interruption and restart has been implemented yet. In particular,
+serializing a checkpoint or resuming from a checkpoint left by an uninterrupted
+full run would not establish the requested interruption behavior.
