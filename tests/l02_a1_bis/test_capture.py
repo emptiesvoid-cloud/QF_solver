@@ -1,6 +1,7 @@
 """Exact registered native nodeids and a separate synthetic instrumentation check."""
 import importlib
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -48,17 +49,23 @@ def test_capture_preserves_guard(tmp_path):
             assert arrays[key].tobytes() == expected.tobytes()
 
 
+def run_registered(case):
+    if os.environ.get("L02_CASE") != case:
+        pytest.skip("L02-A1 bis native case requires its registered supervisor")
+    run_case.run(case)
+
+
 def test_b0():
-    run_case.run("B0")
+    run_registered("B0")
 
 
 def test_d0():
-    run_case.run("D0")
+    run_registered("D0")
 
 
 def test_b3():
-    run_case.run("B3")
+    run_registered("B3")
 
 
 def test_d3():
-    run_case.run("D3")
+    run_registered("D3")

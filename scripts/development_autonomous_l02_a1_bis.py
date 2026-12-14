@@ -1,12 +1,11 @@
 """Owner-authorized continuation of L02-A1; exact nodes and fresh reservations."""
 import argparse
-from hashlib import file_digest, sha256
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import time
 import xml.etree.ElementTree as ET
 import zipfile
