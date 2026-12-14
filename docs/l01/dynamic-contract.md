@@ -19,6 +19,20 @@ trapezoidal rule to the two scalar state equations, rather than replaying a
 QF trajectory. Zero crossings are normalized by the fixed initial amplitude,
 not by a theoretical value near zero.
 
-No native interruption and restart has been implemented yet. In particular,
+No native interruption and restart has been executed yet. In particular,
 serializing a checkpoint or resuming from a checkpoint left by an uninterrupted
 full run would not establish the requested interruption behavior.
+
+A prospective installed-wheel restart witness is prepared in
+`test_restart_wheel.py`: the same scalar Newmark model runs for 1000 steps in a
+continuous process, a second process writes atomic checkpoints and is stopped
+after an intermediate checkpoint is observed, and a third process resumes
+that checkpoint. The interrupted process must be alive when stopped, must not
+produce a final result, and all its observed descendants must terminate. The
+checkpoint step must be strictly between the initial and final steps. The
+resumed signed displacement, velocity and total energy histories are compared
+to the corresponding continuous steps, normalized respectively by the initial
+displacement, initial displacement times angular frequency, and initial
+energy; each maximum must be at most 1e-8. These criteria precede any execution
+of this restart witness. The existing 40-step Newmark comparison remains a
+separate check against the discrete integrator solution.

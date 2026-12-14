@@ -1,0 +1,15 @@
+import json,sys
+from pathlib import Path
+import qf_solver,solveur
+from solveur.core.errors import InputValidationError
+prefix=Path(sys.prefix).resolve()
+assert prefix != Path(sys.base_prefix).resolve()
+assert all(Path(m.__file__).resolve().is_relative_to(prefix) for m in (qf_solver,solveur))
+try:
+ qf_solver.load_model(sys.argv[1])
+except InputValidationError as exc:
+ message=str(exc)
+ if 'elements[0].nodes' not in message or '99' not in message: raise
+ print(json.dumps({'state':'EXPECTED_REJECTION','exception':type(exc).__name__,'message':message,'origin':qf_solver.__file__,'solve_called':False}))
+else:
+ raise RuntimeError('invalid mechanical connectivity was accepted')

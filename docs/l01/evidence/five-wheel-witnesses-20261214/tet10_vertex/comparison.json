@@ -1,0 +1,35 @@
+{
+  "compare_tet10": {
+    "reference_displacement_m": 3.5374149659863945e-08,
+    "displacement_m": 3.5374149659863945e-08,
+    "reference_energy_j": 1.7687074829931973e-05,
+    "derived_energy_j": 1.7687074829931973e-05,
+    "stress_normalization_pa": 10000.0,
+    "normalized_errors": {
+      "displacement": 0.0,
+      "stress": 1.8189894035458566e-16,
+      "energy": 0.0
+    },
+    "limit": 1e-08
+  },
+  "compare_balance": {
+    "force_imbalance_n": [
+      5.684341886080802e-14,
+      -4.528941842806557e-14,
+      -4.528941842806557e-14
+    ],
+    "moment_imbalance_nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "free_residual_n": 0.0,
+    "maximum_individual_reaction_error_n": null,
+    "normalized_errors": {
+      "force": 8.563548978601147e-17,
+      "moment": 0.0,
+      "free_residual": 0.0
+    },
+    "limit": 1e-08
+  }
+}

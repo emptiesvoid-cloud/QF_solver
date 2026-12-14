@@ -1,0 +1,175 @@
+{
+  "source_commit": "eafc04defed07f67dc8243200e54a4cbc1f45553",
+  "source_tree": "1b7d25014a9302d28f51916e267e882539dcd14e",
+  "wheel_sha256": "32a9c9dcf2ffe065a5f080b2baa7ee7b0b7e7e0c943c65c7bcb3a18a4d50069c",
+  "manifest_sha256": "932f63062c86d5dda183c524e95e06707ee8ad30fed893c80e9edb5dc0620ca5",
+  "controller_commit": "224ccda8015aa0e66fe33be14b668971fef77e99",
+  "limit": 1e-08,
+  "cases": {
+    "tet10_vertex": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet10_vertex]",
+      "state": "PASS",
+      "solver_status": "PASS",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "Qualification scope 'tet10-linear-static' is not readiness PASS."
+      ],
+      "outputs_sha256": {
+        "comparison.json": "a90b59dda0f5bbe43dfc4b2990ddd71deebb2a4f14b909f80685043c8b095a59",
+        "result.json": "a6413e80a1495f7c113d1f95b8b392274df0b9f064725536010b1dbdb16c1395"
+      },
+      "receipt_sha256": "b6c99f5c26269e9d4f5521acc1466c5c3c7c7af9b99919f861a08a079ebc02d4",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.703125,
+        "cpu_user_seconds": 1.40625,
+        "elapsed_seconds": 2.45569680002518,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 140210176,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_temporary_bytes": 0,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      }
+    },
+    "mitc4_membrane": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[mitc4_membrane]",
+      "state": "PASS",
+      "solver_status": "PASS",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+      ],
+      "outputs_sha256": {
+        "comparison.json": "280c587b372605856272b82b3bf31a7a3d4d38a28822750282372262b875f5bf",
+        "result.json": "b25f45bc28f5223316afa092cf00a49efea41c34d3d5943321af33a00d7ca06c"
+      },
+      "receipt_sha256": "b36a8d5f16fdaaf89460534ed816d23f7253c63689724e157a69c278f27ea8fe",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.578125,
+        "cpu_user_seconds": 1.484375,
+        "elapsed_seconds": 2.455392799922265,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 172011520,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_temporary_bytes": 0,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      }
+    },
+    "tet4_modal": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_modal]",
+      "state": "PASS",
+      "solver_status": "PASS",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "Qualification scope 'tet4-modal' is not readiness PASS."
+      ],
+      "outputs_sha256": {
+        "comparison.json": "edb56c8796542f1ee7efde84006d19220d7e34ed6431f769004191c087750b6f",
+        "result.json": "6484cc03d3ef1e2a62d0a1185c0c2c2a8ae12a382bad1a427c8be0730abe283b"
+      },
+      "receipt_sha256": "6db48246c7688e37936ccd623d192711b80ff9ac3ed53744d6f2917fc745c7d2",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.59375,
+        "cpu_user_seconds": 1.453125,
+        "elapsed_seconds": 2.3544423999264836,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 172089344,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_temporary_bytes": 0,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      }
+    },
+    "tet4_modal_three": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_modal_three]",
+      "state": "PASS",
+      "solver_status": "PASS",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "Qualification scope 'tet4-modal' is not readiness PASS."
+      ],
+      "outputs_sha256": {
+        "comparison.json": "d267593228195af92639f013f3c660332fcaf3d56b61d1c6647e4b725ee11932",
+        "result.json": "003550a969bea0a3e041a659474c0cce0178357f0bce0a8aa859c4e61a43a85a"
+      },
+      "receipt_sha256": "564880860fefc80e2384e1749bfa580b7724732322da65cdbdf77f4ffb378661",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.421875,
+        "cpu_user_seconds": 1.640625,
+        "elapsed_seconds": 2.4041746000293642,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 172351488,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_temporary_bytes": 0,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      }
+    },
+    "tet4_newmark": {
+      "nodeid": "tests/l01/test_native_remaining.py::test_installed_wheel_witness[tet4_newmark]",
+      "state": "PASS",
+      "solver_status": "PASS",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+      ],
+      "outputs_sha256": {
+        "comparison.json": "9fdd21547464fc25cf77d93b964a01776b6c7612ef18faf358e195ca0d49bd12",
+        "result.json": "a1af27796761be97f124a957f61c485e80abc1135e8c62364fca0978c23abacb"
+      },
+      "receipt_sha256": "362f9b9915245104adb6974ec8d28fd6cda6f1a4f66e6955994c341de4fba489",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.65625,
+        "cpu_user_seconds": 1.3125,
+        "elapsed_seconds": 2.458972299937159,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 138330112,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_temporary_bytes": 0,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      }
+    }
+  }
+}
