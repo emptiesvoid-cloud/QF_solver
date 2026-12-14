@@ -232,6 +232,13 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "l02-a1-bis":
+        import development_autonomous_l02_a1_bis
+        try:
+            raise SystemExit(development_autonomous_l02_a1_bis.main(sys.argv[2:]))
+        except (OSError, KeyError, ValueError, ET.ParseError, subprocess.SubprocessError) as exc:
+            print(f"L02-A1 bis development case refused: {exc}", file=sys.stderr)
+            raise SystemExit(2)
     if len(sys.argv) > 1 and sys.argv[1] == "l02-a1":
         # Explicit local development scope; the automatic L01 route is unchanged.
         import development_autonomous_l02_a1
