@@ -1,0 +1,318 @@
+{
+  "archives": {
+    "evidence.tar.xz": {
+      "bytes": 13706704,
+      "sha256": "8128e4e60b4dce0ddc49fae773d6758befcedf142657343f664445946f531185"
+    },
+    "receipts.zip": {
+      "bytes": 643988,
+      "sha256": "1e1a380c324ccc8ed9d2db99ac17af1f41ef91ad0072d9219acc8b24d2a886fc"
+    },
+    "states-001.zip": {
+      "bytes": 35941058,
+      "sha256": "00e58c8ec69e2846338e5e33466199176f486332e567e368860e1eb94f748e19"
+    },
+    "states-002.zip": {
+      "bytes": 35957602,
+      "sha256": "98d13f0de99bf528993dd3a722332b4ae28a1d8553768288dd2345906af7bbef"
+    }
+  },
+  "formatting_only": {
+    "research/l03_a/J23_TRANSFER_CONTRACT.md": {
+      "published": "9de5ebb96f7ae5bc9e78cf01739cc7385b251500f703f762395a3f4046d073e6",
+      "sealed": "c3c25639ea3193cf5df11117d2bfcdff94018a32d7bf13f598fd95c1d4b6f72b"
+    },
+    "research/l03_a/PROTOCOL.md": {
+      "published": "ba9c91b8fa164c22f4c72adf2987aa324fe945aa7943f917bca6909474c51df6",
+      "sealed": "bb7293cdef9581cd87915853d5202b2eee20b40deab00ea9eebd831788c77ed2"
+    },
+    "research/l03_a/capabilities.py": {
+      "published": "b6a657e4a0e795b2cc910d3fb8e2e0e46dde0ffb511e30ec85344786af71fcbe",
+      "sealed": "aa2e5850cb8ff7a24fcb0986f434b51d1e1090ea63b11c202a8436c53c48aaf1"
+    },
+    "research/l03_a/l01.py": {
+      "published": "326eaea5d76c75fe59e89f96dde7143cc6ef6c2a9501367931ffb75c2b9d1996",
+      "sealed": "0d6a925b5ca4bc82f18c468d207f4f56fdf9e2724a2e96dd98e4238a4fd2c0d7"
+    },
+    "research/l03_a/model.py": {
+      "published": "47433ac0c24c180b10d7b6f42f43f17b7d6a4c7ff3d76445d8711df3d7da1f5e",
+      "sealed": "240d3add67d4fcf30028062bd19a546088ff3b9fed068669475df4adf3802fa7"
+    },
+    "research/l03_a/native.py": {
+      "published": "ad3e635ff309b6ce2a04e3d31a8c1fad6478222ef1cd2a3c82388d6b6ec88355",
+      "sealed": "3ff68fa4e7ba042b20dfbc1d4324c11a1b71eb980ae057c81b96058bf3ec847f"
+    },
+    "research/l03_a/preflight.py": {
+      "published": "49fedf99e5f9233a8fb1ce4bb33bf2043a00227c0da798e7c829eb6e8cc89ce2",
+      "sealed": "77c4e02aba52ba50ac2e957092ed4ba38dbf62e406d192126b314c33bc7e3c2b"
+    },
+    "research/l03_a/seal.py": {
+      "published": "0b5a4e43473571de084572f9d7f0fbb17c7f4b66efef5f72dca53464641bc30e",
+      "sealed": "9d762c6bd8bee0a76ab727fa349c629bb283a4b89aca00c66c3a37de458da656"
+    }
+  },
+  "frozen": "dfdd3cfd053312ab2da4d66870b8cc31c782d1c0",
+  "frozen_commits": {
+    "design02": "1e1a4347ec4689c609bcc2e7dfcc5f6db3fb06ec",
+    "first": "d2196d7108ab19ce286babf4366ec182f850f093",
+    "ready": "c4bf0ba422a70c83773597df83529d16d6a0180c"
+  },
+  "gates": {
+    "design": "52a8af1f4f5b1e639eb0644d868c4c01e6b80b7bade7065b44cfd2047649dca9",
+    "design02": "c8275c5f39ccf806984aeb85b28e63e7ad0d864567d6a36c1e60a906e22087cd",
+    "invoked": "2c73981200ec7947dc317571f9f4ea2296fc753396dc8881f32c3a5c2e8933e9",
+    "ready": "ca58854231b490f7a39fb3ed44d23de8b5a888976ffddd84034133f643103390"
+  },
+  "installed_threads": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.29"
+    },
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.28"
+    }
+  ],
+  "j23": {
+    "archive": "60ccd57b91454098284c1bdaf03a268790af0fde44e3f89ab51cd7d761c0f384",
+    "mechanical_retries": 0,
+    "missing_aster": [
+      "full energies",
+      "complete physical residuals",
+      "full states and velocity and acceleration series"
+    ],
+    "model": "5d2529623546177e61afacf5147e43e33c649e59a89751aa54a9be253276a525",
+    "native": {
+      "finish_epoch": 1797354277.7398536,
+      "n_steps": 800,
+      "result": "304eee92037da53063b348fd9982b9f3ed87b9b0bb4f8cb6ffac54e09239a98d",
+      "save_seconds": 2.149097300003632,
+      "seconds_public": 248.50897180000902
+    },
+    "profile": {
+      "blocking_errors": [],
+      "cross_N2": -7.435417915934955e-19,
+      "evaluation_gap_norm_N": 4.959140827445218e-09,
+      "exact_norm_N": 1.0518756484935112e-08,
+      "exact_squared_N2": "153389962751100942253062858068983903096169013781141357425135117041228700834665274048994513465427861868960207212345/1386334847060407429789207092071541851718218537687908287585239790307310653902812811519987203052069789048695605480701785914487078912",
+      "final_native": 1.159714507731127e-08,
+      "max_component_index": 1244,
+      "raw_squared_N2": "749827845879623349054639141/5575186299632655785383929568162090376495104",
+      "run_verdict": "WARNING",
+      "scope": "descriptive check on preflight CSR confirmed by native terminal vectors",
+      "source_K": "fb64c92ae9b89d3356841eae4874fcd3caebf70253a3a2f9a580c7921ec00f27",
+      "source_M": "18f0cda408ac3d0443f6639c97ce73e26b623799fa522226965fbbffe8a98ef3",
+      "state_sha256": "e825c692d3dd30e658190dc429c5054fd3a2ad20f0e451a0b5e1a60f4db43d93",
+      "status": "PASS",
+      "termwise_native_matches": true,
+      "verification_profile": "engineering",
+      "warnings": [
+        "770 audit warning(s) present.",
+        "Qualification scope 'tet10-transient-dynamic' is not readiness PASS."
+      ]
+    },
+    "public_invocations": 1,
+    "source": {
+      "attempt": "ccdbd46ee9e9acb242b486bbf0a12ca1a9d05b7da722fb0246e89fff7a3495d8",
+      "case_manifest": "8fbffb43b9d300b87ec6d2b82c46875bfae06ecbe8141e1da9378d2824a195d7",
+      "execution": "ec58759af17a9b2c2061b684cbac799fbd3ba5e341fcf7c7f19b3f2156a897b9",
+      "files": {
+        "data/j13_tet10_8x4x4_model_inputs.npz": "c2bc590c8bbadaf1497b8c7f005c062f416ab9844d85fc130bb19523f02476ae",
+        "data/j13_tet10_8x4x4_qf_history.npz": "7bb5da33a9e1625a76a54194087ee960868eede297a8aba1d66dcabf56090b33",
+        "data/j13_tet10_8x4x4_qf_result.json": "86b77096fb2e3cd49de3b4ffad9bedef88772f7b8aceaee6fa702aee7d8f5263"
+      },
+      "source": "b2f4c09ab0f0308fd7f6aaf775141deb7a263dbf"
+    },
+    "transfer": "PASS_TRANSFER"
+  },
+  "l01": {
+    "archive": "67a2c86465d261aa3c3a564fd36b19f431e6a46f0f840b3b15db325c7a5b967e",
+    "archive_entries": 1586,
+    "capture": 0,
+    "counts": {
+      "rejections": 16,
+      "warning_cases": 112,
+      "warning_outputs": 128
+    },
+    "diagnostic": "ARCHIVED_STATE_EQUILIBRIUM_ERROR_DOMINANT",
+    "reference_runs": [
+      {
+        "conclusion": "success",
+        "id": 49284142140,
+        "name": "L01 installed mechanical evidence",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 49313114293,
+        "name": "L01 installed mechanical evidence",
+        "status": "completed"
+      }
+    ],
+    "run": {
+      "checks": {
+        "failed": 0,
+        "full_engineering_campaign": "SKIPPED",
+        "skipped": 6,
+        "success": 35,
+        "total": 41
+      },
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "2614575591f20d48a687563fcfcf766b027bab77",
+      "jobs": {
+        "by_category": {
+          "Automatic L01 matrix": 6,
+          "Automatic L01 pilot": 2,
+          "Build wheels": 8,
+          "No-FEM preflight": 8,
+          "independent-review": 1,
+          "proposal": 1
+        },
+        "failed": 0,
+        "success": 26,
+        "total": 26
+      },
+      "pr": 184,
+      "pr_state": {
+        "base_branch": "0.3.0",
+        "base_sha": "3cf1e43dba073c37b1c3df1ae5e1edadad274073",
+        "draft": true,
+        "head_branch": "ci/l01-automatic",
+        "head_sha": "2614575591f20d48a687563fcfcf766b027bab77",
+        "merge_state": "CLEAN",
+        "mergeable": true,
+        "review_decision": "",
+        "state": "OPEN"
+      },
+      "repository": "emptiesvoid-cloud/QF_solver",
+      "run_attempt": 1,
+      "run_id": 49284142140,
+      "state": "completed",
+      "tested_merge_sha": "923ddf7c0eb9158bb1dbbf99715319697796493f",
+      "tested_merge_tree": "ebe19c6a0802b9865b3dc417a39b2829f3581943"
+    }
+  },
+  "not_ancestor_PR200": "4a8e2f90cba1cd23b87fbdca4ee1889f06369b92",
+  "observed_updates": [
+    {
+      "changed": 53,
+      "end": "dfdd3cfd053312ab2da4d66870b8cc31c782d1c0",
+      "folder": "research/l02_b3d/",
+      "src": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+      "start": "5899bb07e6aaca1cc465dd7605652f4b718ad7e0"
+    },
+    {
+      "changed": 64,
+      "end": "1bba1fb5cbbd17ff88073df2dc7eb39a447c25f1",
+      "folder": "research/l02_b5a/",
+      "src": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+      "start": "dfdd3cfd053312ab2da4d66870b8cc31c782d1c0"
+    }
+  ],
+  "repo": "emptiesvoid-cloud/QF_solver",
+  "study": "L03-A",
+  "target": "0.3.0",
+  "through_offline02": {
+    "jobs": 29,
+    "max_descendants_after": 0,
+    "nonzero_exit": [
+      "intake",
+      "intake02",
+      "build",
+      "acquire",
+      "l01",
+      "model",
+      "preflight",
+      "balances"
+    ],
+    "peak_commit": 935096320,
+    "peak_sampled_rss": 814153728,
+    "seconds": 449.74673599997186
+  },
+  "wheel": {
+    "base": "dfdd3cfd053312ab2da4d66870b8cc31c782d1c0",
+    "build_backend": "setuptools 84.2.1",
+    "entries": 658,
+    "environment": [
+      {
+        "name": "contourpy",
+        "version": "1.3.2"
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1"
+      },
+      {
+        "name": "fonttools",
+        "version": "4.58.0"
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.4.8"
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.10.3"
+      },
+      {
+        "name": "numpy",
+        "version": "2.2.6"
+      },
+      {
+        "name": "packaging",
+        "version": "24.2"
+      },
+      {
+        "name": "pillow",
+        "version": "11.2.1"
+      },
+      {
+        "name": "pip",
+        "version": "24.3.1"
+      },
+      {
+        "name": "psutil",
+        "version": "7.0.0"
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.2.3"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "2.9.0.post0"
+      },
+      {
+        "name": "qf-solver",
+        "version": "0.3.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.15.2"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.6.0"
+      }
+    ],
+    "epoch": "1797351357",
+    "installed": "4c01d80d2c868cc3b2d7658f1cdf3272b1c1ff61aaee525b857eba37b45f463d",
+    "installed_count": 658,
+    "installed_record_hashes": 662,
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "record_rewritten_by_pip": true,
+    "sha256": "0240b8fbcd046798e231a9b898e27ac82e0dd73bec70ca6b85a651b217725793",
+    "size": 1860913,
+    "source": "275215edd49a54f0ee4f68d5f09134d3ae5092c88872ab08adb776146d321f2f",
+    "src": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+    "tree": "48df70e3f57171add4c5006683794d29f715307b",
+    "wheel": "qf_solver-0.3.0-py3-none-any.whl"
+  }
+}

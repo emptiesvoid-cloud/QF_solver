@@ -1,0 +1,50 @@
+{
+  "attestation": "UserPromptSubmit.event.model",
+  "base": "82933d3906d670647dacb82406e70c2cf8af81a6",
+  "branch": "work/0.3.0-l02-b3f-mitc3-polynomial-consistency",
+  "campaign": "L02-B3f",
+  "files": {
+    ".gitattributes": "7593a045af2746c57940401dd574cd19ccf13166cd5167dfc3a5e00191879cd3",
+    "INTAKE.json": "2454ca30903e9957e7adffb508c31041d26def9c7cddf819f4b9208d333d0b75",
+    "MANUFACTURED_FIELDS.json": "a55b846500b72993079f6bccbeb15bd7bdf2d52f451e126ee6fef214d65f4db2",
+    "POLYNOMIAL_BASIS.md": "41a2d4f072bb2723555f4e8fe6fa456033f93e421a726e92ab85950974552111",
+    "PROTOCOL.md": "69ae5b2ee2fa40db4713750aa8c5d88f47f3bc1b3b49d40981ce5c74f5b5e232",
+    "READING.json": "177cb064d63c1eb3d1170b9bd58ef68946f1f1f6d50e97167b56b6f3d694dbe8",
+    "SELECTION.json": "00cdcd4d44623f91daa49862d1594e275f6d6f28f098206bcaf51f17e19d9b35",
+    "bootstrap.py": "442d604329e00ee3916a1f910c1d36eb573d0d64f9df2098d98c5c84b7b0d6d6",
+    "capture.py": "10f9fb8cce6132e636d0fb0236849bf7d189b22a6cdbefae6369f10ca4604b9d",
+    "fcore.py": "c56cd6a33171ccaf4cf0b78b626a8398c603b07f336a49651196a7b0126fbe26",
+    "job.py": "596e0fdf56e9ad76bf7e59f93e64a40c19ba25018fd76b345cfb78906610207c",
+    "pick.py": "345aaf9f968b5c6d43acc8ba86d7a80e470c3815d69fce0fc4c6cd91f6e01479",
+    "requirements.txt": "073f396eb474eca35bebfc54af500cdff1e8ca9472d4f22fe67a694e31b1fc4a"
+  },
+  "maxima": {
+    "global_calls": 0,
+    "global_factorizations": 0,
+    "job_commit_bytes": 2147483648,
+    "macrocells": 8,
+    "seconds": 3600,
+    "threads": 1,
+    "triangles": 16
+  },
+  "model": "gpt-6.3-astra",
+  "scope": "Owner mandate sections 2-4, 6, 14-15. Local element arrays and offline verification only.",
+  "selection": "00cdcd4d44623f91daa49862d1594e275f6d6f28f098206bcaf51f17e19d9b35",
+  "slices": {
+    "AC40-inner.npz": "e7645a6d53eeca74890f84ab491c352986f1e042bc1dfe790c6ba4eb2b72b50c",
+    "AC40-mean.npz": "b070e6a3e15db26e9d2e17e66ac118c7409e67bb996cf9267121d38722feb299",
+    "AC40-south.npz": "6cfca9d97890717fd63eab95be03c18351b90bcdb9d1a8be11772511f6247306",
+    "AC80-inner.npz": "8a93365e896f5792c13df186c0ad3c933a9eea7c0c9aff0e99a0f8650795a096",
+    "AC80-mean.npz": "5064979f02474e9e79c44b90291223328bf5aed8a7a6b32d589c81a802d24e05",
+    "AC80-south.npz": "129f1e39a9796da108b350e112441d1887c2cf553cfe07ac25f5c78177f77680",
+    "DAM40-inner.npz": "2e25df1f997156d7285617c7b0054c2c2278352585472542ff76c217db028250",
+    "DAM40-mean.npz": "b992b38e9e1a0680a3e3ec8b3d6a1c751b857a1de1817b59eff9e80e81e67f84",
+    "DAM40-south.npz": "be228e98bc7ceff204e99921f1493ee76babafa2b17c2991862e14b42bf1885a",
+    "DAM80-inner.npz": "30b79e8c27a3e1f7a57a208f52697c28539022d9ccd609884161ab04494cb4a4",
+    "DAM80-mean.npz": "66dc2b893ce45dd172118c436e354f72f5724986c81463c581eec134871fa964",
+    "DAM80-south.npz": "d96520e0a383090ec133dcb45bf21cfbaac21d046cd07bde6bba0843570d7a04"
+  },
+  "supervisor": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+  "utc": "2026-12-15T15:15:49.772458+00:00",
+  "wheel": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2"
+}

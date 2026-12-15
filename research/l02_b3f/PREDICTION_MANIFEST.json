@@ -1,0 +1,39 @@
+{
+  "calibration_parameters": 0,
+  "criteria": {
+    "amplitude": 0.1,
+    "closure": 1e-10,
+    "cos": 0.99,
+    "remainder": 0.1,
+    "sig_over_Qr": 0.01,
+    "sign_errors": 0
+  },
+  "holdout": 12792,
+  "prior": "34ee41c0bb6d0dcec0a638a59813f9d32c9f6619",
+  "scope": "Only arithmetic prediction of archived macrocell means",
+  "sources": {
+    ".gitattributes": "7593a045af2746c57940401dd574cd19ccf13166cd5167dfc3a5e00191879cd3",
+    "DERIVATION.md": "9e9369a131381b972f93bffdae22c2792179c8724b5702b9b8c5bcc61a69ac6a",
+    "EXECUTION_MANIFEST.json": "d672402ccf1c3ef259730f7f94510ca3234d9effbc15319046c835607470edd8",
+    "INTAKE.json": "2454ca30903e9957e7adffb508c31041d26def9c7cddf819f4b9208d333d0b75",
+    "MANUFACTURED_FIELDS.json": "a55b846500b72993079f6bccbeb15bd7bdf2d52f451e126ee6fef214d65f4db2",
+    "OPERATOR_SEAL.json": "df13ba3bca6e20e67daa0f951ae817d1bd1067d760ff14d87850738177c2829d",
+    "POLYNOMIAL_BASIS.md": "41a2d4f072bb2723555f4e8fe6fa456033f93e421a726e92ab85950974552111",
+    "PROTOCOL.md": "69ae5b2ee2fa40db4713750aa8c5d88f47f3bc1b3b49d40981ce5c74f5b5e232",
+    "READING.json": "177cb064d63c1eb3d1170b9bd58ef68946f1f1f6d50e97167b56b6f3d694dbe8",
+    "SELECTION.json": "00cdcd4d44623f91daa49862d1594e275f6d6f28f098206bcaf51f17e19d9b35",
+    "TAYLOR_EXPANSION.md": "eb15fd550810a1e665684611f921b50ad585f4117906552aafed0c784c1c1dac",
+    "basis.py": "ea2581bb10d7736b7b935e2ab9f72f071d849b77243015c080d38a6cce7e4b27",
+    "bootstrap.py": "442d604329e00ee3916a1f910c1d36eb573d0d64f9df2098d98c5c84b7b0d6d6",
+    "capture.py": "10f9fb8cce6132e636d0fb0236849bf7d189b22a6cdbefae6369f10ca4604b9d",
+    "fcore.py": "c56cd6a33171ccaf4cf0b78b626a8398c603b07f336a49651196a7b0126fbe26",
+    "job.py": "596e0fdf56e9ad76bf7e59f93e64a40c19ba25018fd76b345cfb78906610207c",
+    "pick.py": "345aaf9f968b5c6d43acc8ba86d7a80e470c3815d69fce0fc4c6cd91f6e01479",
+    "polynomial.py": "f35382ea947c37d2030adb89ac81d41a33007dca26951d3d4f7fbf48f26f0da1",
+    "predict.py": "55f9549933a3539d09d020e40d4371b318144efba0288dbae986c734122f3932",
+    "requirements.txt": "073f396eb474eca35bebfc54af500cdff1e8ca9472d4f22fe67a694e31b1fc4a",
+    "rigid.py": "45ffbd0da30805bc9f6d6e634580ea4ddc2581f3b81824801c3c1395822198ac",
+    "work.py": "996aade2d0f871c6bf6a88533147ca0dd198bb7e9e55d51ef8436702a2074e8f"
+  },
+  "utc": "2026-12-15T15:23:10.305192+00:00"
+}
