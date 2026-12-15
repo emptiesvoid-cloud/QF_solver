@@ -1,0 +1,29 @@
+{
+  "api": {
+    "elapsed_s": 25.216325100001995,
+    "state": "RETURNED",
+    "status": "PASS",
+    "utc": "2026-12-15T09:30:14.795887+00:00"
+  },
+  "files": {
+    "K.npz": "1a0678432dcb3961f12cbced72edea84ef92b99b4d5ae976a506a01c6b37ebe0",
+    "api.json": "d9e0e12580e3c559685df664cc8e85ba5c5a7e435666b1864c578866be70156f",
+    "export.json": "5dcdf70e0956709f85893166bd52f1b30981209b2becb40bbd389d9785c88e27",
+    "imports.json": "d56de57570fad03e3a0703775d350d9d6469dfa243460bdca463ae74867716a4",
+    "junit.xml": "7ec0c0d5b295d18ae3e79c984b35494910660eca5bc9938861717ff71e688ef8",
+    "native-fields.npz": "8c097586626db5255948895d2dab039036f1d200ea6c4f8cd7feedda28a6219a",
+    "native.json": "8c54d85294e7cf3acba12f7119e997baad0a91a742d24546e1c01a51b3e671af",
+    "observation.json": "d5cef237cd71db11d436fb4fa7589f1c768c9d573d12ac80d19d4fce034edb80",
+    "primary.npz": "618d3ea6227fd808c83b5d9a756313623b104e1cbf81e8c1caa896aec1243e05",
+    "product.json": "1f6b548b8598a6afb1f18e06d61fbb5579d04f228a870fc9eef712359d93754a",
+    "reduced.npz": "285e155b4267069afe75065bfce95e43e27a1ef0f7f5c87efd0575ea73fb3951",
+    "reservation.json": "7c3bf259190becea3284911304b353900ac922520b83f4730dc7b35714d851a9",
+    "started.json": "d5e2ae7aedcd3621a63d42186978dabae13c045be03e55fbfa5292655abe71e0",
+    "transform.npz": "5251955bdaf15dee18e8bfbd26b76952eb0cfccbff28fb940d179d551be363c5"
+  },
+  "id": "AC",
+  "invocations": 1,
+  "job": true,
+  "junit": true,
+  "utc": "2026-12-15T09:30:19.398219+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "adapter_sha256": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+  "argv": [
+    "E:\\qf_l02_b2b_20261215\\venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "E:\\qf_l02_b2b_20261215\\campaign\\frozen\\research\\l02_b2b\\replay.py",
+    "--archive",
+    "E:\\qf_l02_b2b_20261215\\delivery\\L02-B2b-public.zip",
+    "--extract",
+    "E:\\qf_l02_b2b_20261215\\reread\\public"
+  ],
+  "cwd": "E:\\qf_l02_b2b_20261215",
+  "disk_paths": [
+    "C:\\Users\\private\\.codex\\worktrees\\l02-b2b\\qf_solver",
+    "E:\\qf_l02_b2b_20261215"
+  ],
+  "environment": {
+    "BLIS_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp\\mpl",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PIP_RETRIES": "0",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TEMP": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp",
+    "TMP": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp",
+    "TMPDIR": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "limits": {
+    "archive_limit": 2147483648,
+    "disk_floor": 2147483648,
+    "memory": 4294967296,
+    "processes": 256,
+    "rss_soft_limit": 4294967296,
+    "seconds": 1200,
+    "stream_limit": 8388608,
+    "temporary_limit": 2147483648,
+    "total_limit": 16777216
+  },
+  "name": "public-replay",
+  "science_clock_s": 400.87625217437744,
+  "utc": "2026-12-15T08:58:30.946654+00:00"
+}

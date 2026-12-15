@@ -1,0 +1,141 @@
+{
+  "compatible": true,
+  "condensed_rotations": 768,
+  "dense_static_prediction": {
+    "audit": false,
+    "rank": false,
+    "spd": false
+  },
+  "elements": 384,
+  "family": "MITC3",
+  "fixed": 30,
+  "free": 1440,
+  "geometry": {
+    "defined": 122,
+    "non_coplanar": 123,
+    "quad_ranges": {
+      "AC_deg": [
+        2.7806192974909147,
+        2.7861851040062224
+      ],
+      "BD_deg": [
+        2.7806192974909147,
+        2.7861851040062215
+      ],
+      "aspect": [
+        1.0992880577032065,
+        1.1000000000000056
+      ],
+      "d0_m": [
+        5.7060233783001644e-05,
+        5.713409488599586e-05
+      ],
+      "d1_m": [
+        -5.7134094885995734e-05,
+        -5.706023378300125e-05
+      ],
+      "d2_m": [
+        5.706023378300125e-05,
+        5.7134094885995734e-05
+      ],
+      "d3_m": [
+        -5.713409488599586e-05,
+        -5.70602337830017e-05
+      ],
+      "fourth_from_ABC_m": [
+        0.00022795299802666393,
+        0.00022854279351010786
+      ],
+      "fourth_over_long_edge": [
+        0.032634645386780806,
+        0.03271908282177635
+      ],
+      "jac3_max_m2": [
+        1.1095867049406456e-05,
+        1.111737787854911e-05
+      ],
+      "jac3_min_m2": [
+        1.1087203145110975e-05,
+        1.1094383655093684e-05
+      ],
+      "max_abs_m": [
+        5.706023378300373e-05,
+        5.713409488599586e-05
+      ],
+      "max_cond_J": [
+        1.0992900751091434,
+        1.1000000000000059
+      ],
+      "max_distance_over_long_edge": [
+        0.008168966898067821,
+        0.008179541143306494
+      ],
+      "min_orientation_cosine": [
+        0.9999999999182949,
+        0.9999999999794149
+      ],
+      "native_planarity_ratio": [
+        0.00022795299802666393,
+        0.00022854279351010786
+      ],
+      "normal_max_to_center_deg": [
+        1.3916562590497974,
+        1.3935434850239152
+      ],
+      "projected_det_max_m2": [
+        1.109258954456303e-05,
+        1.111411134429907e-05
+      ],
+      "projected_det_min_m2": [
+        1.1085407872455574e-05,
+        1.109259418067434e-05
+      ],
+      "transverse_turn_deg": [
+        1.8749999999999836,
+        1.8750000000000122
+      ]
+    },
+    "triangle_min_jacobian": 4.4354749999999764e-05,
+    "wrench_target": [
+      0.0,
+      0.0,
+      4.4482216152605,
+      0.0,
+      -1.3558179483314003,
+      0.0
+    ]
+  },
+  "id": "MITC3-M2-FZ",
+  "load": "FZ",
+  "loaded_sha256": "d0eb48516b78b06cd16e3ce7f19cd97526bccdf61f47a6a5c419ffca7001ee1e",
+  "lot07_eligible": false,
+  "mesh": "M2",
+  "mesh_status": "PASS",
+  "model_sha256": "6ba80f3422e06e5d4dc5d0f88bd0a4cfff55680eb80f9eef4d49db445872874f",
+  "native_mesh_quality": "VALID",
+  "nodeid": "research/l02_b4/test_native.py::test_state[MITC3-M2-FZ]",
+  "nodes": 245,
+  "nx": 48,
+  "ny": 4,
+  "route": "EXPERIMENTAL_ROUTE",
+  "route_descriptions": [
+    {
+      "analysis": "linear_static",
+      "element_family": "MITC3",
+      "formulation_or_route": "linear_static",
+      "material_model": "shell_isotropic",
+      "message": "MITC3 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+      "reason": "EXPERIMENTAL_ROUTE",
+      "registry_maturity": "EXPERIMENTAL",
+      "status": "EXPERIMENTAL_ROUTE"
+    }
+  ],
+  "scope": {
+    "qualified_scope": null,
+    "route_status": "EXPERIMENTAL_ROUTE",
+    "verdict": "NOT_QUALIFIED_BY_SCOPE"
+  },
+  "tip": 242,
+  "total": 1470,
+  "warnings": 0
+}

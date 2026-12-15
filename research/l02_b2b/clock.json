@@ -1,0 +1,8 @@
+{
+  "epoch": 1797324710.070678,
+  "includes": "setup jobs, synthetic, preflight, native, idle, post, review, aggregate",
+  "monotonic": 55330.7114038,
+  "seconds": 7200,
+  "setup_s": 65.31832420000137,
+  "utc": "2026-12-15T08:52:55.388981+00:00"
+}

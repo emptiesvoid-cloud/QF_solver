@@ -1,0 +1,31 @@
+{
+  "active_process_limit": 256,
+  "active_processes_after": 0,
+  "archive_soft_limit_bytes": 2147483648,
+  "captured_bytes": {
+    "stderr": 0,
+    "stdout": 65,
+    "total": 65
+  },
+  "command_sha256": "7153aa069ab2c584846d1d8bbdc5149f436ea07ed19806639157ef0dce8a8f70",
+  "cpu_kernel_seconds": 0.640625,
+  "cpu_user_seconds": 4.75,
+  "elapsed_seconds": 6.11937670000043,
+  "exit_code": 0,
+  "files": {
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "a8adb88387f77df99b62f95a2db8b02ff8ceef08a3c61c0ecdb1ccfe70031a88"
+  },
+  "finished_utc": "2026-12-15T09:51:23.626368+00:00",
+  "job_commit_limit_bytes": 4294967296,
+  "name": "public-replay",
+  "peak_job_commit_bytes": 226713600,
+  "peak_sampled_archive_bytes": 192526577,
+  "peak_sampled_process_count": 3,
+  "peak_sampled_rss_bytes": 192352256,
+  "peak_sampled_temporary_bytes": 0,
+  "rss_soft_limit_bytes": 4294967296,
+  "science_clock_s": 404.24740982055664,
+  "stop_reason": null,
+  "temporary_soft_limit_bytes": 2147483648
+}
