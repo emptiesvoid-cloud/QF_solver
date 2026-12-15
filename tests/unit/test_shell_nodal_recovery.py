@@ -37,6 +37,7 @@ LAM = {
 EPS = np.array([0.002, -0.003, 0.005])
 CURV = np.array([0.2, 0.3, 0.1])
 RTOL = 1e-12
+VTU_TEXT_RTOL = 5e-12
 FIELDS = ("membrane_strain", "curvature", "shear_strain")
 
 
@@ -255,7 +256,9 @@ def test_public_export_of_available_and_undefined_shell_fields(tmp_path):
     assert point["HasShellTopNodalVonMises"][node] == 0
     assert point["HasShellTopNodalVonMises"][1] == 1
     assert point["ShellTopNodalVonMises"][node] == 0.0
-    assert_relative(point["ShellTopNodalVonMises"][1], rows[1]["shell_top_von_mises"])
+    np.testing.assert_allclose(
+        point["ShellTopNodalVonMises"][1], rows[1]["shell_top_von_mises"], atol=0.0, rtol=VTU_TEXT_RTOL
+    )
     assert np.array_equal(cell["HasShellTopVonMises"], [1, 1])
     zero = copy.copy(result)
     object.__setattr__(zero, "nodal_results", [{"node": 0, "shell_top_von_mises": 0.0}])

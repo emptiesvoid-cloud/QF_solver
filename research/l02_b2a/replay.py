@@ -27,6 +27,7 @@ def canonical(value):
 
 
 def numeric_difference(actual, target, scale, tolerance):
+    scale = float(scale)
     absolute = float(np.max(np.abs(actual - target)))
     relative = absolute / scale if scale else None
     return dict(
