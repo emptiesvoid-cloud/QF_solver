@@ -1,0 +1,20 @@
+{
+  "native/AC40-inner-0.npz": "10e4c2ec8ba1179f2ad445fc507edd84b1edfb7bab94169e09e9e1daee4a38de",
+  "native/AC40-inner-1.npz": "ed9001ead35733635a6f41db249806f02aaa4c5e4e1678abcab041479702e871",
+  "native/AC40-south-0.npz": "36a5b0e4c5cf35fd7279cb1c7afd701f7e1639ad709c801685c624c951cece5f",
+  "native/AC40-south-1.npz": "5dd5f2bab8cd4534cd1a111d80eebd15cdfbabe83d8463062a210bec0c637d5a",
+  "native/AC80-inner-0.npz": "61196417f62bc19ed53ceca369709fc473c41e800d6b6df312770594a7e52503",
+  "native/AC80-inner-1.npz": "e84c36d285db1a6f5f5e016998759598b2a781bc334524114043d8b0f9ab1170",
+  "native/AC80-south-0.npz": "e07e8b07320b2009140977c5aed0eb4cde1730ea7e7a88b29fa41da8a4989df9",
+  "native/AC80-south-1.npz": "25061f6fdc5fea2d99a95237f141c556ab4ced12954fb77211901526141c4061",
+  "native/DAM40-inner-0.npz": "90356d0d6024a6bfa85fa8e08424c1e1aafeb5fba533de766fad48630ea54841",
+  "native/DAM40-inner-1.npz": "3f13fc5ec28fee2b62e0aabc4211fafbc272ad47b0ba471cc55d7fb0cfa84448",
+  "native/DAM40-south-0.npz": "b59f6372a5e2710257ca7619a20a8c6936bd6f640448db9effcb4e4c99a7d776",
+  "native/DAM40-south-1.npz": "3d6629fe7179be9c3a1eeed8eed4baf80ac7c919d66df9de183d8acb0d33e6cb",
+  "native/DAM80-inner-0.npz": "6a31ae2fad0dbcafc0809df7292f838eccc7bf73f90d56d8038a89ea422099d3",
+  "native/DAM80-inner-1.npz": "7a54a2d8c03f86aa12e265e480eb5201b6034c69ce8cb3360c01057d22ecc5a8",
+  "native/DAM80-south-0.npz": "66b4caf49c3273af972e771dac8b4794b10884eb99f5e5ddc261f76d236da639",
+  "native/DAM80-south-1.npz": "4e9a523b8553cd0303ee283f62a36822920c9f360f2e5d055b904706e7e5a1bd",
+  "out/ELEMENT_OPERATOR_CHECKS.csv": "a7729c7615eb14fe3d31deba2ef6a40fc24cfa4513ca4748acec94474fc4e5fb",
+  "out/RIGID.csv": "e52fda8a7a6642444c0e4fe74e45d9029814a7f07b6c62b77d76eb0498e39f43"
+}
