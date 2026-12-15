@@ -1,0 +1,181 @@
+{
+  "Kff_sym_difference_inf": 1.546140993013978e-11,
+  "conditioning": {
+    "kappa_lower_indicator": 2189806485.8698583,
+    "lambda_max_scaled_ritz": 3.093625088333789,
+    "native_trial_rayleigh": 0.1896932985014935,
+    "native_trial_rayleigh_scaled": 7.636474188683427e-08,
+    "scaled_kappa_lower_indicator": 40511170.62529021,
+    "scaled_ritz_residual": 2.0093621330592154e-07
+  },
+  "dofs": {
+    "RX": {
+      "all": {
+        "abs_inf": 1.4091754120978635e-14,
+        "abs_l2": 8.185017828494986e-14,
+        "count": 5135
+      },
+      "band25": {
+        "abs_inf": 2.758127484946449e-15,
+        "abs_l2": 4.8817661208235175e-15,
+        "count": 438
+      },
+      "interior25": {
+        "abs_inf": 1.4091754120978635e-14,
+        "abs_l2": 8.170446771639639e-14,
+        "count": 4697
+      }
+    },
+    "RY": {
+      "all": {
+        "abs_inf": 1.0671493666786803e-14,
+        "abs_l2": 7.626145911817894e-14,
+        "count": 5103
+      },
+      "band25": {
+        "abs_inf": 8.511183886140194e-16,
+        "abs_l2": 2.2221373168985483e-15,
+        "count": 406
+      },
+      "interior25": {
+        "abs_inf": 1.0671493666786803e-14,
+        "abs_l2": 7.622907747427175e-14,
+        "count": 4697
+      }
+    },
+    "RZ": {
+      "all": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 5265
+      },
+      "band25": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 568
+      },
+      "interior25": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 4697
+      }
+    },
+    "UX": {
+      "all": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 5264
+      },
+      "band25": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 567
+      },
+      "interior25": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 4697
+      }
+    },
+    "UY": {
+      "all": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 5263
+      },
+      "band25": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 566
+      },
+      "interior25": {
+        "abs_inf": 0.0,
+        "abs_l2": 0.0,
+        "count": 4697
+      }
+    },
+    "UZ": {
+      "all": {
+        "abs_inf": 5.356976047503582e-12,
+        "abs_l2": 3.11765379208852e-11,
+        "count": 4977
+      },
+      "band25": {
+        "abs_inf": 4.926028402255346e-13,
+        "abs_l2": 1.1729135126738448e-12,
+        "count": 280
+      },
+      "interior25": {
+        "abs_inf": 5.356976047503582e-12,
+        "abs_l2": 3.115446662397192e-11,
+        "count": 4697
+      }
+    }
+  },
+  "global_B1_dyadic": 2.5723648345007957e-08,
+  "global_vs_reduced_residual_inf": 8.701274304561362e-16,
+  "historical_B1": 2.6266086697575588e-08,
+  "initial": {
+    "B1": 2.5723648345007957e-08,
+    "B1_single_csr": 2.6266086697575588e-08,
+    "B1_single_dyadic": null,
+    "abs_inf": 5.356976047503582e-12,
+    "abs_l2": 3.117673863626895e-11,
+    "componentwise": 9.428174770730647e-15,
+    "denominator": 0.0002082510216146373,
+    "normwise": 4.3423921828629555e-17,
+    "rhs_relative_l2": 5.2927500316737825e-09,
+    "zero_component_denominators": 15792
+  },
+  "load_seconds": 0.06439359999785665,
+  "precision": {
+    "binary64": 0,
+    "exact_product": -8.271806125530277e-25,
+    "exact_sum": 7.888609052210118e-31,
+    "scale_bits": 384
+  },
+  "structure": {
+    "condensed": 20480,
+    "diag_ranges": {
+      "RX": [
+        337.2941057251343,
+        1131.3336573639713
+      ],
+      "RY": [
+        337.2941057251344,
+        1131.3336573639713
+      ],
+      "RZ": [
+        0.3645833333333318,
+        1.4583333333333413
+      ],
+      "UX": [
+        103847903.84615396,
+        415391615.38461757
+      ],
+      "UY": [
+        103847903.84615415,
+        415391615.3846175
+      ],
+      "UZ": [
+        43039923.03139006,
+        51001795.81660843
+      ]
+    },
+    "fixed": 583,
+    "global_csr": [
+      31590,
+      31590
+    ],
+    "global_nnz": 613031,
+    "reduced_csr": [
+      31007,
+      31007
+    ],
+    "reduced_nnz": 599393,
+    "scale_max": 2.0,
+    "scale_min": 6.103515625e-05,
+    "symmetric": true
+  },
+  "tag": "DAM80"
+}

@@ -1,0 +1,6 @@
+* text eol=lf
+*.npz binary
+*.zip binary
+*.log -text whitespace=cr-at-eol
+data/** linguist-generated=true
+receipts/** linguist-generated=true

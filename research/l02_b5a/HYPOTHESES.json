@@ -1,0 +1,90 @@
+{
+  "H1": {
+    "density_total_mean_fluct_J_m2": [
+      [
+        0.0101606117234833,
+        0.009759138562755822,
+        0.0004014731607274828
+      ],
+      [
+        0.03961565946329787,
+        0.037249068671387685,
+        0.0023665907919101286
+      ]
+    ],
+    "fluct_fraction": 0.06671581891637487,
+    "abs_fluct_work_J": [
+      0.0017093730594839407,
+      0.0011354769784829204
+    ],
+    "tests": [
+      true,
+      false,
+      false
+    ],
+    "verdict": "PARTIALLY_SUPPORTED"
+  },
+  "H2": {
+    "mean_fraction": 0.9332841810836231,
+    "fluct_over_mean": 0.07148499917668387,
+    "fit_t_rms_change": 0.21053707875058347,
+    "tests": [
+      true,
+      true,
+      true
+    ],
+    "verdict": "CONFIRMED_IN_SCOPE"
+  },
+  "H3": {
+    "blocks": [
+      "membrane",
+      "bending",
+      "shear",
+      "drilling"
+    ],
+    "absolute_J": [
+      0.08066183186542047,
+      1.3988299451468973,
+      1.4411807633650253,
+      0.004133611698648245
+    ],
+    "shares": [
+      0.02757852236059052,
+      0.47826415578140946,
+      0.49274402761430613,
+      0.0014132942436934689
+    ],
+    "overlap": 0.08871420408771696,
+    "tests": [
+      false,
+      false
+    ],
+    "verdict": "NOT_SUPPORTED_IN_SCOPE"
+  },
+  "H4": {
+    "pearson": [
+      -0.07479059932315857,
+      0.8093924481781788,
+      0.13251763874234562
+    ],
+    "sample": 35,
+    "tests": [
+      false,
+      true,
+      false
+    ],
+    "verdict": "PARTIALLY_SUPPORTED"
+  },
+  "H5": {
+    "couple_fractions": [
+      0.0861219486522503,
+      0.21433400223944118
+    ],
+    "change": 0.1282120535871909,
+    "tests": [
+      true,
+      true
+    ],
+    "verdict": "CONFIRMED_IN_SCOPE"
+  }
+}

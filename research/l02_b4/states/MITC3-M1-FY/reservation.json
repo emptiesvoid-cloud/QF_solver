@@ -1,0 +1,13 @@
+{
+  "elapsed": 77.42495679855347,
+  "id": "MITC3-M1-FY",
+  "manifest": "40cc9cc410b7ad5310f9c60a2d3165064e5ac1d251d95d30c9a0cf71ed79a18e",
+  "maximum": 1,
+  "model": "83e743568aac0abd4857f72a309f1229f38a623c275366ea50197cee8966bc2b",
+  "nodeid": "research/l02_b4/test_native.py::test_state[MITC3-M1-FY]",
+  "reason": "Twisted Beam MITC3-M1-FY warping and linear response at mid-edge",
+  "sequence": 1,
+  "utc": "2026-12-15T09:45:56.816653+00:00",
+  "wheel": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "worktree_id": "l02-b4"
+}
