@@ -1,0 +1,420 @@
+{
+  "jobs": [
+    {
+      "name": "01-B5",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "01-B5",
+        "phase": "replay",
+        "prior_wall_s": 230.2142014503479,
+        "script_sha256": "1ff8c5688c0c2d9a5dabdc1123eae2db53dc705157ff02f59f149dbcc8db4e68",
+        "seconds": 300,
+        "source": {
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:18:15.215495+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 2955,
+          "total": 2955
+        },
+        "command": "fa74057cf18577170249f52c7d972820c2354525f39014e8b88e280a855f53eb",
+        "cpu_kernel_seconds": 0.921875,
+        "cpu_user_seconds": 4.640625,
+        "elapsed_seconds": 8.378291200002423,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "a6b65a9307a619c096e10aa938341d867a4baefa8dddb7a533a91d0882107735"
+        },
+        "peak_job_commit_bytes": 410439680,
+        "peak_sampled_archive_bytes": 0,
+        "peak_sampled_process_count": 5,
+        "peak_sampled_rss_bytes": 400011264,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:18:23.594736+00:00",
+        "wall_s": 238.59475255012512
+      }
+    },
+    {
+      "name": "02-audit",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "02-audit",
+        "phase": "audit",
+        "prior_wall_s": 524.7691793441772,
+        "script_sha256": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+        "seconds": 300,
+        "source": {
+          "audit.py": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+          "common.py": "d6a3b3a196837dc7b28397694cc9ca546c47641f1b67285f5056a9701e406d61",
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:23:09.770327+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 307,
+          "total": 307
+        },
+        "command": "f13b99c55aee9c2d9158f8055d850561e6b549f2f61dc699828ddb79527f93ed",
+        "cpu_kernel_seconds": 0.234375,
+        "cpu_user_seconds": 2.984375,
+        "elapsed_seconds": 3.425043999988702,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "725dc1b8c7751e57f3d969c244fa26bf0f359a3e83fbbcd720df294be1ae1ac9"
+        },
+        "peak_job_commit_bytes": 99663872,
+        "peak_sampled_archive_bytes": 83571,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 81420288,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:23:13.196073+00:00",
+        "wall_s": 528.1960883140564
+      }
+    },
+    {
+      "name": "03-mechanics",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "03-mechanics",
+        "phase": "mechanics",
+        "prior_wall_s": 603.2263324260712,
+        "script_sha256": "66797ea29953cf2db4d18494016ea7fc8b4fe3b460b9dd6e5e69e69a3f5c9092",
+        "seconds": 300,
+        "source": {
+          "audit.py": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+          "common.py": "d6a3b3a196837dc7b28397694cc9ca546c47641f1b67285f5056a9701e406d61",
+          "mechanics.py": "66797ea29953cf2db4d18494016ea7fc8b4fe3b460b9dd6e5e69e69a3f5c9092",
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:24:28.227569+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 269,
+          "total": 269
+        },
+        "command": "2b279f014dba560c29bc4b01958e8c2891f566b13324b70e703f1f7466327598",
+        "cpu_kernel_seconds": 0.15625,
+        "cpu_user_seconds": 1.234375,
+        "elapsed_seconds": 1.5895795999967959,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "e0068297af0fb179c38f32d3365074b729a5b04fa07d4d53bb75170e284c7eb3"
+        },
+        "peak_job_commit_bytes": 88805376,
+        "peak_sampled_archive_bytes": 1498054,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 78577664,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:24:29.817857+00:00",
+        "wall_s": 604.81787109375
+      }
+    },
+    {
+      "name": "04-projection",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "04-projection",
+        "phase": "projection",
+        "prior_wall_s": 700.0220105648041,
+        "script_sha256": "ff165fa61ef163399871c1f7c0a99c4100d3c88485d0eb0b09039e98ef4cbdc6",
+        "seconds": 300,
+        "source": {
+          "audit.py": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+          "common.py": "d6a3b3a196837dc7b28397694cc9ca546c47641f1b67285f5056a9701e406d61",
+          "mechanics.py": "66797ea29953cf2db4d18494016ea7fc8b4fe3b460b9dd6e5e69e69a3f5c9092",
+          "projection.py": "ff165fa61ef163399871c1f7c0a99c4100d3c88485d0eb0b09039e98ef4cbdc6",
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:26:05.023390+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 1302,
+          "total": 1302
+        },
+        "command": "1e88e425f0f29e050fcf88b5f8fb77f379f242e9fc461dbc73476967f9364941",
+        "cpu_kernel_seconds": 0.09375,
+        "cpu_user_seconds": 0.1875,
+        "elapsed_seconds": 0.4171917000057874,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "e337e3f73d5130f2f5a0a356543944f21fd3e75007a51cd2f5b7ce7fafabdae6"
+        },
+        "peak_job_commit_bytes": 72847360,
+        "peak_sampled_archive_bytes": 2904986,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 51482624,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:26:05.441346+00:00",
+        "wall_s": 700.4413597583771
+      }
+    },
+    {
+      "name": "05-transfer",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "05-transfer",
+        "phase": "verify",
+        "prior_wall_s": 804.1081686019897,
+        "script_sha256": "058b9339d6ca60dd6aacde82d9ffaf569a29f3d8842f9a2f9cbd115dc901455a",
+        "seconds": 300,
+        "source": {
+          "audit.py": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+          "common.py": "d6a3b3a196837dc7b28397694cc9ca546c47641f1b67285f5056a9701e406d61",
+          "mechanics.py": "66797ea29953cf2db4d18494016ea7fc8b4fe3b460b9dd6e5e69e69a3f5c9092",
+          "projection.py": "ff165fa61ef163399871c1f7c0a99c4100d3c88485d0eb0b09039e98ef4cbdc6",
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d",
+          "verify.py": "058b9339d6ca60dd6aacde82d9ffaf569a29f3d8842f9a2f9cbd115dc901455a"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:27:49.109814+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 779,
+          "total": 779
+        },
+        "command": "13a9120c466e5be1209ec383cff075812d476b8bc99d08fcb31ceb11a1392623",
+        "cpu_kernel_seconds": 0.0625,
+        "cpu_user_seconds": 0.171875,
+        "elapsed_seconds": 0.31383919999643695,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "46412c304aec9a23cdd1304d291dcd0ab67f803d1bf7a6b6f32866fb58c9d6c0"
+        },
+        "peak_job_commit_bytes": 65282048,
+        "peak_sampled_archive_bytes": 2990141,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 43929600,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:27:49.424464+00:00",
+        "wall_s": 804.4244801998138
+      }
+    },
+    {
+      "name": "06-check",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "06-check",
+        "phase": "check",
+        "prior_wall_s": 876.4151320457458,
+        "script_sha256": "42e8840a906fc24797b49b2e6abbdb25e26f5621dcb62cb67a5e03e0095454d9",
+        "seconds": 300,
+        "source": {
+          "audit.py": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+          "check.py": "42e8840a906fc24797b49b2e6abbdb25e26f5621dcb62cb67a5e03e0095454d9",
+          "common.py": "d6a3b3a196837dc7b28397694cc9ca546c47641f1b67285f5056a9701e406d61",
+          "mechanics.py": "66797ea29953cf2db4d18494016ea7fc8b4fe3b460b9dd6e5e69e69a3f5c9092",
+          "projection.py": "ff165fa61ef163399871c1f7c0a99c4100d3c88485d0eb0b09039e98ef4cbdc6",
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d",
+          "verify.py": "058b9339d6ca60dd6aacde82d9ffaf569a29f3d8842f9a2f9cbd115dc901455a"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:29:01.416713+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 1426,
+          "total": 1426
+        },
+        "command": "99b6d488fd65642977a55666352b76bc3578bc811cb5830ec89eb1bbdba4596c",
+        "cpu_kernel_seconds": 0.0625,
+        "cpu_user_seconds": 3.375,
+        "elapsed_seconds": 3.537719300002209,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "e20f5afea62a80b50d5990f96a8f809a038789f2784e4a6c54c56365c35de1b7"
+        },
+        "peak_job_commit_bytes": 67002368,
+        "peak_sampled_archive_bytes": 2991838,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 48877568,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:29:04.955180+00:00",
+        "wall_s": 879.9551961421967
+      }
+    },
+    {
+      "name": "07-figures",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "07-figures",
+        "phase": "figures",
+        "prior_wall_s": 1043.9349987506866,
+        "script_sha256": "ad03868e31925324240fe07fc2126e783fe4b1199b99c01d5f66adada48c86fc",
+        "seconds": 300,
+        "source": {
+          "audit.py": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+          "check.py": "42e8840a906fc24797b49b2e6abbdb25e26f5621dcb62cb67a5e03e0095454d9",
+          "common.py": "d6a3b3a196837dc7b28397694cc9ca546c47641f1b67285f5056a9701e406d61",
+          "figures.py": "ad03868e31925324240fe07fc2126e783fe4b1199b99c01d5f66adada48c86fc",
+          "mechanics.py": "66797ea29953cf2db4d18494016ea7fc8b4fe3b460b9dd6e5e69e69a3f5c9092",
+          "projection.py": "ff165fa61ef163399871c1f7c0a99c4100d3c88485d0eb0b09039e98ef4cbdc6",
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d",
+          "tables.py": "53f8b5bc98c18415fb2e8de7380a2fe96f2dbe86e4ed79c68eee83a0e876b3c2",
+          "verify.py": "058b9339d6ca60dd6aacde82d9ffaf569a29f3d8842f9a2f9cbd115dc901455a"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:31:48.937184+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 480,
+          "stdout": 0,
+          "total": 480
+        },
+        "command": "bba6b6413df14023d8f3b5ae7240379728e0a8f68bef004651a8f8a01345c255",
+        "cpu_kernel_seconds": 0.03125,
+        "cpu_user_seconds": 0.140625,
+        "elapsed_seconds": 0.31426009999995586,
+        "exit_code": 1,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "1a3693a790ce8f2663ff58a85ebd3d592da16e2544351bbf7537979bcfd4f63c",
+          "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "peak_job_commit_bytes": 32907264,
+        "peak_sampled_archive_bytes": 2991838,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 48857088,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:31:49.252460+00:00",
+        "wall_s": 1044.252475976944
+      }
+    },
+    {
+      "name": "08-figures",
+      "command": {
+        "job_limit": 2147483648,
+        "manifest_sha256": "6b18da2dcfc1eb9c715b04a11f433ecc494492217fa4860c22688021ecefc8df",
+        "name": "08-figures",
+        "phase": "figures",
+        "prior_wall_s": 1052.6051466464996,
+        "script_sha256": "ad03868e31925324240fe07fc2126e783fe4b1199b99c01d5f66adada48c86fc",
+        "seconds": 300,
+        "source": {
+          "audit.py": "2d7c0e1d856b0a0136de90ba6c9959062cf18a2712f731548845229d6f7fe2e0",
+          "check.py": "42e8840a906fc24797b49b2e6abbdb25e26f5621dcb62cb67a5e03e0095454d9",
+          "common.py": "d6a3b3a196837dc7b28397694cc9ca546c47641f1b67285f5056a9701e406d61",
+          "figures.py": "ad03868e31925324240fe07fc2126e783fe4b1199b99c01d5f66adada48c86fc",
+          "mechanics.py": "66797ea29953cf2db4d18494016ea7fc8b4fe3b460b9dd6e5e69e69a3f5c9092",
+          "projection.py": "ff165fa61ef163399871c1f7c0a99c4100d3c88485d0eb0b09039e98ef4cbdc6",
+          "supervise.py": "3cd8b28ddea688bb146d0fa0e5aa7a57c36f7ef30590368939a040595858d13d",
+          "tables.py": "14ce180ddbdb7d8b11dd38ebdf9dfeb541a15d1056ee2a228b07d5784bfff1af",
+          "verify.py": "058b9339d6ca60dd6aacde82d9ffaf569a29f3d8842f9a2f9cbd115dc901455a"
+        },
+        "threads": 1,
+        "utc": "2026-12-15T12:31:57.606929+00:00"
+      },
+      "receipt": {
+        "active_process_limit": 12,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 27,
+          "total": 27
+        },
+        "command": "eae643c3113b86216b91af54a9fd3b15cbfdddafafc405c4b64580fe9eaaff47",
+        "cpu_kernel_seconds": 0.296875,
+        "cpu_user_seconds": 2.171875,
+        "elapsed_seconds": 3.3828273999970406,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 2147483648,
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "e8c35d12c4c7d34b6958fa30fbc8f21a5388ab0a70d32392d7d00a532dc0e566"
+        },
+        "peak_job_commit_bytes": 169615360,
+        "peak_sampled_archive_bytes": 4092848,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 155729920,
+        "peak_sampled_temporary_bytes": 63634,
+        "rss_soft_limit_bytes": 2147483648,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 536870912,
+        "utc": "2026-12-15T12:32:00.990465+00:00",
+        "wall_s": 1055.9904811382294
+      }
+    }
+  ],
+  "job_seconds": 21.35875249998935,
+  "max_commit": 410439680,
+  "cumulative_wall_last_job_s": 1055.9904811382294,
+  "incident": "07-figures TypeError joining a path in tables.py. Version saved. 08-figures corrected path, same data and criteria."
+}

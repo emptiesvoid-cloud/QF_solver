@@ -1,0 +1,36 @@
+{
+  "table_rows": {
+    "BENDING_DECOMPOSITION.csv": 104,
+    "COMMON_NODES.csv": 222,
+    "DRILLING_DECOMPOSITION.csv": 104,
+    "EDGE_TRANSFER.csv": 106,
+    "ENERGY_CLOSURE.csv": 8,
+    "FIELD_MEANS.csv": 360,
+    "FOLDS.csv": 35,
+    "KINEMATIC_DIAGNOSTICS.csv": 104,
+    "MACROCELLS.csv": 1800,
+    "MEMBRANE_DECOMPOSITION.csv": 104,
+    "REGION_COMPARISON.csv": 48,
+    "REGION_TRANSFER.csv": 10,
+    "ROTATION_DECOMPOSITION.csv": 104,
+    "SECTION_ROTATIONS.csv": 110,
+    "SECTION_TORSORS.csv": 1060,
+    "SHEAR_DECOMPOSITION.csv": 104,
+    "STRIP_TRANSFER.csv": 108,
+    "VIRTUAL_WORK.csv": 12,
+    "WORK_CHANGES.csv": 36,
+    "WORK_DECOMPOSITION.csv": 2496
+  },
+  "Gauss_H3_shares": [
+    0.027578522361523878,
+    0.47826415578108367,
+    0.4927440276137002,
+    0.0014132942436923981
+  ],
+  "overlap": 0.08871420408771696,
+  "all_energy_vs_Simpson": true,
+  "all_180_regions_per_mesh": true,
+  "B5_six_intervals_matched": true,
+  "independent_planarity": true,
+  "Q12": "NOT_VERIFIED_NATIVE_POST"
+}
