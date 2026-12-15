@@ -1,0 +1,45 @@
+{
+  "study": "L02-B5 / E3 / development only",
+  "target_git": "0ba501209eae907586f7a1db06766318930f2d9f",
+  "q1": "07d4d347631010cc302c08d81335ade096c1c4b9",
+  "q2": "286526958edfe000cb1ce1ee0954b845c069ebe8",
+  "b4": "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd",
+  "archive_git": "a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9",
+  "archive_sha256": "70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab",
+  "baseline": "0bf5612c2a99108897b9654d5383bd568d784457",
+  "wheel_sha256": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "cases": [
+    {
+      "id": "B5-N1",
+      "width": 5,
+      "small": 4,
+      "large": 32,
+      "nodeid": "research/l02_b5/test_native.py::test_state[B5-N1]"
+    },
+    {
+      "id": "B5-N2",
+      "width": 10,
+      "small": 8,
+      "large": 64,
+      "nodeid": "research/l02_b5/test_native.py::test_state[B5-N2]"
+    }
+  ],
+  "geometry": "SI from in=0.0254m, lbf=0.45359237*9.80665N. XY arcs C1=(0,14) R14 CCW 60 from -90, C2=(30sqrt(3),-16) R46 CW 150 from 150, z in [0,20] in. Normal tangent cross +Z. Six DOFs clamped x=0. Dead global Z traction +0.05 lbf/in over 20 in on final edge only. MITC4 isotropic 3300 psi, nu=.35, t=2 in, 5/6 shear, default drill 1e-4.",
+  "route": "public solve_model enforce_policy=True engineering linear_static direct defaults",
+  "point": "Fig.7 upper free corner (46+30sqrt(3), -16, 20) in. Record both endpoints, center interpolation, node mean (Julia) and work mean separately.",
+  "primary_in": 5.022,
+  "secondary_center_in": 5.02,
+  "accuracy": "abs(UZ(A,N2)-ref)/ref <= .02. N1 diagnostic. abs(UZ(A,N2)-UZ(A,N1))/ref <= .02. ref=+5.022 inches.",
+  "balances": "<=1e-8 each: infinity free residual / peak free applied nodal load (couple rows / developed L), force norm / P, moment norm about O / PL, abs(u.Ku-f.u)/abs(f.u). P=1 lbf. Both levels mandatory. Joint each side vs end action about junction mid-width, same P,PL. Energy components vs 0.5 u.Ku at 1e-8. Node force gap <=1e-10 of peak. Fixed translations/rotations and free reactions zero.",
+  "diagnostics": "Mxy, Q, shear energy, end and junction strips, B2a masks and centers only; no accuracy oracle. Native distributed NOT_VERIFIED_NATIVE_POST.",
+  "stop": "Both preflights mandatory. Stop after N1 on refusal, exception, budget, identity, missing state, invalid geometry, balance, joint or energy failure. Continue regardless of diagnostic displacement difference. No retries.",
+  "start_utc": "2026-12-15T10:46:27+00:00",
+  "limits": {
+    "seconds": 3600,
+    "job_s": 180,
+    "job_commit_bytes": 4294967296,
+    "threads": 1,
+    "attempts_per_case": 1,
+    "global_calls": 2
+  }
+}

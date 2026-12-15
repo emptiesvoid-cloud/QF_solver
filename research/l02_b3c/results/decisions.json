@@ -1,0 +1,92 @@
+{
+  "AC40": {
+    "cell_identity": true,
+    "closure": true,
+    "integration": true,
+    "job": true,
+    "loads": true,
+    "mechanics": true,
+    "operator": true,
+    "precision": {
+      "M": true,
+      "Q": false,
+      "center": true,
+      "w": true,
+      "work": true
+    },
+    "reproduction": true,
+    "route": true
+  },
+  "AC80": {
+    "cell_identity": true,
+    "closure": true,
+    "integration": true,
+    "job": true,
+    "loads": true,
+    "mechanics": false,
+    "operator": true,
+    "precision": {
+      "M": true,
+      "Q": false,
+      "center": true,
+      "w": true,
+      "work": true
+    },
+    "reproduction": true,
+    "route": true
+  },
+  "DAM40": {
+    "cell_identity": true,
+    "closure": true,
+    "integration": true,
+    "job": true,
+    "loads": true,
+    "mechanics": true,
+    "operator": true,
+    "precision": {
+      "M": true,
+      "Q": false,
+      "center": true,
+      "w": true,
+      "work": true
+    },
+    "reproduction": true,
+    "route": true
+  },
+  "DAM80": {
+    "cell_identity": true,
+    "closure": true,
+    "integration": true,
+    "job": true,
+    "loads": true,
+    "mechanics": false,
+    "operator": true,
+    "precision": {
+      "M": true,
+      "Q": false,
+      "center": true,
+      "w": true,
+      "work": true
+    },
+    "reproduction": true,
+    "route": true
+  },
+  "COL40": {
+    "cell_identity": true,
+    "closure": true,
+    "integration": true,
+    "job": true,
+    "loads": true,
+    "mechanics": true,
+    "operator": true,
+    "precision": {
+      "M": true,
+      "Q": false,
+      "center": true,
+      "w": true,
+      "work": true
+    },
+    "reproduction": true,
+    "route": true
+  }
+}

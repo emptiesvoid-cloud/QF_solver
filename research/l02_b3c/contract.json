@@ -1,0 +1,134 @@
+{
+  "study": "L02-B3c",
+  "purpose": "Owner-authorized development and diagnostics. Closed scope, one attempt per node. No qualification.",
+  "model": "gpt-6.3-astra",
+  "attestation": "UserPromptSubmit.event.model",
+  "baseline": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+  "base": "cf06504fc3f75ce771b2a365560e60e4cb986da1",
+  "branch": "emptiesvoids-cloud/l02-b3c-mitc3-edge-refinement",
+  "worktree": "l02-b3c",
+  "B1": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+  "B3b": "52b6941ad76eb58b054ef4ce5531efccefd69abf",
+  "B1_archive": "ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541",
+  "B3_archive": "2d4c79cc8e15d7e91027078013e3c5f7b1d32ebde5ebcebbdc167b2fb13ccedd",
+  "owner": "39f005910cf73c4eba0aa91d2096f0412ef9a5792fafa7725b15f76e36d7162f",
+  "wheel": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+  "reference": "MITC3-T2-N3",
+  "historical": [
+    "DAM40",
+    "AC40",
+    "COL40"
+  ],
+  "cases": [
+    {
+      "id": "AC80",
+      "mesh": "AC",
+      "family": "MITC3",
+      "nx": 80,
+      "ny": 64,
+      "t": 0.002,
+      "kind": "plate",
+      "distorted": false,
+      "level": 4,
+      "pattern": "+1",
+      "nodeid": "research/l02_b3c/native.py::test_state[AC80]"
+    },
+    {
+      "id": "DAM80",
+      "mesh": "DAM",
+      "family": "MITC3",
+      "nx": 80,
+      "ny": 64,
+      "t": 0.002,
+      "kind": "plate",
+      "distorted": false,
+      "level": 4,
+      "pattern": "(-1)^(i+j)",
+      "nodeid": "research/l02_b3c/native.py::test_state[DAM80]"
+    }
+  ],
+  "route": {
+    "method": "direct",
+    "backend": "auto",
+    "expected": "scipy",
+    "profile": "engineering",
+    "analysis": "linear_static",
+    "parameters": {},
+    "enforce_policy": true,
+    "guard": 1e-7
+  },
+  "budgets": {
+    "wall": 7200,
+    "per_invocation": 1800,
+    "job_commit": 4294967296,
+    "processes": 256,
+    "blas": 1,
+    "calls": 2,
+    "attempts_per_node": 1
+  },
+  "counts": {
+    "squares": 5120,
+    "elements": 10240,
+    "nodes": 5265,
+    "total": 31590,
+    "fixed": 583,
+    "free": 31007,
+    "condensed": 20480
+  },
+  "criteria": {
+    "center": 0.01,
+    "w": 0.01,
+    "work": 0.02,
+    "M": 0.05,
+    "Q": 0.1
+  },
+  "limits": {
+    "loads": 1e-12,
+    "balance": 1e-8,
+    "post": 0.0001,
+    "decomposition": 1e-10,
+    "reproduction_absolute": 1e-9,
+    "operator_relative": 1e-8
+  },
+  "measure": {
+    "h": 0.0125,
+    "layers": [
+      1,
+      2,
+      4
+    ],
+    "bands_m": [
+      0.0125,
+      0.025,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "core": [
+      0.25,
+      0.75,
+      0.2,
+      0.6
+    ],
+    "profile_depth": 0.1,
+    "subdivisions": 16,
+    "width_fractions": [
+      0.5,
+      0.8,
+      0.9
+    ],
+    "quantiles": [
+      0.5,
+      0.9,
+      0.95,
+      0.99,
+      1
+    ],
+    "phases": [
+      "checker",
+      "columns",
+      "constant"
+    ]
+  },
+  "protocol": "PROTOCOL.md"
+}

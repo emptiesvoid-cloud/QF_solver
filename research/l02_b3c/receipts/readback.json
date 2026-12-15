@@ -1,0 +1,162 @@
+{
+  "calls": 0,
+  "crossed_exact": true,
+  "product_import": false,
+  "states": {
+    "AC40": {
+      "array_exact": {
+        "actions.npz": true,
+        "fields.npz": true,
+        "integration.npz": true,
+        "recovered.npz": true,
+        "residual.npz": true
+      },
+      "csv_exact": {
+        "along.csv": true,
+        "cells.csv": true,
+        "corner.csv": true,
+        "decimal.csv": true,
+        "distance.csv": true,
+        "native_rings.csv": true,
+        "nodal.csv": true,
+        "regions.csv": true,
+        "residual_zones.csv": true,
+        "ring.csv": true,
+        "rotation_zones.csv": true,
+        "support.csv": true,
+        "term_zones.csv": true
+      },
+      "max_gap": 0.0,
+      "operator": {
+        "internal": 3.4627574819262484e-15,
+        "n": 17920,
+        "native_vs_stiffness": 0.0,
+        "stiffness_vs_edges": 6.919766149985638e-11
+      }
+    },
+    "AC80": {
+      "array_exact": {
+        "actions.npz": true,
+        "fields.npz": true,
+        "integration.npz": true,
+        "recovered.npz": true,
+        "residual.npz": true
+      },
+      "csv_exact": {
+        "along.csv": true,
+        "cells.csv": true,
+        "corner.csv": true,
+        "decimal.csv": true,
+        "distance.csv": true,
+        "native_rings.csv": true,
+        "nodal.csv": true,
+        "regions.csv": true,
+        "residual_zones.csv": true,
+        "ring.csv": true,
+        "rotation_zones.csv": true,
+        "support.csv": true,
+        "term_zones.csv": true
+      },
+      "max_gap": 0.0,
+      "operator": {
+        "internal": 5.925588590880376e-15,
+        "n": 71680,
+        "native_vs_stiffness": 0.0,
+        "stiffness_vs_edges": 1.2540094321962292e-10
+      }
+    },
+    "COL40": {
+      "array_exact": {
+        "actions.npz": true,
+        "fields.npz": true,
+        "integration.npz": true,
+        "recovered.npz": true,
+        "residual.npz": true
+      },
+      "csv_exact": {
+        "along.csv": true,
+        "cells.csv": true,
+        "corner.csv": true,
+        "decimal.csv": true,
+        "distance.csv": true,
+        "native_rings.csv": true,
+        "nodal.csv": true,
+        "regions.csv": true,
+        "residual_zones.csv": true,
+        "ring.csv": true,
+        "rotation_zones.csv": true,
+        "support.csv": true,
+        "term_zones.csv": true
+      },
+      "max_gap": 0.0,
+      "operator": {
+        "internal": 3.2351664166917938e-15,
+        "n": 17920,
+        "native_vs_stiffness": 0.0,
+        "stiffness_vs_edges": 6.604123022586262e-11
+      }
+    },
+    "DAM40": {
+      "array_exact": {
+        "actions.npz": true,
+        "fields.npz": true,
+        "integration.npz": true,
+        "recovered.npz": true,
+        "residual.npz": true
+      },
+      "csv_exact": {
+        "along.csv": true,
+        "cells.csv": true,
+        "corner.csv": true,
+        "decimal.csv": true,
+        "distance.csv": true,
+        "native_rings.csv": true,
+        "nodal.csv": true,
+        "regions.csv": true,
+        "residual_zones.csv": true,
+        "ring.csv": true,
+        "rotation_zones.csv": true,
+        "support.csv": true,
+        "term_zones.csv": true
+      },
+      "max_gap": 0.0,
+      "operator": {
+        "internal": 3.263552798572434e-15,
+        "n": 17920,
+        "native_vs_stiffness": 0.0,
+        "stiffness_vs_edges": 6.635417887486479e-11
+      }
+    },
+    "DAM80": {
+      "array_exact": {
+        "actions.npz": true,
+        "fields.npz": true,
+        "integration.npz": true,
+        "recovered.npz": true,
+        "residual.npz": true
+      },
+      "csv_exact": {
+        "along.csv": true,
+        "cells.csv": true,
+        "corner.csv": true,
+        "decimal.csv": true,
+        "distance.csv": true,
+        "native_rings.csv": true,
+        "nodal.csv": true,
+        "regions.csv": true,
+        "residual_zones.csv": true,
+        "ring.csv": true,
+        "rotation_zones.csv": true,
+        "support.csv": true,
+        "term_zones.csv": true
+      },
+      "max_gap": 0.0,
+      "operator": {
+        "internal": 5.827168253691631e-15,
+        "n": 71680,
+        "native_vs_stiffness": 0.0,
+        "stiffness_vs_edges": 1.2217297935984422e-10
+      }
+    }
+  }
+}
