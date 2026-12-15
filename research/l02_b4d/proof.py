@@ -41,15 +41,15 @@ for o in (0, 1):
     store = defaultdict(int)
     margins = []
     for e, face in enumerate(row["conn"]):
-        I = [int(6 * n + r) for n in face for r in range(6)]
+        dof_ids = [int(6 * n + r) for n in face for r in range(6)]
         M = []
         for i in range(24):
             m = []
             for j in range(24):
                 factor = 2 ** (70 + 2 * int(i % 6 >= 3) + 2 * int(j % 6 >= 3))
                 z = round(float(K[e, i, j]) * factor) + round(float(K[e, j, i]) * factor)
-                if min(I[i], I[j]) >= 30:
-                    store[I[i] - 30, I[j] - 30] += z
+                if min(dof_ids[i], dof_ids[j]) >= 30:
+                    store[dof_ids[i] - 30, dof_ids[j] - 30] += z
                 m.append(z + (2**54 if i == j else 0))
             M.append(m)
         for i, j in ((0, 1), (3, 2)):
