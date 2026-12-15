@@ -1,0 +1,49 @@
+{
+  "protocol": "92a4ef92d3bddfe2f48eb0bc7ae6f9b90f4cc73f",
+  "criteria": "PROTOCOL.md",
+  "scope": "M2 · B4 refusé, B4b retourné sous WARNING",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "status": "CONFIRMED_IN_SCOPE",
+      "name": "Membrane dominante",
+      "observation": "99,992848 % et 99,994039 % de ΔC. La somme des valeurs absolues locales confirme cette dominance."
+    },
+    {
+      "id": "H2",
+      "status": "CONFIRMED_IN_SCOPE",
+      "name": "Non-objectivité historique locale",
+      "observation": "Le retrait du rigide ajusté enlève plus de 99,9 % de la baisse nette sur les partitions par facette et bande sous les deux charges. Les termes croisés et la taille du voisinage comptent."
+    },
+    {
+      "id": "H3",
+      "status": "NOT_SUPPORTED_IN_SCOPE",
+      "name": "Effet dominant sur les restes déformants de facette",
+      "observation": "Rapports absolus de 0,0637 % et 0,0139 % sur u₁ sous le seuil de 1 %. La pertinence physique de la résistance supprimée reste inconnue."
+    },
+    {
+      "id": "H4",
+      "status": "PARTIALLY_SUPPORTED",
+      "name": "Compatibilité interélémentaire",
+      "observation": "C0 passe sur les DDL et leur interpolation physique. Le prolongement par directeur interpolé dépasse 10⁻⁶ U sur 108 et 89 arêtes. Son statut de champ physique requis est indéterminé."
+    },
+    {
+      "id": "H5",
+      "status": "INCONCLUSIVE",
+      "name": "Direction faiblement contrainte",
+      "observation": "Deux directions d’essai riches en perçage se ressemblent entre K₀ et K₁. Aucun résidu propre recevable. Pas de mécanisme parasite démontré."
+    },
+    {
+      "id": "H6",
+      "status": "CONFIRMED_IN_SCOPE",
+      "name": "Redistribution du perçage",
+      "observation": "Les quatre effets directs ont un module sous 0,020 % de la hausse nette. La sensibilité et la causalité doivent rester distinctes."
+    },
+    {
+      "id": "H7",
+      "status": "PARTIALLY_SUPPORTED",
+      "name": "Interaction",
+      "observation": "H1, H2 et H6 étayées. Les termes croisés de membrane sur u₁ représentent en module 6,59 % et 4,33 % de la baisse. L’interaction physique définitive reste ouverte."
+    }
+  ]
+}

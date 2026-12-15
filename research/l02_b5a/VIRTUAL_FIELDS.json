@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "coordinates": "SI. s=0 clamp. J=14*pi/3 inches. L=J+46*5*pi/6 inches. G=+Z. c=(x,y,0.254). t chosen along s. n=t cross G.",
+  "sampling": "Sample at physical nodes, then bilinear shape functions on each facet. Angle scale 1 rad. No RMS renormalization. T fields: omega=phi*t, v=omega cross (x-c). Hats linear in physical s, zero outside triplet, unit peak. a=J/4 and b=(L-J)/32.",
+  "fields": [
+    {
+      "id": "T1",
+      "phi": "s/L",
+      "admissible": true
+    },
+    {
+      "id": "T2",
+      "phi": "hat(J-a,J,J+b)",
+      "admissible": true
+    },
+    {
+      "id": "T3",
+      "phi": "hat(J+4b,J+12b,J+20b)",
+      "admissible": true
+    },
+    {
+      "id": "T4",
+      "phi": "hat(0,2a,J)",
+      "admissible": true
+    },
+    {
+      "id": "R",
+      "phi": "Rigid omega=+Y at every node. v=omega cross (x-c(0)). Include reactions.",
+      "admissible": false
+    },
+    {
+      "id": "Z",
+      "phi": "omega=0, v=0",
+      "admissible": true
+    }
+  ]
+}
