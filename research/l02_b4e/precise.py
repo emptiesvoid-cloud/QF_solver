@@ -152,7 +152,7 @@ def second(data, j, y):
 def work(a, c, grad):
     g = dot(a, a)
     z = dot(a, c) / g
-    h = dot(c, c) - z * z
+    h = dot(c, c) - z * z * g
 
     def eng(u, v):
         v = sub(v, mult(u, z))
