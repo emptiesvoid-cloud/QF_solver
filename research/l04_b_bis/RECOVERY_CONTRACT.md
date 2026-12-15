@@ -22,3 +22,7 @@ sont des reconstructions indépendantes étiquetées `current_oracle`.
 
 Les abscisses et les poids existants sont repris dans leur ordre d'intégration.
 Les schémas JSON, CSV et VTU et les conventions des tenseurs sont conservés.
+
+L’étiquette historique `type` de la route `total_lagrangian` porte le suffixe
+`_COROTATIONAL_J2`. La correction conserve ce libellé et le champ
+`kinematics` qui identifie la route.

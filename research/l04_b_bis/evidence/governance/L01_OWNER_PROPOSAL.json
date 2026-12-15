@@ -1,0 +1,40 @@
+{
+  "status_at_scientific_delivery": "SEPARATE_OWNER_AUTHORIZATION_REQUIRED_BEFORE_TRIGGER",
+  "base_ref": "refs/heads/0.3.0",
+  "base_commit_at_preparation": "59c0a5b6d60609903d568a1419a49a7b7b963ce6",
+  "candidate_source_tree": "7599f5dee4e0985f3bed4b4b4502ee508d0e4cf5",
+  "candidate_wheel_sha256": "d1407d6cd4de5bcb8a2e6886fb7e68b0d7730be59e15b4f70cbae07afbcb8c4c",
+  "workflow_id": 453242869,
+  "workflow_path": ".github/workflows/l01-mechanical-ci.yml",
+  "workflow_git_blob": "7be62a4c3c5023001ac45c29f86247886f5c0c81",
+  "manifest_builder_git_blob": "436dfdf869ae511090a4857365e0969f422536d1",
+  "registry_git_blob": "9ec340625f728942114c3448215f0155adf9f308",
+  "event": "one same-repository draft pull_request opened against 0.3.0",
+  "matrix": {
+    "os": ["ubuntu-latest", "windows-latest"],
+    "python_pilot": ["3.13"],
+    "python_after_pilots": ["3.10", "3.11", "3.12"],
+    "wheel_paths": ["direct", "from-sdist"]
+  },
+  "registered_cases": [
+    "tet4_uniaxial", "tet10_vertex", "mitc4_membrane", "tet4_modal",
+    "tet4_modal_three", "tet4_newmark", "tet4_restart", "invalid_connectivity"
+  ],
+  "limits": {
+    "case_seconds": 60,
+    "suite_seconds_both_wheels_per_cell": 600,
+    "memory_bytes": 4294967296,
+    "processes": 256,
+    "linux_cpu_quota_us": 200000,
+    "linux_cpu_period_us": 100000,
+    "captured_stream_bytes": 8388608,
+    "captured_total_bytes": 16777216,
+    "minimum_free_bytes": 1073741824,
+    "blas_threads": 1
+  },
+  "binding": "Check the live base and candidate source, then retain the event head and synthetic merge parents/tree. Per-cell execution stays behind the frozen workflow's manifest bound to the run, both actual wheels and the no-FEM preflight.",
+  "l04_b_bis_local_global_solve_budget": 0,
+  "automatic_reruns_authorized": 0,
+  "qualification_changes_authorized": 0,
+  "merges_authorized": 0
+}
