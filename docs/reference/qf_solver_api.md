@@ -235,6 +235,26 @@ return annotation is the documented return type where one is available.
 - `save_result(result: object, path: str | Path, *, overwrite: bool = False) -> None` — write result JSON; `STABLE`.
 - `save_result_csv(result: object, directory: str | Path, model: FiniteElementModel | None = None) -> dict[str, Path]` — write result tables; `STABLE`.
 - `save_result_vtu(result: object, model: FiniteElementModel, path: str | Path) -> None` — write an ASCII VTU result; `STABLE`.
+
+For real MITC3 and MITC4 results, JSON and CSV keep the nodal
+`membrane_strain`, `curvature`, and `shear_strain` names. Their components
+refer to the common tangent frame in `shell_recovery.axes` when
+`shell_recovery.status` is `defined`. The rows of the frame give the axes
+in global coordinates. The first two fields use engineering shear or
+twist. The transverse shear components form a tangent vector. Each value
+is an arithmetic mean of element center or centroid values transformed
+before averaging. Element fields and ply results retain their local axes.
+
+At folds, incompatible families or sections, incompatible laminate axes,
+missing or invalid frames, or mixed shell and non-shell contributions,
+the shell nodal fields and mean face scalars are unavailable. Read the
+status and the corresponding element contributions. CSV uses the
+`shell_recovery_` column prefix. VTU exports the face von Mises scalars
+with point masks `HasShellTopNodalVonMises` and
+`HasShellBottomNodalVonMises` and cell masks `HasShellTopVonMises` and
+`HasShellBottomVonMises`. A mask of zero indicates missing data. Valid
+nodal von Mises values are means of the face scalars. The shell nodal
+strain and curvature components are available in JSON and CSV.
 - `solve_model(model: FiniteElementModel, *, enforce_policy: bool = True, telemetry: TelemetryEmitter | None = None, source_sha: str | None = None) -> object` — solve through the public router; the `source_sha` extension is experimental and limited to reduced routes.
 - `verify_evidence(path: str | Path) -> EvidenceVerificationReport` — verify evidence fingerprints; `STABLE`.
 

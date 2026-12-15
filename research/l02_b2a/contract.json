@@ -1,0 +1,22 @@
+{
+  "baseline": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+  "b1_evidence": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+  "b1_freeze": "405f78d7fe9fc3b16f645ea548c7a384e1292caf",
+  "max_global_solves": 0,
+  "job_seconds": 600,
+  "campaign_job_seconds": 1800,
+  "job_commit_bytes": 4294967296,
+  "job_processes": 256,
+  "blas_threads": 1,
+  "patch_membrane": {"target": [1e-6, -2e-7, 5e-7], "relative_max": 1e-8},
+  "average_oracle_relative_max": 1e-10,
+  "average_scale": "Maximum absolute component of all individual contributions after rotation to XY, before any averaging. Absolute error equal to zero required if that scale is zero. State-case absolute maxima are also published.",
+  "synthetic_rotation_relative_max": 1e-12,
+  "synthetic_angles_degrees": [45, 90, 28],
+  "geometry_tolerance": 1e-10,
+  "native_element_check": "Exact canonical JSON equality including local axes, section fields, nodal contributions and center integration points. Reject unexplained differences.",
+  "csv_json": "Exact numeric round trip on the post-only exports.",
+  "vtu": {"format": "ASCII with 12 significant digits", "relative_max": 5e-12},
+  "witnesses": ["MITC3-P-R", "MITC3-P-D", "MITC4-P-R", "MITC4-P-D", "MITC3-T20-D", "MITC4-T20-D"],
+  "distributed_native_Q12": "NOT_VERIFIED_NATIVE_POST"
+}
