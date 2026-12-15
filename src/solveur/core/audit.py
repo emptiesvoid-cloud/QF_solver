@@ -783,7 +783,7 @@ def _make_element_audit(
     material_data = model.materials[definition.material]
     coords = model.nodes[list(definition.nodes)]
     material = MaterialFactory.create(material_data, coordinates=coords)
-    element = spec.factory(material)
+    element = spec.for_analysis(material, model.analysis.type)
     global_dofs: list[int] = []
     for node in definition.nodes:
         global_dofs.extend(dofs.node_indices(node, spec.dofs))

@@ -463,10 +463,10 @@ class GlobalAssembler:
             if cacheable_material:
                 element = element_cache.get(element_key)
                 if element is None:
-                    element = spec.factory(material)
+                    element = spec.for_analysis(material, model.analysis.type)
                     element_cache[element_key] = element
             else:
-                element = spec.factory(material)
+                element = spec.for_analysis(material, model.analysis.type)
             if matrix_name == "mass" and not hasattr(element, "mass"):
                 raise InputValidationError(f"Element {definition.type} does not provide a mass matrix.")
             edofs = entry.global_dofs
@@ -532,10 +532,10 @@ class GlobalAssembler:
             if cacheable_material:
                 element = element_cache.get(element_key)
                 if element is None:
-                    element = spec.factory(material)
+                    element = spec.for_analysis(material, model.analysis.type)
                     element_cache[element_key] = element
             else:
-                element = spec.factory(material)
+                element = spec.for_analysis(material, model.analysis.type)
             if not hasattr(element, "mass"):
                 raise InputValidationError(f"Element {definition.type} does not provide a mass matrix.")
             local_stiffness = np.asarray(element.stiffness(coords), dtype=float)

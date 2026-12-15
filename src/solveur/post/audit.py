@@ -74,9 +74,12 @@ class PostProcessingAuditor:
         if not isinstance(material, (ShellMaterial, LaminateShellMaterial)):
             return np.asarray(global_displacement, dtype=float), "global"
         coords = model.nodes[list(definition.nodes)]
-        element = Mitc3ShellElement(material) if definition.type == "MITC3" else MITC4Element(material)
-        frame, _ = element.project_to_local_midplane(coords)
-        transform = element.transform_dofs(frame)
+        if definition.type == "MITC4":
+            _, _, transform = MITC4Element(material, analysis_type=model.analysis.type).calculation_map(coords)
+        else:
+            element = Mitc3ShellElement(material)
+            frame, _ = element.project_to_local_midplane(coords)
+            transform = element.transform_dofs(frame)
         return (
             transform @ np.asarray(global_displacement, dtype=float),
             f"{definition.type.lower()}_midplane_local",

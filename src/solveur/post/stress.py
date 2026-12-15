@@ -186,10 +186,13 @@ class StressPostProcessor:
                 results.append(
                     _pyramid5_result(index, definition.type, definition.nodes, material, coords, local_u, states)
                 )
-            elif definition.type == "MITC4" and isinstance(material, ShellMaterial):
-                results.append(self._mitc4_result(index, definition.type, definition.nodes, material, coords, local_u))
-            elif definition.type == "MITC4" and isinstance(material, LaminateShellMaterial):
-                results.append(self._mitc4_result(index, definition.type, definition.nodes, material, coords, local_u))
+            elif definition.type == "MITC4" and isinstance(material, (ShellMaterial, LaminateShellMaterial)):
+                results.append(
+                    self._mitc4_result(
+                        index, definition.type, definition.nodes, material, coords, local_u,
+                        analysis_type=model.analysis.type,
+                    )
+                )
             elif definition.type == "MITC3" and isinstance(material, (ShellMaterial, LaminateShellMaterial)):
                 results.append(self._mitc3_result(index, definition.type, definition.nodes, material, coords, local_u))
             elif definition.type == "BEAM2" and isinstance(material, BeamSectionMaterial):
@@ -675,13 +678,14 @@ class StressPostProcessor:
         material: ShellMaterial | LaminateShellMaterial,
         coords: np.ndarray,
         global_u: np.ndarray,
+        *,
+        analysis_type: str = "linear_static",
     ) -> dict[str, object]:
-        element = MITC4Element(material)
-        frame, coords_2d = element.project_to_local_midplane(coords)
+        element = MITC4Element(material, analysis_type=analysis_type)
+        frame, coords_2d, transform = element.calculation_map(coords)
         source_material = material
         if isinstance(material, LaminateShellMaterial):
             material = material.oriented_for_frame(frame)
-        transform = element.transform_dofs(frame)
         local_u = transform @ np.asarray(global_u, dtype=float)
         tying = element.shear_tying_vectors(coords_2d)
         strains = element.strain_matrices_local(coords_2d, 0.0, 0.0, tying)
