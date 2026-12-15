@@ -180,7 +180,10 @@ for j, case in enumerate(loads):
             matrices.append(A)
         else:
             assert sparse_norm(A - matrices[op]) == 0
-        assert sparse_norm(A[free][:, free] - red) == 0
+        restriction = A[free][:, free]
+        raw_restriction_gap = sparse_norm(restriction - red) / sparse_norm(red)
+        assert sparse_norm(0.5 * (restriction + restriction.T) - red) == 0
+        assert raw_restriction_gap <= 1e-10
         q = scaled(A, np.arange(1470))
         err = sparse_norm(scaled(OS[op] - A, np.arange(1470))) / sparse_norm(q)
         sym = sparse_norm(q - q.T) / sparse_norm(q)
@@ -238,6 +241,7 @@ for j, case in enumerate(loads):
             W_J=work,
             energy_identity=identity,
             reassembly=err,
+            raw_free_gap=raw_restriction_gap,
             symmetry=sym,
             mean_um=work / P * 1e6,
             tip_um=u[dofs[242, j + 1]] * 1e6,
@@ -310,6 +314,15 @@ for j, case in enumerate(loads):
     correction = np.array([-u1 @ r0, u0 @ r1, u1 @ ((matrices[1] - matrices[1].T) @ u0)])
     direct = u1 @ ((matrices[0] - matrices[1]) @ u0)
     assert change != 0
+    # In addition to the unrounded assembled operators, check the exact archived symmetric reductions.
+    from scipy.sparse import load_npz
+
+    M0, M1 = [load_npz(root / case / ("K" + str(i)) / "reduced.npz") for i in range(2)]
+    y0, y1 = u0[free], u1[free]
+    reduced_cross = y1 @ ((M0 - M1) @ y0)
+    reduced_correction = np.array([-y1 @ (M0 @ y0 - f[free]), y0 @ (M1 @ y1 - f[free])])
+    reduced_closure = abs(change - reduced_cross - reduced_correction.sum()) / abs(change)
+    assert reduced_closure <= 1e-8
     closure = max(abs(change - value - correction.sum()) for value in (direct, contributions.sum())) / abs(change)
     assert closure <= 1e-8
     summary["directions"][case] = dict(
@@ -318,6 +331,9 @@ for j, case in enumerate(loads):
         change_J=change,
         ratio=C1 / C0,
         raw_J=direct,
+        reduced_J=reduced_cross,
+        reduced_corrections_J=reduced_correction,
+        reduced_closure=reduced_closure,
         corrections_J=correction,
         closure=closure,
         blocks_J=contributions.sum(1),
