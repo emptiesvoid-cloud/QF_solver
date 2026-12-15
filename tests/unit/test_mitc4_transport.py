@@ -58,7 +58,7 @@ def test_mitc4_physical_transport():
     for other in ("modal", "harmonic", "transient", "nonlinear_static", "buckling"):
         np.testing.assert_array_equal(spec.for_analysis(material, other).stiffness(x), old)
     laminate = LaminateShellMaterial(
-        ClassicalLaminate((LaminaPly(OrthotropicLamina(100e9, 10e9, 0.25, 5e9), 0.012, 30),))
+        ClassicalLaminate((LaminaPly(OrthotropicLamina(100e9, 10e9, 0.25, 5e9, G13=4e9, G23=3e9), 0.012, 30),))
     )
     for other_el in (MITC4Element(laminate), Q4FullShearElement(material)):
         np.testing.assert_array_equal(other_el.calculation_map(x)[2], A)

@@ -9,7 +9,7 @@ home, out = map(Path, sys.argv[1:3])
 sys.path.insert(0, str(home / "B4a"))
 import independent
 
-independent.STUDY = home / "elementary"
+independent.STUDY = home / "elementary-fixture"
 w = json.loads((home / "historical/witnesses.json").read_bytes())["records"]
 operators = json.loads((independent.STUDY / "operators.json").read_bytes())
 errors = {key: independent.element(key, record, operators[key]) for key, record in w.items()}
