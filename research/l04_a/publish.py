@@ -167,7 +167,7 @@ if __name__ == "__main__":
     for directory in ("history", "local", "second", "review", "sensitivity", "summarize"):
         for path in (HOME / directory).iterdir():
             if path.suffix in (".csv", ".json"):
-                shutil.copyfile(path, HERE / path.name)
+                (HERE / path.name).write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
     shutil.copytree(HOME / "figures-labels", HERE / "figures", dirs_exist_ok=True)
     shutil.copyfile(HOME / "audit/audit.json", HERE / "PROVENANCE.json")
     write(HERE / "RECEIPTS.json", ledger())
