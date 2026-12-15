@@ -1,0 +1,90 @@
+{
+  "study": "L02-B3b",
+  "scope": "Owner-authorized development experiment. Two exact calls, one attempt each. No qualification, release or change of product.",
+  "model": "gpt-6.3-astra",
+  "attestation": "UserPromptSubmit.event.model",
+  "worktree_id": "l02-b3b",
+  "branch": "emptiesvoids-cloud/l02-b3b-mitc3-triangulation",
+  "remote_base_at_start": "28b89f361ced7faaf71db3ed2534c542a832428d",
+  "baseline": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+  "scientific_heads": {
+    "B1": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+    "B2a": "a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9"
+  },
+  "pr_heads_at_intake": {
+    "189": "d3820e576b5dcc35d97517ad4f7342d04c14177c",
+    "190": "be55dd692917165478e0cd3131b6d2abf8c0bbb2"
+  },
+  "wheel_sha256": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+  "archive_sha256": "ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541",
+  "B3a_zip": "0d29ae6748f25b612ebb4aa395ce88d150b769eef91103d3ce66ce7fa427a7d3",
+  "budgets": {
+    "wall": 3600,
+    "invocations": 2,
+    "attempts_per_node": 1,
+    "invocation_seconds": 1200,
+    "job_commit": 4294967296,
+    "processes": 256,
+    "blas_threads": 1
+  },
+  "reference": "MITC3-T2-N3",
+  "witness": "MITC4-T2-N3",
+  "history": "Read only from B1. No historical solve.",
+  "route": {
+    "analysis": "linear_static",
+    "method": "direct",
+    "backend": "auto",
+    "expected": "scipy",
+    "profile": "engineering",
+    "parameters": {},
+    "enforce_policy": true,
+    "guard": 1e-7
+  },
+  "cases": [
+    {
+      "id": "AC",
+      "family": "MITC3",
+      "kind": "plate",
+      "t": 0.002,
+      "nx": 40,
+      "ny": 32,
+      "level": 3,
+      "distorted": false,
+      "pattern": "+1",
+      "nodeid": "research/l02_b3b/native.py::test_state[AC]"
+    },
+    {
+      "id": "COL",
+      "family": "MITC3",
+      "kind": "plate",
+      "t": 0.002,
+      "nx": 40,
+      "ny": 32,
+      "level": 3,
+      "distorted": false,
+      "pattern": "(-1)^i",
+      "nodeid": "research/l02_b3b/native.py::test_state[COL]"
+    }
+  ],
+  "criteria": {
+    "center": 0.01,
+    "w": 0.01,
+    "work": 0.02,
+    "M": 0.05,
+    "Q": 0.1
+  },
+  "limits": {
+    "loads": 1e-12,
+    "balance": 1e-8,
+    "post": 0.0001,
+    "decomposition": 1e-10,
+    "reproduction_absolute": 1e-9,
+    "operator_relative": 1e-8
+  },
+  "plan": "PROTOCOL.md",
+  "bases": [
+    "checker",
+    "columns",
+    "constant"
+  ]
+}

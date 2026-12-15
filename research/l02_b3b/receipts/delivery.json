@@ -1,0 +1,328 @@
+{
+  "complete_jobs": 19,
+  "elapsed_to_receipt": 1569.1037871837616,
+  "jobs": {
+    "AC": {
+      "commit": 925638656,
+      "elapsed_at_end": 1082.0708262008266,
+      "end": "2026-12-15T09:30:19.391280+00:00",
+      "exit": 0,
+      "head": "6686a7f6e5535dd2344f4f6d9b910c4a6c59bfbd",
+      "observed_processes": 3,
+      "rss": 870817792,
+      "seconds": 32.046407399997406,
+      "start": "2026-12-15T09:29:47.309256+00:00"
+    },
+    "COL": {
+      "commit": 915607552,
+      "elapsed_at_end": 1124.2927657008258,
+      "end": "2026-12-15T09:31:01.613213+00:00",
+      "exit": 0,
+      "head": "6686a7f6e5535dd2344f4f6d9b910c4a6c59bfbd",
+      "observed_processes": 3,
+      "rss": 869429248,
+      "seconds": 31.998222199996235,
+      "start": "2026-12-15T09:30:29.581137+00:00"
+    },
+    "analysis": {
+      "commit": 204120064,
+      "elapsed_at_end": 1148.9492121008225,
+      "end": "2026-12-15T09:31:26.269710+00:00",
+      "exit": 0,
+      "head": "6686a7f6e5535dd2344f4f6d9b910c4a6c59bfbd",
+      "observed_processes": 3,
+      "rss": 202256384,
+      "seconds": 17.000459100003354,
+      "start": "2026-12-15T09:31:09.233769+00:00"
+    },
+    "archive": {
+      "commit": 47955968,
+      "elapsed_at_end": 131.29536380082573,
+      "end": "2026-12-15T09:14:28.615822+00:00",
+      "exit": 0,
+      "head": "28b89f361ced7faaf71db3ed2534c542a832428d",
+      "observed_processes": 2,
+      "rss": 46682112,
+      "seconds": 11.63829010000336,
+      "start": "2026-12-15T09:14:16.942271+00:00"
+    },
+    "check": {
+      "commit": 38600704,
+      "elapsed_at_end": 191.97813530082203,
+      "end": "2026-12-15T09:15:29.298573+00:00",
+      "exit": 0,
+      "head": "28b89f361ced7faaf71db3ed2534c542a832428d",
+      "observed_processes": 3,
+      "rss": 57917440,
+      "seconds": 0.821766100001696,
+      "start": "2026-12-15T09:15:28.442875+00:00"
+    },
+    "check-readout": {
+      "commit": 31326208,
+      "elapsed_at_end": 1528.3640927008237,
+      "end": "2026-12-15T09:37:45.684586+00:00",
+      "exit": 0,
+      "head": "3c7b2994738fc4a728f83157824e20495cafc82c",
+      "links": {
+        "command.json": {
+          "original": "e2107dd025eac8a7c2199144fde899e26cad9482d85810933fcc25ea5f26f246",
+          "public": "1734b0a3f7856f2d21da22677e8e85e87b9f463dbcf025b2932e5a4dc5088a9d"
+        },
+        "logs/stderr.log": {
+          "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/stdout.log": {
+          "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "receipt.json": {
+          "original": "b7d76f1fdf449ba3bbe8990e6c6fdf1f5aa942dea91aa712774e5df87214e211",
+          "public": "b7d76f1fdf449ba3bbe8990e6c6fdf1f5aa942dea91aa712774e5df87214e211"
+        }
+      },
+      "observed_processes": 3,
+      "rss": 46157824,
+      "seconds": 0.28729410000232747,
+      "start": "2026-12-15T09:37:45.361605+00:00"
+    },
+    "collect-0": {
+      "commit": 57356288,
+      "elapsed_at_end": 1010.1670670008243,
+      "end": "2026-12-15T09:29:07.487491+00:00",
+      "exit": 0,
+      "head": "9179a13def39efb71a2fd109bb5055c31f796b5e",
+      "observed_processes": 3,
+      "rss": 80560128,
+      "seconds": 1.0274265999978525,
+      "start": "2026-12-15T09:29:06.423679+00:00"
+    },
+    "collect-1": {
+      "commit": 57683968,
+      "elapsed_at_end": 1012.2874452008255,
+      "end": "2026-12-15T09:29:09.607896+00:00",
+      "exit": 0,
+      "head": "9179a13def39efb71a2fd109bb5055c31f796b5e",
+      "observed_processes": 3,
+      "rss": 81276928,
+      "seconds": 1.0276395000037155,
+      "start": "2026-12-15T09:29:08.546168+00:00"
+    },
+    "comparison": {
+      "commit": 180113408,
+      "elapsed_at_end": 1196.876404500821,
+      "end": "2026-12-15T09:32:14.196897+00:00",
+      "exit": 0,
+      "head": "3c7b2994738fc4a728f83157824e20495cafc82c",
+      "observed_processes": 3,
+      "rss": 172761088,
+      "seconds": 10.097639100000379,
+      "start": "2026-12-15T09:32:04.062554+00:00"
+    },
+    "deps": {
+      "commit": 143736832,
+      "elapsed_at_end": 182.32609230082744,
+      "end": "2026-12-15T09:15:19.646526+00:00",
+      "exit": 0,
+      "head": "28b89f361ced7faaf71db3ed2534c542a832428d",
+      "observed_processes": 3,
+      "rss": 162877440,
+      "seconds": 42.8728484999956,
+      "start": "2026-12-15T09:14:36.739239+00:00"
+    },
+    "observer": {
+      "commit": 60227584,
+      "elapsed_at_end": 1008.0439298008205,
+      "end": "2026-12-15T09:29:05.364386+00:00",
+      "exit": 0,
+      "head": "9179a13def39efb71a2fd109bb5055c31f796b5e",
+      "observed_processes": 3,
+      "rss": 84717568,
+      "seconds": 2.9169809999948484,
+      "start": "2026-12-15T09:29:02.413023+00:00"
+    },
+    "package": {
+      "commit": 226881536,
+      "elapsed_at_end": 1353.6517608008216,
+      "end": "2026-12-15T09:34:50.972296+00:00",
+      "exit": 0,
+      "head": "3c7b2994738fc4a728f83157824e20495cafc82c",
+      "links": {
+        "command.json": {
+          "original": "226ec3a7461d838c51140d5c3f1000c902a9f7634e7348df356e1c1678721596",
+          "public": "bd8b56181c5a545b815e73207cd1ad25fae41be23b2c02a175302a5e59694dd4"
+        },
+        "logs/stderr.log": {
+          "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/stdout.log": {
+          "original": "8d38cdf2b88e772b314a4ff9a02fba4ae33ba7584d74f30b10062ccf1ea504a3",
+          "public": "8d38cdf2b88e772b314a4ff9a02fba4ae33ba7584d74f30b10062ccf1ea504a3"
+        },
+        "receipt.json": {
+          "original": "6f71ee802e1e820ca145663493f7aeea98992be67c266a68d4cccaac3733b36a",
+          "public": "6f71ee802e1e820ca145663493f7aeea98992be67c266a68d4cccaac3733b36a"
+        }
+      },
+      "observed_processes": 3,
+      "rss": 240140288,
+      "seconds": 38.6118359999964,
+      "start": "2026-12-15T09:34:12.324357+00:00"
+    },
+    "preflight": {
+      "commit": 154390528,
+      "elapsed_at_end": 1024.4474446008244,
+      "end": "2026-12-15T09:29:21.767984+00:00",
+      "exit": 0,
+      "head": "9179a13def39efb71a2fd109bb5055c31f796b5e",
+      "observed_processes": 3,
+      "rss": 150822912,
+      "seconds": 11.076969699999609,
+      "start": "2026-12-15T09:29:10.656741+00:00"
+    },
+    "read-public": {
+      "commit": 179826688,
+      "elapsed_at_end": 1452.9970809008228,
+      "end": "2026-12-15T09:36:30.317528+00:00",
+      "exit": 0,
+      "head": "3c7b2994738fc4a728f83157824e20495cafc82c",
+      "links": {
+        "command.json": {
+          "original": "04edaeb50cd19e88b92a5dc8b67c851fe3985f6697bab1244b01110a36c78751",
+          "public": "fc7823598f8d52c9dda520c01c7806ef9645110d2d65aff3b944f58b6a758dac"
+        },
+        "logs/stderr.log": {
+          "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/stdout.log": {
+          "original": "5cfb0d2e0bba82fde4d6a9a05d941c54bcb9dc45e2682faae52ca535c9ab82ef",
+          "public": "5cfb0d2e0bba82fde4d6a9a05d941c54bcb9dc45e2682faae52ca535c9ab82ef"
+        },
+        "receipt.json": {
+          "original": "c1d4a51245a6f3e626fc85d059af262fac560de35abaa662dde1842b6d7b3ecc",
+          "public": "c1d4a51245a6f3e626fc85d059af262fac560de35abaa662dde1842b6d7b3ecc"
+        }
+      },
+      "observed_processes": 3,
+      "rss": 172183552,
+      "seconds": 8.259886699997878,
+      "start": "2026-12-15T09:36:22.022616+00:00"
+    },
+    "readout": {
+      "commit": 31735808,
+      "elapsed_at_end": 1513.0417375008255,
+      "end": "2026-12-15T09:37:30.362246+00:00",
+      "exit": 0,
+      "head": "3c7b2994738fc4a728f83157824e20495cafc82c",
+      "links": {
+        "command.json": {
+          "original": "3c3ab306227a60003ad341c37a3e9b19dbb59a35d57732f4020f1e652a985bfd",
+          "public": "956145a70464ae9b0bfd5bc67485fe250686b40c9d51df63e360c6345b4192c0"
+        },
+        "logs/stderr.log": {
+          "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/stdout.log": {
+          "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "receipt.json": {
+          "original": "9872f615ea681fcaaa1b40754fa9b4d8048f612fb27d72534d4e6a55fac343a0",
+          "public": "9872f615ea681fcaaa1b40754fa9b4d8048f612fb27d72534d4e6a55fac343a0"
+        }
+      },
+      "observed_processes": 3,
+      "rss": 46411776,
+      "seconds": 0.2876361000016914,
+      "start": "2026-12-15T09:37:30.038372+00:00"
+    },
+    "replay": {
+      "elapsed_at_start": 1150.070353000825,
+      "error": {
+        "error": "FileNotFoundError(2, 'Le fichier spécifié est introuvable')",
+        "utc": "2026-12-15T09:31:27.446777+00:00"
+      },
+      "start": "2026-12-15T09:31:27.391000+00:00"
+    },
+    "venv": {
+      "commit": 100560896,
+      "elapsed_at_end": 138.37861210082337,
+      "end": "2026-12-15T09:14:35.699092+00:00",
+      "exit": 0,
+      "head": "28b89f361ced7faaf71db3ed2534c542a832428d",
+      "observed_processes": 6,
+      "rss": 116969472,
+      "seconds": 5.994788900003186,
+      "start": "2026-12-15T09:14:29.669807+00:00"
+    },
+    "verify-public": {
+      "commit": 35192832,
+      "elapsed_at_end": 1438.8416212008233,
+      "end": "2026-12-15T09:36:16.162097+00:00",
+      "exit": 0,
+      "head": "3c7b2994738fc4a728f83157824e20495cafc82c",
+      "links": {
+        "command.json": {
+          "original": "297b79e5926143bbaef564fe349f02cbd242225ec680617d53e22d34a3c96262",
+          "public": "3bcd967cd4049a528c244486ad23b7d3addf32eff3e5e6f027dc784149da7e99"
+        },
+        "logs/stderr.log": {
+          "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "logs/stdout.log": {
+          "original": "b67835a0f3019094b98ee40b0a3bc9308b0f753909ce2f165bf5e39ea8606efa",
+          "public": "b67835a0f3019094b98ee40b0a3bc9308b0f753909ce2f165bf5e39ea8606efa"
+        },
+        "receipt.json": {
+          "original": "a2c1cea9ce8eb611a341d821b3ac1748e14d6a1b6a55c10a8056f9bcabec7496",
+          "public": "a2c1cea9ce8eb611a341d821b3ac1748e14d6a1b6a55c10a8056f9bcabec7496"
+        }
+      },
+      "observed_processes": 3,
+      "rss": 42303488,
+      "seconds": 4.70048289999977,
+      "start": "2026-12-15T09:36:11.424720+00:00"
+    },
+    "versions": {
+      "commit": 35692544,
+      "elapsed_at_end": 193.59673310082144,
+      "end": "2026-12-15T09:15:30.917261+00:00",
+      "exit": 0,
+      "head": "28b89f361ced7faaf71db3ed2534c542a832428d",
+      "observed_processes": 3,
+      "rss": 54927360,
+      "seconds": 0.5163566999981413,
+      "start": "2026-12-15T09:15:30.365419+00:00"
+    },
+    "wheel": {
+      "commit": 53645312,
+      "elapsed_at_end": 190.067376100822,
+      "end": "2026-12-15T09:15:27.387828+00:00",
+      "exit": 0,
+      "head": "28b89f361ced7faaf71db3ed2534c542a832428d",
+      "observed_processes": 3,
+      "rss": 73863168,
+      "seconds": 6.651687300000049,
+      "start": "2026-12-15T09:15:20.701349+00:00"
+    }
+  },
+  "note": "Offline replay exception has no normal receipt. Peak and job sums exclude it. Wall clock includes it. Readout adds only arithmetic tables and checks.",
+  "peak_commit_completed": 925638656,
+  "peak_observed_processes": 6,
+  "readout": "d0461ac29014f420e916e41dc553689f6edaa7726ef8f6f46a853a269f42a15f",
+  "replayed_from_public_bundle": {
+    "crossed.json": "da9642fe83574e80425a2a94e79652aeb030bc4c3a3f72949f4aca7ed33dfe9e",
+    "effets.png": "4ec7b96e2f2caa08ce1022576e80c91e04c4a20125b5b91be71b447f4e94335d",
+    "facettes.png": "c66964971c0550ae63473d6ac7959eabb85c030c417b4f4b7e54fe776e7be3b7",
+    "phases.png": "8a2c87023b4f28a0d603c87ad9ffc29c2073c942c2bfb7653ec6cae71fe1e24e",
+    "projections.csv": "30b40472dcb56503abd39da91faaac66838957f54c92814f788855917f41e44d",
+    "rotation_terms.csv": "78c23e22f8278ca17574a72afcebae121e5a5be8ab65806fa76ecdf1e7805abc",
+    "states.csv": "a502722cb8199c8cf0b1feadc8a5a24e8c0938ce5a960f57ce801a3599b9e840"
+  },
+  "seconds_completed": 227.8346179999935,
+  "utc": "2026-12-15T09:38:26.424691+00:00"
+}

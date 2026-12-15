@@ -1,0 +1,9 @@
+{
+ "reference":"aa3edf541a14dc27da97c71a10d585f68bc20402",
+ "archive":"ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541",
+ "states":"all 18 regular plates, both halves when triangular",
+ "sample_ij":["0,0","0,1","0,ny//2","nx//4,ny//4","nx//2-1,ny//2","nx//2,ny//2"],
+ "precision":"Decimal 60 decimal digits from stored floats, centre and off-centre points, full local condensation",
+ "edge":"outermost one macrocell strip, complement and inner half-width rectangle",
+ "limits":{"wall_s":1800,"job_commit":2147483648,"blas":1,"global_solves":0,"Q_abs":1e-9,"decomp_rel":1e-10}
+}
