@@ -294,3 +294,27 @@ jobs:
           path: ${{ runner.temp }}/l01-review
           retention-days: 14
           if-no-files-found: warn
+
+  required-check:
+    name: qf-030-l01-complete
+    if: ${{ always() }}
+    needs: [build, proposal, preflight, pilot, mechanical, independent-review]
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ always() }}
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the current attempt
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QF_CI_NEEDS: ${{ toJSON(needs) }}
+        run: python3 -B .github/gov-030/verify.py --context qf-030-l01-complete
