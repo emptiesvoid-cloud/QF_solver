@@ -12,7 +12,7 @@ import qf_solver
 def run():
     assert sys.argv[1:] == ["L03-A-single-J23"] and Path.cwd().name == "qf_l03_a_20261215"
     assert (H / "jobs/native/command.json").exists() and not (H / "jobs/native/receipt.json").exists()
-    for name in ("design", "ready"):
+    for name in ("design02", "ready"):
         verify(H / (name + ".json"))
         rec = load(H / ("jobs/" + name + "/receipt.json"))
         assert rec["exit_code"] == rec["active_processes_after"] == 0 and not rec["stop_reason"]
@@ -48,3 +48,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+

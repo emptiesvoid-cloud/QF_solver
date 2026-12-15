@@ -21,7 +21,7 @@ from solveur.core.solvers.policy import LinearSolverPolicy
 from solveur.core.solvers.backend import select_backend
 from solveur.core.solvers.linear import validate_residual_failure_tolerance
 
-verify(H / "design.json")
+verify(H / "design02.json")
 save(H / "preflight-origin.json", installed())
 begin = time.perf_counter()
 info = {}
@@ -140,7 +140,7 @@ fpg5 = [((0.25,) * 4, -2 / 15)] + orbit((0.5, 1 / 6, 1 / 6, 1 / 6), 3 / 40)
 fpg15 = [((0.25,) * 4, 8 / 405)]
 for q in (-math.sqrt(15), math.sqrt(15)):
     b = (7 + q) / 34
-    fpg15 += orbit((b, b, b, 1 - 3 * b), (2665 + 14 * q) / 226800)
+    fpg15 += orbit((b, b, b, 1 - 3 * b), (2665 - 14 * q) / 226800)
 d = (5 - math.sqrt(15)) / 20
 fpg15 += orbit((d, d, 0.5 - d, 0.5 - d), 5 / 567)
 info["rules"] = dict(
@@ -207,3 +207,4 @@ np.savez(H / "forces.npz", reference=force, free=free, fixed=fixed, time=times, 
 info.update(gate="PASS", elapsed=time.perf_counter() - begin)
 save(H / "preflight.json", info)
 print("Gate", info["gate"], info["masses_kg"], info["elapsed"])
+

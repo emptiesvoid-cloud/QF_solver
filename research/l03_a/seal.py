@@ -47,12 +47,12 @@ def verify(path):
 
 
 def freeze(stage):
-    assert stage in ("design", "ready")
+    assert stage in ("design02", "ready")
     check()
     assert not (H / "invoked.json").exists()
     assert sha(H / "J23_MODEL.json") == MODEL
     assert all(sha(I / k) == v for k, v in load(H / "input-hashes.json").items())
-    if stage == "design":
+    if stage == "design02":
         names = [
             "job.py",
             "common.py",
@@ -91,12 +91,12 @@ def freeze(stage):
         )
         jobnames = ["bootstrap", "replay", "buildverify", "acquire02", "l0102", "cap", "model02"]
     else:
-        verify(H / "design.json")
+        verify(H / "design02.json")
         assert load(H / "preflight.json")["gate"] == "PASS" and not (H / "native").exists()
         files = [
-            H / k for k in ("design.json", "preflight.json", "K.npz", "M.npz", "forces.npz", "preflight-origin.json")
+            H / k for k in ("design02.json", "preflight.json", "K.npz", "M.npz", "forces.npz", "preflight-origin.json")
         ] + [C / "compare.py"]
-        jobnames = ["design", "preflight"]
+        jobnames = ["design02", "preflight02"]
     for name in jobnames:
         p = H / "jobs" / name / "receipt.json"
         rec = load(p)
@@ -118,3 +118,4 @@ def freeze(stage):
 
 if __name__ == "__main__":
     freeze(sys.argv[1])
+
