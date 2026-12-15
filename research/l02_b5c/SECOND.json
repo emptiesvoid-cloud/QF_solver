@@ -1,0 +1,5 @@
+{
+  "R0": "change[0:3],prime[3:6],theta_s cross N[6:9],theta cross N_s[9:12],membrane[12:15],bending[15:18],shear[18:20],R3[20:23],R3prime[23:26]",
+  "R1": "membrane[0:3],bending[3:6],raw[6:8],tied[8:10],drill[10],p q r[11:14]",
+  "independent_sha256": "402a67346e46f4513101103a27e87996c2dc6c614620e2f43b0494548a85f3fe"
+}
