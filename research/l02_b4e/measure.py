@@ -228,7 +228,7 @@ def diagnostics(strain, area):
 
     e = strain[:, :, :2]
     rms = np.sqrt(avg((e**2 * [1, 1, 0.5]).sum(-1)))
-    return np.column_stack([area.sum(1), avg(e.reshape(192, -1)), rms])
+    return np.column_stack([area.sum(1), avg(e.reshape(192, e.shape[1], 6)), rms])
 
 
 def changed(works, ref):
