@@ -1,0 +1,505 @@
+{
+  "base": "fdb56ef3d2c6e2d65e66319e88cb91567a14f1c9",
+  "branch": "work/0.3.0-l02-b3e-mitc3-controlled-traces",
+  "cases": [
+    {
+      "analytic": {
+        "M": 2.4144680298477366e-16,
+        "Q": 0.0,
+        "interpolant_rot": 2.2640344124792945e-16,
+        "rot": 2.264034412479294e-16,
+        "w": 2.22264634376978e-16
+      },
+      "balances": {
+        "Q8_Q12": 6.948040119933918e-16,
+        "cross": 2.0844120359801754e-15,
+        "element": 1.5624856682766537e-15,
+        "line_Q8_Q12": 4.471129388374351e-16,
+        "line_work": 0.0,
+        "load_wrench": 5.136310335952117e-16,
+        "nodal": 0.0,
+        "reaction_wrench": 6.84841378126949e-16
+      },
+      "boundary": [
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 9.222873827309909e-08,
+          "minimum": -0.00011972015161401838,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 0.00011972015161401838,
+          "midpoint_inf": 9.222873827309909e-08,
+          "minimum": 0.0,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 9.57761212912147e-05,
+          "midpoint_inf": 1.1522756855302635e-07,
+          "minimum": 0.0,
+          "peak": 9.57761212912147e-05
+        },
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 1.1522756855302635e-07,
+          "minimum": -9.57761212912147e-05,
+          "peak": 9.57761212912147e-05
+        }
+      ],
+      "compatible": true,
+      "extra": 140,
+      "fixed": 295,
+      "free": 7683,
+      "id": "AC40",
+      "internal": 5120,
+      "load": [
+        0.0,
+        0.0,
+        -0.32422778765548094,
+        -0.12969111506219233,
+        0.16211389382774027,
+        0.0
+      ],
+      "loaded": "f0f9695f7baec7a9d7c8cf6671212931d1599f6e7a18017480cd71e9e9b4a64c",
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {
+          "multipoint_constraints": "experimental"
+        },
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "mesh": "VALID",
+      "mixte": "92d8834fb78c47908eb3a96a5b7e47c05d0ac16a98727c488451406707b41994",
+      "model": "74b7beebc6964864a39e0c68d05128f897447b9f2787f7c0b6458e3213750b77",
+      "nodeid": "research/l02_b3e/native.py::test_state[AC40]",
+      "nonzero_min": 9.387701520822009e-06,
+      "peak": 0.00011972015161401838,
+      "reaction": [
+        0.0,
+        0.0,
+        0.3242277876554807,
+        0.12969111506219244,
+        -0.16211389382774047,
+        0.0
+      ],
+      "route": "EXPERIMENTAL_ROUTE",
+      "sha_prescription": "4ec19c7c4e34fb8bf4877a70191d3d28eee23e1d5cf94429d4a15b9dda657106",
+      "sparse_nnz": 156005,
+      "total": 8118
+    },
+    {
+      "analytic": {
+        "M": 2.4144680298477366e-16,
+        "Q": 0.0,
+        "interpolant_rot": 2.2640344124792945e-16,
+        "rot": 2.264034412479294e-16,
+        "w": 2.22264634376978e-16
+      },
+      "balances": {
+        "Q8_Q12": 6.515504299289596e-16,
+        "cross": 1.694031117815295e-15,
+        "element": 1.6937370294035519e-15,
+        "line_Q8_Q12": 4.471129388374351e-16,
+        "line_work": 0.0,
+        "load_wrench": 2.3969448234443215e-15,
+        "nodal": 0.0,
+        "reaction_wrench": 2.9105758570395332e-15
+      },
+      "boundary": [
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 9.222873827309909e-08,
+          "minimum": -0.00011972015161401838,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 0.00011972015161401838,
+          "midpoint_inf": 9.222873827309909e-08,
+          "minimum": 0.0,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 9.57761212912147e-05,
+          "midpoint_inf": 1.1522756855302635e-07,
+          "minimum": 0.0,
+          "peak": 9.57761212912147e-05
+        },
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 1.1522756855302635e-07,
+          "minimum": -9.57761212912147e-05,
+          "peak": 9.57761212912147e-05
+        }
+      ],
+      "compatible": true,
+      "extra": 140,
+      "fixed": 295,
+      "free": 7683,
+      "id": "DAM40",
+      "internal": 5120,
+      "load": [
+        0.0,
+        0.0,
+        -0.32422778765548166,
+        -0.1296911150621923,
+        0.1621138938277407,
+        0.0
+      ],
+      "loaded": "0f46463d2f6503fe868461cce1695f092a018f748245c40e8a09f59040ef59bb",
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {
+          "multipoint_constraints": "experimental"
+        },
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "mesh": "VALID",
+      "mixte": "1c519f155155bc6f20c60179dc1fd1d6ec0d1dfbba0243451e7b4decc8fdd9fb",
+      "model": "b3c5918f921246ea0872817ea85cfc300396b73adb40bf2260e42c070cdacf10",
+      "nodeid": "research/l02_b3e/native.py::test_state[DAM40]",
+      "nonzero_min": 9.387701520822009e-06,
+      "peak": 0.00011972015161401838,
+      "reaction": [
+        0.0,
+        0.0,
+        0.3242277876554807,
+        0.12969111506219244,
+        -0.16211389382774047,
+        0.0
+      ],
+      "route": "EXPERIMENTAL_ROUTE",
+      "sha_prescription": "e8e9980474309bfbbd1288d7faed42fdfee042880ea436a4a5be5ec07eff9dee",
+      "sparse_nnz": 146639,
+      "total": 8118
+    },
+    {
+      "analytic": {
+        "M": 2.4144680298477366e-16,
+        "Q": 0.0,
+        "interpolant_rot": 2.2640344124792945e-16,
+        "rot": 2.264034412479294e-16,
+        "w": 2.22264634376978e-16
+      },
+      "balances": {
+        "Q8_Q12": 8.676474147135936e-16,
+        "cross": 2.6029422441407806e-15,
+        "element": 2.0820795290562275e-15,
+        "line_Q8_Q12": 5.586757311267012e-16,
+        "line_work": 0.0,
+        "load_wrench": 1.1128672394562922e-15,
+        "nodal": 0.0,
+        "reaction_wrench": 1.7121034453173725e-15
+      },
+      "boundary": [
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 2.3072750362533785e-08,
+          "minimum": -0.00011972015161401838,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 0.00011972015161401838,
+          "midpoint_inf": 2.3072750362533785e-08,
+          "minimum": 0.0,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 9.57761212912147e-05,
+          "midpoint_inf": 2.8837289214002555e-08,
+          "minimum": 0.0,
+          "peak": 9.57761212912147e-05
+        },
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 2.8837289214002555e-08,
+          "minimum": -9.57761212912147e-05,
+          "peak": 9.57761212912147e-05
+        }
+      ],
+      "compatible": true,
+      "extra": 284,
+      "fixed": 583,
+      "free": 30723,
+      "id": "AC80",
+      "internal": 20480,
+      "load": [
+        0.0,
+        0.0,
+        -0.324227787655481,
+        -0.129691115062192,
+        0.16211389382774058,
+        0.0
+      ],
+      "loaded": "41b517f2911dabac44a860e78b76306ae1c4efcaa8171aa25081ba306bab496e",
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {
+          "multipoint_constraints": "experimental"
+        },
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "mesh": "VALID",
+      "mixte": "2e4dd843d978f34df554e1b061776441f1a91ecdd3fee03f8baf4f7183a92b5c",
+      "model": "c947281e61f7d3b05cda3c77d0cf4165ef0ee1594a09bf219164ba2e408dd497",
+      "nodeid": "research/l02_b3e/native.py::test_state[AC80]",
+      "nonzero_min": 4.699511527860605e-06,
+      "peak": 0.00011972015161401838,
+      "reaction": [
+        0.0,
+        0.0,
+        0.32422778765548044,
+        0.12969111506219239,
+        -0.1621138938277406,
+        0.0
+      ],
+      "route": "EXPERIMENTAL_ROUTE",
+      "sha_prescription": "81a3234f62ff36e53024f5c99ba5c353922efeee588491070864c2ba21fbbbec",
+      "sparse_nnz": 634117,
+      "total": 31590
+    },
+    {
+      "analytic": {
+        "M": 2.4144680298477366e-16,
+        "Q": 0.0,
+        "interpolant_rot": 2.2640344124792945e-16,
+        "rot": 2.264034412479294e-16,
+        "w": 2.22264634376978e-16
+      },
+      "balances": {
+        "Q8_Q12": 7.809341083270579e-16,
+        "cross": 2.2126466402599975e-15,
+        "element": 2.0824006183678298e-15,
+        "line_Q8_Q12": 5.586757311267012e-16,
+        "line_work": 0.0,
+        "load_wrench": 4.9650999914203805e-15,
+        "nodal": 0.0,
+        "reaction_wrench": 6.334782747674278e-15
+      },
+      "boundary": [
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 2.3072750362533785e-08,
+          "minimum": -0.00011972015161401838,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 0.00011972015161401838,
+          "midpoint_inf": 2.3072750362533785e-08,
+          "minimum": 0.0,
+          "peak": 0.00011972015161401838
+        },
+        {
+          "maximum": 9.57761212912147e-05,
+          "midpoint_inf": 2.8837289214002555e-08,
+          "minimum": 0.0,
+          "peak": 9.57761212912147e-05
+        },
+        {
+          "maximum": 0.0,
+          "midpoint_inf": 2.8837289214002555e-08,
+          "minimum": -9.57761212912147e-05,
+          "peak": 9.57761212912147e-05
+        }
+      ],
+      "compatible": true,
+      "extra": 284,
+      "fixed": 583,
+      "free": 30723,
+      "id": "DAM80",
+      "internal": 20480,
+      "load": [
+        0.0,
+        0.0,
+        -0.3242277876554825,
+        -0.12969111506219214,
+        0.16211389382773972,
+        0.0
+      ],
+      "loaded": "b0f0faeb7ed1c9a15ed4a9f0a6470aa7f21307b27fbb303992f5b629f6c8e06f",
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {
+          "multipoint_constraints": "experimental"
+        },
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "mesh": "VALID",
+      "mixte": "592f620906d52d76ccfcd207b2a73742adf35a74854f03b4003357be1f22280f",
+      "model": "5f75194d216127bde1e41021adf69810f8485a75d311a1ed4c874e26d2a4b920",
+      "nodeid": "research/l02_b3e/native.py::test_state[DAM80]",
+      "nonzero_min": 4.699511527860605e-06,
+      "peak": 0.00011972015161401838,
+      "reaction": [
+        0.0,
+        0.0,
+        0.32422778765548044,
+        0.12969111506219239,
+        -0.1621138938277406,
+        0.0
+      ],
+      "route": "EXPERIMENTAL_ROUTE",
+      "sha_prescription": "2487303c8d276f27d4a050c9aa74a5e9f30f8b4cf91079200f15b704b42e907d",
+      "sparse_nnz": 595167,
+      "total": 31590
+    }
+  ],
+  "elapsed": 885.1278855800629,
+  "files": {
+    "clock.json": "8669929c54327495701293a771837aa2b9d1bbb756d8fdb4d96e32ad1e66d158",
+    "imposed01/AC40/I_MIXTE.json": "eb6b8184ded058c23875db0d988ae58996d31163530753facbc2c0b8c91b9d06",
+    "imposed01/AC40/assembly.json": "e425ce4af9c50fe30491d9a899b08bcc010872dabc12361b4c337bbf005d6eba",
+    "imposed01/AC40/phaseC.json": "f025280b59be450810cf73669248f2f06a91633a2f69e5df20c4a35cba8954d6",
+    "imposed01/AC40/probe.json": "2b565e836c2a2a67e578095fcb9c06773f4f320d8a59d47434eee99facd018a7",
+    "imposed01/AC80/I_MIXTE.json": "8e11771685a380b65b2aa6f52f330ae83357a9c3afb0131959e8cd309b8b9a92",
+    "imposed01/AC80/assembly.json": "f5f4f2aa4a7a98756875d3ad7251ddb95b9eecff5035622feaf0d7c84255426d",
+    "imposed01/AC80/phaseC.json": "eb8c7a9e8c4ad72338ee2b4bbddaf4089a5a6e6aa04de8e43de48ee7a14185bd",
+    "imposed01/AC80/probe.json": "767c3c0289bcfb1e4e50cf4ca0d26fbfbee31e15d7671b317f5fb9db9de12ebd",
+    "imposed01/DAM40/I_MIXTE.json": "3785b2adc3f8188bb123287050b1e2d7cd27cc04132351a17cdc17b17b8b2046",
+    "imposed01/DAM40/assembly.json": "54f545e96fb5bd38711a3436e78f21b987c503ecd9ed4dbc717cfe4143fa6398",
+    "imposed01/DAM40/phaseC.json": "23d08a42c2895887aa00b761f416120a8b8bd84304853f8f1d3d8c82dc958049",
+    "imposed01/DAM40/probe.json": "a39cc82c5391efc85e10ca5a962583fd3d4969f0fa8e67bb10452fff6c577bb7",
+    "imposed01/DAM80/I_MIXTE.json": "bd64fb842930bc41ac71cad4a7b56f4f1ba5ace99680656b8598e12239f03aea",
+    "imposed01/DAM80/assembly.json": "aa03c748cce2238a4b57697ebb89f2b0ec925ed9968e59ec8238360065208ea8",
+    "imposed01/DAM80/phaseC.json": "34703084bc65228ffdfc0b711f7a7515123c00a063745212764d034402414b88",
+    "imposed01/DAM80/probe.json": "ee3f3f7ac2319de1494a1220907aa5d3820ec5fd72926d5629b3e91a824b9a28",
+    "input/campaign/frozen/research/l02_b1/contract.json": "321176c5e46cec9b6eafab47b3c7082c3d68468ba8a32d0e0e49a9dfa7d695a1",
+    "input/campaign/frozen/research/l02_b1/crosscheck.py": "954f631477a329b8331bab316ed4bdfb20a806593ac09b3427e09494bb465741",
+    "input/campaign/frozen/research/l02_b1/evidence.py": "feb4f10a3dfb56d1308ac08e69f8cb11d7ff9b20de9bb9e4ba102252900e90ad",
+    "input/campaign/frozen/research/l02_b1/micro.py": "147bbb7ffe8eba12a9cfb599b9555f8a7a38d0690996b1146dffad0450b2323c",
+    "input/campaign/frozen/research/l02_b1/oracle.py": "e8360fba30fe2c1f0fed7103ee92d5f92df613298e92ea321055cd875b93e76c",
+    "input/campaign/frozen/research/l02_b1/post.py": "37a26b5063a38b71777f0d5f14171b39647fcc273b5a4c1d7e5c13cd827e4406",
+    "input/campaign/frozen/research/l02_b1/preflight.py": "83d645d7ee0ce7906d53abd9aac22227154ccb3ce9ca0a31c6bcb6f00e580935",
+    "input/campaign/frozen/research/l02_b1/pytest.ini": "c5231c89635efbf401b9bb84d6229b1bff44210289007a65cb016544b1980d1e",
+    "input/campaign/frozen/research/l02_b1/reconstruction.py": "ddcda9a914c58abc4028e1e84ce7e360fade4c33dd0ffc3c7f7d59989f07694b",
+    "input/campaign/frozen/research/l02_b1/test_native.py": "1b19fc23dd31cb06a2d74a073a58e7dc7c781bd7b3e0c0543cb500785189b7b7",
+    "input/campaign/frozen/research/l02_b1/test_observer.py": "41f62f8222e7ab32ffa625b375371454e2936a88f9a468a9ee7c5efa0648046a",
+    "input/campaign/frozen/research/l02_b3c/analyse.py": "a01def9973f29e872263f6803b636a3ce91b9a5aef81fee686514de4daa3fc83",
+    "input/campaign/frozen/research/l02_b3c/b3a/controls.py": "219edd0cc900749cb9e97fc41d674722dd8dcd9e8955e6d22fe36c04e1560336",
+    "input/campaign/frozen/research/l02_b3c/b3a/mechanics.py": "c41487f7eb8b88abdf936d76dc180fa22a45786065baa761c75f0fa54e271283",
+    "input/campaign/frozen/research/l02_b3c/b3a/precise.py": "1e68a7131fd1d56bb9222eb0446442629aebb0f674b59beabb535b584ad51a59",
+    "input/campaign/frozen/research/l02_b3c/contract.json": "2d14d89dc850e1892b19815326181e41f729cfc79bd5a95e424fcbf2c477f216",
+    "input/campaign/frozen/research/l02_b3c/diagnostic.py": "5fcd5a81365541e0f8c33b12bf46e9837ee815656955cbec69e0120bfe98b73b",
+    "input/campaign/frozen/research/l02_b3c/intake.py": "27506f1017ba051781bb67ca79936459121381f8200864847413402584f139d5",
+    "input/campaign/frozen/research/l02_b3c/inventory.py": "e04d9afbe4e1fcf2c6f943be392cd5973298121112c2bfd8fb15f20678591707",
+    "input/campaign/frozen/research/l02_b3c/matrix_points.py": "a42312349214378524e9faf64d321ae8bfd9935bd77f957ebbf6000977fde2ff",
+    "input/campaign/frozen/research/l02_b3c/native.py": "87f66c827a3d14dcb18d933ef7ab03f0d9c3691aff0cc6e8baab148f26b7cde8",
+    "input/campaign/frozen/research/l02_b3c/phaseA.json": "158d9a81a5ba539cebc6b629c85d91fb8e6c0b6f0e39d58f2a01c42c73a8ed01",
+    "input/campaign/frozen/research/l02_b3c/prepare.py": "47dd59a5f22330853abeb7b05388cf4278b23ab1b07d0d05c0dc1f4334ef00c4",
+    "input/campaign/frozen/research/l02_b3c/regions.py": "09516b1a93ed238cc6c7c72cc46bf56e3cf35082538e06fa5f7cb6f8fafb4b61",
+    "input/campaign/frozen/research/l02_b3c/residuals.py": "4583f00dd56a15f48eb4210538abc6a02cb61b5e690f4f917cff6de197de1646",
+    "input/campaign/frozen/research/l02_b3c/rotations.py": "5cb4ac0936660bb7cd70db72e1578c8b20d72b7fd63db990c51bc945d5e9df46",
+    "input/campaign/frozen/scripts/ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+    "input/campaign/frozen/scripts/development_autonomous.py": "ae67f284f694381a986a900e4afa28425bf8f9a0c73d699dddf1a51e846ed701",
+    "input/campaign/frozen/scripts/development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+    "input/campaign/frozen/scripts/development_autonomous_l02_b3c.py": "e06b01956b504efcbc48862cc547e71653cf02afeb3a9a3a240a56c64373bbfe",
+    "input/campaign/frozen/scripts/l01_ci_manifest.py": "d98aa13ae6e5bc687b11b1819d61f56bb5a1123ce941e11890a6c82024160d3d",
+    "input/campaign/frozen/scripts/l01_ci_preflight.py": "b8369dba0046bb092b3f2b92b0ad2c74f2902545e4e8f6e19539f08f3c72740f",
+    "input/campaign/frozen/scripts/l02_b1_job.py": "5c15955ff377e1882c656e1242bbf6e4de93681af5eb3f11f36a61e3dc7cce17",
+    "input/campaign/frozen/scripts/l02_b3c_job.py": "4c0c40f42e4bb68cf5f9050ccef80bb133ae51709675264c7ad11bf09df4f6b1",
+    "input/campaign/frozen/scripts/l02_b3c_phase_a.py": "b7a860609d940325267fb4455ef8a14fb39b81db633cc0b0df01a90319a93d66",
+    "intake.json": "6156ec9a6f915dbf35ae6f817bb116469966644729821ad25bd26c5312ad0377",
+    "preflight01/inventory.json": "3fda5e3807c56e353f6fcde6a792562fda71e3651835721d8bf59a5a093b2a2e",
+    "preflight01/models/AC40/checks.json": "b26f8d2f554c8ac55009240406c553013de6d8a7cad5a8c868df0391b04650b4",
+    "preflight01/models/AC40/model.json": "74b7beebc6964864a39e0c68d05128f897447b9f2787f7c0b6458e3213750b77",
+    "preflight01/models/AC40/prescription.npz": "4ec19c7c4e34fb8bf4877a70191d3d28eee23e1d5cf94429d4a15b9dda657106",
+    "preflight01/models/AC80/checks.json": "f3bde1ca056db6c16acaba71470d54d08c86728f79abb9b2f8916717d1114a75",
+    "preflight01/models/AC80/model.json": "c947281e61f7d3b05cda3c77d0cf4165ef0ee1594a09bf219164ba2e408dd497",
+    "preflight01/models/AC80/prescription.npz": "81a3234f62ff36e53024f5c99ba5c353922efeee588491070864c2ba21fbbbec",
+    "preflight01/models/DAM40/checks.json": "508cdac72f6ad6c4df062301e3fa11a3da9350f76e3dc3973a8c886fe298d787",
+    "preflight01/models/DAM40/model.json": "b3c5918f921246ea0872817ea85cfc300396b73adb40bf2260e42c070cdacf10",
+    "preflight01/models/DAM40/prescription.npz": "e8e9980474309bfbbd1288d7faed42fdfee042880ea436a4a5be5ec07eff9dee",
+    "preflight01/models/DAM80/checks.json": "6f2d4d11d58da9d9e5ded927766d21571793365685298e22a3a9e843256fedf6",
+    "preflight01/models/DAM80/model.json": "5f75194d216127bde1e41021adf69810f8485a75d311a1ed4c874e26d2a4b920",
+    "preflight01/models/DAM80/prescription.npz": "2487303c8d276f27d4a050c9aa74a5e9f30f8b4cf91079200f15b704b42e907d",
+    "preflight01/oracle.json": "a8ff44385b6ae4709ea099338d673cc6662a3291fa425940578b7dd63189f455",
+    "preflight01/preflight.json": "b9b902f8bbd59501c5a60b76101929c3c10ac528f6058a50419d96c1461b29b0",
+    "readiness.json": "2d98dc2a03ab26fdff260bd82cc96895fb4312ccf81efd1061512b92c392ebf5",
+    "repo/research/l02_b3e/BOUNDARY_CONDITIONS.md": "a45481409d58749e66874c41e1a5583149cfecbda215b74296e8e03e4f6da197",
+    "repo/research/l02_b3e/CONTINUUM_EQUIVALENCE.md": "e18d49e6ad9a0744097e3e8519e4d3a3ee8a3703b15d6c26543f0448f98be531",
+    "repo/research/l02_b3e/MANUFACTURED_SOLUTION.md": "79f8b0a229fc4628f2d81b4b3ef195749901eddb1aab436505f00a235773b908",
+    "repo/research/l02_b3e/PROTOCOL.md": "0b8e8ca833e069c7f6a70d1a033d015a39707575957e12f2200d1104e43d924a",
+    "repo/research/l02_b3e/bench.py": "b2b523c5ed40c2ab618601ec5d774fc327a501c393846b512762f068ab885508",
+    "repo/research/l02_b3e/bootstrap.py": "04503c9a648ff353d6e6d7e3cd7c859df05eca8ee15b4cf7441baabda8348812",
+    "repo/research/l02_b3e/compare.py": "86b83e0515d1ca302b67ab2c2c1250d947768d8bf81febffabf95513dc8ca284",
+    "repo/research/l02_b3e/contract.json": "8f20f788636d0ebd158d06f4b7f0a7522b0b7067e6ea6cf17bd76cf2110779c6",
+    "repo/research/l02_b3e/imposed.py": "fa0090f457d0ee53f10346625db79690e4c685ddbe49cb68027fecee7afa686d",
+    "repo/research/l02_b3e/job.py": "169398919f6329a50c1d12cdf3e2722c71fd3ed1e6368ae0933b8bf24bd4c694",
+    "repo/research/l02_b3e/launcher.py": "1e95a201d6b73d3d5ba68ef8c0bafd3840bc8fa5314866831d5f26394e61b90a",
+    "repo/research/l02_b3e/native.py": "7d588ce91e337144dbf2d536b0d7d6d71e57e9bc7aa7275654d8557fda5831e8",
+    "repo/research/l02_b3e/node.py": "d15afc80e8e7bdb00289d11d786c4879f87de3a141af17abe8e4671b89493ccc",
+    "repo/research/l02_b3e/preflight.py": "641de575521eb394649b8dccd6c28bcb155fde3f6dc3abdba522074d8787d35d",
+    "repo/research/l02_b3e/recheck.py": "340de6bf914c4dade89bd904cb9d8de0d94d0381261b7bada4015e4c7aaae7c0",
+    "repo/research/l02_b3e/replay_prior.py": "b3dd93305104a5a1ef730d813c09cd417702c2164be2d34df6d3856882216118",
+    "repo/scripts/ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+    "repo/scripts/development_autonomous.py": "61b3e45037771b31466691ccd3e1e4f8a2c549758923cecf84114dd1849c8fc5",
+    "repo/scripts/development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+    "repo/scripts/l01_ci_manifest.py": "d98aa13ae6e5bc687b11b1819d61f56bb5a1123ce941e11890a6c82024160d3d",
+    "repo/scripts/l01_ci_preflight.py": "b8369dba0046bb092b3f2b92b0ad2c74f2902545e4e8f6e19539f08f3c72740f",
+    "reproduced.json": "b67ba02d8fb32e2e766c38472396b7999eaf46a53e3042fb9b94b84875755604",
+    "setup/source.json": "7d4cf054393eef7008324e4ec372b8348183cacc95a9b681e6fb3cc771b1b7e1",
+    "setup/wheel.json": "cbcd5ea22ee9e22f55ff2517979ef621bf09002dc8590b7a8b60c842688c8f08"
+  },
+  "limits": {
+    "attempts_per_node": 1,
+    "blas_threads": 1,
+    "external_factorizations": 0,
+    "job_commit": 4294967296,
+    "per_job_s": 1800,
+    "processes": 256,
+    "public_calls": 4,
+    "wall_seconds": 7200
+  },
+  "methods": "engineering, enforce_policy=True, linear_static direct, auto SciPy",
+  "prior": {
+    "c": {
+      "blobs": 110,
+      "entries": 925,
+      "git": "52f665e989e235a2cc8b7aea87e94f151e7fa853",
+      "owner": "9eaecc1ddef3ea5bba2d618bfde9993f544d6efda5e699d9996b1f0707b28255",
+      "public": "1ccf6f0a0d43ba1a49808be044d7f014404a8807ef5cad30c41bc37ed07a0c7f"
+    },
+    "d": {
+      "blobs": 53,
+      "entries": 404,
+      "git": "54e25e2d7212d6df09e7399b986e79f92aa830fb",
+      "owner": "e811e26bf9d162761be114fcc8725b1f21fd9e5419dfbbf2cba05cece79fb44e",
+      "public": "4fa2410eaa344badcc181854ceb66db9c16d41b92bb82e50bb099e734d06085f"
+    },
+    "wheel": {
+      "base": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+      "filename": "qf_solver-0.3.0-py3-none-any.whl",
+      "prepared_utc": "2026-12-15T06:24:00.258332+00:00",
+      "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+      "script_sha256": "28630f3c49f574c436c973d3e24285cb405242bd6e7e347fb97683fbe57d805d",
+      "sha256": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+      "size": 1858266
+    }
+  },
+  "schema": "L02-B3e-v1",
+  "source": "b7688a4254cb169d4150d2033070ba03b3c167ed",
+  "tests": {
+    "collect-0": "1ab7fc742460500fdb4273a23590fbc243a898857d3186a6fb222381bf73b523",
+    "collect-1": "ba4ba10ce487a1b5d89257cbfa932e678b37ce0e111083d70287893ddda88783",
+    "collect-2": "d8fc3180e5fd73c519668e784176076e4640582600f7956db7f292046c623dc1",
+    "collect-3": "9a0265676f20a26adfd50d1c44f7db1f20bd050770c4a1a0f468a246ed2aa06a",
+    "observer": "baac4ce647b14a893c088a8dd9965b7af9fe78e8a9b549f66697c13b34ddc345"
+  },
+  "utc": "2026-12-15T13:01:05.127864+00:00",
+  "wheel": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2"
+}
