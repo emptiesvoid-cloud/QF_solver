@@ -1,0 +1,31 @@
+{
+  "study": "L02-B4a",
+  "route": "gpt-6.3-astra",
+  "effort_attested": false,
+  "branch": "emptiesvoids-cloud/l02-b4a-mitc4-objectivity",
+  "base": "cf06504fc3f75ce771b2a365560e60e4cb986da1",
+  "b4": "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd",
+  "b4_freeze": "a730982383691767bc59dea40eea221db767bde2",
+  "b4_merge": "015fe5663773632ae886748151991b42eb954930",
+  "b2a": "0bf5612c2a99108897b9654d5383bd568d784457",
+  "pull": 193,
+  "scope": "Offline development, local 24x24 matrices and readback only",
+  "global_solves": 0,
+  "public_calls": 0,
+  "limits": {
+    "seconds": 1800,
+    "commit": 2147483648,
+    "blas_threads": 1,
+    "parallelism": 1
+  },
+  "archives": {
+    "L02-B4-public.zip": "971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7",
+    "L02-B4-full.zip": "cd4b14413bec16d2e08a1bbf16b58c68db20389da037649af45711093533e352",
+    "B2a.zip": "70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab"
+  },
+  "wheel": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "adapter": {
+    "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+    "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+  }
+}
