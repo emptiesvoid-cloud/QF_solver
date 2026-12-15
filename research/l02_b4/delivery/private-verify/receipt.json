@@ -1,0 +1,31 @@
+{
+  "active_process_limit": 256,
+  "active_processes_after": 0,
+  "archive_soft_limit_bytes": 2147483648,
+  "captured_bytes": {
+    "stderr": 0,
+    "stdout": 30,
+    "total": 30
+  },
+  "command_sha256": "ad680cfa2c581b35b7792378dcd2945d2fa20b692cf1e5dd9d77405f1e17edb6",
+  "cpu_kernel_seconds": 0.265625,
+  "cpu_user_seconds": 0.5625,
+  "elapsed_seconds": 0.8755544999949052,
+  "exit_code": 0,
+  "files": {
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "710ca72bdd683f8523d7a955fd1f13f51f70f80c086bc2467c8e30f2c0cd0018"
+  },
+  "finished_utc": "2026-12-15T09:51:24.516775+00:00",
+  "job_commit_limit_bytes": 4294967296,
+  "name": "private-verify",
+  "peak_job_commit_bytes": 20131840,
+  "peak_sampled_archive_bytes": 46291909,
+  "peak_sampled_process_count": 3,
+  "peak_sampled_rss_bytes": 33443840,
+  "peak_sampled_temporary_bytes": 0,
+  "rss_soft_limit_bytes": 4294967296,
+  "science_clock_s": 405.13813948631287,
+  "stop_reason": null,
+  "temporary_soft_limit_bytes": 2147483648
+}

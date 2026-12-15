@@ -1,0 +1,175 @@
+{
+  "admissible": true,
+  "cases": [
+    {
+      "A": [
+        2.4882227153674843,
+        -0.4064,
+        0.508
+      ],
+      "area_m2": 1.7421006341446335,
+      "compatible": true,
+      "developed_length_m": 3.431247496250772,
+      "elements": 180,
+      "facet_turn_degrees": [
+        15.000000000000002,
+        5.156249999999997,
+        -4.687500000000001
+      ],
+      "forces_N": [
+        0.44482216152605,
+        0.8896443230521,
+        0.8896443230521,
+        0.8896443230521,
+        0.8896443230521,
+        0.44482216152605
+      ],
+      "free": 1296,
+      "id": "B5-N1",
+      "junction": [
+        0.3079586335857464,
+        0.17779999999999996,
+        0.0
+      ],
+      "large": 32,
+      "length_loaded_m": 0.508,
+      "loaded_sha256": "623eb0eb5a595c31cbeff30eacffb4ed2c62071883e6808026d14af5a6d2112a",
+      "max_aspect": 1.0944710822200563,
+      "max_warp_m": 3.5388358909926865e-16,
+      "max_xyz_gap_m": 4.440892098500626e-16,
+      "model_sha256": "f4960651c6c8b58b066eeaa8c9bdc8d6d12cbf58e02d004382548d89171c48be",
+      "nodeid": "research/l02_b5/test_native.py::test_state[B5-N1]",
+      "nodes": 222,
+      "normal_end": [
+        -0.9991634599276488,
+        -0.04089474716158352,
+        0.0
+      ],
+      "normal_start": [
+        0.13052619222005157,
+        -0.9914448613738104,
+        0.0
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "point_A": 221,
+      "quality": "VALID",
+      "route": "EXPERIMENTAL_ROUTE",
+      "scope": {
+        "qualified_scope": null,
+        "route_status": "EXPERIMENTAL_ROUTE",
+        "verdict": "NOT_QUALIFIED_BY_SCOPE"
+      },
+      "signed_jacobian_range_m2": [
+        0.0023578877888352757,
+        0.0024272962672465853
+      ],
+      "small": 4,
+      "smooth_area_m2": 1.7430737280953923,
+      "total": 1332,
+      "traction_N_m": 8.756341762323817,
+      "virtual_work_gap": 2.220446049250313e-16,
+      "width": 5,
+      "wrench": [
+        0.0,
+        0.0,
+        4.448221615260501,
+        -1.8077572644418671,
+        -11.068166066079819,
+        0.0
+      ],
+      "young_Pa": 22752699.06745559
+    },
+    {
+      "A": [
+        2.4882227153674843,
+        -0.4064,
+        0.508
+      ],
+      "area_m2": 1.742830361072218,
+      "compatible": true,
+      "developed_length_m": 3.431247496250772,
+      "elements": 720,
+      "facet_turn_degrees": [
+        7.500000000000001,
+        2.5781249999999956,
+        -2.3437500000000004
+      ],
+      "forces_N": [
+        0.222411080763025,
+        0.44482216152605,
+        0.44482216152605,
+        0.44482216152605,
+        0.44482216152605,
+        0.44482216152605,
+        0.44482216152605,
+        0.44482216152605,
+        0.44482216152605,
+        0.44482216152605,
+        0.222411080763025
+      ],
+      "free": 4752,
+      "id": "B5-N2",
+      "junction": [
+        0.3079586335857464,
+        0.17779999999999996,
+        0.0
+      ],
+      "large": 64,
+      "length_loaded_m": 0.508,
+      "loaded_sha256": "ce43d3e4c4561387fd1b7cf200c8390f4c5567ce19af4a5ee0b36309d7929f4e",
+      "max_aspect": 1.0921277356198955,
+      "max_warp_m": 3.7470027081099033e-16,
+      "max_xyz_gap_m": 8.881784197001252e-16,
+      "model_sha256": "e937bd89538f1bd461d901efcd67bb5a36fc504539ce2dc8003a87bf1fbcb063",
+      "nodeid": "research/l02_b5/test_native.py::test_state[B5-N2]",
+      "nodes": 803,
+      "normal_end": [
+        -0.9997908431086096,
+        -0.02045165118457758,
+        0.0
+      ],
+      "normal_start": [
+        0.06540312923014306,
+        -0.9978589232386035,
+        0.0
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "point_A": 802,
+      "quality": "VALID",
+      "route": "EXPERIMENTAL_ROUTE",
+      "scope": {
+        "qualified_scope": null,
+        "route_status": "EXPERIMENTAL_ROUTE",
+        "verdict": "NOT_QUALIFIED_BY_SCOPE"
+      },
+      "signed_jacobian_range_m2": [
+        0.0005907367599576661,
+        0.0006069510147991295
+      ],
+      "small": 8,
+      "smooth_area_m2": 1.7430737280953923,
+      "total": 4818,
+      "traction_N_m": 8.756341762323817,
+      "virtual_work_gap": 4.440892098500626e-16,
+      "width": 10,
+      "wrench": [
+        0.0,
+        0.0,
+        4.4482216152605005,
+        -1.8077572644418674,
+        -11.068166066079819,
+        0.0
+      ],
+      "young_Pa": 22752699.06745559
+    }
+  ],
+  "nesting_gap_m": 0.0
+}

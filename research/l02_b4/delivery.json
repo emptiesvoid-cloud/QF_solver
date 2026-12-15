@@ -1,0 +1,11 @@
+{
+  "elapsed_s": 405.13884234428406,
+  "invocations": 8,
+  "package_script": "4e8d1a8a5710a32bd6882aca717dd1566a8b88295129c9578e0da3252c03ca35",
+  "receipts": {
+    "package": "28c6a10cfef3aedfe7d3e40ca6e7eef7a1465831f9301166874f0c70d8f15a4a",
+    "private-verify": "2589b5f63756ac4f88ab9f052974f3ae302562559edc1856e9ae454d33427bc0",
+    "public-replay": "aadd16fc7dea837cc761c2dd399fcd1d7be69ca18443f73ac4c62605856fa6c6"
+  },
+  "utc": "2026-12-15T09:51:24.530510+00:00"
+}

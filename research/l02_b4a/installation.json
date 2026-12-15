@@ -1,0 +1,31 @@
+{
+  "members": 570,
+  "origins": {
+    "numpy": "numpy/__init__.py",
+    "scipy": "scipy/__init__.py",
+    "solveur": "solveur/__init__.py",
+    "solveur.elements.shell.mitc4.element": "solveur/elements/shell/mitc4/element.py"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "qf-solver": "0.3.0",
+    "scipy": "1.15.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "pools": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.29"
+    },
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.28"
+    }
+  ],
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "wheel": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39"
+}

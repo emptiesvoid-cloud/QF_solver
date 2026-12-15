@@ -1,0 +1,73 @@
+{
+  "calls": 2,
+  "checks": {
+    "AC80": {
+      "completed": true,
+      "files": {
+        "actions.npz": "b4e2b2a9cb168ec85ee5ed56e5454cc3440dcad480884cc1ac47c123029ec255",
+        "along.csv": "c0a16369b995bc21edd3d1cf7b19021546c3a0c2cacdaa535d901696411f5d73",
+        "cells.csv": "253b491447349f41fb9d6882e07bd3dbde843f597a37c67bb6eb2bb08a3a2e81",
+        "corner.csv": "fc8f77bd39bef901738adc8c1a41cac9ef2734443102d6b262b4923a1af9347f",
+        "crosscheck.json": "6b37430d10a16505e14399784ead31b9c689278c9678a06d861d3b6f27b319ae",
+        "decimal.csv": "7e64bb76a8775de6cb35cbd5045175e4100d238fedc746a43295a2a33b5f9d7e",
+        "diagnostic.json": "095d133a6cff138c3f486d7b33bccfe557889aeb9dff8d1d554a8f8081cb2db0",
+        "distance.csv": "95065ccba6344ed1320bcb13810fe4a9ae3627dce049464a4876262631fe35a5",
+        "element_matrices.npz": "bd0a5c545278acb5df735d1db36d32f3813e06ef737bc5f9ffbc860c4e74d36d",
+        "fields.npz": "99a05e32f8a33400d9288779ce03bef1f979465f87d8dcb7f857b1021c5ef2e0",
+        "imports.json": "dc7f7a6fc6ab21c0e0083655837102e801baa1be9fe77d3dd7375954a88a2133",
+        "integration.npz": "ea3492775e0d511c9ca30cd6b3bf33a1f83fa09d085131ca7a4b7a0351b8f394",
+        "metrics.json": "cce814fd7702a5919b687c3ecf2bcdd027b9402590c43fa48fdd058d4c75f0a2",
+        "native_rings.csv": "5830fc7b11dd4eb3da99b07ea670da9d51e678fe7290072e4e6e8655b1dec0e9",
+        "nodal.csv": "bb9543ebb2c462151c31d9e561e5dbcdad0768ad18df5091428248304135eaab",
+        "operator.npz": "a824145a711f66c41628137a0b93b528d391dd0695e668bc97b1c54dc5d1d04b",
+        "recovered.npz": "a5c2a3d7b347466a85a9df5a62264568dc33413f46b545df93d8b11612c32b1a",
+        "regional.json": "a6293c60b5bdba4f7ff07b3a66eabe4445ae56bfa3b343d21d5e4e538e011dc0",
+        "regions.csv": "e9004f7001fd42e0355f3e480e2402f46ddebab34ad25a30ca74feb82468f7c1",
+        "residual.json": "2d4a2d008542a5b3237163a65bb7ebc11408de140077c6bc8b40399525bdfe0e",
+        "residual.npz": "4d1923f2a7d0953e098c33f6cec516a3df08fdd00c18577cf30428d8d686bced",
+        "residual_zones.csv": "827fd47b6c8d7410d8818c4707768fc9f6e3d2026034eea1ebd0b5bf65fca83b",
+        "review.json": "ad882814c063a29836928e7e9d13fe45fdb4119192e06532a4467e08e17517a3",
+        "ring.csv": "6310bfa41154ecfcc424ba5732298198cbd6742b8b7dadc6e2e2aa05be8b2373",
+        "rotation_zones.csv": "fc35e4055fd67d1407f2397f4ecb22dffd22d4d69317749dd512d1caa7d0c4e9",
+        "rotations.json": "5a7a3adf86d700630db42214f3af0d38999e095e934aee5bf7bb5b79c4275f90",
+        "support.csv": "89b3471597633515cd1a8675591645aa5367468d87f8f33db1c1e2b6d46328d2",
+        "term_zones.csv": "1f63b5424053dcf68673bfc4dca465cdbeb8f1723d256dbd7d5a907029d72b0e"
+      }
+    },
+    "DAM80": {
+      "completed": true,
+      "files": {
+        "actions.npz": "a3e04d9f0d56a601d498393a2e1bae82064e6a51f40901fc5f82a39496eb7f99",
+        "along.csv": "bae3accb22fd69a22a7bce98bc2180c215ae77236580b329cf61c2037ea8669b",
+        "cells.csv": "680af2c3da63f238fb48da8a8f91b2bec74458806f3fc6fc4a199a3121595889",
+        "corner.csv": "210ce791df35549d6948c146797676705060888b2af571c5af915f8a61ec0e60",
+        "crosscheck.json": "97fff2d2896c7fe605a87f99c29dcf14e7b9ea747425bb96b8768be01171088c",
+        "decimal.csv": "2ceb2517ec6d4de5ec3942ebd8aaa2676e743853c14d9dedb705d33477ef6c61",
+        "diagnostic.json": "208c416e0726ffbfde8642d7d18722926cd98ec01b9c1d25c11570a27b4312bf",
+        "distance.csv": "296b285843b7f65a05200fd143c57dcf44c5d9ea4aed25b8a197ce4bed6187e5",
+        "element_matrices.npz": "4f9f7464a0cf8f093cffd50f9adf32665b2929cc53afd69533909562c69550bb",
+        "fields.npz": "dff104560ea976a0778843f45caeb301ae7b846b134803ca2d8bac51d500e6cb",
+        "imports.json": "5d80717dfae8e631f39d84a5726b5554248f398373aa842f6cfa71b1f6e8c1ee",
+        "integration.npz": "14a61d07b71b6b61a2d07f813745e26c568a8f104baa94b4fc74080390ee9c3d",
+        "metrics.json": "3fc9f91a8c0c35ee7f3618be893ce6e0754c1b98294392eb382761d85e118697",
+        "native_rings.csv": "7051a7d9d57cd9e5cbf9feee7ed26a1454fc4af02e36d0082c704c2bda5a6e5b",
+        "nodal.csv": "17da3a1ef83c22b4311ad27ad577c4ef66128b3708542f5d769dd4b6b33fa7d9",
+        "operator.npz": "a2e9b142561b86a051de5c81e793cd6abf39bb5d722e284ee9db1cb3b8ac245e",
+        "recovered.npz": "3625bff7abfd22b82881b640d50f9f33c254de565ea23815d51d901824c67182",
+        "regional.json": "989aa7a173567d9ff2925704cb349fa535e008ca40dd391fbe8a2c96ccc79157",
+        "regions.csv": "f7f17640e2fd613deaf517b94c9beb06b3caddd62b9b23b6f54784d582325e27",
+        "residual.json": "dad941eb16ef4832a29861a95f6dbb0422c8a563cc59cc503b4ca7c21dcbe34b",
+        "residual.npz": "c6fbe96eff8b2284439b0399b9cebbb80c48041a45979cf7aa574d484e6cb362",
+        "residual_zones.csv": "28767dfed2f3cac09ef993f93b0ae3075d7b4b92962439d9b0f291dca2fe8781",
+        "review.json": "bcaa6c86f09b883eb623860c635feaed46cb811a3c60fddd0f6d59c7354fa809",
+        "ring.csv": "6c866156346a4ee0007336249a81ec8b0f0c6270a9eef48d385208fcb5dd7dfc",
+        "rotation_zones.csv": "2134279413d1490d561431626395c2501ca62c882f73a5b1255392540fdbcb2a",
+        "rotations.json": "46f12cc67f7ba12333fe7241d702a4da85d26b428448d304b7f732c22a4ef5ac",
+        "support.csv": "49109a233e3dab2967831f6823c21255cabe496089b279e16c9c05aefb5f405d",
+        "term_zones.csv": "63d024abccfea5ef8a79b1ded62a40c25cf33a60f959cb33afdb035818b4fa6f"
+      }
+    }
+  },
+  "elapsed": 1702.6218058307786,
+  "utc": "2026-12-15T10:35:23.988875+00:00"
+}
