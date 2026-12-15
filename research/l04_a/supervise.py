@@ -110,6 +110,7 @@ def execute(home, stage, label):
             "sensitivity",
             "summarize",
             "figures",
+            "primaries",
             "package",
             "replay",
         )
@@ -117,7 +118,7 @@ def execute(home, stage, label):
             assert sha(home / key) == digest, key
         if stage != "audit":
             assert json.loads((home / "audit/audit.json").read_bytes())["passed"]
-        if stage in ("summarize", "figures", "package", "replay"):
+        if stage in ("summarize", "figures", "primaries", "package", "replay"):
             # A failed comparison must also be archived, with its exact receipt and discrepancy table.
             result = json.loads((home / "review/review.json").read_bytes())
             assert result["agree"] == 91 and not result["passed"]

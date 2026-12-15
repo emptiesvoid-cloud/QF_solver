@@ -40,11 +40,12 @@
     "repo/research/l04_a/history.py": "3b17718bfceb434b687f157dd2c1a5fdf7e66d7f7789a398bfa0dfcf79a59d23",
     "repo/research/l04_a/inputs.py": "3f8f4c4f6b16e08dee201a8150f49dbf56ec8ae88b30ab1867e67be996ad0ed6",
     "repo/research/l04_a/local.py": "cb1740962a5a60e2e4fd4f75929a516fb53bc0665d32ebd8d5e9ce56e7cfe432",
+    "repo/research/l04_a/primaries.py": "6a1aacd9b07fd6967d67622f37d17453bdce23aa15cf2770a3ca502f0c5160f0",
     "repo/research/l04_a/requirements-windows.txt": "82d52b0a8800830868fca3fd19ec8f7a561ff4f0bb13b419fd004602d8cc5d64",
     "repo/research/l04_a/review.py": "71b7a63e433e11d5c8c463087f716d406fc29f6a860300db8b525c7c3760e9e1",
     "repo/research/l04_a/seal.py": "80382bc8b4ab69071562ae7bde44ac044ab9d318fb4263c67a159041819560d3",
     "repo/research/l04_a/second.py": "b4b714a9963dec2f7221bb41a3a5178ab179e70176bf92500d9bba8db855a87d",
     "repo/research/l04_a/sensitivity.py": "ef349f3b56624b016028e6b5878f01a5a87efa58163cc7ded5355eb5d59cd1f2",
-    "repo/research/l04_a/supervise.py": "28d3dfe9eb4b1e6982391207d6439855ed3396383d5cb752c53e8a7afd4a41a2"
+    "repo/research/l04_a/supervise.py": "5e69ceadbcb0e8d2b5dcc6cf20fc07cfba4c25e8bb3daf3070762eb477ba9987"
   }
 }
