@@ -1,0 +1,20 @@
+{
+  "decisions": {
+    "NR1": "NOT_EXECUTED",
+    "NR2": "NOT_EXECUTED",
+    "NR3": "PASS",
+    "NR4": "PASS",
+    "NR5": "PASS",
+    "NR6": "PASS"
+  },
+  "passed": false,
+  "public_calls": 4,
+  "required": [
+    "NR1",
+    "NR2",
+    "NR3",
+    "NR4",
+    "NR5",
+    "NR6"
+  ]
+}

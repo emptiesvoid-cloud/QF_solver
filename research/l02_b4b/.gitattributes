@@ -3,3 +3,6 @@
 *.zip -text
 *.png -text
 *.whl -text
+# Preserve original Windows bytes of both recorded scientific outputs.
+gateA.json -text whitespace=cr-at-eol
+inventory.json -text whitespace=cr-at-eol

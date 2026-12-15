@@ -1,0 +1,53 @@
+{
+  "repository": "https://github.com/emptiesvoid-cloud/QF_solver",
+  "branch": "work/0.3.0-l02-b4b-mitc4-transport",
+  "target": "0.3.0",
+  "initial": "69841812d1f9c9f76eec5a017dff1a72c1cbe530",
+  "protocol": "3e5254f77adb90982845e75a1579c8e67634001c",
+  "implementation": "89e4d1d7c75522670e120aed90b6f750e4b6b9e5",
+  "wheel_commit": "a334b82235fde9315cbe4e9a9be98cfd1b4004b7",
+  "registered_freeze": "dfbe1a99acb9c97dedc36bda0cd6027b929b9474",
+  "B1": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+  "B2a": "0bf5612c2a99108897b9654d5383bd568d784457",
+  "B4": "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd",
+  "B4a": "824a450b40c9bfb6e297783ea2be4abb373fd016",
+  "Q2": "286526958edfe000cb1ce1ee0954b845c069ebe8",
+  "references_at_read": [
+    {
+      "number": 189,
+      "state": "closed",
+      "merged_at": "2026-12-15T09:02:08Z",
+      "merge_commit_sha": "28b89f361ced7faaf71db3ed2534c542a832428d"
+    },
+    {
+      "number": 190,
+      "state": "closed",
+      "merged_at": "2026-12-15T09:19:40Z",
+      "merge_commit_sha": "0d8da2f6069dbcd718cc209435b0a96d61ecd2be"
+    },
+    {
+      "number": 191,
+      "state": "closed",
+      "merged_at": "2026-12-15T09:38:09Z",
+      "merge_commit_sha": "cf06504fc3f75ce771b2a365560e60e4cb986da1"
+    },
+    {
+      "number": 193,
+      "state": "open",
+      "merged_at": null,
+      "merge_commit_sha": "015fe5663773632ae886748151991b42eb954930"
+    },
+    {
+      "number": 196,
+      "state": "closed",
+      "merged_at": "2026-12-15T10:45:46Z",
+      "merge_commit_sha": "0ba501209eae907586f7a1db06766318930f2d9f"
+    },
+    {
+      "number": 197,
+      "state": "open",
+      "merged_at": null,
+      "merge_commit_sha": "cbf50857e20d7cc0ea228c30c3418ea2a05e5568"
+    }
+  ]
+}
