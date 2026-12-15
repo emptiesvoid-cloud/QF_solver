@@ -1,0 +1,90 @@
+[
+  {
+    "case": "d1",
+    "factor": 1,
+    "time_step": "0.00002",
+    "steps": 40,
+    "horizon_s": "0.00080",
+    "source": "archived",
+    "file": "models/d1.json",
+    "sha256": "bcbaac278293528336588ceb06f0a6745f11de265b5936a7749e2a8f0817efe9",
+    "compatibility": [
+      {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "TET4 + transient_dynamic is declared and has an active bounded registry record.",
+        "element_family": "TET4",
+        "analysis": "transient_dynamic",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "transient_dynamic",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      }
+    ]
+  },
+  {
+    "case": "d2",
+    "factor": 2,
+    "time_step": "0.00001",
+    "steps": 80,
+    "horizon_s": "0.00080",
+    "source": "native",
+    "file": "models/d2.json",
+    "sha256": "bb865307288c40bb35d46f1acecf590540eb5948d0c2802df4d789d419c5d751",
+    "compatibility": [
+      {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "TET4 + transient_dynamic is declared and has an active bounded registry record.",
+        "element_family": "TET4",
+        "analysis": "transient_dynamic",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "transient_dynamic",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      }
+    ]
+  },
+  {
+    "case": "d4",
+    "factor": 4,
+    "time_step": "0.000005",
+    "steps": 160,
+    "horizon_s": "0.00080",
+    "source": "native",
+    "file": "models/d4.json",
+    "sha256": "8479f069551c2ebbf2f0b66edab5355d32dc1756609ea2500e8fd5a6cdfa5a04",
+    "compatibility": [
+      {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "TET4 + transient_dynamic is declared and has an active bounded registry record.",
+        "element_family": "TET4",
+        "analysis": "transient_dynamic",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "transient_dynamic",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      }
+    ]
+  },
+  {
+    "case": "d8",
+    "factor": 8,
+    "time_step": "0.0000025",
+    "steps": 320,
+    "horizon_s": "0.00080",
+    "source": "native",
+    "file": "models/d8.json",
+    "sha256": "7d59dd3a3c0ab5e8a815afd862ca29a3dd031f331ec44a26b13bb1ec321f54b5",
+    "compatibility": [
+      {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "TET4 + transient_dynamic is declared and has an active bounded registry record.",
+        "element_family": "TET4",
+        "analysis": "transient_dynamic",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "transient_dynamic",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      }
+    ]
+  }
+]
