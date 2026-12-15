@@ -155,11 +155,14 @@ def run(tag, data, history, prior, out, mode):
     case = load(root / "models" / name / "checks.json")
     target = out / tag
     live = mode == "--wheel"
-    tab, diag, F = one(key, root, case, folder, jobs / name, target, live)
+
     if live:
         from evidence import verify_product
 
-        save(target / "imports.json", verify_product(data))
+        product_check = verify_product(data)
+    tab, diag, F = one(key, root, case, folder, jobs / name, target, live)
+    if live:
+        save(target / "imports.json", product_check)
     archive = None if live else data / ("phaseA" if historic else "phaseB") / tag
     residual = residuals.check(tag, folder, target, archive)
     print(tag, "residuals", residual["free"]["dyadic_relative"], flush=True)

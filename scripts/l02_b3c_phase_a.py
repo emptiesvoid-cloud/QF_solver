@@ -13,6 +13,7 @@ A_FILES = [
     "contract.json",
     "PROTOCOL.md",
     "intake.py",
+    "inventory.py",
     "analyse.py",
     "diagnostic.py",
     "regions.py",
@@ -56,7 +57,7 @@ def inputs():
     )
     for p in (B3 / "b3a").glob("*.py"):
         require(sha(p) == sha(PRIOR / "frozen/research/l02_b3a" / p.name), "B3a mechanics")
-    rows = {}
+    rows = {"campaign/inventory.json": sha(DATA / "inventory.json")}
     for root in (PRIOR, PAST):
         index = root.parent / "SHA256.json"
         reg = load(index)["files"]
@@ -108,6 +109,8 @@ def main():
     with locked():
         require(not (DATA / "phaseA.json").exists() and not list(DATA.glob("*/reservation.json")), "already closed")
         destination = DATA / ("attempt-" + label)
+        if not (DATA / "inventory.json").exists():
+            require(job("inventory", [PY, "-I", "-B", B3 / "inventory.py", DATA], archive=DATA), "product inventory")
         frozen = inputs()
         destination.mkdir(exist_ok=False)
         head = git("rev-parse", "HEAD")
