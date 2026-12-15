@@ -1,0 +1,18 @@
+{
+  "attempts": 0,
+  "before": {
+    "deformed.svg": "7dabc5f0284e564dd1180b9005399c998cf65054b557c412efb6996a9dbac5df",
+    "distances.svg": "5a841d033862a5de68df023a20d8be6c0ed48b93af00035671e1f6831485ba2b",
+    "results.csv": "4f4d1c1ac1b061107c2f7ae87ef31dab158409fa70308afad38a1ef6c27d8d03",
+    "results.json": "a59feeb7ddfaf64f00f8257bd3307d10f71f3128fdee096814cc5b270a59144c"
+  },
+  "commit": "a6472e0f850b7ffe76fa418038c1529cd827b7e0",
+  "motive": "Match both temporary CSV and JSON distance-only fields for the frozen numerical plot verifier, after validating unchanged published NOT_VERIFIED fields.",
+  "previous": "507c1b3aa05e7e0b41fdc32bb1abe5085b57e265",
+  "previous_failure": "3a131741cea3e269fb9f159f7513b15ee0fdbe1add38211e26d399ccc57c718a",
+  "scripts": {
+    "read_refusals.py": "f338fd5a27ca849b2f5faaba857d20f53eb7182d2a8f16f5ed61ae5478f24d69",
+    "verify_supplement.py": "85796d5a588876fb31aceba7b271a83fe78830d675f0fb1d0aeb49a8472acb34"
+  },
+  "utc": "2026-12-15T09:50:26.013891+00:00"
+}
