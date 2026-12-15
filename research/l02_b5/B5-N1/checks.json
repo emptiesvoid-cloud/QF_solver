@@ -1,0 +1,82 @@
+{
+  "A": [
+    2.4882227153674843,
+    -0.4064,
+    0.508
+  ],
+  "area_m2": 1.7421006341446335,
+  "compatible": true,
+  "developed_length_m": 3.431247496250772,
+  "elements": 180,
+  "facet_turn_degrees": [
+    15.000000000000002,
+    5.156249999999997,
+    -4.687500000000001
+  ],
+  "forces_N": [
+    0.44482216152605,
+    0.8896443230521,
+    0.8896443230521,
+    0.8896443230521,
+    0.8896443230521,
+    0.44482216152605
+  ],
+  "free": 1296,
+  "id": "B5-N1",
+  "junction": [
+    0.3079586335857464,
+    0.17779999999999996,
+    0.0
+  ],
+  "large": 32,
+  "length_loaded_m": 0.508,
+  "loaded_sha256": "623eb0eb5a595c31cbeff30eacffb4ed2c62071883e6808026d14af5a6d2112a",
+  "max_aspect": 1.0944710822200563,
+  "max_warp_m": 3.5388358909926865e-16,
+  "max_xyz_gap_m": 4.440892098500626e-16,
+  "model_sha256": "f4960651c6c8b58b066eeaa8c9bdc8d6d12cbf58e02d004382548d89171c48be",
+  "nodeid": "research/l02_b5/test_native.py::test_state[B5-N1]",
+  "nodes": 222,
+  "normal_end": [
+    -0.9991634599276488,
+    -0.04089474716158352,
+    0.0
+  ],
+  "normal_start": [
+    0.13052619222005157,
+    -0.9914448613738104,
+    0.0
+  ],
+  "origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "point_A": 221,
+  "quality": "VALID",
+  "route": "EXPERIMENTAL_ROUTE",
+  "scope": {
+    "qualified_scope": null,
+    "route_status": "EXPERIMENTAL_ROUTE",
+    "verdict": "NOT_QUALIFIED_BY_SCOPE"
+  },
+  "signed_jacobian_range_m2": [
+    0.0023578877888352757,
+    0.0024272962672465853
+  ],
+  "small": 4,
+  "smooth_area_m2": 1.7430737280953923,
+  "total": 1332,
+  "traction_N_m": 8.756341762323817,
+  "virtual_work_gap": 2.220446049250313e-16,
+  "width": 5,
+  "wrench": [
+    0.0,
+    0.0,
+    4.448221615260501,
+    -1.8077572644418671,
+    -11.068166066079819,
+    0.0
+  ],
+  "young_Pa": 22752699.06745559
+}
