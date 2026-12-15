@@ -76,8 +76,8 @@ a.set(xlabel="Incrément accepté", ylabel="Travail extérieur (J)")
 a.legend()
 b.semilogy(seq(row, "step"), seq(row, "limit_N"), c=navy, lw=1.3, label="Limite C48")
 b.semilogy(seq(row, "step"), seq(row, "historical_strict_N"), c=red, lw=1.2, ls=":", label="Indicateur strict")
-b.legend(loc="lower right", ncol=2, fontsize=8)
-b.set(xlabel="Incrément accepté", ylabel="Résidu (N)")
+b.legend(loc="upper left", ncol=2, fontsize=8, facecolor="white", frameon=True)
+b.set(xlabel="Incrément accepté", ylabel="Résidu (N)", ylim=(1e-10, 4e-6))
 finish(fig, "paths")
 tests = table("history/C48_EVIDENCE_MATRIX.csv")
 fig, a = setup(
@@ -184,7 +184,7 @@ for j, (key, label, col) in enumerate(
             y,
             french(round(v, 5)),
             va="center",
-            ha="left" if v < 0 else "right",
+            ha="right" if v < 0 else "left",
             fontsize=9,
         )
 a.axvline(0, c=grey, lw=1.15)
