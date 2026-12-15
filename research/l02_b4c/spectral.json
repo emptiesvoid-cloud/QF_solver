@@ -1,0 +1,116 @@
+{
+  "environment": {
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.29"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.28"
+      }
+    ],
+    "numpy": "2.2.6",
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+  },
+  "operators": {
+    "K0": {
+      "converged": 0,
+      "full": {
+        "diagonal_spread": 41044145.77118891,
+        "graph_components": 1,
+        "inf_norm": 9184058032.39095,
+        "max_diag": 3311659944.423936,
+        "max_entry": 3311659944.423936,
+        "min_diag": 80.68531777675753,
+        "min_nonzero": 3.824109177482782e-14,
+        "nnz": 67382,
+        "order": 1470,
+        "skew_relative": 3.765310607817287e-17,
+        "zero_rows": 0
+      },
+      "iterations": 220,
+      "orthogonality": 1.2628786905111156e-15,
+      "probe_count": 22,
+      "products": 906,
+      "reduced": {
+        "diagonal_spread": 41044145.771188885,
+        "graph_components": 1,
+        "inf_norm": 9184058032.39095,
+        "max_diag": 3311659944.423936,
+        "max_entry": 3311659944.423936,
+        "min_diag": 80.68531777675757,
+        "min_nonzero": 3.824109177482782e-14,
+        "nnz": 66180,
+        "order": 1440,
+        "skew_relative": 0.0,
+        "zero_rows": 0
+      },
+      "residuals": [
+        9.262553032949324,
+        26.46300378803548,
+        83.99056022438427,
+        114.76339256033829
+      ],
+      "ritz_count": 4,
+      "ritz_values": [
+        7.146096224897404,
+        7.273540814952689,
+        20.49256678548586,
+        20.989919447899545
+      ],
+      "status": "NOT_CERTIFIED"
+    },
+    "K1": {
+      "converged": 0,
+      "full": {
+        "diagonal_spread": 41029000.872965395,
+        "graph_components": 1,
+        "inf_norm": 9184373555.139639,
+        "max_diag": 3311659944.423936,
+        "max_entry": 3311659944.423936,
+        "min_diag": 80.71510087895015,
+        "min_nonzero": 3.824109177482782e-14,
+        "nnz": 67391,
+        "order": 1470,
+        "skew_relative": 3.765311254975813e-17,
+        "zero_rows": 0
+      },
+      "iterations": 220,
+      "orthogonality": 6.661338147750939e-16,
+      "probe_count": 22,
+      "products": 906,
+      "reduced": {
+        "diagonal_spread": 41029000.87296539,
+        "graph_components": 1,
+        "inf_norm": 9184373555.139639,
+        "max_diag": 3311659944.423936,
+        "max_entry": 3311659944.423936,
+        "min_diag": 80.71510087895017,
+        "min_nonzero": 3.824109177482782e-14,
+        "nnz": 66204,
+        "order": 1440,
+        "skew_relative": 0.0,
+        "zero_rows": 0
+      },
+      "residuals": [
+        3.114199053463411,
+        73.18931712765342,
+        99.13304905218996,
+        174.88883276165126
+      ],
+      "ritz_count": 4,
+      "ritz_values": [
+        7.138703893868281,
+        7.290478912653491,
+        20.53119843656039,
+        22.306832909750977
+      ],
+      "status": "NOT_CERTIFIED"
+    }
+  }
+}

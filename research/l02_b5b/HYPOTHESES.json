@@ -1,0 +1,35 @@
+{
+  "status": {
+    "H1": "CONFIRMED_IN_SCOPE",
+    "H2": "CONFIRMED_IN_SCOPE",
+    "H3": "CONFIRMED_IN_SCOPE",
+    "H4": "CONFIRMED_IN_SCOPE",
+    "H5": "CONFIRMED_IN_SCOPE",
+    "H6": "CONFIRMED_IN_SCOPE",
+    "H7": "PARTIALLY_SUPPORTED"
+  },
+  "in_scope": "Prescribed kinematics only",
+  "filter_detected": true,
+  "nonzero_fold_response": true,
+  "prior_edge_identity": true,
+  "prior_mixed_FAIL": [
+    {
+      "case": "B5-N2",
+      "block": "membrane",
+      "B5_native_J": "0.0029905748234815227",
+      "native_J": "0.0029905748234815227",
+      "native_rel": "0.0",
+      "B5_Simpson_J": "0.00299057463078776",
+      "Gauss_J": "0.0029905746307876914",
+      "strain_rel": "2.2912512062283603e-14",
+      "mixed_rel": "6.443369139561861e-08",
+      "mixed_test": "FAIL",
+      "sym": "3.256125287370857e-17",
+      "min_eig_over_max": "-4.533712563465231e-16"
+    }
+  ],
+  "global_Raasch_cause": "NOT_IDENTIFIED",
+  "physical_fields": "NOT_VERIFIED",
+  "native_distributed": "NOT_VERIFIED_NATIVE_POST",
+  "MITC4": "EXPERIMENTAL_ROUTE"
+}

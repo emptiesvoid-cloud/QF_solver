@@ -1,0 +1,33 @@
+{
+  "sealed_utc": "2026-12-15T14:59:17.638342+00:00",
+  "start_utc": "2026-12-15T14:48:35+00:00",
+  "scope": "MITC4 B2a, prescribed states only",
+  "branch": "work/0.3.0-l02-b5b-mitc4-two-facet-coupling",
+  "base": "82933d3906d670647dacb82406e70c2cf8af81a6",
+  "study": "L02-B5b",
+  "geometries": 3,
+  "elements_each": 2,
+  "nodes_each": 6,
+  "DOFs_each": 36,
+  "families": 6,
+  "states_each": 13,
+  "global_solves": 0,
+  "public_calls": 0,
+  "factorizations": 0,
+  "threads": 1,
+  "commit_bytes": 2147483648,
+  "seconds": 1800,
+  "files": {
+    "DERIVATION.md": "ac769a59ac73e6fdfc254edc9a0f99c21cad181879e61f2b159a88814d0f8215",
+    "GEOMETRIES.json": "15054788bb37ec20b46ebd2b95d4ec17937682796cdebb16e2849489d82772b5",
+    "independent.py": "c8b2fc4287e0d0bd87d496e5c1cc0cf742b70ac79523228702995826be274065",
+    "native.py": "46128ebd57c45d655a38807e791aea47fbcd161ff2ebfcf42ab6d16039f4045e",
+    "oracle.py": "d9c6dea8cebf4e8ac9edbc3ff3015d2bc7823fad216c6c97694bb0ea2bde78ac",
+    "prepare.py": "46eac032cd9b3df75a3600bfab48cb8f4adcc5167835013b6e1e1ea53e0f6a77",
+    "PRESCRIBED_FIELDS.json": "52bc7decec896f9041345804f861d2166b287f896cb4cbda65a00bc80b65ed0b",
+    "PROTOCOL.md": "521d57a5a1033f5a16c9aa7afb59872627df6576476e43ee8e7125e7e4a85936",
+    "PROVENANCE.json": "41129982f90665599ae40c35941cdddace155b514808b07d907119e5781abfe3",
+    "review.py": "283de3e986a7f0aaa8a01c17d2578653922620a4d4f44386ddaba90ba3c04757",
+    "supervise.py": "9c3f4c696b123fc732209a0a7e865d46e789fba58fb6cee07244dec9083666c4"
+  }
+}

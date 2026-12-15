@@ -1,0 +1,19 @@
+# Portée, incertitudes et proposition B4d
+
+**KEEP_EXPERIMENTAL_CANDIDATE.** Le diagnostic porte sur 192 facettes d’un seul M2 et deux directions de charge. L’étude conserve les deux refus B4 et les deux WARNING B4b. Ni #200 ni la présente étude ne doivent être fusionnées automatiquement.
+
+- La hausse de compliance entre les deux opérateurs est attribuée à la membrane. L’écart à la référence physique au nœud 242 reste une autre grandeur. Aucune convergence, généralisation aux coques gauchies ou exactitude à 1 % n’en découle.
+- Les rigides ajustés élément par élément ne sont pas un champ rigide commun. Une contribution non objective de K₀ est établie, la quantité de rigidité physique nécessaire reste inconnue. La petite variation sur les restes de facette dépend de la norme d’ajustement. Les fenêtres glissantes se recouvrent.
+- La trace nodale physique C0 est unique. Le prolongement par directeur interpolé ne commute pas avec le transport et reste une hypothèse de reconstruction. Aucun saut de contrainte n’est assimilé à un défaut C0. Pas d’exigence C1.
+- Le diagnostic du perçage distingue effet direct, redistribution, sensibilité conditionnelle et rôle causal. Les comparaisons de repère et de moyenne sont compatibles avec B5a. Raasch utilise des éléments plans. Ses parts de 5,33 % et 17,27 % ne valident aucune explication commune.
+- Le signal faible n’a pas convergé. Aucun rang numérique global, positivité numérique ou borne supérieure de conditionnement n’est certifié. Aucun mode propre n’est revendiqué. La décomposition élémentaire ne démontre ni stabilité uniforme ni absence de verrouillage.
+- B2a impose un repère tangent commun avant moyenne. Les jonctions incompatibles restent indéfinies. Aucune récupération nodale nouvelle. Q12 reste NOT_VERIFIED_NATIVE_POST. La réserve B4a sur quatre résultantes de rotations unitaires décentrées reste ouverte.
+- Les deux incidents instrumentaux figurent dans les reçus. La deuxième lecture est indépendante en code et en processus, avec mêmes archives et même auteur. Aucune indépendance de modèle attestée. Les fermetures flottantes ne corrigent aucun résultat historique.
+
+## Prochain jalon minimal proposé, non lancé
+
+**B4d, première décision.** Sur les archives existantes, borner le sous-espace commun riche en perçage. Fixer avant mesure la métrique physique, un contrôle de résidu et de séparation, l’angle entre sous-espaces et la part de travail des charges dans les directions recevables. Séparer la rotation normale du spin et vérifier la sensibilité de la classification à l’échelle des rotations. Si une direction faiblement contrainte convergée et couplée aux charges apparaît, étudier d’abord son mécanisme local. Ni un petit quotient ni une projection euclidienne ne suffisent.
+
+**Témoin déformant à soumettre ensuite si le signal ne suffit pas.** Poser X(s,y) = (s,y cos κs,y sin κs), κ = π/(2L), avec tangentes aᵢ et normale n exactes. Prescrire par exemple U = ε s² g(s)/L + η s y n(s,y)/L, où g = (0,cos κs,sin κs). Figer séparément ε et η comme amplitudes de normalisation et comparer les deux champs de base. Déduire δn par δn·aᵢ = −n·U,ᵢ et δn·n = 0. Prendre θ = n × δn plus le spin tangent analytique selon n. Superposer ensuite une translation et une rotation rigides physiques.
+
+La référence indépendante est δεᵢⱼ = (aᵢ·U,ⱼ + aⱼ·U,ᵢ)/2 dans la métrique exacte. Comparer les trois composantes, l’énergie de membrane, le travail d’un second champ virtuel et les traces au même support physique. Distinguer erreur géométrique de facettisation, interpolation des directeurs et défaut sous superposition rigide. Une correction ne serait justifiée que par un écart déformant identifié et une dérivation variationnelle cohérente. Aucun coefficient ajusté sur la flèche et aucune nouvelle formulation dans B4c.
