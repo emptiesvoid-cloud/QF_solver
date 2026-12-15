@@ -1,0 +1,30 @@
+{
+  "overall": "BLOCKED",
+  "statuses": {
+    "disponibilite_route_publique": "BLOCKED_INSTALLED_WHEEL_REDUCED_RESULT",
+    "route_directe": "AUDITED_NOT_EXECUTED",
+    "authenticite_reference_B1": "PASS_PUBLIC_AND_OWNER",
+    "reponse_harmonique_longitudinale": "NOT_VERIFIED_PUBLIC_RESULT",
+    "reponse_harmonique_transverse": "NOT_VERIFIED_PUBLIC_RESULT",
+    "precision_amplitudes": "NOT_VERIFIED_PUBLIC_RESULT",
+    "precision_phases": "NOT_VERIFIED_PUBLIC_RESULT",
+    "residus_dynamiques": "PASS_OFFLINE_NATIVE_NOT_VERIFIED",
+    "reconstruction_modale": "PASS_OFFLINE_NATIVE_NOT_VERIFIED",
+    "projection_charges_modales": "PASS_OBSERVED_INTERNAL",
+    "invariance_doublet": "PASS_OFFLINE",
+    "recuperation_native": "NOT_VERIFIED_NATIVE_POST",
+    "amortissement": "AUDITED_NOT_EXECUTED",
+    "convergence_spatiale": "NOT_ASSESSED_SINGLE_ELEMENT",
+    "qualification_produit": "NOT_ASSESSED"
+  },
+  "scope": "One undamped four-frequency public sweep, experimental full-basis TET4 reduced harmonic route",
+  "native_public_harmonic_invocations": 1,
+  "native_public_modal_invocations": 0,
+  "native_transient_invocations": 0,
+  "scientific_frequencies": 4,
+  "native_public_result": false,
+  "max_offline_modal_relative": 1.902250286880759e-15,
+  "max_offline_load_normalized_residual": 7.599729449373919e-16,
+  "max_offline_backward_error": 1.351280603509324e-16,
+  "max_internal_native_projection_error": 0.0
+}
