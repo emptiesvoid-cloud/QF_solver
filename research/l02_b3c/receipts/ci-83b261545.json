@@ -1,0 +1,394 @@
+{
+  "pr": "https://github.com/emptiesvoid-cloud/QF_solver/pull/198",
+  "head": "83b26154580a01dadb6a1c305a67bafdd3cb3be5",
+  "base": "0ba501209eae907586f7a1db06766318930f2d9f",
+  "merge_preview": "3a02225a3091abc2661ae9d96909af424889e819",
+  "draft": true,
+  "merged": false,
+  "state": "OPEN",
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "CLEAN",
+  "observed_utc": "2026-12-15 11:07:47 UTC",
+  "runs": [
+    {
+      "id": 49522708561,
+      "name": "Software checks 0.3.0",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708561",
+      "conclusion": "success",
+      "status": "completed",
+      "jobs": {
+        "SUCCESS": 1
+      },
+      "details": [
+        {
+          "name": "contracts",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708561/job/152466140189",
+          "startedAt": "2026-12-15T10:50:34Z",
+          "completedAt": "2026-12-15T10:51:41Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "id": 49522708511,
+      "name": "Candidate distribution 0.3.0",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511",
+      "conclusion": "success",
+      "status": "completed",
+      "jobs": {
+        "SUCCESS": 8
+      },
+      "details": [
+        {
+          "name": "ubuntu-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466139907",
+          "startedAt": "2026-12-15T10:53:08Z",
+          "completedAt": "2026-12-15T10:54:57Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "ubuntu-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466139863",
+          "startedAt": "2026-12-15T10:52:11Z",
+          "completedAt": "2026-12-15T10:53:57Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "ubuntu-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466139373",
+          "startedAt": "2026-12-15T10:51:27Z",
+          "completedAt": "2026-12-15T10:53:27Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "ubuntu-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466139849",
+          "startedAt": "2026-12-15T10:52:19Z",
+          "completedAt": "2026-12-15T10:54:25Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "windows-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466140126",
+          "startedAt": "2026-12-15T10:53:11Z",
+          "completedAt": "2026-12-15T10:56:43Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "windows-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466139978",
+          "startedAt": "2026-12-15T10:52:44Z",
+          "completedAt": "2026-12-15T10:54:43Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "windows-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466139974",
+          "startedAt": "2026-12-15T10:52:23Z",
+          "completedAt": "2026-12-15T10:55:45Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "windows-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708511/job/152466139958",
+          "startedAt": "2026-12-15T10:50:15Z",
+          "completedAt": "2026-12-15T10:52:21Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "id": 49522708737,
+      "name": "Quality and verification",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708737",
+      "conclusion": "skipped",
+      "status": "completed",
+      "jobs": {
+        "SKIPPED": 4
+      },
+      "details": [
+        {
+          "name": "${{ matrix.os }} / Python ${{ matrix.python }}",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708737/job/152466144406",
+          "startedAt": "2026-12-15T10:49:48Z",
+          "completedAt": "2026-12-15T10:49:47Z",
+          "conclusion": "SKIPPED",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "WP14 recovered evidence / targeted checks",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708737/job/152466242415",
+          "startedAt": "2026-12-15T10:49:57Z",
+          "completedAt": "2026-12-15T10:49:47Z",
+          "conclusion": "SKIPPED",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Documentation evidence / ubuntu-latest",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708737/job/152466239624",
+          "startedAt": "2026-12-15T10:49:57Z",
+          "completedAt": "2026-12-15T10:49:47Z",
+          "conclusion": "SKIPPED",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Full engineering campaign",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708737/job/152466216366",
+          "startedAt": "2026-12-15T10:49:55Z",
+          "completedAt": "2026-12-15T10:49:47Z",
+          "conclusion": "SKIPPED",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "id": 49522708624,
+      "name": "Documentation tests",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708624",
+      "conclusion": "skipped",
+      "status": "completed",
+      "jobs": {
+        "SKIPPED": 1
+      },
+      "details": [
+        {
+          "name": "docs-tests",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708624/job/152466145116",
+          "startedAt": "2026-12-15T10:49:48Z",
+          "completedAt": "2026-12-15T10:49:47Z",
+          "conclusion": "SKIPPED",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "id": 49522708718,
+      "name": "L01 installed mechanical evidence",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718",
+      "conclusion": "success",
+      "status": "completed",
+      "jobs": {
+        "SUCCESS": 26
+      },
+      "details": [
+        {
+          "name": "Build wheels / ubuntu-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466141551",
+          "startedAt": "2026-12-15T10:51:33Z",
+          "completedAt": "2026-12-15T10:53:07Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Build wheels / ubuntu-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466141352",
+          "startedAt": "2026-12-15T10:53:12Z",
+          "completedAt": "2026-12-15T10:55:09Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Build wheels / ubuntu-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466141880",
+          "startedAt": "2026-12-15T10:52:28Z",
+          "completedAt": "2026-12-15T10:54:28Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Build wheels / ubuntu-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466140887",
+          "startedAt": "2026-12-15T10:50:11Z",
+          "completedAt": "2026-12-15T10:51:42Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Build wheels / windows-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466141494",
+          "startedAt": "2026-12-15T10:52:07Z",
+          "completedAt": "2026-12-15T10:54:56Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Build wheels / windows-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466141510",
+          "startedAt": "2026-12-15T10:51:43Z",
+          "completedAt": "2026-12-15T10:54:47Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Build wheels / windows-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466141568",
+          "startedAt": "2026-12-15T10:51:02Z",
+          "completedAt": "2026-12-15T10:53:48Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Build wheels / windows-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152466141471",
+          "startedAt": "2026-12-15T10:50:48Z",
+          "completedAt": "2026-12-15T10:53:44Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "proposal",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469494642",
+          "startedAt": "2026-12-15T10:55:11Z",
+          "completedAt": "2026-12-15T10:55:31Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / ubuntu-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723155",
+          "startedAt": "2026-12-15T10:55:33Z",
+          "completedAt": "2026-12-15T10:56:53Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / ubuntu-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723254",
+          "startedAt": "2026-12-15T10:55:34Z",
+          "completedAt": "2026-12-15T10:57:49Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / ubuntu-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723526",
+          "startedAt": "2026-12-15T10:55:33Z",
+          "completedAt": "2026-12-15T10:56:32Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / ubuntu-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723515",
+          "startedAt": "2026-12-15T10:55:34Z",
+          "completedAt": "2026-12-15T10:56:41Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / windows-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723213",
+          "startedAt": "2026-12-15T10:55:34Z",
+          "completedAt": "2026-12-15T10:58:13Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / windows-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723202",
+          "startedAt": "2026-12-15T10:55:34Z",
+          "completedAt": "2026-12-15T10:57:37Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / windows-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723238",
+          "startedAt": "2026-12-15T10:55:34Z",
+          "completedAt": "2026-12-15T10:57:35Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "No-FEM preflight / windows-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152469723225",
+          "startedAt": "2026-12-15T10:55:34Z",
+          "completedAt": "2026-12-15T10:56:58Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 pilot / ubuntu-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152471385352",
+          "startedAt": "2026-12-15T10:58:16Z",
+          "completedAt": "2026-12-15T10:59:52Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 pilot / windows-latest / Python 3.13",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152471385558",
+          "startedAt": "2026-12-15T10:58:15Z",
+          "completedAt": "2026-12-15T11:02:04Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 matrix / ubuntu-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152473780702",
+          "startedAt": "2026-12-15T11:02:06Z",
+          "completedAt": "2026-12-15T11:03:51Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 matrix / ubuntu-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152473780668",
+          "startedAt": "2026-12-15T11:02:06Z",
+          "completedAt": "2026-12-15T11:04:09Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 matrix / ubuntu-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152473780558",
+          "startedAt": "2026-12-15T11:02:06Z",
+          "completedAt": "2026-12-15T11:03:40Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 matrix / windows-latest / Python 3.10",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152473780673",
+          "startedAt": "2026-12-15T11:02:06Z",
+          "completedAt": "2026-12-15T11:06:27Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 matrix / windows-latest / Python 3.11",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152473780684",
+          "startedAt": "2026-12-15T11:02:06Z",
+          "completedAt": "2026-12-15T11:04:32Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "Automatic L01 matrix / windows-latest / Python 3.12",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152473780557",
+          "startedAt": "2026-12-15T11:02:06Z",
+          "completedAt": "2026-12-15T11:05:25Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        },
+        {
+          "name": "independent-review",
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522708718/job/152476517818",
+          "startedAt": "2026-12-15T11:06:29Z",
+          "completedAt": "2026-12-15T11:06:55Z",
+          "conclusion": "SUCCESS",
+          "status": "COMPLETED"
+        }
+      ]
+    }
+  ]
+}

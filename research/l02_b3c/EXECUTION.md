@@ -49,3 +49,9 @@ Les deux réservations portent les nœuds exacts, la justification, l’empreint
 ## Limites du constat
 
 L’écart maximal sur les métriques numériques entre les cinq relectures et les mesures sources est nul sur cet environnement. Les tableaux CSV comparés sont identiques octet pour octet et les tableaux numériques rejoués issus des NPZ contiennent les mêmes valeurs. La somme quadratique ferme à 3,20e−15 pour les identités élémentaires, de paires et de directions, et à 1,03e−12 pour les intégrales et partitions régionales. La tolérance de 10⁻¹⁰ est respectée. Ces contrôles ne valident pas la précision mécanique du déplacement discret. Le dénominateur des résidus libres, les valeurs absolues et les positions de leurs maxima sont conservés dans [maxima.csv](results/maxima.csv).
+
+## Intégration continue de la première publication
+
+La [capture des contrôles](receipts/ci-83b261545.json) couvre les 40 jobs des cinq workflows de la première tête publiée `83b26154580a01dadb6a1c305a67bafdd3cb3be5`, avec pour base `0ba501209eae907586f7a1db06766318930f2d9f`. Les résultats ont été recoupés par identifiants de jobs et de workflows. Les huit jobs de distribution, les 26 jobs L01 et le contrat logiciel ont réussi. Cinq jobs de documentation et de vérification générale ont été ignorés.
+
+Après cette capture, la [PR 195](https://github.com/emptiesvoid-cloud/QF_solver/pull/195) a porté la cible à `69841812d1f9c9f76eec5a017dff1a72c1cbe530` et ajouté trois contrôles finaux. La publication du reçu antérieur ne change aucun état, opérande, seuil, modèle ou script du banc B3c. Les résultats associés à la tête qui porte ce reçu sont consignés séparément dans la [PR 198](https://github.com/emptiesvoid-cloud/QF_solver/pull/198) et le dossier Owner. Les conclusions d’une tête ne sont pas reportées sur l’autre.
