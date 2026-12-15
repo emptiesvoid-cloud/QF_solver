@@ -1,0 +1,31 @@
+{
+  "H1": "CONFIRMÉE DANS LE PÉRIMÈTRE",
+  "H2": "RÉFUTÉE DANS LE PÉRIMÈTRE",
+  "H3": "CONFIRMÉE DANS LE PÉRIMÈTRE",
+  "H4": "CONFIRMÉE DANS LE PÉRIMÈTRE",
+  "H5": "CONFIRMÉE DANS LE PÉRIMÈTRE",
+  "ranking": true,
+  "cases": {
+    "AC80": {
+      "adequate_empirical_reference": true,
+      "rho": 9.175550763382494e-10,
+      "delta_percentage_points": -4.656913743517066e-10,
+      "brackets_equal": true,
+      "stable_bands": true,
+      "stable_checker": true,
+      "stable_steps": true,
+      "above_10": true
+    },
+    "DAM80": {
+      "adequate_empirical_reference": true,
+      "rho": 2.8437903432962765e-10,
+      "delta_percentage_points": 1.2697620732637915e-10,
+      "brackets_equal": true,
+      "stable_bands": true,
+      "stable_checker": true,
+      "stable_steps": true,
+      "above_10": true
+    }
+  },
+  "forward_certified": false
+}
