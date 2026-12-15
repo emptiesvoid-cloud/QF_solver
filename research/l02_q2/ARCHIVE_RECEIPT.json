@@ -1,0 +1,10 @@
+{
+  "actual_public_invocations": 1,
+  "bytes": 15699167,
+  "checked_files": 84,
+  "native_json_sha256": "3f7846237a2e885c2622ff23037c06fd4856ebf9007e89f22f081fc0dc3bbfc7",
+  "redacted_files": 9,
+  "sha256": "4243b2a79950510678ef29f35ab4241309b019f5843a4cb33b9db3aad1e4adf9",
+  "verdict_B": "PASS",
+  "wheel_sha256": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2"
+}

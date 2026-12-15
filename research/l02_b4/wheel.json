@@ -1,0 +1,12 @@
+{
+  "archive": "70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab",
+  "base": "0bf5612c2a99108897b9654d5383bd568d784457",
+  "filename": "qf_solver-0.3.0-py3-none-any.whl",
+  "previous_members": 227,
+  "previous_sha256": "fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a",
+  "script_sha256": "1680bc09d1df3750450bd9413add0376a289134d8a0df065b963c968b55833d0",
+  "sha256": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "utc": "2026-12-15T09:34:34.111252+00:00",
+  "verified_blobs": 658,
+  "verified_members": 116
+}

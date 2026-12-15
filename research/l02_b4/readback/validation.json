@@ -1,0 +1,51 @@
+{
+  "cells": {
+    "MITC3-M1-FY": {
+      "elements": 96,
+      "nodes": 75,
+      "status": "PASS"
+    },
+    "MITC3-M1-FZ": {
+      "elements": 96,
+      "nodes": 75,
+      "status": "PASS"
+    },
+    "MITC3-M2-FY": {
+      "elements": 384,
+      "nodes": 245,
+      "status": "PASS"
+    },
+    "MITC3-M2-FZ": {
+      "elements": 384,
+      "nodes": 245,
+      "status": "PASS"
+    },
+    "MITC4-M1-FY": {
+      "elements": 48,
+      "nodes": 75,
+      "status": "PASS"
+    },
+    "MITC4-M1-FZ": {
+      "elements": 48,
+      "nodes": 75,
+      "status": "PASS"
+    },
+    "MITC4-M2-FY": {
+      "elements": 192,
+      "nodes": 245,
+      "status": "PASS"
+    },
+    "MITC4-M2-FZ": {
+      "elements": 192,
+      "nodes": 245,
+      "status": "PASS"
+    }
+  },
+  "global_solves": 0,
+  "public_statuses_checked": true,
+  "refusals": 4,
+  "review": "PASS",
+  "verified_markers": 16,
+  "verified_polygons": 1440,
+  "verified_rows": 8
+}
