@@ -232,6 +232,11 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "l02-b4b":
+        sys.path.insert(0, str(ROOT / "research/l02_b4b"))
+        from supervise import registered_case
+
+        raise SystemExit(registered_case(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "l02-b1":
         import development_autonomous_l02_b1
 

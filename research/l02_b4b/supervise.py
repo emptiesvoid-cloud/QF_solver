@@ -37,7 +37,7 @@ def utc():
     return datetime.now(timezone.utc).isoformat()
 
 
-def execute(home, stage, label):
+def execute(home, stage, label, reservation=None):
     assert __debug__ and sys.flags.dont_write_bytecode
     assert Path(git("rev-parse", "--show-toplevel")).resolve() == REPO
     git("merge-base", "--is-ancestor", CONFIG["base"], "HEAD")
@@ -105,10 +105,48 @@ def execute(home, stage, label):
             HERE / "requirements-windows.txt",
             home / WHEEL,
         ],
+        "collect": [
+            py,
+            "-I",
+            "-B",
+            "-m",
+            "pytest",
+            "--collect-only",
+            "-q",
+            "--noconftest",
+            "--rootdir",
+            REPO,
+            "-c",
+            HERE / "pytest.ini",
+            str(REPO) + "/research/l02_b4b/native.py::test_state[NR3]",
+        ],
         "check": [py, "-I", "-B", "-m", "pip", "check"],
     }
     out = None
-    if stage not in commands:
+    if reservation is not None:
+        assert stage == "native" and reservation["cell"] == label
+        out = home / "states" / label
+        out.mkdir(parents=True)
+        token = out / "reservation.json"
+        write(token, reservation)
+        env.update(B4B_RESERVATION=str(token), PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+        commands[stage] = [
+            py,
+            "-I",
+            "-B",
+            "-m",
+            "pytest",
+            "-q",
+            "--noconftest",
+            "--rootdir",
+            REPO,
+            "-c",
+            HERE / "pytest.ini",
+            "--junitxml",
+            out / "junit.xml",
+            str(REPO) + "/" + reservation["nodeid"],
+        ]
+    elif stage not in commands:
         assert stage in ("historical", "elementary", "counter", "prepare", "build", "verify", "review", "package")
         out = home / label
         out.mkdir()
@@ -129,6 +167,7 @@ def execute(home, stage, label):
     record = dict(
         label=label,
         stage=stage,
+        reservation=reservation,
         utc=utc(),
         seconds=seconds,
         prior_s=used,
@@ -186,6 +225,67 @@ def execute(home, stage, label):
     if result["exit_code"] or result["stop_reason"]:
         print((logs / "stderr.log").read_text(errors="replace")[-2000:])
         raise SystemExit(1)
+
+
+def registered_case(argv):
+    """The sole native entry point, called by scripts/development_autonomous.py."""
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--worktree-id", required=True, choices=["l02-b4b"])
+    parser.add_argument("--nodeid", required=True)
+    parser.add_argument("--reason", required=True)
+    args = parser.parse_args(argv)
+    if not __debug__ or not args.reason.strip() or len(args.reason) > 180:
+        raise ValueError("assertions and a short reason are required")
+    root = REPO.parent
+    assert REPO == Path("E:/qf_l02_b4b_20261215/repo").resolve()
+    assert not git("status", "--porcelain")
+    frozen = json.loads((HERE / "freeze.json").read_bytes())
+    nodeids = {r["nodeid"]: k for k, r in frozen["models"].items()}
+    assert len(nodeids) == 8 and args.nodeid in nodeids
+    cell = nodeids[args.nodeid]
+    with (root / "campaign.lock").open("r+b") as lock:
+        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        try:
+            assert not git("diff", "--name-only", frozen["commit"], "--", "src", "pyproject.toml")
+            for k, v in frozen["files"].items():
+                assert sha(root / k) == v, k
+            assert json.loads((root / "counter/gateA.json").read_bytes())["passed"]
+            assert cell not in ("NR1", "NR2") or frozen["native_small_diagnostics_authorized"]
+            done = set()
+            for name in frozen["models"]:
+                folder = root / "states" / name
+                if folder.exists():
+                    assert name != cell and (folder / "started.json").is_file()
+                    for job in (name, "verify-" + name, "review-" + name):
+                        r = json.loads((root / "jobs" / job / "receipt.json").read_bytes())
+                        assert not r["exit_code"] and not r["stop_reason"] and not r["active_processes_after"]
+                    for stage in ("verify", "review"):
+                        result = json.loads((root / (stage + "-" + name) / "result.json").read_bytes())
+                        if name.startswith("NR"):
+                            assert result["passed"], "closed after a regression"
+                    done.add(name)
+            assert len(done) < 8
+            if cell in ("FY", "FZ"):
+                assert set("NR" + str(i) for i in range(1, 7)) <= done
+                if cell == "FZ":
+                    assert "FY" in done
+            token = dict(
+                cell=cell,
+                nodeid=args.nodeid,
+                worktree_id=args.worktree_id,
+                reason=args.reason,
+                prior=sorted(done),
+                freeze=sha(HERE / "freeze.json"),
+                wheel=frozen["wheel"],
+                utc=utc(),
+            )
+            execute(root, "native", cell, token)
+        finally:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+    return 0
 
 
 if __name__ == "__main__":
