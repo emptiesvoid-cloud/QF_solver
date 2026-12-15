@@ -1,0 +1,89 @@
+{
+  "campaign": "L02-B3e",
+  "worktree_id": "l02-b3e",
+  "branch": "work/0.3.0-l02-b3e-mitc3-controlled-traces",
+  "base": "fdb56ef3d2c6e2d65e66319e88cb91567a14f1c9",
+  "owner": "Mandat L02-B3e sections 0, 6, 7, 11. Diagnostic only.",
+  "model": "gpt-6.3-astra",
+  "attestation": "UserPromptSubmit.event.model",
+  "wheel": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+  "product": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+  "studies": {
+    "B1": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+    "B3b": "52b6941ad76eb58b054ef4ce5531efccefd69abf",
+    "B3c": "52f665e989e235a2cc8b7aea87e94f151e7fa853",
+    "B3d": "54e25e2d7212d6df09e7399b986e79f92aa830fb"
+  },
+  "cells": [
+    "AC40",
+    "DAM40",
+    "AC80",
+    "DAM80"
+  ],
+  "family": "TRACE",
+  "method": "direct",
+  "backend": "auto/scipy",
+  "profile": "engineering",
+  "policy": true,
+  "limits": {
+    "public_calls": 4,
+    "attempts_per_node": 1,
+    "external_factorizations": 0,
+    "blas_threads": 1,
+    "wall_seconds": 7200,
+    "per_job_s": 1800,
+    "processes": 256,
+    "job_commit": 4294967296
+  },
+  "historical": {
+    "free": 1e-8,
+    "force": 1e-8,
+    "moment": 1e-8,
+    "work_identity": 1e-8,
+    "energy_reconstruction": 1e-8,
+    "native_guard": 1e-7,
+    "loads": 1e-12,
+    "post": 0.0001,
+    "center": 0.01,
+    "w": 0.01,
+    "work": 0.02,
+    "M": 0.05,
+    "Q": 0.1
+  },
+  "checks": {
+    "quadratic": 1e-10,
+    "matrix": 1e-10,
+    "operator": 1e-9,
+    "independent": 1e-9
+  },
+  "signatures": {
+    "band_m": 0.025,
+    "H1": {
+      "gain2_min": 0.75,
+      "transfer_max": 0.1,
+      "both_AC": true,
+      "all_mechanical": true
+    },
+    "H2": {
+      "change2_max": 0.1,
+      "spatial_l1_max": 0.1,
+      "both_AC": true
+    },
+    "H3": {
+      "checker_min": 0.9,
+      "correlation_min": 0.9,
+      "both_DAM": true
+    },
+    "H4": {
+      "Q_I_min": 0.1
+    },
+    "H5": {
+      "increment_over_initial_min": 0.1
+    },
+    "H6": {
+      "matrix_scaled_max": 1e-10,
+      "action_scaled_max": 1e-10,
+      "weak_load_scaled_max": 1e-9
+    }
+  }
+}

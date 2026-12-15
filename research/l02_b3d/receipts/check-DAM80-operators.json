@@ -1,0 +1,18 @@
+{
+  "archived_operator_gap": 1.2217297935984424e-10,
+  "assemblies": 0,
+  "correction_internal_rotation_gap": 2.8645622531822857e-16,
+  "correction_points": 71680,
+  "energy_ratio_Q_over_S_K": 0.0033875474303675405,
+  "factorizations": 0,
+  "gap_Q_absolute": 3.2680208074660815e-24,
+  "gap_Q_relative_to_delta": 1.9296520449904918e-13,
+  "local_energy": 1.886916975616158e-27,
+  "local_vs_reduced_energy": 8.698375353333176e-12,
+  "native_assembly_matrix_gap": 2.869804905436127e-16,
+  "reduced_energy": 1.886916975632571e-27,
+  "rounded_action_gap_over_scale": 3.1508632607568303e-13,
+  "seconds": 1.865419900001143,
+  "stiffness_Q2": 2.868214440054305e-22,
+  "tag": "DAM80"
+}

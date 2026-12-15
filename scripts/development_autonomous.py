@@ -250,6 +250,10 @@ if __name__ == "__main__":
         except (OSError, KeyError, ValueError, ET.ParseError, subprocess.SubprocessError) as exc:
             print(f"L02-A3 development case refused: {exc}", file=sys.stderr)
             raise SystemExit(2)
+    if len(sys.argv) > 1 and sys.argv[1] == "l02-b3c":
+        import development_autonomous_l02_b3c
+
+        raise SystemExit(development_autonomous_l02_b3c.main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "l02-a2":
         import development_autonomous_l02_a2
         try:
@@ -271,6 +275,11 @@ if __name__ == "__main__":
         except (OSError, KeyError, ValueError, ET.ParseError, subprocess.SubprocessError) as exc:
             print(f"L02-A1 bis development case refused: {exc}", file=sys.stderr)
             raise SystemExit(2)
+    if len(sys.argv) > 1 and sys.argv[1] == "l02-b3e":
+        sys.path.insert(0, str(ROOT / "research" / "l02_b3e"))
+        import launcher
+
+        raise SystemExit(launcher.main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "l02-b3b":
         import development_autonomous_l02_b3b
 
