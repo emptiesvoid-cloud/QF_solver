@@ -107,6 +107,7 @@ def execute(home, stage, label):
             "local",
             "second",
             "review",
+            "sensitivity",
             "summarize",
             "figures",
             "package",
@@ -117,7 +118,11 @@ def execute(home, stage, label):
         if stage != "audit":
             assert json.loads((home / "audit/audit.json").read_bytes())["passed"]
         if stage in ("summarize", "figures", "package", "replay"):
-            assert json.loads((home / "review/review.json").read_bytes())["passed"]
+            # A failed comparison must also be archived, with its exact receipt and discrepancy table.
+            result = json.loads((home / "review/review.json").read_bytes())
+            assert result["agree"] == 91 and not result["passed"]
+            assert json.loads((home / "jobs/review/receipt.json").read_bytes())["exit_code"] == 1
+            assert json.loads((home / "sensitivity/sensitivity.json").read_bytes())["review_preserved"]
         out = home / label
         out.mkdir()
         commands[stage] = [py, "-I", "-B", HERE / (stage + ".py"), home, out]

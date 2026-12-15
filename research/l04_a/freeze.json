@@ -44,6 +44,7 @@
     "repo/research/l04_a/review.py": "71b7a63e433e11d5c8c463087f716d406fc29f6a860300db8b525c7c3760e9e1",
     "repo/research/l04_a/seal.py": "80382bc8b4ab69071562ae7bde44ac044ab9d318fb4263c67a159041819560d3",
     "repo/research/l04_a/second.py": "b4b714a9963dec2f7221bb41a3a5178ab179e70176bf92500d9bba8db855a87d",
-    "repo/research/l04_a/supervise.py": "b3b4931de30c7a13ad6a34d7a1304caf1ce6a409096bfed6255696db9f53c969"
+    "repo/research/l04_a/sensitivity.py": "ef349f3b56624b016028e6b5878f01a5a87efa58163cc7ded5355eb5d59cd1f2",
+    "repo/research/l04_a/supervise.py": "28d3dfe9eb4b1e6982391207d6439855ed3396383d5cb752c53e8a7afd4a41a2"
   }
 }
