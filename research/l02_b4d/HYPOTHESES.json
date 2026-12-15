@@ -1,0 +1,37 @@
+{
+  "protocol": "e14534411cd04c16323969df4d61948b2ded3f84",
+  "gate": "A1",
+  "stage_B": "NOT_EXECUTED",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "status": "CONFIRMED_IN_SCOPE",
+      "name": "Sous-espace commun",
+      "observation": "A1 selon le critère préenregistré. Le travail directement porté par les modes propres de chaque système est faible. Le signal dominant réside dans leur différence géométrique."
+    },
+    {
+      "id": "H2",
+      "status": "INCONCLUSIVE",
+      "name": "Résistance historique parasite",
+      "observation": "La perte d’objectivité de B4 est documentée par B4a et B4c. La superposition sur champ manufacturé n’a pas été exécutée en B4d."
+    },
+    {
+      "id": "H3",
+      "status": "INCONCLUSIVE",
+      "name": "Résistance physique insuffisante",
+      "observation": "La perte sur D₂ est quantifiée. Aucune référence R0 ou R1 n’établit la part physique manquante."
+    },
+    {
+      "id": "H4",
+      "status": "INCONCLUSIVE",
+      "name": "Géométrie et interpolation",
+      "observation": "Gate A1. Les champs manufacturés et les deux niveaux géométriques ne sont pas exécutés."
+    },
+    {
+      "id": "H5",
+      "status": "INCONCLUSIVE",
+      "name": "Interaction",
+      "observation": "Le changement de couplage et la modification membranaire sont deux lectures du même effet projeté. Le test d’interaction avec les erreurs géométriques et cinématiques de B reste sans données."
+    }
+  ]
+}
