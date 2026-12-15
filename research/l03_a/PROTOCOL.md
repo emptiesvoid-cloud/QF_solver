@@ -13,4 +13,3 @@ Le banc est isolé sous Windows. Chaque tâche scientifique utilise job.py et le
 5. Relire les sorties dans un autre processus, sans solve, et conserver les résultats, limites et alertes. Un état incomplet laisse les grandeurs manquantes non acquises. La reprise L01, les équations discrètes, la comparaison J23 et les questions de convergence reçoivent des conclusions distinctes.
 
 Les trois contrôles GOV-030-C sont observés sur la tête soumise. La publication ne modifie ni une qualification ni un workflow.
-

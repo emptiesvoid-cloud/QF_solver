@@ -26,5 +26,3 @@ Relire les équations et les identités de Newmark sur les 800 pas. Comparer le 
 ## Intégration et ressources
 
 Contrôler les moments barycentriques des quadratures de K jusqu'au degré 2 et de M jusqu'au degré 4, puis les matrices creuses assemblées par une deuxième voie (écart relatif de Frobenius ≤10⁻¹⁰, masse totale à 10⁻⁹ kg près). Ces contrôles instrumentaux précèdent l'appel et ne changent aucune limite du produit. Le contrôle de rang du maillage s'arrête au-delà de 180 DDL. Le contrôle SPD éventuel en politique est borné à 256 DDL, l'audit spectral à 200. Les matrices de cette route dépassent ces trois tailles. Seules les matrices locales, les coordonnées et les vecteurs d'état sont représentés par des tableaux ordinaires. Le banc n'effectue aucune factorisation globale. Les 800 triplets occupent 79 315 200 octets avant compression. Une seule résolution est admise sous le Job décrit dans PROTOCOL.md.
-
-

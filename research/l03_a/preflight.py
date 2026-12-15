@@ -207,4 +207,3 @@ np.savez(H / "forces.npz", reference=force, free=free, fixed=fixed, time=times, 
 info.update(gate="PASS", elapsed=time.perf_counter() - begin)
 save(H / "preflight.json", info)
 print("Gate", info["gate"], info["masses_kg"], info["elapsed"])
-

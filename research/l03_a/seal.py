@@ -118,4 +118,3 @@ def freeze(stage):
 
 if __name__ == "__main__":
     freeze(sys.argv[1])
-
