@@ -25,6 +25,7 @@
     "repo/research/l04_a/audit.py": "1bfb9c404b326d741a0dceade05f125beb89fbbdac72e01386a2d2a44d38a640",
     "repo/research/l04_a/design.json": "a75b6d5ee79376c5ff1c382045c21adb2ce6dc9d9ef724ab39f307ef3aa9f37e",
     "repo/research/l04_a/execution.json": "8a33c6a9a6f1238d76a501996cac4436436e2877e6d00a87fe577e21e7ccaac8",
+    "repo/research/l04_a/inputs.py": "3f8f4c4f6b16e08dee201a8150f49dbf56ec8ae88b30ab1867e67be996ad0ed6",
     "repo/research/l04_a/requirements-windows.txt": "82d52b0a8800830868fca3fd19ec8f7a561ff4f0bb13b419fd004602d8cc5d64",
     "repo/research/l04_a/seal.py": "80382bc8b4ab69071562ae7bde44ac044ab9d318fb4263c67a159041819560d3",
     "repo/research/l04_a/supervise.py": "b3b4931de30c7a13ad6a34d7a1304caf1ce6a409096bfed6255696db9f53c969"
