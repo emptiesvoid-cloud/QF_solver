@@ -1,0 +1,112 @@
+{
+  "archives": {
+    "b4": {
+      "bytes": 16415576,
+      "members": 418,
+      "sha256": "971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7"
+    },
+    "b4a": {
+      "bytes": 1747396,
+      "members": 53,
+      "sha256": "1c78c096aaebfd25d9257a6fbe749150aceab34ead6314747d08f8a9312dccc8"
+    },
+    "b4b": {
+      "bytes": 29598481,
+      "members": 613,
+      "sha256": "3a0e88fecad4fbdd642e3e8c888c8aa0e186b235f1b030632ac3b6ed5e0ae2b4"
+    },
+    "b4c": {
+      "bytes": 21020312,
+      "members": 211,
+      "sha256": "5a0cfc20eeed2b219138405e9c1b7709d4472a23f192968d584c06f57dcffa35"
+    },
+    "b4c_full": {
+      "bytes": 338352939,
+      "members": 237,
+      "sha256": "b63a7bd9d9e81821b0949ef023b685740a65a31340cd6c1572def330159eda3f"
+    },
+    "full": {
+      "bytes": 261352174,
+      "members": 680,
+      "sha256": "26472003521b4ed52d4813b77c94c61b978e3130dd07752b09565e5d3eaa153b"
+    },
+    "new": {
+      "bytes": 1861706,
+      "members": 658,
+      "sha256": "c7a7c688ff05f939e3b6b05aa977e1b3552660ba1447eca0401dd39c11430176"
+    },
+    "old": {
+      "bytes": 1860913,
+      "members": 658,
+      "sha256": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39"
+    }
+  },
+  "git": {
+    "b4": "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd b56a51d05bbc32dfa99f7b38ea7fd3b32b122ad3 a6472e0f850b7ffe76fa418038c1529cd827b7e0",
+    "b4a": "824a450b40c9bfb6e297783ea2be4abb373fd016 b26e7ba7d99133f9e1046036a3525f3fbf7f7e33 4c40a11306f515300e68e24fd157958799dd9983",
+    "b4b": "eb74dff1184d3f1d2af7645fa0c63a6c048891d8 dd51913a6a1cbb68791338062350ed53ccb66b22 047887af53d13c35e1cbc7c80eb3ded207c17577",
+    "b4c": "da8c6f3c17c66b952264eb68e7045517016e3b2f 7415221083f77e323f1245df554ca863b84e8ede f5acd9f49d0a7e2d7e81112afea586fdee6cfdfa",
+    "new": "a334b82235fde9315cbe4e9a9be98cfd1b4004b7 1a5ac0124c3766824983911645f771f9d1cb9a8e 89e4d1d7c75522670e120aed90b6f750e4b6b9e5",
+    "old": "0bf5612c2a99108897b9654d5383bd568d784457 860d11a404e6f99ea0dce7ca2765a7d256b79fdb 9221c810d1b25f668c22eb4ef34606a7672dfaad",
+    "sync": "4a8e2f90cba1cd23b87fbdca4ee1889f06369b92 17bb6d284f2257b86d02bfa6fe1e76c86fa67578 947d73f3f22e867ba509ec6648f7d4eb69491aa8 451b6e124701248142513a3226d949123c7c0b9d"
+  },
+  "modules": {
+    "K0/constants.py": "040748472d0b85d2000a8eb4e77d6018b7f63f3e0f839c16af6c1803f2b22d9c",
+    "K0/element.py": "82e08fe9bfb199951de3b404a27fb476ab0b78f4078278c9d4b10948112e57de",
+    "K0/material.py": "d33f34f4ff313a016b3650eaade408152fa8ccab82ed1b71b6e1fb23e355987d",
+    "K1/constants.py": "040748472d0b85d2000a8eb4e77d6018b7f63f3e0f839c16af6c1803f2b22d9c",
+    "K1/element.py": "266839890adf6419be01ade929d46c81da56baba45fd381201f5d9dc586d8073",
+    "K1/material.py": "d33f34f4ff313a016b3650eaade408152fa8ccab82ed1b71b6e1fb23e355987d"
+  },
+  "read": {
+    "COMPLIANCE_ATTRIBUTION.csv": {
+      "lines": 505,
+      "sha256": "b15f620b6a622fcb351800b357bd29da191d31b352868c7a15ec466c10fd445a"
+    },
+    "CROSS_ENERGY_MATRIX.csv": {
+      "lines": 9,
+      "sha256": "1c6a3be34515ef265ee029587491ff0ec7fee76a1cc09d4f515d5f12741fd957"
+    },
+    "DERIVATION.md": {
+      "lines": 74,
+      "sha256": "240431add0bcee7eba013fdbce37778bd3add8e70846d3a9952918e0e777f4ed"
+    },
+    "HYPOTHESES.json": {
+      "lines": 49,
+      "sha256": "1cdfd07df18b91edd759b2cf51ca7bed8278db654fe8a6a2ed425f90ed14ab3e"
+    },
+    "LIMITATIONS.md": {
+      "lines": 19,
+      "sha256": "b445de78bc045b69e3f60e2928c9b155208c59d072d9ba8659f5f0ceff48c6ad"
+    },
+    "METHODS.md": {
+      "lines": 38,
+      "sha256": "885aa860cbf7a9a6de82b606406f5b6d865a279a20ac48bc6b78542e1256da13"
+    },
+    "PROTOCOL.md": {
+      "lines": 42,
+      "sha256": "4fb69bd94fa4f46fc09a08d5af0be98a458cfcf00b1d8d749bfc6dbcfa228cc7"
+    },
+    "RAYLEIGH.csv": {
+      "lines": 53,
+      "sha256": "5781b8ade059b1acb2742618db5af3faa5e2757e6bfda5eba6ebfeeaf992d4f5"
+    },
+    "REPORT.md": {
+      "lines": 138,
+      "sha256": "a12f88759f5e996aa796d073216608afb2baf9081f93fbac5bc99b2a821091fe"
+    },
+    "RITZ_HISTORY.csv": {
+      "lines": 185,
+      "sha256": "552b2ddb8d94a581f24396fb2cc4830b1f1280be7b27a5a43264c64d2af99d6b"
+    },
+    "SPECTRAL_DIAGNOSTICS.md": {
+      "lines": 52,
+      "sha256": "22809b845c392a7e58d341d6dab6071b368b3652a338a3742d5cc3bab863278a"
+    },
+    "spectral.json": {
+      "lines": 116,
+      "sha256": "94a0d621943bfcf61f1288969120de6dbe5006cf74006f27a91b219ef6866c2f"
+    }
+  },
+  "status": "AUTHENTICATED"
+}
