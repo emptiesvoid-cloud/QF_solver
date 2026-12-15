@@ -1,0 +1,11482 @@
+{
+  "analysis": {
+    "method": "direct",
+    "parameters": {},
+    "type": "linear_static"
+  },
+  "concentrated_masses": [],
+  "contacts": [],
+  "distributed_loads": [
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 710,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 711,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 712,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 713,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 714,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 715,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 716,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 717,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 718,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    },
+    {
+      "coordinate_system": "global",
+      "edge": 1,
+      "element": 719,
+      "type": "edge_traction",
+      "value": [
+        0.0,
+        0.0,
+        8.756341762323817
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "material": "shell",
+      "nodes": [
+        0,
+        11,
+        12,
+        1
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        1,
+        12,
+        13,
+        2
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        2,
+        13,
+        14,
+        3
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        3,
+        14,
+        15,
+        4
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        4,
+        15,
+        16,
+        5
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        5,
+        16,
+        17,
+        6
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        6,
+        17,
+        18,
+        7
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        7,
+        18,
+        19,
+        8
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        8,
+        19,
+        20,
+        9
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        9,
+        20,
+        21,
+        10
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        11,
+        22,
+        23,
+        12
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        12,
+        23,
+        24,
+        13
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        13,
+        24,
+        25,
+        14
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        14,
+        25,
+        26,
+        15
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        15,
+        26,
+        27,
+        16
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        16,
+        27,
+        28,
+        17
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        17,
+        28,
+        29,
+        18
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        18,
+        29,
+        30,
+        19
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        19,
+        30,
+        31,
+        20
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        20,
+        31,
+        32,
+        21
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        22,
+        33,
+        34,
+        23
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        23,
+        34,
+        35,
+        24
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        24,
+        35,
+        36,
+        25
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        25,
+        36,
+        37,
+        26
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        26,
+        37,
+        38,
+        27
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        27,
+        38,
+        39,
+        28
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        28,
+        39,
+        40,
+        29
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        29,
+        40,
+        41,
+        30
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        30,
+        41,
+        42,
+        31
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        31,
+        42,
+        43,
+        32
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        33,
+        44,
+        45,
+        34
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        34,
+        45,
+        46,
+        35
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        35,
+        46,
+        47,
+        36
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        36,
+        47,
+        48,
+        37
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        37,
+        48,
+        49,
+        38
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        38,
+        49,
+        50,
+        39
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        39,
+        50,
+        51,
+        40
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        40,
+        51,
+        52,
+        41
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        41,
+        52,
+        53,
+        42
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        42,
+        53,
+        54,
+        43
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        44,
+        55,
+        56,
+        45
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        45,
+        56,
+        57,
+        46
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        46,
+        57,
+        58,
+        47
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        47,
+        58,
+        59,
+        48
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        48,
+        59,
+        60,
+        49
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        49,
+        60,
+        61,
+        50
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        50,
+        61,
+        62,
+        51
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        51,
+        62,
+        63,
+        52
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        52,
+        63,
+        64,
+        53
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        53,
+        64,
+        65,
+        54
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        55,
+        66,
+        67,
+        56
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        56,
+        67,
+        68,
+        57
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        57,
+        68,
+        69,
+        58
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        58,
+        69,
+        70,
+        59
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        59,
+        70,
+        71,
+        60
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        60,
+        71,
+        72,
+        61
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        61,
+        72,
+        73,
+        62
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        62,
+        73,
+        74,
+        63
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        63,
+        74,
+        75,
+        64
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        64,
+        75,
+        76,
+        65
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        66,
+        77,
+        78,
+        67
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        67,
+        78,
+        79,
+        68
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        68,
+        79,
+        80,
+        69
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        69,
+        80,
+        81,
+        70
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        70,
+        81,
+        82,
+        71
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        71,
+        82,
+        83,
+        72
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        72,
+        83,
+        84,
+        73
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        73,
+        84,
+        85,
+        74
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        74,
+        85,
+        86,
+        75
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        75,
+        86,
+        87,
+        76
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        77,
+        88,
+        89,
+        78
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        78,
+        89,
+        90,
+        79
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        79,
+        90,
+        91,
+        80
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        80,
+        91,
+        92,
+        81
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        81,
+        92,
+        93,
+        82
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        82,
+        93,
+        94,
+        83
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        83,
+        94,
+        95,
+        84
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        84,
+        95,
+        96,
+        85
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        85,
+        96,
+        97,
+        86
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        86,
+        97,
+        98,
+        87
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        88,
+        99,
+        100,
+        89
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        89,
+        100,
+        101,
+        90
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        90,
+        101,
+        102,
+        91
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        91,
+        102,
+        103,
+        92
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        92,
+        103,
+        104,
+        93
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        93,
+        104,
+        105,
+        94
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        94,
+        105,
+        106,
+        95
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        95,
+        106,
+        107,
+        96
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        96,
+        107,
+        108,
+        97
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        97,
+        108,
+        109,
+        98
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        99,
+        110,
+        111,
+        100
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        100,
+        111,
+        112,
+        101
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        101,
+        112,
+        113,
+        102
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        102,
+        113,
+        114,
+        103
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        103,
+        114,
+        115,
+        104
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        104,
+        115,
+        116,
+        105
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        105,
+        116,
+        117,
+        106
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        106,
+        117,
+        118,
+        107
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        107,
+        118,
+        119,
+        108
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        108,
+        119,
+        120,
+        109
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        110,
+        121,
+        122,
+        111
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        111,
+        122,
+        123,
+        112
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        112,
+        123,
+        124,
+        113
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        113,
+        124,
+        125,
+        114
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        114,
+        125,
+        126,
+        115
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        115,
+        126,
+        127,
+        116
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        116,
+        127,
+        128,
+        117
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        117,
+        128,
+        129,
+        118
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        118,
+        129,
+        130,
+        119
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        119,
+        130,
+        131,
+        120
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        121,
+        132,
+        133,
+        122
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        122,
+        133,
+        134,
+        123
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        123,
+        134,
+        135,
+        124
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        124,
+        135,
+        136,
+        125
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        125,
+        136,
+        137,
+        126
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        126,
+        137,
+        138,
+        127
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        127,
+        138,
+        139,
+        128
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        128,
+        139,
+        140,
+        129
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        129,
+        140,
+        141,
+        130
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        130,
+        141,
+        142,
+        131
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        132,
+        143,
+        144,
+        133
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        133,
+        144,
+        145,
+        134
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        134,
+        145,
+        146,
+        135
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        135,
+        146,
+        147,
+        136
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        136,
+        147,
+        148,
+        137
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        137,
+        148,
+        149,
+        138
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        138,
+        149,
+        150,
+        139
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        139,
+        150,
+        151,
+        140
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        140,
+        151,
+        152,
+        141
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        141,
+        152,
+        153,
+        142
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        143,
+        154,
+        155,
+        144
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        144,
+        155,
+        156,
+        145
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        145,
+        156,
+        157,
+        146
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        146,
+        157,
+        158,
+        147
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        147,
+        158,
+        159,
+        148
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        148,
+        159,
+        160,
+        149
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        149,
+        160,
+        161,
+        150
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        150,
+        161,
+        162,
+        151
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        151,
+        162,
+        163,
+        152
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        152,
+        163,
+        164,
+        153
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        154,
+        165,
+        166,
+        155
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        155,
+        166,
+        167,
+        156
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        156,
+        167,
+        168,
+        157
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        157,
+        168,
+        169,
+        158
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        158,
+        169,
+        170,
+        159
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        159,
+        170,
+        171,
+        160
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        160,
+        171,
+        172,
+        161
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        161,
+        172,
+        173,
+        162
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        162,
+        173,
+        174,
+        163
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        163,
+        174,
+        175,
+        164
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        165,
+        176,
+        177,
+        166
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        166,
+        177,
+        178,
+        167
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        167,
+        178,
+        179,
+        168
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        168,
+        179,
+        180,
+        169
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        169,
+        180,
+        181,
+        170
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        170,
+        181,
+        182,
+        171
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        171,
+        182,
+        183,
+        172
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        172,
+        183,
+        184,
+        173
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        173,
+        184,
+        185,
+        174
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        174,
+        185,
+        186,
+        175
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        176,
+        187,
+        188,
+        177
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        177,
+        188,
+        189,
+        178
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        178,
+        189,
+        190,
+        179
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        179,
+        190,
+        191,
+        180
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        180,
+        191,
+        192,
+        181
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        181,
+        192,
+        193,
+        182
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        182,
+        193,
+        194,
+        183
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        183,
+        194,
+        195,
+        184
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        184,
+        195,
+        196,
+        185
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        185,
+        196,
+        197,
+        186
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        187,
+        198,
+        199,
+        188
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        188,
+        199,
+        200,
+        189
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        189,
+        200,
+        201,
+        190
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        190,
+        201,
+        202,
+        191
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        191,
+        202,
+        203,
+        192
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        192,
+        203,
+        204,
+        193
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        193,
+        204,
+        205,
+        194
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        194,
+        205,
+        206,
+        195
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        195,
+        206,
+        207,
+        196
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        196,
+        207,
+        208,
+        197
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        198,
+        209,
+        210,
+        199
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        199,
+        210,
+        211,
+        200
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        200,
+        211,
+        212,
+        201
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        201,
+        212,
+        213,
+        202
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        202,
+        213,
+        214,
+        203
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        203,
+        214,
+        215,
+        204
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        204,
+        215,
+        216,
+        205
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        205,
+        216,
+        217,
+        206
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        206,
+        217,
+        218,
+        207
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        207,
+        218,
+        219,
+        208
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        209,
+        220,
+        221,
+        210
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        210,
+        221,
+        222,
+        211
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        211,
+        222,
+        223,
+        212
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        212,
+        223,
+        224,
+        213
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        213,
+        224,
+        225,
+        214
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        214,
+        225,
+        226,
+        215
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        215,
+        226,
+        227,
+        216
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        216,
+        227,
+        228,
+        217
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        217,
+        228,
+        229,
+        218
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        218,
+        229,
+        230,
+        219
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        220,
+        231,
+        232,
+        221
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        221,
+        232,
+        233,
+        222
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        222,
+        233,
+        234,
+        223
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        223,
+        234,
+        235,
+        224
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        224,
+        235,
+        236,
+        225
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        225,
+        236,
+        237,
+        226
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        226,
+        237,
+        238,
+        227
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        227,
+        238,
+        239,
+        228
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        228,
+        239,
+        240,
+        229
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        229,
+        240,
+        241,
+        230
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        231,
+        242,
+        243,
+        232
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        232,
+        243,
+        244,
+        233
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        233,
+        244,
+        245,
+        234
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        234,
+        245,
+        246,
+        235
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        235,
+        246,
+        247,
+        236
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        236,
+        247,
+        248,
+        237
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        237,
+        248,
+        249,
+        238
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        238,
+        249,
+        250,
+        239
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        239,
+        250,
+        251,
+        240
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        240,
+        251,
+        252,
+        241
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        242,
+        253,
+        254,
+        243
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        243,
+        254,
+        255,
+        244
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        244,
+        255,
+        256,
+        245
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        245,
+        256,
+        257,
+        246
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        246,
+        257,
+        258,
+        247
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        247,
+        258,
+        259,
+        248
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        248,
+        259,
+        260,
+        249
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        249,
+        260,
+        261,
+        250
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        250,
+        261,
+        262,
+        251
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        251,
+        262,
+        263,
+        252
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        253,
+        264,
+        265,
+        254
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        254,
+        265,
+        266,
+        255
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        255,
+        266,
+        267,
+        256
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        256,
+        267,
+        268,
+        257
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        257,
+        268,
+        269,
+        258
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        258,
+        269,
+        270,
+        259
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        259,
+        270,
+        271,
+        260
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        260,
+        271,
+        272,
+        261
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        261,
+        272,
+        273,
+        262
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        262,
+        273,
+        274,
+        263
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        264,
+        275,
+        276,
+        265
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        265,
+        276,
+        277,
+        266
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        266,
+        277,
+        278,
+        267
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        267,
+        278,
+        279,
+        268
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        268,
+        279,
+        280,
+        269
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        269,
+        280,
+        281,
+        270
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        270,
+        281,
+        282,
+        271
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        271,
+        282,
+        283,
+        272
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        272,
+        283,
+        284,
+        273
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        273,
+        284,
+        285,
+        274
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        275,
+        286,
+        287,
+        276
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        276,
+        287,
+        288,
+        277
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        277,
+        288,
+        289,
+        278
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        278,
+        289,
+        290,
+        279
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        279,
+        290,
+        291,
+        280
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        280,
+        291,
+        292,
+        281
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        281,
+        292,
+        293,
+        282
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        282,
+        293,
+        294,
+        283
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        283,
+        294,
+        295,
+        284
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        284,
+        295,
+        296,
+        285
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        286,
+        297,
+        298,
+        287
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        287,
+        298,
+        299,
+        288
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        288,
+        299,
+        300,
+        289
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        289,
+        300,
+        301,
+        290
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        290,
+        301,
+        302,
+        291
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        291,
+        302,
+        303,
+        292
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        292,
+        303,
+        304,
+        293
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        293,
+        304,
+        305,
+        294
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        294,
+        305,
+        306,
+        295
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        295,
+        306,
+        307,
+        296
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        297,
+        308,
+        309,
+        298
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        298,
+        309,
+        310,
+        299
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        299,
+        310,
+        311,
+        300
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        300,
+        311,
+        312,
+        301
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        301,
+        312,
+        313,
+        302
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        302,
+        313,
+        314,
+        303
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        303,
+        314,
+        315,
+        304
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        304,
+        315,
+        316,
+        305
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        305,
+        316,
+        317,
+        306
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        306,
+        317,
+        318,
+        307
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        308,
+        319,
+        320,
+        309
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        309,
+        320,
+        321,
+        310
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        310,
+        321,
+        322,
+        311
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        311,
+        322,
+        323,
+        312
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        312,
+        323,
+        324,
+        313
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        313,
+        324,
+        325,
+        314
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        314,
+        325,
+        326,
+        315
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        315,
+        326,
+        327,
+        316
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        316,
+        327,
+        328,
+        317
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        317,
+        328,
+        329,
+        318
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        319,
+        330,
+        331,
+        320
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        320,
+        331,
+        332,
+        321
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        321,
+        332,
+        333,
+        322
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        322,
+        333,
+        334,
+        323
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        323,
+        334,
+        335,
+        324
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        324,
+        335,
+        336,
+        325
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        325,
+        336,
+        337,
+        326
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        326,
+        337,
+        338,
+        327
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        327,
+        338,
+        339,
+        328
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        328,
+        339,
+        340,
+        329
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        330,
+        341,
+        342,
+        331
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        331,
+        342,
+        343,
+        332
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        332,
+        343,
+        344,
+        333
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        333,
+        344,
+        345,
+        334
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        334,
+        345,
+        346,
+        335
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        335,
+        346,
+        347,
+        336
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        336,
+        347,
+        348,
+        337
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        337,
+        348,
+        349,
+        338
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        338,
+        349,
+        350,
+        339
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        339,
+        350,
+        351,
+        340
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        341,
+        352,
+        353,
+        342
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        342,
+        353,
+        354,
+        343
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        343,
+        354,
+        355,
+        344
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        344,
+        355,
+        356,
+        345
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        345,
+        356,
+        357,
+        346
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        346,
+        357,
+        358,
+        347
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        347,
+        358,
+        359,
+        348
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        348,
+        359,
+        360,
+        349
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        349,
+        360,
+        361,
+        350
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        350,
+        361,
+        362,
+        351
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        352,
+        363,
+        364,
+        353
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        353,
+        364,
+        365,
+        354
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        354,
+        365,
+        366,
+        355
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        355,
+        366,
+        367,
+        356
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        356,
+        367,
+        368,
+        357
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        357,
+        368,
+        369,
+        358
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        358,
+        369,
+        370,
+        359
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        359,
+        370,
+        371,
+        360
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        360,
+        371,
+        372,
+        361
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        361,
+        372,
+        373,
+        362
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        363,
+        374,
+        375,
+        364
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        364,
+        375,
+        376,
+        365
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        365,
+        376,
+        377,
+        366
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        366,
+        377,
+        378,
+        367
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        367,
+        378,
+        379,
+        368
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        368,
+        379,
+        380,
+        369
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        369,
+        380,
+        381,
+        370
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        370,
+        381,
+        382,
+        371
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        371,
+        382,
+        383,
+        372
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        372,
+        383,
+        384,
+        373
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        374,
+        385,
+        386,
+        375
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        375,
+        386,
+        387,
+        376
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        376,
+        387,
+        388,
+        377
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        377,
+        388,
+        389,
+        378
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        378,
+        389,
+        390,
+        379
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        379,
+        390,
+        391,
+        380
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        380,
+        391,
+        392,
+        381
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        381,
+        392,
+        393,
+        382
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        382,
+        393,
+        394,
+        383
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        383,
+        394,
+        395,
+        384
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        385,
+        396,
+        397,
+        386
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        386,
+        397,
+        398,
+        387
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        387,
+        398,
+        399,
+        388
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        388,
+        399,
+        400,
+        389
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        389,
+        400,
+        401,
+        390
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        390,
+        401,
+        402,
+        391
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        391,
+        402,
+        403,
+        392
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        392,
+        403,
+        404,
+        393
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        393,
+        404,
+        405,
+        394
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        394,
+        405,
+        406,
+        395
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        396,
+        407,
+        408,
+        397
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        397,
+        408,
+        409,
+        398
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        398,
+        409,
+        410,
+        399
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        399,
+        410,
+        411,
+        400
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        400,
+        411,
+        412,
+        401
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        401,
+        412,
+        413,
+        402
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        402,
+        413,
+        414,
+        403
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        403,
+        414,
+        415,
+        404
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        404,
+        415,
+        416,
+        405
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        405,
+        416,
+        417,
+        406
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        407,
+        418,
+        419,
+        408
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        408,
+        419,
+        420,
+        409
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        409,
+        420,
+        421,
+        410
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        410,
+        421,
+        422,
+        411
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        411,
+        422,
+        423,
+        412
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        412,
+        423,
+        424,
+        413
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        413,
+        424,
+        425,
+        414
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        414,
+        425,
+        426,
+        415
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        415,
+        426,
+        427,
+        416
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        416,
+        427,
+        428,
+        417
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        418,
+        429,
+        430,
+        419
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        419,
+        430,
+        431,
+        420
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        420,
+        431,
+        432,
+        421
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        421,
+        432,
+        433,
+        422
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        422,
+        433,
+        434,
+        423
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        423,
+        434,
+        435,
+        424
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        424,
+        435,
+        436,
+        425
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        425,
+        436,
+        437,
+        426
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        426,
+        437,
+        438,
+        427
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        427,
+        438,
+        439,
+        428
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        429,
+        440,
+        441,
+        430
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        430,
+        441,
+        442,
+        431
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        431,
+        442,
+        443,
+        432
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        432,
+        443,
+        444,
+        433
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        433,
+        444,
+        445,
+        434
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        434,
+        445,
+        446,
+        435
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        435,
+        446,
+        447,
+        436
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        436,
+        447,
+        448,
+        437
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        437,
+        448,
+        449,
+        438
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        438,
+        449,
+        450,
+        439
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        440,
+        451,
+        452,
+        441
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        441,
+        452,
+        453,
+        442
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        442,
+        453,
+        454,
+        443
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        443,
+        454,
+        455,
+        444
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        444,
+        455,
+        456,
+        445
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        445,
+        456,
+        457,
+        446
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        446,
+        457,
+        458,
+        447
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        447,
+        458,
+        459,
+        448
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        448,
+        459,
+        460,
+        449
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        449,
+        460,
+        461,
+        450
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        451,
+        462,
+        463,
+        452
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        452,
+        463,
+        464,
+        453
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        453,
+        464,
+        465,
+        454
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        454,
+        465,
+        466,
+        455
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        455,
+        466,
+        467,
+        456
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        456,
+        467,
+        468,
+        457
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        457,
+        468,
+        469,
+        458
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        458,
+        469,
+        470,
+        459
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        459,
+        470,
+        471,
+        460
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        460,
+        471,
+        472,
+        461
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        462,
+        473,
+        474,
+        463
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        463,
+        474,
+        475,
+        464
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        464,
+        475,
+        476,
+        465
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        465,
+        476,
+        477,
+        466
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        466,
+        477,
+        478,
+        467
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        467,
+        478,
+        479,
+        468
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        468,
+        479,
+        480,
+        469
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        469,
+        480,
+        481,
+        470
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        470,
+        481,
+        482,
+        471
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        471,
+        482,
+        483,
+        472
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        473,
+        484,
+        485,
+        474
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        474,
+        485,
+        486,
+        475
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        475,
+        486,
+        487,
+        476
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        476,
+        487,
+        488,
+        477
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        477,
+        488,
+        489,
+        478
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        478,
+        489,
+        490,
+        479
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        479,
+        490,
+        491,
+        480
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        480,
+        491,
+        492,
+        481
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        481,
+        492,
+        493,
+        482
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        482,
+        493,
+        494,
+        483
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        484,
+        495,
+        496,
+        485
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        485,
+        496,
+        497,
+        486
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        486,
+        497,
+        498,
+        487
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        487,
+        498,
+        499,
+        488
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        488,
+        499,
+        500,
+        489
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        489,
+        500,
+        501,
+        490
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        490,
+        501,
+        502,
+        491
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        491,
+        502,
+        503,
+        492
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        492,
+        503,
+        504,
+        493
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        493,
+        504,
+        505,
+        494
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        495,
+        506,
+        507,
+        496
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        496,
+        507,
+        508,
+        497
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        497,
+        508,
+        509,
+        498
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        498,
+        509,
+        510,
+        499
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        499,
+        510,
+        511,
+        500
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        500,
+        511,
+        512,
+        501
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        501,
+        512,
+        513,
+        502
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        502,
+        513,
+        514,
+        503
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        503,
+        514,
+        515,
+        504
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        504,
+        515,
+        516,
+        505
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        506,
+        517,
+        518,
+        507
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        507,
+        518,
+        519,
+        508
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        508,
+        519,
+        520,
+        509
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        509,
+        520,
+        521,
+        510
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        510,
+        521,
+        522,
+        511
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        511,
+        522,
+        523,
+        512
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        512,
+        523,
+        524,
+        513
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        513,
+        524,
+        525,
+        514
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        514,
+        525,
+        526,
+        515
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        515,
+        526,
+        527,
+        516
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        517,
+        528,
+        529,
+        518
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        518,
+        529,
+        530,
+        519
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        519,
+        530,
+        531,
+        520
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        520,
+        531,
+        532,
+        521
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        521,
+        532,
+        533,
+        522
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        522,
+        533,
+        534,
+        523
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        523,
+        534,
+        535,
+        524
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        524,
+        535,
+        536,
+        525
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        525,
+        536,
+        537,
+        526
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        526,
+        537,
+        538,
+        527
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        528,
+        539,
+        540,
+        529
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        529,
+        540,
+        541,
+        530
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        530,
+        541,
+        542,
+        531
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        531,
+        542,
+        543,
+        532
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        532,
+        543,
+        544,
+        533
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        533,
+        544,
+        545,
+        534
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        534,
+        545,
+        546,
+        535
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        535,
+        546,
+        547,
+        536
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        536,
+        547,
+        548,
+        537
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        537,
+        548,
+        549,
+        538
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        539,
+        550,
+        551,
+        540
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        540,
+        551,
+        552,
+        541
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        541,
+        552,
+        553,
+        542
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        542,
+        553,
+        554,
+        543
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        543,
+        554,
+        555,
+        544
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        544,
+        555,
+        556,
+        545
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        545,
+        556,
+        557,
+        546
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        546,
+        557,
+        558,
+        547
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        547,
+        558,
+        559,
+        548
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        548,
+        559,
+        560,
+        549
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        550,
+        561,
+        562,
+        551
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        551,
+        562,
+        563,
+        552
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        552,
+        563,
+        564,
+        553
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        553,
+        564,
+        565,
+        554
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        554,
+        565,
+        566,
+        555
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        555,
+        566,
+        567,
+        556
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        556,
+        567,
+        568,
+        557
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        557,
+        568,
+        569,
+        558
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        558,
+        569,
+        570,
+        559
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        559,
+        570,
+        571,
+        560
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        561,
+        572,
+        573,
+        562
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        562,
+        573,
+        574,
+        563
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        563,
+        574,
+        575,
+        564
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        564,
+        575,
+        576,
+        565
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        565,
+        576,
+        577,
+        566
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        566,
+        577,
+        578,
+        567
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        567,
+        578,
+        579,
+        568
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        568,
+        579,
+        580,
+        569
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        569,
+        580,
+        581,
+        570
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        570,
+        581,
+        582,
+        571
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        572,
+        583,
+        584,
+        573
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        573,
+        584,
+        585,
+        574
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        574,
+        585,
+        586,
+        575
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        575,
+        586,
+        587,
+        576
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        576,
+        587,
+        588,
+        577
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        577,
+        588,
+        589,
+        578
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        578,
+        589,
+        590,
+        579
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        579,
+        590,
+        591,
+        580
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        580,
+        591,
+        592,
+        581
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        581,
+        592,
+        593,
+        582
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        583,
+        594,
+        595,
+        584
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        584,
+        595,
+        596,
+        585
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        585,
+        596,
+        597,
+        586
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        586,
+        597,
+        598,
+        587
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        587,
+        598,
+        599,
+        588
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        588,
+        599,
+        600,
+        589
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        589,
+        600,
+        601,
+        590
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        590,
+        601,
+        602,
+        591
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        591,
+        602,
+        603,
+        592
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        592,
+        603,
+        604,
+        593
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        594,
+        605,
+        606,
+        595
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        595,
+        606,
+        607,
+        596
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        596,
+        607,
+        608,
+        597
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        597,
+        608,
+        609,
+        598
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        598,
+        609,
+        610,
+        599
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        599,
+        610,
+        611,
+        600
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        600,
+        611,
+        612,
+        601
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        601,
+        612,
+        613,
+        602
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        602,
+        613,
+        614,
+        603
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        603,
+        614,
+        615,
+        604
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        605,
+        616,
+        617,
+        606
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        606,
+        617,
+        618,
+        607
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        607,
+        618,
+        619,
+        608
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        608,
+        619,
+        620,
+        609
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        609,
+        620,
+        621,
+        610
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        610,
+        621,
+        622,
+        611
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        611,
+        622,
+        623,
+        612
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        612,
+        623,
+        624,
+        613
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        613,
+        624,
+        625,
+        614
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        614,
+        625,
+        626,
+        615
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        616,
+        627,
+        628,
+        617
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        617,
+        628,
+        629,
+        618
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        618,
+        629,
+        630,
+        619
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        619,
+        630,
+        631,
+        620
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        620,
+        631,
+        632,
+        621
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        621,
+        632,
+        633,
+        622
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        622,
+        633,
+        634,
+        623
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        623,
+        634,
+        635,
+        624
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        624,
+        635,
+        636,
+        625
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        625,
+        636,
+        637,
+        626
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        627,
+        638,
+        639,
+        628
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        628,
+        639,
+        640,
+        629
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        629,
+        640,
+        641,
+        630
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        630,
+        641,
+        642,
+        631
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        631,
+        642,
+        643,
+        632
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        632,
+        643,
+        644,
+        633
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        633,
+        644,
+        645,
+        634
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        634,
+        645,
+        646,
+        635
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        635,
+        646,
+        647,
+        636
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        636,
+        647,
+        648,
+        637
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        638,
+        649,
+        650,
+        639
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        639,
+        650,
+        651,
+        640
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        640,
+        651,
+        652,
+        641
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        641,
+        652,
+        653,
+        642
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        642,
+        653,
+        654,
+        643
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        643,
+        654,
+        655,
+        644
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        644,
+        655,
+        656,
+        645
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        645,
+        656,
+        657,
+        646
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        646,
+        657,
+        658,
+        647
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        647,
+        658,
+        659,
+        648
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        649,
+        660,
+        661,
+        650
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        650,
+        661,
+        662,
+        651
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        651,
+        662,
+        663,
+        652
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        652,
+        663,
+        664,
+        653
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        653,
+        664,
+        665,
+        654
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        654,
+        665,
+        666,
+        655
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        655,
+        666,
+        667,
+        656
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        656,
+        667,
+        668,
+        657
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        657,
+        668,
+        669,
+        658
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        658,
+        669,
+        670,
+        659
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        660,
+        671,
+        672,
+        661
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        661,
+        672,
+        673,
+        662
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        662,
+        673,
+        674,
+        663
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        663,
+        674,
+        675,
+        664
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        664,
+        675,
+        676,
+        665
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        665,
+        676,
+        677,
+        666
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        666,
+        677,
+        678,
+        667
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        667,
+        678,
+        679,
+        668
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        668,
+        679,
+        680,
+        669
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        669,
+        680,
+        681,
+        670
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        671,
+        682,
+        683,
+        672
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        672,
+        683,
+        684,
+        673
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        673,
+        684,
+        685,
+        674
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        674,
+        685,
+        686,
+        675
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        675,
+        686,
+        687,
+        676
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        676,
+        687,
+        688,
+        677
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        677,
+        688,
+        689,
+        678
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        678,
+        689,
+        690,
+        679
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        679,
+        690,
+        691,
+        680
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        680,
+        691,
+        692,
+        681
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        682,
+        693,
+        694,
+        683
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        683,
+        694,
+        695,
+        684
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        684,
+        695,
+        696,
+        685
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        685,
+        696,
+        697,
+        686
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        686,
+        697,
+        698,
+        687
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        687,
+        698,
+        699,
+        688
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        688,
+        699,
+        700,
+        689
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        689,
+        700,
+        701,
+        690
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        690,
+        701,
+        702,
+        691
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        691,
+        702,
+        703,
+        692
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        693,
+        704,
+        705,
+        694
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        694,
+        705,
+        706,
+        695
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        695,
+        706,
+        707,
+        696
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        696,
+        707,
+        708,
+        697
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        697,
+        708,
+        709,
+        698
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        698,
+        709,
+        710,
+        699
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        699,
+        710,
+        711,
+        700
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        700,
+        711,
+        712,
+        701
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        701,
+        712,
+        713,
+        702
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        702,
+        713,
+        714,
+        703
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        704,
+        715,
+        716,
+        705
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        705,
+        716,
+        717,
+        706
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        706,
+        717,
+        718,
+        707
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        707,
+        718,
+        719,
+        708
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        708,
+        719,
+        720,
+        709
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        709,
+        720,
+        721,
+        710
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        710,
+        721,
+        722,
+        711
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        711,
+        722,
+        723,
+        712
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        712,
+        723,
+        724,
+        713
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        713,
+        724,
+        725,
+        714
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        715,
+        726,
+        727,
+        716
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        716,
+        727,
+        728,
+        717
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        717,
+        728,
+        729,
+        718
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        718,
+        729,
+        730,
+        719
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        719,
+        730,
+        731,
+        720
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        720,
+        731,
+        732,
+        721
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        721,
+        732,
+        733,
+        722
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        722,
+        733,
+        734,
+        723
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        723,
+        734,
+        735,
+        724
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        724,
+        735,
+        736,
+        725
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        726,
+        737,
+        738,
+        727
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        727,
+        738,
+        739,
+        728
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        728,
+        739,
+        740,
+        729
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        729,
+        740,
+        741,
+        730
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        730,
+        741,
+        742,
+        731
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        731,
+        742,
+        743,
+        732
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        732,
+        743,
+        744,
+        733
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        733,
+        744,
+        745,
+        734
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        734,
+        745,
+        746,
+        735
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        735,
+        746,
+        747,
+        736
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        737,
+        748,
+        749,
+        738
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        738,
+        749,
+        750,
+        739
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        739,
+        750,
+        751,
+        740
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        740,
+        751,
+        752,
+        741
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        741,
+        752,
+        753,
+        742
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        742,
+        753,
+        754,
+        743
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        743,
+        754,
+        755,
+        744
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        744,
+        755,
+        756,
+        745
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        745,
+        756,
+        757,
+        746
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        746,
+        757,
+        758,
+        747
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        748,
+        759,
+        760,
+        749
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        749,
+        760,
+        761,
+        750
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        750,
+        761,
+        762,
+        751
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        751,
+        762,
+        763,
+        752
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        752,
+        763,
+        764,
+        753
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        753,
+        764,
+        765,
+        754
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        754,
+        765,
+        766,
+        755
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        755,
+        766,
+        767,
+        756
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        756,
+        767,
+        768,
+        757
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        757,
+        768,
+        769,
+        758
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        759,
+        770,
+        771,
+        760
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        760,
+        771,
+        772,
+        761
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        761,
+        772,
+        773,
+        762
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        762,
+        773,
+        774,
+        763
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        763,
+        774,
+        775,
+        764
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        764,
+        775,
+        776,
+        765
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        765,
+        776,
+        777,
+        766
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        766,
+        777,
+        778,
+        767
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        767,
+        778,
+        779,
+        768
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        768,
+        779,
+        780,
+        769
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        770,
+        781,
+        782,
+        771
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        771,
+        782,
+        783,
+        772
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        772,
+        783,
+        784,
+        773
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        773,
+        784,
+        785,
+        774
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        774,
+        785,
+        786,
+        775
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        775,
+        786,
+        787,
+        776
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        776,
+        787,
+        788,
+        777
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        777,
+        788,
+        789,
+        778
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        778,
+        789,
+        790,
+        779
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        779,
+        790,
+        791,
+        780
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        781,
+        792,
+        793,
+        782
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        782,
+        793,
+        794,
+        783
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        783,
+        794,
+        795,
+        784
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        784,
+        795,
+        796,
+        785
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        785,
+        796,
+        797,
+        786
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        786,
+        797,
+        798,
+        787
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        787,
+        798,
+        799,
+        788
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        788,
+        799,
+        800,
+        789
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        789,
+        800,
+        801,
+        790
+      ],
+      "type": "MITC4"
+    },
+    {
+      "material": "shell",
+      "nodes": [
+        790,
+        801,
+        802,
+        791
+      ],
+      "type": "MITC4"
+    }
+  ],
+  "fixed_dofs": [
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 0
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 1
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 2
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 3
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 4
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 5
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 6
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 7
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 8
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 9
+    },
+    {
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ",
+        "RX",
+        "RY",
+        "RZ"
+      ],
+      "node": 10
+    }
+  ],
+  "loads": [],
+  "materials": {
+    "shell": {
+      "E": 22752699.06745559,
+      "density": 1.0,
+      "nu": 0.35,
+      "t": 0.0508,
+      "type": "shell_isotropic"
+    }
+  },
+  "multipoint_constraints": [],
+  "nodes": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0508
+    ],
+    [
+      0.0,
+      0.0,
+      0.1016
+    ],
+    [
+      0.0,
+      0.0,
+      0.1524
+    ],
+    [
+      0.0,
+      0.0,
+      0.2032
+    ],
+    [
+      0.0,
+      0.0,
+      0.254
+    ],
+    [
+      0.0,
+      0.0,
+      0.3048
+    ],
+    [
+      0.0,
+      0.0,
+      0.3556
+    ],
+    [
+      0.0,
+      0.0,
+      0.4064
+    ],
+    [
+      0.0,
+      0.0,
+      0.4572
+    ],
+    [
+      0.0,
+      0.0,
+      0.508
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.0
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.0508
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.1016
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.1524
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.2032
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.254
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.3048
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.3556
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.4064
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.4572
+    ],
+    [
+      0.04641511395345034,
+      0.003042207295473028,
+      0.508
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.0
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.0508
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.1016
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.1524
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.2032
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.254
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.3048
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.3556
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.4064
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.4572
+    ],
+    [
+      0.09203605243845638,
+      0.012116776171607307,
+      0.508
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.0
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.0508
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.1016
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.1524
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.2032
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.254
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.3048
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.3556
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.4064
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.4572
+    ],
+    [
+      0.13608222854902594,
+      0.027068438238986435,
+      0.508
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.0
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.0508
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.1016
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.1524
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.2032
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.254
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.3048
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.3556
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.4064
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.4572
+    ],
+    [
+      0.17779999999999996,
+      0.047641366414253594,
+      0.508
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.0
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.0508
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.1016
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.1524
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.2032
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.254
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.3048
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.3556
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.4064
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.4572
+    ],
+    [
+      0.21647556415550107,
+      0.07348355219243677,
+      0.508
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.0
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.0508
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.1016
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.1524
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.2032
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.254
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.3048
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.3556
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.4064
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.4572
+    ],
+    [
+      0.2514471713899363,
+      0.10415282861006367,
+      0.508
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.0
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.0508
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.1016
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.1524
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.2032
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.254
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.3048
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.3556
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.4064
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.4572
+    ],
+    [
+      0.28211644780756323,
+      0.1391244358444989,
+      0.508
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.0
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.0508
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.1016
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.1524
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.2032
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.254
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.3048
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.3556
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.4064
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.4572
+    ],
+    [
+      0.3079586335857464,
+      0.17779999999999996,
+      0.508
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.0
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.0508
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.1016
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.1524
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.2032
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.254
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.3048
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.3556
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.4064
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.4572
+    ],
+    [
+      0.33269580972972657,
+      0.21869121907608433,
+      0.508
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.0
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.0508
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.1016
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.1524
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.2032
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.254
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.3048
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.3556
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.4064
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.4572
+    ],
+    [
+      0.3590845282998312,
+      0.25853661044490467,
+      0.508
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.0
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.0508
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.1016
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.1524
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.2032
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.254
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.3048
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.3556
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.4064
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.4572
+    ],
+    [
+      0.38708063885497596,
+      0.2972695095733037,
+      0.508
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.0
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.0508
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.1016
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.1524
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.2032
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.254
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.3048
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.3556
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.4064
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.4572
+    ],
+    [
+      0.41663730165846236,
+      0.3348251132168034,
+      0.508
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.0
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.0508
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.1016
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.1524
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.2032
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.254
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.3048
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.3556
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.4064
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.4572
+    ],
+    [
+      0.44770506604461047,
+      0.37114058784062504,
+      0.508
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.0
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.0508
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.1016
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.1524
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.2032
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.254
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.3048
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.3556
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.4064
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.4572
+    ],
+    [
+      0.48023195315368505,
+      0.4061551747452303,
+      0.508
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.0
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.0508
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.1016
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.1524
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.2032
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.254
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.3048
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.3556
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.4064
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.4572
+    ],
+    [
+      0.5141635428966953,
+      0.4398102917204939,
+      0.508
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.0
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.0508
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.1016
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.1524
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.2032
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.254
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.3048
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.3556
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.4064
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.4572
+    ],
+    [
+      0.549443065004564,
+      0.4720496310584372,
+      0.508
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.0
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.0508
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.1016
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.1524
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.2032
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.254
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.3048
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.3556
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.4064
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.4572
+    ],
+    [
+      0.5860114940093375,
+      0.5028192537605352,
+      0.508
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.0
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.0508
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.1016
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.1524
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.2032
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.254
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.3048
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.3556
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.4064
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.4572
+    ],
+    [
+      0.6238076479985252,
+      0.5320676797819855,
+      0.508
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.0
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.0508
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.1016
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.1524
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.2032
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.254
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.3048
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.3556
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.4064
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.4572
+    ],
+    [
+      0.6627682909773418,
+      0.5597459741619474,
+      0.508
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.0
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.0508
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.1016
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.1524
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.2032
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.254
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.3048
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.3556
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.4064
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.4572
+    ],
+    [
+      0.7028282386675944,
+      0.5858078288956546,
+      0.508
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.0
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.0508
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.1016
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.1524
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.2032
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.254
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.3048
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.3556
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.4064
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.4572
+    ],
+    [
+      0.7439204675662047,
+      0.6102096404114185,
+      0.508
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.0
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.0508
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.1016
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.1524
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.2032
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.254
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.3048
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.3556
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.4064
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.4572
+    ],
+    [
+      0.7859762270809009,
+      0.6329105825228966,
+      0.508
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.0
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.0508
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.1016
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.1524
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.2032
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.254
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.3048
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.3556
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.4064
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.4572
+    ],
+    [
+      0.8289251545554686,
+      0.6538726747345764,
+      0.508
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.0
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.0508
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.1016
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.1524
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.2032
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.254
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.3048
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.3556
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.4064
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.4572
+    ],
+    [
+      0.8726953929921135,
+      0.6730608457861873,
+      0.508
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.0
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.0508
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.1016
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.1524
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.2032
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.254
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.3048
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.3556
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.4064
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.4572
+    ],
+    [
+      0.9172137112739788,
+      0.6904429923297297,
+      0.508
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.0
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.0508
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.1016
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.1524
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.2032
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.254
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.3048
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.3556
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.4064
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.4572
+    ],
+    [
+      0.9624056266866714,
+      0.7059900326409491,
+      0.508
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.0
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.0508
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.1016
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.1524
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.2032
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.254
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.3048
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.3556
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.4064
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.4572
+    ],
+    [
+      1.008195529533813,
+      0.7196759552753919,
+      0.508
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.0
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.0508
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.1016
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.1524
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.2032
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.254
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.3048
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.3556
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.4064
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.4572
+    ],
+    [
+      1.0545068096381227,
+      0.7314778625876365,
+      0.508
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.0
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.0508
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.1016
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.1524
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.2032
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.254
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.3048
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.3556
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.4064
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.4572
+    ],
+    [
+      1.101261984516382,
+      0.7413760090408894,
+      0.508
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.0
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.0508
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.1016
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.1524
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.2032
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.254
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.3048
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.3556
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.4064
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.4572
+    ],
+    [
+      1.1483828290138398,
+      0.7493538342428502,
+      0.508
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.0
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.0508
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.1016
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.1524
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.2032
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.254
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.3048
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.3556
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.4064
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.4572
+    ],
+    [
+      1.195790506181166,
+      0.7553979906525752,
+      0.508
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.0
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.0508
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.1016
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.1524
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.2032
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.254
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.3048
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.3556
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.4064
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.4572
+    ],
+    [
+      1.2434056991749853,
+      0.7594983659119842,
+      0.508
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.0
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.0508
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.1016
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.1524
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.2032
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.254
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.3048
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.3556
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.4064
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.4572
+    ],
+    [
+      1.2911487439613134,
+      0.761648099764645,
+      0.508
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.0
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.0508
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.1016
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.1524
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.2032
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.254
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.3048
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.3556
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.4064
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.4572
+    ],
+    [
+      1.3389397625998714,
+      0.761843595533532,
+      0.508
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.0
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.0508
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.1016
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.1524
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.2032
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.254
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.3048
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.3556
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.4064
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.4572
+    ],
+    [
+      1.3866987968862794,
+      0.7600845261385559,
+      0.508
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.0
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.0508
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.1016
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.1524
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.2032
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.254
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.3048
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.3556
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.4064
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.4572
+    ],
+    [
+      1.434345942128543,
+      0.7563738346437948,
+      0.508
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.0
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.0508
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.1016
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.1524
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.2032
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.254
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.3048
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.3556
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.4064
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.4572
+    ],
+    [
+      1.481801480834005,
+      0.7507177293335116,
+      0.508
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.0
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.0508
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.1016
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.1524
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.2032
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.254
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.3048
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.3556
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.4064
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.4572
+    ],
+    [
+      1.528986016083102,
+      0.7431256733251972,
+      0.508
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.0
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.0508
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.1016
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.1524
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.2032
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.254
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.3048
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.3556
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.4064
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.4572
+    ],
+    [
+      1.5758206043667708,
+      0.7336103687370167,
+      0.508
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.0
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.0508
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.1016
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.1524
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.2032
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.254
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.3048
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.3556
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.4064
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.4572
+    ],
+    [
+      1.6222268876652695,
+      0.7221877354361473,
+      0.508
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.0
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.0508
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.1016
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.1524
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.2032
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.254
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.3048
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.3556
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.4064
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.4572
+    ],
+    [
+      1.6681272245474215,
+      0.7088768844035649,
+      0.508
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.0
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.0508
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.1016
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.1524
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.2032
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.254
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.3048
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.3556
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.4064
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.4572
+    ],
+    [
+      1.7134448200709542,
+      0.6937000857598415,
+      0.508
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.0
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.0508
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.1016
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.1524
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.2032
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.254
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.3048
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.3556
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.4064
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.4572
+    ],
+    [
+      1.7581038542665917,
+      0.6766827315054476,
+      0.508
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.0
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.0508
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.1016
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.1524
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.2032
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.254
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.3048
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.3556
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.4064
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.4572
+    ],
+    [
+      1.8020296089909391,
+      0.6578532930379017,
+      0.508
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.0
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.0508
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.1016
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.1524
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.2032
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.254
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.3048
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.3556
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.4064
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.4572
+    ],
+    [
+      1.8451485929359266,
+      0.6372432735168401,
+      0.508
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.0
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.0508
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.1016
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.1524
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.2032
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.254
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.3048
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.3556
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.4064
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.4572
+    ],
+    [
+      1.8873886645856561,
+      0.6148871551567049,
+      0.508
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.0
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.0508
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.1016
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.1524
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.2032
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.254
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.3048
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.3556
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.4064
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.4572
+    ],
+    [
+      1.9286791529149392,
+      0.5908223415352376,
+      0.508
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.0
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.0508
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.1016
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.1524
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.2032
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.254
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.3048
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.3556
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.4064
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.4572
+    ],
+    [
+      1.9689509756275876,
+      0.5650890950142938,
+      0.508
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.0
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.0508
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.1016
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.1524
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.2032
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.254
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.3048
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.3556
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.4064
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.4572
+    ],
+    [
+      2.0081367547366296,
+      0.5377304693776868,
+      0.508
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.0
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.0508
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.1016
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.1524
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.2032
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.254
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.3048
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.3556
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.4064
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.4572
+    ],
+    [
+      2.046170929293083,
+      0.5087922377987552,
+      0.508
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.0
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.0508
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.1016
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.1524
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.2032
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.254
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.3048
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.3556
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.4064
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.4572
+    ],
+    [
+      2.082989865074677,
+      0.4783228162581765,
+      0.508
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.0
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.0508
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.1016
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.1524
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.2032
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.254
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.3048
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.3556
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.4064
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.4572
+    ],
+    [
+      2.118531961051007,
+      0.4463731825401511,
+      0.508
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.0
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.0508
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.1016
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.1524
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.2032
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.254
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.3048
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.3556
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.4064
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.4572
+    ],
+    [
+      2.1527377524469937,
+      0.41299679094248315,
+      0.508
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.0
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.0508
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.1016
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.1524
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.2032
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.254
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.3048
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.3556
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.4064
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.4572
+    ],
+    [
+      2.1855500102322183,
+      0.3782494828432563,
+      0.508
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.0
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.0508
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.1016
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.1524
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.2032
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.254
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.3048
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.3556
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.4064
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.4572
+    ],
+    [
+      2.216913836869678,
+      0.34218939327373343,
+      0.508
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.0
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.0508
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.1016
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.1524
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.2032
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.254
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.3048
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.3556
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.4064
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.4572
+    ],
+    [
+      2.2467767581637634,
+      0.3048768536537892,
+      0.508
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.0
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.0508
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.1016
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.1524
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.2032
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.254
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.3048
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.3556
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.4064
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.4572
+    ],
+    [
+      2.2750888110537946,
+      0.2663742908526105,
+      0.508
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.0
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.0508
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.1016
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.1524
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.2032
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.254
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.3048
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.3556
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.4064
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.4572
+    ],
+    [
+      2.3018026272062255,
+      0.2267461227435399,
+      0.508
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.0
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.0508
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.1016
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.1524
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.2032
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.254
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.3048
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.3556
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.4064
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.4572
+    ],
+    [
+      2.3268735122656627,
+      0.1860586504278118,
+      0.508
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.0
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.0508
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.1016
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.1524
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.2032
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.254
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.3048
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.3556
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.4064
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.4572
+    ],
+    [
+      2.350259520632102,
+      0.1443799473074956,
+      0.508
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.0
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.0508
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.1016
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.1524
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.2032
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.254
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.3048
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.3556
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.4064
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.4572
+    ],
+    [
+      2.371921525639283,
+      0.10177974519323901,
+      0.508
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.0
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.0508
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.1016
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.1524
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.2032
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.254
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.3048
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.3556
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.4064
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.4572
+    ],
+    [
+      2.3918232850167334,
+      0.058329317637359636,
+      0.508
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.0
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.0508
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.1016
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.1524
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.2032
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.254
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.3048
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.3556
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.4064
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.4572
+    ],
+    [
+      2.409931501525993,
+      0.014101360687480148,
+      0.508
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.0
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.0508
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.1016
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.1524
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.2032
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.254
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.3048
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.3556
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.4064
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.4572
+    ],
+    [
+      2.4262158786695656,
+      -0.030830128739785977,
+      0.508
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.0
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.0508
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.1016
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.1524
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.2032
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.254
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.3048
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.3556
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.4064
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.4572
+    ],
+    [
+      2.4406491713793828,
+      -0.07638997666160612,
+      0.508
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.0
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.0508
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.1016
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.1524
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.2032
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.254
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.3048
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.3556
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.4064
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.4572
+    ],
+    [
+      2.4532072315999893,
+      -0.12250195780102648,
+      0.508
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.0
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.0508
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.1016
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.1524
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.2032
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.254
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.3048
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.3556
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.4064
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.4572
+    ],
+    [
+      2.463869048690174,
+      -0.16908892311796989,
+      0.508
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.0
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.0508
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.1016
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.1524
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.2032
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.254
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.3048
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.3556
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.4064
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.4572
+    ],
+    [
+      2.472616784575457,
+      -0.2160729288857625,
+      0.508
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.0
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.0508
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.1016
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.1524
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.2032
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.254
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.3048
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.3556
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.4064
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.4572
+    ],
+    [
+      2.4794358035926174,
+      -0.2633753670972358,
+      0.508
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.0
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.0508
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.1016
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.1524
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.2032
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.254
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.3048
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.3556
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.4064
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.4572
+    ],
+    [
+      2.484314696976331,
+      -0.31091709698222203,
+      0.508
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.0
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.0508
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.1016
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.1524
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.2032
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.254
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.3048
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.3556
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.4064
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.4572
+    ],
+    [
+      2.4872453019469494,
+      -0.35861857741640585,
+      0.508
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.0
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.0508
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.1016
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.1524
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.2032
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.254
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.3048
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.3556
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.4064
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.4572
+    ],
+    [
+      2.4882227153674843,
+      -0.4064,
+      0.508
+    ]
+  ],
+  "rbe2": [],
+  "rbe3": [],
+  "schema_version": 1,
+  "springs": [],
+  "units": {
+    "system": "SI"
+  },
+  "verification_profile": "engineering"
+}
