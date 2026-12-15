@@ -1,0 +1,181 @@
+{
+  "blobs": 63,
+  "entries": 1696,
+  "git": "9f64377274f649c2cc87bfff9aa57ba300daec97",
+  "indexed": 439,
+  "input": {
+    "AC40/campaign-primary.npz": {
+      "in_public": true,
+      "name": "campaign/AC40/primary.npz",
+      "sha256": "b9dd34753beb13d1ab25b2398171a6b9306d7d24fb0cb3f636e4a7d43d79838f"
+    },
+    "AC40/history-fields.npz": {
+      "in_public": true,
+      "name": "history/AC40/fields.npz",
+      "sha256": "11360a1a1ab7ab9150aed14be3f1e2fe46d956c9f31ccfd44a14ebb141076c76"
+    },
+    "AC40/imposed01-blocks.npz": {
+      "in_public": false,
+      "name": "imposed01/AC40/blocks.npz",
+      "sha256": "4aa479641b9196796be7756f6460fd0cfc67aedeaf0c874d2a98d9b4194305e1"
+    },
+    "AC40/imposed01-consistency.npz": {
+      "in_public": true,
+      "name": "imposed01/AC40/consistency.npz",
+      "sha256": "0a040c3999aba2f551a88d39550ec572005f64b5dbe0f1664fa6a7b5da329885"
+    },
+    "AC40/imposed01-fields.npz": {
+      "in_public": true,
+      "name": "imposed01/AC40/fields.npz",
+      "sha256": "71c2ef250b9e13b8bbbb609f7da36f0afbec756aa5849dcd1b719280afbc8611"
+    },
+    "AC40/imposed01-probe.npz": {
+      "in_public": false,
+      "name": "imposed01/AC40/probe.npz",
+      "sha256": "e7e1de6562fdc29a0d64c990b8c69ca15524b0021204452115e742cdaf40f5a4"
+    },
+    "AC40/input-primary.npz": {
+      "in_public": true,
+      "name": "input/prior/campaign/AC/primary.npz",
+      "sha256": "618d3ea6227fd808c83b5d9a756313623b104e1cbf81e8c1caa896aec1243e05"
+    },
+    "AC40/results-fields.npz": {
+      "in_public": true,
+      "name": "results/AC40/fields.npz",
+      "sha256": "dda50e5ed0670375408e450db10a8fc84b2ea9f7dbbe37b4c4e8d3b5e4d30d67"
+    },
+    "AC80/campaign-primary.npz": {
+      "in_public": true,
+      "name": "campaign/AC80/primary.npz",
+      "sha256": "35c13ea56d4e845b5e5e355f32ad92329b21a4554fca5280439bc3174692e132"
+    },
+    "AC80/history-fields.npz": {
+      "in_public": true,
+      "name": "history/AC80/fields.npz",
+      "sha256": "99a05e32f8a33400d9288779ce03bef1f979465f87d8dcb7f857b1021c5ef2e0"
+    },
+    "AC80/imposed01-blocks.npz": {
+      "in_public": false,
+      "name": "imposed01/AC80/blocks.npz",
+      "sha256": "805694e10129d2b365bb62dd4fb740d0dfed0f83cdc26023f57f1725f059dd8f"
+    },
+    "AC80/imposed01-consistency.npz": {
+      "in_public": true,
+      "name": "imposed01/AC80/consistency.npz",
+      "sha256": "672cec40d42eb19dd65828fabd0a6aba23bba2ab7228b5bea90d244b6af9fe14"
+    },
+    "AC80/imposed01-fields.npz": {
+      "in_public": true,
+      "name": "imposed01/AC80/fields.npz",
+      "sha256": "f8317d47e1eb424d615febff5f14e6a0aeaaaa0cf978f7dd96cea0aa9c5113f3"
+    },
+    "AC80/imposed01-probe.npz": {
+      "in_public": false,
+      "name": "imposed01/AC80/probe.npz",
+      "sha256": "17b0e2d534dd7447c61357c05cf09b69905fdff18b75fc928135f0e8a2d11fbf"
+    },
+    "AC80/input-primary.npz": {
+      "in_public": true,
+      "name": "input/campaign/AC80/primary.npz",
+      "sha256": "907f9e6430e873c0d61ad2a30ad49d1aff467032759cf60b862edf671eba717e"
+    },
+    "AC80/results-fields.npz": {
+      "in_public": true,
+      "name": "results/AC80/fields.npz",
+      "sha256": "81b8a9173b9652c0e0b80c2c3c5e3388fa6f6e4d4710259633170866f0261ff2"
+    },
+    "DAM40/campaign-primary.npz": {
+      "in_public": true,
+      "name": "campaign/DAM40/primary.npz",
+      "sha256": "d2d23eb92d8b1df3ea6e0a33f6e8b0ef1e55f98fb4cc42ac5e22d107474a073a"
+    },
+    "DAM40/history-fields.npz": {
+      "in_public": true,
+      "name": "history/DAM40/fields.npz",
+      "sha256": "1d8afcdb93c9a6a4931ab8d5771415b76c52b7d2c9fef19653310cd272251189"
+    },
+    "DAM40/imposed01-blocks.npz": {
+      "in_public": false,
+      "name": "imposed01/DAM40/blocks.npz",
+      "sha256": "532938ecd69fb65586000cec2a91dddc8546eb93f3e65d41a032901034acf28b"
+    },
+    "DAM40/imposed01-consistency.npz": {
+      "in_public": true,
+      "name": "imposed01/DAM40/consistency.npz",
+      "sha256": "2366251308ea4b751a9358ec85a91e9c6aae08d31cd8f10f3ec867a12cc3f71f"
+    },
+    "DAM40/imposed01-fields.npz": {
+      "in_public": true,
+      "name": "imposed01/DAM40/fields.npz",
+      "sha256": "26f06664edefe80e8a7449fe03b026539a71c5e3d983122f1279d5e019e10618"
+    },
+    "DAM40/imposed01-probe.npz": {
+      "in_public": false,
+      "name": "imposed01/DAM40/probe.npz",
+      "sha256": "2b6905397005c7c5109b4d6bea8cfafc3ba0446b5f6d271085e4069621afff06"
+    },
+    "DAM40/input-primary.npz": {
+      "in_public": true,
+      "name": "input/history/campaign/MITC3-T2-N3/primary.npz",
+      "sha256": "24feb874e7ed4b31b5c583194d9c1089483f7bb494e7b174b91cc01d81c10607"
+    },
+    "DAM40/results-fields.npz": {
+      "in_public": true,
+      "name": "results/DAM40/fields.npz",
+      "sha256": "247a61bf3f591477d47f9a363fc17bc9728a989761c21d5dcc16e4fa77a2282f"
+    },
+    "DAM80/campaign-primary.npz": {
+      "in_public": true,
+      "name": "campaign/DAM80/primary.npz",
+      "sha256": "2c00e3c0a3c28b15c806909c651a99be7ad37402e2643c71f5836f3aa743df9c"
+    },
+    "DAM80/history-fields.npz": {
+      "in_public": true,
+      "name": "history/DAM80/fields.npz",
+      "sha256": "dff104560ea976a0778843f45caeb301ae7b846b134803ca2d8bac51d500e6cb"
+    },
+    "DAM80/imposed01-blocks.npz": {
+      "in_public": false,
+      "name": "imposed01/DAM80/blocks.npz",
+      "sha256": "ce7948286c9b0bb7bf5dda2dd61cdc66b52118dd07c37f5a02fbe68600f878a4"
+    },
+    "DAM80/imposed01-consistency.npz": {
+      "in_public": true,
+      "name": "imposed01/DAM80/consistency.npz",
+      "sha256": "1a9e82efe9f972b3f86599aabcbad986c6d7f149ea0677abd0312eaa76dd6407"
+    },
+    "DAM80/imposed01-fields.npz": {
+      "in_public": true,
+      "name": "imposed01/DAM80/fields.npz",
+      "sha256": "5711d324d23258214beafc8fb6e9501320c1dbc9df1478a20dd6a3d1d4750c9e"
+    },
+    "DAM80/imposed01-probe.npz": {
+      "in_public": false,
+      "name": "imposed01/DAM80/probe.npz",
+      "sha256": "9d84786b292a4b939532cb86fedd5ae93989f94af0a05cbb6769cc07299c9bf2"
+    },
+    "DAM80/input-primary.npz": {
+      "in_public": true,
+      "name": "input/campaign/DAM80/primary.npz",
+      "sha256": "825b2fbcacd9486d6f96005f97591a42cc928e42485c31bc11c832d5bdd37cb9"
+    },
+    "DAM80/results-fields.npz": {
+      "in_public": true,
+      "name": "results/DAM80/fields.npz",
+      "sha256": "d5c4f7a1b74af05ef49f9a80da3f3cd6945eebb4b000394e5198249ef8a17196"
+    }
+  },
+  "owner": "50f9a0637b865b97ea839fcb03382308c342f47438c6a1dc7eaab275cf0e2fb8",
+  "public": "af8166aa31fefacaca7453c7233c34da3f06506a5bc493adfc77bf4e8149617d",
+  "python_sources": 556,
+  "reading_sha": "177cb064d63c1eb3d1170b9bd58ef68946f1f1f6d50e97167b56b6f3d694dbe8",
+  "wheel": {
+    "base": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+    "filename": "qf_solver-0.3.0-py3-none-any.whl",
+    "prepared_utc": "2026-12-15T06:24:00.258332+00:00",
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "script_sha256": "28630f3c49f574c436c973d3e24285cb405242bd6e7e347fb97683fbe57d805d",
+    "sha256": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+    "size": 1858266
+  }
+}
