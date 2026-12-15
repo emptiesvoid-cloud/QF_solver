@@ -59,6 +59,8 @@ jobs:
           python -m pip install -e . --no-deps
           python -m pip install -r requirements/baseline-docs.txt
           python -m pip install 'mkdocs>=1.6,<2' 'mkdocs-material>=9.5,<10'
+      - name: Test the merge checks
+        run: python -B -m unittest discover -s .github/gov-030 -p test_verify.py
       - name: Ruff
         run: python -m ruff check src/qf_solver src/solveur tests scripts
       - name: Privacy additions
@@ -111,6 +113,7 @@ jobs:
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
           tests/unit/test_ci_verify_pr_identity.py::test_check_rejects_push_outside_main
           tests/unit/test_ci_verify_pr_identity.py::test_candidate_dispatch_binds_privacy_base
+          tests/unit/test_shell_nodal_recovery.py
           tests/unit/test_result_serialization_contracts.py::test_nodal_and_modal_serialization_are_sorted_and_named
           tests/unit/test_result_serialization_contracts.py::test_complex_serialization_exposes_real_imag_amplitude_and_phase
           tests/unit/test_result_serialization_contracts.py::test_legacy_six_dof_vector_pads_missing_shell_dofs
@@ -146,3 +149,27 @@ jobs:
           name: software-030-${{ github.sha }}
           path: junit-software-030.xml
           if-no-files-found: warn
+
+  required-check:
+    name: qf-030-software-complete
+    if: ${{ always() }}
+    needs: [contracts]
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ always() }}
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the current attempt
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QF_CI_NEEDS: ${{ toJSON(needs) }}
+        run: python3 -B .github/gov-030/verify.py --context qf-030-software-complete

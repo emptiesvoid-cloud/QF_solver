@@ -1,0 +1,83 @@
+{
+  "github_app": {
+    "id": 15368,
+    "slug": "github-actions"
+  },
+  "checks": [
+    {
+      "context": "qf-030-software-complete",
+      "workflow_id": 452123560,
+      "workflow_path": ".github/workflows/software-030.yml",
+      "validation_run": 49509060755,
+      "needs": [
+        "contracts"
+      ],
+      "expected_job_names": [
+        "contracts"
+      ]
+    },
+    {
+      "context": "qf-030-distribution-complete",
+      "workflow_id": 452101581,
+      "workflow_path": ".github/workflows/candidate-distribution-030.yml",
+      "validation_run": 49509060776,
+      "needs": [
+        "installed"
+      ],
+      "expected_job_names": [
+        "ubuntu-latest / Python 3.10",
+        "ubuntu-latest / Python 3.11",
+        "ubuntu-latest / Python 3.12",
+        "ubuntu-latest / Python 3.13",
+        "windows-latest / Python 3.10",
+        "windows-latest / Python 3.11",
+        "windows-latest / Python 3.12",
+        "windows-latest / Python 3.13"
+      ]
+    },
+    {
+      "context": "qf-030-l01-complete",
+      "workflow_id": 453242869,
+      "workflow_path": ".github/workflows/l01-mechanical-ci.yml",
+      "validation_run": 49509060754,
+      "needs": [
+        "build",
+        "proposal",
+        "preflight",
+        "pilot",
+        "mechanical",
+        "independent-review"
+      ],
+      "expected_job_names": [
+        "Build wheels / ubuntu-latest / Python 3.10",
+        "Build wheels / ubuntu-latest / Python 3.11",
+        "Build wheels / ubuntu-latest / Python 3.12",
+        "Build wheels / ubuntu-latest / Python 3.13",
+        "Build wheels / windows-latest / Python 3.10",
+        "Build wheels / windows-latest / Python 3.11",
+        "Build wheels / windows-latest / Python 3.12",
+        "Build wheels / windows-latest / Python 3.13",
+        "proposal",
+        "No-FEM preflight / ubuntu-latest / Python 3.10",
+        "No-FEM preflight / ubuntu-latest / Python 3.11",
+        "No-FEM preflight / ubuntu-latest / Python 3.12",
+        "No-FEM preflight / ubuntu-latest / Python 3.13",
+        "No-FEM preflight / windows-latest / Python 3.10",
+        "No-FEM preflight / windows-latest / Python 3.11",
+        "No-FEM preflight / windows-latest / Python 3.12",
+        "No-FEM preflight / windows-latest / Python 3.13",
+        "Automatic L01 pilot / ubuntu-latest / Python 3.13",
+        "Automatic L01 pilot / windows-latest / Python 3.13",
+        "Automatic L01 matrix / ubuntu-latest / Python 3.10",
+        "Automatic L01 matrix / ubuntu-latest / Python 3.11",
+        "Automatic L01 matrix / ubuntu-latest / Python 3.12",
+        "Automatic L01 matrix / windows-latest / Python 3.10",
+        "Automatic L01 matrix / windows-latest / Python 3.11",
+        "Automatic L01 matrix / windows-latest / Python 3.12",
+        "independent-review"
+      ]
+    }
+  ],
+  "repository": "emptiesvoid-cloud/QF_solver",
+  "base_ref": "0.3.0"
+}

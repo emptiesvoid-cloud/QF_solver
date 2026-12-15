@@ -1,0 +1,461 @@
+{
+  "campaign/MITC3-20/junit.xml": {
+    "original": {
+      "bytes": 347,
+      "sha256": "12e4ee7f299f0700c7403050bf172aa25b3548c8ee4458dacbe11b61fe350cc0"
+    },
+    "public": {
+      "bytes": 339,
+      "sha256": "1c845412e9a09c8c7a82a6f5f4b32123fccbf1a794a8ca5841b3362ac47c4a44"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/MITC3-40/junit.xml": {
+    "original": {
+      "bytes": 347,
+      "sha256": "dd71ae2cdbe132dd81bc9f9822cb5139fe1cde723ca2a39e89aef229d5fbb4d9"
+    },
+    "public": {
+      "bytes": 339,
+      "sha256": "7e591b0c43d5adf47fb1a900335dcbbe4c00c376263ee64901213ae8c53eb8eb"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/MITC4-20/junit.xml": {
+    "original": {
+      "bytes": 345,
+      "sha256": "20dd2535a012867e47b968e4f48af3bc07ada923b5837eb63e949c1491319ae3"
+    },
+    "public": {
+      "bytes": 337,
+      "sha256": "9b81e80462a7f602afd2873cc2d3c678021681406754604c0f380e8f04791b3f"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/MITC4-40/junit.xml": {
+    "original": {
+      "bytes": 347,
+      "sha256": "498da3defaac152fd915b68dab3fa3d733ef1066fc148f93fea8c6a98ae25dae"
+    },
+    "public": {
+      "bytes": 339,
+      "sha256": "bd9dc2015ebeb71fce2ca4ca568815863ebb130f129323c1291a3a426101e611"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/MITC3-20/command.json": {
+    "original": {
+      "bytes": 1862,
+      "sha256": "74d0e743a51c3176486f50690332a9b1832f43d9e2c87ea9df4dc98b9be8db0d"
+    },
+    "public": {
+      "bytes": 1865,
+      "sha256": "6e1b3ef5e584f53251e44dd21838d970a0986b7cf2012560181aaf82ae578fb2"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/MITC3-40/command.json": {
+    "original": {
+      "bytes": 1862,
+      "sha256": "1f6de82062d42fc301d2ec092214fe6dfb523475e47d7035ee58fc591273fcee"
+    },
+    "public": {
+      "bytes": 1865,
+      "sha256": "689913c8c5af96c83c8ac836dcbcce776d71c5d5c07dab95e37a4403307ec3bb"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/MITC4-20/command.json": {
+    "original": {
+      "bytes": 1861,
+      "sha256": "87d9e76743552efa994c9789ed2556c0e0beeecffdba4f6498f8eb6a409879ec"
+    },
+    "public": {
+      "bytes": 1864,
+      "sha256": "509f65a3bfa4efdde747642943e22eee6e1d3ba9a621d2c821ee9be50f5da60c"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/MITC4-40/command.json": {
+    "original": {
+      "bytes": 1862,
+      "sha256": "e663ba122d5fb17a27195e1eb724d1bc8f1e9f027633b8e27b9a86e7b522de31"
+    },
+    "public": {
+      "bytes": 1865,
+      "sha256": "4cd754407ecbfd8181b98e17f4444e5ad6b68a3bde7d664930cd8cf4655275d4"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/post-MITC3-20/command.json": {
+    "original": {
+      "bytes": 1574,
+      "sha256": "72a02d817022c3b61c219e3239baa890df1e117dca2fa789484ecbce9511a9b1"
+    },
+    "public": {
+      "bytes": 1577,
+      "sha256": "80116df95c5dcd52b1730e181f21850aa08e1eae2ed6cdc5a6667f358701aa8a"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/post-MITC3-40/command.json": {
+    "original": {
+      "bytes": 1573,
+      "sha256": "173058e8a8d0f27a3b1d7fa3c3649708f60d7edf859b5e869c954ccca36c73ee"
+    },
+    "public": {
+      "bytes": 1576,
+      "sha256": "547037a921bc90eb11be92b30c9c5f05f41fc19c638454474c3728d2c33282c3"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/post-MITC4-20/command.json": {
+    "original": {
+      "bytes": 1574,
+      "sha256": "d2e5c04f9a4fca8fb1874ef6e20b20b39171e8f348f2f76e900d68dc1f64dc48"
+    },
+    "public": {
+      "bytes": 1577,
+      "sha256": "7a29c73edc8d26279e41d972de05dcfcfa68d11f058a2a73fdd1dac8245e6163"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/post-MITC4-40/command.json": {
+    "original": {
+      "bytes": 1574,
+      "sha256": "15d3b11fe6777060550cf170722894cdd5692067c9cb8d522a0584ab110fa502"
+    },
+    "public": {
+      "bytes": 1577,
+      "sha256": "1e78ab113a875d7d63e26e8aa875c683e4c15e0e7f56645c9b39b11799b730de"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/preflight/command.json": {
+    "original": {
+      "bytes": 1542,
+      "sha256": "f8333ab1649693fac9a3068d4bcdc0c8b86ed08d6a956f2b80ba560191574f34"
+    },
+    "public": {
+      "bytes": 1545,
+      "sha256": "a4e5134dba57b87575eb9bb0e081d0d719e06246e48a62957f61385464296f29"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/review/command.json": {
+    "original": {
+      "bytes": 1577,
+      "sha256": "21903270ff86a997b827050254f43304b0f70ecc8bb3a4db4c3accb25edcb048"
+    },
+    "public": {
+      "bytes": 1580,
+      "sha256": "d77bda3e83227351444fe627c203410a9118da64b9c61cd68ae02acf1e8836bf"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/summary/command.json": {
+    "original": {
+      "bytes": 1582,
+      "sha256": "370288985c3fa389295551c0ab2b209ab43848e169d4aa0b9ec0753dd1cf3ef9"
+    },
+    "public": {
+      "bytes": 1585,
+      "sha256": "386ac187cdbe5a1351ea74d63d3033ac512df6d2b35bef0a3b1a844ba4546389"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-01/command.json": {
+    "original": {
+      "bytes": 1802,
+      "sha256": "913239165029bcdbbfc376581aa69d5e0b36e8a87ebd059dec8faa23905e91c5"
+    },
+    "public": {
+      "bytes": 1805,
+      "sha256": "3ff40759ed0d33f70d9c6bdcfe284706550a8be56b6e0204c9627ca49a51107b"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-01/junit.xml": {
+    "original": {
+      "bytes": 346,
+      "sha256": "cee7ee341988f5dd76f873a1285fe7055a3ed7f3761e338b6da35e640f38639f"
+    },
+    "public": {
+      "bytes": 338,
+      "sha256": "a2f9ab2f62bdbbd594931dead8fe5ec459ee8ad70668a304ed12b46e3c847e10"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-02/command.json": {
+    "original": {
+      "bytes": 1822,
+      "sha256": "60b48b12578b808135a7bfb8b9f59fe56faeb525878c2da3818b7a8adf77a5ba"
+    },
+    "public": {
+      "bytes": 1825,
+      "sha256": "7bab080a8a824a570e2e9a82f2cbca1ac93f34f7c818bcf922704642ddc241cb"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-02/junit.xml": {
+    "original": {
+      "bytes": 366,
+      "sha256": "25a99e162934dff294cb89407f8825efa9d713851ea5b2b5aedcae5984ec1135"
+    },
+    "public": {
+      "bytes": 358,
+      "sha256": "8a4969c3cfb47d162910c77050ba299cd5c45048717dc987f4d7b7afb62d2b7c"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-03/command.json": {
+    "original": {
+      "bytes": 1826,
+      "sha256": "167a11f6a16add6dbf9817e8a9147c25189ee404ecee41067513f2b3bd9f529e"
+    },
+    "public": {
+      "bytes": 1829,
+      "sha256": "08d66336b3445618dab1754168ebe36388c2472ac2a3612405d414fa0310d85e"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-03/junit.xml": {
+    "original": {
+      "bytes": 370,
+      "sha256": "bb527c108c9b8097d3802ce77cd3bce39691f29a40b714bde7e8d08b0148db80"
+    },
+    "public": {
+      "bytes": 362,
+      "sha256": "312ac203ded58b574dfcd5fca7dc407feef7808a29b0a7ba06638b6dc5cb2e21"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-04/command.json": {
+    "original": {
+      "bytes": 1850,
+      "sha256": "a100bfd2a4389dc79c0d87877c04d0820c79a8c4f46db79f7de019c95a638f12"
+    },
+    "public": {
+      "bytes": 1853,
+      "sha256": "e4ae0291fd23da3f50ddbb8f1415de15cf6273d22d506e2cf3986bd40d69de81"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-04/junit.xml": {
+    "original": {
+      "bytes": 394,
+      "sha256": "e5cf660af031bb96a95adc44d48b66f4633a5091bf1513c5935be3fea06cea8f"
+    },
+    "public": {
+      "bytes": 386,
+      "sha256": "37b960b76305480be73d6528a5146b7c15a6f6c67e73350a74292af8275ec148"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-05/command.json": {
+    "original": {
+      "bytes": 1848,
+      "sha256": "83b7698ef5dc54fd46e4ad71ed0aa0de67d88fabc45cd7578ca31abc7d5a6318"
+    },
+    "public": {
+      "bytes": 1851,
+      "sha256": "aa862ded0eab029fef4e1a4b7c0f32a43394ed34ea44975cad6fa640ffa758d5"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-05/junit.xml": {
+    "original": {
+      "bytes": 392,
+      "sha256": "902e49ffdf83d141708cd65d8a5585176ca625434e996c1ab50693003e517e3c"
+    },
+    "public": {
+      "bytes": 384,
+      "sha256": "41ea2c5bc5b916d8b59ea3beb2648b4d0f941dcef927b920f5fa3c0be6eb411a"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-06/command.json": {
+    "original": {
+      "bytes": 1858,
+      "sha256": "79c8be46096ad8cacaddaff7094ad5f4ac7ff6d24e2426d95bc40aa860499199"
+    },
+    "public": {
+      "bytes": 1861,
+      "sha256": "a199db85c95d5b2501a87be8649d8d4f9b2731c8effb8034113460607934cd54"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-06/junit.xml": {
+    "original": {
+      "bytes": 402,
+      "sha256": "bfd760ec90c4760ac7d19c4d4bb8b432f01c957664085134c301e69c8b555397"
+    },
+    "public": {
+      "bytes": 394,
+      "sha256": "bfc13939d4cf25095e341d1a3b60f4ba793d47f11eaa6ec69848ded9af66eab8"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-07/command.json": {
+    "original": {
+      "bytes": 1856,
+      "sha256": "ef60c11f32f13dec5957e5d9722031e3a6455607bfaa84776ed4558bf0bc739d"
+    },
+    "public": {
+      "bytes": 1859,
+      "sha256": "a33f963ed4f7891b656a0eaf2273b69a4a75d7aa694cefbf1318f448ba14cf35"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-07/junit.xml": {
+    "original": {
+      "bytes": 400,
+      "sha256": "36988b937ff656812c987c8cc9db32db097677ba5687c070ec32dd8027bcc003"
+    },
+    "public": {
+      "bytes": 392,
+      "sha256": "3eee01395304558485a8c7eeeb52aabe91c770ab3969de04ca474037b4587b9f"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-08/command.json": {
+    "original": {
+      "bytes": 1843,
+      "sha256": "d4931e9792be6a68a55910ab63c2896a13f7d53c19a9442beb84db7364038e18"
+    },
+    "public": {
+      "bytes": 1846,
+      "sha256": "37cc79814e26155ecec4f20894c9aa880c67da6d4d143ea4f4a98c86357f28fe"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-08/junit.xml": {
+    "original": {
+      "bytes": 387,
+      "sha256": "6091aab27fc1a669b9105b2ab95a44f0d5d08a8763a24a21cf5eaf0f9e02a88b"
+    },
+    "public": {
+      "bytes": 379,
+      "sha256": "e297450c1bae4209a4ce482954d0a426438f63df418df312696aadb21be20b74"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-09/command.json": {
+    "original": {
+      "bytes": 1841,
+      "sha256": "9527b01e62ac4ad80c50098a32987d932cf39f6cc8294208b2c3ba8127014e96"
+    },
+    "public": {
+      "bytes": 1844,
+      "sha256": "26e3037a97d09e5517e6008d5eed9e282da9a7d93466b5e884fdc6fa667bd75b"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-09/junit.xml": {
+    "original": {
+      "bytes": 385,
+      "sha256": "050f5d44f2851b3ac0f80897d1132a06d9480df4f0121d41ce7f01f3b0d2b956"
+    },
+    "public": {
+      "bytes": 377,
+      "sha256": "7928a21911b1ba90804ed9d35209c08fae717b9cf89e892992728e79738fcb5c"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-10/command.json": {
+    "original": {
+      "bytes": 1807,
+      "sha256": "ab27b5674f960bf25d5ee21539c31150dd94d52615d3ebfcdabdf18c4cecf74f"
+    },
+    "public": {
+      "bytes": 1810,
+      "sha256": "b5ac3fdaf93ceee4151d542aa2922373cdc76faf1440632427ba190f236241e2"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/synthetic-10/junit.xml": {
+    "original": {
+      "bytes": 351,
+      "sha256": "579cd3b8ec9c0ed0f9dbab776ba674c82e6ab1f22a2422d53bc1d40f54a785d0"
+    },
+    "public": {
+      "bytes": 343,
+      "sha256": "56b3a861d58d68da39219b06f3355c0997b494398c5159e37a8488cb81aa2d12"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/jobs/timeout-probe/command.json": {
+    "original": {
+      "bytes": 1513,
+      "sha256": "a5fd12e7fb24ae1efa31195d5b05a460387cb4f45a7dc0f3bcf38f7447548cfd"
+    },
+    "public": {
+      "bytes": 1516,
+      "sha256": "5ce1a03f6e029508b82661b81963c47a46f83196762ce4faab96ebd3cce3f9b2"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "campaign/sources.json": {
+    "original": {
+      "bytes": 3279,
+      "sha256": "446fa59dad363a78a9af7d116dd745655ef4be85a102971ebd35bd6c76efbb74"
+    },
+    "public": {
+      "bytes": 3282,
+      "sha256": "897676893977dd7c2da45dd8bc543d9b22d0a294076aeed07165e047355e34ae"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "setup/dependencies/command.json": {
+    "original": {
+      "bytes": 1419,
+      "sha256": "997c16a3c1c62b4201d55c23bc338acb014a20cd6901ee07af7230219ac5cb98"
+    },
+    "public": {
+      "bytes": 1422,
+      "sha256": "e5c69af935d648147190d9cdd68cd99d138e4b3d44f420073a52c7a2237d232e"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "setup/dist/qf_solver-0.3.0-py3-none-any.whl": {
+    "original": {
+      "bytes": 1860913,
+      "sha256": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39"
+    },
+    "public": null,
+    "reason": "wheel available in pinned B2a archive"
+  },
+  "setup/install/command.json": {
+    "original": {
+      "bytes": 1565,
+      "sha256": "b82cec6425c8d55ee65d8f214585175120ebb3e8ccb35717dcebe7ce2c02140c"
+    },
+    "public": {
+      "bytes": 1568,
+      "sha256": "e2126e2cd9fb7541e24922ab9f730e6c3e6e472dad52df7b6b058648f684cfa2"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "setup/venv/command.json": {
+    "original": {
+      "bytes": 1379,
+      "sha256": "04a91c825f5204a88bae6e869585fc8a505ed07bc24ebc4ef3e13f0656847eaa"
+    },
+    "public": {
+      "bytes": 1382,
+      "sha256": "f6c4afc1f93ccfcf1fe30da9f9b8d217ef10a8dec0720f6572a34f0075fd00fc"
+    },
+    "reason": "profile path or JUnit hostname"
+  },
+  "setup/versions/command.json": {
+    "original": {
+      "bytes": 1419,
+      "sha256": "223bcbcaab7115fd8851c3bba801e36a7246cee9362fffe4169f46a59704f205"
+    },
+    "public": {
+      "bytes": 1422,
+      "sha256": "488317b8ac718215819e24abbc5505fe2b6ddb815d749efa4a18322a25eb5643"
+    },
+    "reason": "profile path or JUnit hostname"
+  }
+}

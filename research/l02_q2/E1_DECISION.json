@@ -1,0 +1,169 @@
+{
+  "criteria": {
+    "M": {
+      "delta_vs_distorted_N2": -0.02332627302772508,
+      "delta_vs_regular_N3": 0.00228853180908984,
+      "new": 0.02344926002787786,
+      "relative_change_vs_distorted_N2": -0.49868534902631056,
+      "relative_change_vs_regular_N3": 0.10814995521080029
+    },
+    "Q": {
+      "delta_vs_distorted_N2": -0.06260104203186156,
+      "delta_vs_regular_N3": 0.015450846106328797,
+      "new": 0.04172470587292089,
+      "relative_change_vs_distorted_N2": -0.6000536136965651,
+      "relative_change_vs_regular_N3": 0.5880691395778459
+    },
+    "center": {
+      "delta_vs_distorted_N2": -0.004269529049714173,
+      "delta_vs_regular_N3": 0.0008973119435502186,
+      "new": 0.001444492101927284,
+      "relative_change_vs_distorted_N2": -0.747202178012182,
+      "relative_change_vs_regular_N3": 1.63988392088566
+    },
+    "w": {
+      "delta_vs_distorted_N2": -0.006562259464667862,
+      "delta_vs_regular_N3": 0.0003088374902020677,
+      "new": 0.0022198638719943807,
+      "relative_change_vs_distorted_N2": -0.7472292534622876,
+      "relative_change_vs_regular_N3": 0.16160817723113552
+    },
+    "work": {
+      "delta_vs_distorted_N2": -0.006371095889509168,
+      "delta_vs_regular_N3": 0.00028931739896927936,
+      "new": 0.0021522332353563147,
+      "relative_change_vs_distorted_N2": -0.7474891320250077,
+      "relative_change_vs_regular_N3": 0.15530352650304668
+    }
+  },
+  "distributed_native": "NOT_VERIFIED_NATIVE_POST",
+  "mech_pass": true,
+  "native_match_pass": true,
+  "native_samples": {
+    "M": {
+      "independent_to_oracle_abs": 0.000133156931814913,
+      "independent_to_oracle_rel": 0.007212721368728668,
+      "native_to_independent_abs": 2.2204382099042844e-17,
+      "native_to_independent_inf": 6.591949208711867e-17,
+      "native_to_independent_rel": 1.2043003759424574e-15,
+      "native_to_oracle_abs": 0.00013315693181491207,
+      "native_to_oracle_rel": 0.007212721368728619,
+      "oracle_norm": 0.018461399658695473
+    },
+    "N": {
+      "independent_to_oracle_abs": 0.0,
+      "independent_to_oracle_rel": null,
+      "native_to_independent_abs": 0.0,
+      "native_to_independent_inf": 0.0,
+      "native_to_independent_rel": null,
+      "native_to_oracle_abs": 0.0,
+      "native_to_oracle_rel": null,
+      "oracle_norm": 0.0
+    },
+    "Q": {
+      "independent_to_oracle_abs": 0.0008915886352396409,
+      "independent_to_oracle_rel": 0.010026083637936344,
+      "native_to_independent_abs": 2.9707709232659324e-14,
+      "native_to_independent_inf": 1.3310880175865236e-13,
+      "native_to_independent_rel": 3.3430491451741547e-13,
+      "native_to_oracle_abs": 0.0008915886352404875,
+      "native_to_oracle_rel": 0.010026083637945866,
+      "oracle_norm": 0.08892690979218236
+    },
+    "VTU": "NOT_VERIFIED_NATIVE_POST",
+    "count": 1280,
+    "distributed_Q12": "NOT_VERIFIED_NATIVE_POST",
+    "export": {
+      "M": "AVAILABLE_AT_NATIVE_POINTS",
+      "N": "AVAILABLE_AT_NATIVE_POINTS",
+      "Q": "AVAILABLE_AT_NATIVE_POINTS",
+      "VTU": "NOT_VERIFIED_NATIVE_POST",
+      "distributed_Q12": "NOT_VERIFIED_NATIVE_POST",
+      "element_results_identical": true,
+      "eps": "AVAILABLE_AT_NATIVE_POINTS",
+      "export_format": "solveur.api.public.save_result JSON",
+      "export_sha256": "3f7846237a2e885c2622ff23037c06fd4856ebf9007e89f22f081fc0dc3bbfc7",
+      "faces": "AVAILABLE_AT_NATIVE_POINTS",
+      "gamma": "AVAILABLE_AT_NATIVE_POINTS",
+      "kappa": "AVAILABLE_AT_NATIVE_POINTS",
+      "locations": [
+        "center"
+      ],
+      "native_count": 1280,
+      "nodal_results_identical": true,
+      "nodal_smoothing": "AVAILABLE_AS_COMPONENT_AVERAGES"
+    },
+    "faces": {
+      "bottom": {
+        "absolute": 3.246246155397281e-13,
+        "relative": 1.1737789558561134e-15,
+        "to_oracle": 0.007212721368728661,
+        "vm_inf": 8.526512829121202e-13,
+        "z": -0.01
+      },
+      "top": {
+        "absolute": 3.246246155397281e-13,
+        "relative": 1.1737789558561134e-15,
+        "to_oracle": 0.007212721368728661,
+        "vm_inf": 8.526512829121202e-13,
+        "z": 0.01
+      }
+    },
+    "nodal_smoothing": {
+      "eps": {
+        "raw_component_average_gap": 0.0,
+        "xy_average_gap": 0.0,
+        "xy_average_relative": null
+      },
+      "gamma": {
+        "raw_component_average_gap": 5.169878828456423e-26,
+        "xy_average_gap": 2.7761821114084857e-11,
+        "xy_average_relative": 0.08062780034416513
+      },
+      "kappa": {
+        "raw_component_average_gap": 2.117582368135751e-22,
+        "xy_average_gap": 8.230203201115368e-08,
+        "xy_average_relative": 0.10972053853285692
+      }
+    },
+    "point": "center",
+    "position_max_abs": 1.1102230246251565e-16
+  },
+  "nodal": {
+    "B1_native": "component averages in parent axes",
+    "B2a": "fixed-state replay, not native B1 output",
+    "B2a_source_sha256": "7bcb16c5a1b9228488f9fc8559271e4bd353155cffbff790ba00bea5615de9a4",
+    "defined": 1353,
+    "incompatible": 0,
+    "independent_XY_rotation_abs_gap": 1.0339757656912846e-25,
+    "legacy_component_gap": 0.0
+  },
+  "precision": {
+    "M": {
+      "limit": 0.05,
+      "passed": true,
+      "value": 0.02344926002787786
+    },
+    "Q": {
+      "limit": 0.1,
+      "passed": true,
+      "value": 0.04172470587292089
+    },
+    "center": {
+      "limit": 0.01,
+      "passed": true,
+      "value": 0.001444492101927284
+    },
+    "w": {
+      "limit": 0.01,
+      "passed": true,
+      "value": 0.0022198638719943807
+    },
+    "work": {
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.0021522332353563147
+    }
+  },
+  "verdict": "PASS"
+}

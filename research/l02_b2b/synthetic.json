@@ -1,0 +1,36 @@
+{
+  "cases": 10,
+  "public_calls": 0,
+  "timeout_probe": {
+    "active_process_limit": 256,
+    "active_processes_after": 0,
+    "archive_soft_limit_bytes": 2147483648,
+    "captured_bytes": {
+      "stderr": 0,
+      "stdout": 27,
+      "total": 27
+    },
+    "command_sha256": "a5fd12e7fb24ae1efa31195d5b05a460387cb4f45a7dc0f3bcf38f7447548cfd",
+    "cpu_kernel_seconds": 0.0625,
+    "cpu_user_seconds": 0.015625,
+    "elapsed_seconds": 2.0058391999991727,
+    "exit_code": 124,
+    "files": {
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "bb6c4bf7ccec385ff604c50cec311c5acddb002df0cf3a7d9ad38d3f6e1cb91c"
+    },
+    "finished_utc": "2026-12-15T08:53:06.332112+00:00",
+    "job_commit_limit_bytes": 4294967296,
+    "name": "timeout-probe",
+    "peak_job_commit_bytes": 23056384,
+    "peak_sampled_archive_bytes": 0,
+    "peak_sampled_process_count": 5,
+    "peak_sampled_rss_bytes": 42926080,
+    "peak_sampled_temporary_bytes": 0,
+    "rss_soft_limit_bytes": 4294967296,
+    "science_clock_s": 76.26818060874939,
+    "stop_reason": "WALL_TIMEOUT_EXCEEDED",
+    "temporary_soft_limit_bytes": 2147483648
+  },
+  "utc": "2026-12-15T08:53:06.345276+00:00"
+}

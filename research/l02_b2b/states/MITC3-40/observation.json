@@ -1,0 +1,56 @@
+{
+  "audits": 1,
+  "matrices": {
+    "K": {
+      "dtype": "float64",
+      "format": "csr",
+      "nnz": 368778,
+      "shape": [
+        10086,
+        10086
+      ]
+    },
+    "reduced": {
+      "dtype": "float64",
+      "format": "csr",
+      "nnz": 360501,
+      "shape": [
+        9921,
+        9921
+      ]
+    },
+    "transform": {
+      "dtype": "float64",
+      "format": "csr",
+      "nnz": 9921,
+      "shape": [
+        10086,
+        9921
+      ]
+    }
+  },
+  "post": [
+    {
+      "after": "ee9ff30604174632b3ecf50fd60d315dc9e53f688440404a471917bc3210436e",
+      "before": "ee9ff30604174632b3ecf50fd60d315dc9e53f688440404a471917bc3210436e",
+      "elements": 3200,
+      "nodes": 1681
+    }
+  ],
+  "reductions": 1,
+  "vectors": [
+    "f",
+    "fixed",
+    "free",
+    "offset",
+    "rhs",
+    "xyz",
+    "conn",
+    "dofs",
+    "u",
+    "reactions",
+    "native_internal",
+    "native_residual",
+    "audit_f"
+  ]
+}

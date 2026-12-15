@@ -1,0 +1,142 @@
+{
+  "MITC3-20": {
+    "defined": 42,
+    "displacements_verified": true,
+    "distance": [
+      0.0778954596995224,
+      0.0778954596996823
+    ],
+    "exact_denominator": "25711008708143844408671393477458601640355247900524685364822016",
+    "exact_residual_numerator": "665534262413948672613575670536362024033957675614076928",
+    "force": 1.217389933075005e-12,
+    "free_peak": 523.4924505581291,
+    "integrated_area_m2": 1744.9748351250485,
+    "load_error": 1.0858498303546109e-16,
+    "moment": 4.863289878775265e-13,
+    "non_coplanar": 399,
+    "observations": [
+      210,
+      230
+    ],
+    "point_pass": [
+      false,
+      false
+    ],
+    "reaction_error": 2.7490457212989384e-13,
+    "reaction_error_N": 1.4391046812824516e-10,
+    "residual": 4.94471061441095e-11,
+    "residual_N": 2.5885186768387804e-08,
+    "status_vector_matches": true,
+    "uz_mm": [
+      -278.4740132615502,
+      -278.47401326150197
+    ],
+    "work": 4.5068218636017644e-12,
+    "work_J": 8846.087033730295
+  },
+  "MITC3-40": {
+    "defined": 82,
+    "displacements_verified": true,
+    "distance": [
+      0.014203887522539777,
+      0.014203887513086596
+    ],
+    "exact_denominator": "12855504354071922204335696738729300820177623950262342682411008",
+    "exact_residual_numerator": "2159916613224404213306491935498416405647941081812172800",
+    "force": 2.817549281029788e-12,
+    "free_peak": 130.8930483590513,
+    "integrated_area_m2": 1745.2406437283512,
+    "load_error": 2.1713689003320257e-16,
+    "moment": 2.247534925608914e-12,
+    "non_coplanar": 1599,
+    "observations": [
+      820,
+      860
+    ],
+    "point_pass": [
+      false,
+      false
+    ],
+    "reaction_error": 1.0857912276449026e-12,
+    "reaction_error_N": 1.4212252358171953e-10,
+    "residual": 1.2836046539052219e-09,
+    "residual_N": 1.6801492603751952e-07,
+    "status_vector_matches": true,
+    "uz_mm": [
+      -297.7101418904425,
+      -297.7101418932976
+    ],
+    "work": 1.6467811728247164e-12,
+    "work_J": 9504.814314546611
+  },
+  "MITC4-20": {
+    "defined": 42,
+    "displacements_verified": true,
+    "distance": [
+      0.014445474507032726,
+      0.014445474516832185
+    ],
+    "exact_denominator": "713623846352979940529142984724747568191373312",
+    "exact_residual_numerator": "35583540451053544945537908326837256192",
+    "force": 9.47495372404132e-13,
+    "free_peak": 392.61933793813483,
+    "integrated_area_m2": 1744.9748351250485,
+    "load_error": 1.5925797511867623e-15,
+    "moment": 5.290943167447394e-13,
+    "non_coplanar": 399,
+    "observations": [
+      210,
+      230
+    ],
+    "point_pass": [
+      false,
+      false
+    ],
+    "reaction_error": 3.966098201787283e-13,
+    "reaction_error_N": 1.5571668500445424e-10,
+    "residual": 1.2700128539557138e-10,
+    "residual_N": 4.986316058930134e-08,
+    "status_vector_matches": true,
+    "uz_mm": [
+      -297.637177789386,
+      -297.6371777864263
+    ],
+    "work": 4.904183938868487e-13,
+    "work_J": 9507.0556120616
+  },
+  "MITC4-40": {
+    "defined": 82,
+    "displacements_verified": true,
+    "distance": [
+      0.0018831056443459602,
+      0.001883105642958457
+    ],
+    "exact_denominator": "713623846352979940529142984724747568191373312",
+    "exact_residual_numerator": "209881678345035611420514087166470520832",
+    "force": 1.0340359151864233e-11,
+    "free_peak": 98.1697863223722,
+    "integrated_area_m2": 1745.2406437283512,
+    "load_error": 3.908464020597647e-15,
+    "moment": 3.4241608798712726e-12,
+    "non_coplanar": 1599,
+    "observations": [
+      820,
+      860
+    ],
+    "point_pass": [
+      true,
+      true
+    ],
+    "reaction_error": 2.0829686052644645e-12,
+    "reaction_error_N": 2.0448458266037137e-10,
+    "residual": 2.995900109113192e-09,
+    "residual_N": 2.9410687355481364e-07,
+    "status_vector_matches": true,
+    "uz_mm": [
+      -302.6087355667054,
+      -302.6087355662863
+    ],
+    "work": 1.115334352720653e-11,
+    "work_J": 9680.496753147056
+  }
+}
