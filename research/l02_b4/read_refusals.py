@@ -212,6 +212,7 @@ def validate_tables(src, dest):
         # The frozen verifier checks the numerical threshold only. Its temporary
         # input uses the distance classification, never an API acceptance claim.
         row["accuracy"] = row["distance_only"]
+        text["accuracy"] = text["distance_only"]
         assert row["api"] != "REFUSED" or api["exception"] == "QualificationGateError"
         m = load(dest / k / "metrics.json")
         assert m["public_disposition"] == row["api"]
