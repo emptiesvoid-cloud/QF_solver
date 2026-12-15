@@ -69,6 +69,7 @@
     "repo/research/l02_b4e/precise.py": "382a27af8120ee622ddb88f28b4a11599628f6cf8948779ae161cd1f1e181185",
     "repo/research/l02_b4e/requirements-windows.txt": "82d52b0a8800830868fca3fd19ec8f7a561ff4f0bb13b419fd004602d8cc5d64",
     "repo/research/l02_b4e/seal.py": "d2abe22155b7242f34f4f572551694380e41a8d66bb37ef92f53aa78c7333fa6",
+    "repo/research/l02_b4e/summarize.py": "48cfbe21ca9f4e6462d4c58e01984adc55fa89d7ee0cb1eace5987537b619222",
     "repo/research/l02_b4e/supervise.py": "b09575219ac6de4d17d760df0dca872bf8fcd50cc5c46cbe5cd449fa087d8bf4"
   }
 }
