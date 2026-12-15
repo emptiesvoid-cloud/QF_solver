@@ -220,7 +220,8 @@ def traces(out, elements, X, R, xy, T, d, U, D):
     return stats
 
 
-def patches(out, X, K, U, G, w):
+def patches(out, X, K, U, G, w, D):
+    totals = {(case, a): 0.5 * evaluate_energy(u[idx], K[a], u[idx]).sum() for (case, a), u in U.items()}
     rows = []
     section = []
     stats = {}
@@ -296,9 +297,25 @@ def patches(out, X, K, U, G, w):
             Er = 0.5 * evaluate_energy(r, loc, r).sum(2)
             Ed = 0.5 * evaluate_energy(z, loc, z).sum(2)
             Ec = evaluate_energy(r, loc, z).sum(2)
-            gap = peak(E - Er - Ed - Ec)
             baseline = max(E.sum(1))
-            assert gap <= 1e-8 * baseline
+            direct_gap = peak(E - Er - Ed - Ec)
+            raw = np.stack([E, Er, Ed, Ec])
+            # Avoid cancellation in weak fields by evaluating the same four bilinear forms at Gauss points.
+            # Keep every original quadratic contraction, including any local tolerance exceedance.
+            for o in range(2):
+                full, rig, dev = [(G[o, es] @ vect[:, None, :, None])[..., 0] for vect in (x, r, z)]
+                for j, sl in enumerate(fields):
+
+                    def bilinear(left, right):
+                        return np.sum(w[es] * np.sum((left[:, :, sl] @ D[j]) * right[:, :, sl], axis=2))
+
+                    E[o, j] = 0.5 * bilinear(full, full)
+                    Er[o, j] = 0.5 * bilinear(rig, rig)
+                    Ed[o, j] = 0.5 * bilinear(dev, dev)
+                    Ec[o, j] = bilinear(rig, dev)
+            gap = peak(E - Er - Ed - Ec)
+            assert gap <= 1e-8 * baseline, (case, a, kind, key, gap, baseline)
+            assert peak(raw - np.stack([E, Er, Ed, Ec])) <= 1e-8 * abs(totals[case, a]), (case, a, kind, key)
             for o in range(2):
                 fld = (G[o, es] @ z[:, None, :, None])[..., 0]
                 row = dict(
@@ -313,6 +330,19 @@ def patches(out, X, K, U, G, w):
                     remainder_norm_m=np.linalg.norm((v - M @ y) * dd),
                     **dict(zip("tx ty tz rx ry rz".split(), np.r_[y[:3], y[3:] / h])),
                     gap_J=gap,
+                    local_scale_J=baseline,
+                    gap_local_ratio=gap / baseline,
+                    matrix_gap_J=direct_gap,
+                    matrix_gap_local_ratio=direct_gap / baseline,
+                    direct_local_exceeded=bool(direct_gap > 1e-8 * baseline),
+                    gap_global_ratio=gap / totals[case, a],
+                    matrix_gap_global_ratio=direct_gap / totals[case, a],
+                    direct_integral_difference_J=peak(raw[:, o] - np.stack([E, Er, Ed, Ec])[:, o]),
+                    **{
+                        f"matrix_{tag}_{name}_J": raw[t, o, k]
+                        for t, tag in enumerate(("all", "rig", "dev", "cross"))
+                        for k, name in enumerate(names)
+                    },
                 )
                 for j, k in enumerate(names):
                     row.update(

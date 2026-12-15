@@ -67,9 +67,9 @@
     "repo/research/l02_b4c/requirements-windows.txt": "dd568093961727aeb0e014a8afe8930b8bdd26bf35885ecc90e2d6c9098b1f26",
     "repo/research/l02_b4c/seal.py": "c52b3c46f8cde8284aee5301124e634a37b5770d1156fe7d3805281e085810f3",
     "repo/research/l02_b4c/spectral.py": "db00bdcb06e9ae6e4f78aa3901d68521b3f4b3286548e252a176f85cf343a85b",
-    "repo/research/l02_b4c/study.py": "e2ac6e4f319b0d0765531db891075e48214523aa84c9baf7dbccaed6bb7aa82e",
+    "repo/research/l02_b4c/study.py": "c7b3c893e9a1a2b5768abb7a241b79023f8874b5b2f67af459e74c31ca21baf8",
     "repo/research/l02_b4c/supervise.py": "1eed243589bfcc94160fbc54ac580cead466b8a62d89af2db8a5a121cb3b00a4",
-    "repo/research/l02_b4c/traces.py": "a98db5dc65495fc9bb12ba66df18726797c2ea6632ed9ad71416963c2f028dc3"
+    "repo/research/l02_b4c/traces.py": "6568e059c692e0e93a3cde4b4b51ed78f9ec372ed5cc3295279cf1ad56c29c40"
   },
   "first_seal_sha256": "186e52f6f920a92323fa5fd274ebdff5a1a15f76c812d9afe115cc30f95f1d2e",
   "protocol_commit": "92a4ef92d3bddfe2f48eb0bc7ae6f9b90f4cc73f"
