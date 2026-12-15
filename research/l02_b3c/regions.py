@@ -60,7 +60,7 @@ def pattern(left, right, bottom, top, n, sign, shift):
         pieces = []
         if cutx:
             pieces.extend(rectangle(low, high, low if cuty else 0, 1))
-        if cuty:
+        if cuty and (not cutx or high < 1):
             pieces.extend(rectangle(high if cutx else 0, 1, low, high))
         sequence.append(pieces)
     return sequence
