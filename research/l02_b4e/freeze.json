@@ -63,7 +63,10 @@
     "repo/research/l02_b4e/REFERENCE_GEOMETRY.md": "fe07eb6fd72db34b0ed55e29a5d3b74db237517cf9a5d886fecbb907b4775dd9",
     "repo/research/l02_b4e/execution.json": "2216fdd0548b6dad81c1e9605a9fd3ea03d10f275fdc201c6e678468825a991d",
     "repo/research/l02_b4e/gate.py": "9961dcee011891d4c9bce5e1eb470b76e2825f8b95beeed786366201df66b135",
+    "repo/research/l02_b4e/independent.py": "4ca60ba4ee32ede5c01e9e9a84cfc03d559cc64f4dd4675432ae706f41636e61",
     "repo/research/l02_b4e/inputs.py": "594479b6d782ce627de6c555bef509f56a62f0da6df0fda2351836dc0b4969b4",
+    "repo/research/l02_b4e/measure.py": "a15fe2da82a1d639fc52f739098fb0de67159170e859514585f91cec44ffceab",
+    "repo/research/l02_b4e/precise.py": "1bdd76fa21e28a977de7fc7d4b7ca67f957a246e3b55730154e9dbe43e20ef5e",
     "repo/research/l02_b4e/requirements-windows.txt": "82d52b0a8800830868fca3fd19ec8f7a561ff4f0bb13b419fd004602d8cc5d64",
     "repo/research/l02_b4e/seal.py": "d2abe22155b7242f34f4f572551694380e41a8d66bb37ef92f53aa78c7333fa6",
     "repo/research/l02_b4e/supervise.py": "b09575219ac6de4d17d760df0dca872bf8fcd50cc5c46cbe5cd449fa087d8bf4"
