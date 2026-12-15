@@ -1,0 +1,13 @@
+{
+  "digits": 50,
+  "elements": [
+    0,
+    54,
+    188,
+    191
+  ],
+  "cancellation_ratio": 1086.8365160560475,
+  "results": 144,
+  "max_scaled": 3.3270077187977346e-12,
+  "passed": true
+}
