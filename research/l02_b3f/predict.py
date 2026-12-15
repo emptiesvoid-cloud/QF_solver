@@ -6,7 +6,29 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from fcore import C, IN, OUT, CASES, S, AL, BE, B, G, W, QR, entry, load, save, sha, read, inf, factors, csvout, vectors
+from fcore import (
+    H,
+    C,
+    IN,
+    OUT,
+    CASES,
+    S,
+    AL,
+    BE,
+    B,
+    G,
+    W,
+    QR,
+    entry,
+    load,
+    save,
+    sha,
+    read,
+    inf,
+    factors,
+    csvout,
+    vectors,
+)
 from basis import guard
 
 
@@ -132,8 +154,14 @@ def main():
     entry()
     guard()
     frozen = load(C / "PREDICTION_MANIFEST.json")
+    correction = load(C / "ERRATUM.json")
+    assert set(correction["new"]) == {"basis.py", "predict.py"}
     for f, h in frozen["sources"].items():
-        assert sha(C / f) == h, f
+        if f in correction["new"]:
+            assert h == correction["original"][f] == sha(H / "incidents" / f)
+            assert sha(C / f) == correction["new"][f]
+        else:
+            assert sha(C / f) == h, f
     import csv
 
     with (OUT / "ORIENTATION_TERMS.csv").open() as fp:

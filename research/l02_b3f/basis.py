@@ -49,9 +49,9 @@ def coefficients(cell):
             if b:
                 mat[k, 2, a, b - 1] = -b * TH
             if f in ("Gx", "Gxy"):
-                mat[k, 1, 0, 0] = TH
+                mat[k, 1, 0, 0] += TH
             if f in ("Gy", "Gxy"):
-                mat[k, 2, 0, 0] = TH if f == "Gy" else -TH / 2
+                mat[k, 2, 0, 0] += TH if f == "Gy" else -TH / 2
     for d in range(4):
         k = NC + d
         for a in range(d + 2):
