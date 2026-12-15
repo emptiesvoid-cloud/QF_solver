@@ -1,0 +1,274 @@
+{
+  "verdict": "PASS_ARCHIVED_MODAL_TRANSFER",
+  "public_calls_l03_b1": 0,
+  "baseline": "cd30baa31fab2b03cc5b22014ca873d4825efb22",
+  "archived_public_status": "PASS",
+  "archived_run_verdict": "WARNING",
+  "archived_modal_residual_validation": "PASS_CERTIFIED",
+  "matrix": {
+    "K_local": {
+      "relative_spectral": 7.226871079741364e-17,
+      "symmetry_relative": 0.0,
+      "eigenvalues": [
+        -1.1259537548815202e-05,
+        -7.121095009566407e-06,
+        -1.915626099904475e-06,
+        9.617094846198874e-08,
+        5.834880620786318e-06,
+        5.159316438502067e-05,
+        26923076923.076916,
+        26923076923.076916,
+        44629597944.258766,
+        67307692307.69231,
+        67307692307.69232,
+        211139632824.9721
+      ],
+      "zero_cutoff": 21.113963282497213
+    },
+    "M_local": {
+      "relative_spectral": 0.0,
+      "symmetry_relative": 0.0,
+      "eigenvalues": [
+        64.99999999999991,
+        64.99999999999993,
+        64.99999999999999,
+        65.0,
+        65.00000000000001,
+        65.00000000000001,
+        65.00000000000003,
+        65.00000000000004,
+        65.00000000000006,
+        324.9999999999999,
+        325.0,
+        325.0000000000001
+      ],
+      "zero_cutoff": 3.250000000000001e-08
+    },
+    "K_global": {
+      "relative_spectral": 7.226871079741364e-17,
+      "symmetry_relative": 0.0,
+      "eigenvalues": [
+        -1.1259537548815202e-05,
+        -7.121095009566407e-06,
+        -1.915626099904475e-06,
+        9.617094846198874e-08,
+        5.834880620786318e-06,
+        5.159316438502067e-05,
+        26923076923.076916,
+        26923076923.076916,
+        44629597944.258766,
+        67307692307.69231,
+        67307692307.69232,
+        211139632824.9721
+      ],
+      "zero_cutoff": 21.113963282497213
+    },
+    "M_global": {
+      "relative_spectral": 0.0,
+      "symmetry_relative": 0.0,
+      "eigenvalues": [
+        64.99999999999991,
+        64.99999999999993,
+        64.99999999999999,
+        65.0,
+        65.00000000000001,
+        65.00000000000001,
+        65.00000000000003,
+        65.00000000000004,
+        65.00000000000006,
+        324.9999999999999,
+        325.0,
+        325.0000000000001
+      ],
+      "zero_cutoff": 3.250000000000001e-08
+    },
+    "K_ff": {
+      "relative_spectral": 0.0,
+      "symmetry_relative": 0.0,
+      "eigenvalues": [
+        13461538461.538462,
+        13461538461.538462,
+        47115384615.38461
+      ],
+      "zero_cutoff": 4.711538461538462
+    },
+    "M_ff": {
+      "relative_spectral": 0.0,
+      "symmetry_relative": 0.0,
+      "eigenvalues": [
+        130.0,
+        130.0,
+        130.0
+      ],
+      "zero_cutoff": 1.3e-08
+    }
+  },
+  "physical_mass_kg_by_translation": [
+    1300.0,
+    1300.0,
+    1300.0
+  ],
+  "analytical_det_J_m3": 1.0,
+  "archived_implied_det_J_m3": 1.0,
+  "archived_volume_m3": 0.16666666666666666,
+  "rigid_basis_rank": 6,
+  "rigid_residual_relative": 1.747844108533073e-17,
+  "fixed_mode_component_max": 0.0,
+  "transverse_split_Hz": 0.0,
+  "transverse_split_s_2": 0.0,
+  "longitudinal_gap_Hz": 1410.3552972679822,
+  "longitudinal_gap_s_2": 258875739.6449704,
+  "max_frequency_relative_80": 4.6815721565885004e-17,
+  "max_eigenvalue_relative_80": 1.6178403581891742e-16,
+  "native_max_eta": 1.0096877320350098e-16,
+  "native_max_residual_reproduced": 2.0193754640700194e-16,
+  "gram": {
+    "native": {
+      "G_M": [
+        [
+          1.0000000000000002,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0000000000000002
+        ]
+      ],
+      "G_K": [
+        [
+          103550295.8579882,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          103550295.8579882,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          362426035.5029586
+        ]
+      ],
+      "G_M_error": 2.220446049250313e-16,
+      "G_K_relative": 8.223008136360013e-17
+    },
+    "mass_normalized": {
+      "G_M": [
+        [
+          1.0000000000000002,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0000000000000002
+        ]
+      ],
+      "G_K": [
+        [
+          103550295.8579882,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          103550295.8579882,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          362426035.5029586
+        ]
+      ],
+      "G_M_error": 2.220446049250313e-16,
+      "G_K_relative": 8.223008136360013e-17
+    }
+  },
+  "native_mass_off_diagonal_relative": 0.0,
+  "native_stiffness_diagonal_relative": 5.39108692432493e-17,
+  "mass_participation": {
+    "by_direction": {
+      "UX": [
+        0.0,
+        0.0,
+        130.0
+      ],
+      "UY": [
+        130.0,
+        0.0,
+        0.0
+      ],
+      "UZ": [
+        0.0,
+        130.0,
+        0.0
+      ]
+    },
+    "total_direction_mass": {
+      "UX": 130.0,
+      "UY": 130.0,
+      "UZ": 130.0
+    }
+  },
+  "doublet": {
+    "singular_values": [
+      1.0,
+      1.0
+    ],
+    "principal_angles_rad": [
+      0.0,
+      0.0
+    ],
+    "projector_spectral": 0.0,
+    "projector_frobenius": 0.0,
+    "projection_spectral": 0.0,
+    "reverse_projection_spectral": 0.0
+  },
+  "longitudinal": {
+    "singular_values": [
+      1.0
+    ],
+    "principal_angles_rad": [
+      0.0
+    ],
+    "projector_spectral": 0.0,
+    "projector_frobenius": 0.0,
+    "projection_spectral": 0.0,
+    "reverse_projection_spectral": 0.0
+  },
+  "longitudinal_mac_M": 1.0,
+  "exact_doublet_projector_difference": [
+    [
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "max_transform_delta": 1.910276818842121e-17
+}
