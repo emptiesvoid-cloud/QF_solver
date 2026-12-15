@@ -1,0 +1,118 @@
+{
+  "git": {
+    "target": "5899bb07e6aaca1cc465dd7605652f4b718ad7e0",
+    "b5": "bee544960da6120c5d5ff09725b0224d2820f641",
+    "b5a": "54d844d3654759026ace03508d5db586992af06e",
+    "b5b": "159908493bbc03ebc40afe1fb7a2c1caeddc839a",
+    "build": "0bf5612c2a99108897b9654d5383bd568d784457"
+  },
+  "B5b_owner": {
+    "sha256": "e953cd8921105fb550c4311d0c6df02cd5e974cd3cadc8dbbe70804046634b48",
+    "verified": 303
+  },
+  "archive": {
+    "b5": {
+      "git_blobs": 56,
+      "manifest": "8c830e287a7608d17af9045131e51fc1faaa6b80d22f5e9268ac8a081b742db3",
+      "verified_files": 55,
+      "verified_zip_entries": 104,
+      "sha256": "7393733714c97be0c6ee9a5cccc3e041643b42e3218895bf3dbddc8445317dc6",
+      "report": "61ec1c77a95ba6f86cfb552668bcfd1c4e8659c44363ef6f84059f3dba794f48"
+    },
+    "b5a": {
+      "git_blobs": 64,
+      "manifest": "3aa40147bf9c95ad67e2e954386bf7dc5a4e04211540d65de64ff8e357c64e03",
+      "verified_files": 63,
+      "verified_zip_entries": 127,
+      "sha256": "c4511de906480e5e6e42078928725307cbe041d8dff379d2000dba359682c1c7",
+      "report": "df3f8e5681cd5c9fa8ea6f2d2ebdbb4ca7db81b88d92088ec6f7526613081e42"
+    },
+    "b5b": {
+      "git_blobs": 57,
+      "manifest": "24b3a4c2106028049f2ff0bbed6f1a6ff7f3dc4703cf8b4711b9e1154ab90bac",
+      "verified_files": 56,
+      "verified_zip_entries": 80,
+      "sha256": "14044479dd55eb2e14c26518f2ee58f0353a88ad5259924b89d8b8726bca4792",
+      "report": "397f65bd05b2861db0078884f5527e2e3eb98130c1965f1d8c641702ba9c678e"
+    }
+  },
+  "B5_model_sha256": "f4960651c6c8b58b066eeaa8c9bdc8d6d12cbf58e02d004382548d89171c48be",
+  "B5a_raw_FAIL": {
+    "case": "B5-N2",
+    "block": "membrane",
+    "B5_native_J": "0.0029905748234815227",
+    "native_J": "0.0029905748234815227",
+    "native_rel": "0.0",
+    "B5_Simpson_J": "0.00299057463078776",
+    "Gauss_J": "0.0029905746307876914",
+    "strain_rel": "2.2912512062283603e-14",
+    "mixed_rel": "6.443369139561861e-08",
+    "mixed_test": "FAIL",
+    "sym": "3.256125287370857e-17",
+    "min_eig_over_max": "-4.533712563465231e-16"
+  },
+  "wheel": {
+    "name": "qf_solver-0.3.0-py3-none-any.whl",
+    "sha256": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+    "git_blobs": 570
+  },
+  "B5b_PLUS": [
+    {
+      "geometry": "FLAT",
+      "h_deg": "0.0",
+      "signed_turn_deg": "0.0",
+      "ell_m": "0.09556284516718817",
+      "B_m": "0.1016",
+      "sin_h": "0.0",
+      "cos_h": "1.0",
+      "sin2": "0.0",
+      "cos2": "1.0",
+      "sin_over_ell_m_inv": "0.0",
+      "jump": "0.0",
+      "twist_m_inv": "0.0",
+      "p_plus": "0.0",
+      "r_plus": "0.001",
+      "membrane_J": "0.0",
+      "bending_J": "0.0",
+      "shear_J": "0.0",
+      "drilling_J": "3.7407454786986143e-07",
+      "shear_minus": "0.0",
+      "shear_plus": "0.0",
+      "director_plus_G": "0.0"
+    },
+    {
+      "geometry": "FOLD-N1",
+      "h_deg": "-2.34375",
+      "signed_turn_deg": "-4.6875",
+      "ell_m": "0.09556284516718817",
+      "B_m": "0.1016",
+      "sin_h": "-0.04089474716158345",
+      "cos_h": "0.9991634599276488",
+      "sin2": "0.0016723803454098377",
+      "cos2": "0.9983276196545902",
+      "sin_over_ell_m_inv": "-0.42793563847997274",
+      "jump": "-8.17894943231669e-05",
+      "twist_m_inv": "0.0004279356384799727",
+      "p_plus": "4.089474716158345e-05",
+      "r_plus": "0.0009991634599276489",
+      "membrane_J": "0.0",
+      "bending_J": "1.636887155490188e-07",
+      "shear_J": "1.9308485233815665e-06",
+      "drilling_J": "3.7344895294828585e-07",
+      "shear_minus": "4.089474716158345e-05",
+      "shear_plus": "-4.089474716158345e-05",
+      "director_plus_G": "-4.089474716158345e-05"
+    }
+  ],
+  "B5b_derivation": "ac769a59ac73e6fdfc254edc9a0f99c21cad181879e61f2b159a88814d0f8215",
+  "extraction": {
+    "source_element": 20,
+    "source_width_m": 0.1016,
+    "stations": 33,
+    "signed_turn": -0.0818123086872342,
+    "radius_m": 1.1683999999999999,
+    "opening_rad": 0.6544984694978736,
+    "max_radius_error_m": 4.440892098500626e-16,
+    "max_signed_turn_error_rad": 4.3021142204224816e-16
+  }
+}
