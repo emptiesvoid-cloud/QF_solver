@@ -1,0 +1,121 @@
+{
+  "criteria": {
+    "M": {
+      "absolute_unit": "N·m",
+      "delta_vs_distorted_N2": -0.02332627302772508,
+      "delta_vs_regular_N3": 0.00228853180908984,
+      "e1_minus_oracle_absolute": 0.0004329061642604001,
+      "new": 0.02344926002787786,
+      "relative_change_vs_distorted_N2": -0.49868534902631056,
+      "relative_change_vs_regular_N3": 0.10814995521080029
+    },
+    "Q": {
+      "absolute_unit": "N",
+      "delta_vs_distorted_N2": -0.06260104203186156,
+      "delta_vs_regular_N3": 0.015450846106328797,
+      "e1_minus_oracle_absolute": 0.0037104490463362176,
+      "new": 0.04172470587292089,
+      "relative_change_vs_distorted_N2": -0.6000536136965651,
+      "relative_change_vs_regular_N3": 0.5880691395778459
+    },
+    "center": {
+      "absolute_unit": "m",
+      "delta_vs_distorted_N2": -0.004269529049714173,
+      "delta_vs_regular_N3": 0.0008973119435502186,
+      "e1_minus_oracle_absolute": 4.416477388763838e-11,
+      "new": 0.001444492101927284,
+      "relative_change_vs_distorted_N2": -0.747202178012182,
+      "relative_change_vs_regular_N3": 1.63988392088566
+    },
+    "w": {
+      "absolute_unit": "m²",
+      "delta_vs_distorted_N2": -0.006562259464667862,
+      "delta_vs_regular_N3": 0.0003088374902020677,
+      "e1_minus_oracle_absolute": 3.0353039055238113e-11,
+      "new": 0.0022198638719943807,
+      "relative_change_vs_distorted_N2": -0.7472292534622876,
+      "relative_change_vs_regular_N3": 0.16160817723113552
+    },
+    "work": {
+      "absolute_unit": "J",
+      "delta_vs_distorted_N2": -0.006371095889509168,
+      "delta_vs_regular_N3": 0.00028931739896927936,
+      "e1_minus_oracle_absolute": 1.3160735744577582e-11,
+      "new": 0.0021522332353563147,
+      "relative_change_vs_distorted_N2": -0.7474891320250077,
+      "relative_change_vs_regular_N3": 0.15530352650304668
+    }
+  },
+  "geometry": {
+    "MITC4-T20-D": {
+      "angle_range_deg": [
+        69.22774531795413,
+        115.34617594194675
+      ],
+      "area": 0.8,
+      "area_max": 0.002750000000000006,
+      "area_min": 0.0022499999999999985,
+      "boundary_edges": 72,
+      "coverage_degree": 1,
+      "elements": 320,
+      "internal_condensed": 0,
+      "jacobian_max": 0.000812500000000001,
+      "jacobian_min": 0.00043749999999999925,
+      "length_max": 0.060827625302982254,
+      "length_min": 0.04123105625617653,
+      "macro_count": 320,
+      "max_jacobian_condition": 1.6611739946710053,
+      "min_scaled_turn": 0.9037378388935382,
+      "nodes": 357,
+      "oriented_convex": true,
+      "per_element_points": 13
+    },
+    "MITC4-T20-D-N3": {
+      "angle_range_deg": [
+        69.22774531795412,
+        115.34617594194678
+      ],
+      "area": 0.8000000000000002,
+      "area_max": 0.0006875000000000019,
+      "area_min": 0.0005624999999999988,
+      "boundary_edges": 144,
+      "coverage_degree": 1,
+      "elements": 1280,
+      "internal_condensed": 0,
+      "jacobian_max": 0.0002031250000000002,
+      "jacobian_min": 0.00010937499999999979,
+      "length_max": 0.030413812651491127,
+      "length_min": 0.02061552812808824,
+      "macro_count": 1280,
+      "max_jacobian_condition": 1.6611739946710053,
+      "min_scaled_turn": 0.9037378388935381,
+      "nodes": 1353,
+      "oriented_convex": true,
+      "per_element_points": 13
+    },
+    "MITC4-T20-N3": {
+      "angle_range_deg": [
+        90.0,
+        90.0
+      ],
+      "area": 0.8,
+      "area_max": 0.000625000000000004,
+      "area_min": 0.0006249999999999945,
+      "boundary_edges": 144,
+      "coverage_degree": 1,
+      "elements": 1280,
+      "internal_condensed": 0,
+      "jacobian_max": 0.00015625000000000125,
+      "jacobian_min": 0.00015624999999999846,
+      "length_max": 0.025000000000000022,
+      "length_min": 0.02499999999999991,
+      "macro_count": 1280,
+      "max_jacobian_condition": 1.0000000000000087,
+      "min_scaled_turn": 1.0,
+      "nodes": 1353,
+      "oriented_convex": true,
+      "per_element_points": 13
+    }
+  },
+  "relative_units": "fraction"
+}
