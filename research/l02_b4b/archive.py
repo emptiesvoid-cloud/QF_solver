@@ -49,7 +49,7 @@ def write(archive, members):
 
 
 receipt = json.loads((here / "receipts.json").read_bytes())
-files = [f for f in listed(here) if f.suffix != ".zip" and f.name != "SHA256SUMS.txt"]
+files = [f for f in listed(here) if f.suffix != ".zip" and f not in (here / "SHA256SUMS.txt", here / "delivery.json")]
 files += [
     repo / "tests/unit/test_mitc4_transport.py",
     repo / "scripts/development_autonomous.py",
@@ -62,7 +62,15 @@ files.extend(
 for k in receipt["records"]:
     job = home / "jobs" / k
     files.extend([job / "command.json", job / "receipt.json", *list((job / "logs").glob("*.log"))])
-for name in ("historical", "counter", "elementary-fixture", "package-check"):
+for name in (
+    "historical",
+    "counter",
+    "elementary-fixture",
+    "package-check-resume",
+    "package-preflight-audit",
+    "package-gate",
+    "package-analysis",
+):
     files.extend(listed(home / name))
 files.extend([p for p in (home / "build-data").iterdir() if p.is_file()])
 files.extend(p for p in (home / "package-supplement").glob("*.json"))

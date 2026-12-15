@@ -48,7 +48,7 @@ def replay(bundle, dest):
     for folder in sorted((dest / "states").iterdir()):
         cell = folder.name
         # The independent reader needs only these five unchanged public fields.
-        (folder / "native.json").write_bytes((dest / "package-check" / (cell + ".json")).read_bytes())
+        (folder / "native.json").write_bytes((dest / "package-check-resume" / (cell + ".json")).read_bytes())
         out = dest / ("reader-" + cell)
         run("review", out)
         new, old = read(out / "result.json"), read(dest / ("review-" + cell) / "result.json")
@@ -57,12 +57,17 @@ def replay(bundle, dest):
         decisions[cell] = new["passed"]
     gate = read(here / "gateB.json")
     assert gate["passed"] == all(decisions.get(name, False) for name in gate["required"])
-    assert len(decisions) == gate["public_calls"]
+    assert len(decisions) == 8 and gate["public_calls"] == len(gate["required"]) == 6
+    assert {k for k in decisions if not decisions[k]} == {"FY", "FZ"}
+    for k in ("FY", "FZ"):
+        assert not read(dest / "states" / k / "dense.json")["calls"]
+        decision = read(dest / ("reader-" + k) / "result.json")
+        assert decision["mechanics"] and decision["recovery"] and not decision["precise"]
     print("verified", len(files), "members", decisions, "gate B", gate["passed"], "new calls", 0)
 
 
 if __name__ == "__main__":
     source, output = map(Path, sys.argv[1:3])
     if source.is_dir():
-        source = source / "package-archive/L02-B4b-public.zip"
+        source = source / "package-archive-resume/L02-B4b-public.zip"
     replay(source, output.resolve())

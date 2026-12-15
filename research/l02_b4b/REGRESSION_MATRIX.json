@@ -1,17 +1,110 @@
 {
   "FY": {
     "decision": {
-      "api": "NOT_EXECUTED",
+      "K_abs": 59499.571134903235,
+      "K_binary": false,
+      "K_relative": 1.796669106533316e-05,
+      "api": "RETURNED",
+      "api_s": 1.4336410999967484,
+      "bending_moment_abs": 9.29687228794271,
+      "bending_moment_binary": false,
+      "bending_moment_relative": 1.1398616136737596,
       "cell": "FY",
+      "centers_abs": 0.0,
+      "centers_binary": true,
+      "centers_relative": 0.0,
+      "curvature_abs": 0.0010360320594857194,
+      "curvature_binary": false,
+      "curvature_relative": 1.141529827371169,
+      "defined": 0,
+      "energy_abs": 0.00010084640516340153,
+      "energy_binary": false,
+      "energy_relative": 0.9793210989140733,
+      "f_abs": 0.0,
+      "f_binary": true,
+      "f_relative": 0.0,
       "free": 1440,
       "historical_api": "REFUSED_OR_ERROR",
       "historical_api_s": 0.9682364000036614,
       "historical_peak_bytes": 318300160,
       "historical_policy": "FAIL",
+      "independent_decision": true,
+      "job_s": 5.832994299998973,
+      "local_frame_abs": 0.0,
+      "local_frame_binary": true,
+      "local_frame_relative": 0.0,
+      "max_accuracy_delta": 2.220446049250313e-16,
+      "membrane_force_abs": 2629.911967810004,
+      "membrane_force_binary": false,
+      "membrane_force_relative": 0.4384497992694752,
+      "membrane_strain_abs": 1.6497745012375144e-06,
+      "membrane_strain_binary": false,
+      "membrane_strain_relative": 0.4576113063605265,
       "model": "MITC4-M2-FY",
+      "native_internal_abs": 7.061594599225799,
+      "native_internal_binary": false,
+      "native_internal_relative": 0.2686595439207322,
+      "native_residual_abs": 7.061594599225799,
+      "native_residual_binary": false,
+      "native_residual_relative": 0.2686595439207322,
       "ndof": 1470,
-      "reason": "GATE_B_INCOMPLETE",
-      "verdict": "NOT_EXECUTED"
+      "peak_bytes": 316145664,
+      "policy": "WARNING",
+      "reactions_abs": 7.061594599225799,
+      "reactions_binary": false,
+      "reactions_relative": 0.2686595439207322,
+      "reduced_abs": 59499.571134903235,
+      "reduced_binary": false,
+      "reduced_relative": 1.796669106533316e-05,
+      "shear_force_abs": 502.23039323570197,
+      "shear_force_binary": false,
+      "shear_force_relative": 1.6661612634190568,
+      "shear_strain_abs": 9.048433267668682e-07,
+      "shear_strain_binary": false,
+      "shear_strain_relative": 1.666161263419057,
+      "stress_abs": 934815.3406570108,
+      "stress_binary": false,
+      "stress_relative": 0.7878856600074559,
+      "u_abs": 0.0004261774241531572,
+      "u_binary": false,
+      "u_relative": 1.272131399970711,
+      "undefined": 245,
+      "verdict": "FAIL"
+    },
+    "independent": {
+      "accuracy": {
+        "0": 1.051832533604647
+      },
+      "accuracy_delta": 2.220446049250313e-16,
+      "agrees": true,
+      "api": "RETURNED",
+      "cell": "FY",
+      "comparable": null,
+      "counts": {
+        "non_coplanar": 245
+      },
+      "extra": true,
+      "gaps": {
+        "dual": 9.730263009551408e-17,
+        "frame": 3.3306690738754696e-16,
+        "nodal": 0.0,
+        "point_m": 0.0,
+        "transport": 3.046718633121811e-16,
+        "virtual": 2.778754978356849e-17,
+        "work": 4.663239958699477e-17
+      },
+      "independent_pass": false,
+      "mechanics": true,
+      "partition_gap": 6.366253352732909e-11,
+      "passed": false,
+      "precise": false,
+      "ratios": {
+        "energy": 1.968184079888423e-10,
+        "force": 6.70471491734716e-10,
+        "moment": 1.704617144122483e-10,
+        "residual": 1.3507067119078383e-09
+      },
+      "recovery": true
     },
     "input": {
       "api": "REFUSED_OR_ERROR",
@@ -25,21 +118,611 @@
       "ndof": 1470,
       "nodeid": "research/l02_b4b/native.py::test_state[FY]",
       "source": "79cf26705f13e9c610f82409c1cee1846d7d9b95dfeb5f68393cb649728bb9a4"
+    },
+    "primary": {
+      "accuracy": {
+        "0": 1.0518325336046472
+      },
+      "api": "RETURNED",
+      "api_s": 1.4336410999967484,
+      "applied": [
+        0.0,
+        4.4482216152605,
+        0.0,
+        0.0,
+        0.0,
+        1.3558179483314003
+      ],
+      "arm": 0.3048,
+      "balance": {
+        "energy": 1.968185409726357e-10,
+        "force": 6.704732059538876e-10,
+        "moment": 1.7046178909885076e-10,
+        "reaction": 0.0,
+        "residual": 1.3507067119078383e-09
+      },
+      "cell": "FY",
+      "closure": [
+        -2.5779591794616863e-09,
+        -1.617026512690245e-10,
+        -1.4908951850856056e-09,
+        4.28200877533591e-12,
+        2.0021441015510844e-10,
+        -1.1536926969313299e-10
+      ],
+      "comparable": null,
+      "comparisons": {
+        "K": {
+          "absolute": 59499.571134903235,
+          "binary": false,
+          "passed": false,
+          "relative": 1.796669106533316e-05,
+          "scale": 3311659944.423936
+        },
+        "bending_moment": {
+          "absolute": 9.29687228794271,
+          "binary": false,
+          "passed": false,
+          "relative": 1.1398616136737596,
+          "scale": 8.156141216106935
+        },
+        "centers": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.30162500000000003
+        },
+        "curvature": {
+          "absolute": 0.0010360320594857194,
+          "binary": false,
+          "passed": false,
+          "relative": 1.141529827371169,
+          "scale": 0.0009075821188760345
+        },
+        "energy": {
+          "absolute": 0.00010084640516340153,
+          "binary": false,
+          "passed": false,
+          "relative": 0.9793210989140733,
+          "scale": 0.00010297583221195351
+        },
+        "f": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.112055403815125
+        },
+        "local_frame": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.9998661379095619
+        },
+        "membrane_force": {
+          "absolute": 2629.911967810004,
+          "binary": false,
+          "passed": false,
+          "relative": 0.4384497992694752,
+          "scale": 5998.205432393496
+        },
+        "membrane_strain": {
+          "absolute": 1.6497745012375144e-06,
+          "binary": false,
+          "passed": false,
+          "relative": 0.4576113063605265,
+          "scale": 3.6051873682022814e-06
+        },
+        "native_internal": {
+          "absolute": 7.061594599225799,
+          "binary": false,
+          "passed": false,
+          "relative": 0.2686595439207322,
+          "scale": 26.2845477073739
+        },
+        "native_residual": {
+          "absolute": 7.061594599225799,
+          "binary": false,
+          "passed": false,
+          "relative": 0.2686595439207322,
+          "scale": 26.2845477073739
+        },
+        "reactions": {
+          "absolute": 7.061594599225799,
+          "binary": false,
+          "passed": false,
+          "relative": 0.2686595439207322,
+          "scale": 26.2845477073739
+        },
+        "reduced": {
+          "absolute": 59499.571134903235,
+          "binary": false,
+          "passed": false,
+          "relative": 1.796669106533316e-05,
+          "scale": 3311659944.423936
+        },
+        "shear_force": {
+          "absolute": 502.23039323570197,
+          "binary": false,
+          "passed": false,
+          "relative": 1.6661612634190568,
+          "scale": 301.429642053433
+        },
+        "shear_strain": {
+          "absolute": 9.048433267668682e-07,
+          "binary": false,
+          "passed": false,
+          "relative": 1.666161263419057,
+          "scale": 5.430706778706874e-07
+        },
+        "stress": {
+          "absolute": 934815.3406570108,
+          "binary": false,
+          "passed": false,
+          "relative": 0.7878856600074559,
+          "scale": 1186486.0450032363
+        },
+        "u": {
+          "absolute": 0.0004261774241531572,
+          "binary": false,
+          "passed": false,
+          "relative": 1.272131399970711,
+          "scale": 0.0003350105375615832
+        }
+      },
+      "condition": {
+        "diagonal_spread": 441632489.8837043,
+        "dofs": 1440,
+        "loaded_lower_bound": 5593938.691059569,
+        "positive_diagonal": true
+      },
+      "drill_share": 0.5127214067202741,
+      "elemental_assembly_passes": 1,
+      "energies_J": {
+        "bending": 7.394426025510079e-05,
+        "drilling": 0.00010450402426065433,
+        "membrane": 2.48644670479977e-05,
+        "shear": 5.094857973423532e-07
+      },
+      "force_scale": 4.4482216152605,
+      "historical_api": "REFUSED_OR_ERROR",
+      "historical_api_s": 0.9682364000036614,
+      "historical_observations": [
+        46.30604643469094
+      ],
+      "historical_policy": {
+        "assessment": "FAIL",
+        "backend": "scipy",
+        "errors": [
+          "1 audit check(s) failed."
+        ],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "FAIL"
+      },
+      "load_check": {
+        "force": 0.0,
+        "moment": 0.0,
+        "nodal": 1.996704518167563e-16
+      },
+      "local": {
+        "center": 1.164456201028474e-21,
+        "component": 2.2353195273822926e-17,
+        "coords": 0.0,
+        "coupling": 0.008178939247335716,
+        "dual": 9.503973742637704e-17,
+        "shifts": 5.71171967137537e-05,
+        "transport": 0.008178446212830101,
+        "work": 4.2631608164469166e-17
+      },
+      "mechanics": true,
+      "nodal_diff": {},
+      "observations": [
+        91.65914647511745
+      ],
+      "oracle": true,
+      "partition_gap": 6.99622417898282e-11,
+      "passed": false,
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "precise": false,
+      "quadratic_J": 0.0004076444747507101,
+      "recovered": true,
+      "same_u_axes_only_J": {
+        "bending": 7.394426025510079e-05,
+        "drilling": 0.000104520332968168,
+        "membrane": 0.0002734909362661762,
+        "shear": 5.094857973423532e-07
+      },
+      "solver": {
+        "assembly_seconds": 0.18357579999428708,
+        "atol": null,
+        "backend": "auto",
+        "backend_used": "scipy",
+        "fallback_used": false,
+        "linear_solve_seconds": 0.1652211000036914,
+        "maxiter": null,
+        "preconditioner": "none",
+        "requested_method": "direct",
+        "residual_failure_tolerance": 1e-07,
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 16588800,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 8002120,
+          "nnz": 66204,
+          "sparse_memory_bytes": 800212
+        },
+        "rtol": null,
+        "total_seconds": 1.3170985000033397,
+        "used_method": "direct"
+      },
+      "support": [
+        -2.5779591794616863e-09,
+        -4.448221615422202,
+        -1.4908951850856056e-09,
+        4.28200877533591e-12,
+        2.0021441015510844e-10,
+        -1.3558179484467696
+      ],
+      "work_J": 0.0004076444746704781
+    },
+    "resumption": {
+      "agreed": true,
+      "api": "RETURNED",
+      "arms_nonzero": 768,
+      "axes_only_at_physical_nodes_Nm": [
+        -1.020430268061645e-12,
+        -0.0629594353371375,
+        -0.02902449018053166
+      ],
+      "band_um": [
+        44.624244,
+        44.688252
+      ],
+      "bending_shear_unchanged": true,
+      "delta_um": 45.35310004042651,
+      "dense": {
+        "active": true,
+        "calls": []
+      },
+      "drill_delta_fixed_u_J": -1.6308707513783597e-08,
+      "drilling_support_quarter": 0.12414294558767532,
+      "dual_force_peak_N": 3.3616887051834965e-11,
+      "dual_identity_PL": 4.706636547655914e-17,
+      "dual_moment_peak_Nm": 2.7370467003962062e-14,
+      "energy_J": {
+        "bending": 7.394426025510079e-05,
+        "drilling": 0.00010450402426065433,
+        "membrane": 2.48644670479977e-05,
+        "shear": 5.094857973423532e-07
+      },
+      "energy_min_J": {
+        "bending": 2.360029177296624e-09,
+        "drilling": 2.0886247427284315e-09,
+        "membrane": 1.689070062210201e-12,
+        "shear": 5.664389632464497e-12
+      },
+      "integrated_J": 0.00020382223736109518,
+      "integrated_balance_PL": 6.980478021087579e-11,
+      "loaded_nodes": [
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "loads_N": [
+        0.5560277019075625,
+        1.112055403815125,
+        1.112055403815125,
+        1.112055403815125,
+        0.5560277019075625
+      ],
+      "max_node": 244,
+      "max_rotation_rad": 0.0009390690496893409,
+      "max_translation_um": 145.10592281914532,
+      "maximum_dual_couple_Nm": 0.0018312937247888183,
+      "mechanics": true,
+      "membrane_reduction_fixed_u": 0.9090848589446553,
+      "native_equilibrium": [
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "Free dofs should satisfy the solved equilibrium equations.",
+          "name": "equilibrium:free_relative_residual",
+          "status": "PASS",
+          "value": 3.358903838816684e-09
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied forces and support reactions should have a zero global resultant.",
+          "name": "equilibrium:global_force_balance",
+          "status": "WARNING",
+          "value": 6.704732059295144e-10
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied loads and support reactions should have a zero global moment about the origin.",
+          "name": "equilibrium:global_moment_balance",
+          "status": "WARNING",
+          "value": 1.7046178901322956e-10
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Kinematic constraint equations must be satisfied after reconstruction.",
+          "name": "equilibrium:constraint_compatibility",
+          "status": "PASS",
+          "value": 0.0
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Recovered constraint forces must close full-space equilibrium.",
+          "name": "equilibrium:constraint_force_closure",
+          "status": "WARNING",
+          "value": 1.0630083396522895e-10
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global force balance of the residual.",
+          "name": "equilibrium:constraint_global_force_closure",
+          "status": "WARNING",
+          "value": 6.395759505726846e-10
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global moment balance of the residual.",
+          "name": "equilibrium:constraint_global_moment_closure",
+          "status": "WARNING",
+          "value": 1.6554442541082912e-10
+        },
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "For linear statics, external work should equal twice the strain energy.",
+          "name": "equilibrium:linear_energy_identity",
+          "status": "PASS",
+          "value": 8.023199075599119e-14
+        }
+      ],
+      "nodal_transport_peak_m": 4.200701614239665e-08,
+      "norm_d_range_m": [
+        5.706023378300142e-05,
+        5.713409488599614e-05
+      ],
+      "old_refusal_um": 46.30604643469094,
+      "omitted_couple_ratio": 0.05113338929560701,
+      "precision": false,
+      "projected_balance_PL": 7.391442845816564e-11,
+      "quadratic_J": 0.00020382223737535504,
+      "rank": {
+        "checked": false,
+        "ndof": 1470,
+        "reason": "model too large"
+      },
+      "recovered": true,
+      "relative_error": 1.0518325336046472,
+      "relative_to_refusal": 0.9794206919476824,
+      "scaled_diagonal_spread": 41029000.87296539,
+      "scaled_lower_bound_inf": 1705240.4010689398,
+      "shares": {
+        "bending": 0.3627879921860528,
+        "drilling": 0.5127214067202741,
+        "membrane": 0.12199094352961772,
+        "shear": 0.002499657564055383
+      },
+      "signed_tip_um": 91.65914647511745,
+      "solver": {
+        "matrix_contract": {
+          "positive_definite_assumed": false,
+          "positive_definite_evidence": "not_proven",
+          "positive_definite_verified": false,
+          "positive_diagonal": true,
+          "real": true,
+          "symmetric": true
+        },
+        "rationale": "reduced matrix is symmetric but positive definiteness is not established",
+        "recommended_method": "minres",
+        "requested_method": "direct",
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 16588800,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 8002120,
+          "nnz": 66204,
+          "sparse_memory_bytes": 800212
+        },
+        "used_method": "direct",
+        "warnings": []
+      },
+      "sum_dual_couple_Nm": [
+        -4.044170188670886e-14,
+        0.06295943541072177,
+        0.029024490248554982
+      ],
+      "support": [
+        -2.5779591794616863e-09,
+        -4.448221615422202,
+        -1.4908951850856056e-09,
+        4.28200877533591e-12,
+        2.0021441015510844e-10,
+        -1.3558179484467696
+      ],
+      "tip_vector_um": [
+        8.754932542820448e-12,
+        91.65914647511745,
+        -112.19303581643729
+      ],
+      "torques": [
+        {
+          "moment_Nm": [
+            4.28200877533591e-12,
+            2.0021441015510844e-10,
+            -1.1536929744870861e-10
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_relation_PL": 0.0
+        },
+        {
+          "moment_Nm": [
+            4.28200877533591e-12,
+            -2.542104304836812e-10,
+            -6.608247282713364e-11
+          ],
+          "origin_m": [
+            0.3048,
+            0.0,
+            0.0
+          ],
+          "origin_relation_PL": 3.2148226875696084e-17
+        },
+        {
+          "moment_Nm": [
+            1.0220796431426038e-10,
+            -6.351186243591656e-11,
+            -2.560925776995404e-10
+          ],
+          "origin_m": [
+            0.10160000000000001,
+            0.06096,
+            -0.04354285714285715
+          ],
+          "origin_relation_PL": 3.073619275390988e-16
+        }
+      ],
+      "total_force_N": [
+        -2.5779591794616863e-09,
+        -1.617023182021171e-10,
+        -1.4908951850856056e-09
+      ],
+      "verdict": false,
+      "warnings": [
+        "5 audit warning(s) present.",
+        "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+      ],
+      "work_J": 0.0004076444746704781
     }
   },
   "FZ": {
     "decision": {
-      "api": "NOT_EXECUTED",
+      "K_abs": 59499.571134903235,
+      "K_binary": false,
+      "K_relative": 1.796669106533316e-05,
+      "api": "RETURNED",
+      "api_s": 1.443402499993681,
+      "bending_moment_abs": 21.86430123093711,
+      "bending_moment_binary": false,
+      "bending_moment_relative": 0.6098047647158586,
       "cell": "FZ",
+      "centers_abs": 0.0,
+      "centers_binary": true,
+      "centers_relative": 0.0,
+      "curvature_abs": 0.002644489553295548,
+      "curvature_binary": false,
+      "curvature_relative": 0.68363549960187,
+      "defined": 0,
+      "energy_abs": 0.00037336563108319537,
+      "energy_binary": false,
+      "energy_relative": 1.161663506411574,
+      "f_abs": 0.0,
+      "f_binary": true,
+      "f_relative": 0.0,
       "free": 1440,
       "historical_api": "REFUSED_OR_ERROR",
       "historical_api_s": 0.9682313000012073,
       "historical_peak_bytes": 318300160,
       "historical_policy": "FAIL",
+      "independent_decision": true,
+      "job_s": 5.781785899991519,
+      "local_frame_abs": 0.0,
+      "local_frame_binary": true,
+      "local_frame_relative": 0.0,
+      "max_accuracy_delta": 2.220446049250313e-16,
+      "membrane_force_abs": 3262.911353691517,
+      "membrane_force_binary": false,
+      "membrane_force_relative": 1.0616961602481927,
+      "membrane_strain_abs": 2.007755620085182e-06,
+      "membrane_strain_binary": false,
+      "membrane_strain_relative": 1.0692564024863873,
       "model": "MITC4-M2-FZ",
+      "native_internal_abs": 13.837499232016985,
+      "native_internal_binary": false,
+      "native_internal_relative": 0.648854908577549,
+      "native_residual_abs": 13.837499232016985,
+      "native_residual_binary": false,
+      "native_residual_relative": 0.648854908577549,
       "ndof": 1470,
-      "reason": "GATE_B_INCOMPLETE",
-      "verdict": "NOT_EXECUTED"
+      "peak_bytes": 314974208,
+      "policy": "WARNING",
+      "reactions_abs": 13.837499232016985,
+      "reactions_binary": false,
+      "reactions_relative": 0.648854908577549,
+      "reduced_abs": 59499.571134903235,
+      "reduced_binary": false,
+      "reduced_relative": 1.796669106533316e-05,
+      "shear_force_abs": 1896.6738382990388,
+      "shear_force_binary": false,
+      "shear_force_relative": 0.6921653710962031,
+      "shear_strain_abs": 3.417142189626028e-06,
+      "shear_strain_binary": false,
+      "shear_strain_relative": 0.6921653710962032,
+      "stress_abs": 2086759.607711175,
+      "stress_binary": false,
+      "stress_relative": 0.6226041685025233,
+      "u_abs": 0.0008131256830667145,
+      "u_binary": false,
+      "u_relative": 0.8899936645032224,
+      "undefined": 245,
+      "verdict": "FAIL"
+    },
+    "independent": {
+      "accuracy": {
+        "0": 1.2661240176542927
+      },
+      "accuracy_delta": 2.220446049250313e-16,
+      "agrees": true,
+      "api": "RETURNED",
+      "cell": "FZ",
+      "comparable": null,
+      "counts": {
+        "non_coplanar": 245
+      },
+      "extra": true,
+      "gaps": {
+        "dual": 1.096930447667984e-16,
+        "frame": 3.3306690738754696e-16,
+        "nodal": 0.0,
+        "point_m": 0.0,
+        "transport": 2.948027036464612e-16,
+        "virtual": 4.5495302411102915e-17,
+        "work": 6.142210011054489e-17
+      },
+      "independent_pass": false,
+      "mechanics": true,
+      "partition_gap": 4.2483015989288225e-11,
+      "passed": false,
+      "precise": false,
+      "ratios": {
+        "energy": 1.965486908527658e-10,
+        "force": 1.5078996024275263e-09,
+        "moment": 3.976301881279979e-10,
+        "residual": 3.736211126374219e-09
+      },
+      "recovery": true
     },
     "input": {
       "api": "REFUSED_OR_ERROR",
@@ -53,21 +736,613 @@
       "ndof": 1470,
       "nodeid": "research/l02_b4b/native.py::test_state[FZ]",
       "source": "3288039a5c51beb0fe3519820c86269e15b866c1f505e72cb8708c315c3c962b"
+    },
+    "primary": {
+      "accuracy": {
+        "0": 1.2661240176542925
+      },
+      "api": "RETURNED",
+      "api_s": 1.443402499993681,
+      "applied": [
+        0.0,
+        0.0,
+        4.4482216152605,
+        0.0,
+        -1.3558179483314003,
+        0.0
+      ],
+      "arm": 0.3048,
+      "balance": {
+        "energy": 1.9654884690435313e-10,
+        "force": 1.507899493207657e-09,
+        "moment": 3.976302296965482e-10,
+        "reaction": 0.0,
+        "residual": 3.736211126374219e-09
+      },
+      "cell": "FZ",
+      "closure": [
+        5.86002779634498e-09,
+        2.178766944638255e-09,
+        2.4296538114754185e-09,
+        -9.27796728333874e-12,
+        -2.651836528144713e-10,
+        4.692927366156674e-10
+      ],
+      "comparable": null,
+      "comparisons": {
+        "K": {
+          "absolute": 59499.571134903235,
+          "binary": false,
+          "passed": false,
+          "relative": 1.796669106533316e-05,
+          "scale": 3311659944.423936
+        },
+        "bending_moment": {
+          "absolute": 21.86430123093711,
+          "binary": false,
+          "passed": false,
+          "relative": 0.6098047647158586,
+          "scale": 35.85459231550098
+        },
+        "centers": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.30162500000000003
+        },
+        "curvature": {
+          "absolute": 0.002644489553295548,
+          "binary": false,
+          "passed": false,
+          "relative": 0.68363549960187,
+          "scale": 0.0038682741824197604
+        },
+        "energy": {
+          "absolute": 0.00037336563108319537,
+          "binary": false,
+          "passed": false,
+          "relative": 1.161663506411574,
+          "scale": 0.0003214060087301331
+        },
+        "f": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.112055403815125
+        },
+        "local_frame": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.9998661379095619
+        },
+        "membrane_force": {
+          "absolute": 3262.911353691517,
+          "binary": false,
+          "passed": false,
+          "relative": 1.0616961602481927,
+          "scale": 3073.300512765108
+        },
+        "membrane_strain": {
+          "absolute": 2.007755620085182e-06,
+          "binary": false,
+          "passed": false,
+          "relative": 1.0692564024863873,
+          "scale": 1.877712039335432e-06
+        },
+        "native_internal": {
+          "absolute": 13.837499232016985,
+          "binary": false,
+          "passed": false,
+          "relative": 0.648854908577549,
+          "scale": 21.326029978492752
+        },
+        "native_residual": {
+          "absolute": 13.837499232016985,
+          "binary": false,
+          "passed": false,
+          "relative": 0.648854908577549,
+          "scale": 21.326029978492752
+        },
+        "reactions": {
+          "absolute": 13.837499232016985,
+          "binary": false,
+          "passed": false,
+          "relative": 0.648854908577549,
+          "scale": 21.326029978492752
+        },
+        "reduced": {
+          "absolute": 59499.571134903235,
+          "binary": false,
+          "passed": false,
+          "relative": 1.796669106533316e-05,
+          "scale": 3311659944.423936
+        },
+        "shear_force": {
+          "absolute": 1896.6738382990388,
+          "binary": false,
+          "passed": false,
+          "relative": 0.6921653710962031,
+          "scale": 2740.20330617699
+        },
+        "shear_strain": {
+          "absolute": 3.417142189626028e-06,
+          "binary": false,
+          "passed": false,
+          "relative": 0.6921653710962032,
+          "scale": 4.936886952628382e-06
+        },
+        "stress": {
+          "absolute": 2086759.607711175,
+          "binary": false,
+          "passed": false,
+          "relative": 0.6226041685025233,
+          "scale": 3351663.405547401
+        },
+        "u": {
+          "absolute": 0.0008131256830667145,
+          "binary": false,
+          "passed": false,
+          "relative": 0.8899936645032224,
+          "scale": 0.0009136308667102545
+        }
+      },
+      "condition": {
+        "diagonal_spread": 441632489.8837043,
+        "dofs": 1440,
+        "loaded_lower_bound": 12207734.714732368,
+        "positive_diagonal": true
+      },
+      "drill_share": 0.5298119382421811,
+      "elemental_assembly_passes": 1,
+      "energies_J": {
+        "bending": 0.0003117569650183044,
+        "drilling": 0.00036809830911534923,
+        "membrane": 6.036044734066519e-06,
+        "shear": 8.880320927019014e-06
+      },
+      "force_scale": 4.4482216152605,
+      "historical_api": "REFUSED_OR_ERROR",
+      "historical_api_s": 0.9682313000012073,
+      "historical_observations": [
+        144.51139157170377
+      ],
+      "historical_policy": {
+        "assessment": "FAIL",
+        "backend": "scipy",
+        "errors": [
+          "1 audit check(s) failed."
+        ],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "FAIL"
+      },
+      "load_check": {
+        "force": 0.0,
+        "moment": 0.0,
+        "nodal": 1.996704518167563e-16
+      },
+      "local": {
+        "center": 4.657824804113896e-21,
+        "component": 3.121390758780133e-17,
+        "coords": 0.0,
+        "coupling": 0.008178939247335716,
+        "dual": 1.1745677867901413e-16,
+        "shifts": 5.71171967137537e-05,
+        "transport": 0.008178446212830101,
+        "work": 7.462886260310274e-17
+      },
+      "mechanics": true,
+      "nodal_diff": {},
+      "observations": [
+        312.38141052851836
+      ],
+      "oracle": true,
+      "partition_gap": 2.6755980963129187e-11,
+      "passed": false,
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "precise": false,
+      "quadratic_J": 0.001389543279626657,
+      "recovered": true,
+      "same_u_axes_only_J": {
+        "bending": 0.0003117569650183044,
+        "drilling": 0.00036815013971099796,
+        "membrane": 0.0009087705315592182,
+        "shear": 8.880320927019014e-06
+      },
+      "solver": {
+        "assembly_seconds": 0.18270999999367632,
+        "atol": null,
+        "backend": "auto",
+        "backend_used": "scipy",
+        "fallback_used": false,
+        "linear_solve_seconds": 0.17028770000615623,
+        "maxiter": null,
+        "preconditioner": "none",
+        "requested_method": "direct",
+        "residual_failure_tolerance": 1e-07,
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 16588800,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 8002120,
+          "nnz": 66204,
+          "sparse_memory_bytes": 800212
+        },
+        "rtol": null,
+        "total_seconds": 1.3256617999868467,
+        "used_method": "direct"
+      },
+      "support": [
+        5.86002779634498e-09,
+        2.178766944638255e-09,
+        -4.448221612830846,
+        -9.27796728333874e-12,
+        1.3558179480662167,
+        4.692927366156674e-10
+      ],
+      "work_J": 0.0013895432793535438
+    },
+    "resumption": {
+      "agreed": true,
+      "api": "RETURNED",
+      "arms_nonzero": 768,
+      "axes_only_at_physical_nodes_Nm": [
+        2.021001638610742e-12,
+        -0.029601547823228616,
+        -0.0261000302333728
+      ],
+      "band_um": [
+        137.837164,
+        137.852658
+      ],
+      "bending_shear_unchanged": true,
+      "delta_um": 167.8700189568146,
+      "dense": {
+        "active": true,
+        "calls": []
+      },
+      "drill_delta_fixed_u_J": -5.1830595648835916e-08,
+      "drilling_support_quarter": 0.626770524146407,
+      "dual_force_peak_N": 1.0298095709515565e-10,
+      "dual_identity_PL": 2.7630068102329804e-16,
+      "dual_moment_peak_Nm": 5.334556581193528e-14,
+      "energy_J": {
+        "bending": 0.0003117569650183044,
+        "drilling": 0.00036809830911534923,
+        "membrane": 6.036044734066519e-06,
+        "shear": 8.880320927019014e-06
+      },
+      "energy_min_J": {
+        "bending": 4.6458512444516865e-11,
+        "drilling": 7.054459876179403e-11,
+        "membrane": 5.280340282588e-10,
+        "shear": 5.387477583777784e-12
+      },
+      "integrated_J": 0.0006947716397947392,
+      "integrated_balance_PL": 2.3959905622317804e-10,
+      "loaded_nodes": [
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "loads_N": [
+        0.5560277019075625,
+        1.112055403815125,
+        1.112055403815125,
+        1.112055403815125,
+        0.5560277019075625
+      ],
+      "max_node": 244,
+      "max_rotation_rad": 0.0015152753594517275,
+      "max_translation_um": 332.4706519785987,
+      "maximum_dual_couple_Nm": 0.0006147400621711454,
+      "mechanics": true,
+      "membrane_reduction_fixed_u": 0.9933580100537479,
+      "native_equilibrium": [
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "Free dofs should satisfy the solved equilibrium equations.",
+          "name": "equilibrium:free_relative_residual",
+          "status": "PASS",
+          "value": 8.183897559203847e-09
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied forces and support reactions should have a zero global resultant.",
+          "name": "equilibrium:global_force_balance",
+          "status": "WARNING",
+          "value": 1.507899493207657e-09
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied loads and support reactions should have a zero global moment about the origin.",
+          "name": "equilibrium:global_moment_balance",
+          "status": "WARNING",
+          "value": 3.976302296965482e-10
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Kinematic constraint equations must be satisfied after reconstruction.",
+          "name": "equilibrium:constraint_compatibility",
+          "status": "PASS",
+          "value": 0.0
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Recovered constraint forces must close full-space equilibrium.",
+          "name": "equilibrium:constraint_force_closure",
+          "status": "WARNING",
+          "value": 3.20878485447359e-10
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global force balance of the residual.",
+          "name": "equilibrium:constraint_global_force_closure",
+          "status": "WARNING",
+          "value": 1.4214664095029666e-09
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global moment balance of the residual.",
+          "name": "equilibrium:constraint_global_moment_closure",
+          "status": "WARNING",
+          "value": 4.1443037714324585e-10
+        },
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "For linear statics, external work should equal twice the strain energy.",
+          "name": "equilibrium:linear_energy_identity",
+          "status": "PASS",
+          "value": 2.7311312933431253e-13
+        }
+      ],
+      "nodal_transport_peak_m": 6.778188752775803e-08,
+      "norm_d_range_m": [
+        5.706023378300142e-05,
+        5.713409488599614e-05
+      ],
+      "old_refusal_um": 144.51139157170377,
+      "omitted_couple_ratio": 0.02910767497995459,
+      "precision": false,
+      "projected_balance_PL": 2.1499669981128998e-10,
+      "quadratic_J": 0.0006947716398133285,
+      "rank": {
+        "checked": false,
+        "ndof": 1470,
+        "reason": "model too large"
+      },
+      "recovered": true,
+      "relative_error": 1.2661240176542925,
+      "relative_to_refusal": 1.1616386579013787,
+      "scaled_diagonal_spread": 41029000.87296539,
+      "scaled_lower_bound_inf": 3721371.213546185,
+      "shares": {
+        "bending": 0.44871861078038355,
+        "drilling": 0.5298119382421811,
+        "membrane": 0.008687811056665736,
+        "shear": 0.012781639920769626
+      },
+      "signed_tip_um": 312.38141052851836,
+      "solver": {
+        "matrix_contract": {
+          "positive_definite_assumed": false,
+          "positive_definite_evidence": "not_proven",
+          "positive_definite_verified": false,
+          "positive_diagonal": true,
+          "real": true,
+          "symmetric": true
+        },
+        "rationale": "reduced matrix is symmetric but positive definiteness is not established",
+        "recommended_method": "minres",
+        "requested_method": "direct",
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 16588800,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 8002120,
+          "nnz": 66204,
+          "sparse_memory_bytes": 800212
+        },
+        "used_method": "direct",
+        "warnings": []
+      },
+      "sum_dual_couple_Nm": [
+        -2.2979258470015584e-15,
+        0.029601547541701693,
+        0.02610003015781819
+      ],
+      "support": [
+        5.86002779634498e-09,
+        2.178766944638255e-09,
+        -4.448221612830846,
+        -9.27796728333874e-12,
+        1.3558179480662167,
+        4.692927366156674e-10
+      ],
+      "tip_vector_um": [
+        -1.862117231243854e-11,
+        -112.19610629730097,
+        312.38141052851836
+      ],
+      "torques": [
+        {
+          "moment_Nm": [
+            -9.27796728333874e-12,
+            -2.651836250588957e-10,
+            4.692927366156674e-10
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_relation_PL": 0.0
+        },
+        {
+          "moment_Nm": [
+            -9.27796728333874e-12,
+            4.753744065055798e-10,
+            -1.9479542978650954e-10
+          ],
+          "origin_m": [
+            0.3048,
+            0.0,
+            0.0
+          ],
+          "origin_relation_PL": 4.069090346516609e-16
+        },
+        {
+          "moment_Nm": [
+            -2.5225932454020494e-10,
+            2.3683198457913335e-10,
+            6.051573131493626e-10
+          ],
+          "origin_m": [
+            0.10160000000000001,
+            0.06096,
+            -0.04354285714285715
+          ],
+          "origin_relation_PL": 3.00302406364936e-16
+        }
+      ],
+      "total_force_N": [
+        5.86002779634498e-09,
+        2.178766944638255e-09,
+        2.429654144542326e-09
+      ],
+      "verdict": false,
+      "warnings": [
+        "5 audit warning(s) present.",
+        "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+      ],
+      "work_J": 0.0013895432793535438
     }
   },
   "NR1": {
     "decision": {
-      "api": "NOT_EXECUTED",
+      "K_abs": 0.0,
+      "K_binary": true,
+      "K_relative": 0.0,
+      "api": "RETURNED",
+      "api_s": 0.33042359999672044,
+      "bending_moment_abs": 0.0,
+      "bending_moment_binary": true,
+      "bending_moment_relative": 0,
       "cell": "NR1",
+      "centers_abs": 0.0,
+      "centers_binary": true,
+      "centers_relative": 0.0,
+      "curvature_abs": 0.0,
+      "curvature_binary": true,
+      "curvature_relative": 0,
+      "defined": 25,
+      "energy_abs": 0.0,
+      "energy_binary": true,
+      "energy_relative": 0.0,
+      "f_abs": 0.0,
+      "f_binary": true,
+      "f_relative": 0.0,
       "free": 72,
       "historical_api": "RETURNED",
       "historical_api_s": 0.23114340000029188,
       "historical_peak_bytes": 180826112,
       "historical_policy": "WARNING",
+      "independent_decision": true,
+      "job_s": 4.04337790000136,
+      "local_frame_abs": 0.0,
+      "local_frame_binary": true,
+      "local_frame_relative": 0.0,
+      "max_accuracy_delta": 2.830397206932478e-16,
+      "membrane_force_abs": 0.0,
+      "membrane_force_binary": true,
+      "membrane_force_relative": 0.0,
+      "membrane_strain_abs": 0.0,
+      "membrane_strain_binary": true,
+      "membrane_strain_relative": 0.0,
       "model": "MITC4-P-R",
+      "native_internal_abs": 0.0,
+      "native_internal_binary": true,
+      "native_internal_relative": 0.0,
+      "native_residual_abs": 0.0,
+      "native_residual_binary": true,
+      "native_residual_relative": 0.0,
       "ndof": 150,
-      "reason": "NATIVE_DENSE_CONFLICT",
-      "verdict": "NOT_EXECUTED"
+      "peak_bytes": 181596160,
+      "policy": "WARNING",
+      "reactions_abs": 0.0,
+      "reactions_binary": true,
+      "reactions_relative": 0.0,
+      "reduced_abs": 0.0,
+      "reduced_binary": true,
+      "reduced_relative": 0.0,
+      "shear_force_abs": 0.0,
+      "shear_force_binary": true,
+      "shear_force_relative": 0,
+      "shear_strain_abs": 0.0,
+      "shear_strain_binary": true,
+      "shear_strain_relative": 0,
+      "stress_abs": 0.0,
+      "stress_binary": true,
+      "stress_relative": 0.0,
+      "u_abs": 0.0,
+      "u_binary": true,
+      "u_relative": 0.0,
+      "undefined": 0,
+      "verdict": "PASS"
+    },
+    "independent": {
+      "accuracy": {
+        "N": 3.045327787826255e-15,
+        "displacement": 4.008280911114088e-15,
+        "energy": 1.3322676295501878e-15
+      },
+      "accuracy_delta": 2.830397206932478e-16,
+      "agrees": true,
+      "api": "RETURNED",
+      "cell": "NR1",
+      "comparable": true,
+      "counts": {
+        "defined": 25
+      },
+      "extra": true,
+      "gaps": {
+        "dual": 0.0,
+        "frame": 0.0,
+        "nodal": 0.0,
+        "point_m": 0.0,
+        "transport": 0.0,
+        "virtual": 0.0,
+        "work": 0.0
+      },
+      "independent_pass": true,
+      "mechanics": true,
+      "partition_gap": 3.497426362856462e-16,
+      "passed": true,
+      "precise": true,
+      "ratios": {
+        "energy": 3.497426362856462e-16,
+        "force": 5.843357909497238e-16,
+        "moment": 1.753637045037695e-16,
+        "residual": 8.024368932626723e-15
+      },
+      "recovery": true
     },
     "input": {
       "api": "RETURNED",
@@ -78,21 +1353,669 @@
       "ndof": 150,
       "nodeid": "research/l02_b4b/native.py::test_state[NR1]",
       "source": "f9445572240eb85cf0f4a52e993042d75a9daf2204e68aa4d097e1fb04068544"
+    },
+    "primary": {
+      "accuracy": {
+        "N": 3.055418713746568e-15,
+        "displacement": 4.0082809111141e-15,
+        "energy": 1.04922790885694e-15
+      },
+      "api": "RETURNED",
+      "api_s": 0.33042359999672044,
+      "applied": [
+        -8.526512829121202e-14,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.263256414560601e-14
+      ],
+      "arm": 1.0,
+      "balance": {
+        "energy": 1.7487131814282313e-16,
+        "force": 6.145600559988475e-16,
+        "moment": 2.036989529873229e-16,
+        "reaction": 0.0,
+        "residual": 8.024368932626723e-15
+      },
+      "cell": "NR1",
+      "closure": [
+        -1.7337242752546445e-12,
+        -6.474820679613913e-13,
+        0.0,
+        0.0,
+        0.0,
+        5.74651437545981e-13
+      ],
+      "comparable": true,
+      "comparisons": {
+        "K": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 3138498871.7948723
+        },
+        "bending_moment": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "centers": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.875
+        },
+        "curvature": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "energy": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.0006200000000000005
+        },
+        "f": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 289.2307692307693
+        },
+        "local_frame": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.0
+        },
+        "membrane_force": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1446.1538461538526
+        },
+        "membrane_strain": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.0000000000000038e-06
+        },
+        "native_internal": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 289.2307692307701
+        },
+        "native_residual": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 2.3208943989751207e-12
+        },
+        "reactions": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.6484591469634324e-12
+        },
+        "reduced": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 3138498871.7948723
+        },
+        "shear_force": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "shear_strain": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "stress": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 72307.69230769263
+        },
+        "u": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.400000000000004e-06
+        }
+      },
+      "condition": {
+        "diagonal_spread": 4035212.835164837,
+        "dofs": 72,
+        "loaded_lower_bound": 42.07436643617033,
+        "positive_diagonal": true
+      },
+      "drill_share": 1.3679527450870174e-20,
+      "elemental_assembly_passes": 2,
+      "energies_J": {
+        "bending": 0.0,
+        "drilling": 8.481307019539505e-24,
+        "membrane": 0.0006199999999999999,
+        "shear": 0.0
+      },
+      "force_scale": 2821.0819403757278,
+      "historical_api": "RETURNED",
+      "historical_api_s": 0.23114340000029188,
+      "historical_observations": null,
+      "historical_policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "load_check": {
+        "input_moment": 1.5112132524561824e-17,
+        "input_resultant": 3.022426504912365e-17,
+        "model_vs_q12": 0.0,
+        "nodal": 0.0,
+        "nodal_q8_q12": 3.930661942502681e-16,
+        "q12_moment": 1.5112132524561824e-17,
+        "q12_resultant": 3.022426504912365e-17,
+        "q8_moment": 1.5112132524561824e-17,
+        "q8_resultant": 2.0149510032749095e-17
+      },
+      "local": {
+        "center": 2.078845032623836e-22,
+        "component": 2.3195077876810873e-17,
+        "coords": 0.0,
+        "coupling": 0.0,
+        "dual": 0.0,
+        "shifts": 0.0,
+        "transport": 0.0,
+        "work": 0.0
+      },
+      "mechanics": true,
+      "nodal_diff": {
+        "curvature": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "membrane_strain": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.0000000000000038e-06
+        },
+        "shear_strain": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "shell_bottom_von_mises": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 72629.1952316701
+        },
+        "shell_top_von_mises": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 72629.1952316701
+        }
+      },
+      "observations": null,
+      "oracle": true,
+      "partition_gap": 1.0492279088569388e-15,
+      "passed": true,
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "precise": true,
+      "quadratic_J": 0.001240000000000001,
+      "recovered": true,
+      "same_u_axes_only_J": {
+        "bending": 0.0,
+        "drilling": 8.481307019539505e-24,
+        "membrane": 0.0006199999999999999,
+        "shear": 0.0
+      },
+      "solver": {
+        "assembly_seconds": 0.01901779999025166,
+        "atol": null,
+        "backend": "auto",
+        "backend_used": "scipy",
+        "fallback_used": false,
+        "linear_solve_seconds": 0.009475700004259124,
+        "maxiter": null,
+        "preconditioner": "none",
+        "requested_method": "direct",
+        "residual_failure_tolerance": 1e-07,
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 41472,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 173800,
+          "nnz": 1424,
+          "sparse_memory_bytes": 17380
+        },
+        "rtol": null,
+        "total_seconds": 0.22681189999275375,
+        "used_method": "direct"
+      },
+      "support": [
+        -1.6484591469634324e-12,
+        -6.474820679613913e-13,
+        0.0,
+        0.0,
+        0.0,
+        5.32018873400375e-13
+      ],
+      "work_J": 0.0012400000000000009
+    },
+    "resumption": {
+      "agreed": true,
+      "api": "RETURNED",
+      "defined": 25,
+      "dense": {
+        "active": true,
+        "calls": [
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.solvers.policy",
+            "function": "_positive_definite_evidence",
+            "line": 235,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          }
+        ]
+      },
+      "mechanics": true,
+      "native_equilibrium": [
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "Free dofs should satisfy the solved equilibrium equations.",
+          "name": "equilibrium:free_relative_residual",
+          "status": "PASS",
+          "value": 4.373614665995946e-15
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied forces and support reactions should have a zero global resultant.",
+          "name": "equilibrium:global_force_balance",
+          "status": "PASS",
+          "value": 1.8506844385088458e-12
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied loads and support reactions should have a zero global moment about the origin.",
+          "name": "equilibrium:global_moment_balance",
+          "status": "PASS",
+          "value": 5.74651437545981e-13
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Kinematic constraint equations must be satisfied after reconstruction.",
+          "name": "equilibrium:constraint_compatibility",
+          "status": "PASS",
+          "value": 0.0
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Recovered constraint forces must close full-space equilibrium.",
+          "name": "equilibrium:constraint_force_closure",
+          "status": "PASS",
+          "value": 3.4270137585622864e-12
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global force balance of the residual.",
+          "name": "equilibrium:constraint_global_force_closure",
+          "status": "PASS",
+          "value": 9.847887696254424e-13
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global moment balance of the residual.",
+          "name": "equilibrium:constraint_global_moment_closure",
+          "status": "PASS",
+          "value": 1.9371115361722578e-13
+        },
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "For linear statics, external work should equal twice the strain energy.",
+          "name": "equilibrium:linear_energy_identity",
+          "status": "PASS",
+          "value": 2.168404344971009e-19
+        }
+      ],
+      "nodal_strain_max_relative": 8.15269211732264e-15,
+      "old_component_mean_abs": 0.0,
+      "old_vs_B2a_abs": 0.0,
+      "precision": true,
+      "rank": {
+        "checked": true,
+        "eigenvalue_max": 6503192399.815596,
+        "eigenvalue_min": 402.3283048597239,
+        "free_dof_count": 72,
+        "rank": 72,
+        "rank_basis": "fixed_dof_reduced",
+        "tolerance": 0.6503192399815596,
+        "zero_mode_count": 0
+      },
+      "recovered": true,
+      "solver": {
+        "matrix_contract": {
+          "positive_definite_assumed": false,
+          "positive_definite_evidence": "dense_cholesky",
+          "positive_definite_verified": true,
+          "positive_diagonal": true,
+          "real": true,
+          "symmetric": true
+        },
+        "rationale": "reduced matrix is real symmetric positive definite (dense Cholesky verified)",
+        "recommended_method": "cg",
+        "requested_method": "direct",
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 41472,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 173800,
+          "nnz": 1424,
+          "sparse_memory_bytes": 17380
+        },
+        "used_method": "direct",
+        "warnings": []
+      },
+      "verdict": true,
+      "warnings": [
+        "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+      ]
     }
   },
   "NR2": {
     "decision": {
-      "api": "NOT_EXECUTED",
+      "K_abs": 0.0,
+      "K_binary": true,
+      "K_relative": 0.0,
+      "api": "RETURNED",
+      "api_s": 0.3283009000006132,
+      "bending_moment_abs": 0.0,
+      "bending_moment_binary": true,
+      "bending_moment_relative": 0,
       "cell": "NR2",
+      "centers_abs": 0.0,
+      "centers_binary": true,
+      "centers_relative": 0.0,
+      "curvature_abs": 0.0,
+      "curvature_binary": true,
+      "curvature_relative": 0,
+      "defined": 25,
+      "energy_abs": 0.0,
+      "energy_binary": true,
+      "energy_relative": 0.0,
+      "f_abs": 0.0,
+      "f_binary": true,
+      "f_relative": 0.0,
       "free": 72,
       "historical_api": "RETURNED",
       "historical_api_s": 0.228383900001063,
       "historical_peak_bytes": 180928512,
       "historical_policy": "WARNING",
+      "independent_decision": true,
+      "job_s": 4.103958599996986,
+      "local_frame_abs": 0.0,
+      "local_frame_binary": true,
+      "local_frame_relative": 0.0,
+      "max_accuracy_delta": 1.0816840255042461e-16,
+      "membrane_force_abs": 0.0,
+      "membrane_force_binary": true,
+      "membrane_force_relative": 0.0,
+      "membrane_strain_abs": 0.0,
+      "membrane_strain_binary": true,
+      "membrane_strain_relative": 0.0,
       "model": "MITC4-P-D",
+      "native_internal_abs": 0.0,
+      "native_internal_binary": true,
+      "native_internal_relative": 0.0,
+      "native_residual_abs": 0.0,
+      "native_residual_binary": true,
+      "native_residual_relative": 0.0,
       "ndof": 150,
-      "reason": "NATIVE_DENSE_CONFLICT",
-      "verdict": "NOT_EXECUTED"
+      "peak_bytes": 180686848,
+      "policy": "WARNING",
+      "reactions_abs": 0.0,
+      "reactions_binary": true,
+      "reactions_relative": 0.0,
+      "reduced_abs": 0.0,
+      "reduced_binary": true,
+      "reduced_relative": 0.0,
+      "shear_force_abs": 0.0,
+      "shear_force_binary": true,
+      "shear_force_relative": 0,
+      "shear_strain_abs": 0.0,
+      "shear_strain_binary": true,
+      "shear_strain_relative": 0,
+      "stress_abs": 0.0,
+      "stress_binary": true,
+      "stress_relative": 0.0,
+      "u_abs": 0.0,
+      "u_binary": true,
+      "u_relative": 0.0,
+      "undefined": 0,
+      "verdict": "PASS"
+    },
+    "independent": {
+      "accuracy": {
+        "N": 2.3169591713360304e-15,
+        "displacement": 2.8738617853270856e-15,
+        "energy": 1.3322676295501878e-15
+      },
+      "accuracy_delta": 1.0816840255042461e-16,
+      "agrees": true,
+      "api": "RETURNED",
+      "cell": "NR2",
+      "comparable": true,
+      "counts": {
+        "defined": 25
+      },
+      "extra": true,
+      "gaps": {
+        "dual": 1.3045531775297737e-16,
+        "frame": 1.1102230246251565e-16,
+        "nodal": 4.235164736271485e-16,
+        "point_m": 0.0,
+        "transport": 1.6804925671408835e-16,
+        "virtual": 3.51335692185264e-17,
+        "work": 4.619468967267647e-17
+      },
+      "independent_pass": true,
+      "mechanics": true,
+      "partition_gap": 1.2240992269997619e-15,
+      "passed": true,
+      "precise": true,
+      "ratios": {
+        "energy": 1.7487131814282308e-16,
+        "force": 3.129470776961344e-16,
+        "moment": 2.1408854409795916e-16,
+        "residual": 3.021696368298934e-15
+      },
+      "recovery": true
     },
     "input": {
       "api": "RETURNED",
@@ -103,6 +2026,559 @@
       "ndof": 150,
       "nodeid": "research/l02_b4b/native.py::test_state[NR2]",
       "source": "c20a0574183b89e7602b2f476a986a5a8e4337e4dd536d1e7ae71e68565bcea0"
+    },
+    "primary": {
+      "accuracy": {
+        "N": 2.2896668741638277e-15,
+        "displacement": 2.8738617853270907e-15,
+        "energy": 1.2240992269997632e-15
+      },
+      "api": "RETURNED",
+      "api_s": 0.3283009000006132,
+      "applied": [
+        -8.526512829121202e-14,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.263256414560601e-14
+      ],
+      "arm": 1.0,
+      "balance": {
+        "energy": 0.0,
+        "force": 3.1546576645022803e-16,
+        "moment": 2.4242379258151256e-16,
+        "reaction": 0.0,
+        "residual": 3.021696368298934e-15
+      },
+      "cell": "NR2",
+      "closure": [
+        -6.536993168992922e-13,
+        8.899547765395255e-13,
+        0.0,
+        0.0,
+        0.0,
+        6.838973831690964e-13
+      ],
+      "comparable": true,
+      "comparisons": {
+        "K": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 3342518056.1831956
+        },
+        "bending_moment": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "centers": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.88125
+        },
+        "curvature": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "energy": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 0.0006200000000000007
+        },
+        "f": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 289.2307692307693
+        },
+        "local_frame": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.0
+        },
+        "membrane_force": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1500.000000000003
+        },
+        "membrane_strain": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.050000000000002e-06
+        },
+        "native_internal": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 289.2307692307695
+        },
+        "native_residual": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 8.739675649849232e-13
+        },
+        "reactions": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 6.412648190234904e-13
+        },
+        "reduced": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 3342518056.1831956
+        },
+        "shear_force": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "shear_strain": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "stress": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 75000.00000000016
+        },
+        "u": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 1.4000000000000023e-06
+        }
+      },
+      "condition": {
+        "diagonal_spread": 4523708.64746598,
+        "dofs": 72,
+        "loaded_lower_bound": 45.36948370632924,
+        "positive_diagonal": true
+      },
+      "drill_share": 5.7246038878708416e-21,
+      "elemental_assembly_passes": 2,
+      "energies_J": {
+        "bending": 0.0,
+        "drilling": 3.549254410479928e-24,
+        "membrane": 0.0006200000000000011,
+        "shear": 0.0
+      },
+      "force_scale": 2821.0819403757278,
+      "historical_api": "RETURNED",
+      "historical_api_s": 0.228383900001063,
+      "historical_observations": null,
+      "historical_policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "load_check": {
+        "input_moment": 1.5112132524561824e-17,
+        "input_resultant": 3.022426504912365e-17,
+        "model_vs_q12": 0.0,
+        "nodal": 0.0,
+        "nodal_q8_q12": 3.930661942502681e-16,
+        "q12_moment": 1.5112132524561824e-17,
+        "q12_resultant": 3.022426504912365e-17,
+        "q8_moment": 1.5112132524561824e-17,
+        "q8_resultant": 2.0149510032749095e-17
+      },
+      "local": {
+        "center": 2.078845032623836e-22,
+        "component": 2.342990803653885e-17,
+        "coords": 0.0,
+        "coupling": 0.0,
+        "dual": 8.435038247497954e-17,
+        "shifts": 2.7755575615628914e-17,
+        "transport": 0.0,
+        "work": 2.290160162225653e-17
+      },
+      "mechanics": true,
+      "nodal_diff": {
+        "curvature": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "membrane_strain": {
+          "absolute": 2.1950024497795196e-07,
+          "binary": false,
+          "passed": false,
+          "relative": 0.21214130125958916,
+          "scale": 1.0346888780009789e-06
+        },
+        "shear_strain": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0,
+          "scale": 0.0
+        },
+        "shell_bottom_von_mises": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 72629.19523167
+        },
+        "shell_top_von_mises": {
+          "absolute": 0.0,
+          "binary": true,
+          "passed": true,
+          "relative": 0.0,
+          "scale": 72629.19523167
+        }
+      },
+      "observations": null,
+      "oracle": true,
+      "partition_gap": 6.994852725712924e-16,
+      "passed": true,
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "precise": true,
+      "quadratic_J": 0.0012400000000000013,
+      "recovered": true,
+      "same_u_axes_only_J": {
+        "bending": 0.0,
+        "drilling": 3.549254410479928e-24,
+        "membrane": 0.0006200000000000011,
+        "shear": 0.0
+      },
+      "solver": {
+        "assembly_seconds": 0.01910979999229312,
+        "atol": null,
+        "backend": "auto",
+        "backend_used": "scipy",
+        "fallback_used": false,
+        "linear_solve_seconds": 0.009675799999968149,
+        "maxiter": null,
+        "preconditioner": "none",
+        "requested_method": "direct",
+        "residual_failure_tolerance": 1e-07,
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 41472,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 176920,
+          "nnz": 1450,
+          "sparse_memory_bytes": 17692
+        },
+        "rtol": null,
+        "total_seconds": 0.22558879999269266,
+        "used_method": "direct"
+      },
+      "support": [
+        -5.684341886080801e-13,
+        8.899547765395255e-13,
+        0.0,
+        0.0,
+        0.0,
+        6.412648190234904e-13
+      ],
+      "work_J": 0.0012400000000000013
+    },
+    "resumption": {
+      "agreed": true,
+      "api": "RETURNED",
+      "defined": 25,
+      "dense": {
+        "active": true,
+        "calls": [
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.solvers.policy",
+            "function": "_positive_definite_evidence",
+            "line": 235,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          }
+        ]
+      },
+      "mechanics": true,
+      "native_equilibrium": [
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "Free dofs should satisfy the solved equilibrium equations.",
+          "name": "equilibrium:free_relative_residual",
+          "status": "PASS",
+          "value": 2.757132917745756e-15
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied forces and support reactions should have a zero global resultant.",
+          "name": "equilibrium:global_force_balance",
+          "status": "PASS",
+          "value": 1.1042383353244526e-12
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Applied loads and support reactions should have a zero global moment about the origin.",
+          "name": "equilibrium:global_moment_balance",
+          "status": "PASS",
+          "value": 6.838973831690965e-13
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+          "message": "Kinematic constraint equations must be satisfied after reconstruction.",
+          "name": "equilibrium:constraint_compatibility",
+          "status": "PASS",
+          "value": 0.0
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Recovered constraint forces must close full-space equilibrium.",
+          "name": "equilibrium:constraint_force_closure",
+          "status": "PASS",
+          "value": 2.160394356814708e-12
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global force balance of the residual.",
+          "name": "equilibrium:constraint_global_force_closure",
+          "status": "PASS",
+          "value": 1.2483696987525184e-12
+        },
+        {
+          "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+          "message": "Constraint generalized forces must close the global moment balance of the residual.",
+          "name": "equilibrium:constraint_global_moment_closure",
+          "status": "PASS",
+          "value": 3.6293316577973655e-13
+        },
+        {
+          "limit": "<= 1e-8 PASS, <= 1e-6 WARNING",
+          "message": "For linear statics, external work should equal twice the strain energy.",
+          "name": "equilibrium:linear_energy_identity",
+          "status": "PASS",
+          "value": 0.0
+        }
+      ],
+      "nodal_strain_max_relative": 3.5998900258307764e-15,
+      "old_component_mean_abs": 0.0,
+      "old_vs_B2a_abs": 2.1950024497795196e-07,
+      "precision": true,
+      "rank": {
+        "checked": true,
+        "eigenvalue_max": 6581235144.983778,
+        "eigenvalue_min": 399.2980568893296,
+        "free_dof_count": 72,
+        "rank": 72,
+        "rank_basis": "fixed_dof_reduced",
+        "tolerance": 0.6581235144983778,
+        "zero_mode_count": 0
+      },
+      "recovered": true,
+      "solver": {
+        "matrix_contract": {
+          "positive_definite_assumed": false,
+          "positive_definite_evidence": "dense_cholesky",
+          "positive_definite_verified": true,
+          "positive_diagonal": true,
+          "real": true,
+          "symmetric": true
+        },
+        "rationale": "reduced matrix is real symmetric positive definite (dense Cholesky verified)",
+        "recommended_method": "cg",
+        "requested_method": "direct",
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 41472,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 176920,
+          "nnz": 1450,
+          "sparse_memory_bytes": 17692
+        },
+        "used_method": "direct",
+        "warnings": []
+      },
+      "verdict": true,
+      "warnings": [
+        "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+      ]
     }
   },
   "NR3": {

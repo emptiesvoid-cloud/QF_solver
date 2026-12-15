@@ -49,5 +49,13 @@
       "merged_at": null,
       "merge_commit_sha": "cbf50857e20d7cc0ea228c30c3418ea2a05e5568"
     }
-  ]
+  ],
+  "resumption": {
+    "blocked": "4d5a800d2c6d62bf853e37b5c271667f94ada175",
+    "seal": "df6e6f7f7c62fdf29f1b0fcc2c6d36069be1463f",
+    "gateB": "047887af53d13c35e1cbc7c80eb3ded207c17577",
+    "base_before_publication": "fdb56ef3d2c6e2d65e66319e88cb91567a14f1c9",
+    "src_tree": "f678ddb23ee48bf2b302ed780c598d4115a54832",
+    "pyproject_blob": "99f273e44083986ae1b0ebdc138ae4e2ba2ce1ab"
+  }
 }

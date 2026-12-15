@@ -24,7 +24,15 @@ for k, h in sealed["files"].items():
 entries = {}
 for src in (home / "states").iterdir():
     name = src.name
-    assert read(src / "reservation.json")["freeze"] == sha(here / "freeze.json")
+    seal = "freeze.json" if name in sealed["remaining_in_order"] else "blocked/freeze.json"
+    assert read(src / "reservation.json")["freeze"] == sha(here / seal)
+    if name in sealed["remaining_in_order"]:
+        trace = read(src / "dense.json")
+        assert trace["active"] and (
+            trace["calls"] == []
+            if name in ("FY", "FZ")
+            else trace == read(here / "gateB.json")["checks"][name]["dense"]
+        )
     assert read(src / "started.json")["public_calls"] == 1
     assert read(src / "observation.json")["reductions"] == read(src / "observation.json")["audits"] == 1
     assert read(src / "imports.json")["wheel"] == sealed["wheel"]
@@ -47,6 +55,6 @@ for src in (home / "states").iterdir():
     assert read(home / ("review-" + name) / "result.json")["agrees"]
     print(name, entries[name], flush=True)
 gate = read(here / "gateB.json")
-assert gate["public_calls"] == len(entries) <= 8
+assert gate["public_calls"] == len(gate["required"]) == 6 and len(entries) == 8
 assert gate["passed"] or not set(entries).intersection({"FY", "FZ"})
 (out / "exports.json").write_text(json.dumps(entries, sort_keys=True, indent=2) + "\n")

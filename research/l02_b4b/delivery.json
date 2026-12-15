@@ -1,17 +1,17 @@
 {
   "archives": {
     "L02-B4b-full.zip": {
-      "bytes": 251248452,
-      "sha256": "51f34c5945716adcf76197a5d943f12dc945497459430813dd479bd8c0483785"
+      "bytes": 261352174,
+      "sha256": "26472003521b4ed52d4813b77c94c61b978e3130dd07752b09565e5d3eaa153b"
     },
     "L02-B4b-public.zip": {
-      "bytes": 26406182,
-      "sha256": "c1e34566f43ca3bd25c10910004b3a9246cc91656b6d6dd55c3e85f785c6d9fb"
+      "bytes": 29598481,
+      "sha256": "3a0e88fecad4fbdd642e3e8c888c8aa0e186b235f1b030632ac3b6ed5e0ae2b4"
     }
   },
-  "public_calls": 4,
+  "public_calls": 8,
   "records": {
-    "package-archive": {
+    "package-archive-resume": {
       "command": {
         "adapter": {
           "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
@@ -24,26 +24,26 @@
           "-B",
           "E:\\qf_l02_b4b_20261215\\repo\\research\\l02_b4b\\package.py",
           "E:\\qf_l02_b4b_20261215",
-          "E:\\qf_l02_b4b_20261215\\package-archive"
+          "E:\\qf_l02_b4b_20261215\\package-archive-resume"
         ],
         "controlled": {
           "BLIS_NUM_THREADS": "1",
           "GOTO_NUM_THREADS": "1",
           "MKL_NUM_THREADS": "1",
           "MPLBACKEND": "Agg",
-          "MPLCONFIGDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive\\temp\\mpl",
+          "MPLCONFIGDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive-resume\\temp\\mpl",
           "NUMEXPR_NUM_THREADS": "1",
           "OMP_NUM_THREADS": "1",
           "OPENBLAS_NUM_THREADS": "1",
           "PIP_DISABLE_PIP_VERSION_CHECK": "1",
           "PYTHONNOUSERSITE": "1",
-          "TEMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive\\temp",
-          "TMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive\\temp",
-          "TMPDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive\\temp",
+          "TEMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive-resume\\temp",
+          "TMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive-resume\\temp",
+          "TMPDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-archive-resume\\temp",
           "VECLIB_MAXIMUM_THREADS": "1"
         },
-        "head": "dfbe1a99acb9c97dedc36bda0cd6027b929b9474",
-        "label": "package-archive",
+        "head": "047887af53d13c35e1cbc7c80eb3ded207c17577",
+        "label": "package-archive-resume",
         "limits": {
           "archive_limit": 1073741824,
           "disk_floor": 4294967296,
@@ -54,13 +54,13 @@
           "temporary_limit": 1073741824,
           "total_limit": 16777216
         },
-        "prior_s": 216.89218800001254,
+        "prior_s": 317.9401654000176,
         "reservation": null,
-        "seal": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+        "seal": "7f069297e9b19f82388a7e2b8e5a9d9e44567c8f94b33ce81eabfab853d81d26",
         "seconds": 1200,
         "source_sha256": "6f3c8538ff14e2a1ae32319bcee68dab12e40f21f4b418b3c27522f9c26a0e2e",
         "stage": "package",
-        "utc": "2026-12-15T11:41:25.590301+00:00"
+        "utc": "2026-12-15T12:35:16.099801+00:00"
       },
       "receipt": {
         "active_process_limit": 32,
@@ -71,24 +71,24 @@
           "stdout": 195,
           "total": 195
         },
-        "charged_s": 27.379813899999135,
-        "command_sha256": "4c36b6e51a0caa915340123e48782972306093db138b60e53a47bf9d9e7fa76a",
-        "cpu_kernel_seconds": 1.71875,
-        "cpu_user_seconds": 25.25,
-        "cumulative_s": 244.27200190001167,
-        "elapsed_seconds": 27.37960749999911,
+        "charged_s": 28.69850490000681,
+        "command_sha256": "08a1b340a90a699b3173b6cc355f3f1def2194b006d9ed3019f6f0738a7db28c",
+        "cpu_kernel_seconds": 2.03125,
+        "cpu_user_seconds": 26.4375,
+        "cumulative_s": 346.6386703000244,
+        "elapsed_seconds": 28.69826400000602,
         "exit_code": 0,
-        "finished": "2026-12-15T11:41:53.025277+00:00",
+        "finished": "2026-12-15T12:35:44.854370+00:00",
         "job_commit_limit_bytes": 4294967296,
-        "label": "package-archive",
+        "label": "package-archive-resume",
         "logs": {
           "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "stdout.log": "25ecbb7aa309b259b707b39ad626a4799eaea917fbb239fdc143871347c9a49e"
+          "stdout.log": "0520df537cad5b80bdb04663d5dcda4275541d5c37b0ab47fb2028a512c7fc10"
         },
-        "peak_job_commit_bytes": 23638016,
-        "peak_sampled_archive_bytes": 277654634,
+        "peak_job_commit_bytes": 24707072,
+        "peak_sampled_archive_bytes": 290950655,
         "peak_sampled_process_count": 3,
-        "peak_sampled_rss_bytes": 36626432,
+        "peak_sampled_rss_bytes": 37203968,
         "peak_sampled_temporary_bytes": 0,
         "rss_soft_limit_bytes": 4294967296,
         "stage": "package",
@@ -96,9 +96,9 @@
         "temporary_soft_limit_bytes": 1073741824
       },
       "stderr": "",
-      "stdout": "L02-B4b-public.zip 414 26406182 c1e34566f43ca3bd25c10910004b3a9246cc91656b6d6dd55c3e85f785c6d9fb\nL02-B4b-full.zip 477 251248452 51f34c5945716adcf76197a5d943f12dc945497459430813dd479bd8c0483785\n"
+      "stdout": "L02-B4b-public.zip 613 29598481 3a0e88fecad4fbdd642e3e8c888c8aa0e186b235f1b030632ac3b6ed5e0ae2b4\nL02-B4b-full.zip 680 261352174 26472003521b4ed52d4813b77c94c61b978e3130dd07752b09565e5d3eaa153b\n"
     },
-    "package-replay": {
+    "package-replay-resume": {
       "command": {
         "adapter": {
           "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
@@ -111,26 +111,26 @@
           "-B",
           "E:\\qf_l02_b4b_20261215\\repo\\research\\l02_b4b\\package.py",
           "E:\\qf_l02_b4b_20261215",
-          "E:\\qf_l02_b4b_20261215\\package-replay"
+          "E:\\qf_l02_b4b_20261215\\package-replay-resume"
         ],
         "controlled": {
           "BLIS_NUM_THREADS": "1",
           "GOTO_NUM_THREADS": "1",
           "MKL_NUM_THREADS": "1",
           "MPLBACKEND": "Agg",
-          "MPLCONFIGDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay\\temp\\mpl",
+          "MPLCONFIGDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay-resume\\temp\\mpl",
           "NUMEXPR_NUM_THREADS": "1",
           "OMP_NUM_THREADS": "1",
           "OPENBLAS_NUM_THREADS": "1",
           "PIP_DISABLE_PIP_VERSION_CHECK": "1",
           "PYTHONNOUSERSITE": "1",
-          "TEMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay\\temp",
-          "TMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay\\temp",
-          "TMPDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay\\temp",
+          "TEMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay-resume\\temp",
+          "TMP": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay-resume\\temp",
+          "TMPDIR": "E:\\qf_l02_b4b_20261215\\jobs\\package-replay-resume\\temp",
           "VECLIB_MAXIMUM_THREADS": "1"
         },
-        "head": "dfbe1a99acb9c97dedc36bda0cd6027b929b9474",
-        "label": "package-replay",
+        "head": "047887af53d13c35e1cbc7c80eb3ded207c17577",
+        "label": "package-replay-resume",
         "limits": {
           "archive_limit": 1073741824,
           "disk_floor": 4294967296,
@@ -141,13 +141,13 @@
           "temporary_limit": 1073741824,
           "total_limit": 16777216
         },
-        "prior_s": 244.27200190001167,
+        "prior_s": 346.6386703000244,
         "reservation": null,
-        "seal": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+        "seal": "7f069297e9b19f82388a7e2b8e5a9d9e44567c8f94b33ce81eabfab853d81d26",
         "seconds": 1200,
         "source_sha256": "6f3c8538ff14e2a1ae32319bcee68dab12e40f21f4b418b3c27522f9c26a0e2e",
         "stage": "package",
-        "utc": "2026-12-15T11:41:53.626331+00:00"
+        "utc": "2026-12-15T12:35:45.441334+00:00"
       },
       "receipt": {
         "active_process_limit": 32,
@@ -155,27 +155,27 @@
         "archive_soft_limit_bytes": 1073741824,
         "captured_bytes": {
           "stderr": 0,
-          "stdout": 169,
-          "total": 169
+          "stdout": 260,
+          "total": 260
         },
-        "charged_s": 11.507023399994068,
-        "command_sha256": "7b053b0ddaf2311479a0205ddbab7fa056bda8175aac878839e8c231415719fd",
-        "cpu_kernel_seconds": 1.078125,
-        "cpu_user_seconds": 9.28125,
-        "cumulative_s": 255.77902530000574,
-        "elapsed_seconds": 11.50683189999836,
+        "charged_s": 14.675882700001239,
+        "command_sha256": "0a4a83d1e53d175e8548e756c1986754c317419dab18afb7e94268d2f14d081a",
+        "cpu_kernel_seconds": 1.8125,
+        "cpu_user_seconds": 10.84375,
+        "cumulative_s": 361.3145530000256,
+        "elapsed_seconds": 14.675696500009508,
         "exit_code": 0,
-        "finished": "2026-12-15T11:42:05.187079+00:00",
+        "finished": "2026-12-15T12:36:00.170061+00:00",
         "job_commit_limit_bytes": 4294967296,
-        "label": "package-replay",
+        "label": "package-replay-resume",
         "logs": {
           "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "stdout.log": "1160949906b313104c84d74ca08c3a1a751273a4894f049c5409e29c4d7a23ae"
+          "stdout.log": "1aa206214c6c07ae1a59cc9ab2c97a89f0f102a9a37d88f54b0aefcaa559b99f"
         },
-        "peak_job_commit_bytes": 167026688,
-        "peak_sampled_archive_bytes": 92433683,
+        "peak_job_commit_bytes": 166494208,
+        "peak_sampled_archive_bytes": 100265540,
         "peak_sampled_process_count": 5,
-        "peak_sampled_rss_bytes": 162287616,
+        "peak_sampled_rss_bytes": 162009088,
         "peak_sampled_temporary_bytes": 0,
         "rss_soft_limit_bytes": 4294967296,
         "stage": "package",
@@ -183,9 +183,9 @@
         "temporary_soft_limit_bytes": 1073741824
       },
       "stderr": "",
-      "stdout": "3.3394177462078184e-15 True\nNR3 True\nNR4 True\nNR5 True\nNR6 True\nverified 414 members {'NR3': True, 'NR4': True, 'NR5': True, 'NR6': True} gate B False new calls 0\n"
+      "stdout": "3.3394177462078184e-15 True\nFY False\nFZ False\nNR1 True\nNR2 True\nNR3 True\nNR4 True\nNR5 True\nNR6 True\nverified 613 members {'FY': False, 'FZ': False, 'NR1': True, 'NR2': True, 'NR3': True, 'NR4': True, 'NR5': True, 'NR6': True} gate B True new calls 0\n"
     }
   },
-  "total_jobs": 30,
-  "total_s": 255.77902530000574
+  "total_jobs": 51,
+  "total_s": 361.3145530000256
 }

@@ -34,7 +34,7 @@ models = read(home / "prepare/models.json")
 prior = read(home / "package-supplement/previous_jobs.json")
 hist = read(home / "B4a/data/history.json")
 cells = ["NR" + str(i) for i in range(1, 7)] + ["FY", "FZ"]
-figures = home / "package-figures"
+figures = home / "package-figures-resume"
 for f in figures.glob("*.png"):
     (here / "figures").mkdir(exist_ok=True)
     shutil.copyfile(f, here / "figures" / f.name)
@@ -47,7 +47,10 @@ for f, to in (
     (home / "elementary-fixture/invariance.json", "invariance.json"),
     (home / "build-data/inventory.json", "inventory.json"),
 ):
-    shutil.copyfile(f, here / to)
+    assert f.read_bytes() == (here / to).read_bytes()
+for f in (home / "package-analysis").iterdir():
+    shutil.copyfile(f, here / f.name)
+new = read(here / "readback.json")
 reg, events, energy, detail = [], [], [], {}
 A = read(home / "elementary-fixture/operators.json")
 element = []
@@ -141,6 +144,20 @@ for key in cells:
             defined=check["counts"].get("defined", 0),
             undefined=check["counts"].get("non_coplanar", 0),
         )
+        if key in new:
+            extra = new[key]
+            moment = next(
+                item for item in extra["native_equilibrium"] if item["name"] == "equilibrium:global_moment_balance"
+            )
+            event.update(
+                native_moment_status=moment["status"],
+                native_moment_value=moment["value"],
+                dense_calls=len(extra["dense"]["calls"]),
+            )
+            if not nr:
+                event.update(
+                    delta_from_refusal_um=extra["delta_um"], direction_error_percent=100 * extra["relative_error"]
+                )
         for k, r in d["comparisons"].items():
             summary[k + "_abs"] = r["absolute"]
             summary[k + "_relative"] = r["relative"]
@@ -149,6 +166,10 @@ for key in cells:
             api=d["api"],
             policy=d["policy"]["verdict"],
             accuracy="PASS" if d["precise"] else "FAIL",
+            mechanics="PASS" if d["mechanics"] and check["mechanics"] else "FAIL",
+            moment_gate="PASS" if max(d["balance"]["moment"], check["ratios"]["moment"]) <= 1e-8 else "FAIL",
+            recovery_checked=d["recovered"] and check["recovery"],
+            drill_share=d["drill_share"],
             **d["balance"],
             work_J=d["work_J"],
             partition_gap=d["partition_gap"],
@@ -170,19 +191,17 @@ for key in cells:
                 )
             )
         detail[key] = dict(input=row, decision=summary, primary=d, independent=check)
+        if key in new:
+            detail[key]["resumption"] = new[key]
     reg.append(summary)
     events.append(event)
 table("REGRESSION_MATRIX.csv", reg)
 table("GLOBAL_RESULTS.csv", events)
 table("ENERGY_BREAKDOWN.csv", energy)
 write("REGRESSION_MATRIX.json", detail)
-write(
-    "gateB.json",
-    dict(
-        required=cells[:6],
-        passed=all(k["verdict"] == "PASS" for k in reg[:6]),
-        decisions={k["cell"]: k["verdict"] for k in reg[:6]},
-        public_calls=sum(k["api"] != "NOT_EXECUTED" for k in reg),
-    ),
-)
+gate = read(here / "gateB.json")
+assert gate["decisions"] == {k["cell"]: k["verdict"] for k in reg[:6]}
+assert gate["public_calls"] == 6 and len(reg) == 8
+first = read(here / "blocked/REGRESSION_MATRIX.json")
+assert all(detail[k] == first[k] for k in ("NR3", "NR4", "NR5", "NR6"))
 print("cells", [(r["cell"], r["verdict"]) for r in reg], flush=True)

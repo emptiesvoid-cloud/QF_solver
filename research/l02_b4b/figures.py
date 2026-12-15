@@ -126,7 +126,13 @@ for i in range(6):
     limits = dict(center=0.01, w=0.01, work=0.02, M=0.05, Q=0.10)
     fraction = max(v / (1e-8 if i < 2 else limits.get(s, 0.01)) for s, v in done[k]["accuracy"].items()) * 100
     ax.barh(i, fraction, color=blue, height=0.55)
-    ax.text(fraction + 1.5, i, fr(fraction, 1) + " %", va="center", fontsize=9)
+    ax.text(
+        fraction + 1.5,
+        i,
+        (fr(fraction, 1) if fraction > 0.1 else f"{fraction:.2e}".replace(".", ",")) + " %",
+        va="center",
+        fontsize=9,
+    )
 ax.axvline(100, color=amber, linestyle="--")
 ax.set_yticks(range(6), labels)
 ax.invert_yaxis()
@@ -141,7 +147,7 @@ fig, ax = page(
     "Poutre M2   |   Défaut de moment extérieur",
     "B4, deux refus publics. "
     + (
-        "B4b, bilans sur les deux appels."
+        "B4b, états retournés (losanges). Les deux audits natifs signalent WARNING."
         if yes
         else "B4b, phase C non exécutée. Les valeurs après transport restent inconnues."
     ),
@@ -152,6 +158,8 @@ for i, k in enumerate(("FY", "FZ")):
     ax.text(i - 0.09, val * 2, fr(val, 6), ha="center", color=amber, fontsize=9)
     if k in done:
         ax.scatter(i + 0.09, done[k]["balance"]["moment"], s=65, color=blue, marker="D")
+        y = done[k]["balance"]["moment"]
+        ax.text(i + 0.09, y / 6, f"{y:.3e}".replace(".", ","), ha="center", color=blue, fontsize=9)
     else:
         ax.text(i + 0.09, 1e-4, "B4b\nnon exécuté", ha="center", color=muted, fontsize=9)
 ax.set(yscale="log", ylim=(1e-12, 10), xlim=(-0.5, 1.5), ylabel="Norme du défaut / PL")
@@ -163,8 +171,8 @@ save(fig, "05-moments")
 
 fig, axes = page(
     "Poutre M2   |   Déplacement signé au nœud 242",
-    "Orange, déplacement joint au refus B4. Bande S3–S4 en vert. "
-    + ("Losange, B4b." if yes else "Aucun déplacement B4b calculé."),
+    "Orange, refus B4. Trait vertical, bande S3–S4 à cette échelle. "
+    + ("Losange, état retourné B4b." if yes else "Aucun déplacement B4b calculé."),
     cols=2,
 )
 for i, (ax, k) in enumerate(zip(axes, ("FY", "FZ"))):
@@ -174,9 +182,17 @@ for i, (ax, k) in enumerate(zip(axes, ("FY", "FZ"))):
     ax.axvspan(lo, hi, alpha=0.27, color=blue)
     ax.axvline((lo + hi) / 2, color=blue, lw=1.4)
     ax.scatter(v, 0.60, c=amber, s=55)
-    ax.text(v, 0.70, fr(v) + " µm", color=amber, ha="right", weight="bold")
+    ax.text(v, 0.70, fr(v) + " µm", color=amber, ha="left", weight="bold")
     if k in done:
         ax.scatter(done[k]["observations"][0], 0.36, marker="D", s=55, color=blue)
+        ax.text(
+            done[k]["observations"][0],
+            0.45,
+            fr(done[k]["observations"][0]) + " µm",
+            ha="right",
+            color=blue,
+            weight="bold",
+        )
     ax.text(
         0.05,
         0.12,
@@ -216,3 +232,57 @@ bx.legend(loc="upper center", ncols=2, fontsize=9)
 for a in (ax, bx):
     a.grid(color=light)
 save(fig, "07-roof")
+
+
+fig, axes = page(
+    "Poutre M2   |   Ligne moyenne et réactions au pied",
+    "États retournés. Composantes globales des déplacements et forces d’appui. Le tableau REACTIONS inclut les couples.",
+    rows=2,
+    cols=2,
+    h=7.6,
+)
+fig.subplots_adjust(left=0.11, right=0.96, top=0.755, bottom=0.09, wspace=0.34, hspace=0.46)
+for j, k in enumerate(("FY", "FZ")):
+    p = dict(np.load(home / "states" / k / "primary.npz"))
+    x = p["xyz"]
+    u = p["u"][p["dofs"]]
+    r = p["reactions"][p["dofs"]]
+    ax, bx = axes[j]
+    ax.axhline(0, color=light)
+    for i, color, label in ((1, blue, "UY"), (2, amber, "UZ")):
+        ax.plot(x[2::5, 0] * 1e3, u[2::5, i] * 1e6, label=label, color=color, linewidth=2.2)
+    ax.set(xlabel="Abscisse initiale x (mm)", ylabel=k + "   ·   Déplacement (µm)")
+    for i, color, label in ((0, navy, "X"), (1, blue, "Y"), (2, amber, "Z")):
+        bx.bar(np.arange(5) + (i - 1) * 0.245, r[:5, i], width=0.24, color=color, label=label)
+    bx.set_xticks(np.arange(5), list(range(5)))
+    bx.set(xlabel="Nœud encastré", ylabel=k + "   ·   Force (N)", ylim=(-42, 42))
+    for plot in (ax, bx):
+        plot.grid(axis="y", color=light)
+        plot.legend(loc="upper left", ncols=3, fontsize=9)
+save(fig, "08-beam")
+
+fig, axes = page(
+    "Poutre M2   |   Où se répartit l’énergie de déformation",
+    "À gauche, part intégrée par contribution. À droite, cumul de l’énergie de perçage depuis l’encastrement.",
+    cols=2,
+    h=5.1,
+)
+fig.subplots_adjust(left=0.09, right=0.95, bottom=0.21, top=0.73, wspace=0.34)
+ax, bx = axes
+for j, k in enumerate(("FY", "FZ")):
+    p = dict(np.load(home / "states" / k / "primary.npz"))
+    e = np.load(home / ("verify-" + k) / "local.npz")["energy"]
+    xc = p["xyz"][p["conn"], 0].mean(1)
+    groups = np.rint(xc / 0.00635 - 0.5).astype(int)
+    drill = np.bincount(groups, weights=e[:, 3])
+    assert len(drill) == 48
+    color = (blue, amber)[j]
+    ax.bar(np.arange(4) + (j - 0.5) * 0.37, 100 * e.sum(0) / e.sum(), width=0.36, color=color, label=k)
+    bx.plot(np.linspace(0, 304.8, 49), np.r_[0, 100 * drill.cumsum() / drill.sum()], label=k, color=color, lw=2.2)
+ax.set_xticks(range(4), ["Membrane", "Flexion", "Cisaillement", "Perçage"], rotation=18, ha="right", fontsize=9)
+ax.set(ylabel="Part de l’énergie totale (%)", ylim=(0, 60))
+bx.set(xlabel="Abscisse x (mm)", ylabel="Part du perçage cumulé (%)", ylim=(0, 104))
+for plot in axes:
+    plot.grid(axis="y", color=light)
+    plot.legend(loc="upper left", ncols=2)
+save(fig, "09-energy")

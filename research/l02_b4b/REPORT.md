@@ -1,6 +1,8 @@
 # L02-B4b · Transport cinématique MITC4 sur quadrilatère gauchi
 
-**Décision BLOCKED.** Le transport restaure les invariances sur les quatorze géométries locales. Les quatre non-régressions exécutées réussissent. La phase B requiert aussi deux appels incompatibles avec l’interdiction de densification en l’état. Le verrou B reste fermé. Aucun résultat de la poutre pré-vrillée n’a été produit par la nouvelle wheel.
+**KEEP_EXPERIMENTAL_CANDIDATE · Ne pas intégrer en l’état.** Les six non-régressions sont satisfaites et les deux états M2 sont retournés par l’API avec politique WARNING. Les défauts de moment tombent sous 4 × 10⁻¹⁰ PL. Les déplacements dépassent très largement les bandes de référence. **FY et FZ échouent à 1 %**, avec respectivement 105,183 % et 126,612 % d’erreur. Le perçage représente plus de la moitié de l’énergie des deux états. Le transport seul ne démontre donc pas une formulation précise sur cette poutre.
+
+Le [verdict initial BLOCKED](blocked/REPORT.md) à [4d5a800d2](https://github.com/emptiesvoid-cloud/QF_solver/tree/4d5a800d2c6d62bf853e37b5c271667f94ada175/research/l02_b4b) est conservé. La [décision Owner du 15 décembre 2026](OWNER-2026-12-15.md) a permis les seuls diagnostics denses des patchs B1. Reprise dans la même PR et le même environnement, avec la wheel du commit `a334b8223` vérifiée avant tout appel. Aucun changement de formulation, de seuil ou de politique pendant la reprise.
 
 [Critères gelés](PROTOCOL.md) · [Dérivation](DERIVATION.md) · [Routes](IMPLEMENTATION.md) · [Méthodes](METHODS.md) · [Preuves](EVIDENCE.md) · [Limites](LIMITATIONS.md)
 
@@ -15,15 +17,21 @@
 | Stabilité élémentaire | PASS | Rang, noyau et inertie sur les seuls témoins |
 | Limite coplanaire | PASS | Aucun seuil géométrique ajouté |
 | Récupération native | PARTIAL | Centres, faces et convention B2a contrôlés. Q12 distribué natif non vérifié |
-| Non-régression globale | NOT_EXECUTED | Matrice complète non exécutée, 4 PASS sur 6 requis |
-| B4b FY — API | NOT_EXECUTED | Gate B incomplet |
-| B4b FZ — API | NOT_EXECUTED | Gate B incomplet |
-| Bilans B4b | NOT_EXECUTED | Aucune solution nouvelle sur M2 |
-| Précision B4b à 1 % | NOT_EXECUTED | Aucun écart après transport disponible |
+| NR1 | PASS | Patch régulier, 25 nœuds définis |
+| NR2 | PASS | Patch distordu, 25 nœuds définis par B2a |
+| Non-régressions globales | PASS | Six doubles lectures concordantes |
+| B4b FY — API | PASS | État retourné, politique WARNING |
+| B4b FZ — API | PASS | État retourné, politique WARNING |
+| B4b FY — Moment | PASS | 1,705 × 10⁻¹⁰ PL au critère de campagne, audit WARNING |
+| B4b FZ — Moment | PASS | 3,976 × 10⁻¹⁰ PL au critère de campagne, audit WARNING |
+| B4b FY — Précision | FAIL | 91,659146 µm, erreur 105,183 % |
+| B4b FZ — Précision | FAIL | 312,381411 µm, erreur 126,612 % |
 | Généralisation aux coques gauchies | NOT_DEMONSTRATED | Aucun argument de convergence |
 | Qualification produit | UNCHANGED | Aucune adoption ou promotion |
 
 ## A · Ce que le transport rétablit
+
+![Projection et bras nodaux](figures/01-projection.png)
 
 Le contrôle A1 sur la wheel B2a reproduit à l’octet les 12 rigidités et les 48 blocs transformés des témoins B4a. Sur le premier élément M1, la matrice native a bien le rang 18. Sa restriction aux trois rotations rigides physiques a deux directions d’action significatives. Le maximum centré est de 5,79344 × 10⁻³. Une sonde déformante donne un moment de 0,0323293 PL. Le témoin plan distordu donne 4,33 × 10⁻¹⁷ en action et 1,06 × 10⁻¹⁴ PL en moment.
 
@@ -54,7 +62,8 @@ Les deux plans XY, régulier et distordu, conservent les cinq matrices à l’oc
 
 | Cellule | API B4b | Politique | Résidu libre | Force | Moment | Énergie |
 |---|---|---|---:|---:|---:|---:|
-| NR1 et NR2 | Non exécutée | — | — | — | — | — |
+| NR1 · Régulier | Retournée | WARNING | 8,02 × 10⁻¹⁵ | 6,15 × 10⁻¹⁶ | 2,04 × 10⁻¹⁶ | 1,75 × 10⁻¹⁶ |
+| NR2 · Distordu | Retournée | WARNING | 3,02 × 10⁻¹⁵ | 3,15 × 10⁻¹⁶ | 2,42 × 10⁻¹⁶ | 0 |
 | NR3 · 2 mm | Retournée | PASS | 1,20 × 10⁻⁹ | 1,76 × 10⁻¹⁰ | 9,12 × 10⁻¹¹ | 5,81 × 10⁻¹² |
 | NR4 · 200 mm | Retournée | WARNING | 7,18 × 10⁻¹³ | 2,57 × 10⁻¹⁵ | 1,37 × 10⁻¹⁵ | 3,91 × 10⁻¹⁵ |
 | NR5 · E1 | Retournée | WARNING | 2,71 × 10⁻¹⁰ | 4,16 × 10⁻¹⁴ | 6,69 × 10⁻¹⁴ | 6,31 × 10⁻¹³ |
@@ -69,24 +78,77 @@ Les deux plans XY, régulier et distordu, conservent les cinq matrices à l’oc
 
 Sur NR6, les nœuds 820 et 860 donnent −302,608736 mm chacun. Les deux valeurs sont hors de la bande signée [−302,04, −302,00] mm. Leur distance relative de 0,188311 % satisfait le seuil B2b de 1 %. L’énergie de perçage représente 22,3094 J sur 4 840,2484 J, soit 0,460914 %. La lecture B2a retrouve 82 nœuds définis et 1 599 nœuds non coplanaires sans moyenne. Sur les trois plaques, les 1 353 nœuds par plaque sont définis.
 
-Les quatre CSR globales et réduites, les charges, déplacements, réactions, actions internes, résidus, énergies et champs élémentaires centraux et de face comparés sont identiques à l’octet aux données historiques. La [matrice de comparaison](REGRESSION_MATRIX.json) donne les écarts bruts et relatifs, le temps et la mémoire. Les quatre modèles ont un bras calculé nul sur leurs 5 440 facettes, y compris les bandes extrudées du toit. Ils contrôlent donc le cas limite. Ils n’évaluent pas l’effet d’un bras non nul dans une résolution.
+Sur les six modèles, les matrices CSR globales et réduites, les charges, déplacements, réactions, actions internes, résidus, énergies et champs élémentaires centraux et de face comparés sont identiques à l’octet aux données historiques. La [matrice de comparaison](REGRESSION_MATRIX.json) donne les écarts bruts et relatifs, le temps et la mémoire. La carte produit vaut exactement A sur les 5 472 facettes, y compris les bandes extrudées du toit. La reconstruction géométrique par aller-retour peut laisser jusqu’à 3,55 × 10⁻¹⁵ m d’arrondi. Les six comparaisons contrôlent la limite plane. Seule la phase C sollicite un bras effectif non nul dans une résolution.
 
 Les données nodales E1 de Q2 proviennent de la wheel B1. La moyenne brute de composantes locales et la moyenne dans un repère tangent commun B2a sont des grandeurs différentes. Sur E1, la différence brute maximale vaut 8,2302 × 10⁻⁸ m⁻¹ pour les courbures et 2,7762 × 10⁻¹¹ pour les déformations de cisaillement, soit 10,9721 % et 8,0628 % des échelles historiques. Ces deux comparaisons brutes dépassent 10⁻⁸ et sont conservées sous nodal_diff. Conformément au gel, la vérification à définition commune est la reconstruction indépendante des tenseurs et vecteurs B2a. Elle donne un écart relatif maximal de 4,51 × 10⁻¹⁶. Les intégrales Q12 sont reconstruites hors produit.
 
 ![Comparaison aux seuils](figures/04-regression.png)
 ![Déformée et réactions du toit](figures/07-roof.png)
 
-## B · Pourquoi deux lignes restent ouvertes
+### Reprise des patchs et ouverture de B
 
-NR1 et NR2 comportent 150 DDL dont 72 libres. La validation de rang, le diagnostic SPD du solveur et les audits globaux et réduits utilisent des conversions denses natives obligatoires à ces tailles. Le [contrat B1](../l02_b1/contract.json) les identifie explicitement. Les reproduire demanderait une autorisation limitée à ces diagnostics. Modifier les tailles, les options ou les gardes invaliderait l’essai. Les deux appels n’ont pas été consommés.
+Les six premières cellules du [tableau des résultats](GLOBAL_RESULTS.csv) ont chacune une décision de non-régression favorable. Les quatre dossiers NR3 à NR6 sont inchangés. NR1 et NR2 ont été exécutés ensuite, une seule fois chacun.
 
-Une lecture complémentaire des anciens états et un champ affine imposé localement sur les 32 faces des deux modèles confirment l’identité binaire des rigidités planes et un écart de déformation normalisé maximal de 1,59 × 10⁻¹⁵. Ces contrôles ne tiennent pas lieu d’appels publics.
+| Patch | Erreur déplacement | Erreur N | Erreur énergie | U (J) | Rang libre | λ min natif |
+|---|---:|---:|---:|---:|---:|---:|
+| NR1 | 4,01 × 10⁻¹⁵ | 3,06 × 10⁻¹⁵ | 1,05 × 10⁻¹⁵ | 0,000620 | 72/72 | 402,3283 |
+| NR2 | 2,87 × 10⁻¹⁵ | 2,29 × 10⁻¹⁵ | 1,22 × 10⁻¹⁵ | 0,000620 | 72/72 | 399,2981 |
 
-## C · Aucune mesure après transport sur la poutre
+Le seuil des trois erreurs vaut 10⁻⁸. Les deux travaux finaux valent 0,001240 J. Les matrices libres satisfont la factorisation de Cholesky et n’ont aucun mode nul au seuil natif. Le rang global vaut 144/150 dans les deux cas. Les valeurs propres ci-dessus documentent le diagnostic natif en DDL mixtes. La classification élémentaire de A utilise les DDL homogénéisés.
 
-La table 10 reproduite au contrat B4 impose le déplacement positif selon la charge au milieu du bord libre, nœud 242. Les bandes S3–S4 converties des pouces en µm sont [44,624244, 44,688252] pour FY et [137,837164, 137,852658] pour FZ. Les anciens diagnostics joints aux refus M2 donnent respectivement 46,306046 et 144,511392 µm. Les défauts historiques sont de 0,2204468965 PL et 0,5252991096 PL. Les quatre refus B4, y compris M1, restent des refus. Aucune réaction historique n’a été modifiée. Les déplacements de ces refus n’ont pas été introduits dans la rigidité candidate.
+Les 17 familles comparables par patch sont identiques à l’octet, y compris les déformations centrales, les résultantes et les contraintes de face. La déformation membranaire nodale de NR2 diffère de l’ancien export de 2,19500245 × 10⁻⁷ en norme infinie, soit **21,2141 %** de son échelle. La moyenne directe des composantes locales reproduit l’ancien export avec un écart nul. La moyenne transformée B2a donne le champ affine attendu à 3,60 × 10⁻¹⁵ près en relatif. La seconde lecture retrouve cette moyenne à 4,24 × 10⁻¹⁶ près. Sur NR1, l’écart brut entre conventions est nul. Comme sur E1, la distinction des définitions précède les appels. Les écarts bruts restent publiés.
 
-![Défauts des refus B4, données après transport absentes](figures/05-moments.png)
-![Déplacements diagnostiques et intervalles historiques](figures/06-tips.png)
+Le [relevé complet](DENSE_CALLS.csv) compte, **par patch**, deux conversions 72 × 72 pour le rang mécanique, une 72 × 72 pour la preuve SPD du sélecteur, puis deux conversions pour le spectre et une pour le rang de chacune des matrices 150 × 150 et 72 × 72. Soit neuf retours natifs par patch. Le banc n’en ajoute aucun. Le [verrou B](gateB.json) a été enregistré à six appels, avant FY, dans `047887af5`. Les anciens résultats du contrôle affine sans appel restent dans package-supplement.
 
-Le [verrou B](gateB.json) exige six succès relus. L’effet sur la précision, les réactions et le couplage global de la poutre reste donc inconnu. Le prochain pas minimal consiste à statuer sur les seuls diagnostics internes des patchs puis, si cela est autorisé, à consommer ces deux appels une fois sur la wheel gelée. Seule leur réussite ouvrirait les deux cellules M2 du mandat en cours. Aucun jalon supplémentaire ni aucune fusion ne sont proposés à ce stade.
+## C · Poutre pré-vrillée M2
+
+Deux appels séquentiels, sous FY puis FZ, sur les mêmes 192 facettes MITC4, 245 nœuds et 1 440 DDL libres. La traction de bord agit sur quatre arêtes, avec cinq forces nodales cohérentes. Le point de lecture est le nœud 242, au milieu du bord libre, composante positive selon la charge. L’API renvoie deux états, chacun avec cinq avertissements d’audit, politique WARNING et aucun blocage. Aucun retour de conversion dense globale ou réduite n’a été observé. La vérification de rang et le test SPD dense sont hors de la plage de taille native.
+
+| Charge | Diagnostic B4 refusé (µm) | Bande S3–S4 (µm) | B4b (µm) | Variation (µm) | Erreur à la bande |
+|---|---:|---:|---:|---:|---:|
+| FY | 46,306046 | 44,624244 à 44,688252 | 91,659146 | +45,353100 | **105,183253 %** |
+| FZ | 144,511392 | 137,837164 à 137,852658 | 312,381411 | +167,870019 | **126,612402 %** |
+
+L’erreur est la distance à la bande divisée par son milieu, avec conversion des pouces en mètres. Par rapport aux déplacements joints aux exceptions, les variations sont +97,9421 % et +116,1639 %. Les quatre refus historiques B4, y compris M1, restent des refus. Aucune réaction n’a été retouchée. Aucun déplacement rejeté n’a été appliqué à la rigidité candidate. L’échec de précision FY est distinct de la condition d’arrêt en B. Les deux lecteurs ont constaté cet échec avant le dernier appel FZ.
+
+![Déplacements signés et bandes de référence](figures/06-tips.png)
+
+### Bilans et politique
+
+| Charge | Résidu libre B4b | Force / P | Ancien moment / PL | Moment B4b / PL | Écart travail–2U | Écart de partition |
+|---|---:|---:|---:|---:|---:|---:|
+| FY | 1,351 × 10⁻⁹ | 6,705 × 10⁻¹⁰ | 0,2204468965 | 1,705 × 10⁻¹⁰ | 1,968 × 10⁻¹⁰ | 6,996 × 10⁻¹¹ |
+| FZ | 3,736 × 10⁻⁹ | 1,508 × 10⁻⁹ | 0,5252991096 | 3,976 × 10⁻¹⁰ | 1,965 × 10⁻¹⁰ | 2,676 × 10⁻¹¹ |
+
+Toutes les valeurs B4b sont inférieures à la limite scientifique 10⁻⁸. Les diagnostics internes conservent leurs propres normalisations et statuts. Le résidu libre relatif natif atteint 3,359 × 10⁻⁹ et 8,184 × 10⁻⁹. Le moment natif est **WARNING** entre 10⁻¹⁰ et 10⁻⁸. Les quatre autres avertissements concernent la force et trois contrôles de fermeture des contraintes. Les statuts et limites exacts figurent dans [readback.json](readback.json). La différence entre réaction et résidu sur les appuis est nulle. Le changement d’origine du torseur est vérifié sur trois origines à 4,07 × 10⁻¹⁶ PL près.
+
+![Moment extérieur avant et après transport](figures/05-moments.png)
+
+### Énergie et bras de levier
+
+| État | Membrane (µJ) | Flexion (µJ) | Cisaillement (µJ) | Perçage (µJ) | U (µJ) | Part du perçage |
+|---|---:|---:|---:|---:|---:|---:|
+| FY | 24,8645 | 73,9443 | 0,5095 | 104,5040 | 203,8222 | 51,2721 % |
+| FZ | 6,0360 | 311,7570 | 8,8803 | 368,0983 | 694,7716 | 52,9812 % |
+
+Les travaux finaux sont 407,6445 et 1 389,5433 µJ. Les 768 bras élément-nœud de chaque état mesurent entre 57,0602 et 57,1341 µm. Les corrections de translation atteignent 42,007 et 67,782 nm. Le changement du bloc translation–rotation, rapporté à la norme spectrale de la rigidité élémentaire homogénéisée, atteint 0,8179 %. La somme des couples d × f a une norme de 0,0511334 PL sous FY et 0,0291077 PL sous FZ. Elle compense le défaut obtenu en appliquant les actions projetées aux points physiques avec la seule rotation des axes. La fermeture de cette identité est meilleure que 2,77 × 10⁻¹⁶ PL sur ces **nouveaux** états. Ces valeurs ne sont pas les anciens défauts B4.
+
+À chaque nouveau déplacement fixé, l’emploi de A seul donnerait 273,4909 et 908,7705 µJ de membrane. Avec T, cette contribution baisse de 90,9085 % et 99,3358 %. La flexion et le cisaillement sont identiques à l’octet sur les 192 facettes. Le perçage varie directement de −0,01631 et −0,05183 µJ seulement. Ce calcul à champ fixé ne représente aucune seconde solution. Sous FZ, le premier quart de la portée concentre 62,68 % du perçage, contre 12,41 % sous FY. La part importante de stabilisation motive un examen de la cinématique déformante. Elle ne démontre pas à elle seule une cause unique ni la pertinence de modifier le coefficient.
+
+![Parts énergétiques et cumul spatial du perçage](figures/09-energy.png)
+
+### Déformée, réactions et conditionnement
+
+Au nœud 242, les paires (UY, UZ) en µm sont (91,6591, −112,1930) et (−112,1961, 312,3814). Le déplacement maximal en norme se situe au nœud 244, à 145,106 et 332,471 µm. Les deux travaux croisés sur les tractions de bord satisfont la réciprocité à 2,58 × 10⁻¹⁰ près après normalisation. Au pied, les efforts X s’opposent sous FY, avec des pics de 33,35 N. Sous FZ, la force Z au nœud central est −35,16 N et les deux nœuds extérieurs portent chacun +25,97 N. Les cinq appuis fournissent ensemble −4,4482216 N selon la charge. Leur moment autour de l’origine vaut −1,35581795 N·m en Z sous FY et +1,35581795 N·m en Y sous FZ. Voir [ligne moyenne](CENTERLINE.csv) et [réactions et couples](REACTIONS.csv).
+
+Les deux rigidités globales creuses sont identiques entre FY et FZ. Après homogénéisation par L, l’étendue diagonale vaut 4,103 × 10⁷. Les états chargés donnent des bornes inférieures de 1,705 × 10⁶ et 3,721 × 10⁶ pour le conditionnement en norme infinie. La positivité des diagonales, les énergies positives observées et la réciprocité ne prouvent ni le rang global ni l’absence d’un mode parasite. Le diagnostic natif indique une positivité non prouvée. La récupération au centre et aux faces est cohérente. Les 245 moyennes nodales incompatibles restent absentes dans chaque cas.
+
+![Déplacements sur la ligne moyenne et réactions au pied](figures/08-beam.png)
+
+## Bilan et décision proposée
+
+Huit appels publics sur huit, sans rejeu, dont quatre à la reprise. Deux contrôles techniques hors solveur ont précédé les quatre nouveaux appels, le premier interrompu par une erreur de lecture conservée. Les 49 travaux avant archivage totalisent 317,940 s, dont 69,463 s dans les huit processus d’invocation. Le pic est de 1 294 934 016 octets sur 4 Gio. Le [reçu final](delivery.json) ajoute le conditionnement et la relecture du ZIP dans le même compteur. Toutes les fins de Job Object ont zéro descendant actif. Aucune autre résolution n’est ouverte.
+
+**Maintenir la PR en brouillon.** Les invariances et la non-régression à bras nul sont établies sur le périmètre observé. Les deux échecs de précision sur les seules résolutions à bras non nul s’opposent à une recommandation d’intégration. Ni convergence ni généralisation aux coques gauchies. Qualification inchangée, Q12 natif **NOT_VERIFIED_NATIVE_POST**.
+
+Le prochain mandat minimal proposé serait une analyse hors solveur, sur les 192 facettes et les deux états déjà archivés, des déformations membranaires, des rotations de perçage et de leur compatibilité aux arêtes communes. Une décomposition des champs rigides et déformants par voisinage permettrait de localiser l’origine de la forte souplesse avant toute hypothèse supplémentaire. Aucun recalage, changement de formulation, nouveau calcul global ou jalon supplémentaire n’est engagé. Décision réservée à l’Owner.

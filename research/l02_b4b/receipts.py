@@ -16,7 +16,7 @@ def sha(p):
 jobs = {}
 for p in (home / "jobs").glob("*/receipt.json"):
     k = p.parent.name
-    if k.startswith("package-archive"):
+    if k in ("package-archive-resume", "package-replay-resume"):
         continue
     data = json.loads(p.read_bytes())
     cm = p.with_name("command.json")
@@ -29,7 +29,7 @@ for p in (home / "jobs").glob("*/receipt.json"):
     ctrl = json.loads(cm.read_bytes())
     assert all(v == "1" for k, v in ctrl["controlled"].items() if k.endswith("_NUM_THREADS"))
     jobs[k] = dict(receipt=data, command=ctrl, sha256=sha(p))
-assert set(k for k, v in jobs.items() if v["receipt"]["exit_code"]) == {"elementary", "build"}
+assert set(k for k, v in jobs.items() if v["receipt"]["exit_code"]) == {"elementary", "build", "package-preflight"}
 total = sum(v["receipt"]["charged_s"] for v in jobs.values())
 assert total < 7200
 summary = dict(
