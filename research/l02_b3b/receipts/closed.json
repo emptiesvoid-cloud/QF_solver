@@ -1,0 +1,16 @@
+{
+  "calls": 2,
+  "comparison_commit": "3c7b2994738fc4a728f83157824e20495cafc82c",
+  "comparison_entry": "93515a4f1c2e24957e0a891538ac909b575816159e7630aeb278bed1ac11a141",
+  "elapsed": 1199.3738312008209,
+  "note": "Missing sampled archive root in offline replay. Preserved exception. Same reader with an existing parent. No FEM invocation.",
+  "previous_exception": "eb02a65a0ec0b4d0717313e348ab4ae66628f654f58d30d6df9c46c9f3784b07",
+  "replay": {
+    "crossed.json": "da9642fe83574e80425a2a94e79652aeb030bc4c3a3f72949f4aca7ed33dfe9e",
+    "projections.csv": "30b40472dcb56503abd39da91faaac66838957f54c92814f788855917f41e44d",
+    "rotation_terms.csv": "78c23e22f8278ca17574a72afcebae121e5a5be8ab65806fa76ecdf1e7805abc",
+    "states.csv": "a502722cb8199c8cf0b1feadc8a5a24e8c0938ce5a960f57ce801a3599b9e840"
+  },
+  "summary": "4113b9e028d20d56c13eab89d10efd0d1434379a76dd4c564bf7f922bd185c95",
+  "utc": "2026-12-15T09:32:16.694450+00:00"
+}

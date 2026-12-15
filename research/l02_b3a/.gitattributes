@@ -1,0 +1,2 @@
+# Preserve historical mixed line endings byte for byte.
+** -text whitespace=cr-at-eol

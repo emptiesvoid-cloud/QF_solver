@@ -1,0 +1,310 @@
+{
+  "baseline": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+  "blas": 1,
+  "branch": "emptiesvoids-cloud/l02-b3b-mitc3-triangulation",
+  "cases": [
+    {
+      "compatible": true,
+      "description": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC3",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC3 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "distorted": false,
+      "family": "MITC3",
+      "fixed": 295,
+      "force_scale": 0.3242277876554809,
+      "free": 7823,
+      "geometry": {
+        "AC": 1280,
+        "B1_load_change_inf": 0.24980234001854737,
+        "BD": 0,
+        "angle_range_deg": [
+          44.99999999999987,
+          90.0
+        ],
+        "area": 0.8,
+        "area_max": 0.000312500000000002,
+        "area_min": 0.0003124999999999977,
+        "boundary_edges": 144,
+        "changed_facets": 1280,
+        "coverage_degree": 1,
+        "elements": 2560,
+        "incidence_histogram": [
+          0,
+          2,
+          2,
+          140,
+          0,
+          0,
+          1209
+        ],
+        "internal_condensed": 5120,
+        "jacobian_max": 0.0006250000000000012,
+        "jacobian_min": 0.0006249999999999957,
+        "length_max": 0.03535533905932741,
+        "length_min": 0.02499999999999991,
+        "macro_count": 1280,
+        "max_jacobian_condition": 2.6180339887499007,
+        "min_scaled_turn": 0.707106781186546,
+        "nodes": 1353,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "oriented_convex": true,
+        "per_element_points": 14
+      },
+      "id": "AC",
+      "kind": "plate",
+      "level": 3,
+      "loaded_sha256": "f83fbdb020c30cb36fa6b7f08ccf16424b7482356024bf6f6421bb4eedca7175",
+      "loads": {
+        "element_q8_q12": 1.5624856682766537e-15,
+        "independent": 2.0844120359801754e-15,
+        "input_moment": 5.136310335952117e-16,
+        "input_resultant": 1.7121034453173726e-16,
+        "model_vs_q12": 0.0,
+        "nodal_q8_q12": 6.948040119933918e-16,
+        "q12_moment": 5.136310335952117e-16,
+        "q12_resultant": 1.7121034453173726e-16,
+        "q8_moment": 6.84841378126949e-16,
+        "q8_resultant": 1.7121034453173726e-16
+      },
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {},
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "model_sha256": "92d8834fb78c47908eb3a96a5b7e47c05d0ac16a98727c488451406707b41994",
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b3b/native.py::test_state[AC]",
+      "nx": 40,
+      "ny": 32,
+      "pattern": "+1",
+      "route": "EXPERIMENTAL_ROUTE",
+      "scope": null,
+      "t": 0.002,
+      "total": 8118,
+      "wrenches": {
+        "input": [
+          0.0,
+          0.0,
+          -0.32422778765548094,
+          -0.12969111506219233,
+          0.16211389382774027,
+          0.0
+        ],
+        "q12": [
+          0.0,
+          0.0,
+          -0.32422778765548094,
+          -0.12969111506219233,
+          0.16211389382774027,
+          0.0
+        ],
+        "q8": [
+          0.0,
+          0.0,
+          -0.3242277876554808,
+          -0.1296911150621923,
+          0.16211389382774022,
+          0.0
+        ]
+      }
+    },
+    {
+      "compatible": true,
+      "description": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC3",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC3 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "distorted": false,
+      "family": "MITC3",
+      "fixed": 295,
+      "force_scale": 0.3242277876554809,
+      "free": 7823,
+      "geometry": {
+        "AC": 640,
+        "B1_load_change_inf": 0.24980234001854737,
+        "BD": 640,
+        "angle_range_deg": [
+          44.99999999999987,
+          90.0
+        ],
+        "area": 0.7999999999999999,
+        "area_max": 0.00031250000000000375,
+        "area_min": 0.0003124999999999968,
+        "boundary_edges": 144,
+        "changed_facets": 1280,
+        "coverage_degree": 1,
+        "elements": 2560,
+        "incidence_histogram": [
+          0,
+          2,
+          41,
+          62,
+          39,
+          0,
+          1209
+        ],
+        "internal_condensed": 5120,
+        "jacobian_max": 0.0006250000000000012,
+        "jacobian_min": 0.0006249999999999957,
+        "length_max": 0.03535533905932741,
+        "length_min": 0.02499999999999991,
+        "macro_count": 1280,
+        "max_jacobian_condition": 2.6180339887499007,
+        "min_scaled_turn": 0.707106781186546,
+        "nodes": 1353,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "oriented_convex": true,
+        "per_element_points": 14
+      },
+      "id": "COL",
+      "kind": "plate",
+      "level": 3,
+      "loaded_sha256": "fc0ec316ec487478be277ff58890f08effb5396ac2932d6f6866a9bf32aa22d7",
+      "loads": {
+        "element_q8_q12": 1.5624856682766537e-15,
+        "independent": 2.0844120359801754e-15,
+        "input_moment": 5.136310335952117e-16,
+        "input_resultant": 3.424206890634745e-16,
+        "model_vs_q12": 0.0,
+        "nodal_q8_q12": 6.948040119933918e-16,
+        "q12_moment": 5.136310335952117e-16,
+        "q12_resultant": 3.424206890634745e-16,
+        "q8_moment": 5.136310335952117e-16,
+        "q8_resultant": 6.84841378126949e-16
+      },
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {},
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "model_sha256": "389bbb3c015a2ceee75ad024492ee712265dc05de9c3e05510b0a835bd3f2c05",
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b3b/native.py::test_state[COL]",
+      "nx": 40,
+      "ny": 32,
+      "pattern": "(-1)^i",
+      "route": "EXPERIMENTAL_ROUTE",
+      "scope": null,
+      "t": 0.002,
+      "total": 8118,
+      "wrenches": {
+        "input": [
+          0.0,
+          0.0,
+          -0.32422778765548077,
+          -0.1296911150621922,
+          0.16211389382774033,
+          0.0
+        ],
+        "q12": [
+          0.0,
+          0.0,
+          -0.32422778765548077,
+          -0.1296911150621922,
+          0.16211389382774033,
+          0.0
+        ],
+        "q8": [
+          0.0,
+          0.0,
+          -0.32422778765548066,
+          -0.1296911150621922,
+          0.1621138938277403,
+          0.0
+        ]
+      }
+    }
+  ],
+  "contract_sha256": "199f7add55e5e13771aa6cc90106a996749bbe5cb922d0e10eb34ae81bd68ba0",
+  "elapsed": 1026.8313303008254,
+  "inputs": {
+    "inventory.json": "59d8b3540cb21cdd0349d37187e3d67b6949b6b0c4099c81f9ebfbcb64714916",
+    "models/AC/checks.json": "8401ba807c890192e591b78f42e0ad105f0ab72978fc835cf2a313879feaaa1e",
+    "models/AC/micro.json": "baf4fa14979acedd18744c4827c9e64470a763e767607ffff19e98653c8af054",
+    "models/AC/model.json": "92d8834fb78c47908eb3a96a5b7e47c05d0ac16a98727c488451406707b41994",
+    "models/AC/preflight.npz": "f130c18a13164e98b36279a8eeeff07f9973aafc9a18ca9d21b32377d1107601",
+    "models/COL/checks.json": "d754e8bff096ec1d06c49fc1b4876634b5f3094a3c8071fc8f43d8d309395682",
+    "models/COL/micro.json": "a94453d761a8af7be922fd8479d018a9bded59aba645b937bba224ab91daea39",
+    "models/COL/model.json": "389bbb3c015a2ceee75ad024492ee712265dc05de9c3e05510b0a835bd3f2c05",
+    "models/COL/preflight.npz": "83ff4616615aa73685815ff0783f24f4a6e31456b7cc9297a38337d2d701290e",
+    "predictions/AC/cells.csv": "9616aca23f6068afd0178651260548c084d6127f7225f6d420b69f200abb0273",
+    "predictions/AC/decimal.csv": "a89157d0f7edd84752b7f2f9e13666d3dd3d4521541d3be266f3189c881cc187",
+    "predictions/AC/fields.npz": "2173d4f157e0f12ca949355d4a95c8f40fda9590f09d8a176beecc64fe413dbd",
+    "predictions/AC/fixed.json": "4aceef72e3ac9828106ff8e547b03eff3685a66a767c558ab180265fc07e7398",
+    "predictions/COL/cells.csv": "71c4865277c3c03f998611a19d811817e28f7918021c59692420fd5ab749e782",
+    "predictions/COL/decimal.csv": "6fa042729ef06259c7bf01d4c999002b8780835e694764e489aba1156a66eb03",
+    "predictions/COL/fields.npz": "5dd61774ba4deff9968c305aac1c8c7b6f4b5f68c8129cbac8184493b0173a7d",
+    "predictions/COL/fixed.json": "55d3445f03a71966d97b4367625fef9005a42bafdbbf46e11e5ca7ed94eaab6d",
+    "predictions/DAM/cells.csv": "dc70d4f1219bfd4cf15d636fac98c7e34ab949620571e2a166d074973861db0b",
+    "predictions/DAM/decimal.csv": "250276addd10f37911314c18a2967385a124a68c1c0603d2de08f3398c5523cd",
+    "predictions/DAM/fields.npz": "e8d888e1cc2e4fcf0fb731f9e3b0b30fed47f669e9cd2a23a097e1b8aec0d21d",
+    "predictions/DAM/fixed.json": "2ff0c5a7f6f71c7b8f6f1e2df52e041415c6513d6c58e659481b88d50b5a14e1",
+    "predictions/DAM/operator.npz": "e4ca745e4688e7dc08fba9d5898efdec4beedaaf129b0ea32be0bb3a5eb0796a",
+    "predictions/historical_test/cells.csv": "dc70d4f1219bfd4cf15d636fac98c7e34ab949620571e2a166d074973861db0b",
+    "predictions/historical_test/crosscheck.json": "793e42dfcc0768ff293d377765117d72afea30716ca0212713dd504ac4742241",
+    "predictions/historical_test/decimal.csv": "3b63420b56fba769beeeccf3710f9b75742b00204b7a4f047198f22d7a97b55a",
+    "predictions/historical_test/diagnostic.json": "cf48ac04575e152b01d045135be1f748fd8459c8f66918f7db23993e162e9ae8",
+    "predictions/historical_test/fields.npz": "e8d888e1cc2e4fcf0fb731f9e3b0b30fed47f669e9cd2a23a097e1b8aec0d21d",
+    "predictions/historical_test/metrics.json": "ca08c33ad297225d263ab37a12179a75c4be7738ab27b950e38c9367fe9e918d",
+    "predictions/historical_test/nodal.csv": "72c84bd9171242f32287119b4cee04ac429f076dc75fd75f4ba943471699de5a",
+    "predictions/historical_test/recovered.npz": "ecc044537af5cb343b1d2ccec9cd0f9b93f296d988f9f5fb98ff9a4b1c34c3f8",
+    "preflight.json": "2e7d2a42639d8bf167351532618d35bd4ac61e716c7c15e8d7fe7345a3c27958",
+    "reference.json": "a8ff44385b6ae4709ea099338d673cc6662a3291fa425940578b7dd63189f455"
+  },
+  "invocations": 2,
+  "limits": {
+    "archive_limit": 2147483648,
+    "disk_floor": 2147483648,
+    "memory": 4294967296,
+    "processes": 256,
+    "rss_soft_limit": 4294967296,
+    "stream_limit": 8388608,
+    "temporary_limit": 2147483648,
+    "total_limit": 16777216
+  },
+  "max_per_call": 1200,
+  "max_wall": 3600,
+  "one_attempt": true,
+  "policy": true,
+  "protocol_sha256": "ca6336015264a014ff022d64f134ceb6b2dd65ff1140f2ab57f368e5ea6840b6",
+  "root_id": "qf_l02_b3b_20261215",
+  "schema": "L02-B3b-development-v1",
+  "source_commit": "9179a13def39efb71a2fd109bb5055c31f796b5e",
+  "source_sha256": "6b687cfd53d4693bb8c3ea76ba65fff3caa5b21d615605f1f55261114b57a20b",
+  "utc": "2026-12-15T09:29:24.124230+00:00",
+  "wheel_sha256": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+  "worktree_id": "l02-b3b"
+}
