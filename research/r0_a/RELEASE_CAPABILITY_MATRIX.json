@@ -477,10 +477,11 @@
       "qualification": "NOT_DEMONSTRATED",
       "observables": "C48 historique 91 observations globales et échec de comparaison des contraintes de trajectoires",
       "evidence": [
+        "qualification/studies/c48_frozen_global_030/registry.json",
         "https://github.com/emptiesvoid-cloud/QF_solver/pull/213",
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/215"
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218"
       ],
-      "limitations": "C48 exclu de la base Q3. Différences de contraintes Cauchy et limites de quadrature conservées. L04-B non intégré.",
+      "limitations": "C48 reste hors de la base Q3. Le contrôle historique de 91 observations globales ne transfère pas la précision des contraintes Cauchy entre trajectoires, en FAIL. La quadrature non affine reste PARTIAL. Aucun transfert C48 ni qualification générale du post-traitement démontré.",
       "delta_0212": "Travaux L04 postérieurs à 0.2.12, verdict produit non établi.",
       "release_wording": "Les travaux L04 restent soumis à leurs contrats et décisions distincts."
     },
@@ -1050,13 +1051,14 @@
       "formulation": "Étude de traction affine non linéaire à incréments",
       "usage": "Bloc TET10 à quatre états du dossier PR 215",
       "qualification": "NOT_DEMONSTRATED",
-      "observables": "Verdict proposé sur les champs globaux avec échec des coordonnées post-traitées",
+      "observables": "Déplacements et réactions du cube affine sur quatre états. PASS_NATIVE_NONLINEAR_AFFINE_BENCHMARK sur le témoin. Le FAIL historique de localisation des points est conservé.",
       "evidence": [
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/215"
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/215",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218"
       ],
-      "limitations": "Étude hors de la cible 77a92c88. Décision et intégration distinctes encore ouvertes. Aucune validation globale générale.",
+      "limitations": "Sur la tête cible 77a92c88, le correctif des coordonnées n’est pas intégré. #218 approuve la correction bornée, sous condition d’intégration. Les coordonnées post-traitées de #215 restent en FAIL historique. Pas de validation globale C48 ni de qualification générale.",
       "delta_0212": "Travail postérieur à 0.2.12 sur branche séparée.",
-      "release_wording": "L04-B propose une preuve bornée avec échec de récupération à conserver."
+      "release_wording": "L04-B propose une preuve mécanique bornée du cube affine. La correction de localisation est approuvée séparément sous condition d’intégration."
     },
     {
       "id": "R0A-062",
@@ -1860,6 +1862,25 @@
       "limitations": "État historique QUALIFIED_BOUNDED. WP10 qualifies only the homogeneous isotropic small-strain WEDGE6 consistent-mass modal route within the declared four-level first-three-mode refinement and four same-mesh Code_Aster PENTA6 comparisons. Modes four to six remain diagnostic for refinement; static evidence is not transferred automatically, and Newmark, harmonic, nonlinear, J2, TL and contact routes remain outside this record.",
       "delta_0212": "Décision historique 0.2.8 conservée dans le socle 0.2.12. Le transfert au produit courant exige la vérification des empreintes.",
       "release_wording": "Combinaison enregistrée historiquement sous le statut QUALIFIED_BOUNDED. Consulter la décision et ses limites."
+    },
+    {
+      "id": "R0A-111",
+      "domain": "Post-traitement",
+      "capability": "Correction L04-B-bis des points de Gauss",
+      "availability": "EXPERIMENTAL",
+      "formulation": "Position référentielle isoparamétrique X(ξ) = Σ Nₐ(ξ) Xₐ, distincte de la position actuelle",
+      "usage": "Correction candidate pour les routes et éléments contrôlés dans #218, non intégrée à la cible 77a92c88",
+      "qualification": "OWNER_ACCEPTED_BOUNDED",
+      "observables": "24 sites terminaux et 96 positions sur quatre états TET10 Hammer4. Erreur maximale normalisée 8,01 × 10⁻¹⁷ pour un seuil 10⁻¹⁰. Écart historique reproduit de 33,541 mm. Autres champs JSON, CSV et VTU identiques selon contrat. Matrice de 20 combinaisons et 200 sites.",
+      "evidence": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
+        "https://github.com/emptiesvoid-cloud/QF_solver/blob/d38010c0825fe2333889605745407fdf049de333/research/l04_b_bis/REPORT.md",
+        "https://github.com/emptiesvoid-cloud/QF_solver/blob/d38010c0825fe2333889605745407fdf049de333/research/l04_b_bis/RECOVERY_CONTRACT.md",
+        "https://github.com/emptiesvoid-cloud/QF_solver/blob/d38010c0825fe2333889605745407fdf049de333/research/l04_b_bis/REGRESSION_MATRIX.json"
+      ],
+      "limitations": "PASS_GAUSS_POINT_LOCALIZATION_FIX approuvé par Owner pour les cas vérifiés. Intégration sérielle et vérification après intégration confiées à R0-B. Le FAIL historique de #215 demeure. Les sorties centroïdales hors contrat, le transfert C48 et la qualification générale du post-traitement restent non démontrés. La précision Cauchy intertrajectoires C48 reste en FAIL, la quadrature non affine en PARTIAL.",
+      "delta_0212": "Correction du candidat #218 postérieure à 0.2.12. La cible actuelle ne contient pas la correction.",
+      "release_wording": "La correction de localisation référentielle est approuvée sur les routes et éléments vérifiés. Sa disponibilité dans la release dépend de son intégration."
     }
   ]
 }

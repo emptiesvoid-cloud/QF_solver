@@ -1,6 +1,6 @@
 # Écarts entre 0.2.12 et le candidat 0.3.0
 
-La comparaison porte sur le tag `v0.2.12` et la base cible `77a92c88f8a85e94fdbf8f13ea2013d9db99a36a`. Les preuves Q3 et les campagnes ouvertes sont recensées séparément. La présence d’un fichier ou d’une route à la cible ne transfère aucune qualification par elle-même.
+La comparaison porte sur le tag `v0.2.12` et la base cible `77a92c88f8a85e94fdbf8f13ea2013d9db99a36a`. La cible a avancé à `6ec3203a7658fbe6335ae534a27b67b39ea28041` avec les dossiers L02-B3f et B4e. Les sources produit sous `src/solveur` restent identiques sur cet intervalle. Les preuves Q3 et les campagnes ouvertes sont recensées séparément. La présence d’un fichier ou d’une route à la cible ne transfère aucune qualification par elle-même.
 
 ## Interface et distribution
 
@@ -33,5 +33,7 @@ La [PR #212](https://github.com/emptiesvoid-cloud/QF_solver/pull/212) rapporte u
 La [PR #216](https://github.com/emptiesvoid-cloud/QF_solver/pull/216) propose un ordre temporel Newmark de 1,9672 à 1,9991 sur le seul TET4 L01 à un DDL libre. Les trois pas raffinés dépassent le seuil absolu de résidu terminal. Les audits restent `WARNING`. La convergence spatiale et les résonances mal conditionnées restent ouvertes.
 
 La [PR #215](https://github.com/emptiesvoid-cloud/QF_solver/pull/215) propose un succès borné pour quatre états de traction affine TET10 StVK. Le contrôle des coordonnées natives échoue de 33,54 mm au maximum et la récupération reste `PARTIAL`. Le cas C48 non affine reste distinct, avec échec local entre trajectoires et défaut d’exactitude des quadratures natives. Les résultats des PR #212, #215 et #216 restent attachés à leurs identités. Leur intégration et les décisions de portée ne sont pas anticipées.
+
+La [PR #218](https://github.com/emptiesvoid-cloud/QF_solver/pull/218) propose la correction de restitution des positions de référence des points d’intégration. La décision Owner approuve `PASS_GAUSS_POINT_LOCALIZATION_FIX` pour les routes et familles contrôlées. La wheel candidate vérifie 24 sites terminaux et 96 positions sur quatre états, avec un écart maximal de 8,01 × 10⁻¹⁷ du diamètre pour une limite de 10⁻¹⁰. La matrice de régression couvre 20 combinaisons et 200 sites. Les autres champs comparés restent identiques. Le correctif produit de cette branche est absent de la cible `6ec3203a`. La proposition `L04_RESEARCH_CLOSED_FOR_030` dépend de l’intégration conforme et conserve les échecs historiques de localisation et de Cauchy. Elle ne modifie pas la qualification générale du post-traitement.
 
 Cette comparaison n’a lancé aucune résolution FEM. Les différences de code existantes ne sont pas des modifications de formulation réalisées par cet audit.

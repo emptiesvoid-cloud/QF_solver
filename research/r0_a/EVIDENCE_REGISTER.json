@@ -15,7 +15,8 @@
       "scope": "Plaques isotropes coplanaires et patchs affines, trois épaisseurs.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B2A",
@@ -27,7 +28,8 @@
       "scope": "Récupération nodale à déplacement fixé et contributions compatibles.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B2B",
@@ -39,7 +41,8 @@
       "scope": "Toit Scordelis–Lo, deux niveaux et deux UZ signés.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/95c5274b51b579d5ccc98b8ace8ee7a93c9feb4e/research/l02_b2b/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/95c5274b51b579d5ccc98b8ace8ee7a93c9feb4e/research/l02_b2b/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B3A",
@@ -51,7 +54,8 @@
       "scope": "MITC3, sensibilité du cisaillement aux diagonales.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/71142ef4a7868e0ea0a435c6640481347d383e98/research/l02_b3a/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/71142ef4a7868e0ea0a435c6640481347d383e98/research/l02_b3a/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B3B",
@@ -63,7 +67,8 @@
       "scope": "MITC3, erreur distribuée de cisaillement selon la triangulation.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/71142ef4a7868e0ea0a435c6640481347d383e98/research/l02_b3b/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/71142ef4a7868e0ea0a435c6640481347d383e98/research/l02_b3b/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B3C",
@@ -75,7 +80,8 @@
       "scope": "MITC3, raffinement et échecs de résidu conservés.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/86f840f269591834b4dfb3049943050434ba8606/research/l02_b3c/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/86f840f269591834b4dfb3049943050434ba8606/research/l02_b3c/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B3D",
@@ -87,7 +93,8 @@
       "scope": "Diagnostic algébrique des systèmes archivés MIXTE uniquement.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/334e05a8f646af636b67008d6fbb77ad219f1c58/research/l02_b3d/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/334e05a8f646af636b67008d6fbb77ad219f1c58/research/l02_b3d/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B3E",
@@ -99,7 +106,8 @@
       "scope": "TRACE aux rotations prescrites, défaut de cisaillement et échecs de résidu.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/7f9ae1ad66cd664d36e40999ea21fbb139de8b92/research/l02_b3e/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/7f9ae1ad66cd664d36e40999ea21fbb139de8b92/research/l02_b3e/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B3F",
@@ -111,7 +119,8 @@
       "scope": "Champs cinématiques prescrits et condensation, causalité d’équilibre ouverte.",
       "status": "research_outside_Q3_base",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/9bd29f97fe29c4a236de055ab6371490180618c9/research/l02_b3f/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/9bd29f97fe29c4a236de055ab6371490180618c9/research/l02_b3f/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B4",
@@ -123,7 +132,8 @@
       "scope": "Poutre pré-vrillée, refus du contrôle de moment MITC4 et écarts MITC3.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B4A",
@@ -135,7 +145,8 @@
       "scope": "Transport des sommets physiques et projetés.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/824a450b40c9bfb6e297783ea2be4abb373fd016/research/l02_b4a/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/824a450b40c9bfb6e297783ea2be4abb373fd016/research/l02_b4a/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B4B",
@@ -147,7 +158,8 @@
       "scope": "Candidat mécanique #200 hors cible, deux échecs de précision.",
       "status": "research_outside_Q3_base",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/eb74dff1184d3f1d2af7645fa0c63a6c048891d8/research/l02_b4b/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/eb74dff1184d3f1d2af7645fa0c63a6c048891d8/research/l02_b4b/REPORT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-B4C",
@@ -159,7 +171,8 @@
       "scope": "Comparaison de deux opérateurs, bloc de membrane dominant, causalité physique ouverte.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/d3c7e084d491c8233d11448c555e646da2d39df0/research/l02_b4c/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/d3c7e084d491c8233d11448c555e646da2d39df0/research/l02_b4c/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B4D",
@@ -171,7 +184,8 @@
       "scope": "Directions de réduction basse, pas de témoin hélicoïde manufacturé exécuté.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/3a03e0d36ab4127e4db741e268dd7d34234c7b16/research/l02_b4d/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/3a03e0d36ab4127e4db741e268dd7d34234c7b16/research/l02_b4d/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B4E",
@@ -183,7 +197,8 @@
       "scope": "Champ imposé D2 et bissectrice, résultat local uniquement.",
       "status": "research_outside_Q3_base",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/b9e373e4d7e72b7728a8076c700a53ac314d7943/research/l02_b4e/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/b9e373e4d7e72b7728a8076c700a53ac314d7943/research/l02_b4e/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B5",
@@ -195,7 +210,8 @@
       "scope": "Raasch, échecs des deux niveaux et variation sous raffinement.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/bee544960da6120c5d5ff09725b0224d2820f641/research/l02_b5/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/bee544960da6120c5d5ff09725b0224d2820f641/research/l02_b5/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B5A",
@@ -207,7 +223,8 @@
       "scope": "Raasch, transfert de couples et densité de perçage, FAIL brut de membrane.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/54d844d3654759026ace03508d5db586992af06e/research/l02_b5a/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/54d844d3654759026ace03508d5db586992af06e/research/l02_b5a/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B5B",
@@ -219,7 +236,8 @@
       "scope": "Couplage directeur, torsion et cisaillement sur deux facettes.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/159908493bbc03ebc40afe1fb7a2c1caeddc839a/research/l02_b5b/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/159908493bbc03ebc40afe1fb7a2c1caeddc839a/research/l02_b5b/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-B5C",
@@ -231,7 +249,8 @@
       "scope": "Bande cylindrique, couplage discret persistant, causalité Raasch partielle.",
       "status": "research_outside_Q3_base",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/73cd7332f09868ae6959db14417a237d979f698a/research/l02_b5c/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/73cd7332f09868ae6959db14417a237d979f698a/research/l02_b5c/REPORT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q1",
@@ -243,7 +262,8 @@
       "scope": "Inventaire historique des capacités et lacunes de qualification.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/07d4d347631010cc302c08d81335ade096c1c4b9/research/l02_q1/QUALIFICATION_AUDIT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/07d4d347631010cc302c08d81335ade096c1c4b9/research/l02_q1/QUALIFICATION_AUDIT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-Q2",
@@ -255,7 +275,8 @@
       "scope": "E1 MITC4 exact et relecture documentaire.",
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/286526958edfe000cb1ce1ee0954b845c069ebe8/research/l02_q2/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/286526958edfe000cb1ce1ee0954b845c069ebe8/research/l02_q2/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -267,7 +288,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/OWNER_DECISION_DRAFT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/OWNER_DECISION_DRAFT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -279,7 +301,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/SHELL_FINAL_REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/SHELL_FINAL_REPORT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -291,7 +314,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/RELEASE_SHELL_LIMITATIONS.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/RELEASE_SHELL_LIMITATIONS.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -303,7 +327,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/QUALIFICATION_MATRIX.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/QUALIFICATION_MATRIX.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -315,7 +340,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/PROVENANCE.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/PROVENANCE.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -327,7 +353,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/MITC3_QUALIFICATION_MATRIX.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/MITC3_QUALIFICATION_MATRIX.csv",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -339,7 +366,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/MITC4_QUALIFICATION_MATRIX.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/MITC4_QUALIFICATION_MATRIX.csv",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -351,7 +379,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/SHA256SUMS"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/SHA256SUMS",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L02-Q3",
@@ -363,7 +392,8 @@
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/POST_030_RESEARCH_ROADMAP.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/POST_030_RESEARCH_ROADMAP.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -375,7 +405,8 @@
       "scope": "Routes techniques par famille et restrictions déclarées.",
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/descriptors.py"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/descriptors.py",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -387,7 +418,8 @@
       "scope": "Politique de maturité et profils, distincts des décisions par empreinte.",
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/core/qualification.py"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/core/qualification.py",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -399,7 +431,8 @@
       "scope": "Lecture des décisions par observable et empreinte sans résolution.",
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/api/qualification_scope.py"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/api/qualification_scope.py",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -411,7 +444,8 @@
       "scope": "Couverture documentaire historique sans promotion de maturité.",
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/qualification/technical_content_coverage.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/qualification/technical_content_coverage.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -423,7 +457,8 @@
       "scope": "Catalogue des trois contrôles obligatoires GOV-030-C.",
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/.github/gov-030/checks-0.3.0.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/.github/gov-030/checks-0.3.0.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -435,7 +470,8 @@
       "scope": "Contrôles de fusion et identité du checkout.",
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/.github/gov-030/README.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/.github/gov-030/README.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -447,7 +483,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/hex20_r4_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/hex20_r4_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -459,7 +496,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -471,7 +509,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_frf_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_frf_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -483,7 +522,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_modal_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_modal_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -495,7 +535,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_newmark_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_newmark_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -507,7 +548,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_static_membrane_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_static_membrane_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -519,7 +561,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_static_wp04_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_static_wp04_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -531,7 +574,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_modal_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_modal_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -543,7 +587,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_lot07_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_lot07_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -555,7 +600,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_lot07_t2_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_lot07_t2_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -567,7 +613,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_scordelis_lo_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_scordelis_lo_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -579,7 +626,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_wp04_030_owner_promotion.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_wp04_030_owner_promotion.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "PRODUCT",
@@ -591,7 +639,8 @@
       "scope": "Reconnaissance historique limitée aux empreintes et observables déclarées dans le manifeste.",
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/shell_dynamic_030_owner_promotions.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/shell_dynamic_030_owner_promotions.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-A",
@@ -603,7 +652,8 @@
       "scope": "Transfert J23 discret, deux sondes et torseurs, résidu terminal WARNING.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-A",
@@ -615,7 +665,8 @@
       "scope": "Transfert J23 discret, deux sondes et torseurs, résidu terminal WARNING.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/PROVENANCE.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/PROVENANCE.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-A",
@@ -627,7 +678,8 @@
       "scope": "Transfert J23 discret, deux sondes et torseurs, résidu terminal WARNING.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/EVIDENCE.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/EVIDENCE.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-A",
@@ -639,7 +691,8 @@
       "scope": "Transfert J23 discret, deux sondes et torseurs, résidu terminal WARNING.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/DYNAMIC_CAPABILITY_MATRIX.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/DYNAMIC_CAPABILITY_MATRIX.csv",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-A",
@@ -651,7 +704,8 @@
       "scope": "Transfert J23 discret, deux sondes et torseurs, résidu terminal WARNING.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/J23_COMPARISONS.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/J23_COMPARISONS.csv",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-B1",
@@ -663,7 +717,8 @@
       "scope": "Transfert d’un TET4, doublet YZ et mode simple X, preuve archivée sans nouvelle résolution.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/REPORT.md",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-B1",
@@ -675,7 +730,8 @@
       "scope": "Transfert d’un TET4, doublet YZ et mode simple X, preuve archivée sans nouvelle résolution.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/PROVENANCE.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/PROVENANCE.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-B1",
@@ -687,7 +743,8 @@
       "scope": "Transfert d’un TET4, doublet YZ et mode simple X, preuve archivée sans nouvelle résolution.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/CHECKS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/CHECKS.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-B1",
@@ -699,7 +756,8 @@
       "scope": "Transfert d’un TET4, doublet YZ et mode simple X, preuve archivée sans nouvelle résolution.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/CRITERIA.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/CRITERIA.json",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-B1",
@@ -711,7 +769,8 @@
       "scope": "Transfert d’un TET4, doublet YZ et mode simple X, preuve archivée sans nouvelle résolution.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/EIGENPAIR_COMPARISON.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/EIGENPAIR_COMPARISON.csv",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-B1",
@@ -723,7 +782,8 @@
       "scope": "Transfert d’un TET4, doublet YZ et mode simple X, preuve archivée sans nouvelle résolution.",
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/SUBSPACE_COMPARISON.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/SUBSPACE_COMPARISON.csv",
+      "target_content": "identical_at_target"
     },
     {
       "campaign": "L03-B2",
@@ -735,7 +795,8 @@
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/REPORT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2",
@@ -747,7 +808,8 @@
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/VERDICTS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/VERDICTS.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2",
@@ -759,7 +821,8 @@
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/EVIDENCE.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/EVIDENCE.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2",
@@ -771,7 +834,8 @@
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/EXECUTION_MANIFEST.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/EXECUTION_MANIFEST.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2",
@@ -783,7 +847,8 @@
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/HARMONIC_RESULTS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/HARMONIC_RESULTS.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2",
@@ -795,7 +860,8 @@
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/SHA256SUMS"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/SHA256SUMS",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2-bis",
@@ -807,7 +873,8 @@
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/CLOSEOUT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/CLOSEOUT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2-bis",
@@ -819,7 +886,8 @@
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/VERDICTS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/VERDICTS.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2-bis",
@@ -831,7 +899,8 @@
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/EXECUTION_MANIFEST.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/EXECUTION_MANIFEST.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2-bis",
@@ -843,7 +912,8 @@
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/HARMONIC_RESULTS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/HARMONIC_RESULTS.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2-bis",
@@ -855,7 +925,8 @@
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/REPLAY_RECEIPT.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/REPLAY_RECEIPT.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-B2-bis",
@@ -867,7 +938,8 @@
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/SHA256SUMS"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/SHA256SUMS",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-C",
@@ -879,7 +951,8 @@
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/REPORT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-C",
@@ -891,7 +964,8 @@
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/PROVENANCE.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/PROVENANCE.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-C",
@@ -903,7 +977,8 @@
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/RESULTS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/RESULTS.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-C",
@@ -915,7 +990,8 @@
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/CONVERGENCE_ORDERS.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/CONVERGENCE_ORDERS.csv",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-C",
@@ -927,7 +1003,8 @@
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/DYNAMIC_RESIDUALS.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/DYNAMIC_RESIDUALS.csv",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L03-C",
@@ -939,7 +1016,8 @@
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/SHA256SUMS"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/SHA256SUMS",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-A",
@@ -951,7 +1029,8 @@
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/REPORT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-A",
@@ -963,7 +1042,8 @@
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/VERDICTS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/VERDICTS.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-A",
@@ -975,7 +1055,8 @@
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/PROVENANCE.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/PROVENANCE.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-A",
@@ -987,7 +1068,8 @@
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/SHA256SUMS"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/SHA256SUMS",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-B",
@@ -999,7 +1081,8 @@
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/REPORT.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-B",
@@ -1011,7 +1094,8 @@
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/VERDICTS.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/VERDICTS.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-B",
@@ -1023,7 +1107,8 @@
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/EVIDENCE.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/EVIDENCE.md",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-B",
@@ -1035,7 +1120,8 @@
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/EXECUTION_MANIFEST.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/EXECUTION_MANIFEST.json",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-B",
@@ -1047,7 +1133,8 @@
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/FIELD_COMPARISON.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/FIELD_COMPARISON.csv",
+      "target_content": "absent_at_target"
     },
     {
       "campaign": "L04-B",
@@ -1059,7 +1146,275 @@
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
       "baseline_content": "absent_at_baseline",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/SHA256SUMS"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/SHA256SUMS",
+      "target_content": "absent_at_target"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/REPORT.md",
+      "git_blob": "984b41f0d1e558dd352a0c0d3dacd32e486c0ec7",
+      "sha256": "c453f9fef32ab0f826f0fdfddf7fee2119c53be5fe3eeaacb2c95b4d50ca258a",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/REPORT.md"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/RECOVERY_CONTRACT.md",
+      "git_blob": "a8880377cd324c8c82e94674ec6b6a91a7b1733e",
+      "sha256": "7ac15f4fc65e8992713a4a18ac84a9c6873dd255685f9612942459372944383d",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/RECOVERY_CONTRACT.md"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/REGRESSION_MATRIX.json",
+      "git_blob": "177fed2a1ea107a45c0c55d7ede42d7abfa4658d",
+      "sha256": "8386aa37df996b40a5e6ec60a5ab3e9f81bd4ab612a7b083aeca84e2b7463eb4",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/REGRESSION_MATRIX.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/CRITERIA.json",
+      "git_blob": "150fa7e652c8b8dc51df1f906d5971564860ffee",
+      "sha256": "d6add4a1a289c4b773a2052d975c1d0cd7c778ed491fb6ffd4a88b396308a5ff",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/CRITERIA.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/GAUSS_POSITIONS_BEFORE_AFTER.csv",
+      "git_blob": "3f17d6e830d2c9225f02239e020bd250e51eefb7",
+      "sha256": "148d2a0b045376019ed0c64c694a63dcd05b59cb9f6ffc57ea6b4f9d119cc085",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/GAUSS_POSITIONS_BEFORE_AFTER.csv"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/EVIDENCE.md",
+      "git_blob": "b86da059312adbfbaba7a60426b8bd1ed640cdab",
+      "sha256": "226d1533a253eb31ff50090dedbca0880a1199de98b1b1587d6d8cf5d2facc9e",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/EVIDENCE.md"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/SUPERVISION_DIAGNOSTIC.md",
+      "git_blob": "542bf05e745897191e021cab798ce0b565b7887e",
+      "sha256": "69ae6d574f197a1a9763d1a85b697e560eeb5cde671af54c4a53c07070c84ab0",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/SUPERVISION_DIAGNOSTIC.md"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/SHA256SUMS",
+      "git_blob": "428c96b983c1f12649a7620f445a10d194ba6ed5",
+      "sha256": "710ab87fdd1d887f2f3bf27ef53f445e5d51cb5359e00cffe9fa7ee86a75dc0a",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/SHA256SUMS"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/L04-B-bis-public.zip",
+      "git_blob": "fedb84e546e0cb2e8e9fcf21473cc6fee609e683",
+      "sha256": "9299c693ff1703a4f4064ed87e65361ba43e8d6ea4543643b23ba83bf9179134",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/L04-B-bis-public.zip"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/L04-B-bis-public.zip.sha256",
+      "git_blob": "71bf5dbe4d09dc87ae7b0708e1da1621734a7e42",
+      "sha256": "feaa3495d41fcd6e3f77ea468792ddceaaeed798cf21db5f94689b123c7fc0b7",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/L04-B-bis-public.zip.sha256"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/evidence/BEFORE.json",
+      "git_blob": "ae448b5bb06d2e783ec80c34315509a43fa520ba",
+      "sha256": "cab3939943d7f4f11c86625fb93a4ce4b8a28fc4cd8539987364eaceab9824cb",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/BEFORE.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/evidence/AFTER.json",
+      "git_blob": "81658f41b2e773d9d1d508a2c42c04c3b3c85425",
+      "sha256": "83699e89511e002c8e11a8fb90249bd352aadc6b57abb9c59545855ac5b26860",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/AFTER.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/evidence/HISTORICAL_AUTHENTICATION.json",
+      "git_blob": "7584ef7663da68725834290f85a51cb4dbb845f7",
+      "sha256": "a5b2adb58c270112fc10075c5ee781d35b85768ccfc3833a467539ffb5a870bf",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/HISTORICAL_AUTHENTICATION.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/evidence/WHEEL_PROVENANCE.json",
+      "git_blob": "5fe41baa71cd06d5c851164a8c706e4d79be54f0",
+      "sha256": "67ad93fd6eb1b5ad287cab853f0500ae9ceb7c9a17653a535707b5d225a7c1a4",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/WHEEL_PROVENANCE.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/evidence/WINDOWS_JOB_TRACE.json",
+      "git_blob": "2bd99750842fd7860babb5151f95096875a01080",
+      "sha256": "4377d0858c051b5bd0ab19f96d27c81ce71c65cf351b136482b634b7f719175b",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/WINDOWS_JOB_TRACE.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "research/l04_b_bis/evidence/governance/L01_OWNER_PROPOSAL.json",
+      "git_blob": "8c3d76f0c0593e1f9c7146961cfb3e26f4fcbcce",
+      "sha256": "c069b4057ee0c9b631ab808f6680ad8016b9a9532d058994a529a2e1eca747c7",
+      "kind": "campaign_evidence",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/governance/L01_OWNER_PROPOSAL.json"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "src/solveur/post/stress.py",
+      "git_blob": "968498917ee9aa2406c164f138e887fc9c08b3d1",
+      "sha256": "82f2e6c69d13a1b08412af296ea76f04c153e4eacee675d0c4c45a0c792facb3",
+      "kind": "candidate_source",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "different_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/src/solveur/post/stress.py"
+    },
+    {
+      "campaign": "L04-B-bis",
+      "commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "path": "tests/unit/test_finite_kinematic_gauss_positions.py",
+      "git_blob": "3966e170326ec402880233cf56bddd078c35fb1a",
+      "sha256": "a85ae751d25a538d3ef6b62c8313843cdadbfb1f7b5ace230515ec625b6dc838",
+      "kind": "candidate_source",
+      "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
+      "status": "separate_PR_218_snapshot",
+      "baseline_content": "absent_at_baseline",
+      "target_content": "absent_at_target",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/tests/unit/test_finite_kinematic_gauss_positions.py"
     }
-  ]
+  ],
+  "target_snapshot_commit": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+  "pr_218_observation": {
+    "observed_at_utc": "2026-12-15T22:32:47Z",
+    "pr_url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
+    "head_commit": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+    "scientific_commit": "d38010c0825fe2333889605745407fdf049de333",
+    "base_commit_at_checks": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+    "synthetic_merge_commit": "5a05e8b50f5caeaca6e0185f43cba601e12f1b2a",
+    "synthetic_merge_tree": "16677cd656ff7a85b5725aaef3207c2f0a24d4ec",
+    "state": "OPEN_DRAFT",
+    "owner_decision_source": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218#issuecomment-7752054165",
+    "owner_decision_scope": "La passation rapporte l'accord borne PASS_GAUSS_POINT_LOCALIZATION_FIX et autorise une integration sequentielle. Aucun review GitHub formel observe. L'integration reste confiee a R0-B.",
+    "review_decision": "",
+    "merge_state_observed": "BLOCKED",
+    "checks_observed": [
+      {
+        "name": "qf-030-software-complete",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660640254/job/152958779939"
+      },
+      {
+        "name": "qf-030-distribution-complete",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660640389/job/152960732697"
+      },
+      {
+        "name": "qf-030-l01-complete",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660640310/job/152970036784"
+      }
+    ],
+    "limits": "Etat GitHub observe, susceptible de changer. PR non integree a la cible 6ec3203a. La cloture L04_RESEARCH_CLOSED_FOR_030 reste conditionnee a une integration conforme et aux controles apres fusion. Les 24 sites terminaux et 96 sites-etats concernent la localisation verifiee. Le FAIL historique, le FAIL Cauchy C48, la quadrature PARTIAL et les qualifications generales NOT_DEMONSTRATED demeurent."
+  }
 }
