@@ -1,0 +1,83 @@
+{
+  "study": "L02-Q2 / I1 + E1",
+  "authorization": "Owner Q2: after documentary review and scientific freeze, at most one public solve for the exact distorted MITC4 N3 cell. No retry, qualification or release.",
+  "target_git": "cf06504fc3f75ce771b2a365560e60e4cb986da1",
+  "q1_product_baseline": "0d8da2f6069dbcd718cc209435b0a96d61ecd2be",
+  "q1_scientific": "07d4d347631010cc302c08d81335ade096c1c4b9",
+  "b1_scientific": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+  "b1_product": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+  "b1_archive_sha256": "ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541",
+  "wheel_sha256": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+  "case": {
+    "id": "MITC4-T20-D-N3",
+    "family": "MITC4",
+    "kind": "plate",
+    "t": 0.02,
+    "nx": 40,
+    "ny": 32,
+    "level": 3,
+    "distorted": true,
+    "nodeid": "research/l02_q2/test_e1.py::test_state"
+  },
+  "geometry": {
+    "a_m": 1,
+    "b_m": 0.8,
+    "plane": "z=0",
+    "material": {
+      "E_pa": 70000000000,
+      "nu": 0.3,
+      "shear_factor": 0.8333333333333334,
+      "density": 1
+    },
+    "distortion": "interior only: dx=0.1 hx (-1)^(i+j); dy=0.1 hy (-1)^i. Boundary unchanged. From B1 preflight.geometry.",
+    "connectivity": "i*(ny+1)+j, CCW A B C D"
+  },
+  "reference": {
+    "type": "Reissner–Mindlin/Navier single Fourier mode per B1",
+    "load": "qz=-sin(pi*x)*sin(pi*y/0.8) Pa; Q12 consistent nodal integration",
+    "supports": "UZ all edges; RX x edges; RY y edges; UX/UY gauges as B1; RZ free",
+    "comparators": [
+      "MITC4-T20-D",
+      "MITC4-T20-N3"
+    ]
+  },
+  "route": {
+    "profile": "engineering",
+    "analysis": "linear_static",
+    "method": "direct",
+    "parameters": {},
+    "enforce_policy": true,
+    "backend_requested": "auto",
+    "expected_backend": "scipy",
+    "allow_fallback": false,
+    "allow_added_dense": false
+  },
+  "limits": {
+    "center": 0.01,
+    "w": 0.01,
+    "work": 0.02,
+    "M": 0.05,
+    "Q": 0.1,
+    "balance": 1e-8,
+    "loads": 1e-12,
+    "q8_q12_normalized": 0.0001,
+    "native_point_match": 1e-8,
+    "countercheck_metric_delta": 1e-8,
+    "geometry_cov_ratio": 1e-14
+  },
+  "budgets": {
+    "public_attempts": 1,
+    "native_job_s": 120,
+    "native_commit_bytes": 4294967296,
+    "documentary_s": 900,
+    "documentary_commit_bytes": 2147483648,
+    "blas_threads": 1
+  },
+  "decisions": {
+    "premature": "NON_EXECUTED",
+    "public_exception": "REFUSED",
+    "scientific": "PASS only if all five errors and all contracted controls pass; record refused/technical independently",
+    "nodal": "Verify B1 native component averages, and independent B2a compatibility on the same captured element contributions, at fixed state.",
+    "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+  }
+}
