@@ -1,0 +1,614 @@
+{
+  "theta": 0.0001,
+  "coordinates": "xi=(x-xc)/h, eta=(y-yc)/h",
+  "definitions": {
+    "P": "xi^a eta^b",
+    "w": "h theta P",
+    "vx": "theta P ex",
+    "vy": "theta P ey",
+    "combined": "w and theta P (1,-1/2)",
+    "K": "w and v=-grad(w)",
+    "Gx": "K plus theta ex",
+    "Gy": "K plus theta ey",
+    "Gxy": "K plus theta (1,-1/2)",
+    "rigid": "physical rigid translation h theta or infinitesimal rotation theta around cell centre"
+  },
+  "cases": [
+    {
+      "id": "w_00",
+      "family": "w",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "vx_00",
+      "family": "vx",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "vy_00",
+      "family": "vy",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "combined_00",
+      "family": "combined",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "K_00",
+      "family": "K",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "Gx_00",
+      "family": "Gx",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "Gy_00",
+      "family": "Gy",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "Gxy_00",
+      "family": "Gxy",
+      "degree": 0,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "id": "w_10",
+      "family": "w",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "vx_10",
+      "family": "vx",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "vy_10",
+      "family": "vy",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "combined_10",
+      "family": "combined",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "K_10",
+      "family": "K",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "Gx_10",
+      "family": "Gx",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "Gy_10",
+      "family": "Gy",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "Gxy_10",
+      "family": "Gxy",
+      "degree": 1,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "id": "w_01",
+      "family": "w",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "vx_01",
+      "family": "vx",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "vy_01",
+      "family": "vy",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "combined_01",
+      "family": "combined",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "K_01",
+      "family": "K",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "Gx_01",
+      "family": "Gx",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "Gy_01",
+      "family": "Gy",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "Gxy_01",
+      "family": "Gxy",
+      "degree": 1,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "id": "w_20",
+      "family": "w",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "vx_20",
+      "family": "vx",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "vy_20",
+      "family": "vy",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "combined_20",
+      "family": "combined",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "K_20",
+      "family": "K",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "Gx_20",
+      "family": "Gx",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "Gy_20",
+      "family": "Gy",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "Gxy_20",
+      "family": "Gxy",
+      "degree": 2,
+      "a": 2,
+      "b": 0
+    },
+    {
+      "id": "w_11",
+      "family": "w",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "vx_11",
+      "family": "vx",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "vy_11",
+      "family": "vy",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "combined_11",
+      "family": "combined",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "K_11",
+      "family": "K",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "Gx_11",
+      "family": "Gx",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "Gy_11",
+      "family": "Gy",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "Gxy_11",
+      "family": "Gxy",
+      "degree": 2,
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "w_02",
+      "family": "w",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "vx_02",
+      "family": "vx",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "vy_02",
+      "family": "vy",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "combined_02",
+      "family": "combined",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "K_02",
+      "family": "K",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "Gx_02",
+      "family": "Gx",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "Gy_02",
+      "family": "Gy",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "Gxy_02",
+      "family": "Gxy",
+      "degree": 2,
+      "a": 0,
+      "b": 2
+    },
+    {
+      "id": "w_30",
+      "family": "w",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "vx_30",
+      "family": "vx",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "vy_30",
+      "family": "vy",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "combined_30",
+      "family": "combined",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "K_30",
+      "family": "K",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "Gx_30",
+      "family": "Gx",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "Gy_30",
+      "family": "Gy",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "Gxy_30",
+      "family": "Gxy",
+      "degree": 3,
+      "a": 3,
+      "b": 0
+    },
+    {
+      "id": "w_21",
+      "family": "w",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "vx_21",
+      "family": "vx",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "vy_21",
+      "family": "vy",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "combined_21",
+      "family": "combined",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "K_21",
+      "family": "K",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "Gx_21",
+      "family": "Gx",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "Gy_21",
+      "family": "Gy",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "Gxy_21",
+      "family": "Gxy",
+      "degree": 3,
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "w_12",
+      "family": "w",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "vx_12",
+      "family": "vx",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "vy_12",
+      "family": "vy",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "combined_12",
+      "family": "combined",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "K_12",
+      "family": "K",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "Gx_12",
+      "family": "Gx",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "Gy_12",
+      "family": "Gy",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "Gxy_12",
+      "family": "Gxy",
+      "degree": 3,
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "w_03",
+      "family": "w",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "vx_03",
+      "family": "vx",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "vy_03",
+      "family": "vy",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "combined_03",
+      "family": "combined",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "K_03",
+      "family": "K",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "Gx_03",
+      "family": "Gx",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "Gy_03",
+      "family": "Gy",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "Gxy_03",
+      "family": "Gxy",
+      "degree": 3,
+      "a": 0,
+      "b": 3
+    },
+    {
+      "id": "rigid_UX",
+      "family": "rigid",
+      "degree": 0,
+      "axis": 0
+    },
+    {
+      "id": "rigid_UY",
+      "family": "rigid",
+      "degree": 0,
+      "axis": 1
+    },
+    {
+      "id": "rigid_UZ",
+      "family": "rigid",
+      "degree": 0,
+      "axis": 2
+    },
+    {
+      "id": "rigid_RX",
+      "family": "rigid",
+      "degree": 1,
+      "axis": 3
+    },
+    {
+      "id": "rigid_RY",
+      "family": "rigid",
+      "degree": 1,
+      "axis": 4
+    },
+    {
+      "id": "rigid_RZ",
+      "family": "rigid",
+      "degree": 1,
+      "axis": 5
+    }
+  ]
+}
