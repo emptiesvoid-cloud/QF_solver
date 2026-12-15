@@ -275,6 +275,10 @@ if __name__ == "__main__":
         import development_autonomous_l02_b3b
 
         raise SystemExit(development_autonomous_l02_b3b.main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "l02-b4":
+        import development_autonomous_l02_b4
+
+        raise SystemExit(development_autonomous_l02_b4.main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "l02-a1":
         # Explicit local development scope; the automatic L01 route is unchanged.
         import development_autonomous_l02_a1
