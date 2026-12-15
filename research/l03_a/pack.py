@@ -27,7 +27,7 @@ def verify_public(name, data):
     if name.endswith((".npz", ".zip")):
         return
     matches = re.findall(
-        rb"(?i)(?:[A-Z]:[\\/](?!/)|/home/|/Users/|gh[pousr]_[a-z0-9]{20,}|github_pat_|authorization: bearer |PRIVATE KEY-----)",
+        rb"(?i)(?:[A-Z]:[\\/](?!/)|/(?:home|Users|root)/|gh[pousr]_[a-z0-9]{20,}|github_pat_|authorization: bearer |PRIVATE KEY-----)",
         data,
     )
     assert not matches, (name, matches[:3])
