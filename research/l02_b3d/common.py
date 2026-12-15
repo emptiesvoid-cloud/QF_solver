@@ -12,7 +12,12 @@ DATA = HOME / "input"
 CODE = DATA / "campaign/frozen/research"
 sys.path.insert(0, str(CODE / "l02_b3c"))
 sys.path.insert(1, str(CODE / "l02_b1"))
-from evidence import load
+import diagnostic as dg
+import regions as regions
+import rotations as rotations
+from evidence import inf as inf, load as load, save as save
+
+__all__ = ['dg', 'regions', 'rotations', 'inf', 'load', 'save']
 
 STATES = ("AC40", "AC80", "DAM40", "DAM80", "COL40")
 FINE = ("AC80", "DAM80")
