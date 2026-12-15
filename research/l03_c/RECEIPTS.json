@@ -1,0 +1,439 @@
+{
+  "scientific_readings_seconds": 21.22259170000325,
+  "max_peak_job_commit_bytes": 173113344,
+  "max_active_processes_after": 0,
+  "jobs": {
+    "compare": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 0.26298709999537095,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 22028288,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 35,
+        "stderr": 0,
+        "total": 35
+      },
+      "peak_sampled_temporary_bytes": 0,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 35336192,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 0.125,
+      "cpu_kernel_seconds": 0.015625,
+      "command_sha256": "22bc2a1a332a61b022bfb5cd86c947d2b5ec4aea70234214871fd26b8e4bfbb0",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "be80b9d9dcd8b9e6b761e7833f03d0293be5ff5963f7530f95e9477fb15364ca"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "compare.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "80ceb25ad1edf51bcb2d4277846453fd411db6528fcb0bff866977b82c432dee",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "independent": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 0.16626319999340922,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 17182720,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 0,
+        "stderr": 0,
+        "total": 0
+      },
+      "peak_sampled_temporary_bytes": 0,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 26087424,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 0.0,
+      "cpu_kernel_seconds": 0.0625,
+      "command_sha256": "72d4676163a43b9af22935a344cbe5d008068c2829c74bcbe9650c9a82710309",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "independent.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "efaccf477fcea6d330e298a972c22626445adb60610820bc7ce37b753d97d339",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "intake": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 11.48490209999727,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 5,
+      "peak_job_commit_bytes": 173113344,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 93,
+        "stderr": 0,
+        "total": 93
+      },
+      "peak_sampled_temporary_bytes": 63634,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 146374656,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 2.25,
+      "cpu_kernel_seconds": 4.921875,
+      "command_sha256": "01e4b3f18365aca51d56221507e2f2ceb3c3d97ae4ef74363923f588c70e2ade",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "23400cd34a355eabfeb145aff0091338e62d70c54f3f1334c7c2065433dfca42"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "intake.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "071667befef9b89b6d8081dc2797455a977d87260d855c0f69626d6a6f7f7922",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "newmark": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 3.731196100008674,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 130531328,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 57,
+        "stderr": 0,
+        "total": 57
+      },
+      "peak_sampled_temporary_bytes": 63634,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 128344064,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 2.21875,
+      "cpu_kernel_seconds": 1.203125,
+      "command_sha256": "aae6563728ce7694b2aeab87325282faeab1abbb24124f6f36bf0aece9389ea3",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "dd7a71de07d95c6db1f0b50525aa0d33f2c2e2fa4170b9042acbfb4146171622"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "native.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "d871bdd8774d9e0520da030a4140863ff7480f95333a541c88550afd88ed7b2a",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "oracle": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 0.2620067000098061,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 21069824,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 0,
+        "stderr": 0,
+        "total": 0
+      },
+      "peak_sampled_temporary_bytes": 0,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 32108544,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 0.203125,
+      "cpu_kernel_seconds": 0.015625,
+      "command_sha256": "b3e124a406b9087dd6717b7a514eef361b3a2c5e9feba7f4e8f9911971b76a8d",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "oracle.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "e66cf3967695b8a8e6b3499bc1e3f5a75485d258c4042003f715ad1605bbf9ff",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "package": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 0.9255217000027187,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 50081792,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 384,
+        "stderr": 0,
+        "total": 384
+      },
+      "peak_sampled_temporary_bytes": 0,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 52957184,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 0.671875,
+      "cpu_kernel_seconds": 0.140625,
+      "command_sha256": "d01abc81e514350cf094dc7912a2fa2497ca2e875d168d0baa2f2ae3b6ad94e3",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "1f65b5fa637f1dc7f18001dd74a0640f362598793801e5456e45642d289a3eb6"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "archive.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "1545a966f716a285665a5418a6ec4da11d369031c04a9ae7d6bb1b8ccebb8b5c",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "render": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 2.046274300009827,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 125734912,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 0,
+        "stderr": 0,
+        "total": 0
+      },
+      "peak_sampled_temporary_bytes": 63634,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 111616000,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 1.53125,
+      "cpu_kernel_seconds": 0.25,
+      "command_sha256": "67d6a94a420baf9b8407ff16989a6dc226c58bd5513cec584a7d7d019ba451a4",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "render.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "c1a32b3c5800ecab49d93fec876f3e64af516e12b07831489b635883b41e4786",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "render-final": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 1.8927646999945864,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 125575168,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 0,
+        "stderr": 0,
+        "total": 0
+      },
+      "peak_sampled_temporary_bytes": 63634,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 111038464,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 1.59375,
+      "cpu_kernel_seconds": 0.1875,
+      "command_sha256": "370485283db3dd913d31a8036929206d72eb22ed0de53c7653982d5cd1c558e7",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "render.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "4be36d5b73dd8d07f6fea117f2990e5b268a3acc545af305001ccf5876590699",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    },
+    "replay-package": {
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 0.45067579999158625,
+      "active_processes_after": 0,
+      "peak_sampled_process_count": 3,
+      "peak_job_commit_bytes": 23740416,
+      "job_commit_limit_bytes": 2147483648,
+      "active_process_limit": 8,
+      "captured_bytes": {
+        "stdout": 71,
+        "stderr": 0,
+        "total": 71
+      },
+      "peak_sampled_temporary_bytes": 1646603,
+      "temporary_soft_limit_bytes": 536870912,
+      "peak_sampled_archive_bytes": 0,
+      "archive_soft_limit_bytes": 67108864,
+      "peak_sampled_rss_bytes": 36999168,
+      "rss_soft_limit_bytes": 2147483648,
+      "cpu_user_seconds": 0.25,
+      "cpu_kernel_seconds": 0.125,
+      "command_sha256": "919280bee68a7c38eaff1b07eedb485e48328583f17024b7795351c9733b59a0",
+      "logs": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "17f298f8204d3fb0c39474eaaf31e33fe077fb26504483650655f44393c525e7"
+      },
+      "command": [
+        "python.exe",
+        "-I",
+        "-B",
+        "replay.py"
+      ],
+      "transport_sha256": {
+        "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+        "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+      },
+      "script_sha256": "cfb1a290df0abbecf5b6009a44cdf08d20850667a2fc80c41c3baa03f9ad7d64",
+      "blas_controls": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "GOTO_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1"
+      }
+    }
+  }
+}
