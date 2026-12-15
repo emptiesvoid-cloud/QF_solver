@@ -1,0 +1,21 @@
+{
+  "files": {
+    ".gitattributes": "94f6d21a12cd8a3ba4478ba96551fda882257ca76546e148dde77b26beabb343",
+    "PROTOCOL.md": "16b06ab1786023698eea58fa8026688060b87812e5773010a33af59681ed4f3b",
+    "common.py": "438db92e5c415ec8f6c343d7afd6c01fc3d0a04c9f68596cfa939c5e83fd7ba0",
+    "execution.json": "a05d861d0839747016773a125045dd6e7924a344b912c5c97e68858de0d67c9f",
+    "geometry.py": "63c70d6bd3a46207f9f7fc72d8047c9425bdff8d8fd8a4b17aa0b83172c65cb6",
+    "history.py": "f8a7f5c14f77780c75f2980b282b26fedcf349171a6950338f0601f4dff3658a",
+    "independent.py": "4574048cc45127f8da0c0eb502c54882f0620d8ec28868e5d4d016825d29d425",
+    "inputs.json": "23bae00f818d78ce1d1899922da9933aa4ae2892a3c2291a22c5e116672a762d",
+    "inputs.py": "f902a57134ddf7024862abb72c9eb4002805652c1fe1777ce4534cbb72b6b1fc",
+    "installation.json": "feca14a2ce8827386156ff9a84ef32414f4b38c09a9d9a0af148f46d53b43cc1",
+    "mechanics.py": "e235601adcb1b7267cdf50cd132c1a978de714b6f6bf3f4ea1dac6a486b3bac3",
+    "requirements-windows.txt": "dd568093961727aeb0e014a8afe8930b8bdd26bf35885ecc90e2d6c9098b1f26",
+    "study.py": "860bdf70994af03e3b01a45859b4144a1f27c1d3efc3355e29cf5e2cf1f27a99",
+    "supervise.py": "514a5b01c7c88e8d50a4b334038abc425488b3ecf4bb934180cc66a8d93d834b",
+    "witness.py": "548f8ae572aea7b23cca20240ed5c5728d1693cffc32bf0ee41ea8b526453a84",
+    "witnesses.json": "cd86ba93ac3dd2526fc6aa1db1786e619032c71445d725a7b6ed3a1b1e7ef4ac"
+  },
+  "utc": "2026-12-15T10:32:33.967634+00:00"
+}

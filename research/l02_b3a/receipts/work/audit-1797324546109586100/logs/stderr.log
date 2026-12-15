@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<WORK_B3a>\review\audit.py", line 127, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "<WORK_B3a>\review\audit.py", line 93, in main
+    pe_ratio=g+S/(D*s)*(g-tx*ty/(sx*sy))
+                    ^
+NameError: name 's' is not defined
