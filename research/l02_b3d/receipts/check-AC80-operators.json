@@ -1,0 +1,18 @@
+{
+  "archived_operator_gap": 1.2540094321962295e-10,
+  "assemblies": 0,
+  "correction_internal_rotation_gap": 3.142979236119982e-16,
+  "correction_points": 71680,
+  "energy_ratio_Q_over_S_K": 0.0007204317530731626,
+  "factorizations": 0,
+  "gap_Q_absolute": 1.2808849855249179e-23,
+  "gap_Q_relative_to_delta": 8.967926369377443e-13,
+  "local_energy": 6.310589263733089e-27,
+  "local_vs_reduced_energy": 1.6123813395552133e-10,
+  "native_assembly_matrix_gap": 2.869804905436127e-16,
+  "reduced_energy": 6.310589264750597e-27,
+  "rounded_action_gap_over_scale": 2.1705797335271986e-12,
+  "seconds": 1.848408499994548,
+  "stiffness_Q2": 2.0400283466988941e-22,
+  "tag": "AC80"
+}
