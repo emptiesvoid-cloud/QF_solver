@@ -1,0 +1,437 @@
+{
+  "K_sha256": "40a5d49dbe47d6c20ac7f297669a0bac09dc795300855bbce327bc764d1f2d9a",
+  "agreement": {
+    "maximum": 1.8076896651247833e-15,
+    "raw_relative": {
+      "Ub": 6.952902424316099e-16,
+      "Ud": null,
+      "Um": null,
+      "Us": 6.078344314401189e-16,
+      "sqerr_M": 2.653297633821856e-16,
+      "sqerr_N": null,
+      "sqerr_Q": 4.891181606218031e-16,
+      "sqerr_rot": 1.0885293664165861e-14,
+      "sqerr_w": 1.3120471601944462e-14
+    },
+    "scaled": {
+      "Ub": 6.945769824280564e-16,
+      "Ud": 0.0,
+      "Um": 0.0,
+      "Us": 2.5436168790089955e-20,
+      "area": 1.3877787807814435e-15,
+      "energy": 6.952611178234894e-16,
+      "sqerr_M": 7.766423531098185e-20,
+      "sqerr_N": 0.0,
+      "sqerr_Q": 2.1936325393128816e-16,
+      "sqerr_rot": 5.117901379675536e-21,
+      "sqerr_w": 1.3393743674762661e-20,
+      "sqref_M": 4.771690617506725e-16,
+      "sqref_Q": 4.387265078625763e-16,
+      "sqref_rot": 1.2316577016282813e-15,
+      "sqref_w": 1.8076896651247833e-15,
+      "work": 1.3891539648561127e-16
+    }
+  },
+  "algebra": {
+    "U": 3.0457367949447646e-06,
+    "applied": [
+      0.0,
+      0.0,
+      -0.3242277876554825,
+      -0.12969111506219214,
+      0.16211389382773972,
+      0.0
+    ],
+    "fixed_u_inf": 0.0,
+    "force_scale": 0.3242277876554809,
+    "free_denominator": 0.0002082510216146373,
+    "free_numerator": 5.4699393885887515e-12,
+    "free_reaction_inf": 0.0,
+    "moment_scale": 0.3242277876554809,
+    "native_action_gap": 0.0,
+    "native_residual_gap": 0.0,
+    "ratios": {
+      "force": 2.912214340036702e-10,
+      "moment": 2.340168048990707e-10,
+      "residual": 2.6266086697575588e-08,
+      "work_identity": 2.209804031082941e-11
+    },
+    "reaction_fixed_gap": 0.0,
+    "reactions": [
+      0.0,
+      0.0,
+      0.3242277875610604,
+      0.1296911150253117,
+      -0.16211389375186497,
+      0.0
+    ],
+    "reduced_relative_l2": 5.358114617465175e-09,
+    "symmetry": 7.444257109438196e-20,
+    "total": [
+      0.0,
+      0.0,
+      -9.442208126486662e-11,
+      -3.6880443143871844e-11,
+      7.587475092662999e-11,
+      0.0
+    ],
+    "uKu": 6.091473589889529e-06,
+    "work": 6.091473590024139e-06,
+    "work_denominator": 6.091473590024139e-06,
+    "work_numerator": 1.3460962894470616e-16
+  },
+  "checks": {
+    "energy_reconstruction": true,
+    "loads": true,
+    "mechanics": {
+      "fixed": true,
+      "force": true,
+      "moment": true,
+      "reaction": true,
+      "residual": false,
+      "work_identity": true
+    },
+    "precision": null,
+    "quadrature": true
+  },
+  "diagnostics": {
+    "absolute_center": 1.9969954705293714e-08,
+    "absolute_work": 5.9998987553084654e-09,
+    "center": -3.0467397489191943e-05,
+    "center_locations": [
+      {
+        "index": 5054,
+        "rs": [
+          -1.5543122344752152e-15,
+          1.0000000000000016
+        ],
+        "value": -3.0467397489191943e-05,
+        "weights": [
+          0.0,
+          -1.5543122344752152e-15,
+          1.0000000000000016
+        ]
+      },
+      {
+        "index": 5055,
+        "rs": [
+          1.0,
+          2.942091015256661e-15
+        ],
+        "value": -3.0467397489191943e-05,
+        "weights": [
+          -2.942091015256661e-15,
+          1.0,
+          2.942091015256661e-15
+        ]
+      },
+      {
+        "index": 5056,
+        "rs": [
+          1.0,
+          -2.9976021664879227e-15
+        ],
+        "value": -3.0467397489191943e-05,
+        "weights": [
+          2.9976021664879227e-15,
+          1.0,
+          -2.9976021664879227e-15
+        ]
+      },
+      {
+        "index": 5057,
+        "rs": [
+          -1.4988010832439613e-15,
+          0.0
+        ],
+        "value": -3.0467397489191947e-05,
+        "weights": [
+          1.0000000000000016,
+          -1.4988010832439613e-15,
+          0.0
+        ]
+      },
+      {
+        "index": 5182,
+        "rs": [
+          -1.4988010832439377e-15,
+          0.9999999999999971
+        ],
+        "value": -3.0467397489191943e-05,
+        "weights": [
+          4.440892098500626e-15,
+          -1.4988010832439377e-15,
+          0.9999999999999971
+        ]
+      },
+      {
+        "index": 5183,
+        "rs": [
+          4.3853809472693415e-15,
+          0.9999999999999984
+        ],
+        "value": -3.0467397489191943e-05,
+        "weights": [
+          -2.7755575615628914e-15,
+          4.3853809472693415e-15,
+          0.9999999999999984
+        ]
+      },
+      {
+        "index": 5184,
+        "rs": [
+          4.733165431326071e-29,
+          -2.9976021664879227e-15
+        ],
+        "value": -3.0467397489191947e-05,
+        "weights": [
+          1.000000000000003,
+          4.733165431326071e-29,
+          -2.9976021664879227e-15
+        ]
+      },
+      {
+        "index": 5185,
+        "rs": [
+          -1.4988010832439377e-15,
+          -2.3665827156630354e-29
+        ],
+        "value": -3.0467397489191947e-05,
+        "weights": [
+          1.0000000000000016,
+          -1.4988010832439377e-15,
+          -2.3665827156630354e-29
+        ]
+      }
+    ],
+    "fine_minus_operator": -8.046812998915853e-21,
+    "relative_U": 0.000983997536185945,
+    "relative_energy_fine": 2.425775773153365e-10,
+    "relative_energy_operator": 2.4257493532308944e-10,
+    "relative_work": 0.000983997514109649,
+    "shares": {
+      "Ub": 0.9999581115822672,
+      "Ud": 0.0,
+      "Um": 0.0,
+      "Us": 4.1888417732801844e-05
+    },
+    "surface_vs_nodal": 5.562088941115766e-16
+  },
+  "errors": {
+    "M": 0.01710872124704363,
+    "N_scaled": 0.0,
+    "Q": 0.6696918993701985,
+    "Ub": 0.000996970787547925,
+    "Us": 0.44784938794595824,
+    "center": 0.0006550239125120385,
+    "rot": 0.0006856869459426578,
+    "w": 0.0010103602899073708,
+    "work": 0.000983997514109649
+  },
+  "exact": {
+    "B": -3.0486486267331484e-05,
+    "D": 51.28205128205128,
+    "S": 44871794.87179488,
+    "U": 3.0487367443897237e-06,
+    "Ub": 3.0486486267331484e-06,
+    "Us": 8.811765657535716e-11,
+    "W": -3.0487367443897237e-05,
+    "ext": 153846153.84615386,
+    "force": -0.3242277876554809,
+    "moment_x": -0.12969111506219236,
+    "moment_y": 0.16211389382774044,
+    "shear_share": 2.890300605242844e-05,
+    "work": 6.097473488779447e-06
+  },
+  "id": "DAM80",
+  "integrations": {
+    "12": {
+      "N_scaled": 0.0,
+      "absolute": {
+        "M": 0.0003158509429147368,
+        "N": 0.0,
+        "Q": 0.059553629375489595,
+        "rot": 4.701430944518538e-08,
+        "w": 1.3775621188212053e-08
+      },
+      "area": 0.8000000000000013,
+      "energies": {
+        "Ub": 3.0456092131107974e-06,
+        "Ud": 0.0,
+        "Um": 0.0,
+        "Us": 1.27581095139863e-10
+      },
+      "energy_physical": 3.045736794205937e-06,
+      "energy_total": 3.045736794205937e-06,
+      "integration_samples": 1474560,
+      "relative": {
+        "M": 0.01710872124704363,
+        "N": null,
+        "Q": 0.6696918993701985,
+        "rot": 0.0006856869459426578,
+        "w": 0.0010103602899073708
+      },
+      "sqerr": {
+        "M": 9.976181814012833e-08,
+        "N": 0.0,
+        "Q": 0.003546634771793177,
+        "rot": 2.2103452926076473e-15,
+        "w": 1.8976773912111684e-16
+      },
+      "sqref": {
+        "M": 0.00034082328237324466,
+        "N": 0.0,
+        "Q": 0.007907994820865395,
+        "rot": 4.7011960224146075e-09,
+        "w": 1.858959147318413e-10
+      },
+      "surface_work": 6.091473590024142e-06
+    },
+    "8": {
+      "N_scaled": 0.0,
+      "absolute": {
+        "M": 0.00031585094291473686,
+        "N": 0.0,
+        "Q": 0.05955362937548961,
+        "rot": 4.701430944518564e-08,
+        "w": 1.3775621188212142e-08
+      },
+      "area": 0.8000000000000002,
+      "energies": {
+        "Ub": 3.0456092131107953e-06,
+        "Ud": 0.0,
+        "Um": 0.0,
+        "Us": 1.2758109513986293e-10
+      },
+      "energy_physical": 3.045736794205935e-06,
+      "energy_total": 3.045736794205935e-06,
+      "integration_samples": 655360,
+      "relative": {
+        "M": 0.017108721247043636,
+        "N": null,
+        "Q": 0.6696918993701988,
+        "rot": 0.0006856869459426619,
+        "w": 0.0010103602899073783
+      },
+      "sqerr": {
+        "M": 9.976181814012836e-08,
+        "N": 0.0,
+        "Q": 0.0035466347717931787,
+        "rot": 2.2103452926076714e-15,
+        "w": 1.8976773912111933e-16
+      },
+      "sqref": {
+        "M": 0.0003408232823732445,
+        "N": 0.0,
+        "Q": 0.007907994820865391,
+        "rot": 4.701196022414602e-09,
+        "w": 1.8589591473184097e-10
+      },
+      "surface_work": 6.0914735900241414e-06
+    },
+    "operator": {
+      "area": 0.800000000000002,
+      "energies": {
+        "Ub": 3.0456092131108054e-06,
+        "Ud": 0.0,
+        "Um": 0.0,
+        "Us": 1.275810951398633e-10
+      },
+      "energy_physical": 3.0457367942059452e-06,
+      "energy_total": 3.0457367942059452e-06,
+      "integration_samples": 71680
+    }
+  },
+  "native_samples": {
+    "M": {
+      "independent_to_oracle_abs": 0.00021352609701871553,
+      "independent_to_oracle_rel": 0.011566083796205603,
+      "native_to_independent_abs": 4.489876254884482e-17,
+      "native_to_independent_inf": 2.1337098754514727e-16,
+      "native_to_independent_rel": 2.4334671791577705e-15,
+      "native_to_oracle_abs": 0.00021352609701870678,
+      "native_to_oracle_rel": 0.011566083796205127,
+      "oracle_norm": 0.018461399794523832
+    },
+    "N": {
+      "independent_to_oracle_abs": 0.0,
+      "independent_to_oracle_rel": null,
+      "native_to_independent_abs": 0.0,
+      "native_to_independent_inf": 0.0,
+      "native_to_independent_rel": null,
+      "native_to_oracle_abs": 0.0,
+      "native_to_oracle_rel": null,
+      "oracle_norm": 0.0
+    },
+    "Q": {
+      "independent_to_oracle_abs": 0.05953403322526128,
+      "independent_to_oracle_rel": 0.6694715369304217,
+      "native_to_independent_abs": 1.0870197899374138e-11,
+      "native_to_independent_inf": 4.8879664205081497e-11,
+      "native_to_independent_rel": 1.0158820476456617e-10,
+      "native_to_oracle_abs": 0.05953403322562199,
+      "native_to_oracle_rel": 0.669471536934478,
+      "oracle_norm": 0.08892690718149032
+    },
+    "VTU": "NOT_VERIFIED_NATIVE_POST",
+    "count": 10240,
+    "distributed_Q12": "NOT_VERIFIED_NATIVE_POST",
+    "export": {
+      "M": "AVAILABLE_AT_NATIVE_POINTS",
+      "N": "AVAILABLE_AT_NATIVE_POINTS",
+      "Q": "AVAILABLE_AT_NATIVE_POINTS",
+      "VTU": "NOT_VERIFIED_NATIVE_POST",
+      "distributed_Q12": "NOT_VERIFIED_NATIVE_POST",
+      "element_results_identical": true,
+      "eps": "AVAILABLE_AT_NATIVE_POINTS",
+      "export_format": "B3c element and nodal rows from public return, JSON lines",
+      "export_sha256": "0bb3e4cc0d9c1bbfa3dced764d3fb2a835c7adf8afa346b72eb8f0ff93f49613",
+      "faces": "AVAILABLE_AT_NATIVE_POINTS",
+      "gamma": "AVAILABLE_AT_NATIVE_POINTS",
+      "kappa": "AVAILABLE_AT_NATIVE_POINTS",
+      "locations": [
+        "centroid"
+      ],
+      "native_count": 10240,
+      "nodal_results_identical": true,
+      "nodal_smoothing": "AVAILABLE_AS_COMPONENT_AVERAGES"
+    },
+    "faces": {
+      "bottom": {
+        "absolute": 6.725405160525218e-11,
+        "relative": 2.4300673775989537e-15,
+        "to_oracle": 0.011566083796205136,
+        "vm_inf": 2.546585164964199e-10,
+        "z": -0.001
+      },
+      "top": {
+        "absolute": 6.725405160525218e-11,
+        "relative": 2.4300673775989537e-15,
+        "to_oracle": 0.011566083796205136,
+        "vm_inf": 2.546585164964199e-10,
+        "z": 0.001
+      }
+    },
+    "nodal_smoothing": {
+      "eps": {
+        "raw_component_average_gap": 0.0,
+        "xy_average_gap": 0.0,
+        "xy_average_relative": null
+      },
+      "gamma": {
+        "raw_component_average_gap": 4.1359030627651384e-25,
+        "xy_average_gap": 3.4613112003634916e-09,
+        "xy_average_relative": 1.0012670964242916
+      },
+      "kappa": {
+        "raw_component_average_gap": 1.0842021724855044e-19,
+        "xy_average_gap": 0.001126811860353576,
+        "xy_average_relative": 1.4999494754481408
+      }
+    },
+    "point": "centroid",
+    "position_max_abs": 2.220446049250313e-16
+  },
+  "post_seconds": 1.0609496999968542,
+  "state_sha256": "825b2fbcacd9486d6f96005f97591a42cc928e42485c31bc11c832d5bdd37cb9"
+}
