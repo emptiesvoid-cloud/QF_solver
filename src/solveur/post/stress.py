@@ -36,6 +36,7 @@ from solveur.materials.factory import MaterialFactory
 from solveur.materials.beam import BeamSectionMaterial
 from solveur.materials.laminate import LaminateShellMaterial
 from solveur.materials.solid import SolidConstitutiveMaterial
+from solveur.post.shell_nodal_frames import SHELL_TYPES, ShellRecoveryGeometry, average_shell_contributions
 from solveur.post.shell_results import (
     average_contributions as _average_contributions,
     laminate_failure_summary as _laminate_failure_summary,
@@ -199,19 +200,33 @@ class StressPostProcessor:
     def nodal_results(model: FiniteElementModel, element_results: list[dict[str, object]]) -> list[dict[str, object]]:
         """Average element-side recovered quantities onto connected nodes."""
         contributions: dict[int, list[dict[str, object]]] = {node: [] for node in range(model.node_count)}
+        shell_contributions: dict[int, list[tuple[ShellRecoveryGeometry, dict[str, object]]]] = {}
         for result in element_results:
             nodal_results = result.get("nodal_results", [])
             if not isinstance(nodal_results, list):
                 continue
+            geometry = (
+                ShellRecoveryGeometry.from_element(model, result)
+                if nodal_results and result.get("type") in SHELL_TYPES
+                else None
+            )
             for item in nodal_results:
                 if isinstance(item, dict) and "node" in item:
-                    contributions[int(item["node"])].append(item)
+                    node = int(item["node"])
+                    if geometry is None:
+                        contributions[node].append(item)
+                    else:
+                        shell_contributions.setdefault(node, []).append((geometry, item))
         rows: list[dict[str, object]] = []
         for node in range(model.node_count):
-            node_contributions = contributions[node]
-            if not node_contributions:
+            other = contributions[node]
+            shell = shell_contributions.get(node)
+            if shell:
+                row = average_shell_contributions(node, model.nodes[node], shell, other)
+            elif other:
+                row = _average_contributions(node, other)
+            else:
                 continue
-            row = _average_contributions(node, node_contributions)
             row["x"], row["y"], row["z"] = [float(value) for value in model.nodes[node]]
             rows.append(row)
         return rows

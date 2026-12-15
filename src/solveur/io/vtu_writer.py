@@ -49,7 +49,7 @@ class VtuResultWriter:
                     f'        <DataArray type="Int32" Name="offsets" format="ascii">{_array(offsets)}</DataArray>',
                     f'        <DataArray type="UInt8" Name="types" format="ascii">{_array(cell_types)}</DataArray>',
                     "      </Cells>",
-                    "      <PointData Vectors=\"Displacement\">",
+                    '      <PointData Vectors="Displacement">',
                     f'        <DataArray type="Float64" Name="Displacement" NumberOfComponents="3" format="ascii">{_array(_displacement_vectors(result, model))}</DataArray>',
                     f'        <DataArray type="Float64" Name="DisplacementMagnitude" format="ascii">{_array(_displacement_magnitudes(result, model))}</DataArray>',
                     f'        <DataArray type="Float64" Name="NodalVonMises" format="ascii">{_array(_nodal_scalar(result, model, "von_mises"))}</DataArray>',
@@ -57,8 +57,9 @@ class VtuResultWriter:
                     f'        <DataArray type="Float64" Name="NodalPrincipalStress" NumberOfComponents="3" format="ascii">{_array(_nodal_vector(result, model, "principal_stress", 3))}</DataArray>',
                     f'        <DataArray type="Float64" Name="ShellTopNodalVonMises" format="ascii">{_array(_nodal_scalar(result, model, "shell_top_von_mises"))}</DataArray>',
                     f'        <DataArray type="Float64" Name="ShellBottomNodalVonMises" format="ascii">{_array(_nodal_scalar(result, model, "shell_bottom_von_mises"))}</DataArray>',
+                    *_shell_face_masks(result, model, nodal=True),
                     "      </PointData>",
-                    "      <CellData Scalars=\"VonMises\">",
+                    '      <CellData Scalars="VonMises">',
                     f'        <DataArray type="Int32" Name="ElementIndex" format="ascii">{_array(range(len(model.elements)))}</DataArray>',
                     f'        <DataArray type="Float64" Name="VonMises" format="ascii">{_array(_von_mises(result, model))}</DataArray>',
                     f'        <DataArray type="Int32" Name="HasVonMises" format="ascii">{_array(_has_von_mises(result, model))}</DataArray>',
@@ -75,6 +76,7 @@ class VtuResultWriter:
                     ),
                     f'        <DataArray type="Float64" Name="ShellTopVonMises" format="ascii">{_array(_shell_face_scalar(result, model, "top", "von_mises"))}</DataArray>',
                     f'        <DataArray type="Float64" Name="ShellBottomVonMises" format="ascii">{_array(_shell_face_scalar(result, model, "bottom", "von_mises"))}</DataArray>',
+                    *_shell_face_masks(result, model, nodal=False),
                     "      </CellData>",
                     "    </Piece>",
                     "  </UnstructuredGrid>",
@@ -156,6 +158,31 @@ def _shell_face_scalar(result: object, model: FiniteElementModel, face_name: str
     return output
 
 
+def _shell_face_masks(result: object, model: FiniteElementModel, *, nodal: bool) -> list[str]:
+    """Distinguish unavailable face scalars from physical zeros."""
+    if not any(element.type in {"MITC3", "MITC4"} for element in model.elements):
+        return []
+    output = []
+    rows = _nodal_result_map(result) if nodal else _element_result_map(result)
+    for face in ("top", "bottom"):
+        if nodal:
+            name = f"HasShell{face.title()}NodalVonMises"
+            mask = [int(f"shell_{face}_von_mises" in rows.get(node, {})) for node in range(model.node_count)]
+        else:
+            name = f"HasShell{face.title()}VonMises"
+            mask = [
+                int(
+                    any(
+                        item.get("face") == face and "von_mises" in item
+                        for item in rows.get(index, {}).get("shell_faces", [])
+                    )
+                )
+                for index in range(len(model.elements))
+            ]
+        output.append(f'        <DataArray type="UInt8" Name="{name}" format="ascii">{_array(mask)}</DataArray>')
+    return output
+
+
 def _nodal_scalar(result: object, model: FiniteElementModel, key: str) -> list[float]:
     mapped = _nodal_result_map(result)
     return [float(mapped.get(node, {}).get(key, 0.0)) for node in range(model.node_count)]
@@ -183,10 +210,7 @@ def _element_result_map(result: object) -> dict[int, dict[str, Any]]:
 def _experimental_formulation_flags(result: object, model: FiniteElementModel) -> list[int]:
     """Expose experimental element maturity in visualization output."""
     values = _element_result_map(result)
-    return [
-        int(values.get(index, {}).get("maturity") == "EXPERIMENTAL")
-        for index in range(len(model.elements))
-    ]
+    return [int(values.get(index, {}).get("maturity") == "EXPERIMENTAL") for index in range(len(model.elements))]
 
 
 def _nodal_result_map(result: object) -> dict[int, dict[str, Any]]:

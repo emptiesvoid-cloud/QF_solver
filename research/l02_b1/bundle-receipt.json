@@ -1,0 +1,16 @@
+{
+  "full": {
+    "name": "L02-B1-full.zip",
+    "bytes": 103550531,
+    "sha256": "9c86a9112e041a3a1823acf217f5e246127ab9ea6247a413531a610e9833656e",
+    "checked": 871
+  },
+  "public": {
+    "name": "evidence.zip",
+    "bytes": 102051633,
+    "sha256": "5fd2f9d5f75bb892d0006325e21b68df7de20fb7a4a6bd57fbda5baa7a3a86a3",
+    "checked": 837
+  },
+  "redactions": 108,
+  "omissions": 34
+}
