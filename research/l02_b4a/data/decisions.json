@@ -1,0 +1,18 @@
+{
+  "archived": true,
+  "invariance": true,
+  "witnesses": {
+    "M1": true,
+    "M2": true,
+    "combined": true,
+    "control": true,
+    "plane": true,
+    "translated": true,
+    "turned": true,
+    "warp0": true,
+    "warp1": true,
+    "warp2": true,
+    "warp3": true,
+    "warp4": true
+  }
+}
