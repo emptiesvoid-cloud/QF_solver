@@ -1,0 +1,5 @@
+archive,run_verdict,coordinate_mass_kg,max_matrix_relative,max_frequency_relative,max_eigenvalue_relative,doublet_projector_spectral
+L01-initial-direct,WARNING,130.0,7.226871079741364e-17,0.0,1.6446016272720026e-16,0.0
+L01-97-direct,WARNING,130.0,7.226871079741364e-17,0.0,1.6446016272720026e-16,0.0
+L01-97-sdist,WARNING,130.0,7.226871079741364e-17,0.0,1.6446016272720026e-16,0.0
+BASELINE-direct,WARNING,130.0,7.226871079741364e-17,0.0,1.6446016272720026e-16,0.0

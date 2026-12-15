@@ -1,0 +1,5 @@
+operation,delta_projector_spectral,delta_projector_frobenius,singular_values,principal_angles_rad,projector_spectral,projector_frobenius,projection_spectral,reverse_projection_spectral
+doublet_sign,0.0,0.0,"[1.0, 1.0]","[0.0, 0.0]",0.0,0.0,0.0,0.0
+doublet_permutation,0.0,0.0,"[1.0, 1.0]","[0.0, 0.0]",0.0,0.0,0.0,0.0
+doublet_rotation_37deg,1.910276818842121e-17,2.7015393850934596e-17,"[1.0, 1.0]","[0.0, 0.0]",1.910276818842121e-17,2.7015393850934596e-17,0.0,1.910276818842121e-17
+simple_sign,0.0,0.0,[1.0],[0.0],0.0,0.0,0.0,0.0

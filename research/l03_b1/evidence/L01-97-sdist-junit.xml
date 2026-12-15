@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.005" timestamp="2026-12-15T18:10:08.705625+00:00" hostname="runnervm97w80"><testcase classname="tests.l01.test_native_remaining" name="test_installed_wheel_witness[tet4_modal_three]" time="0.984" /></testsuite></testsuites>
