@@ -1,0 +1,29 @@
+{
+  "study": "L02-B4b",
+  "base": "69841812d1f9c9f76eec5a017dff1a72c1cbe530",
+  "branch": "work/0.3.0-l02-b4b-mitc4-transport",
+  "b4a": "824a450b40c9bfb6e297783ea2be4abb373fd016",
+  "b4": "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd",
+  "b2a": "0bf5612c2a99108897b9654d5383bd568d784457",
+  "limits": {
+    "seconds": 7200,
+    "per_job_s": 1200,
+    "commit": 4294967296,
+    "blas_threads": 1,
+    "parallelism": 1,
+    "public": 8
+  },
+  "adapter": {
+    "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+    "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+  },
+  "wheel": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "archives": {
+    "b1": "ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541",
+    "b2a": "70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab",
+    "b2b": "fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a",
+    "q2": "4243b2a79950510678ef29f35ab4241309b019f5843a4cb33b9db3aad1e4adf9",
+    "b4": "971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7",
+    "b4a": "1c78c096aaebfd25d9257a6fbe749150aceab34ead6314747d08f8a9312dccc8"
+  }
+}
