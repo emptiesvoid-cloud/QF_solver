@@ -1,0 +1,17 @@
+{
+  "matrix_relative": 1e-8,
+  "rigid_eigenvalue_relative_cutoff": 1e-10,
+  "eigenpair_relative": 1e-8,
+  "independent_residual": 1e-8,
+  "native_residual_product_default": 1e-7,
+  "mass_gram_spectral": 1e-8,
+  "stiffness_gram_relative_spectral": 1e-8,
+  "one_minus_mac": 1e-8,
+  "projector_spectral": 1e-8,
+  "projection_spectral": 1e-8,
+  "basis_invariance_spectral": 1e-8,
+  "rotation_deg": 37,
+  "budget_seconds": 1800,
+  "job_commit_bytes": 2147483648,
+  "blas_threads": 1
+}
