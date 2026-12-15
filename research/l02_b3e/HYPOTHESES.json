@@ -1,0 +1,154 @@
+{
+  "study": "L02-B3e",
+  "criteria": {
+    "band_m": 0.025,
+    "H1": {
+      "gain2_min": 0.75,
+      "transfer_max": 0.1,
+      "both_AC": true,
+      "all_mechanical": true
+    },
+    "H2": {
+      "change2_max": 0.1,
+      "spatial_l1_max": 0.1,
+      "both_AC": true
+    },
+    "H3": {
+      "checker_min": 0.9,
+      "correlation_min": 0.9,
+      "both_DAM": true
+    },
+    "H4": {
+      "Q_I_min": 0.1
+    },
+    "H5": {
+      "increment_over_initial_min": 0.1
+    },
+    "H6": {
+      "matrix_scaled_max": 1e-10,
+      "action_scaled_max": 1e-10,
+      "weak_load_scaled_max": 1e-09
+    }
+  },
+  "decisions": {
+    "H1": {
+      "signature": false,
+      "status": "RÉFUTÉE DANS LE PÉRIMÈTRE OBSERVÉ",
+      "observations": {
+        "AC40": -0.006452218632302165,
+        "AC80": -0.001617841978664325
+      },
+      "interpretation": "Les deux bandes AC augmentent légèrement en erreur quadratique. L’objectif de réduction de 75 % échoue dès AC40."
+    },
+    "H2": {
+      "signature": true,
+      "status": "ÉTAYÉE DANS LE PÉRIMÈTRE OBSERVÉ",
+      "observations": {
+        "AC40": {
+          "gain": -0.006452218632302165,
+          "map_L1": 0.002353669424134292
+        },
+        "AC80": {
+          "gain": -0.001617841978664325,
+          "map_L1": 0.0006120765794497218
+        }
+      },
+      "interpretation": "Faible variation nette de la bande AC à l’équilibre. La compensation des contributions empêche de conclure à une insensibilité directe de l’opérateur."
+    },
+    "H3": {
+      "signature": true,
+      "status": "ÉTAYÉE DANS LE PÉRIMÈTRE OBSERVÉ",
+      "observations": {
+        "DAM40": {
+          "share": 0.9288866299650912,
+          "cosine": 0.9800075246861003
+        },
+        "DAM80": {
+          "share": 0.9714535257400988,
+          "cosine": 0.9923165251690413
+        }
+      },
+      "interpretation": "Le damier reste dominant. Sa part décroît quand la bande se charge en erreur."
+    },
+    "H4": {
+      "signature": true,
+      "status": "ÉTAYÉE DANS LE PÉRIMÈTRE OBSERVÉ",
+      "observations": {
+        "AC40": 2.266868272874957,
+        "DAM40": 2.266868272874958,
+        "AC80": 1.910153736592699,
+        "DAM80": 1.9101537365926944
+      },
+      "interpretation": "Difficulté commune de représentation de la solution continûment imposée aux coins, avec condensation stationnaire."
+    },
+    "H5": {
+      "signature": true,
+      "status": "ÉTAYÉE DANS LE PÉRIMÈTRE OBSERVÉ",
+      "observations": {
+        "AC40_I_MIXTE": {
+          "cosine": -0.9905278611657218,
+          "ratio": 0.9982164550534407,
+          "net_compensation": true
+        },
+        "AC40_I_TRACE": {
+          "cosine": -0.9904660550747859,
+          "ratio": 0.9981216245561361,
+          "net_compensation": true
+        },
+        "DAM40_I_MIXTE": {
+          "cosine": -0.9443116000028418,
+          "ratio": 0.9194253096780844,
+          "net_compensation": true
+        },
+        "DAM40_I_TRACE": {
+          "cosine": -0.9315188315363313,
+          "ratio": 0.9230853449606743,
+          "net_compensation": true
+        },
+        "AC80_I_MIXTE": {
+          "cosine": -0.9957960574981621,
+          "ratio": 0.9985625135099273,
+          "net_compensation": true
+        },
+        "AC80_I_TRACE": {
+          "cosine": -0.9957891498639544,
+          "ratio": 0.998528059936211,
+          "net_compensation": true
+        },
+        "DAM80_I_MIXTE": {
+          "cosine": -0.9369269698178718,
+          "ratio": 0.9095486971677986,
+          "net_compensation": true
+        },
+        "DAM80_I_TRACE": {
+          "cosine": -0.9314773050357594,
+          "ratio": 0.9109083460462519,
+          "net_compensation": true
+        }
+      },
+      "interpretation": "Les huit adaptations réduisent l’erreur quadratique globale. La compensation est spatialement inégale."
+    },
+    "H6": {
+      "signature": true,
+      "status": "ÉTAYÉE DANS LE PÉRIMÈTRE OBSERVÉ",
+      "observations": {
+        "matrix": 2.1523536790770912e-15,
+        "action": 1.3596224283228882e-15,
+        "weak": 2.8198540978191792e-14
+      },
+      "interpretation": "Accord sur les quatre assemblages examinés. La conformité mécanique générale de MITC3 reste ouverte."
+    }
+  },
+  "free_residual_trace_fail": [
+    "AC80",
+    "DAM80"
+  ],
+  "prior_fine_fail_preserved": true,
+  "trace_shear_fail": [
+    "AC40",
+    "DAM40",
+    "AC80",
+    "DAM80"
+  ],
+  "caveat": "Réserve B1 sur les deux TRACE fins. Aucune borne algébrique du champ TRACE. Aucune qualification."
+}
