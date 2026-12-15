@@ -1,0 +1,250 @@
+{
+  "events": {
+    "attribution": {
+      "after": 0,
+      "argv": [
+        "attribution.py"
+      ],
+      "commit": 71643136,
+      "elapsed": 0.8735561000066809,
+      "exit": 0,
+      "rss": 53833728
+    },
+    "bootstrap": {
+      "after": 0,
+      "argv": [
+        "bootstrap.py"
+      ],
+      "commit": 98295808,
+      "elapsed": 4.8513040999969235,
+      "exit": 1,
+      "rss": 70045696
+    },
+    "bootstrap02": {
+      "after": 0,
+      "argv": [
+        "bootstrap.py"
+      ],
+      "commit": 99102720,
+      "elapsed": 9.348046400002204,
+      "exit": 0,
+      "rss": 110587904
+    },
+    "energy": {
+      "after": 0,
+      "argv": [
+        "roundoff.py"
+      ],
+      "commit": 62812160,
+      "elapsed": 0.4660151999996742,
+      "exit": 0,
+      "rss": 46731264
+    },
+    "independent": {
+      "after": 0,
+      "argv": [
+        "independent.py"
+      ],
+      "commit": 65826816,
+      "elapsed": 0.7809230999991996,
+      "exit": 1,
+      "rss": 48599040
+    },
+    "independent02": {
+      "after": 0,
+      "argv": [
+        "independent.py"
+      ],
+      "commit": 65413120,
+      "elapsed": 0.8745139999955427,
+      "exit": 0,
+      "rss": 47554560
+    },
+    "operators": {
+      "after": 0,
+      "argv": [
+        "capture.py"
+      ],
+      "commit": 81903616,
+      "elapsed": 3.8407142000069143,
+      "exit": 0,
+      "rss": 72974336
+    },
+    "pack": {
+      "after": 0,
+      "argv": [
+        "archive.py",
+        "public01"
+      ],
+      "commit": 40665088,
+      "elapsed": 15.259071599997696,
+      "exit": 1,
+      "rss": 53821440
+    },
+    "pack02": {
+      "after": 0,
+      "argv": [
+        "archive.py",
+        "public02"
+      ],
+      "commit": 55238656,
+      "elapsed": 14.602113499990082,
+      "exit": 0,
+      "rss": 53932032
+    },
+    "play": {
+      "after": 0,
+      "argv": [
+        "replay.py",
+        "check01",
+        "public02"
+      ],
+      "commit": 121700352,
+      "elapsed": 10.336785799998324,
+      "exit": 1,
+      "rss": 125046784
+    },
+    "plots": {
+      "after": 0,
+      "argv": [
+        "figures.py",
+        "art01"
+      ],
+      "commit": 173371392,
+      "elapsed": 5.3111479000071995,
+      "exit": 0,
+      "rss": 147898368
+    },
+    "poly": {
+      "after": 0,
+      "argv": [
+        "polynomial.py"
+      ],
+      "commit": 68632576,
+      "elapsed": 0.4679650999896694,
+      "exit": 1,
+      "rss": 52183040
+    },
+    "poly02": {
+      "after": 0,
+      "argv": [
+        "polynomial.py"
+      ],
+      "commit": 100474880,
+      "elapsed": 1.6992314999952214,
+      "exit": 1,
+      "rss": 83394560
+    },
+    "poly03": {
+      "after": 0,
+      "argv": [
+        "polynomial.py"
+      ],
+      "commit": 100151296,
+      "elapsed": 1.690457399992738,
+      "exit": 0,
+      "rss": 83017728
+    },
+    "poly04": {
+      "after": 0,
+      "argv": [
+        "polynomial.py"
+      ],
+      "commit": 99979264,
+      "elapsed": 1.6392655999952694,
+      "exit": 0,
+      "rss": 82321408
+    },
+    "prediction": {
+      "after": 0,
+      "argv": [
+        "predict.py"
+      ],
+      "commit": 75026432,
+      "elapsed": 1.2506570999976248,
+      "exit": 0,
+      "rss": 90550272
+    },
+    "prediction02": {
+      "after": 0,
+      "argv": [
+        "predict.py"
+      ],
+      "commit": 74813440,
+      "elapsed": 1.0264337000116939,
+      "exit": 0,
+      "rss": 90234880
+    },
+    "rigid": {
+      "after": 0,
+      "argv": [
+        "rigid.py"
+      ],
+      "commit": 63164416,
+      "elapsed": 0.46719080000184476,
+      "exit": 0,
+      "rss": 46587904
+    },
+    "scope": {
+      "after": 0,
+      "argv": [
+        "audit_change.py"
+      ],
+      "commit": 74092544,
+      "elapsed": 0.7716000000073109,
+      "exit": 0,
+      "rss": 83873792
+    },
+    "selection": {
+      "after": 0,
+      "argv": [
+        "pick.py"
+      ],
+      "commit": 34955264,
+      "elapsed": 1.8336426000023494,
+      "exit": 0,
+      "rss": 48513024
+    },
+    "summary": {
+      "after": 0,
+      "argv": [
+        "summary.py"
+      ],
+      "commit": 44453888,
+      "elapsed": 0.5169783000019379,
+      "exit": 0,
+      "rss": 58904576
+    },
+    "work": {
+      "after": 0,
+      "argv": [
+        "work.py"
+      ],
+      "commit": 99790848,
+      "elapsed": 1.0785898999893107,
+      "exit": 0,
+      "rss": 83865600
+    },
+    "work02": {
+      "after": 0,
+      "argv": [
+        "work.py"
+      ],
+      "commit": 99901440,
+      "elapsed": 1.1370874999993248,
+      "exit": 0,
+      "rss": 83005440
+    }
+  },
+  "failed": [
+    "bootstrap",
+    "independent",
+    "pack",
+    "play",
+    "poly",
+    "poly02"
+  ],
+  "peak_commit": 173371392,
+  "peak_rss": 147898368,
+  "total_seconds": 80.12329139998474
+}
