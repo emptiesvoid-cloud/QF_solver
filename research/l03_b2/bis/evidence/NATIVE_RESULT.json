@@ -1,0 +1,1302 @@
+{
+  "schema": "qf-reduced-harmonic-result/v1",
+  "analysis": "harmonic_response",
+  "method": "modal_superposition",
+  "status": "PASS",
+  "numerical_status": "PASS",
+  "run_verdict": "WARNING",
+  "maturity": "EXPERIMENTAL",
+  "qualification_decision": "NOT_ASSESSED",
+  "qualification_scope_id": "50e1e743cb3d9ad9b8e756df772b66baa6184a9d2c3a68eec5b9327f12ee8acb",
+  "node_count": 4,
+  "element_count": 1,
+  "full_dof_count": 12,
+  "response_dof_count": 12,
+  "dof_map": [
+    {
+      "node": 0,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 1,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 2,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 3,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    }
+  ],
+  "frequencies_hz": [
+    1538.577613001549,
+    1700.5331512122384,
+    2878.4151454061325,
+    3181.40621334362
+  ],
+  "frequency_response": [
+    {
+      "index": 0,
+      "frequency_hz": 1538.577613001549,
+      "omega_rad_s": 9667.168251966772,
+      "max_displacement_amplitude": 2.2857142857142774e-09,
+      "displacements": [
+        {
+          "node": 0,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 1,
+          "dofs": {
+            "UX": {
+              "real": 2.8598927540217245e-11,
+              "imag": 0.0,
+              "amplitude": 2.8598927540217245e-11,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 1.5238095238095181e-09,
+              "imag": 0.0,
+              "amplitude": 1.5238095238095181e-09,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": -2.2857142857142774e-09,
+              "imag": 0.0,
+              "amplitude": 2.2857142857142774e-09,
+              "phase_degrees": 180.0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        }
+      ],
+      "modal_coordinates": {
+        "real": [
+          1.7374101715796322e-08,
+          -2.6061152573694485e-08,
+          3.260779436554664e-10
+        ],
+        "imag": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "frequency_hz": 1700.5331512122384,
+      "omega_rad_s": 10684.764910068538,
+      "max_displacement_amplitude": 2.174216027874571e-09,
+      "displacements": [
+        {
+          "node": 0,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 1,
+          "dofs": {
+            "UX": {
+              "real": 3.0984656636377186e-11,
+              "imag": 0.0,
+              "amplitude": 3.0984656636377186e-11,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": -1.4494773519163802e-09,
+              "imag": 0.0,
+              "amplitude": 1.4494773519163802e-09,
+              "phase_degrees": 180.0
+            },
+            "UZ": {
+              "real": 2.174216027874571e-09,
+              "imag": 0.0,
+              "amplitude": 2.174216027874571e-09,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        }
+      ],
+      "modal_coordinates": {
+        "real": [
+          -1.6526584558928315e-08,
+          2.4789876838392476e-08,
+          3.532794405193218e-10
+        ],
+        "imag": [
+          -0.0,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "frequency_hz": 2878.4151454061325,
+      "omega_rad_s": 18085.615749579003,
+      "max_displacement_amplitude": 2.176870748299322e-10,
+      "displacements": [
+        {
+          "node": 0,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 1,
+          "dofs": {
+            "UX": {
+              "real": 2.176870748299322e-10,
+              "imag": 0.0,
+              "amplitude": 2.176870748299322e-10,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": -6.882289684837456e-11,
+              "imag": 0.0,
+              "amplitude": 6.882289684837456e-11,
+              "phase_degrees": 180.0
+            },
+            "UZ": {
+              "real": 1.0323434527256185e-10,
+              "imag": 0.0,
+              "amplitude": 1.0323434527256185e-10,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        }
+      ],
+      "modal_coordinates": {
+        "real": [
+          -7.847017567064958e-10,
+          1.1770526350597438e-09,
+          2.4820145308280577e-09
+        ],
+        "imag": [
+          -0.0,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "frequency_hz": 3181.40621334362,
+      "omega_rad_s": 19989.364775850478,
+      "max_displacement_amplitude": 2.070681931309108e-10,
+      "displacements": [
+        {
+          "node": 0,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 1,
+          "dofs": {
+            "UX": {
+              "real": -2.070681931309108e-10,
+              "imag": 0.0,
+              "amplitude": 2.070681931309108e-10,
+              "phase_degrees": 180.0
+            },
+            "UY": {
+              "real": -5.197076644387533e-11,
+              "imag": 0.0,
+              "amplitude": 5.197076644387533e-11,
+              "phase_degrees": 180.0
+            },
+            "UZ": {
+              "real": 7.795614966581299e-11,
+              "imag": 0.0,
+              "amplitude": 7.795614966581299e-11,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 2,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        },
+        {
+          "node": 3,
+          "dofs": {
+            "UX": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UY": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            },
+            "UZ": {
+              "real": 0.0,
+              "imag": 0.0,
+              "amplitude": 0.0,
+              "phase_degrees": 0.0
+            }
+          }
+        }
+      ],
+      "modal_coordinates": {
+        "real": [
+          -5.925579072287356e-10,
+          8.888368608431034e-10,
+          -2.360940651275466e-09
+        ],
+        "imag": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      }
+    }
+  ],
+  "raw_complex_response_vectors": [
+    {
+      "real": [
+        0.0,
+        0.0,
+        0.0,
+        2.8598927540217245e-11,
+        1.5238095238095181e-09,
+        -2.2857142857142774e-09,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "imag": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "real": [
+        0.0,
+        0.0,
+        0.0,
+        3.0984656636377186e-11,
+        -1.4494773519163802e-09,
+        2.174216027874571e-09,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "imag": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "real": [
+        0.0,
+        0.0,
+        0.0,
+        2.176870748299322e-10,
+        -6.882289684837456e-11,
+        1.0323434527256185e-10,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "imag": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "real": [
+        0.0,
+        0.0,
+        0.0,
+        -2.070681931309108e-10,
+        -5.197076644387533e-11,
+        7.795614966581299e-11,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "imag": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "raw_complex_modal_coordinates": [
+    {
+      "real": [
+        1.7374101715796322e-08,
+        -2.6061152573694485e-08,
+        3.260779436554664e-10
+      ],
+      "imag": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "real": [
+        -1.6526584558928315e-08,
+        2.4789876838392476e-08,
+        3.532794405193218e-10
+      ],
+      "imag": [
+        -0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "real": [
+        -7.847017567064958e-10,
+        1.1770526350597438e-09,
+        2.4820145308280577e-09
+      ],
+      "imag": [
+        -0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "real": [
+        -5.925579072287356e-10,
+        8.888368608431034e-10,
+        -2.360940651275466e-09
+      ],
+      "imag": [
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    }
+  ],
+  "execution_identity": {
+    "schema_version": 1,
+    "case_contract_version": "qf-reduced-harmonic/v1",
+    "case_definition": {
+      "analysis": "harmonic_response",
+      "method": "modal_superposition",
+      "physical_identity": "e9e466e4e4207b575bf78307554fdbb8a5d4debfd3d94f8dbb51ae0ed04d5868",
+      "operator_identity": "646af497bcfaa1502266962e08dfa0be042b185eb65b82f0f0d4884ad728f49c",
+      "basis_identity": "39d12d63bb449470eb32d502a5e683ecacb15be97579aae21c9aa972c166c98a",
+      "dof_signature": [
+        [
+          0,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ],
+        [
+          1,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ],
+        [
+          2,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ],
+        [
+          3,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ]
+      ],
+      "frequencies_hz": [
+        1538.577613001549,
+        1700.5331512122384,
+        2878.4151454061325,
+        3181.40621334362
+      ],
+      "excitation_identity_by_frequency": [
+        {
+          "frequency_hz": 1538.577613001549,
+          "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+        },
+        {
+          "frequency_hz": 1700.5331512122384,
+          "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+        },
+        {
+          "frequency_hz": 2878.4151454061325,
+          "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+        },
+        {
+          "frequency_hz": 3181.40621334362,
+          "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+        }
+      ],
+      "damping_identity": "9e41b6957669a2ad6929e6b155e6fa4b7d5d151e9dc3e8a914ec8cdbb268b44a",
+      "damping_source": "RAYLEIGH_PHYSICAL_PROJECTED",
+      "response_probes": null,
+      "frequency_convention": "Hz input; omega=2*pi*f rad/s",
+      "phase_convention": "u(t) = Re[U(omega) exp(+i*omega*t)]"
+    },
+    "tolerance_policy": {
+      "policy_id": "qf-reduced-harmonic-numerics/v1",
+      "scaled_impedance_conditioning_warning_max": 1e-08,
+      "scaled_impedance_conditioning_failure_max": 1e-12,
+      "reduced_backward_error_max": 1e-08,
+      "full_basis_physical_free_backward_error_max": 1e-08
+    },
+    "source_sha": "64f1cc522de6887f7ce7bdb4d064f69148f76040",
+    "software_versions": {
+      "qf_solver": "0.3.0",
+      "python": "3.13.1",
+      "numpy": "2.2.6",
+      "scipy": "1.15.2",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "execution": "serial"
+    },
+    "contract_sha256": null,
+    "implementation_sha256": {
+      "reduced_harmonic.py": "6a4639f4fc0172f3fd6c99fc2e88a3c976a40f10969c907eca797b84b7772b2f",
+      "prepared_dynamic_system.py": "b0589dbf124d4702535907d3db9342eaee07771d82292afa9bdac191c0bea9a4",
+      "modal_basis.py": "00700e42cdd86bd4d5dfa7b4245e30b039e84369ab0fe0aaf83f4591572125c9",
+      "excitation_channels.py": "b25aabf1b5be5189875efefa0a1059f701726975241b12a766a10d342dcfd640",
+      "results.py": "34f3c319671051e057d237f81b567aabd6d465dd8953a01721f0354e642dfac0",
+      "router.py": "12dc521f10e0dba3cb120973248ca639742704090f08a089a5db1c7b10c3c0bd",
+      "qualification.py": "95612300f1c797df7ecd475334373c948ac38ee0ce1cd5c23c04ec618c63401d",
+      "linear.py": "c35925c47e0c5329e8a2f9aaa62a47d6d3a0beed5112e9bef29231da52bb3fc3",
+      "preflight.py": "d4e525dc89d94699ee811a80c11b72f919e059d3fd7cf0239fe087f3056dc182"
+    }
+  },
+  "execution_key": "91a0bbd2c223e3ec0aac07fd64a408bf7cb1fac23360490c0e7746c4145c3d5e",
+  "result_availability": {
+    "modal_basis_validation": {
+      "status": "PASS_CERTIFIED",
+      "calculation_status": "COMPUTED",
+      "use_policy": "CERTIFIED_ONLY",
+      "usable_as_certified_evidence": true
+    },
+    "complex_displacements": {
+      "status": "AVAILABLE",
+      "computed": true,
+      "retained": true,
+      "scope": "full physical DOFs",
+      "reconstructible": true,
+      "reason": null
+    },
+    "complex_modal_coordinates": {
+      "status": "AVAILABLE",
+      "computed": true,
+      "retained": true,
+      "reconstructible": true,
+      "scope": "selected modal basis coordinates by requested frequency"
+    },
+    "reduced_equation_residual": {
+      "status": "AVAILABLE",
+      "computed": true,
+      "retained": true,
+      "scope": "normalized backward error of Zr*Q-Fr"
+    },
+    "physical_free_equation_residual": {
+      "status": "AVAILABLE",
+      "computed": true,
+      "retained": true,
+      "reason": null
+    },
+    "physical_reactions": {
+      "status": "NOT_COMPUTED",
+      "computed": false,
+      "retained": false,
+      "reason": "A full-space equilibrium consumer has not reconstructed physical reactions."
+    },
+    "stress": {
+      "status": "NOT_COMPUTED",
+      "computed": false,
+      "retained": false,
+      "reason": "Stress recovery is outside WP05; no stress result is inferred from displacement amplitudes."
+    },
+    "physical_truncation_error": {
+      "status": "UNAVAILABLE",
+      "computed": false,
+      "retained": false,
+      "reason": "A small reduced residual does not estimate full physical modal truncation error."
+    }
+  },
+  "solver": {
+    "contract": "qf-reduced-harmonic/v1",
+    "numerical_policy_id": "qf-reduced-harmonic-numerics/v1",
+    "maturity": "EXPERIMENTAL",
+    "qualification_decision": "NOT_ASSESSED",
+    "frequency_count": 4,
+    "modal_mode_count": 3,
+    "basis_identity": "39d12d63bb449470eb32d502a5e683ecacb15be97579aae21c9aa972c166c98a",
+    "modal_basis_calculation_status": "COMPUTED",
+    "modal_basis_validation_status": "PASS_CERTIFIED",
+    "modal_basis_use_policy": "CERTIFIED_ONLY",
+    "operator_identity": "646af497bcfaa1502266962e08dfa0be042b185eb65b82f0f0d4884ad728f49c",
+    "physical_identity": "e9e466e4e4207b575bf78307554fdbb8a5d4debfd3d94f8dbb51ae0ed04d5868",
+    "excitation_identity_by_frequency": [
+      {
+        "frequency_hz": 1538.577613001549,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      },
+      {
+        "frequency_hz": 1700.5331512122384,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      },
+      {
+        "frequency_hz": 2878.4151454061325,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      },
+      {
+        "frequency_hz": 3181.40621334362,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      }
+    ],
+    "damping": {
+      "identity": "9e41b6957669a2ad6929e6b155e6fa4b7d5d151e9dc3e8a914ec8cdbb268b44a",
+      "source": "RAYLEIGH_PHYSICAL_PROJECTED",
+      "parameters": {
+        "modal_targets": [],
+        "rayleigh_alpha": 0.0,
+        "rayleigh_beta": 0.0,
+        "source": "explicit_rayleigh"
+      },
+      "matrix": "explicit projected/reduced Cr used without diagonal replacement",
+      "reaction_availability": "NOT_COMPUTED",
+      "reaction_reason": "A full-space equilibrium consumer has not reconstructed physical reactions.",
+      "physical_rayleigh_coefficients": {
+        "alpha_s_inv": 0.0,
+        "beta_s": 0.0
+      }
+    },
+    "projected_operator_checks": {
+      "Mr_shape": [
+        3,
+        3
+      ],
+      "Kr_shape": [
+        3,
+        3
+      ],
+      "Cr_shape": [
+        3,
+        3
+      ],
+      "Mr_relative_identity_error": 3.8459253727671276e-16,
+      "Kr_relative_diagonal_error": 0.0,
+      "operators_used_as_projected": true
+    },
+    "modal_basis_diagnostics": {
+      "calculation_status": "COMPUTED",
+      "cluster_relative_gap_tolerance": 1e-08,
+      "degenerate_subspace_rotation_relative_span": 1e-12,
+      "dof_count": 3,
+      "eigenvalues_rad2_s2": [
+        103550295.85798815,
+        103550295.85798815,
+        362426035.50295854
+      ],
+      "frequencies_hz": [
+        1619.5553821068938,
+        1619.5553821068938,
+        3029.910679374876
+      ],
+      "mass_orthogonality_frobenius_error": 3.8459253727671276e-16,
+      "maximum_relative_modal_residual": 1.0096877320350098e-16,
+      "modal_clusters_1_based": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "modal_residual_validation": {
+        "checks": [
+          {
+            "arithmetic": "exact rational arithmetic on represented inputs",
+            "coefficients": 6,
+            "criterion": "||K phi - lambda M phi||_2^2 <= tolerance^2 * max(||K phi||_2^2, ||lambda M phi||_2^2)",
+            "dimension": 3,
+            "max_integer_bits": 310,
+            "operation_count": 39,
+            "reason": "exact_represented_input_comparison",
+            "residual_ratio_squared": "1/33535128173086999707856553419776",
+            "status": "PASS_CERTIFIED"
+          },
+          {
+            "arithmetic": "exact rational arithmetic on represented inputs",
+            "coefficients": 6,
+            "criterion": "||K phi - lambda M phi||_2^2 <= tolerance^2 * max(||K phi||_2^2, ||lambda M phi||_2^2)",
+            "dimension": 3,
+            "max_integer_bits": 310,
+            "operation_count": 39,
+            "reason": "exact_represented_input_comparison",
+            "residual_ratio_squared": "1/33535128173086999707856553419776",
+            "status": "PASS_CERTIFIED"
+          },
+          {
+            "arithmetic": "exact rational arithmetic on represented inputs",
+            "coefficients": 6,
+            "criterion": "||K phi - lambda M phi||_2^2 <= tolerance^2 * max(||K phi||_2^2, ||lambda M phi||_2^2)",
+            "dimension": 3,
+            "max_integer_bits": 305,
+            "operation_count": 39,
+            "reason": "exact_represented_input_comparison",
+            "residual_ratio_squared": "49/9763045185984377725344871005917184",
+            "status": "PASS_CERTIFIED"
+          }
+        ],
+        "exact_fallback": false,
+        "max_dimension": 128,
+        "max_eigenpairs": 128,
+        "max_estimated_memory_bytes": 2000000,
+        "max_integer_bits": 8192,
+        "max_operations": 65536,
+        "max_stored_terms": 1024,
+        "operation_count": 117,
+        "reason": "all_represented_residuals_certified",
+        "status": "PASS_CERTIFIED"
+      },
+      "modal_use_policy": "CERTIFIED_ONLY",
+      "modal_validation_status": "PASS_CERTIFIED",
+      "mode_count": 3,
+      "mode_selection": "lowest positive eigenvalues; no silent count increase",
+      "projected_stiffness_relative_eigenpair_error": 2.222802082587793e-16,
+      "relative_modal_residuals": [
+        1.0096877320350098e-16,
+        1.0096877320350098e-16,
+        0.0
+      ],
+      "spectral_domain": "NUMERICALLY_SCREENED_SYMMETRIC_POSITIVE_DEFINITE",
+      "spectral_screens": {
+        "mass": {
+          "interpretation": "Numerical method-domain screen; sparse Ritz estimate is not a formal proof of global SPD.",
+          "is_formal_proof": false,
+          "method": "DIAGONALLY_SCALED_DENSE_CHOLESKY_AND_EIGVALSH",
+          "minimum_scaled_eigenvalue_estimate": 1.0000000000000002,
+          "ritz_residual": 0.0,
+          "threshold": 1e-12
+        },
+        "stiffness": {
+          "interpretation": "Numerical method-domain screen; sparse Ritz estimate is not a formal proof of global SPD.",
+          "is_formal_proof": false,
+          "method": "DIAGONALLY_SCALED_DENSE_CHOLESKY_AND_EIGVALSH",
+          "minimum_scaled_eigenvalue_estimate": 0.9999999999999998,
+          "ritz_residual": 0.0,
+          "threshold": 1e-12
+        }
+      },
+      "status": "PASS_CERTIFIED",
+      "truncation": {
+        "accuracy_claim": "none; modal residual is not a full physical truncation-error estimate",
+        "higher_spectrum_unrepresented": false,
+        "is_full_basis": true,
+        "represented_frequency_band_hz": [
+          1619.5553821068938,
+          3029.910679374876
+        ],
+        "residual_flexibility": "NOT_IMPLEMENTED; OPTION-A is outside WP04",
+        "unrepresented_dof_modes": 0
+      }
+    },
+    "frequency_records": [
+      {
+        "frequency_hz": 1538.577613001549,
+        "omega_rad_s": 9667.168251966772,
+        "channel_identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057",
+        "channel_count": 3,
+        "channel_ids": [
+          "legacy:nodal:0",
+          "legacy:nodal:1",
+          "legacy:nodal:2"
+        ],
+        "reduced_backward_error": 1.5832977037566718e-18,
+        "reduced_residual_status": "AVAILABLE",
+        "physical_free_backward_error": 6.784986042909954e-17,
+        "physical_residual_status": "AVAILABLE",
+        "physical_residual_reason": "Computed on free physical equations using the full Rayleigh C operator.",
+        "physical_residual_assessment": "FULL_BASIS_CHECKED",
+        "scaled_impedance_reciprocal_condition": 0.13137632338787344,
+        "scaled_impedance_singular_floor": 0.09750000000000035,
+        "conditioning_indicator": 0.09750000000000035,
+        "conditioning_status": "ACCEPTED",
+        "linear_solver_relative_residual": 4.22890472792678e-17
+      },
+      {
+        "frequency_hz": 1700.5331512122384,
+        "omega_rad_s": 10684.764910068538,
+        "channel_identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057",
+        "channel_count": 3,
+        "channel_ids": [
+          "legacy:nodal:0",
+          "legacy:nodal:1",
+          "legacy:nodal:2"
+        ],
+        "reduced_backward_error": 0.0,
+        "reduced_residual_status": "AVAILABLE",
+        "physical_free_backward_error": 4.579357147283794e-17,
+        "physical_residual_status": "AVAILABLE",
+        "physical_residual_reason": "Computed on free physical equations using the full Rayleigh C operator.",
+        "physical_residual_assessment": "FULL_BASIS_CHECKED",
+        "scaled_impedance_reciprocal_condition": 0.14963503649634996,
+        "scaled_impedance_singular_floor": 0.10249999999999972,
+        "conditioning_indicator": 0.10249999999999972,
+        "conditioning_status": "ACCEPTED",
+        "linear_solver_relative_residual": 0.0
+      },
+      {
+        "frequency_hz": 2878.4151454061325,
+        "omega_rad_s": 18085.615749579003,
+        "channel_identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057",
+        "channel_count": 3,
+        "channel_ids": [
+          "legacy:nodal:0",
+          "legacy:nodal:1",
+          "legacy:nodal:2"
+        ],
+        "reduced_backward_error": 0.0,
+        "reduced_residual_status": "AVAILABLE",
+        "physical_free_backward_error": 8.957927171394394e-18,
+        "physical_residual_status": "AVAILABLE",
+        "physical_residual_reason": "Computed on free physical equations using the full Rayleigh C operator.",
+        "physical_residual_assessment": "FULL_BASIS_CHECKED",
+        "scaled_impedance_reciprocal_condition": 0.04516502605674575,
+        "scaled_impedance_singular_floor": 0.04516502605674575,
+        "conditioning_indicator": 0.04516502605674575,
+        "conditioning_status": "ACCEPTED",
+        "linear_solver_relative_residual": 0.0
+      },
+      {
+        "frequency_hz": 3181.40621334362,
+        "omega_rad_s": 19989.364775850478,
+        "channel_identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057",
+        "channel_count": 3,
+        "channel_ids": [
+          "legacy:nodal:0",
+          "legacy:nodal:1",
+          "legacy:nodal:2"
+        ],
+        "reduced_backward_error": 1.958364686304951e-17,
+        "reduced_residual_status": "AVAILABLE",
+        "physical_free_backward_error": 8.01688130659959e-17,
+        "physical_residual_status": "AVAILABLE",
+        "physical_residual_reason": "Computed on free physical equations using the full Rayleigh C operator.",
+        "physical_residual_assessment": "FULL_BASIS_CHECKED",
+        "scaled_impedance_reciprocal_condition": 0.03585483165719285,
+        "scaled_impedance_singular_floor": 0.03585483165719285,
+        "conditioning_indicator": 0.03585483165719285,
+        "conditioning_status": "ACCEPTED",
+        "linear_solver_relative_residual": 8.457809455853559e-17
+      }
+    ],
+    "timing_seconds": {
+      "preparation": 0.011958699993556365,
+      "modal_basis_extraction": 0.009407000005012378,
+      "rhs_projection_by_frequency": [
+        0.00047539999650325626,
+        0.0003521999897202477,
+        0.0002849000011337921,
+        0.00027990000671707094
+      ],
+      "reduced_solve_by_frequency": [
+        0.003709500000695698,
+        0.0031718999962322414,
+        0.0028372000087983906,
+        0.0029196999967098236
+      ],
+      "reconstruction_by_frequency": [
+        0.0005368999991333112,
+        0.0004735999973490834,
+        0.0004470999992918223,
+        0.0004984999977750704
+      ]
+    },
+    "storage_bytes": {
+      "modal_basis_modes": 72,
+      "projected_Mr_Kr_Cr": 216,
+      "retained_complex_responses_and_coordinates": 960,
+      "bound_channel_distribution_max": 52,
+      "bound_channel_distribution_nnz_max": 3
+    },
+    "truncation": {
+      "accuracy_claim": "none; modal residual is not a full physical truncation-error estimate",
+      "higher_spectrum_unrepresented": false,
+      "is_full_basis": true,
+      "represented_frequency_band_hz": [
+        1619.5553821068938,
+        3029.910679374876
+      ],
+      "residual_flexibility": "NOT_ENABLED; WP05 default path is unchanged",
+      "unrepresented_dof_modes": 0,
+      "response_error_estimate": "NOT_PROVIDED",
+      "mass_participation_interpretation": "not a guarantee of local displacement, stress, or response accuracy"
+    },
+    "phase_convention": "u(t) = Re[U(omega) exp(+i*omega*t)]",
+    "frequency_conversion": "omega_rad_s = 2*pi*frequency_hz",
+    "residual_limits": {
+      "reduced_backward_error_max": 1e-08,
+      "full_basis_physical_free_backward_error_max": 1e-08
+    }
+  },
+  "provenance": {
+    "schema_version": 1,
+    "source_sha": "64f1cc522de6887f7ce7bdb4d064f69148f76040",
+    "source_sha_availability": "DECLARED_BY_CALLER_UNVERIFIED",
+    "source_sha_origin": "CALLER_DECLARED",
+    "source_sha_artifact_binding": "NOT_VERIFIED",
+    "physical_identity": "e9e466e4e4207b575bf78307554fdbb8a5d4debfd3d94f8dbb51ae0ed04d5868",
+    "operator_identity": "646af497bcfaa1502266962e08dfa0be042b185eb65b82f0f0d4884ad728f49c",
+    "basis_identity": "39d12d63bb449470eb32d502a5e683ecacb15be97579aae21c9aa972c166c98a",
+    "excitation_identity_by_frequency": [
+      {
+        "frequency_hz": 1538.577613001549,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      },
+      {
+        "frequency_hz": 1700.5331512122384,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      },
+      {
+        "frequency_hz": 2878.4151454061325,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      },
+      {
+        "frequency_hz": 3181.40621334362,
+        "identity": "2c44f9b113e8ee12620d3d3f07e2e100b70dc8cc4b015c6012d7b0a01af1b057"
+      }
+    ],
+    "damping_identity": "9e41b6957669a2ad6929e6b155e6fa4b7d5d151e9dc3e8a914ec8cdbb268b44a",
+    "contract_sha256": null,
+    "implementation_sha256": {
+      "reduced_harmonic.py": "6a4639f4fc0172f3fd6c99fc2e88a3c976a40f10969c907eca797b84b7772b2f",
+      "prepared_dynamic_system.py": "b0589dbf124d4702535907d3db9342eaee07771d82292afa9bdac191c0bea9a4",
+      "modal_basis.py": "00700e42cdd86bd4d5dfa7b4245e30b039e84369ab0fe0aaf83f4591572125c9",
+      "excitation_channels.py": "b25aabf1b5be5189875efefa0a1059f701726975241b12a766a10d342dcfd640",
+      "results.py": "34f3c319671051e057d237f81b567aabd6d465dd8953a01721f0354e642dfac0",
+      "router.py": "12dc521f10e0dba3cb120973248ca639742704090f08a089a5db1c7b10c3c0bd",
+      "qualification.py": "95612300f1c797df7ecd475334373c948ac38ee0ce1cd5c23c04ec618c63401d",
+      "linear.py": "c35925c47e0c5329e8a2f9aaa62a47d6d3a0beed5112e9bef29231da52bb3fc3",
+      "preflight.py": "d4e525dc89d94699ee811a80c11b72f919e059d3fd7cf0239fe087f3056dc182"
+    },
+    "environment": {
+      "python": "3.13.1",
+      "numpy": "2.2.6",
+      "scipy": "1.15.2",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "execution": "serial"
+    },
+    "evidence_availability": "AVAILABLE_LOCAL_ONLY",
+    "preparation_time_is_scientific_identity": false,
+    "basis_extraction_time_is_scientific_identity": false,
+    "timestamp_excluded_from_execution_identity": true,
+    "output_paths_excluded_from_execution_identity": true,
+    "timing_seconds_for_record": {
+      "preparation": 0.011958699993556365,
+      "basis_extraction": 0.009407000005012378
+    }
+  },
+  "mesh_report": {
+    "status": "PASS",
+    "errors": [],
+    "warnings": [],
+    "details": {
+      "node_count": 4,
+      "element_count": 1,
+      "material_count": 1,
+      "fixed_condition_count": 3,
+      "load_count": 3,
+      "nodal_load_count": 3,
+      "distributed_load_count": 0,
+      "spring_count": 0,
+      "concentrated_mass_count": 0,
+      "multipoint_constraint_count": 0,
+      "rbe2_count": 0,
+      "rbe3_count": 0,
+      "contact_count": 0,
+      "element_types": {
+        "TET4": 1
+      },
+      "quality_thresholds": {
+        "tet_min_signed_volume": 1e-14,
+        "tet_min_quality": 0.05,
+        "tet_min_radius_ratio": 0.05,
+        "tet_max_aspect_ratio": 20.0,
+        "tet_min_relative_volume": 0.0001,
+        "tet10_max_mid_edge_deviation_ratio": 0.05,
+        "tet10_min_sampled_jacobian": 1e-14,
+        "tet10_min_jacobian_ratio": 0.05,
+        "mitc4_max_aspect_ratio": 10.0,
+        "mitc4_max_planarity_ratio": 0.001,
+        "mitc4_min_angle_degrees": 30.0,
+        "mitc4_max_angle_degrees": 150.0,
+        "mitc4_max_warpage_degrees": 5.0,
+        "mitc3_max_aspect_ratio": 10.0,
+        "mitc3_min_angle_degrees": 20.0,
+        "mitc3_max_angle_degrees": 140.0,
+        "mitc3_min_relative_area": 1e-08
+      },
+      "element_quality": [
+        {
+          "index": 0,
+          "type": "TET4",
+          "signed_volume": 0.16666666666666666,
+          "quality": 0.7698003589195013,
+          "radius_ratio": 0.7320508075688774,
+          "edge_length_min": 1.0,
+          "edge_length_max": 1.4142135623730951,
+          "aspect_ratio": 1.4142135623730951,
+          "relative_volume": 0.058925565098878946,
+          "skew": 0.23019964108049873,
+          "quality_status": "PASS",
+          "quality_warnings": []
+        }
+      ],
+      "component_count": 1,
+      "components": [
+        {
+          "index": 0,
+          "nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "elements": [
+            0
+          ],
+          "element_types": {
+            "TET4": 1
+          },
+          "fixed_dof_count": 9,
+          "fixed_translation_dof_count": 9,
+          "load_count": 3,
+          "fixed_translation_node_count": 3
+        }
+      ],
+      "isolated_nodes": [],
+      "mechanical_rank": {
+        "checked": true,
+        "rank_basis": "fixed_dof_reduced",
+        "free_dof_count": 3,
+        "rank": 3,
+        "zero_mode_count": 0,
+        "eigenvalue_min": 13461538461.538462,
+        "eigenvalue_max": 47115384615.38461,
+        "tolerance": 4.711538461538462
+      },
+      "error_count": 0,
+      "warning_count": 0
+    }
+  }
+}

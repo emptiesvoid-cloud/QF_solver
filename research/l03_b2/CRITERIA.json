@@ -1,0 +1,17 @@
+{
+  "complex_relative": 1e-8,
+  "amplitude_relative": 1e-8,
+  "phase_rad": 1e-8,
+  "dynamic_load_normalized": 1e-8,
+  "dynamic_backward": 1e-8,
+  "modal_projection_relative": 1e-8,
+  "modal_invariance_relative": 1e-10,
+  "oracle_agreement_relative": 1e-10,
+  "zero_absolute_m": 1e-14,
+  "zero_phase_threshold_m": 1e-14,
+  "harmonic_calls": 1,
+  "scientific_frequencies": 4,
+  "budget_seconds": 3600,
+  "commit_cap_bytes": 2147483648,
+  "blas_threads": 1
+}
