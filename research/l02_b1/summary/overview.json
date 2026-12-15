@@ -1,0 +1,347 @@
+{
+  "costs": {
+    "assembly_s": 33.786454099972616,
+    "linear_s": 6.126602999996976,
+    "native_job_s": 238.70396519999485,
+    "native_s": 136.61137870001403,
+    "post_job_s": 19.842426399998658,
+    "post_s": 4.363557499993476
+  },
+  "counts": {
+    "api_status": {
+      "PASS": 24
+    },
+    "backend": {
+      "scipy": 24
+    },
+    "corrections": {
+      "1": 1,
+      "None": 23
+    },
+    "junit": {
+      "True": 24
+    },
+    "mechanics": {
+      "True": 24
+    },
+    "native_direct_refinements": {
+      "0": 23,
+      "1": 1
+    },
+    "operator_check": {
+      "True": 24
+    },
+    "policy": {
+      "PASS": 2,
+      "WARNING": 22
+    },
+    "post_check": {
+      "True": 24
+    },
+    "route": {
+      "EXPERIMENTAL_ROUTE": 22,
+      "SUPPORTED_ROUTE": 2
+    },
+    "spd": {
+      "dense_cholesky": 4,
+      "not_proven": 20
+    },
+    "state": {
+      "RETURNED": 24
+    }
+  },
+  "crosscheck_abs_max": {
+    "M_abs_norm_delta": [
+      3.0357660829594124e-18,
+      "MITC3-T2-N3"
+    ],
+    "M_error_abs_delta": [
+      1.5959455978986625e-16,
+      "MITC3-T2-N3"
+    ],
+    "N_abs_norm_delta": [
+      8.082845198096235e-14,
+      "MITC3-P-D"
+    ],
+    "N_error_abs_delta": [
+      6.011253573285537e-17,
+      "MITC3-P-D"
+    ],
+    "Q_abs_norm_delta": [
+      3.6942671144402084e-14,
+      "MITC3-T2-N2"
+    ],
+    "Q_error_abs_delta": [
+      4.1533443351227106e-13,
+      "MITC3-T2-N2"
+    ],
+    "Ub_gap_over_total": [
+      1.9761704787768718e-15,
+      "MITC3-T2-N2"
+    ],
+    "Ud_gap_over_total": [
+      6.441766763064375e-36,
+      "MITC3-P-D"
+    ],
+    "Um_gap_over_total": [
+      6.994852725712932e-16,
+      "MITC3-P-D"
+    ],
+    "Us_gap_over_total": [
+      2.8623117549676894e-16,
+      "MITC3-T200-N2"
+    ],
+    "center_error_abs_delta": [
+      4.3237982638721917e-16,
+      "MITC3-T20-N3"
+    ],
+    "energy_relative_delta": [
+      1.8350154445785235e-15,
+      "MITC3-T2-N2"
+    ],
+    "exact_patch_energy_delta": [
+      0.0,
+      "MITC4-P-R"
+    ],
+    "force_abs_delta": [
+      0.0,
+      "MITC4-T200-N3"
+    ],
+    "load_independent_inf": [
+      2.4318142428588082e-15,
+      "MITC4-T20-N3"
+    ],
+    "moment_abs_delta": [
+      3.424206890634829e-16,
+      "MITC3-T20-N3"
+    ],
+    "patch_rz_error_abs_delta": [
+      6.3739961141857754e-27,
+      "MITC3-P-D"
+    ],
+    "patch_u_error_abs_delta": [
+      2.997671439839845e-29,
+      "MITC3-P-D"
+    ],
+    "reaction_gap": [
+      0.0,
+      "MITC4-T200-N3"
+    ],
+    "residual_abs_delta": [
+      0.0,
+      "MITC4-T200-N3"
+    ],
+    "rot_abs_norm_delta": [
+      1.5537760626196072e-20,
+      "MITC3-T2-N3"
+    ],
+    "rot_error_abs_delta": [
+      2.259477327459791e-16,
+      "MITC3-T2-N3"
+    ],
+    "rz_fixed": [
+      0,
+      "MITC4-T200-N3"
+    ],
+    "w_abs_norm_delta": [
+      3.1234339930002325e-21,
+      "MITC4-T2-N1"
+    ],
+    "w_error_abs_delta": [
+      2.174909558005922e-16,
+      "MITC4-T2-N3"
+    ],
+    "work_error_abs_delta": [
+      2.701831813833877e-16,
+      "MITC4-T20-N3"
+    ],
+    "work_relative_delta": [
+      0.0,
+      "MITC4-T200-N3"
+    ]
+  },
+  "descendants": 0,
+  "goals_N3": {
+    "M": {
+      "failed": [],
+      "passed": [
+        "MITC3-T2-N3",
+        "MITC4-T2-N3",
+        "MITC3-T20-N3",
+        "MITC4-T20-N3",
+        "MITC3-T200-N3",
+        "MITC4-T200-N3"
+      ]
+    },
+    "Q": {
+      "failed": [
+        "MITC3-T2-N3",
+        "MITC3-T20-N3"
+      ],
+      "passed": [
+        "MITC4-T2-N3",
+        "MITC4-T20-N3",
+        "MITC3-T200-N3",
+        "MITC4-T200-N3"
+      ]
+    },
+    "center": {
+      "failed": [],
+      "passed": [
+        "MITC3-T2-N3",
+        "MITC4-T2-N3",
+        "MITC3-T20-N3",
+        "MITC4-T20-N3",
+        "MITC3-T200-N3",
+        "MITC4-T200-N3"
+      ]
+    },
+    "w": {
+      "failed": [],
+      "passed": [
+        "MITC3-T2-N3",
+        "MITC4-T2-N3",
+        "MITC3-T20-N3",
+        "MITC4-T20-N3",
+        "MITC3-T200-N3",
+        "MITC4-T200-N3"
+      ]
+    },
+    "work": {
+      "failed": [],
+      "passed": [
+        "MITC3-T2-N3",
+        "MITC4-T2-N3",
+        "MITC3-T20-N3",
+        "MITC4-T20-N3",
+        "MITC3-T200-N3",
+        "MITC4-T200-N3"
+      ]
+    }
+  },
+  "max_observed_processes": 5,
+  "maxima": {
+    "L2_abs_N": [
+      7.036572092570387e-12,
+      "MITC3-P-D"
+    ],
+    "M_native_to_independent_rel": [
+      1.2128418572791792e-15,
+      "MITC3-T20-N3"
+    ],
+    "N_native_to_independent_rel": [
+      5.293073871493657e-16,
+      "MITC3-P-D"
+    ],
+    "Q_native_to_independent_rel": [
+      5.3229748036527737e-11,
+      "MITC3-T2-N3"
+    ],
+    "bottom_stress_native_independent": [
+      1.1743888742380587e-15,
+      "MITC3-T2-N3"
+    ],
+    "energy_gap_Q12": [
+      7.988852180235065e-06,
+      "MITC4-T20-D"
+    ],
+    "energy_gap_operator": [
+      1.371636368042581e-10,
+      "MITC4-T2-N3"
+    ],
+    "err_N": [
+      5.233134879919227e-15,
+      "MITC3-P-D"
+    ],
+    "err_RZ": [
+      7.983285527871781e-14,
+      "MITC3-P-D"
+    ],
+    "err_displacement": [
+      7.562794171913396e-15,
+      "MITC3-P-D"
+    ],
+    "err_energy": [
+      2.09845581771388e-15,
+      "MITC3-P-R"
+    ],
+    "force": [
+      1.7646633089851706e-10,
+      "MITC4-T2-N3"
+    ],
+    "loads_max": [
+      2.6055152602058618e-15,
+      "MITC4-T200-N3"
+    ],
+    "moment": [
+      9.12259222716733e-11,
+      "MITC4-T2-N3"
+    ],
+    "native_relative_l2": [
+      9.643147452527151e-10,
+      "MITC4-T2-N2"
+    ],
+    "native_s": [
+      27.711892100000114,
+      "MITC3-T200-N3"
+    ],
+    "nodal_eps_raw_component_average_gap": [
+      2.117582368135751e-22,
+      "MITC4-P-D"
+    ],
+    "nodal_eps_xy_average_relative": [
+      1.2804878048780488,
+      "MITC3-P-R"
+    ],
+    "nodal_gamma_raw_component_average_gap": [
+      2.0679515313825692e-25,
+      "MITC3-T2-N3"
+    ],
+    "nodal_gamma_xy_average_relative": [
+      1.027624224506537,
+      "MITC3-T2-N2"
+    ],
+    "nodal_kappa_raw_component_average_gap": [
+      2.168404344971009e-19,
+      "MITC4-T2-N3"
+    ],
+    "nodal_kappa_xy_average_relative": [
+      1.582070691598367,
+      "MITC3-T20-D"
+    ],
+    "peak_commit_bytes": [
+      915595264,
+      "MITC3-T2-N3"
+    ],
+    "peak_rss_bytes": [
+      821448704,
+      "MITC3-T2-N3"
+    ],
+    "post_s": [
+      0.3482637000051909,
+      "MITC4-T20-N3"
+    ],
+    "quadrature_gap": [
+      2.0857957674516733e-15,
+      "MITC3-T2-N2"
+    ],
+    "residual": [
+      2.3643282830293894e-09,
+      "MITC4-T2-N2"
+    ],
+    "top_stress_native_independent": [
+      1.1743888742380587e-15,
+      "MITC3-T2-N3"
+    ],
+    "work_identity": [
+      8.289270019474235e-12,
+      "MITC4-T2-N1"
+    ]
+  },
+  "non_decreasing": [
+    [
+      "MITC3-T2-N1",
+      "p_Us"
+    ]
+  ]
+}
