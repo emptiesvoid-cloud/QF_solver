@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "4243b2a79950510678ef29f35ab4241309b019f5843a4cb33b9db3aad1e4adf9",
+  "countercheck_equality": true,
+  "decision_equality": true,
+  "native_sparse_captures": {
+    "K": {
+      "dtype": "float64",
+      "format": "csr",
+      "nnz": 209948,
+      "shape": [
+        8118,
+        8118
+      ]
+    },
+    "reduced": {
+      "dtype": "float64",
+      "format": "csr",
+      "nnz": 201367,
+      "shape": [
+        7823,
+        7823
+      ]
+    },
+    "transform": {
+      "dtype": "float64",
+      "format": "csr",
+      "nnz": 7823,
+      "shape": [
+        8118,
+        7823
+      ]
+    }
+  },
+  "new_native_calls_mission": 1,
+  "replay_metric_equality_except_elapsed": true,
+  "replay_public_calls": 0
+}

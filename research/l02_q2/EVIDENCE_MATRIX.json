@@ -1,0 +1,942 @@
+[
+  {
+    "case": "MITC3-P-D",
+    "limit": 1e-08,
+    "observable": "N",
+    "phase": "I1",
+    "scope": "8ebd9767cb6e142c1e0aad7b8f6333609af11166ace6d546bc00e4025e1c413d",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 5.293247415652082e-15
+  },
+  {
+    "case": "MITC3-P-D",
+    "limit": 1e-08,
+    "observable": "displacement",
+    "phase": "I1",
+    "scope": "8ebd9767cb6e142c1e0aad7b8f6333609af11166ace6d546bc00e4025e1c413d",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 7.562794171913366e-15
+  },
+  {
+    "case": "MITC3-P-D",
+    "limit": 1e-08,
+    "observable": "energy",
+    "phase": "I1",
+    "scope": "8ebd9767cb6e142c1e0aad7b8f6333609af11166ace6d546bc00e4025e1c413d",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 1.7487131814282333e-16
+  },
+  {
+    "case": "MITC3-P-R",
+    "limit": 1e-08,
+    "observable": "N",
+    "phase": "I1",
+    "scope": "15ec5128edf37b96fe5eef720f054dd159bee07ab546e8de932f00d227b43460",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 4.490539947993669e-15
+  },
+  {
+    "case": "MITC3-P-R",
+    "limit": 1e-08,
+    "observable": "displacement",
+    "phase": "I1",
+    "scope": "15ec5128edf37b96fe5eef720f054dd159bee07ab546e8de932f00d227b43460",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 5.596467687215913e-15
+  },
+  {
+    "case": "MITC3-P-R",
+    "limit": 1e-08,
+    "observable": "energy",
+    "phase": "I1",
+    "scope": "15ec5128edf37b96fe5eef720f054dd159bee07ab546e8de932f00d227b43460",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 2.4481984539995265e-15
+  },
+  {
+    "case": "MITC3-T2-N3",
+    "limit": 0.05,
+    "observable": "M",
+    "phase": "I1",
+    "scope": "221e98c7c035c0490c5fc0926f3852765a0f6ea87bd7f956fa605acd3f0d9dbc",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.035311298980171976
+  },
+  {
+    "case": "MITC3-T2-N3",
+    "limit": 0.1,
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "221e98c7c035c0490c5fc0926f3852765a0f6ea87bd7f956fa605acd3f0d9dbc",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.748049114617283
+  },
+  {
+    "case": "MITC3-T2-N3",
+    "limit": 0.01,
+    "observable": "center",
+    "phase": "I1",
+    "scope": "221e98c7c035c0490c5fc0926f3852765a0f6ea87bd7f956fa605acd3f0d9dbc",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.002662641179870885
+  },
+  {
+    "case": "MITC3-T2-N3",
+    "limit": 0.01,
+    "observable": "w",
+    "phase": "I1",
+    "scope": "221e98c7c035c0490c5fc0926f3852765a0f6ea87bd7f956fa605acd3f0d9dbc",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.004078376399545928
+  },
+  {
+    "case": "MITC3-T2-N3",
+    "limit": 0.02,
+    "observable": "work",
+    "phase": "I1",
+    "scope": "221e98c7c035c0490c5fc0926f3852765a0f6ea87bd7f956fa605acd3f0d9dbc",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.003974378611418075
+  },
+  {
+    "case": "MITC3-T20-N3",
+    "limit": 0.05,
+    "observable": "M",
+    "phase": "I1",
+    "scope": "5d54c0268f35eb80aca3da529ac264a65055e450b4991c6789368eb91311a578",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.029517435823482707
+  },
+  {
+    "case": "MITC3-T20-N3",
+    "limit": 0.1,
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "5d54c0268f35eb80aca3da529ac264a65055e450b4991c6789368eb91311a578",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.15811440035467555
+  },
+  {
+    "case": "MITC3-T20-N3",
+    "limit": 0.01,
+    "observable": "center",
+    "phase": "I1",
+    "scope": "5d54c0268f35eb80aca3da529ac264a65055e450b4991c6789368eb91311a578",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0023272713908335766
+  },
+  {
+    "case": "MITC3-T20-N3",
+    "limit": 0.01,
+    "observable": "w",
+    "phase": "I1",
+    "scope": "5d54c0268f35eb80aca3da529ac264a65055e450b4991c6789368eb91311a578",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.00375436614004829
+  },
+  {
+    "case": "MITC3-T20-N3",
+    "limit": 0.02,
+    "observable": "work",
+    "phase": "I1",
+    "scope": "5d54c0268f35eb80aca3da529ac264a65055e450b4991c6789368eb91311a578",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0036411079638496674
+  },
+  {
+    "case": "MITC4-P-D",
+    "limit": 1e-08,
+    "observable": "N",
+    "phase": "I1",
+    "scope": "8a00f8ff37abf2eac82c161cc8dc961fd99a7c703963ff7bf813f3b2f4ff3c8e",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 2.3169591713360304e-15
+  },
+  {
+    "case": "MITC4-P-D",
+    "limit": 1e-08,
+    "observable": "displacement",
+    "phase": "I1",
+    "scope": "8a00f8ff37abf2eac82c161cc8dc961fd99a7c703963ff7bf813f3b2f4ff3c8e",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 2.8738617853270856e-15
+  },
+  {
+    "case": "MITC4-P-D",
+    "limit": 1e-08,
+    "observable": "energy",
+    "phase": "I1",
+    "scope": "8a00f8ff37abf2eac82c161cc8dc961fd99a7c703963ff7bf813f3b2f4ff3c8e",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 1.2240992269997632e-15
+  },
+  {
+    "case": "MITC4-P-R",
+    "limit": 1e-08,
+    "observable": "N",
+    "phase": "I1",
+    "scope": "02f7a5e2f2f472faee41f8070e3263188a0cf4a3f445d21e6874dd4f09cc3555",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 3.045327787826255e-15
+  },
+  {
+    "case": "MITC4-P-R",
+    "limit": 1e-08,
+    "observable": "displacement",
+    "phase": "I1",
+    "scope": "02f7a5e2f2f472faee41f8070e3263188a0cf4a3f445d21e6874dd4f09cc3555",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 4.008280911114088e-15
+  },
+  {
+    "case": "MITC4-P-R",
+    "limit": 1e-08,
+    "observable": "energy",
+    "phase": "I1",
+    "scope": "02f7a5e2f2f472faee41f8070e3263188a0cf4a3f445d21e6874dd4f09cc3555",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 8.743565907141166e-16
+  },
+  {
+    "case": "MITC4-T2-N1",
+    "limit": "",
+    "observable": "M",
+    "phase": "I1",
+    "scope": "a8a736f7c8ed9e20952a21a67c3278441ea9666a63d75fce8a6cd0552a98b35c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.08522796840162489
+  },
+  {
+    "case": "MITC4-T2-N1",
+    "limit": "",
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "a8a736f7c8ed9e20952a21a67c3278441ea9666a63d75fce8a6cd0552a98b35c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.10505831918692692
+  },
+  {
+    "case": "MITC4-T2-N1",
+    "limit": "",
+    "observable": "center",
+    "phase": "I1",
+    "scope": "a8a736f7c8ed9e20952a21a67c3278441ea9666a63d75fce8a6cd0552a98b35c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.00892650415517555
+  },
+  {
+    "case": "MITC4-T2-N1",
+    "limit": "",
+    "observable": "w",
+    "phase": "I1",
+    "scope": "a8a736f7c8ed9e20952a21a67c3278441ea9666a63d75fce8a6cd0552a98b35c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.03037329380523301
+  },
+  {
+    "case": "MITC4-T2-N1",
+    "limit": "",
+    "observable": "work",
+    "phase": "I1",
+    "scope": "a8a736f7c8ed9e20952a21a67c3278441ea9666a63d75fce8a6cd0552a98b35c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.02961815707068118
+  },
+  {
+    "case": "MITC4-T2-N2",
+    "limit": "",
+    "observable": "M",
+    "phase": "I1",
+    "scope": "832bfc4a32351684fc7c8da249c3c98af34286749db38136bec1bf1484d22691",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.042379964735934104
+  },
+  {
+    "case": "MITC4-T2-N2",
+    "limit": "",
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "832bfc4a32351684fc7c8da249c3c98af34286749db38136bec1bf1484d22691",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.05254369290755443
+  },
+  {
+    "case": "MITC4-T2-N2",
+    "limit": "",
+    "observable": "center",
+    "phase": "I1",
+    "scope": "832bfc4a32351684fc7c8da249c3c98af34286749db38136bec1bf1484d22691",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.0022080128911182136
+  },
+  {
+    "case": "MITC4-T2-N2",
+    "limit": "",
+    "observable": "w",
+    "phase": "I1",
+    "scope": "832bfc4a32351684fc7c8da249c3c98af34286749db38136bec1bf1484d22691",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.007644376044841538
+  },
+  {
+    "case": "MITC4-T2-N2",
+    "limit": "",
+    "observable": "work",
+    "phase": "I1",
+    "scope": "832bfc4a32351684fc7c8da249c3c98af34286749db38136bec1bf1484d22691",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.007452927511233786
+  },
+  {
+    "case": "MITC4-T2-N3",
+    "limit": 0.05,
+    "observable": "M",
+    "phase": "I1",
+    "scope": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.021160730908006374
+  },
+  {
+    "case": "MITC4-T2-N3",
+    "limit": 0.1,
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.026273861287417145
+  },
+  {
+    "case": "MITC4-T2-N3",
+    "limit": 0.01,
+    "observable": "center",
+    "phase": "I1",
+    "scope": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0005505399519450661
+  },
+  {
+    "case": "MITC4-T2-N3",
+    "limit": 0.01,
+    "observable": "w",
+    "phase": "I1",
+    "scope": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0019142970992159067
+  },
+  {
+    "case": "MITC4-T2-N3",
+    "limit": 0.02,
+    "observable": "work",
+    "phase": "I1",
+    "scope": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0018662711984959346
+  },
+  {
+    "case": "MITC4-T20-D",
+    "limit": "",
+    "observable": "M",
+    "phase": "I1",
+    "scope": "1646d5b239dcb2f0686435cd0feb584b5b6535d7eac1b90c143b6672342c5017",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.04677553305560294
+  },
+  {
+    "case": "MITC4-T20-D",
+    "limit": "",
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "1646d5b239dcb2f0686435cd0feb584b5b6535d7eac1b90c143b6672342c5017",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.10432574790478245
+  },
+  {
+    "case": "MITC4-T20-D",
+    "limit": "",
+    "observable": "center",
+    "phase": "I1",
+    "scope": "1646d5b239dcb2f0686435cd0feb584b5b6535d7eac1b90c143b6672342c5017",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.005714021151641457
+  },
+  {
+    "case": "MITC4-T20-D",
+    "limit": "",
+    "observable": "w",
+    "phase": "I1",
+    "scope": "1646d5b239dcb2f0686435cd0feb584b5b6535d7eac1b90c143b6672342c5017",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.008782123336662243
+  },
+  {
+    "case": "MITC4-T20-D",
+    "limit": "",
+    "observable": "work",
+    "phase": "I1",
+    "scope": "1646d5b239dcb2f0686435cd0feb584b5b6535d7eac1b90c143b6672342c5017",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.008523329124865482
+  },
+  {
+    "case": "MITC4-T20-N1",
+    "limit": "",
+    "observable": "M",
+    "phase": "I1",
+    "scope": "db7b1a61966bd82716b6df16a3f52c298f3dd2a19980cf29d77d517ba6b065fe",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.08522778987317313
+  },
+  {
+    "case": "MITC4-T20-N1",
+    "limit": "",
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "db7b1a61966bd82716b6df16a3f52c298f3dd2a19980cf29d77d517ba6b065fe",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.1050582157536282
+  },
+  {
+    "case": "MITC4-T20-N1",
+    "limit": "",
+    "observable": "center",
+    "phase": "I1",
+    "scope": "db7b1a61966bd82716b6df16a3f52c298f3dd2a19980cf29d77d517ba6b065fe",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.008872296636517315
+  },
+  {
+    "case": "MITC4-T20-N1",
+    "limit": "",
+    "observable": "w",
+    "phase": "I1",
+    "scope": "db7b1a61966bd82716b6df16a3f52c298f3dd2a19980cf29d77d517ba6b065fe",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.030321621595957516
+  },
+  {
+    "case": "MITC4-T20-N1",
+    "limit": "",
+    "observable": "work",
+    "phase": "I1",
+    "scope": "db7b1a61966bd82716b6df16a3f52c298f3dd2a19980cf29d77d517ba6b065fe",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.029565081297542022
+  },
+  {
+    "case": "MITC4-T20-N2",
+    "limit": "",
+    "observable": "M",
+    "phase": "I1",
+    "scope": "eaeaf136b6c8cce4153ffaaeb8b5557e49960e5fea84148bead53989ff8d01ae",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.04237994303246949
+  },
+  {
+    "case": "MITC4-T20-N2",
+    "limit": "",
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "eaeaf136b6c8cce4153ffaaeb8b5557e49960e5fea84148bead53989ff8d01ae",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.05254368059236141
+  },
+  {
+    "case": "MITC4-T20-N2",
+    "limit": "",
+    "observable": "center",
+    "phase": "I1",
+    "scope": "eaeaf136b6c8cce4153ffaaeb8b5557e49960e5fea84148bead53989ff8d01ae",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.0021945508334337035
+  },
+  {
+    "case": "MITC4-T20-N2",
+    "limit": "",
+    "observable": "w",
+    "phase": "I1",
+    "scope": "eaeaf136b6c8cce4153ffaaeb8b5557e49960e5fea84148bead53989ff8d01ae",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.007631325816053252
+  },
+  {
+    "case": "MITC4-T20-N2",
+    "limit": "",
+    "observable": "work",
+    "phase": "I1",
+    "scope": "eaeaf136b6c8cce4153ffaaeb8b5557e49960e5fea84148bead53989ff8d01ae",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.007439536214743205
+  },
+  {
+    "case": "MITC4-T20-N3",
+    "limit": 0.05,
+    "observable": "M",
+    "phase": "I1",
+    "scope": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.02116072821878802
+  },
+  {
+    "case": "MITC4-T20-N3",
+    "limit": 0.1,
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.026273859766592092
+  },
+  {
+    "case": "MITC4-T20-N3",
+    "limit": 0.01,
+    "observable": "center",
+    "phase": "I1",
+    "scope": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0005471801583770655
+  },
+  {
+    "case": "MITC4-T20-N3",
+    "limit": 0.01,
+    "observable": "w",
+    "phase": "I1",
+    "scope": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.001911026381792313
+  },
+  {
+    "case": "MITC4-T20-N3",
+    "limit": 0.02,
+    "observable": "work",
+    "phase": "I1",
+    "scope": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0018629158363870353
+  },
+  {
+    "case": "MITC4-T200-N1",
+    "limit": "",
+    "observable": "M",
+    "phase": "I1",
+    "scope": "7963d8cda6af684383e872bd510b8d80dab715d531e129bad32284f986b6ccd5",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.08521211881164668
+  },
+  {
+    "case": "MITC4-T200-N1",
+    "limit": "",
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "7963d8cda6af684383e872bd510b8d80dab715d531e129bad32284f986b6ccd5",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.10504907373066312
+  },
+  {
+    "case": "MITC4-T200-N1",
+    "limit": "",
+    "observable": "center",
+    "phase": "I1",
+    "scope": "7963d8cda6af684383e872bd510b8d80dab715d531e129bad32284f986b6ccd5",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.004667021488317089
+  },
+  {
+    "case": "MITC4-T200-N1",
+    "limit": "",
+    "observable": "w",
+    "phase": "I1",
+    "scope": "7963d8cda6af684383e872bd510b8d80dab715d531e129bad32284f986b6ccd5",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.02633006898893285
+  },
+  {
+    "case": "MITC4-T200-N1",
+    "limit": "",
+    "observable": "work",
+    "phase": "I1",
+    "scope": "7963d8cda6af684383e872bd510b8d80dab715d531e129bad32284f986b6ccd5",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.025447603970734454
+  },
+  {
+    "case": "MITC4-T200-N2",
+    "limit": "",
+    "observable": "M",
+    "phase": "I1",
+    "scope": "bfa433e7772ba149a18fdcef24810c3a2b1b54bbfce06a34919efbd9e19ce84c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.04237803218686251
+  },
+  {
+    "case": "MITC4-T200-N2",
+    "limit": "",
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "bfa433e7772ba149a18fdcef24810c3a2b1b54bbfce06a34919efbd9e19ce84c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.05254258893188794
+  },
+  {
+    "case": "MITC4-T200-N2",
+    "limit": "",
+    "observable": "center",
+    "phase": "I1",
+    "scope": "bfa433e7772ba149a18fdcef24810c3a2b1b54bbfce06a34919efbd9e19ce84c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.001150179221273286
+  },
+  {
+    "case": "MITC4-T200-N2",
+    "limit": "",
+    "observable": "w",
+    "phase": "I1",
+    "scope": "bfa433e7772ba149a18fdcef24810c3a2b1b54bbfce06a34919efbd9e19ce84c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.0066230555432116745
+  },
+  {
+    "case": "MITC4-T200-N2",
+    "limit": "",
+    "observable": "work",
+    "phase": "I1",
+    "scope": "bfa433e7772ba149a18fdcef24810c3a2b1b54bbfce06a34919efbd9e19ce84c",
+    "source": "I1_REVIEW.json",
+    "status": "DIAGNOSTIC",
+    "value": 0.006400654364005883
+  },
+  {
+    "case": "MITC4-T200-N3",
+    "limit": 0.05,
+    "observable": "M",
+    "phase": "I1",
+    "scope": "4b6e5b37200c5739074332daf94ab8777fc4dc53fb6364e8cec075926e0b053f",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.02116049083618582
+  },
+  {
+    "case": "MITC4-T200-N3",
+    "limit": 0.1,
+    "observable": "Q",
+    "phase": "I1",
+    "scope": "4b6e5b37200c5739074332daf94ab8777fc4dc53fb6364e8cec075926e0b053f",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.026273724856686605
+  },
+  {
+    "case": "MITC4-T200-N3",
+    "limit": 0.01,
+    "observable": "center",
+    "phase": "I1",
+    "scope": "4b6e5b37200c5739074332daf94ab8777fc4dc53fb6364e8cec075926e0b053f",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.00028651933631664646
+  },
+  {
+    "case": "MITC4-T200-N3",
+    "limit": 0.01,
+    "observable": "w",
+    "phase": "I1",
+    "scope": "4b6e5b37200c5739074332daf94ab8777fc4dc53fb6364e8cec075926e0b053f",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0016583069705545547
+  },
+  {
+    "case": "MITC4-T200-N3",
+    "limit": 0.02,
+    "observable": "work",
+    "phase": "I1",
+    "scope": "4b6e5b37200c5739074332daf94ab8777fc4dc53fb6364e8cec075926e0b053f",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0016025981628179252
+  },
+  {
+    "case": "MITC3-20",
+    "limit": 0.01,
+    "observable": "UZ_Aminus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.07789545969952247
+  },
+  {
+    "case": "MITC3-20",
+    "limit": 0.01,
+    "observable": "UZ_Aplus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.07789545969968226
+  },
+  {
+    "case": "MITC3-40",
+    "limit": 0.01,
+    "observable": "UZ_Aminus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.01420388752253985
+  },
+  {
+    "case": "MITC3-40",
+    "limit": 0.01,
+    "observable": "UZ_Aplus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.014203887513086589
+  },
+  {
+    "case": "MITC4-20",
+    "limit": 0.01,
+    "observable": "UZ_Aminus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.01444547450703269
+  },
+  {
+    "case": "MITC4-20",
+    "limit": 0.01,
+    "observable": "UZ_Aplus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "FAIL",
+    "value": 0.01444547451683226
+  },
+  {
+    "case": "MITC4-40",
+    "limit": 0.01,
+    "observable": "UZ_Aminus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0018831056443459264
+  },
+  {
+    "case": "MITC4-40",
+    "limit": 0.01,
+    "observable": "UZ_Aplus",
+    "phase": "I1",
+    "scope": "distance to B2b archived signed band",
+    "source": "I1_REVIEW.json",
+    "status": "PASS",
+    "value": 0.0018831056429584364
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 0.05,
+    "observable": "M",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "E1_DECISION.json",
+    "status": "PASS",
+    "value": 0.02344926002787786
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 0.1,
+    "observable": "Q",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "E1_DECISION.json",
+    "status": "PASS",
+    "value": 0.04172470587292089
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 0.01,
+    "observable": "center",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "E1_DECISION.json",
+    "status": "PASS",
+    "value": 0.001444492101927284
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 0.01,
+    "observable": "w",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "E1_DECISION.json",
+    "status": "PASS",
+    "value": 0.0022198638719943807
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 0.02,
+    "observable": "work",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "E1_DECISION.json",
+    "status": "PASS",
+    "value": 0.0021522332353563147
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 1e-08,
+    "observable": "force",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "METRICS.json",
+    "status": "PASS",
+    "value": 4.160411372121215e-14
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 1e-08,
+    "observable": "moment",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "METRICS.json",
+    "status": "PASS",
+    "value": 6.68576395396434e-14
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 1e-08,
+    "observable": "residual",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "METRICS.json",
+    "status": "PASS",
+    "value": 2.706988580971755e-10
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 1e-08,
+    "observable": "work_identity",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "METRICS.json",
+    "status": "PASS",
+    "value": 6.305093936939464e-13
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 0.0001,
+    "observable": "Q8_Q12_normalized",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "METRICS.json",
+    "status": "PASS",
+    "value": 5.551115123125782e-16
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": "",
+    "observable": "native_Q12",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "METRICS.json",
+    "status": "NOT_VERIFIED_NATIVE_POST",
+    "value": ""
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": 1353,
+    "observable": "compatible_nodes_B2a_post_only",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "E1_DECISION.json",
+    "status": "PASS",
+    "value": 1353
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": "",
+    "observable": "public_API_state",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "NATIVE_RESULT_SUMMARY.json",
+    "status": "PASS",
+    "value": "RETURNED PASS"
+  },
+  {
+    "case": "MITC4-T20-D-N3",
+    "limit": "",
+    "observable": "policy",
+    "phase": "E1",
+    "scope": "5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99",
+    "source": "NATIVE_RESULT_SUMMARY.json",
+    "status": "WARNING",
+    "value": "WARNING"
+  }
+]
