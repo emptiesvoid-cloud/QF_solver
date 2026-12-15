@@ -1,8 +1,10 @@
 """Dyadic readback of native CSR and element actions. No factorization or structural solve."""
 
 import math
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diagnostic as dg
 import numpy as np
 from evidence import NAMES, inf, save, sha
@@ -326,8 +328,6 @@ def cross(dam, ac, out):
 
 
 if __name__ == "__main__":
-    import sys
-
     d, h, prior, out = map(Path, sys.argv[1:])
     out.mkdir(parents=True)
     cross(h / dg.REF, prior / "AC", out)
