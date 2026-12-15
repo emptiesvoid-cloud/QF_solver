@@ -1,0 +1,18 @@
+{
+  "L02-B2b-full.zip": {
+    "bytes": 77460619,
+    "sha256": "97aa3719413ee2b0c7fa98c9d7d39b085fdb182750593d724973258ba2c91a2e"
+  },
+  "L02-B2b-public.zip": {
+    "bytes": 33000544,
+    "sha256": "fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a"
+  },
+  "SHA256.json": {
+    "bytes": 33730,
+    "sha256": "36aa73e18cf69bb16fdbdc18e73c566467a581e7127f3294941871fe7f9087b1"
+  },
+  "redactions.json": {
+    "bytes": 14622,
+    "sha256": "a0475381a60e4b1e3eb4a61cb64f6328d35a9c1319e1d94898a4fc76f82952de"
+  }
+}

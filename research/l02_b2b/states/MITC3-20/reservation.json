@@ -1,0 +1,13 @@
+{
+  "elapsed": 118.23488903045654,
+  "id": "MITC3-20",
+  "manifest": "97827f8d9401b85d87b5fa6d7b8c2c14947b27a6dec8713298fc3feff6e04684",
+  "maximum": 1,
+  "model": "8d84229f12e0d071404582ec6643104cfb60e79d29e37299512069fd0caa62a5",
+  "nodeid": "research/l02_b2b/test_native.py::test_state[MITC3-20]",
+  "reason": "Scordelis-Lo MITC3-20 signed deflections and recovery at facet junctions",
+  "sequence": 2,
+  "utc": "2026-12-15T08:53:48.305433+00:00",
+  "wheel": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "worktree_id": "l02-b2b"
+}
