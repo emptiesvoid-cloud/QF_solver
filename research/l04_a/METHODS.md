@@ -44,4 +44,4 @@ python -B "$dir/supervise.py" $root venv install check
 python -B "$dir/supervise.py" $root replay
 ```
 
-Le conditionnement de l’original est assuré par primaries.py puis package.py. Chaque membre est relu et contrôlé après écriture. Les scripts de présentation publish.py et delivery.py copient les relevés, vérifient les reçus et génèrent les documents autour de ces étapes. Le second rendu graphique ne déplace que la légende et les chiffres afin d’éviter leur recouvrement. Aucun essai mécanique n’a été modifié.
+Le conditionnement de l’original est assuré par primaries.py puis package.py. Chaque membre est relu et contrôlé après écriture. Les scripts de présentation publish.py et delivery.py copient les relevés, vérifient les reçus et génèrent les documents autour de ces étapes. Le premier conditionnement privé interrompu et sa reprise figurent dans incidents/PACKAGE.md. Le second rendu graphique ne déplace que la légende et les chiffres afin d’éviter leur recouvrement. Aucun essai mécanique n’a été modifié.

@@ -42,9 +42,11 @@ def ledger():
             assert sha(path.parent / "logs" / log) == digest
         assert rec["active_processes_after"] == 0
         assert rec["peak_job_commit_bytes"] <= rec["job_commit_limit_bytes"] == 2**32
-        assert rec["exit_code"] == int(rec["label"] == "review")
+        assert rec["exit_code"] == int(rec["label"] in ("review", "package"))
         if cmd["target_sha256"]:
-            target = {"figures": "incidents/figures.py.txt"}.get(rec["label"], cmd["stage"] + ".py")
+            target = {"figures": "incidents/figures.py.txt", "package": "incidents/package.py.txt"}.get(
+                rec["label"], cmd["stage"] + ".py"
+            )
             assert sha(HERE / target) == cmd["target_sha256"], target
         rows.append(dict(command=cmd, receipt=rec))
     rows.sort(key=lambda v: v["command"]["utc"])

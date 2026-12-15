@@ -30,12 +30,13 @@ def archive(name):
     path = out / ("L04-A-" + name + ".zip")
     manifest = {}
     if name == "full":
-        source = home / "primaries" / path.name
+        source = home / "primaries-repack" / path.name
         assert (
-            source.resolve().parent == home.resolve() / "primaries"
-            and path.resolve().parent == home.resolve() / "package"
+            source.resolve().parent == home.resolve() / "primaries-repack"
+            and path.resolve().parent == home.resolve() / "package-final"
             and not path.exists()
         )
+        assert sha(home / "primaries-repack/private.json") == sha(home / "primaries/private.json")
         source.rename(path)
         manifest = read(home / "primaries/private.json")
     with zipfile.ZipFile(path, "a" if name == "full" else "x", allowZip64=True) as z:
@@ -84,5 +85,5 @@ for key, digest in read(HERE / "freeze.json")["files"].items():
 archive("public")
 tree(home / "figures")
 tree(home / "figures-labels")
-tree(home / "primaries")
+add(home / "primaries/private.json")
 archive("full")
