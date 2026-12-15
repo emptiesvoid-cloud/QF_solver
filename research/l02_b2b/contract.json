@@ -1,0 +1,137 @@
+{
+  "study": "L02-B2b / Scordelis–Lo soft",
+  "purpose": "DEVELOPMENT_AUTONOMOUS / bounded numerical comparison only",
+  "baseline": "0bf5612c2a99108897b9654d5383bd568d784457",
+  "historical_product": "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+  "worktree_parent": "38f11b67e2c545748c978869f082a86fb2a1f490",
+  "branch": "emptiesvoids-cloud/l02-b2b-scordelis-lo",
+  "worktree_id": "l02-b2b",
+  "B1": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+  "B2a": "a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9",
+  "archive_sha256": "70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab",
+  "wheel_sha256": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "solver": {
+    "public": "solveur.api.public.solve_model",
+    "enforce_policy": true,
+    "verification_profile": "engineering",
+    "analysis": {
+      "type": "linear_static",
+      "method": "direct",
+      "parameters": {}
+    },
+    "controls": "unchanged, SciPy auto, no fallback requested, no option for a witness"
+  },
+  "budget": {
+    "seconds": 7200,
+    "per_cell_s": 1200,
+    "job_commit": 4294967296,
+    "max_processes": 256,
+    "blas_threads": 1,
+    "maximum_attempts": 4,
+    "per_cell": 1,
+    "parallelism": 1,
+    "retry": false
+  },
+  "model": {
+    "historical": "qualification/studies/mitc4_static_030_scordelis_lo_40x40",
+    "input_sha256": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+    "loaded_sha256": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc",
+    "radius_m": 25,
+    "length_m": 50,
+    "angle_deg": 80,
+    "thickness_m": 0.25,
+    "E_Pa": 432000000,
+    "nu": 0,
+    "kappa": 0.8333333333333334,
+    "qz_Pa": -90,
+    "domain": "Full roof, no symmetry. Facet area, non-follower global traction. End UY and UZ, UX at 0 only, all rotations free.",
+    "nodes": "index i*(n+1)+j, exact i,j multiples of 40/n in historical grid, x=50i/n, theta=-40+80j/n degrees, y=25 sin(theta),z=25 cos(theta)",
+    "triangles": "A=(i,j), B=(i+1,j), C=(i+1,j+1), D=(i,j+1); ABC/ACD even i+j, ABD/BCD odd. Outward."
+  },
+  "reference": {
+    "doi": "10.1007/s11831-022-09798-5",
+    "section": "6.1, Scordelis–Lo, shear flexible",
+    "basis": "Numerical range. Quarter benchmark reflected. Equal t/R, L/R, angle, nu and q/E under length & force similitude, not direct unit conversion. Global UZ negative. No certified bound.",
+    "band_mm": [
+      -302.04,
+      -302
+    ],
+    "divisor_mm": 302.02,
+    "max_distance": 0.01,
+    "observable": "each free-edge midpoint separately, distance to closed interval, both must pass"
+  },
+  "checks": {
+    "loads": 1e-10,
+    "balances": 1e-8,
+    "geometry": 1e-10,
+    "frames": 1e-10,
+    "field_relative": 1e-10,
+    "scalar_zero": "require 0 when all contributions vanish",
+    "normalization": {
+      "force": "Euclidean / (90 Ah), Ah=2500 n sin(40 deg/n)",
+      "moment": "Euclidean about origin / (50 m * 90 Ah), include nodal couples",
+      "nodal_load": "infinity relative to independent consistent peak, also compare family L2 vectors separately",
+      "residual": "infinity free (K u-f), divide couples by 1 m, denominator max of free internal and applied peaks. Also exact dyadic evaluation of stored CSR.",
+      "work": "abs(f.u-u.Ku) / max(abs(f.u),abs(u.Ku))",
+      "reaction": "peak gap on prescribed DOFs divided by peak of consistent nodal loads, free reactions zero, fixed displacements zero",
+      "symmetry": "diagnostic only. Reflect axial x and transverse y separately. Remove constant axial gauge mismatch. Divide infinity gap by max absolute translation. Rotations axial pseudovectors separately.",
+      "fields": "max abs delta over defined nodes / max absolute component among transformed contributions before averaging by field. Element digests before, after and export equal. Incompatible nodes omit tensor and face scalars and retain indices."
+    },
+    "Q12": "NOT_VERIFIED_NATIVE_POST",
+    "no_general_qualification": true
+  },
+  "cases": [
+    {
+      "id": "MITC4-20",
+      "n": 20,
+      "family": "MITC4",
+      "elements": 400,
+      "defined": 42,
+      "non_coplanar": 399,
+      "observations": [
+        210,
+        230
+      ],
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC4-20]"
+    },
+    {
+      "id": "MITC3-20",
+      "n": 20,
+      "family": "MITC3",
+      "elements": 800,
+      "defined": 42,
+      "non_coplanar": 399,
+      "observations": [
+        210,
+        230
+      ],
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC3-20]"
+    },
+    {
+      "id": "MITC4-40",
+      "n": 40,
+      "family": "MITC4",
+      "elements": 1600,
+      "defined": 82,
+      "non_coplanar": 1599,
+      "observations": [
+        820,
+        860
+      ],
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC4-40]"
+    },
+    {
+      "id": "MITC3-40",
+      "n": 40,
+      "family": "MITC3",
+      "elements": 3200,
+      "defined": 82,
+      "non_coplanar": 1599,
+      "observations": [
+        820,
+        860
+      ],
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC3-40]"
+    }
+  ]
+}

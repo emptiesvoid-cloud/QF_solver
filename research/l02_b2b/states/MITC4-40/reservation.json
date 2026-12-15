@@ -1,0 +1,13 @@
+{
+  "elapsed": 133.93277525901794,
+  "id": "MITC4-40",
+  "manifest": "97827f8d9401b85d87b5fa6d7b8c2c14947b27a6dec8713298fc3feff6e04684",
+  "maximum": 1,
+  "model": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+  "nodeid": "research/l02_b2b/test_native.py::test_state[MITC4-40]",
+  "reason": "Scordelis-Lo MITC4-40 signed deflections and recovery at facet junctions",
+  "sequence": 3,
+  "utc": "2026-12-15T08:54:04.003330+00:00",
+  "wheel": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+  "worktree_id": "l02-b2b"
+}

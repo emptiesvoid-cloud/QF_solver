@@ -1,0 +1,419 @@
+{
+  "cases": [
+    {
+      "compatible": true,
+      "defined": 42,
+      "dense_static_prediction": {
+        "audit": false,
+        "rank": false,
+        "spd": false
+      },
+      "elements": 400,
+      "family": "MITC4",
+      "fixed": 85,
+      "free": 2561,
+      "geometry": {
+        "area_m2": 1744.9748351250487,
+        "area_max_m2": 4.362437087812626,
+        "area_min_m2": 4.362437087812616,
+        "boundary_edges": 80,
+        "chord_m": 1.7449748351250485,
+        "directed_interior_edges": 1520,
+        "edge_status_counts": [
+          42,
+          399
+        ],
+        "elements": 400,
+        "integral_gaps": [
+          2.4091388236134316e-15,
+          4.744155821722612e-16
+        ],
+        "integrated": [
+          0.0,
+          0.0,
+          -157047.735161254,
+          -5.6843418860808015e-12,
+          3926193.3790313634,
+          0.0
+        ],
+        "max_coordinate_gap_m": 0.0,
+        "max_edge_ratio": 1.4326854173921935,
+        "max_jacobian": 1.0906092719531566,
+        "max_normal_gap": 1.7208456881689926e-15,
+        "min_corner_sine": 1.0,
+        "min_jacobian": 1.090609271953154,
+        "nodes": 441,
+        "relative_area_deficit": 0.00020306590798035984,
+        "sagitta_m": 0.015229324522605947,
+        "smooth_area_m2": 1745.3292519943295,
+        "strip_angle_deg": 4.0,
+        "wrench_target": [
+          0.0,
+          0.0,
+          -157047.7351612544,
+          0.0,
+          3926193.3790313597,
+          0.0
+        ]
+      },
+      "historical_bytes": false,
+      "id": "MITC4-20",
+      "loaded_sha256": "2dd14be183ffb54061f31a31df4cf5633b3617bf83713eca9a6e70bc28e66b89",
+      "lot07_eligible": false,
+      "model_sha256": "c7c74b5fb111788b4376c63d9dbd8391d59215653b9c76cce9cb669850d78f30",
+      "n": 20,
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC4-20]",
+      "non_coplanar": 399,
+      "observations": [
+        210,
+        230
+      ],
+      "raw_triplet_estimate_bytes": 5529600,
+      "route": "EXPERIMENTAL_ROUTE",
+      "route_descriptions": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC4",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC4 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "scope": {
+        "qualified_scope": null,
+        "route_status": "EXPERIMENTAL_ROUTE",
+        "verdict": "NOT_QUALIFIED_BY_SCOPE"
+      },
+      "total": 2646
+    },
+    {
+      "compatible": true,
+      "defined": 42,
+      "dense_static_prediction": {
+        "audit": false,
+        "rank": false,
+        "spd": false
+      },
+      "elements": 800,
+      "family": "MITC3",
+      "fixed": 85,
+      "free": 2561,
+      "geometry": {
+        "area_m2": 1744.9748351250487,
+        "area_max_m2": 2.181218543906313,
+        "area_min_m2": 2.181218543906308,
+        "boundary_edges": 80,
+        "chord_m": 1.7449748351250485,
+        "directed_interior_edges": 2320,
+        "edge_status_counts": [
+          42,
+          399
+        ],
+        "elements": 800,
+        "integral_gaps": [
+          6.3008246156043594e-15,
+          6.523206686567656e-16
+        ],
+        "integrated": [
+          0.0,
+          0.0,
+          -157047.7351612534,
+          -4.547473508864641e-13,
+          3926193.3790313546,
+          0.0
+        ],
+        "max_coordinate_gap_m": 0.0,
+        "max_edge_ratio": 1.747165563193209,
+        "max_jacobian": 4.362437087812626,
+        "max_normal_gap": 1.7208456881689926e-15,
+        "min_corner_sine": 0.5723556033077649,
+        "min_jacobian": 4.362437087812616,
+        "nodes": 441,
+        "relative_area_deficit": 0.00020306590798035984,
+        "sagitta_m": 0.015229324522605947,
+        "smooth_area_m2": 1745.3292519943295,
+        "strip_angle_deg": 4.0,
+        "wrench_target": [
+          0.0,
+          0.0,
+          -157047.7351612544,
+          0.0,
+          3926193.3790313597,
+          0.0
+        ]
+      },
+      "historical_bytes": false,
+      "id": "MITC3-20",
+      "loaded_sha256": "d48642fa467e140058f8b4da8953f6a9f530c1a46d9dd842dec67319d5f4421c",
+      "lot07_eligible": false,
+      "model_sha256": "8d84229f12e0d071404582ec6643104cfb60e79d29e37299512069fd0caa62a5",
+      "n": 20,
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC3-20]",
+      "non_coplanar": 399,
+      "observations": [
+        210,
+        230
+      ],
+      "raw_triplet_estimate_bytes": 6220800,
+      "route": "EXPERIMENTAL_ROUTE",
+      "route_descriptions": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC3",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC3 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "scope": {
+        "qualified_scope": null,
+        "route_status": "EXPERIMENTAL_ROUTE",
+        "verdict": "NOT_QUALIFIED_BY_SCOPE"
+      },
+      "total": 2646
+    },
+    {
+      "compatible": true,
+      "defined": 82,
+      "dense_static_prediction": {
+        "audit": false,
+        "rank": false,
+        "spd": false
+      },
+      "elements": 1600,
+      "family": "MITC4",
+      "fixed": 165,
+      "free": 9921,
+      "geometry": {
+        "area_m2": 1745.2406437283512,
+        "area_max_m2": 1.090775402330224,
+        "area_min_m2": 1.0907754023302143,
+        "boundary_edges": 160,
+        "chord_m": 0.8726203218641756,
+        "directed_interior_edges": 6240,
+        "edge_status_counts": [
+          82,
+          1599
+        ],
+        "elements": 1600,
+        "integral_gaps": [
+          1.7046693446873354e-14,
+          8.30100000713298e-16
+        ],
+        "integrated": [
+          0.0,
+          0.0,
+          -157071.65793554892,
+          3.865352482534945e-12,
+          3926791.4483887968,
+          0.0
+        ],
+        "max_coordinate_gap_m": 3.552713678800501e-15,
+        "max_edge_ratio": 1.4324672124637603,
+        "max_jacobian": 0.272693850582556,
+        "max_normal_gap": 3.6637359812630166e-15,
+        "min_corner_sine": 1.0,
+        "min_jacobian": 0.2726938505825536,
+        "nodes": 1681,
+        "relative_area_deficit": 5.076879670529166e-05,
+        "sagitta_m": 0.0038076210902182606,
+        "smooth_area_m2": 1745.3292519943295,
+        "strip_angle_deg": 2.0,
+        "wrench_target": [
+          0.0,
+          0.0,
+          -157071.6579355516,
+          0.0,
+          3926791.4483887902,
+          0.0
+        ]
+      },
+      "historical_bytes": true,
+      "id": "MITC4-40",
+      "loaded_sha256": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc",
+      "lot07_eligible": false,
+      "model_sha256": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+      "n": 40,
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC4-40]",
+      "non_coplanar": 1599,
+      "observations": [
+        820,
+        860
+      ],
+      "raw_triplet_estimate_bytes": 22118400,
+      "route": "EXPERIMENTAL_ROUTE",
+      "route_descriptions": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC4",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC4 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "scope": {
+        "observable_qualification": {
+          "analysis": "linear_static",
+          "backend": "scipy",
+          "evidence_kind": "ARCHIVED_NATIVE",
+          "exclusions": [
+            "all other displacements and aggregates",
+            "all rotations, reactions, stresses and N/M/Q",
+            "profiles and cuts",
+            "convergence and any other grid or JSON",
+            "C80 corrected state and X6040",
+            "other methods, options and backends"
+          ],
+          "input_json_sha256": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+          "loaded_model_sha256": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc",
+          "method": "direct",
+          "observations": [
+            {
+              "archived_value": -302.60873556480374,
+              "component": "UZ",
+              "frame": "global",
+              "node_zero_based": 820,
+              "point": "A-",
+              "relative_distance": 0.001883105638049523,
+              "signed": true,
+              "unit": "mm"
+            },
+            {
+              "archived_value": -302.6087355722687,
+              "component": "UZ",
+              "frame": "global",
+              "node_zero_based": 860,
+              "point": "A+",
+              "relative_distance": 0.0018831056627663034,
+              "signed": true,
+              "unit": "mm"
+            }
+          ],
+          "scope": "SIGNED_OBSERVATIONS_ONLY",
+          "scope_id": "MITC4-SCORD-SOFT-030-A-40x40",
+          "verdict": "QUALIFIED_BOUNDED"
+        },
+        "qualified_scope": null,
+        "route_status": "EXPERIMENTAL_ROUTE",
+        "verdict": "NOT_QUALIFIED_BY_SCOPE"
+      },
+      "total": 10086
+    },
+    {
+      "compatible": true,
+      "defined": 82,
+      "dense_static_prediction": {
+        "audit": false,
+        "rank": false,
+        "spd": false
+      },
+      "elements": 3200,
+      "family": "MITC3",
+      "fixed": 165,
+      "free": 9921,
+      "geometry": {
+        "area_m2": 1745.2406437283512,
+        "area_max_m2": 0.545387701165112,
+        "area_min_m2": 0.5453877011651072,
+        "boundary_edges": 160,
+        "chord_m": 0.8726203218641756,
+        "directed_interior_edges": 9440,
+        "edge_status_counts": [
+          82,
+          1599
+        ],
+        "elements": 3200,
+        "integral_gaps": [
+          6.670445261820009e-15,
+          1.4823211695760655e-15
+        ],
+        "integrated": [
+          0.0,
+          0.0,
+          -157071.65793555265,
+          -2.2737367544323206e-13,
+          3926791.4483887786,
+          0.0
+        ],
+        "max_coordinate_gap_m": 3.552713678800501e-15,
+        "max_edge_ratio": 1.7469866384101784,
+        "max_jacobian": 1.090775402330224,
+        "max_normal_gap": 3.6637359812630166e-15,
+        "min_corner_sine": 0.5724142234482322,
+        "min_jacobian": 1.0907754023302143,
+        "nodes": 1681,
+        "relative_area_deficit": 5.076879670529166e-05,
+        "sagitta_m": 0.0038076210902182606,
+        "smooth_area_m2": 1745.3292519943295,
+        "strip_angle_deg": 2.0,
+        "wrench_target": [
+          0.0,
+          0.0,
+          -157071.6579355516,
+          0.0,
+          3926791.4483887902,
+          0.0
+        ]
+      },
+      "historical_bytes": false,
+      "id": "MITC3-40",
+      "loaded_sha256": "c5b0c8a3b0bbb0460d87a704e1a28be93dc778e924c672569d6e72fce3311d5c",
+      "lot07_eligible": false,
+      "model_sha256": "94cdf0070948eb97d2675330cee2987edb63e9d3d4758529d7b957a3727fb075",
+      "n": 40,
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b2b/test_native.py::test_state[MITC3-40]",
+      "non_coplanar": 1599,
+      "observations": [
+        820,
+        860
+      ],
+      "raw_triplet_estimate_bytes": 24883200,
+      "route": "EXPERIMENTAL_ROUTE",
+      "route_descriptions": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC3",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC3 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "scope": {
+        "qualified_scope": null,
+        "route_status": "EXPERIMENTAL_ROUTE",
+        "verdict": "NOT_QUALIFIED_BY_SCOPE"
+      },
+      "total": 10086
+    }
+  ],
+  "comparisons": {
+    "20": {
+      "nodal_peak_gap_N": 130.8731126343788,
+      "relative_l2_vs_quad": 0.33333333333333354,
+      "vertices_equal": true
+    },
+    "40": {
+      "nodal_peak_gap_N": 32.72326206990671,
+      "relative_l2_vs_quad": 0.333333333333333,
+      "vertices_equal": true
+    }
+  },
+  "global_calls": 0,
+  "utc": "2026-12-15T08:53:12.705653+00:00"
+}

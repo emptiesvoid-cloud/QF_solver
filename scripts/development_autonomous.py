@@ -257,6 +257,13 @@ if __name__ == "__main__":
         except (OSError, KeyError, ValueError, ET.ParseError, subprocess.SubprocessError) as exc:
             print(f"L02-A2 development case refused: {exc}", file=sys.stderr)
             raise SystemExit(2)
+    if len(sys.argv) > 1 and sys.argv[1] == "l02-b2b":
+        import development_autonomous_l02_b2b
+        try:
+            raise SystemExit(development_autonomous_l02_b2b.main(sys.argv[2:]))
+        except (OSError, KeyError, ValueError, RuntimeError, ET.ParseError, subprocess.SubprocessError) as exc:
+            print(f"L02-B2b development case refused: {exc}", file=sys.stderr)
+            raise SystemExit(2)
     if len(sys.argv) > 1 and sys.argv[1] == "l02-a1-bis":
         import development_autonomous_l02_a1_bis
         try:
