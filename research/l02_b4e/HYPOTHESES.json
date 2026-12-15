@@ -1,0 +1,47 @@
+{
+  "verdict": "EVIDENCE_SUPPORTS_HISTORICAL_PARASITIC_STIFFNESS_REMOVAL",
+  "envelope": {
+    "lower_r": -0.004280115867962793,
+    "upper_r": 0.010284726698664362,
+    "low_N_m": 12.58345483427054,
+    "high_N_m": 13.320688129454155,
+    "max_numeric_r": 5.918610823560953e-09,
+    "max_SEC_FIT": 4.896126172101794e-05,
+    "classification_robust": true,
+    "K0_K1_N_m": 50.61736050856862
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "Résistance parasite historique",
+      "status": "CONFIRMED_IN_SCOPE",
+      "observation": "7 références objectives sur sept dans la classe K₁. La superposition rigide échoue sur K₀."
+    },
+    {
+      "id": "H2",
+      "name": "Perte substantielle sur D₂",
+      "status": "NOT_SUPPORTED_IN_SCOPE",
+      "observation": "Borne haute de r sur les sept lectures objectives 0.0102847."
+    },
+    {
+      "id": "H3",
+      "name": "Rôle déterminant du support géométrique",
+      "status": "NOT_SUPPORTED_IN_SCOPE",
+      "observation": "Le passage de PHYS à LIN_RAW déplace r de +0.0002477."
+    },
+    {
+      "id": "H4",
+      "name": "Couplage énergétique",
+      "status": "CONFIRMED_IN_SCOPE",
+      "observation": "Le module du couplage normalisé varie de 0.1666 à 0.4701. Le signe dépend de la reconstruction."
+    },
+    {
+      "id": "H5",
+      "name": "Attribution sensible au choix de reconstruction",
+      "status": "NOT_SUPPORTED_IN_SCOPE",
+      "observation": "Étendue de r avec enveloppes numériques 0.0145648."
+    }
+  ],
+  "B4b": "KEEP_EXPERIMENTAL_CANDIDATE",
+  "qualification": "UNCHANGED"
+}
