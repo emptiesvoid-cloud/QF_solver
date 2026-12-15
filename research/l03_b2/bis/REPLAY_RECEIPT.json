@@ -1,0 +1,17 @@
+{
+  "verified_outputs": {
+    "HARMONIC_RESULTS.csv": "1f0a1b51491c4c39908b39aa6eb76293d581be0af82afef82731e9c36fa8a862",
+    "HARMONIC_RESULTS.json": "7a403d88e4c7861a021c054991c65716986148bfadcc30cdb3d5dba919c2285b",
+    "DYNAMIC_RESIDUALS.csv": "173f14ba88676576d93259104a04cd043407cb9531d41bae1db4f3c2cbf1153d",
+    "VERDICTS.json": "d591023c8a35b3364805159aa0c2397e9322d1a1e3b939a0e072dcbed90c7e24"
+  },
+  "native_public_harmonic_calls": 1,
+  "further_calls_during_closeout": 0,
+  "supervised_jobs_seconds": 10.981950900008087,
+  "peak_commit_bytes": 164024320,
+  "active_residual_processes": 0,
+  "original_attachments": {
+    "public": "0c13a91d6f0f56727b9e16eaaebe1956ce5f27b0b6bc3c043f20ba30ffbacc6f",
+    "owner": "b73000a8647c255592dc41e4e748b3971b59f82c58af5bd0706a709c45dfceb0"
+  }
+}
