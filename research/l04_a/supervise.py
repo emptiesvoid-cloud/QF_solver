@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import zipfile
 from datetime import datetime, timezone
 
 HERE = Path(__file__).resolve().parent
@@ -114,19 +115,37 @@ def execute(home, stage, label):
             "package",
             "replay",
         )
+        archive = None
+        if stage == "replay":
+            # Use the same frozen inputs and negative receipt even in a fresh worktree.
+            bundle = home / "package/L04-A-public.zip"
+            if not bundle.is_file():
+                bundle = HERE / "L04-A-public.zip"
+                assert sha(bundle) == json.loads((HERE / "DELIVERY.json").read_bytes())["archives"]["public"]["sha256"]
+            else:
+                assert sha(bundle) == (bundle.parent / "public.sha256").read_text(encoding="ascii")
+            archive = zipfile.ZipFile(bundle)
+
+        def record_bytes(key):
+            return archive.read(key) if archive else (home / key).read_bytes()
+
         for key, digest in json.loads((HERE / "freeze.json").read_bytes())["files"].items():
-            assert sha(home / key) == digest, key
+            if key.startswith("repo/"):
+                assert sha(home / key) == digest, key
+            else:
+                assert hashlib.sha256(record_bytes(key)).hexdigest() == digest, key
         if stage != "audit":
-            assert json.loads((home / "audit/audit.json").read_bytes())["passed"]
+            assert json.loads(record_bytes("audit/audit.json"))["passed"]
         if stage in ("summarize", "figures", "primaries", "package", "replay"):
-            # A failed comparison must also be archived, with its exact receipt and discrepancy table.
-            result = json.loads((home / "review/review.json").read_bytes())
+            result = json.loads(record_bytes("review/review.json"))
             assert result["agree"] == 91 and not result["passed"]
-            assert json.loads((home / "jobs/review/receipt.json").read_bytes())["exit_code"] == 1
-            assert json.loads((home / "sensitivity/sensitivity.json").read_bytes())["review_preserved"]
+            assert json.loads(record_bytes("jobs/review/receipt.json"))["exit_code"] == 1
+            assert json.loads(record_bytes("sensitivity/sensitivity.json"))["review_preserved"]
+        if archive:
+            archive.close()
         out = home / label
         out.mkdir()
-        commands[stage] = [py, "-I", "-B", HERE / (stage + ".py"), home, out]
+        commands[stage] = [py, "-I", "-B", HERE / (stage + ".py"), bundle if stage == "replay" else home, out]
     args = list(map(str, commands[stage]))
     limits = dict(
         memory=2**32,

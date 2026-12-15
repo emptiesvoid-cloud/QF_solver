@@ -32,7 +32,7 @@
     "inputs/terminal-vectors.npz": "6b11514d0a5cfcafebbe1b568b53779fa84bb211f805f2c4d44851905331be99",
     "inputs/witness.npz": "8f96dd200aaa67ca2699fb71299f680b0d5cfebe5a03e9bd755732b6ed5f0eb7",
     "repo/research/l04_a/DERIVATION.md": "aea02747cc42058bbf2beeb6db3e3e78ce51ebe3ee112425d82da7e0cc619a2d",
-    "repo/research/l04_a/NONLINEAR_CAPABILITY_MATRIX.csv": "6fe30509f3cbd24274b5610db458dd0cd08abff1e3db3ec4d186efd9a2e4e04c",
+    "repo/research/l04_a/NONLINEAR_CAPABILITY_MATRIX.csv": "0d0a5e683f0a082c986fed6401c71852791d88c1a4c777f4bd80010242bec68c",
     "repo/research/l04_a/PROTOCOL.md": "14d116fd2661c78375d58a9c20ebd19b32bb7cdc9aae95260b8f24f4991035aa",
     "repo/research/l04_a/audit.py": "1bfb9c404b326d741a0dceade05f125beb89fbbdac72e01386a2d2a44d38a640",
     "repo/research/l04_a/delivery.py": "bf5deae39f04613b1b33b7d12972b56d42af92fd0451569378b8fa0da62f8d32",
@@ -52,6 +52,6 @@
     "repo/research/l04_a/second.py": "b4b714a9963dec2f7221bb41a3a5178ab179e70176bf92500d9bba8db855a87d",
     "repo/research/l04_a/sensitivity.py": "ef349f3b56624b016028e6b5878f01a5a87efa58163cc7ded5355eb5d59cd1f2",
     "repo/research/l04_a/summarize.py": "798c7d4093b49c1cc3e04154abaa7077e9a42d1ef0b5ebdc9a2f742e04927340",
-    "repo/research/l04_a/supervise.py": "5e69ceadbcb0e8d2b5dcc6cf20fc07cfba4c25e8bb3daf3070762eb477ba9987"
+    "repo/research/l04_a/supervise.py": "a76f0d9c4f18591c87c2c4f36a9bea73e778ac0c0728868939fd14700d96ceca"
   }
 }
