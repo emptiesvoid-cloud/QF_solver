@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.29"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.28"
+      }
+    ],
+    "numpy": "2.2.6",
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+  },
+  "max_gap": 3.815297457639691e-11,
+  "products": [
+    70,
+    70
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "FLAT": {
+    "rigid": {
+      "checks": 2590,
+      "failed": 0,
+      "max_scaled": 1.3115301826387314e-15,
+      "worst_key": "virtual_work",
+      "worst_case": "R_t/R_t/bending"
+    },
+    "projection": {
+      "checks": 1023,
+      "failed": 0,
+      "max_scaled": 2.1684043449710089e-16,
+      "worst_key": "linearity",
+      "worst_case": "SUPER"
+    },
+    "raw": {
+      "checks": 676,
+      "failed": 0,
+      "max_scaled": 2.1684043449710089e-16,
+      "worst_key": "raw_x",
+      "worst_case": "R_G/minus/g1"
+    },
+    "mitc": {
+      "checks": 1092,
+      "failed": 0,
+      "max_scaled": 1.091480218838052e-16,
+      "worst_key": "raw_tied_identity",
+      "worst_case": "R_G/minus/g1"
+    },
+    "jump": {
+      "checks": 78,
+      "failed": 0,
+      "max_scaled": 8.26893413452701e-18,
+      "worst_key": "side",
+      "worst_case": "T_n0"
+    },
+    "twist": {
+      "checks": 1014,
+      "failed": 0,
+      "max_scaled": 6.639897395346632e-17,
+      "worst_key": "kxy",
+      "worst_case": "FILTER/minus/g1"
+    },
+    "drill": {
+      "checks": 1352,
+      "failed": 0,
+      "max_scaled": 3.8478748244084726e-16,
+      "worst_key": "d",
+      "worst_case": "SUPER/minus/g4"
+    },
+    "membrane": {
+      "checks": 1030,
+      "failed": 0,
+      "max_scaled": 4.17363634406444e-16,
+      "worst_key": "energy",
+      "worst_case": "COMP"
+    },
+    "bending": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 6.557650913193657e-16,
+      "worst_key": "energy",
+      "worst_case": "R_t"
+    },
+    "shear": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 3.798276549332387e-16,
+      "worst_key": "energy",
+      "worst_case": "T_n"
+    },
+    "drilling": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 1.2736927319532591e-15,
+      "worst_key": "energy",
+      "worst_case": "SUPER"
+    },
+    "work": {
+      "checks": 1749,
+      "failed": 0,
+      "max_scaled": 2.547385463906519e-15,
+      "worst_key": "W",
+      "worst_case": "SUPER/COMP/drilling"
+    },
+    "oracle": {
+      "checks": 6148,
+      "failed": 0,
+      "max_scaled": 1.556735561276206e-15,
+      "worst_key": "two_elements",
+      "worst_case": "COMP/drilling"
+    }
+  },
+  "FOLD-N1": {
+    "rigid": {
+      "checks": 2590,
+      "failed": 0,
+      "max_scaled": 1.665997799568118e-15,
+      "worst_key": "virtual_work",
+      "worst_case": "R_t/R_t/bending"
+    },
+    "projection": {
+      "checks": 1023,
+      "failed": 0,
+      "max_scaled": 1.960253196458183e-16,
+      "worst_key": "p",
+      "worst_case": "PLUS/minus/g1"
+    },
+    "raw": {
+      "checks": 676,
+      "failed": 0,
+      "max_scaled": 7.841012785832731e-16,
+      "worst_key": "raw_y",
+      "worst_case": "COMP/minus/g2"
+    },
+    "mitc": {
+      "checks": 1092,
+      "failed": 0,
+      "max_scaled": 3.9205063929163655e-16,
+      "worst_key": "tied_y",
+      "worst_case": "COMP/plus/g1"
+    },
+    "jump": {
+      "checks": 78,
+      "failed": 0,
+      "max_scaled": 3.610123264694856e-17,
+      "worst_key": "side",
+      "worst_case": "T_n0"
+    },
+    "twist": {
+      "checks": 1014,
+      "failed": 0,
+      "max_scaled": 1.763954670360003e-16,
+      "worst_key": "ky",
+      "worst_case": "FILTER/minus/g2"
+    },
+    "drill": {
+      "checks": 1352,
+      "failed": 0,
+      "max_scaled": 3.851096420887033e-16,
+      "worst_key": "d",
+      "worst_case": "SUPER/minus/g4"
+    },
+    "membrane": {
+      "checks": 1030,
+      "failed": 0,
+      "max_scaled": 4.180627944069573e-16,
+      "worst_key": "energy",
+      "worst_case": "COMP"
+    },
+    "bending": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 8.32998899784059e-16,
+      "worst_key": "energy",
+      "worst_case": "R_t"
+    },
+    "shear": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 1.3160529223248344e-15,
+      "worst_key": "energy",
+      "worst_case": "COMP"
+    },
+    "drilling": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 1.2758263989470134e-15,
+      "worst_key": "energy",
+      "worst_case": "SUPER"
+    },
+    "work": {
+      "checks": 1749,
+      "failed": 0,
+      "max_scaled": 2.4098943091221365e-15,
+      "worst_key": "W",
+      "worst_case": "SUPER/COMP/drilling"
+    },
+    "oracle": {
+      "checks": 6126,
+      "failed": 0,
+      "max_scaled": 1.5593433764907943e-15,
+      "worst_key": "two_elements",
+      "worst_case": "COMP/drilling"
+    }
+  },
+  "FOLD-N2": {
+    "rigid": {
+      "checks": 2590,
+      "failed": 0,
+      "max_scaled": 1.1077113029043338e-15,
+      "worst_key": "virtual_work",
+      "worst_case": "FILTER/R_t/bending"
+    },
+    "projection": {
+      "checks": 1023,
+      "failed": 0,
+      "max_scaled": 3.919686391986548e-16,
+      "worst_key": "p",
+      "worst_case": "PLUS/minus/g1"
+    },
+    "raw": {
+      "checks": 676,
+      "failed": 0,
+      "max_scaled": 8.402214426528452e-16,
+      "worst_key": "raw_y",
+      "worst_case": "SUPER/minus/g2"
+    },
+    "mitc": {
+      "checks": 1092,
+      "failed": 0,
+      "max_scaled": 4.3368086899420177e-16,
+      "worst_key": "tied_y",
+      "worst_case": "R_t/minus/A"
+    },
+    "jump": {
+      "checks": 78,
+      "failed": 0,
+      "max_scaled": 4.3368086899420177e-16,
+      "worst_key": "side",
+      "worst_case": "R_t0"
+    },
+    "twist": {
+      "checks": 1014,
+      "failed": 0,
+      "max_scaled": 5.066067448739483e-16,
+      "worst_key": "kxy",
+      "worst_case": "SUPER/minus/A"
+    },
+    "drill": {
+      "checks": 1352,
+      "failed": 0,
+      "max_scaled": 3.7565722098085864e-16,
+      "worst_key": "d",
+      "worst_case": "COMP/minus/g2"
+    },
+    "membrane": {
+      "checks": 1030,
+      "failed": 0,
+      "max_scaled": 2.9889504792557033e-16,
+      "worst_key": "gxy",
+      "worst_case": "R_n/minus/A"
+    },
+    "bending": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 3.556088615761923e-15,
+      "worst_key": "energy",
+      "worst_case": "SUPER"
+    },
+    "shear": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 1.754003275761873e-15,
+      "worst_key": "energy",
+      "worst_case": "COMP"
+    },
+    "drilling": {
+      "checks": 16,
+      "failed": 0,
+      "max_scaled": 1.982128870374942e-15,
+      "worst_key": "energy",
+      "worst_case": "SUPER"
+    },
+    "work": {
+      "checks": 1749,
+      "failed": 0,
+      "max_scaled": 3.556088615761923e-15,
+      "worst_key": "W",
+      "worst_case": "SUPER/SUPER/bending"
+    },
+    "oracle": {
+      "checks": 6133,
+      "failed": 0,
+      "max_scaled": 4.202650182264091e-15,
+      "worst_key": "two_elements",
+      "worst_case": "SUPER/bending"
+    }
+  }
+}
