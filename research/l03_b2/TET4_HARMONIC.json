@@ -1,0 +1,101 @@
+{
+  "analysis": {
+    "type": "harmonic_response",
+    "method": "modal_superposition",
+    "modal_mode_count": 3,
+    "modal_extraction_method": "dense",
+    "rayleigh_alpha": 0.0,
+    "rayleigh_beta": 0.0,
+    "frequencies_hz": [
+      1538.577613001549,
+      1700.5331512122384,
+      2878.4151454061325,
+      3181.40621334362
+    ]
+  },
+  "nodes": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "elements": [
+    {
+      "type": "TET4",
+      "nodes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "material": "solid"
+    }
+  ],
+  "materials": {
+    "solid": {
+      "type": "isotropic_3d",
+      "E": 210000000000.0,
+      "nu": 0.3,
+      "density": 7800.0
+    }
+  },
+  "fixed_dofs": [
+    {
+      "node": 0,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 2,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 3,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    }
+  ],
+  "loads": [
+    {
+      "node": 1,
+      "dof": "UX",
+      "value": 1
+    },
+    {
+      "node": 1,
+      "dof": "UY",
+      "value": 2
+    },
+    {
+      "node": 1,
+      "dof": "UZ",
+      "value": -3
+    }
+  ]
+}

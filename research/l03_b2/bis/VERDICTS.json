@@ -1,0 +1,27 @@
+{
+  "overall": "PASS_DISCRETE_HARMONIC_BENCHMARK",
+  "statuses": {
+    "disponibilite_route_publique": "PASS_REDUCED_SWEEP_DIRECT_AUDITED",
+    "authenticite_reference_B1": "PASS_PUBLIC_AND_OWNER",
+    "reponse_longitudinale": "PASS",
+    "reponse_transverse": "PASS",
+    "precision_amplitudes": "PASS",
+    "precision_phases": "PASS",
+    "residus_dynamiques": "PASS",
+    "reconstruction_modale": "PASS",
+    "invariance_doublet": "PASS_OFFLINE",
+    "recuperation_native_efforts_reactions": "NOT_VERIFIED_NATIVE_POST",
+    "amortissement": "AUDITED_NOT_EXECUTED",
+    "convergence_spatiale": "NOT_ASSESSED_SINGLE_ELEMENT",
+    "qualification_produit": "NOT_ASSESSED"
+  },
+  "scope": "One TET4, three free DOFs, four undamped reduced harmonic frequencies",
+  "max_complex_relative": 2.5784770656926437e-15,
+  "max_amplitude_relative": 2.5784770656926437e-15,
+  "max_phase_error_rad": 0.0,
+  "max_load_normalized_residual": 7.243848217562004e-16,
+  "max_backward_error": 1.084771545976337e-16,
+  "max_force_projection_error": 0.0,
+  "max_modal_coordinate_error": 2.7545286816868608e-15,
+  "max_native_reconstruction_error": 0.0
+}
