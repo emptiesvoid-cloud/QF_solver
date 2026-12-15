@@ -1,0 +1,68 @@
+{
+  "decimal_digits": 60,
+  "binary64_plus_2m100_minus_one": 0.0,
+  "decimal_plus_2m100_minus_one": "7.8886090522101180541172856528E-31",
+  "decimal_increment_test": "1e-55",
+  "archive": "ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541",
+  "inventory_sha256": "ea1b6f1a45f3c77d78441c9cff188b0f452cb0c8e87692adcc4f86e12fd33278",
+  "members": 837,
+  "numpy": "2.2.6",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "os": "Windows-10-10.0.19045-SP0",
+  "longdouble_bits": 53,
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "<WORK_B1>\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "input_count": 18,
+  "rehashed_after_processing": 837,
+  "wheel_sources": {
+    "solveur/elements/shell/mitc3.py": "1c1cc6a77e97859645b4d4e3685dc36efcd0037cac46f9acd9aa148823748cb5",
+    "solveur/elements/shell/mitc3_condensation.py": "97f2e487886a5601babeadb1ce95a0891b39b965204f19e6c673fa239f0100da",
+    "solveur/elements/shell/mitc4/element.py": "82e08fe9bfb199951de3b404a27fb476ab0b78f4078278c9d4b10948112e57de",
+    "solveur/elements/shell/mitc4/material.py": "d33f34f4ff313a016b3650eaade408152fa8ccab82ed1b71b6e1fb23e355987d",
+    "solveur/post/stress.py": "1524bb0b624e533f344f9075d6626dff4fe38544e3f9992f023df876944d7443"
+  },
+  "operator_points": 648,
+  "operator_blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "<WORK_B1>\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "maxima": {
+    "gap": 3.519406988061746e-14,
+    "other_gap": 2.5738959574805875e-16,
+    "defect_el": 3.1940278105913025e-15,
+    "defect_cell": 2.216316850587422e-15,
+    "defect_nested": 2.216316850587422e-15,
+    "native_gap": 6.642589400546536e-11,
+    "internal_gap": 2.4354548640363313e-16,
+    "station": 1.0857743226694107e-16,
+    "cond": 1.6331037981342833,
+    "Us_gap": 9.703349235223868e-14,
+    "hp_abs": 5.768150201762438e-13,
+    "hp_rms_rel": 3.2207736934528823e-12,
+    "internal_hp_abs": 2.789426676066654e-20,
+    "row_vs_decimal": 1.7000299993960067e-11,
+    "row_vs_native": 2.3389183677204198e-11,
+    "row_vs_edges": 1.700043939231233e-11,
+    "row_condition": 17101477.512529403,
+    "formula": 3.4761018564629503e-12,
+    "perp_gap": 2.2382008645516205e-05
+  }
+}

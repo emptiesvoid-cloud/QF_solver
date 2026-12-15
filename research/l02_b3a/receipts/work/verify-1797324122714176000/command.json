@@ -1,0 +1,48 @@
+{
+  "start": "2026-12-15T08:42:02.716080+00:00",
+  "elapsed": 0.015748262405395508,
+  "argv": [
+    "<WORK_B1>\\venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "<WORK_B3a>\\ref\\research\\l02_b1\\verify_archive.py",
+    "<WORK_B3a>\\ref\\research\\l02_b1\\evidence.tar.xz",
+    "<WORK_B3a>\\work\\input"
+  ],
+  "controls": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1",
+    "TEMP": "<WORK_B3a>\\work\\jobs\\verify-1797324122714176000\\tmp",
+    "TMP": "<WORK_B3a>\\work\\jobs\\verify-1797324122714176000\\tmp",
+    "TMPDIR": "<WORK_B3a>\\work\\jobs\\verify-1797324122714176000\\tmp",
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "<WORK_B3a>\\work\\jobs\\verify-1797324122714176000\\tmp\\mpl"
+  },
+  "limits": {
+    "seconds": 600,
+    "memory": 2147483648,
+    "processes": 16,
+    "stream_limit": 8388608,
+    "total_limit": 16777216,
+    "disk_floor": 2147483648,
+    "temporary_limit": 2147483648,
+    "archive_limit": 2147483648,
+    "rss_soft_limit": 2147483648
+  },
+  "sha256": {
+    "run.py": "0b5a526b8df007795cdbbbf670e30cdbefd6cb5a5b77beef800da821d50723e7",
+    "plan.json": "ba40227db7a0f7162688e1f1aee7d5d5651dc4ff2d8e1d22421793ae5f71e949",
+    "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+    "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+    "verify_archive.py": "b7e51e8f5482b3679f7a698eb518f4404f8c73124b1e9b89e05383dd2f9cde29",
+    "replay.py": "19af782cbfbad3222a5e01b7c8cd661e63d0e1a3c3843ef548b43bed05f01cce",
+    "contract.json": "321176c5e46cec9b6eafab47b3c7082c3d68468ba8a32d0e0e49a9dfa7d695a1"
+  },
+  "commit": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+  "free": 83925905408
+}

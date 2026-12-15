@@ -1,0 +1,116 @@
+{
+  "first_local_check_utc": "2026-12-15T08:40:44.103994+00:00",
+  "packaging_utc": "2026-12-15T08:58:43.112492+00:00",
+  "wall_to_packaging_s": 1079.008498,
+  "wall_max_s": 1800,
+  "job_cap_bytes": 2147483648,
+  "peak_job_commit": 200466432,
+  "job_seconds": 55.79379880000488,
+  "jobs": [
+    {
+      "path": "receipts/work/verify-1797324122714176000/receipt.json",
+      "start": "2026-12-15T08:42:02.716080+00:00",
+      "end": "2026-12-15T08:42:15.695139+00:00",
+      "seconds": 12.972821600000316,
+      "commit_peak": 52457472,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/work/analyse-1797324355566791700/receipt.json",
+      "start": "2026-12-15T08:45:55.568881+00:00",
+      "end": "2026-12-15T08:46:00.516737+00:00",
+      "seconds": 4.940405300003476,
+      "commit_peak": 118988800,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/work/audit-1797324480308884500/receipt.json",
+      "start": "2026-12-15T08:48:00.311317+00:00",
+      "end": "2026-12-15T08:48:01.979633+00:00",
+      "seconds": 1.6615734000006341,
+      "commit_peak": 83660800,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/work/audit-1797324546109586100/receipt.json",
+      "start": "2026-12-15T08:49:06.111895+00:00",
+      "end": "2026-12-15T08:49:07.645664+00:00",
+      "seconds": 1.5271618000042508,
+      "commit_peak": 115662848,
+      "active_after": 0,
+      "exit": 1
+    },
+    {
+      "path": "receipts/work/audit-1797324554834149900/receipt.json",
+      "start": "2026-12-15T08:49:14.837458+00:00",
+      "end": "2026-12-15T08:49:18.406378+00:00",
+      "seconds": 3.5624344000025303,
+      "commit_peak": 123068416,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/work/maps-1797324608394071800/receipt.json",
+      "start": "2026-12-15T08:50:08.396512+00:00",
+      "end": "2026-12-15T08:50:12.495561+00:00",
+      "seconds": 4.093284099995799,
+      "commit_peak": 200167424,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/repro/verify-1797324675537097600/receipt.json",
+      "start": "2026-12-15T08:51:15.539792+00:00",
+      "end": "2026-12-15T08:51:31.491668+00:00",
+      "seconds": 15.94567829999869,
+      "commit_peak": 49594368,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/repro/analyse-1797324692333978000/receipt.json",
+      "start": "2026-12-15T08:51:32.336455+00:00",
+      "end": "2026-12-15T08:51:35.834292+00:00",
+      "seconds": 3.4913280999971903,
+      "commit_peak": 119193600,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/repro/audit-1797324696580041900/receipt.json",
+      "start": "2026-12-15T08:51:36.707625+00:00",
+      "end": "2026-12-15T08:51:40.563104+00:00",
+      "seconds": 3.8484458000020823,
+      "commit_peak": 123478016,
+      "active_after": 0,
+      "exit": 0
+    },
+    {
+      "path": "receipts/repro/maps-1797324701325915000/receipt.json",
+      "start": "2026-12-15T08:51:41.328371+00:00",
+      "end": "2026-12-15T08:51:45.085883+00:00",
+      "seconds": 3.75066599999991,
+      "commit_peak": 200466432,
+      "active_after": 0,
+      "exit": 0
+    }
+  ],
+  "global_solves": 0,
+  "blas_threads": 1,
+  "worktree": "<WORK_B3a>\\ref",
+  "git_head": "aa3edf541a14dc27da97c71a10d585f68bc20402",
+  "git_status": "## HEAD (no branch)",
+  "product_diff_from_B1_baseline": [],
+  "different_csv_fields_between_runs": {
+    "macrocells.csv": [
+      "between"
+    ],
+    "states.csv": [
+      "between"
+    ]
+  },
+  "archive_sha256": "ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541"
+}
