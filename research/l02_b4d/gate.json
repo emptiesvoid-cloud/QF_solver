@@ -1,0 +1,67 @@
+{
+  "allow_B": false,
+  "environment": {
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.29"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.28"
+      }
+    ],
+    "numpy": "2.2.6",
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+  },
+  "full": true,
+  "gate": "A1",
+  "metrics": {},
+  "negative": false,
+  "operators": {
+    "0": {
+      "accepted": 12,
+      "inverses": 115,
+      "norm": 9184058032.390951,
+      "old_cosines": [
+        0.999996856247527,
+        0.999948453737022
+      ],
+      "orthogonality": 3.882015494556695e-15,
+      "triangular": 230
+    },
+    "1": {
+      "accepted": 12,
+      "inverses": 115,
+      "norm": 9184373555.13964,
+      "old_cosines": [
+        0.9999996462378172,
+        0.9997638554398633
+      ],
+      "orthogonality": 3.772765942058672e-15,
+      "triangular": 230
+    }
+  },
+  "ordinary": [
+    150,
+    150
+  ],
+  "positive": true,
+  "ratios": {
+    "FY": [
+      0.6219540018166149,
+      0.6219540017525962,
+      0.6219540018497096
+    ],
+    "FZ": [
+      0.6357363152522592,
+      0.6357363151849307,
+      0.635736315284503
+    ]
+  },
+  "robust": true
+}
