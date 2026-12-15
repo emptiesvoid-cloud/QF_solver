@@ -111,6 +111,7 @@ jobs:
           tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
           tests/unit/test_ci_verify_pr_identity.py::test_check_rejects_push_outside_main
           tests/unit/test_ci_verify_pr_identity.py::test_candidate_dispatch_binds_privacy_base
+          tests/unit/test_shell_nodal_recovery.py
           tests/unit/test_result_serialization_contracts.py::test_nodal_and_modal_serialization_are_sorted_and_named
           tests/unit/test_result_serialization_contracts.py::test_complex_serialization_exposes_real_imag_amplitude_and_phase
           tests/unit/test_result_serialization_contracts.py::test_legacy_six_dof_vector_pads_missing_shell_dofs
