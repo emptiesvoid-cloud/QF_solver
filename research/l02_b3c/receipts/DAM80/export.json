@@ -1,0 +1,20 @@
+{
+  "M": "AVAILABLE_AT_NATIVE_POINTS",
+  "N": "AVAILABLE_AT_NATIVE_POINTS",
+  "Q": "AVAILABLE_AT_NATIVE_POINTS",
+  "VTU": "NOT_VERIFIED_NATIVE_POST",
+  "distributed_Q12": "NOT_VERIFIED_NATIVE_POST",
+  "element_results_identical": true,
+  "eps": "AVAILABLE_AT_NATIVE_POINTS",
+  "export_format": "B3c element and nodal rows from public return, JSON lines",
+  "export_sha256": "0bb3e4cc0d9c1bbfa3dced764d3fb2a835c7adf8afa346b72eb8f0ff93f49613",
+  "faces": "AVAILABLE_AT_NATIVE_POINTS",
+  "gamma": "AVAILABLE_AT_NATIVE_POINTS",
+  "kappa": "AVAILABLE_AT_NATIVE_POINTS",
+  "locations": [
+    "centroid"
+  ],
+  "native_count": 10240,
+  "nodal_results_identical": true,
+  "nodal_smoothing": "AVAILABLE_AS_COMPONENT_AVERAGES"
+}

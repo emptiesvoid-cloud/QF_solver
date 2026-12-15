@@ -1,0 +1,1 @@
+{"matplotlib": "3.10.3", "blas": [{"user_api": "blas", "internal_api": "openblas", "num_threads": 1, "prefix": "libscipy_openblas", "filepath": "<WORK_B1>\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll", "version": "0.3.29", "threading_layer": "pthreads", "architecture": "Haswell"}]}

@@ -1,0 +1,67 @@
+{
+  "source": "P. Krysl & J.-S. Chen, Benchmarking Computational Shell Models, Archives of Computational Methods in Engineering 30 (2023), pp. 301–315, §6.2, Fig. 3, Table 10, p. 309",
+  "doi": "10.1007/s11831-022-09798-5",
+  "publisher": "https://link.springer.com/content/pdf/10.1007/s11831-022-09798-5.pdf",
+  "publisher_sha256": "d9427874ab1b608c34e7523b0f9d537e15cc0dfb539589a8a1024bec7f857ceb",
+  "figure": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs11831-022-09798-5/MediaObjects/11831_2022_9798_Fig3_HTML.png",
+  "figure_sha256": "0af55294cc046dc95c9016d4a94fc3c2596c91600e847943e6a8a32f0ec68b95",
+  "library": "https://d-nb.info/1271506831/34",
+  "library_sha256": "83eff944005b7f54a9910eb28353811efe4723348f9eaafec5e91bf52222f2c9",
+  "historical": "MacNeal & Harder (1985), Fig. 6, 10.1016/0168-874X(85)90003-4. Values as reported by Krysl and Chen, approximate beam reference. Tip loading detail not proven identical.",
+  "units": "inches, signed positive in direction of force at midpoint A",
+  "columns": [
+    "FY_0.32in_1lbf",
+    "FZ_0.32in_1lbf",
+    "FY_0.0032in_1e-6lbf_EXCLUDED",
+    "FZ_0.0032in_1e-6lbf_EXCLUDED"
+  ],
+  "table10": {
+    "S4": [
+      "1.75686e-3",
+      "5.42727e-3",
+      "1.29514e-3",
+      "5.24993e-3"
+    ],
+    "S3": [
+      "1.75938e-3",
+      "5.42666e-3",
+      "1.29515e-3",
+      "5.25000e-3"
+    ],
+    "S4R5": [
+      "1.75410e-3",
+      "5.41627e-3",
+      "1.29510e-3",
+      "5.24951e-3"
+    ],
+    "STRI3": [
+      "1.75092e-3",
+      "5.39922e-3",
+      "1.29517e-3",
+      "5.25023e-3"
+    ]
+  },
+  "convention": "Extrapolated Abaqus linear shells, 192 longitudinal x 16 transverse at coarsest reported level, sequential bisection. No exact solution. Thin 0.0032 in and Simo 0.05 in excluded.",
+  "principal": [
+    "S4",
+    "S3"
+  ],
+  "shear_rigid_in_paper": [
+    "S4R5",
+    "STRI3"
+  ],
+  "historical_in": [
+    "0.001754",
+    "0.005424"
+  ],
+  "bands_in": {
+    "FY": [
+      0.00175686,
+      0.00175938
+    ],
+    "FZ": [
+      0.00542666,
+      0.00542727
+    ]
+  }
+}
