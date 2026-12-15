@@ -1,0 +1,320 @@
+{
+  "cases": [
+    {
+      "compatible": true,
+      "description": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC3",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC3 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "distorted": false,
+      "family": "MITC3",
+      "fixed": 583,
+      "force_scale": 0.3242277876554809,
+      "free": 31007,
+      "geometry": {
+        "AC": 5120,
+        "BD": 0,
+        "angle_range_deg": [
+          44.99999999999976,
+          90.0
+        ],
+        "area": 0.7999999999999999,
+        "area_max": 7.812500000000137e-05,
+        "area_min": 7.812499999999882e-05,
+        "boundary_edges": 288,
+        "changed_from_DAM80": 5120,
+        "coverage_degree": 1,
+        "elements": 10240,
+        "incidence_histogram": [
+          0,
+          2,
+          2,
+          284,
+          0,
+          0,
+          4977
+        ],
+        "internal_condensed": 20480,
+        "jacobian_max": 0.0001562500000000018,
+        "jacobian_min": 0.00015624999999999903,
+        "length_max": 0.01767766952966378,
+        "length_min": 0.012499999999999956,
+        "macro_count": 5120,
+        "max_jacobian_condition": 2.6180339887499056,
+        "min_scaled_turn": 0.7071067811865444,
+        "nodes": 5265,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "oriented_convex": true,
+        "parent_load_norm": 0.0006241772665502779,
+        "per_element_points": 14
+      },
+      "id": "AC80",
+      "kind": "plate",
+      "level": 4,
+      "loaded_sha256": "40b98bec362b780b8e7a81ca0447cc2940b07a35e0ed2ad768f264ac1893b13a",
+      "loads": {
+        "element_q8_q12": 2.0820795290562275e-15,
+        "independent": 2.6029422441407806e-15,
+        "input_moment": 1.1128672394562922e-15,
+        "input_resultant": 3.424206890634745e-16,
+        "model_vs_q12": 0.0,
+        "nodal_q8_q12": 8.676474147135936e-16,
+        "q12_moment": 1.1128672394562922e-15,
+        "q12_resultant": 3.424206890634745e-16,
+        "q8_moment": 1.2840775839880293e-15,
+        "q8_resultant": 3.424206890634745e-16,
+        "restricted_parent": 3.126618053970263e-15
+      },
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {},
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "mesh": "AC",
+      "model_sha256": "2e4dd843d978f34df554e1b061776441f1a91ecdd3fee03f8baf4f7183a92b5c",
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b3c/native.py::test_state[AC80]",
+      "nx": 80,
+      "ny": 64,
+      "pattern": "+1",
+      "route": "EXPERIMENTAL_ROUTE",
+      "scope": null,
+      "t": 0.002,
+      "total": 31590,
+      "wrenches": {
+        "input": [
+          0.0,
+          0.0,
+          -0.324227787655481,
+          -0.129691115062192,
+          0.16211389382774058,
+          0.0
+        ],
+        "q12": [
+          0.0,
+          0.0,
+          -0.324227787655481,
+          -0.129691115062192,
+          0.16211389382774058,
+          0.0
+        ],
+        "q8": [
+          0.0,
+          0.0,
+          -0.324227787655481,
+          -0.12969111506219194,
+          0.16211389382774055,
+          0.0
+        ]
+      }
+    },
+    {
+      "compatible": true,
+      "description": [
+        {
+          "analysis": "linear_static",
+          "element_family": "MITC3",
+          "formulation_or_route": "linear_static",
+          "material_model": "shell_isotropic",
+          "message": "MITC3 + linear_static is technically declared but remains experimental/bounded by its registry state.",
+          "reason": "EXPERIMENTAL_ROUTE",
+          "registry_maturity": "EXPERIMENTAL",
+          "status": "EXPERIMENTAL_ROUTE"
+        }
+      ],
+      "distorted": false,
+      "family": "MITC3",
+      "fixed": 583,
+      "force_scale": 0.3242277876554809,
+      "free": 31007,
+      "geometry": {
+        "AC": 2560,
+        "BD": 2560,
+        "angle_range_deg": [
+          44.99999999999976,
+          90.0
+        ],
+        "area": 0.8000000000000002,
+        "area_max": 7.81250000000018e-05,
+        "area_min": 7.812499999999833e-05,
+        "boundary_edges": 288,
+        "changed_from_DAM80": 0,
+        "coverage_degree": 1,
+        "elements": 10240,
+        "incidence_histogram": [
+          0,
+          0,
+          148,
+          0,
+          2628,
+          0,
+          0,
+          0,
+          2489
+        ],
+        "internal_condensed": 20480,
+        "jacobian_max": 0.0001562500000000018,
+        "jacobian_min": 0.00015624999999999903,
+        "length_max": 0.01767766952966378,
+        "length_min": 0.012499999999999956,
+        "macro_count": 5120,
+        "max_jacobian_condition": 2.6180339887499056,
+        "min_scaled_turn": 0.7071067811865444,
+        "nodes": 5265,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "oriented_convex": true,
+        "parent_load_norm": 0.000832017080092878,
+        "per_element_points": 14
+      },
+      "id": "DAM80",
+      "kind": "plate",
+      "level": 4,
+      "loaded_sha256": "2b509d47db76227f37e5d43b10af33eaf376e5e3045c783207e08c96245bd336",
+      "loads": {
+        "element_q8_q12": 2.0824006183678298e-15,
+        "independent": 2.2126466402599975e-15,
+        "input_moment": 2.2257344789125844e-15,
+        "input_resultant": 4.9650999914203805e-15,
+        "model_vs_q12": 0.0,
+        "nodal_q8_q12": 7.809341083270579e-16,
+        "q12_moment": 2.2257344789125844e-15,
+        "q12_resultant": 4.9650999914203805e-15,
+        "q8_moment": 2.3969448234443215e-15,
+        "q8_resultant": 4.793889646888643e-15,
+        "restricted_parent": 2.3455815477442545e-15
+      },
+      "maturity": {
+        "analysis": "stable",
+        "discrete_entities": {},
+        "elements": {
+          "MITC3": "experimental"
+        },
+        "method": "stable",
+        "overall": "experimental"
+      },
+      "mesh": "DAM",
+      "model_sha256": "592f620906d52d76ccfcd207b2a73742adf35a74854f03b4003357be1f22280f",
+      "native_mesh_quality": "VALID",
+      "nodeid": "research/l02_b3c/native.py::test_state[DAM80]",
+      "nx": 80,
+      "ny": 64,
+      "pattern": "(-1)^(i+j)",
+      "route": "EXPERIMENTAL_ROUTE",
+      "scope": null,
+      "t": 0.002,
+      "total": 31590,
+      "wrenches": {
+        "input": [
+          0.0,
+          0.0,
+          -0.3242277876554825,
+          -0.12969111506219214,
+          0.16211389382773972,
+          0.0
+        ],
+        "q12": [
+          0.0,
+          0.0,
+          -0.3242277876554825,
+          -0.12969111506219214,
+          0.16211389382773972,
+          0.0
+        ],
+        "q8": [
+          0.0,
+          0.0,
+          -0.32422778765548244,
+          -0.12969111506219216,
+          0.16211389382773966,
+          0.0
+        ]
+      }
+    }
+  ],
+  "delta_load_relative_to_DAM": 0.24995059909133638,
+  "drilling": 0.0001,
+  "global_calls": 0,
+  "phaseA": "158d9a81a5ba539cebc6b629c85d91fb8e6c0b6f0e39d58f2a01c42c73a8ed01",
+  "rotations": "v=(RY,-RX), gamma=grad(w)+v",
+  "rule": [
+    [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.1125
+    ],
+    [
+      0.05971587178977,
+      0.470142064105115,
+      0.066197076394253
+    ],
+    [
+      0.470142064105115,
+      0.05971587178977,
+      0.066197076394253
+    ],
+    [
+      0.470142064105115,
+      0.470142064105115,
+      0.066197076394253
+    ],
+    [
+      0.797426985353087,
+      0.101286507323456,
+      0.062969590272414
+    ],
+    [
+      0.101286507323456,
+      0.797426985353087,
+      0.062969590272414
+    ],
+    [
+      0.101286507323456,
+      0.101286507323456,
+      0.062969590272414
+    ]
+  ],
+  "threads": [
+    {
+      "architecture": "Haswell",
+      "filepath": "WORK_B3c\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29"
+    },
+    {
+      "architecture": "Haswell",
+      "filepath": "WORK_B3c\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.28"
+    }
+  ],
+  "twist": 0.0001,
+  "utc": "2026-12-15T10:29:42.443415+00:00"
+}
