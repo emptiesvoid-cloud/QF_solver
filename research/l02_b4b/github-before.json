@@ -1,0 +1,76 @@
+{
+  "checked_utc": "2026-12-15 12:22:44 UTC",
+  "pr": {
+    "baseRefName": "0.3.0",
+    "baseRefOid": "69841812d1f9c9f76eec5a017dff1a72c1cbe530",
+    "headRefName": "work/0.3.0-l02-b4b-mitc4-transport",
+    "headRefOid": "4d5a800d2c6d62bf853e37b5c271667f94ada175",
+    "isDraft": true,
+    "mergeCommit": null,
+    "number": 200,
+    "state": "OPEN",
+    "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/200"
+  },
+  "rules": [
+    {
+      "type": "deletion",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "emptiesvoid-cloud/QF_solver",
+      "ruleset_id": 29574865
+    },
+    {
+      "type": "non_fast_forward",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "emptiesvoid-cloud/QF_solver",
+      "ruleset_id": 29574865
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": true,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+          "merge"
+        ]
+      },
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "emptiesvoid-cloud/QF_solver",
+      "ruleset_id": 29574865
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "qf-030-software-complete",
+            "integration_id": 15368
+          },
+          {
+            "context": "qf-030-distribution-complete",
+            "integration_id": 15368
+          },
+          {
+            "context": "qf-030-l01-complete",
+            "integration_id": 15368
+          }
+        ]
+      },
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "emptiesvoid-cloud/QF_solver",
+      "ruleset_id": 29574865
+    },
+    {
+      "type": "update",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "emptiesvoid-cloud/QF_solver",
+      "ruleset_id": 29574869
+    }
+  ]
+}

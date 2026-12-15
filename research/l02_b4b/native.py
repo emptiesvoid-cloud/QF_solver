@@ -97,3 +97,41 @@ def test_state(cell, request):
     save(folder / "api.json", dict(utc=utc(), state="RETURNED", elapsed_s=elapsed, status=result.status))
     preserve(result)
     print(cell, result.status, elapsed)
+
+
+@pytest.fixture(autouse=True)
+def observe_sparse_returns():
+    """Passively observe SciPy sparse conversions on the invoking thread, including policy and audit."""
+    if not os.environ.get("B4B_RESERVATION"):
+        yield
+        return
+    calls = []
+
+    def observe_return(frame, event, result):
+        if event != "return" or frame.f_code.co_name not in ("toarray", "todense"):
+            return
+        module = frame.f_globals.get("__name__", "")
+        if not module.startswith("scipy.sparse."):
+            return
+        caller = frame.f_back
+        calls.append(
+            dict(
+                module=module,
+                method=frame.f_code.co_name,
+                source=tuple(map(int, frame.f_locals["self"].shape)),
+                returned=None if result is None else tuple(map(int, result.shape)),
+                caller=caller.f_globals["__name__"],
+                function=caller.f_code.co_name,
+                line=caller.f_lineno,
+                matrix=caller.f_locals.get("name") if caller.f_code.co_name == "from_sparse" else None,
+            )
+        )
+
+    assert sys.getprofile() is None
+    sys.setprofile(observe_return)
+    try:
+        yield
+    finally:
+        active = sys.getprofile() is observe_return
+        sys.setprofile(None)
+        save(Path(os.environ["B4B_RESERVATION"]).parent / "dense.json", dict(active=active, calls=calls))

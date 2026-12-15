@@ -118,17 +118,26 @@
     "repo/research/l02_b1/post.py": "37a26b5063a38b71777f0d5f14171b39647fcc273b5a4c1d7e5c13cd827e4406",
     "repo/research/l02_b1/reconstruction.py": "ddcda9a914c58abc4028e1e84ce7e360fade4c33dd0ffc3c7f7d59989f07694b",
     "repo/research/l02_b1/test_native.py": "1b19fc23dd31cb06a2d74a073a58e7dc7c781bd7b3e0c0543cb500785189b7b7",
+    "repo/research/l02_b4b/OWNER-2026-12-15.md": "9faa64e67816af5e0dfde2500b0df31639f86dd1d2d3f56c8f0c975879899815",
     "repo/research/l02_b4b/PROTOCOL.md": "877c46b0397cf3baaf206ea4c2a6680677bbae8e6a003fd8f4d52bf39f22ac67",
+    "repo/research/l02_b4b/blocked/freeze.json": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+    "repo/research/l02_b4b/blocked/native.py.txt": "6625c6a4e1ba91f6baf200e9f1cfe3f0e684174a76dff3f5792b1394c71d99a7",
     "repo/research/l02_b4b/build.py": "aaaedc92ea985b5833145cf9ad2e92bb73e87f71e68c32ab5b4b7f9c9166f41c",
     "repo/research/l02_b4b/counter.py": "0d512bda4b460eeb3b659bd8c375447d3df9c19f39730efbb1d85571cd27a73f",
     "repo/research/l02_b4b/elementary.py": "6741e2a20d9d29e755262fd3c97bc6351a9bcf43b136342fedfe0baf69e99c31",
     "repo/research/l02_b4b/execution.json": "27a501708421ae230229177fde5b1afda73cef96f0fdfea5bc623c17e4ac8034",
+    "repo/research/l02_b4b/gate.py": "bb514c65e876854da15b15d25aca379f740cb55cf0995d96bdb933fd88fd85bf",
+    "repo/research/l02_b4b/github-before.json": "2aa24019225d854d16313fabf49ca3a77316c8d1374edfa90bd59e78d548a229",
     "repo/research/l02_b4b/historical.py": "819a485a490696d7b696d3c1de644f194177820911b9c6a8f32b7fbee540cecf",
     "repo/research/l02_b4b/inputs.py": "a7917c368e0139a20857924303846af24f2aecc0dd1b042851c9d11e070aac68",
-    "repo/research/l02_b4b/native.py": "6625c6a4e1ba91f6baf200e9f1cfe3f0e684174a76dff3f5792b1394c71d99a7",
+    "repo/research/l02_b4b/native.py": "db493e520359b8a8e827660d900b0f739134c78098e1d31d0d98620e216a5b08",
+    "repo/research/l02_b4b/package.py": "13e8d93f593695da2db3023e94144fbf6815afeb953316f974fc1cd0f2996367",
+    "repo/research/l02_b4b/preflight.json": "ea7bf10ecc820e9a15b2407ded1c3919c54718b96b581736dd8ba88f1cfffe3f",
+    "repo/research/l02_b4b/preflight.py": "602aac23df43c715fc620fb1b86621bf41fe3755b81b914746838804d77b0ff2",
     "repo/research/l02_b4b/prepare.py": "e8cb6bd6d008092175e70e8b7ab4244a69054a9fc80fc1ba5ade33d6dd69d643",
     "repo/research/l02_b4b/pytest.ini": "c5231c89635efbf401b9bb84d6229b1bff44210289007a65cb016544b1980d1e",
     "repo/research/l02_b4b/requirements-windows.txt": "dd568093961727aeb0e014a8afe8930b8bdd26bf35885ecc90e2d6c9098b1f26",
+    "repo/research/l02_b4b/resumption.py": "03f2d7f9ca771b8dfeae2f6166e69596f573e5015db92394d6571050734063fd",
     "repo/research/l02_b4b/review.py": "0eb00962e47ed6e8ecb847200164ba36f064f0b64ae39bebb8228295b6948212",
     "repo/research/l02_b4b/seal.py": "649e6872581d1f89ec794a281ff154335c95a27cc3818e5c944146f68d7a087c",
     "repo/research/l02_b4b/supervise.py": "6f3c8538ff14e2a1ae32319bcee68dab12e40f21f4b418b3c27522f9c26a0e2e",
@@ -136,6 +145,7 @@
     "repo/scripts/development_autonomous.py": "bea5ae5945f8db17b576d6e0fb7fcdc2c0ea48fa6333c88d7a9c892044f4f1f9",
     "repo/tests/unit/test_mitc4_transport.py": "9a3e4b1aff39564307c00248dd93c24b2a00a7fa56ee00519b5da7a8454336a1"
   },
+  "maximum_dense_dimension": 150,
   "models": {
     "FY": {
       "api": "REFUSED_OR_ERROR",
@@ -224,6 +234,18 @@
       "source": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e"
     }
   },
-  "native_small_diagnostics_authorized": false,
+  "native_small_diagnostics_authorized": true,
+  "native_small_diagnostics_cells": [
+    "NR1",
+    "NR2"
+  ],
+  "owner": "OWNER-2026-12-15.md",
+  "previous_freeze_sha256": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+  "remaining_in_order": [
+    "NR1",
+    "NR2",
+    "FY",
+    "FZ"
+  ],
   "wheel": "c7a7c688ff05f939e3b6b05aa977e1b3552660ba1447eca0401dd39c11430176"
 }
