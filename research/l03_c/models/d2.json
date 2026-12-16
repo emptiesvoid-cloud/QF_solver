@@ -1,0 +1,99 @@
+{
+  "analysis": {
+    "type": "transient_dynamic",
+    "method": "newmark",
+    "time_step": 1e-05,
+    "beta": 0.25,
+    "gamma": 0.5,
+    "initial_displacements": [
+      {
+        "node": 1,
+        "dof": "UX",
+        "value": 0.0001
+      }
+    ],
+    "history_probes": [
+      {
+        "node": 1,
+        "dof": "UX",
+        "label": "vertex_ux"
+      }
+    ],
+    "steps": 80
+  },
+  "nodes": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "elements": [
+    {
+      "type": "TET4",
+      "nodes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "material": "solid"
+    }
+  ],
+  "materials": {
+    "solid": {
+      "type": "isotropic_3d",
+      "E": 210000000000.0,
+      "nu": 0.3,
+      "density": 7800.0
+    }
+  },
+  "fixed_dofs": [
+    {
+      "node": 0,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 2,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 3,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 1,
+      "dofs": [
+        "UY",
+        "UZ"
+      ]
+    }
+  ]
+}

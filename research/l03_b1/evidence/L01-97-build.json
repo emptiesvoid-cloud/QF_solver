@@ -1,0 +1,226 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1471374,
+      "checked_payload_members": 666,
+      "path": "D:\\a\\_temp\\l01-build\\direct\\qf_solver-0.3.0.tar.gz",
+      "sha256": "a356bd6d0ecc9a9a6286dd93cd66ae6dbc276e7969a94891254a3ffc3676a5cf"
+    },
+    {
+      "bytes": 1870685,
+      "checked_payload_members": 649,
+      "path": "D:\\a\\_temp\\l01-build\\direct\\qf_solver-0.3.0-py3-none-any.whl",
+      "sha256": "2b45b4c9d25e238d13e404eb812092855fc6c5b980fdfa57d16d7bc4e88f240a"
+    },
+    {
+      "bytes": 1870685,
+      "checked_payload_members": 649,
+      "path": "D:\\a\\_temp\\l01-build\\from-sdist\\qf_solver-0.3.0-py3-none-any.whl",
+      "sha256": "2072e40614a531243922c94037cac4cd3c2ce9f6589586debacbde6539f66138"
+    }
+  ],
+  "installs": {
+    "direct": {
+      "cwd": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\direct",
+      "dependencies": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "pytest": "8.4.1",
+        "scipy": "1.18.1"
+      },
+      "mesh_statuses": [
+        "PASS",
+        "FAIL"
+      ],
+      "methods": {
+        "campbell": [
+          "complex_mac_hungarian"
+        ],
+        "geometric_nonlinear_static": [
+          "newton_raphson"
+        ],
+        "harmonic_response": [
+          "direct_frequency",
+          "harmonic_direct",
+          "modal_superposition"
+        ],
+        "linear_buckling": [
+          "eigsh"
+        ],
+        "linear_static": [
+          "auto",
+          "direct",
+          "spsolve",
+          "cg",
+          "conjugate_gradient",
+          "gmres",
+          "bicgstab",
+          "minres"
+        ],
+        "modal": [
+          "eigh",
+          "eigsh",
+          "lanczos",
+          "lobpcg"
+        ],
+        "nonlinear_static": [
+          "newton_raphson",
+          "modified_newton",
+          "newton_line_search",
+          "arc_length"
+        ],
+        "rotating_modal": [
+          "dense_qep"
+        ],
+        "transient_dynamic": [
+          "newmark",
+          "newmark_average_acceleration",
+          "modal_newmark"
+        ]
+      },
+      "observation_scopes": {
+        "qualification/studies/hex20_r4_frozen_native_030/model.json": "HEX20-R4-030-FROZEN-TWO-WORD",
+        "qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json": "J7-HEX8-L1-030-D-16x2x2",
+        "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json": "MITC4-SCORD-SOFT-030-A-40x40"
+      },
+      "origins": {
+        "qf_solver": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\direct\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
+        "solveur": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\direct\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+      },
+      "out_of_scope_exit": 1,
+      "pip_check": "No broken requirements found.",
+      "prefix": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\direct\\venv",
+      "pytest": "............................                                             [100%]\n28 passed in 4.26s",
+      "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+      "version": "0.3.0"
+    },
+    "from-sdist": {
+      "cwd": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\from-sdist",
+      "dependencies": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "pytest": "8.4.1",
+        "scipy": "1.18.1"
+      },
+      "mesh_statuses": [
+        "PASS",
+        "FAIL"
+      ],
+      "methods": {
+        "campbell": [
+          "complex_mac_hungarian"
+        ],
+        "geometric_nonlinear_static": [
+          "newton_raphson"
+        ],
+        "harmonic_response": [
+          "direct_frequency",
+          "harmonic_direct",
+          "modal_superposition"
+        ],
+        "linear_buckling": [
+          "eigsh"
+        ],
+        "linear_static": [
+          "auto",
+          "direct",
+          "spsolve",
+          "cg",
+          "conjugate_gradient",
+          "gmres",
+          "bicgstab",
+          "minres"
+        ],
+        "modal": [
+          "eigh",
+          "eigsh",
+          "lanczos",
+          "lobpcg"
+        ],
+        "nonlinear_static": [
+          "newton_raphson",
+          "modified_newton",
+          "newton_line_search",
+          "arc_length"
+        ],
+        "rotating_modal": [
+          "dense_qep"
+        ],
+        "transient_dynamic": [
+          "newmark",
+          "newmark_average_acceleration",
+          "modal_newmark"
+        ]
+      },
+      "observation_scopes": {
+        "qualification/studies/hex20_r4_frozen_native_030/model.json": "HEX20-R4-030-FROZEN-TWO-WORD",
+        "qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json": "J7-HEX8-L1-030-D-16x2x2",
+        "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json": "MITC4-SCORD-SOFT-030-A-40x40"
+      },
+      "origins": {
+        "qf_solver": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\from-sdist\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
+        "solveur": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\from-sdist\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+      },
+      "out_of_scope_exit": 1,
+      "pip_check": "No broken requirements found.",
+      "prefix": "D:\\a\\_temp\\l01-build\\qf-030-xyrzap26\\from-sdist\\venv",
+      "pytest": "............................                                             [100%]\n28 passed in 4.37s",
+      "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+      "version": "0.3.0"
+    }
+  },
+  "metadata": {
+    "name": "qf-solver",
+    "python": ">=3.10",
+    "requires_dist": [
+      "PyYAML>=6.0; extra == \"dev\"",
+      "PyYAML>=6.0; extra == \"test\"",
+      "coverage>=7.9; extra == \"dev\"",
+      "cryptography>=42; extra == \"dev\"",
+      "cryptography>=42; extra == \"test\"",
+      "cryptography>=42; extra == \"wp12-runner\"",
+      "gmsh==4.15.2; extra == \"docs\"",
+      "gmsh==4.15.2; extra == \"mesh\"",
+      "h5py>=3.10; extra == \"dev\"",
+      "h5py>=3.10; extra == \"hdf5\"",
+      "h5py>=3.10; extra == \"large\"",
+      "h5py>=3.10; extra == \"test\"",
+      "hypothesis>=6.135; extra == \"dev\"",
+      "jsonschema<5,>=4.26; extra == \"dev\"",
+      "jsonschema<5,>=4.26; extra == \"test\"",
+      "jsonschema<5,>=4.26; extra == \"wp12-runner\"",
+      "matplotlib>=3.7",
+      "mkdocs-material<10,>=9.5; extra == \"docs\"",
+      "mkdocs<2,>=1.6; extra == \"docs\"",
+      "mpi4py>=3.1; extra == \"hpc\"",
+      "mpi4py>=3.1; extra == \"large\"",
+      "mypy>=1.16; extra == \"dev\"",
+      "numpy>=1.24",
+      "petsc4py>=3.20; extra == \"hpc\"",
+      "petsc4py>=3.20; extra == \"large\"",
+      "platformdirs==4.9.4; extra == \"docs\"",
+      "psutil>=5.9; extra == \"dev\"",
+      "psutil>=5.9; extra == \"eas-diagnostic\"",
+      "psutil>=5.9; extra == \"test\"",
+      "psutil>=5.9; extra == \"wp12-runner\"",
+      "pypdf==6.10.0; extra == \"docs\"",
+      "pytest-cov>=6.2; extra == \"dev\"",
+      "pytest-cov>=6.2; extra == \"test\"",
+      "pytest>=8; extra == \"dev\"",
+      "pytest>=8; extra == \"test\"",
+      "reportlab==4.4.9; extra == \"docs\"",
+      "ruff>=0.6; extra == \"dev\"",
+      "scipy>=1.15.2",
+      "slepc4py>=3.20; extra == \"hpc\"",
+      "svglib==2.0.2; extra == \"docs\"",
+      "threadpoolctl>=3.5; extra == \"dev\"",
+      "threadpoolctl>=3.5; extra == \"test\"",
+      "tomli>=2.0; python_version < \"3.11\" and extra == \"dev\"",
+      "tomli>=2.0; python_version < \"3.11\" and extra == \"test\""
+    ],
+    "version": "0.3.0"
+  },
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "source_sha": "97dc84e80c8d24b9725672b2e3a12499a3157d91",
+  "source_tree": "3b95b27a383d51d4d074390a89b6292e195414f9"
+}

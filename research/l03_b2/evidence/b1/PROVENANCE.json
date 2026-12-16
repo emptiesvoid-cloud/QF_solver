@@ -1,0 +1,155 @@
+{
+  "archive_artifacts": {
+    "baseline-manifest": {
+      "bytes": 4636,
+      "id": 16916099109,
+      "run": 49616468985,
+      "sha256": "e696ef61926f5ec24d2be977c14d00aeb83ef6c84d46dd964b4771c432cabca6"
+    },
+    "baseline-result": {
+      "bytes": 728544,
+      "id": 16918210913,
+      "run": 49616468985,
+      "sha256": "ac544eb1adbb389c327b41345e5c6a173f9f0b32d774248d3071f8a4c1485274"
+    },
+    "baseline-review": {
+      "bytes": 4494,
+      "id": 16918500353,
+      "run": 49616468985,
+      "sha256": "5559e58d3cf9696228c6861d184ba81296d68d16e7ff3e074f499881a4ee8fe3"
+    },
+    "baseline-wheel": {
+      "bytes": 5079329,
+      "id": 16914834304,
+      "run": 49616468985,
+      "sha256": "a66182b981495bc8944912986caa63554c64b143181f981f4990b2a3ebfc7e00"
+    },
+    "initial-manifest": {
+      "bytes": 4637,
+      "id": 16750421784,
+      "run": 49284142140,
+      "sha256": "3572a18bf806a37eb7e7f0a8364b92eab63970b47fde88fa4aa0855db48917c0"
+    },
+    "initial-result": {
+      "bytes": 726716,
+      "id": 16751092124,
+      "run": 49284142140,
+      "sha256": "bb93df76795a9c00c856badf5ead5c42abfb444584123e7f502526c39dfd6613"
+    },
+    "initial-wheel": {
+      "bytes": 5075493,
+      "id": 16748812694,
+      "run": 49284142140,
+      "sha256": "f544907cd643263d8c18a659bd5160829d3983d754a71410f7676e3f6ea77c12"
+    },
+    "manifest": {
+      "bytes": 4625,
+      "id": 16914236745,
+      "run": 49609538043,
+      "sha256": "05815dcda4ba9ff96b305a36f312ca1d4c75d58f3d15dbe18747c5d7fa3c9fb5"
+    },
+    "preflight": {
+      "bytes": 3968,
+      "id": 16914346021,
+      "run": 49609538043,
+      "sha256": "c3578bcbc76026fb4685b97cfdab097399c37814e20d193b1a25a6e5bf74ccf7"
+    },
+    "result": {
+      "bytes": 727164,
+      "id": 16913723573,
+      "run": 49609538043,
+      "sha256": "ba9eea0435d535e1f3c41a17cbaeaab6a3100bf01b62b29d1c63208854d5de85"
+    },
+    "review": {
+      "bytes": 4707,
+      "id": 16913148436,
+      "run": 49609538043,
+      "sha256": "558042ab9c7afb86ed8b1a5c5cf4e5c59db6d0bae93abf178c37ec97a634f8ce"
+    },
+    "wheel": {
+      "bytes": 5083390,
+      "id": 16911984183,
+      "run": 49609538043,
+      "sha256": "a7d8aa0fac19659aaf8b50580e34f9641f36300c0bf5b7297609e830402d2080"
+    }
+  },
+  "archived_wheel_sha256": "2b45b4c9d25e238d13e404eb812092855fc6c5b980fdfa57d16d7bc4e88f240a",
+  "baseline": "cd30baa31fab2b03cc5b22014ca873d4825efb22",
+  "baseline_tree": "a94c06d7dadbf216556263033e35cc2a90b261d5",
+  "baseline_wheel_sha256": "d27d47ece3e9e9bd422c4a560c2ab32c69e2ded22aa6c30c93d594bba2373d65",
+  "blas_threadpools": [
+    {
+      "architecture": "Haswell",
+      "filepath": "E:\\qf_l03_b1_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29"
+    },
+    {
+      "architecture": "Haswell",
+      "filepath": "E:\\qf_l03_b1_20261215\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.28"
+    }
+  ],
+  "excluded_pr_200_head": "4a8e2f90cba1cd23b87fbdca4ee1889f06369b92",
+  "freeze_commit": "3b31fa9d813db141cac6299fa2bd430ea72812d5",
+  "frozen_sha256": {
+    "ANALYTICAL_REFERENCE.json": "5575a83e9442acec2b7685986d235483c2a10bfb115a8dc1284404499efb462d",
+    "ANALYTICAL_REFERENCE.md": "622a4c1a026e7148d8a3c1450d79baa0e1fe71f2d646bab196fb3f7fab64a4b4",
+    "CRITERIA.json": "6164a4ffa924e7f944cb3f89c0ab91e496530c63162a1453dd7d21061a96b036",
+    "PROTOCOL.md": "8daa4135edc81ec779ed6abca57a4f0aaeaf0bb4965fb3ff0b1d41797680b107",
+    "TET4_MODAL_THREE.json": "9cda154b9b78471b8a502b535cd01102539a0430291b9aecfa7289e1695b2e7c",
+    "oracle.py": "8bc42a0f3f868f2e419337a35baa01ebce942bf3498e1c12027c6e214b2292ba"
+  },
+  "historical_commit": "97dc84e80c8d24b9725672b2e3a12499a3157d91",
+  "historical_tree": "3b95b27a383d51d4d074390a89b6292e195414f9",
+  "initial_commit": "923ddf7c0eb9158bb1dbbf99715319697796493f",
+  "initial_differing_payload_members": [
+    "solveur/io/vtu_writer.py",
+    "solveur/post/shell_nodal_frames.py",
+    "solveur/post/stress.py"
+  ],
+  "initial_tree": "ebe19c6a0802b9865b3dc417a39b2829f3581943",
+  "installed_dependencies": {
+    "Markdown": "3.8.2",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.69.1",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "packaging": "26.4",
+    "pillow": "13.0.0",
+    "pip": "24.3.1",
+    "psutil": "7.0.0",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "qf-solver": "0.3.0",
+    "scipy": "1.15.2",
+    "threadpoolctl": "3.6.0",
+    "tzdata": "2026.6"
+  },
+  "installed_origins": {
+    "qf_solver": "E:\\qf_l03_b1_20261215\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
+    "solveur": "E:\\qf_l03_b1_20261215\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+  },
+  "installed_prefix": "E:\\qf_l03_b1_20261215\\venv",
+  "local_other_public_calls": 0,
+  "local_public_modal_calls": 0,
+  "matching_wheel_members_excluding_record": 657,
+  "model_git_blob": "cefe3e5a590e871434deb9ff6610b6bc3dc71503",
+  "model_sha256": "9cda154b9b78471b8a502b535cd01102539a0430291b9aecfa7289e1695b2e7c",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "public_api": "qf_solver.load_model \u2192 qf_solver.solve_model \u2192 qf_solver.save_result",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "src_tree": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+  "start_remote_observed_utc": "2026-12-15T18:39:51Z (immediately before clean fetch)"
+}

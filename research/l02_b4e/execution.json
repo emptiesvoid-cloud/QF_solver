@@ -1,0 +1,42 @@
+{
+  "study": "L02-B4e",
+  "base": "5899bb07e6aaca1cc465dd7605652f4b718ad7e0",
+  "branch": "work/0.3.0-l02-b4e-mitc4-physical-membrane",
+  "git": {
+    "b4": "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd",
+    "b4a": "824a450b40c9bfb6e297783ea2be4abb373fd016",
+    "b4b": "eb74dff1184d3f1d2af7645fa0c63a6c048891d8",
+    "new": "a334b82235fde9315cbe4e9a9be98cfd1b4004b7",
+    "old": "0bf5612c2a99108897b9654d5383bd568d784457",
+    "sync": "4a8e2f90cba1cd23b87fbdca4ee1889f06369b92",
+    "b4c": "da8c6f3c17c66b952264eb68e7045517016e3b2f",
+    "b4d": "8d73050d3d1d1c13cbcd5450af14b4fffed3b24b"
+  },
+  "limits": {
+    "seconds": 1800,
+    "commit_bytes": 2147483648,
+    "threads": 1,
+    "solves": 0,
+    "public_calls": 0,
+    "global_factorizations": 0,
+    "dense_conversions": 0,
+    "new_spectral_searches": 0,
+    "new_meshes": 0
+  },
+  "adapter": {
+    "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+    "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584"
+  },
+  "sha": {
+    "b4": "971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7",
+    "b4a": "1c78c096aaebfd25d9257a6fbe749150aceab34ead6314747d08f8a9312dccc8",
+    "b4b": "3a0e88fecad4fbdd642e3e8c888c8aa0e186b235f1b030632ac3b6ed5e0ae2b4",
+    "full": "26472003521b4ed52d4813b77c94c61b978e3130dd07752b09565e5d3eaa153b",
+    "old": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+    "new": "c7a7c688ff05f939e3b6b05aa977e1b3552660ba1447eca0401dd39c11430176",
+    "b4c": "5a0cfc20eeed2b219138405e9c1b7709d4472a23f192968d584c06f57dcffa35",
+    "b4c_full": "b63a7bd9d9e81821b0949ef023b685740a65a31340cd6c1572def330159eda3f",
+    "b4d": "2a9c6a968f01a6d61dd561ce1dc334eb55bed4d524c41bec65112d754d4dd176",
+    "b4d_full": "3b21bf78400e279aa55b75027c63c148b25827c68cda501b0e8241b32325839b"
+  }
+}
