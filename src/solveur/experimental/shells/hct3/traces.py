@@ -39,25 +39,30 @@ def fields(tri, t, p0, state, k, L):
     w, p, B = jets(tri).sample(k, L)
     ext, D, S = constants(t, p0)
     macro = L @ np.vstack((np.eye(3)[k], np.eye(3)[(k + 1) % 3], np.ones(3) / 3))
-    planar = macro @ state[:9].reshape(3, 3)
+    # The interpolants reproduce constants, but rounded derivative rows need
+    # not sum to zero. Remove the three translations before applying the rows
+    # and restore them only in the displacement values (TER observables).
+    relative = state.copy()
+    relative[:9].reshape(3, 3)[:, :2] -= state[:2]
+    relative[9:18:3] -= state[9]
+    planar = macro @ relative[:9].reshape(3, 3)
+    slopes = p @ relative[9:21]
+    strains = B[:, 3:] @ relative
+    g, eps, spin = strains[:, :2], strains[:, 2:5], strains[:, 5]
     # Affine g contributes only through its differences to chi. Remove its
     # constant part before differentiating, leaving the physical shear intact.
     # This identity follows from sum(grad N_i)=0 and changes no stiffness.
-    derivative_state = state.copy()
-    derivative_state[21:].reshape(3, 2)[:] -= state[21:23]
-    chi = B[:, :3] @ derivative_state
-    strains = B[:, 3:] @ state
-    g, eps, spin = strains[:, :2], strains[:, 2:5], strains[:, 5]
-    slopes = p @ state[9:21]
+    relative[21:].reshape(3, 2)[:] -= state[21:23]
+    chi = B[:, :3] @ relative
     v = g - slopes
     N = ext * (eps @ ELASTIC)
     M = D * (chi @ ELASTIC)
     Q = S * g
     energy = 0.5 * ((eps * N).sum(axis=1) + (chi * M).sum(axis=1) + (g * Q).sum(axis=1) + 1e-4 * 70e9 * t * spin**2)
     return dict(
-        U=planar[:, :2],
+        U=planar[:, :2] + state[:2],
         RZ=planar[:, 2],
-        w=w @ state[9:21],
+        w=w @ relative[9:21] + state[9],
         p=slopes,
         g=g,
         v=v,

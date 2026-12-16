@@ -223,3 +223,50 @@ def test_native_sites_and_moment_sides():
         NativeField(plan.scope, "M", sites[0], None, None, False)
     with pytest.raises(ValueError):
         list(service.sample(model, plan, sol, [replace(sites[0], position=(0.0, 0.0, 0.0))]))
+
+
+def test_uniform_translations_at_trace_sites():
+    # REC-T at the midpoint of side 01, plus both in-plane translations.
+    tri = geometry.Triangle.from_points(((0, 0), (1 / 80, 0), (1 / 80, 1 / 80)))
+    sites = [[0.5, 0.5, 0], [1, 0, 0], [0, 0, 1], [0.25, 0.25, 0.5]]
+    for mode in operators.rigid(tri).T[:3]:
+        for amplitude in (2.0**-20, 1e-6, 1.0, 2.0**20, 2.0**50):
+            state = mode * amplitude
+            state.flags.writeable = False
+            for k in range(3):
+                result = traces.fields(tri, 0.002, False, state, k, sites)
+                assert np.all(result.pop("U") == state[:2])
+                assert np.all(result.pop("w") == state[9])
+                assert all(not values.any() for values in result.values())
+
+
+def test_translation_through_native_port():
+    model, plate, plan, port, memory = small(one=True)
+    state = np.zeros(len(plan.addresses))
+    state[[3, 11, 19]] = 2.0**20
+    sol = port.array("lifted", state, "m,1")
+    site = plan.cells[0].sites[0]
+    fields = traces.Recovery(port, plate).sample(model, plan, sol, [site])
+    values = {v.name: np.frombuffer(memory.data[v.value], "<f8") for v in fields}
+    assert values.keys() == traces.UNITS.keys()
+    assert values.pop("w").item() == 2.0**20
+    assert all(not data.any() for data in values.values())
+    assert memory.data[sol] == state.astype("<f8").tobytes()
+
+
+def test_translation_superposed_on_nonzero_strains():
+    tri = geometry.Triangle.from_points(((-0.25, 0.125), (0.75, -0.125), (1.125, 0.875)))
+    state = np.arange(27, dtype=float) / 128
+    state[21:] = [0.25, -0.375] * 3
+    offset = np.array([2.0**20, -(2.0**19), 2.0**18])
+    translated = state + operators.rigid(tri)[:, :3] @ offset
+    for k in range(3):
+        sites = [[0.5, 0.5, 0], [0.25, 0.25, 0.5]]
+        base = traces.fields(tri, 0.002, False, state, k, sites)
+        result = traces.fields(tri, 0.002, False, translated, k, sites)
+        assert all(base[name].any() for name in ("p", "eps", "chi", "N", "M", "Q", "energy_density"))
+        for name in base.keys() - {"U", "w"}:
+            assert np.array_equal(base[name], result[name])
+        for name, shift in (("U", offset[:2]), ("w", offset[2])):
+            expected = base[name] + shift
+            assert np.all(abs(result[name] - expected) <= 4 * np.spacing(abs(expected)))
