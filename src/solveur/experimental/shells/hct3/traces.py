@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+from decimal import Decimal, localcontext
+from fractions import Fraction
+from functools import lru_cache
+
 import numpy as np
 
 from ..contracts import NativeField, Site
-from .basis import jets
+from .basis import CORNERS, CENTER, MONOMIALS, jets
 from .dofs import check_plan
 from .geometry import forward
 from .operators import constants, ELASTIC
@@ -28,6 +32,72 @@ UNITS = {
 }
 
 
+def _decimal(value):
+    return Decimal(value.numerator) / Decimal(value.denominator)
+
+
+@lru_cache(maxsize=1024)
+def _root(value, precision):
+    with localcontext() as context:
+        context.prec = precision
+        return _decimal(value).sqrt()
+
+
+def _action(coefficients, values, roots):
+    """Evaluate exact rational terms before rounding the represented result."""
+    rational = sum((c * v for c, v, r in zip(coefficients, values, roots) if r is None), Fraction())
+    edges = [(c * v, r) for c, v, r in zip(coefficients, values, roots) if r is not None and c and v]
+    if not edges:
+        return float(rational)
+    # Bound each intermediate in powers of two, then retain enough decimal
+    # digits to resolve below binary64's least subnormal. This adapts to both
+    # data magnitudes and geometric conditioning, without clipping any term.
+    def upper_exponent(value):
+        return abs(value.numerator).bit_length() - value.denominator.bit_length() + 1
+    magnitude = max([0, upper_exponent(rational)] + [
+        upper_exponent(term) - ((rad.numerator.bit_length() - rad.denominator.bit_length() - 1) // 2)
+        for term, rad in edges
+    ])
+    precision = ((magnitude + 1100) * 302 + 999) // 1000 + 20
+    with localcontext() as context:
+        context.prec = precision
+        return float(_decimal(rational) + sum((_decimal(a) / _root(r, precision) for a, r in edges), Decimal(0)))
+
+
+def _represented_kinematics(tri, k, L, state):
+    """Apply the existing exact HCT polynomial and strain data at represented sites."""
+    shape = jets(tri)
+    values = tuple(Fraction(float(x)) for x in state)
+    roots = tuple(x if i in (18, 19, 20) else None for i, x in enumerate(shape.rad))
+    displacement, transverse, slopes, strain = [], [], [], []
+    for location in L:
+        bary = tuple(Fraction(float(x)) for x in location)
+        total = sum(bary)
+        bary = tuple(x / total for x in bary)
+        x, y = (bary[0] * CORNERS[k] + bary[1] * CORNERS[(k + 1) % 3] + bary[2] * CENTER)
+        powers = tuple(x**i * y**j for i, j in MONOMIALS)
+        dx = tuple(i * x**(i-1) * y**j if i else Fraction() for i, j in MONOMIALS)
+        dy = tuple(j * x**i * y**(j-1) if j else Fraction() for i, j in MONOMIALS)
+        poly = shape.polynomial[k]
+        def polynomial_terms(terms):
+            return tuple(sum((v * poly[i, c] for i, v in enumerate(terms)), Fraction()) for c in range(12))
+        wrow, first, second = map(polynomial_terms, (powers, dx, dy))
+        prow = [tuple(first[i] * shape.inverse[0, j] + second[i] * shape.inverse[1, j]
+                      for i in range(12)) for j in range(2)]
+        macro = [bary[2] / 3] * 3
+        macro[k] += bary[0]
+        macro[(k + 1) % 3] += bary[1]
+        displacement.append([float(sum((macro[i] * values[3*i+j] for i in range(3)), Fraction()))
+                             for j in range(3)])
+        transverse.append(_action(wrow, values[9:21], roots[9:21]))
+        slopes.append([_action(row, values[9:21], roots[9:21]) for row in prow])
+        for_row = shape.strain[k]
+        strain.append([_action(tuple(sum((bary[i] * for_row[i, j, c] for i in range(3)), Fraction())
+                                     for c in range(27)), values, roots) for j in range(9)])
+    return (np.asarray(displacement, float).reshape(-1, 3), np.asarray(transverse, float),
+            np.asarray(slopes, float).reshape(-1, 2), np.asarray(strain, float).reshape(-1, 9))
+
+
 def fields(tri, t, p0, state, k, L):
     """The input is gathered in canonical order, including canonical normal means."""
     state = np.asarray(state, float)
@@ -36,33 +106,22 @@ def fields(tri, t, p0, state, k, L):
     L = np.asarray(L, float)
     if L.ndim != 2 or L.shape[1] != 3 or np.any(L < 0) or np.any(abs(L.sum(axis=1) - 1) > 1e-14):
         raise ValueError("Invalid trace site")
-    w, p, B = jets(tri).sample(k, L)
+    if k not in range(3) or not np.isfinite(L).all():
+        raise ValueError("Invalid piece coordinates")
     ext, D, S = constants(t, p0)
-    macro = L @ np.vstack((np.eye(3)[k], np.eye(3)[(k + 1) % 3], np.ones(3) / 3))
-    # The interpolants reproduce constants, but rounded derivative rows need
-    # not sum to zero. Remove the three translations before applying the rows
-    # and restore them only in the displacement values (TER observables).
-    relative = state.copy()
-    relative[:9].reshape(3, 3)[:, :2] -= state[:2]
-    relative[9:18:3] -= state[9]
-    planar = macro @ relative[:9].reshape(3, 3)
-    slopes = p @ relative[9:21]
-    strains = B[:, 3:] @ relative
+    planar, transverse, slopes, all_strains = _represented_kinematics(tri, k, L, state)
+    strains = all_strains[:, 3:]
     g, eps, spin = strains[:, :2], strains[:, 2:5], strains[:, 5]
-    # Affine g contributes only through its differences to chi. Remove its
-    # constant part before differentiating, leaving the physical shear intact.
-    # This identity follows from sum(grad N_i)=0 and changes no stiffness.
-    relative[21:].reshape(3, 2)[:] -= state[21:23]
-    chi = B[:, :3] @ relative
+    chi = all_strains[:, :3]
     v = g - slopes
     N = ext * (eps @ ELASTIC)
     M = D * (chi @ ELASTIC)
     Q = S * g
     energy = 0.5 * ((eps * N).sum(axis=1) + (chi * M).sum(axis=1) + (g * Q).sum(axis=1) + 1e-4 * 70e9 * t * spin**2)
     return dict(
-        U=planar[:, :2] + state[:2],
+        U=planar[:, :2],
         RZ=planar[:, 2],
-        w=w @ relative[9:21] + state[9],
+        w=transverse,
         p=slopes,
         g=g,
         v=v,
