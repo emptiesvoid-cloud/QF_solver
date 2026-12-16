@@ -1,0 +1,45 @@
+{
+  "calibration_parameters": 0,
+  "diagnosis": "Independent monomial check detected overwriting the affine Kirchhoff constant in four G trials. Only change the addition of prescribed constants and manifest provenance checks.",
+  "expected": [
+    "Gx_10",
+    "Gxy_10",
+    "Gy_01",
+    "Gxy_01"
+  ],
+  "first_predictions": {
+    "CHANGE_H.csv": "368d4869c0cc2c5202a1d740b3e55c8bd9f107b869d6a7e9ac2bb9b8a1098ce0",
+    "CONDENSATION_TERMS.csv": "9fb82b4ba6b7e5b2a8f3a37cfaee66606f2b58a02f94104f1bb06f1d61e0f16d",
+    "D5_PRODUCTS.csv": "bd83f2165e5ac7d59cae09b234314be7bbb803fe62754614fac2ac1cabcefc9f",
+    "EDGE_ACTIONS.csv": "5163ab52a1221547edd8b19521812d665934e0486f33eecd06e1cddc971a3b45",
+    "ELEMENT_OPERATOR_CHECKS.csv": "a7729c7615eb14fe3d31deba2ef6a40fc24cfa4513ca4748acec94474fc4e5fb",
+    "EQUILIBRIUM_CONTEXT.csv": "d3720f40a89ff5ec76bef463d16198b245076fe1b368ad29d375e90a5c5b9e84",
+    "HISTORICAL_SHARES.csv": "3fa30fb1a3a87644ee91ceb89f3c52777c240d2bbb92ea2debd5a8766d77abe3",
+    "INDEPENDENT_CHECKS.csv": "aab975b2b9400e333eddb0c31b123825e3eb74eb59e70fae9a8c5a8204777050",
+    "INTERFACE_VIRTUAL_WORK.csv": "93cd41e2aaa63567d3183d878b3404b491650d55d814a86ab957e7c0d334e377",
+    "KIRCHHOFF_COMPATIBILITY.csv": "669483f762e1af2256bad46d47a9a18409a39e7ac908d01da9fcafd90e3db606",
+    "LOCAL_PREDICTIONS.csv": "9413d6e2dc8a62ea2983db37ff20e4acdfd0e118510fc920b9a5956ce069a04d",
+    "MITC_OPERATOR_COMPARISON.csv": "169a53e16b22a70c94ec8ce93190a8161700e4940e6e22c1eacfe929a37ca27a",
+    "NODAL_TRANSFER.csv": "e7da2dbfb7c8a50cab4fca85aec6530ebb4e49085b5b783aac62134eed36552b",
+    "ORIENTATION_TERMS.csv": "bf9e0d13308ff3cae43027e636cc505fc067db8581a8838a38d1261a9b1137ce",
+    "POINT_CHECKS.csv": "b48b126b019242cb698828c531c068a06975e8b611acc62ff78967dfc0c21bab",
+    "POLYNOMIAL_REPRODUCTION.csv": "c4cd278aa668f56ad705661dbfe4fe23389a600e0c448c0519682cec41b331b9",
+    "PREDICTIONS.csv": "e75b22dd2844b879b1d4bab2d97445ef3541cb56090084a4ecf2f259ec92265f",
+    "RIGID.csv": "e52fda8a7a6642444c0e4fe74e45d9029814a7f07b6c62b77d76eb0498e39f43",
+    "TAYLOR_FIELDS.csv": "42534758eb0e8c48daeb4e2db02998a5e0d04bd376532c96499ad26e3117d64e",
+    "TAYLOR_REMAINDERS.csv": "bbc9ce33f66a0f95327e39b194d8ddcd8571a9bf8184ee1340d99035191e8ccd",
+    "TYING_POINTS.csv": "c9a3a49b6ce05f34c5d8befb33a2de71020b0fa1919fd1fbc8e4e5e75a9a9370",
+    "VALIDATION.csv": "60173d79a88f9248d6effbcd92132d529841ceae362e812c142e03c4d981b6dc",
+    "WORK_CHECKS.csv": "41fd1a2cef1dc813ced7dcc143a1a5bb91681a6bf83eb0cad97ad2d2c0ada5f3"
+  },
+  "new": {
+    "basis.py": "8d266690ab2472bb4d629fdf3ec1017d4d4abdecb6152895fb7134884b575a71",
+    "predict.py": "1e97eefc71d0566a8ebcd96179d0b8a57863bc9cbe02e4741eb6012e54b0e9c2"
+  },
+  "original": {
+    "basis.py": "ea2581bb10d7736b7b935e2ab9f72f071d849b77243015c080d38a6cce7e4b27",
+    "predict.py": "55f9549933a3539d09d020e40d4371b318144efba0288dbae986c734122f3932"
+  },
+  "prior": "2f9857727ca8179887bb41390ecd446339e48ebc",
+  "utc": "2026-12-15T15:25:30.810738+00:00"
+}

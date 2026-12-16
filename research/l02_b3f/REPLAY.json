@@ -1,0 +1,27 @@
+{
+  "archive": {
+    "file": "evidence.tar.xz",
+    "index_sha256": "3c9a2138fc676edea0684249327a69947d84c9440a402b91bcb1e8c06a894c55",
+    "members": 287,
+    "python": "3.13.1",
+    "sha256": "07db91a83250e36bbfb2b9a85a033bc0232b48dfd13fabec8963ef37de1cb70c",
+    "size": 37790252
+  },
+  "arrays_equal": 167,
+  "byte_identical": 32,
+  "global_solves": 0,
+  "npz": 17,
+  "product_calls": 0,
+  "steps_seconds": {
+    "attribution.py": 0.7710625000036089,
+    "audit_change.py": 0.8354069000051823,
+    "capture.py audit": 0.42220040000393055,
+    "independent.py": 0.7010887000069488,
+    "polynomial.py": 1.6827754999976605,
+    "predict.py": 1.1098656999965897,
+    "rigid.py": 0.42960309999762103,
+    "roundoff.py": 0.38572049999493174,
+    "summary.py": 0.41316129999177065,
+    "work.py": 1.0881454000045778
+  }
+}

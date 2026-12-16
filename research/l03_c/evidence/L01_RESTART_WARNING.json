@@ -1,0 +1,20 @@
+{
+  "continuous": {
+    "sha256": "d74fdb282e3e40375bf966c57b99a7b7034fcb591160c1f38e7b642af85c37ea",
+    "run_verdict": "WARNING",
+    "warnings": [
+      "1 audit warning(s) present.",
+      "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+    ],
+    "terminal_free_residual_N": 1.30385160446167e-08
+  },
+  "resumed": {
+    "sha256": "b62b6eac89410369160a9337f7a32f0d5d2801ee7aee1f10f53d8248f9b85cc7",
+    "run_verdict": "WARNING",
+    "warnings": [
+      "1 audit warning(s) present.",
+      "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+    ],
+    "terminal_free_residual_N": 1.30385160446167e-08
+  }
+}

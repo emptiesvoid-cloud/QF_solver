@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-15T15:57:13.331692+00:00",
+  "study": "L02-B5c",
+  "base": "5899bb07e6aaca1cc465dd7605652f4b718ad7e0",
+  "branch": "work/0.3.0-l02-b5c-mitc4-cylinder-director",
+  "permitted": "Offline evaluation of 24-DOF historical elements at prescribed fields only",
+  "geometry": [
+    "N1",
+    "N2",
+    "N3",
+    "FLAT",
+    "FOLD"
+  ],
+  "faces": [
+    8,
+    16,
+    32,
+    2,
+    2
+  ],
+  "states_per_model": 16,
+  "global_solves": 0,
+  "public_calls": 0,
+  "global_factorizations": 0,
+  "global_dense": 0,
+  "eigensystems": 0,
+  "job_commit_bytes": 2147483648,
+  "blas_threads": 1,
+  "cumulative_job_seconds": 1800,
+  "identities_target": 1e-08,
+  "stages": [
+    "prepare",
+    "oracle",
+    "independent",
+    "native",
+    "review",
+    "illustrate"
+  ],
+  "files": {
+    "DERIVATION.md": "56b16dbd554842d4b77698353284a62a7b0265860b1e14c509f91f98e3b04dbd",
+    "FIELDS.json": "1a6d0fe17c660b1d83994edba836ee9db1c7e07099d72e367a08dc4f418918c7",
+    "GEOMETRY.json": "4a71f35cc87b1d91d4abdfbe9077f6978877a1c62a1443267a8268e1091661a9",
+    "GEOMETRY.md": "bc4aee6323c93c815d2085ccaa7d2e1528eeb03e2dbaf335fbc119d75c7ae9fc",
+    "independent.py": "25320d517c2dd13a9e82888201fb4edd32249a99085156c2cdb0d1c6c54a5a4b",
+    "oracle.py": "06cefb2f0cc46fc51209703713a4b37184c60accb3604bbdc051dad31d2be59e",
+    "prepare.py": "0b0d411d70be2d3561b6bbbabad4320b20afbe8a8ca8ca1ec2e08b286e7cc155",
+    "PROTOCOL.md": "2e7d69e5018ed491da042d458030f97a3f559843470d234c22a68b2a342ef8ae",
+    "PROVENANCE.json": "7e0ff79c7c073fc01eefaa788cf898b957b080e742dfed23f4001597752f651b",
+    "supervise.py": "39f93ebc398ce14dffea2c58980fe602d3bf750035893847681c73e2c09c77db"
+  }
+}

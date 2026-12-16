@@ -1,0 +1,18 @@
+{
+  "position_norm": "max_i(abs(actual_i - expected_i)) / max_pairwise_euclidean_reference_nodal_distance",
+  "position_normalized_max": 1e-10,
+  "historical_max_component_error_mm_rounded_2dp": 33.54,
+  "analytic_strain_absolute_max": 1e-12,
+  "analytic_deformation_absolute_max": 1e-12,
+  "analytic_stress_normalized_max": 1e-10,
+  "minimum_stvk_hammer4_pk2_xx_separation_pa": 1000,
+  "serialized_mechanics": "Exact canonical JSON equality between installed baseline and candidate at every case, omitting only element integration point coordinates. Compare historical terminal with the same rule and record serialization deltas separately if present.",
+  "public_solve_invocations": 0,
+  "global_resolutions": 0,
+  "global_factorizations": 0,
+  "global_or_reduced_densifications": 0,
+  "c48_f36_relaunches": 0,
+  "supervised_scientific_seconds_max": 600,
+  "job_commit_bytes_max": 2147483648,
+  "blas_threads": 1
+}

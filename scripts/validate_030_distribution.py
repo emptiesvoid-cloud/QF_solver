@@ -36,6 +36,7 @@ OBSERVATION_MODELS = {
     "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json": "MITC4-SCORD-SOFT-030-A-40x40",
 }
 TESTS = [
+    "tests/l01/test_installed_harmonic_provenance.py::test_reduced_harmonic_hashes_packaged_preflight",
     "tests/unit/test_scordelis_lo_observation_scope.py",
     "tests/unit/test_j7_l1_observation_scope.py",
     "tests/unit/test_result_serialization_contracts.py",

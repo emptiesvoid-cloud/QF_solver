@@ -1,0 +1,19 @@
+{
+  "component_norm": "absolute maximum",
+  "threshold_accuracy": 1e-6,
+  "threshold_global_balance": 1e-8,
+  "scales": {
+    "Cauchy": "traction_pa",
+    "E_GL": "E_GL_xx",
+    "F": "stretch - 1",
+    "J": "stretch - 1",
+    "PK1": "traction_pa",
+    "PK2": "PK2_xx_pa",
+    "displacement": "ux_m",
+    "energy": "energy_j",
+    "energy_density": "energy_j / a^3",
+    "force": "traction_pa * a^2",
+    "moment": "traction_pa * a^3",
+    "trap_work": "energy_j"
+  }
+}

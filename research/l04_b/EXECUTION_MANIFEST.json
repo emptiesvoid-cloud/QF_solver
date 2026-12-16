@@ -1,0 +1,48 @@
+{
+  "adapter": {
+    "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+    "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+  },
+  "blas_threads": 1,
+  "branch": "emptiesvoids-cloud/l04-b-tet10",
+  "dense_allowance": {
+    "audit_full_81x81": 3,
+    "audit_reduced_54x54": 3,
+    "mesh_rank_reduced_54x54": 2
+  },
+  "files": {
+    "ANALYTICAL_REFERENCE.csv": "bc2ad32df1954870386d6ace8677cbd1acefe2b3407633457f83928cee033ec0",
+    "CRITERIA.json": "517081abd57d3fd22d80394f2aa4b4995706a4bf3c892635b65b279e2494c2dd",
+    "GEOMETRY.json": "ebeeaddd34156dfddc9a204c992211fd0964fe6ec4806ddf3bd58392693c73d8",
+    "MODEL.json": "1d4978a920e3a3d1b72a5b7cf65a9869b756cc07d74c2f40ac179caae5c8f49e",
+    "PROTOCOL.md": "ea903b03ca372d035963b3d772f445c9c5afab1552111c61f44c19836905e499",
+    "REFUSED_GEOMETRIC_MODEL.json": "eb562b951caf5c854d139af77e9c84d39e40537b14f9ac60211a6c473b39a6e0",
+    "native.py": "6a58d58fb190a101292bcc7ad402355ff67c69c08d6bff8e28087bbc13fdf38b",
+    "prepare.py": "fe5a7001e5d33840bd18120939d104d80c6e576aca38283eeda97453b8645971",
+    "supervise.py": "9d581ada85a917cedc8b631b3e49987552ff8479961019fc4048826c8490aea3"
+  },
+  "limits": {
+    "archive_limit": 134217728,
+    "disk_floor": 1073741824,
+    "memory": 2147483648,
+    "processes": 2,
+    "rss_soft_limit": 2147483648,
+    "seconds": 300,
+    "stream_limit": 1048576,
+    "temporary_limit": 134217728,
+    "total_limit": 2097152
+  },
+  "preflight_sha256": "0087a7357cdc32d967085f9f0125680e5ef152f84cc61c217ee2a39c6a5d1dd0",
+  "prescribed_levels": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "product_sha": "5300c848c3908b248cdc355327105fc070441b3e",
+  "product_tree": "46eac8ea6a8b45223c70ced24044e03082b57d10",
+  "public_solve_invocations": 1,
+  "source_archive_sha256": "360b28a5584cc9eb72be219f4d56a6c5d16b5a70cc26733c170b31c4abebc6fc",
+  "source_tree": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+  "wheel_sha256": "53ac837c1ed90eef324f54e6bc376dd410216b0ce64838c4ff66ac77cf31934d"
+}

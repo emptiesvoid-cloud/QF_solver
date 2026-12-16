@@ -1,0 +1,33 @@
+family,stage,first_degree,monomials,facets
+w,D1,2,w_02 w_11 w_20,16
+w,D2,2,w_02 w_11 w_20,16
+w,D3,1,w_01 w_10,16
+w,D4,1,w_01 w_10,16
+vx,D1,2,vx_02 vx_11 vx_20,16
+vx,D2,1,vx_01 vx_10,16
+vx,D3,0,vx_00,16
+vx,D4,0,vx_00,16
+vy,D1,2,vy_02 vy_11 vy_20,16
+vy,D2,1,vy_01 vy_10,16
+vy,D3,0,vy_00,16
+vy,D4,0,vy_00,16
+combined,D1,2,combined_02 combined_11 combined_20,16
+combined,D2,1,combined_01 combined_10,16
+combined,D3,0,combined_00,16
+combined,D4,0,combined_00,16
+K,D1,2,K_02 K_11 K_20,16
+K,D2,3,K_03 K_12 K_21 K_30,16
+K,D3,3,K_03 K_12 K_21 K_30,16
+K,D4,2,K_02 K_11 K_20,16
+Gx,D1,2,Gx_02 Gx_11 Gx_20,16
+Gx,D2,3,Gx_03 Gx_12 Gx_21 Gx_30,16
+Gx,D3,0,Gx_00,16
+Gx,D4,0,Gx_00,16
+Gy,D1,2,Gy_02 Gy_11 Gy_20,16
+Gy,D2,3,Gy_03 Gy_12 Gy_21 Gy_30,16
+Gy,D3,0,Gy_00,16
+Gy,D4,0,Gy_00,16
+Gxy,D1,2,Gxy_02 Gxy_11 Gxy_20,16
+Gxy,D2,3,Gxy_03 Gxy_12 Gxy_21 Gxy_30,16
+Gxy,D3,0,Gxy_00,16
+Gxy,D4,0,Gxy_00,16

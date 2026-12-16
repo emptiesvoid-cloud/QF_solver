@@ -1097,7 +1097,7 @@ def _execution_identity(
         Path(__file__).parents[1] / "router.py",
         Path(__file__).parents[1] / "qualification.py",
         Path(__file__).parents[1] / "solvers" / "linear.py",
-        Path(__file__).resolve().parents[4] / "src" / "solveur" / "compatibility" / "preflight.py",
+        Path(__file__).resolve().parents[2] / "compatibility" / "preflight.py",
     )
     implementation_hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in implementation_files}
     contract_path = (

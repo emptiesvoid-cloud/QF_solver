@@ -14,9 +14,12 @@ from solveur.core.model import FiniteElementModel
 from solveur.elements.registry import ElementRegistry
 from solveur.elements.beam.beam2 import Beam2Element
 from solveur.elements.shell.mitc3 import Mitc3ShellElement
+from solveur.elements.solid.hex8 import Hex8Element
+from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.tet10 import Tet10Element
 from solveur.elements.solid.tet4 import Tet4Element
 from solveur.elements.solid.total_lagrangian_j2 import (
+    TotalLagrangianJ2Element,
     TotalLagrangianJ2Hex8Element,
     TotalLagrangianJ2Hex20Element,
     TotalLagrangianJ2Tet10Element,
@@ -76,6 +79,20 @@ def _stress_tensor_voigt(tensor: np.ndarray) -> np.ndarray:
         [value[0, 0], value[1, 1], value[2, 2], value[0, 1], value[1, 2], value[0, 2]],
         dtype=float,
     )
+
+
+def _finite_kinematic_reference_positions(
+    element: TotalLagrangianJ2Element, coords: np.ndarray
+) -> list[np.ndarray]:
+    """Map the kernel's quadrature sites in their original order onto the reference mesh."""
+    if isinstance(element, TotalLagrangianJ2Tet10Element):
+        return [Tet10Element.shape_functions(point) @ coords for point, _ in element._rule()]
+    if isinstance(element, TotalLagrangianJ2Hex8Element):
+        return [Hex8Element.shape_functions(point) @ coords for point in Hex8Element.integration_points]
+    if isinstance(element, TotalLagrangianJ2Hex20Element):
+        return [Hex20Element.shape_functions(point) @ coords for point in Hex20Element.integration_points]
+    # TET4 integrates at the barycentre of the linear reference tetrahedron.
+    return [np.mean(coords, axis=0)]
 
 
 class StressPostProcessor:
@@ -281,9 +298,10 @@ class StressPostProcessor:
             else:
                 element = element_class(material)
         raw_points = element.integration_point_results(coords, local_u, states)
+        reference_positions = _finite_kinematic_reference_positions(element, coords)
         corrected = result_label == "corotational_j2" and corotational_formulation_id == CORRECTED_COROTATIONAL_J2
         points: list[dict[str, object]] = []
-        for raw in raw_points:
+        for raw, reference_position in zip(raw_points, reference_positions, strict=True):
             if corrected:
                 cauchy = np.asarray(raw["cauchy_stress"], dtype=float)
                 stress = _stress_tensor_voigt(cauchy)
@@ -298,7 +316,7 @@ class StressPostProcessor:
                     index=int(raw["index"]),
                     location="gauss",
                     barycentric=[],
-                    coordinates=np.mean(coords, axis=0),
+                    coordinates=reference_position,
                     weight=float(raw["weight"]),
                     strain=strain,
                     stress=stress,

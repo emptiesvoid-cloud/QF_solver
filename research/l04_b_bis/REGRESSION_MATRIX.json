@@ -1,0 +1,471 @@
+{
+  "archived_states": [
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "archived_energy_j_for_context": 63.564155896874894,
+      "before_normalized": 0.19364916731037085,
+      "load_factor": 0.25,
+      "non_position_json_csv_vtu": "EXACT",
+      "site_count": 24,
+      "step": 1,
+      "stress_strain_kinematics_and_weights_vs_archived_readback": "EXACT_JSON"
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "archived_energy_j_for_context": 250.47593760511666,
+      "before_normalized": 0.19364916731037085,
+      "load_factor": 0.5,
+      "non_position_json_csv_vtu": "EXACT",
+      "site_count": 24,
+      "step": 2,
+      "stress_strain_kinematics_and_weights_vs_archived_readback": "EXACT_JSON"
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "archived_energy_j_for_context": 555.4302443620595,
+      "before_normalized": 0.19364916731037085,
+      "load_factor": 0.75,
+      "non_position_json_csv_vtu": "EXACT",
+      "site_count": 24,
+      "step": 3,
+      "stress_strain_kinematics_and_weights_vs_archived_readback": "EXACT_JSON"
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "archived_energy_j_for_context": 973.562625000006,
+      "before_normalized": 0.19364916731037085,
+      "load_factor": 1.0,
+      "non_position_json_csv_vtu": "EXACT",
+      "site_count": 24,
+      "step": 4,
+      "stress_strain_kinematics_and_weights_vs_archived_readback": "EXACT_JSON"
+    }
+  ],
+  "before_environment": {
+    "modules_equal_to_wheel": 557,
+    "numpy": "2.2.6",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.1",
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.29"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.28"
+      }
+    ],
+    "wheel_sha256": "53ac837c1ed90eef324f54e6bc376dd410216b0ce64838c4ff66ac77cf31934d"
+  },
+  "c48_f36_relaunches": 0,
+  "candidate_environment": {
+    "modules_equal_to_wheel": 557,
+    "numpy": "2.2.6",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.1",
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.29"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.28"
+      }
+    ],
+    "wheel_sha256": "d1407d6cd4de5bcb8a2e6886fb7e68b0d7730be59e15b4f70cbae07afbcb8c4c"
+  },
+  "criteria_sha256": "d6add4a1a289c4b773a2052d975c1d0cd7c778ed491fb6ffd4a88b396308a5ff",
+  "global_factorizations": 0,
+  "global_or_reduced_densifications": 0,
+  "global_resolutions": 0,
+  "public_solve_calls": 0,
+  "route_checks": [
+    {
+      "after_normalized": 0.0,
+      "before_normalized": 0.0,
+      "element_type": "TET4",
+      "formulation": null,
+      "id": "TET4-small_strain",
+      "kinematics": "small_strain",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 1
+    },
+    {
+      "after_normalized": 0.0,
+      "before_normalized": 0.0,
+      "element_type": "TET4",
+      "formulation": null,
+      "id": "TET4-total_lagrangian",
+      "kinematics": "total_lagrangian",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 1
+    },
+    {
+      "after_normalized": 0.0,
+      "before_normalized": 0.0,
+      "element_type": "TET4",
+      "formulation": null,
+      "id": "TET4-total_lagrangian_j2",
+      "kinematics": "total_lagrangian_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 1
+    },
+    {
+      "after_normalized": 0.0,
+      "before_normalized": 0.0,
+      "element_type": "TET4",
+      "formulation": "legacy_corotational_j2/v1",
+      "id": "TET4-corotational_j2-legacy_corotational_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 1
+    },
+    {
+      "after_normalized": 0.0,
+      "before_normalized": 0.0,
+      "element_type": "TET4",
+      "formulation": "corrected_corotational_biot_j2/v1",
+      "id": "TET4-corotational_j2-corrected_corotational_biot_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 1
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "before_normalized": 4.906538933386796e-17,
+      "element_type": "TET10",
+      "formulation": null,
+      "id": "TET10-small_strain",
+      "kinematics": "small_strain",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 4
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "before_normalized": 0.23717082451262847,
+      "element_type": "TET10",
+      "formulation": null,
+      "id": "TET10-total_lagrangian",
+      "kinematics": "total_lagrangian",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 4
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "before_normalized": 0.23717082451262847,
+      "element_type": "TET10",
+      "formulation": null,
+      "id": "TET10-total_lagrangian_j2",
+      "kinematics": "total_lagrangian_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 4
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "before_normalized": 0.23717082451262847,
+      "element_type": "TET10",
+      "formulation": "legacy_corotational_j2/v1",
+      "id": "TET10-corotational_j2-legacy_corotational_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 4
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "before_normalized": 0.23717082451262847,
+      "element_type": "TET10",
+      "formulation": "corrected_corotational_biot_j2/v1",
+      "id": "TET10-corotational_j2-corrected_corotational_biot_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": true,
+      "site_count": 4
+    },
+    {
+      "after_normalized": 2.0030861316495453e-17,
+      "before_normalized": 2.0030861316495453e-17,
+      "element_type": "HEX8",
+      "formulation": null,
+      "id": "HEX8-small_strain",
+      "kinematics": "small_strain",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 8
+    },
+    {
+      "after_normalized": 2.0030861316495453e-17,
+      "before_normalized": 0.16666666666666669,
+      "element_type": "HEX8",
+      "formulation": null,
+      "id": "HEX8-total_lagrangian",
+      "kinematics": "total_lagrangian",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 8
+    },
+    {
+      "after_normalized": 2.0030861316495453e-17,
+      "before_normalized": 0.16666666666666669,
+      "element_type": "HEX8",
+      "formulation": null,
+      "id": "HEX8-total_lagrangian_j2",
+      "kinematics": "total_lagrangian_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 8
+    },
+    {
+      "after_normalized": 2.0030861316495453e-17,
+      "before_normalized": 0.16666666666666669,
+      "element_type": "HEX8",
+      "formulation": "legacy_corotational_j2/v1",
+      "id": "HEX8-corotational_j2-legacy_corotational_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 8
+    },
+    {
+      "after_normalized": 2.0030861316495453e-17,
+      "before_normalized": 0.16666666666666669,
+      "element_type": "HEX8",
+      "formulation": "corrected_corotational_biot_j2/v1",
+      "id": "HEX8-corotational_j2-corrected_corotational_biot_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 8
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "before_normalized": 8.012344526598181e-17,
+      "element_type": "HEX20",
+      "formulation": null,
+      "id": "HEX20-small_strain",
+      "kinematics": "small_strain",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 27
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "before_normalized": 0.22360679774997896,
+      "element_type": "HEX20",
+      "formulation": null,
+      "id": "HEX20-total_lagrangian",
+      "kinematics": "total_lagrangian",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 27
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "before_normalized": 0.22360679774997896,
+      "element_type": "HEX20",
+      "formulation": null,
+      "id": "HEX20-total_lagrangian_j2",
+      "kinematics": "total_lagrangian_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 27
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "before_normalized": 0.22360679774997896,
+      "element_type": "HEX20",
+      "formulation": "legacy_corotational_j2/v1",
+      "id": "HEX20-corotational_j2-legacy_corotational_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 27
+    },
+    {
+      "after_normalized": 8.012344526598181e-17,
+      "before_normalized": 0.22360679774997896,
+      "element_type": "HEX20",
+      "formulation": "corrected_corotational_biot_j2/v1",
+      "id": "HEX20-corotational_j2-corrected_corotational_biot_j2",
+      "kinematics": "corotational_j2",
+      "non_position_json_csv_vtu": "EXACT",
+      "rigid_translation_only": false,
+      "site_count": 27
+    }
+  ],
+  "terminal_historical_component_max_mm": 33.54101966249686,
+  "terminal_non_position_fields_vs_historical_json": "EXACT_JSON",
+  "terminal_sites_independently_verified": 24,
+  "tet10_witnesses": [
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "analytic_tensor_errors": {
+        "cauchy_stress": 1.3127213432675316e-16,
+        "deformation_gradient": 1.734723475976807e-18,
+        "det_f": 0.0,
+        "green_lagrange_strain": 1.2836953722228372e-16,
+        "second_piola_stress": 1.3127213432675316e-16
+      },
+      "before_normalized": 0.23717082451262847,
+      "element_type": "TET10",
+      "id": "straight",
+      "kinematics": "total_lagrangian",
+      "min_pk2_xx_gap_pa": 956935.5659460202,
+      "minimum_reference_det_jacobian_m3": 0.0010000000000000002,
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "non_position_json_csv_vtu": "EXACT",
+      "rule": "hammer4",
+      "site_count": 4
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "analytic_tensor_errors": {
+        "cauchy_stress": 8.514949253627232e-17,
+        "deformation_gradient": 8.673617379884035e-19,
+        "det_f": 0.0,
+        "green_lagrange_strain": 8.673617379884035e-17,
+        "second_piola_stress": 8.8697388058617e-17
+      },
+      "before_normalized": 0.24191424100288103,
+      "element_type": "TET10",
+      "id": "curved",
+      "kinematics": "total_lagrangian",
+      "min_pk2_xx_gap_pa": 941039.5885246247,
+      "minimum_reference_det_jacobian_m3": 0.0010165835921350016,
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "non_position_json_csv_vtu": "EXACT",
+      "rule": "hammer4",
+      "site_count": 4
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "analytic_tensor_errors": {
+        "cauchy_stress": 8.514949253627232e-17,
+        "deformation_gradient": 4.7704895589362195e-18,
+        "det_f": 0.0,
+        "green_lagrange_strain": 8.673617379884035e-17,
+        "second_piola_stress": 8.8697388058617e-17
+      },
+      "before_normalized": 0.24191424100288103,
+      "element_type": "TET10",
+      "id": "curved-permuted",
+      "kinematics": "total_lagrangian",
+      "min_pk2_xx_gap_pa": 941039.5885246247,
+      "minimum_reference_det_jacobian_m3": 0.0010165835921350016,
+      "nodes": [
+        1,
+        2,
+        0,
+        3,
+        5,
+        6,
+        4,
+        8,
+        9,
+        7
+      ],
+      "non_position_json_csv_vtu": "EXACT",
+      "rule": "hammer4",
+      "site_count": 4
+    },
+    {
+      "after_normalized": 4.906538933386796e-17,
+      "analytic_tensor_errors": {
+        "cauchy_stress": 1.0111502238682338e-16,
+        "deformation_gradient": 2.220446049250313e-16,
+        "det_f": 2.220446049250313e-16,
+        "green_lagrange_strain": 9.71445146547012e-17,
+        "second_piola_stress": 9.75671268644787e-17
+      },
+      "before_normalized": 0.24191424100288103,
+      "element_type": "TET10",
+      "id": "curved-permuted-translated",
+      "kinematics": "total_lagrangian",
+      "min_pk2_xx_gap_pa": 941039.5885246247,
+      "minimum_reference_det_jacobian_m3": 0.0010165835921350016,
+      "nodes": [
+        1,
+        2,
+        0,
+        3,
+        5,
+        6,
+        4,
+        8,
+        9,
+        7
+      ],
+      "non_position_json_csv_vtu": "EXACT",
+      "rule": "hammer4",
+      "site_count": 4
+    },
+    {
+      "after_normalized": 2.453269466693398e-17,
+      "analytic_tensor_errors": {
+        "cauchy_stress": 1.1353265671502976e-16,
+        "deformation_gradient": 5.637851296924623e-18,
+        "det_f": 0.0,
+        "green_lagrange_strain": 1.0755285551056204e-16,
+        "second_piola_stress": 1.0998476119268508e-16
+      },
+      "before_normalized": 0.1817264427649427,
+      "element_type": "TET10",
+      "id": "curved-permuted-fpg5",
+      "kinematics": "total_lagrangian",
+      "min_pk2_xx_gap_pa": 698385.2364474535,
+      "minimum_reference_det_jacobian_m3": 0.0010200000000000003,
+      "nodes": [
+        1,
+        2,
+        0,
+        3,
+        5,
+        6,
+        4,
+        8,
+        9,
+        7
+      ],
+      "non_position_json_csv_vtu": "EXACT",
+      "rule": "code_aster_5",
+      "site_count": 5
+    }
+  ],
+  "verdict": "PASS_GAUSS_POINT_LOCALIZATION_FIX"
+}

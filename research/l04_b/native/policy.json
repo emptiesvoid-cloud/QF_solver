@@ -1,0 +1,42 @@
+{
+  "blocking_errors": [],
+  "evidence_level": "engineering_review",
+  "maturity": {
+    "analysis": "experimental",
+    "discrete_entities": {},
+    "elements": {
+      "TET10": "stable_after_reinforced_tests"
+    },
+    "method": "experimental",
+    "overall": "experimental"
+  },
+  "qualification_domain": {
+    "limits": {
+      "material_type": "isotropic_3d",
+      "poisson_ratio": {
+        "maximum": 0.45,
+        "minimum": 0.0
+      },
+      "reduced_stiffness_condition_estimate_max": 1000000000000.0,
+      "tet_max_aspect_ratio": 20.0,
+      "tet_min_quality": 0.05,
+      "tet_min_radius_ratio": 0.05,
+      "young_modulus": {
+        "minimum_exclusive": 0.0,
+        "unit": "Pa"
+      }
+    },
+    "name": "tet4-linear-static-v1",
+    "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+    "status": "NOT_APPLICABLE"
+  },
+  "run_verdict": "WARNING",
+  "status": "WARNING",
+  "trust_score": 0.75,
+  "trust_score_non_certifying": true,
+  "verification_profile": "engineering",
+  "warnings": [
+    "Maturity 'experimental' is used under profile 'engineering'.",
+    "Qualification scope 'material-nonlinear' is not readiness PASS."
+  ]
+}
