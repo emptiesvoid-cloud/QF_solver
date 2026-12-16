@@ -1,0 +1,9 @@
+# Rejeu et archives
+
+`L03-B2-public.zip` contient le protocole gelé, les matrices et la base B1 authentifiées, le modèle et les fréquences, l’archive des observations internes et de l’échec natif, les mesures hors solveur et les scripts. Les fichiers de la wheel et les deux archives complètes de B1 sont conservés dans le paquet Owner local. Le manifeste public `SHA256SUMS` couvre le dossier scientifique, y compris le ZIP. Chaque ZIP possède son propre manifeste interne. `OWNER_ARCHIVE.json` identifie le paquet Owner.
+
+Depuis le dossier public extrait, exécuter `python -I -B replay.py` avec Python 3.13 et NumPy 2.2.6. Le script vérifie les empreintes, régénère les références à partir des entrées gelées, réévalue le diagnostic bloqué et retrouve les sorties numériques archivées. Le rejeu lit les observations de l’appel échoué, notamment les projections modales. Il n’importe aucune fonction du solveur. `render.py` utilise Matplotlib 3.10.3 et Markdown 3.8.2 pour les figures et le rapport autonome.
+
+Le gel précède l’invocation publique. Le journal de preuve conserve le lancement capturé et les premiers essais de lecture de prévol. Ces derniers ont rencontré deux erreurs de sérialisation des objets d’API lors de l’écriture de l’audit. Les accès publics à l’API de résolution sont comptés dans le reçu de réservation et la trace. Les scripts de clôture bloqués vérifient les structures archivées sans toucher à la chaîne gelée d’exécution.
+
+La distinction entre une absence de résultat public et les références disponibles apparaît dans `VERDICTS.json`. Les champs natifs attendus de `HARMONIC_RESULTS.csv` et de `DYNAMIC_RESIDUALS.csv` sont vides. Les valeurs sous les libellés analytiques et hors solveur sont reproductibles sans wheel. Le ZIP Owner préserve les originaux intégraux, dont le journal de l’exception et les rapports Job Object.

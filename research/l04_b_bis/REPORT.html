@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L04-B-bis · Localisation native des points de Gauss</title>
+<style>
+:root { color-scheme: light; background: #f3f6f7; color: #17292c; font: 17px/1.6 system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 64rem; margin: auto; padding: 3rem clamp(1rem, 5vw, 4rem); background: white; }
+h1, h2 { line-height: 1.18; letter-spacing: -.025em; color: #113d42; }
+h1 { margin: 0; padding-bottom: 1.2rem; border-bottom: 4px solid #16877f; font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { margin-top: 2rem; }
+p { max-width: 77ch; }
+a { color: #086860; text-underline-offset: .15em; }
+code { overflow-wrap: anywhere; color: #123b44; background: #edf4f4; }
+table { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .55rem .65rem; border-bottom: 1px solid #c6d9db; text-align: left; }
+th { background: #e6f1f0; }
+@media print { main { padding: 0; } h2 { break-after: avoid; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body><main>
+<h1>L04-B-bis · Localisation native des points de Gauss</h1>
+<p><strong>Verdict scientifique proposé · <code>PASS_GAUSS_POINT_LOCALIZATION_FIX</code>.</strong> La wheel candidate restitue les 24 positions terminales dans le maillage de référence, avec une erreur maximale de <strong>8,01 × 10⁻¹⁷</strong> rapportée au diamètre de l’élément. Le seuil gelé avant rejeu est <strong>10⁻¹⁰</strong>. L’écart historique reproduit indépendamment est de <strong>33,5410196625 mm</strong> en norme composante.</p>
+<h2>Preuves historiques et quatre états</h2>
+<p>La tête de <a href="https://github.com/emptiesvoid-cloud/QF_solver/pull/215">#215</a> est <code>4cef0cd1463fd3f9ca0507725b2807f8121756d1</code>. Les 45 pièces et l’index du ZIP public correspondent aux blobs de ce commit. Les 33 pièces indexées du ZIP Owner ont été authentifiées, dont les sources, la wheel, les commandes, les reçus et les journaux. Le rejeu des lecteurs L04-B a reproduit sept fichiers à l’octet près.</p>
+<p>Les 24 entrées terminales proviennent de six TET10 et de quatre sites Hammer4 par élément. Les barycentriques sont, dans l’ordre des indices 0 à 3, <code>(a,b,b,b)</code>, <code>(b,a,b,b)</code>, <code>(b,b,a,b)</code>, <code>(b,b,b,a)</code>, avec a = (5 + 3√5)/20 ≈ 0,5854101966249685 et b = (5 − √5)/20 ≈ 0,1381966011250105. Le poids naturel vaut 1/24. L’oracle historique utilise la transformation affine par les quatre coins, puis la recoupe avec une interpolation P2 indépendante sur dix nœuds. Les anciennes coordonnées sont la moyenne des nœuds de chaque élément dans la configuration de référence.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">État</th>
+<th style="text-align: right;">Sites comparés</th>
+<th style="text-align: right;">Écart avant, en mm</th>
+<th style="text-align: right;">Erreur normalisée candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0,25</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">33,5410196625</td>
+<td style="text-align: right;">8,01 × 10⁻¹⁷</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,50</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">33,5410196625</td>
+<td style="text-align: right;">8,01 × 10⁻¹⁷</td>
+</tr>
+<tr>
+<td style="text-align: right;">0,75</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">33,5410196625</td>
+<td style="text-align: right;">8,01 × 10⁻¹⁷</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">33,5410196625</td>
+<td style="text-align: right;">8,01 × 10⁻¹⁷</td>
+</tr>
+</tbody>
+</table>
+<p>Les checkpoints donnent les déplacements imposés aux quatre rejeux. Pour chacun, les contraintes, déformations, F, J, états de matériau, poids et indices récupérés correspondent exactement au JSON de la relecture native archivée. Le terminal correspond aussi exactement aux résultats d’élément du JSON public historique après retrait du seul champ corrigé. Les relectures aux trois étapes intermédiaires sont de nouvelles restitutions, car l’export historique ne publiait les champs qu’au terminal. Les énergies figurent comme valeurs historiques dans la matrice. L04-B-bis les reprend sans réassembler les opérateurs ni recalculer les énergies globales.</p>
+<p>La position actuelle est reconstruite séparément avec les déplacements nodaux. Au terminal, sa différence maximale avec la position de référence est de 2,5854102 mm. Le champ public <code>coordinates</code> demeure référentiel pour les tenseurs matériels comme pour les tenseurs spatiaux. Le CSV de preuve donne les deux oracles et les deux exports pour chacun des 96 sites-états. <a href="RECOVERY_CONTRACT.md">Contrat de récupération</a> · <a href="GAUSS_POSITIONS_BEFORE_AFTER.csv">Comparaison des positions</a></p>
+<h2>Régressions hors résolution</h2>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Petites déformations</th>
+<th>Total Lagrangien et J2 total Lagrangien</th>
+<th>J2 corotation historique et corrigée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TET4</td>
+<td>Centroïde correct</td>
+<td>Centre du site unique correct</td>
+<td>Centre du site unique correct</td>
+</tr>
+<tr>
+<td>TET10</td>
+<td>Positions déjà correctes</td>
+<td>Centroïdes répétés corrigés</td>
+<td>Centroïdes répétés corrigés</td>
+</tr>
+<tr>
+<td>HEX8</td>
+<td>Positions déjà correctes</td>
+<td>Centroïdes répétés corrigés</td>
+<td>Centroïdes répétés corrigés</td>
+</tr>
+<tr>
+<td>HEX20</td>
+<td>Positions déjà correctes</td>
+<td>Centroïdes répétés corrigés</td>
+<td>Centroïdes répétés corrigés</td>
+</tr>
+</tbody>
+</table>
+<p>La matrice couvre 20 combinaisons de route et de famille et vérifie 200 sites. Les résultats s’appliquent aux routes et éléments vérifiés. Les autres sorties centroïdales restent hors de la correction.</p>
+<p>Cinq cas TET10 supplémentaires sondent un champ quadratique de déplacement imposé sur une géométrie droite, une géométrie non affine admissible, la permutation positive des coins (1, 2, 0, 3) avec réindexation des arêtes, une translation superposée et la règle cinq points. L’oracle analytique détermine F, J, Green–Lagrange, PK2 et Cauchy au site attendu. Le plus petit écart entre valeurs distinctes de PK2 xx pour Hammer4 est de 0,941 MPa, ce qui rend une permutation détectable. Le plus grand écart aux tenseurs analytiques normalisés est de 2,22 × 10⁻¹⁶. Une translation rigide pure complète les contrôles de corotation.</p>
+<p>Les sorties JSON et le JSON imbriqué dans le CSV ont été relus et comparés champ par champ. La valeur de tous les champs autres que les positions d’intégration est identique après sérialisation des deux wheels. Les CSV nodaux et VTU sont identiques à l’octet près. Le VTU donne le maillage de référence, les déplacements et des agrégats, selon son contrat. <a href="REGRESSION_MATRIX.json">Matrice et environnement</a></p>
+<h2>Supervision, wheel et portée du verdict</h2>
+<p>Le rejeu installé sous CPython 3.13.1 a vérifié 557 modules octet par octet. La wheel candidate est incluse dans l’archive publique. Le rejeu terminal avec <code>pythonw.exe</code> produit le même enregistrement numérique que <code>python.exe</code>, avec un pic de deux membres du Job et zéro résiduel. Les 15 reçus de rejeu, de mise au point et de sondes publiés totalisent 46,09 s et culminent à 138 670 080 octets de commit de Job. Les deux bibliothèques BLAS sont observées à un fil. Le compte historique de trois est conservé. La sonde contemporaine a observé simultanément deux Python et <code>conhost.exe</code> rattachés au Job. <a href="SUPERVISION_DIAGNOSTIC.md">Diagnostic séparé</a> · <a href="EVIDENCE.md">Provenance et rejeu</a></p>
+<p>Le mandat local a consommé zéro résolution globale, zéro appel public de résolution, zéro factorisation ou densification globale ou réduite et zéro relance C48 ou F36.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Verdict conservé ou proposé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Localisation native sur les routes vérifiées</td>
+<td><code>PASS_GAUSS_POINT_LOCALIZATION_FIX</code> proposé</td>
+</tr>
+<tr>
+<td>Mécanique du cube affine L04-B</td>
+<td><code>PASS_NATIVE_NONLINEAR_AFFINE_BENCHMARK</code> conservé</td>
+</tr>
+<tr>
+<td>Qualification générale du post-traitement non linéaire et transfert C48</td>
+<td><code>NOT_DEMONSTRATED</code></td>
+</tr>
+<tr>
+<td>Précision entre trajectoires C48</td>
+<td><code>FAIL</code></td>
+</tr>
+<tr>
+<td>Quadrature non affine L04-A</td>
+<td><code>PARTIAL</code></td>
+</tr>
+</tbody>
+</table>
+<p>La clôture bornée proposée de L04 pour 0.3.0 porte sur la mécanique du témoin affine et la correction de la localisation vérifiée. Le dossier scientifique #215 garde son verdict historique <code>PARTIAL</code> sur la récupération telle qu’elle était publiée.</p>
+</main></body>
+</html>

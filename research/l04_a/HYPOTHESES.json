@@ -1,0 +1,34 @@
+{
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "Objectivité de la loi",
+      "status": "PASS",
+      "observation": "Deux matériaux et huit transformations imposées."
+    },
+    {
+      "id": "H2",
+      "name": "Dérivées de l’énergie",
+      "status": "PASS",
+      "observation": "Les deux pas de décision satisfont la limite pour les trois directions."
+    },
+    {
+      "id": "H3",
+      "name": "Intégration exacte de tout le témoin",
+      "status": "FAIL",
+      "observation": "Le champ quadratique sépare cohérence de la règle et intégration du polynôme de degré quatre."
+    },
+    {
+      "id": "H4",
+      "name": "Accord global et local simultané",
+      "status": "FAIL",
+      "observation": "Les 91 contrôles globaux passent. Le désaccord local entre trajectoires persiste."
+    },
+    {
+      "id": "H5",
+      "name": "Transfert direct de C48",
+      "status": "NOT_DEMONSTRATED",
+      "observation": "La version cible ne comporte pas la route historique complète."
+    }
+  ]
+}

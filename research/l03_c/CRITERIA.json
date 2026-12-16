@@ -1,0 +1,19 @@
+{
+  "time_absolute_s": 1e-14,
+  "oracle_agreement_scaled": 1e-12,
+  "native_vs_discrete_scaled": 1e-9,
+  "energy_scale_relative": 1e-9,
+  "residual_force_scale": 1e-9,
+  "numeric_frequency_relative_to_discrete": 1e-9,
+  "order_min": 1.85,
+  "order_max": 2.15,
+  "observed_order_required": ["rms_u", "rms_v", "rms_a", "rms_phase", "relative_frequency_error"],
+  "native_step_relative_guard": 1e-7,
+  "native_terminal_audit_pass": 1e-8,
+  "stress_or_reactions_as_criteria": false,
+  "native_invocation_budget": 4,
+  "selected_new_invocations": 3,
+  "scientific_seconds_budget": 600,
+  "job_commit_bytes": 2147483648,
+  "blas_threads": 1
+}

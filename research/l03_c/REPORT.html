@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L03-C · Convergence temporelle Newmark</title>
+<style>
+:root{color:#172e44;background:#eff4f9;font-family:system-ui,sans-serif;line-height:1.55}
+body{max-width:68rem;margin:auto;background:white;padding:2rem clamp(1rem,5vw,4rem) 4rem}
+h1,h2{line-height:1.25}h1{color:#163d67}h2{margin-top:2.5rem}
+img{display:block;width:min(100%,58rem);margin:1.5rem auto;height:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:1.25rem 0}
+th,td{border-bottom:1px solid #d5e0ec;padding:.45rem .55rem;text-align:left}
+th{background:#e8f1fc}tr:nth-child(even){background:#f8fafc}
+code{overflow-wrap:anywhere}a{color:#184e99}hr{border:0;border-top:1px solid #c8d6e5;margin:2.5rem 0}
+@media print{body{padding:0}table,img{break-inside:avoid}}
+</style></head><body>
+<h1>L03-C · Convergence temporelle de Newmark</h1>
+<p><strong>PASS_BOUNDED_TEMPORAL_CONVERGENCE</strong> sur le TET4 linéaire non amorti de L01, à un DDL libre. Les ordres observés sur les quatre pas vont de <strong>1,9672 à 1,9991</strong> pour les déplacements, vitesses, accélérations, phases et fréquences étudiés. Le plus grand écart à la solution discrète exacte de Newmark vaut <strong>8,48 × 10⁻¹³</strong> après mise à l’échelle. Le plus grand écart RMS de déplacement à la solution continue semi-discrète vaut <strong>7,72 × 10⁻²</strong>. Les deux erreurs ont ainsi été mesurées séparément.</p>
+<h2>Témoin et provenance</h2>
+<p>La baseline scientifique est <code>77a92c88f8a85e94fdbf8f13ea2013d9db99a36a</code>. Le modèle exact de L01 a pour blob Git <code>3eb16e1232d8849175172ef87f067bd5f0ebe45c</code>. Seul UX au nœud 1 est libre. Les matrices réduites valent m=130 kg et k≈4,71153846 × 10¹⁰ N/m. La masse est consistante. Le déplacement initial est 10⁻⁴ m, la vitesse initiale est nulle et l’accélération initiale est fournie par l’équilibre non amorti. Aucune charge n’est appliquée. Les quatre cas emploient Newmark à accélération moyenne, β=1/4 et γ=1/2, confirmés par la restitution native. Leur durée physique commune est 800 µs.</p>
+<p>Le pas historique de 20 µs provient du run L01 sur <code>5300c848</code>. Le résultat, le reçu, le manifeste lié, le blob et les imports installés ont été vérifiés. Les 657 fichiers utiles des wheels Windows/Python 3.13 des deux baselines ont des octets identiques. Les trois raffinements ont chacun fait l’objet d’un seul appel public, sous Job Object et avec la wheel de <code>77a92c88</code> installée hors checkout. Son SHA-256 est <code>6cfc60c9a27a4ee3914bc86cff5c7c1813b30dc91aef50b438ece08da7fb0eb5</code>. Les exécutables natives ont conservé leurs gardes et leurs options de résolution. La trace enregistre les conversions natives 1 × 1 et 12 × 12 provenant du contrôle de rang, du contrôle de positivité et des audits de matrices. Les comparaisons n’ont ajouté aucune résolution globale.</p>
+<p><a href="https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49638318702">Run L01 du cas transféré</a> · <a href="https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49645279782">Run de la wheel de référence</a> · Protocole prospectif · Provenance</p>
+<h2>Discrétisation et phase</h2>
+<p>La fréquence continue du système semi-discret vaut 3 029,910679374876 Hz. Pour un pas h, la fréquence discrète exacte vaut 2 atan(ωh/2)/(2πh). Les fréquences natives sont calculées par la pente de la phase déroulée aux 40 instants positifs de la grille commune. La phase est celle du vecteur d’état u/U₀−i v/(ωU₀). La vitesse et l’accélération restent signées. L’amplitude d’état correspond à la norme de ce vecteur, rapportée à sa valeur initiale. Les comparaisons utilisent l’indice de pas exact et les temps rapportés par le produit. Aucune interpolation n’entre dans les mesures.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Pas (µs)</th>
+<th style="text-align: right;">Étapes</th>
+<th style="text-align: right;">Fréquence native (Hz)</th>
+<th style="text-align: right;">Déphasage terminal (rad)</th>
+<th style="text-align: right;">RMS déplacement</th>
+<th style="text-align: right;">RMS vitesse</th>
+<th style="text-align: right;">Écart max au schéma exact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2 994,082660657</td>
+<td style="text-align: right;">−0,1800913</td>
+<td style="text-align: right;">7,7200 × 10⁻²</td>
+<td style="text-align: right;">7,2396 × 10⁻²</td>
+<td style="text-align: right;">1,49 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">3 020,809120375</td>
+<td style="text-align: right;">−0,0457494</td>
+<td style="text-align: right;">1,9523 × 10⁻²</td>
+<td style="text-align: right;">1,8515 × 10⁻²</td>
+<td style="text-align: right;">2,47 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">3 027,626036717</td>
+<td style="text-align: right;">−0,0114839</td>
+<td style="text-align: right;">4,8940 × 10⁻³</td>
+<td style="text-align: right;">4,6552 × 10⁻³</td>
+<td style="text-align: right;">3,26 × 10⁻¹³</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,5</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">3 029,338936899</td>
+<td style="text-align: right;">−0,0028739</td>
+<td style="text-align: right;">1,2243 × 10⁻³</td>
+<td style="text-align: right;">1,1655 × 10⁻³</td>
+<td style="text-align: right;">8,48 × 10⁻¹³</td>
+</tr>
+</tbody>
+</table>
+<p>Les RMS portent sur les erreurs à la solution continue, ramenées aux échelles initiales de chaque observable. Le dernier écart est le maximum sur u, v et a aux propres instants de chaque grille par comparaison à la solution discrète exacte, avec les mêmes échelles. La deuxième implémentation calcule ses trajectoires discrètes par récurrence scalaire de Cayley et utilise la référence continue trigonométrique en binaire64. Ses trajectoires diffèrent de l’oracle décimal de <strong>7,33 × 10⁻¹⁵</strong> au maximum après normalisation.</p>
+<table>
+<thead>
+<tr>
+<th>Observable</th>
+<th style="text-align: right;">20 → 10 µs</th>
+<th style="text-align: right;">10 → 5 µs</th>
+<th style="text-align: right;">5 → 2,5 µs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Déplacement RMS</td>
+<td style="text-align: right;">1,9834</td>
+<td style="text-align: right;">1,9961</td>
+<td style="text-align: right;">1,9991</td>
+</tr>
+<tr>
+<td>Vitesse RMS</td>
+<td style="text-align: right;">1,9672</td>
+<td style="text-align: right;">1,9918</td>
+<td style="text-align: right;">1,9979</td>
+</tr>
+<tr>
+<td>Accélération RMS</td>
+<td style="text-align: right;">1,9834</td>
+<td style="text-align: right;">1,9961</td>
+<td style="text-align: right;">1,9991</td>
+</tr>
+<tr>
+<td>Phase RMS</td>
+<td style="text-align: right;">1,9769</td>
+<td style="text-align: right;">1,9941</td>
+<td style="text-align: right;">1,9985</td>
+</tr>
+<tr>
+<td>Fréquence relative</td>
+<td style="text-align: right;">1,9769</td>
+<td style="text-align: right;">1,9941</td>
+<td style="text-align: right;">1,9985</td>
+</tr>
+</tbody>
+</table>
+<p>!Ordres de convergence sur la grille commune</p>
+<p>!Déplacements, vitesses et accélérations signés aux temps communs</p>
+<p>Dérivation · Historiques complets · Instants communs · Ordres numériques</p>
+<h2>Énergie, équilibre et WARNING</h2>
+<p>L’énergie initiale vaut 235,576923 J. Les contributions cinétique et potentielle s’échangent pendant l’oscillation. La plus forte dérive relative de la somme des deux est <strong>1,74 × 10⁻¹³</strong>, au pas de 2,5 µs. L’amplitude d’état reste égale à 1 à <strong>8,69 × 10⁻¹⁴</strong> près. La conservation énergétique est donc compatible avec un déphasage temporel mesurable.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Pas (µs)</th>
+<th style="text-align: right;">Dérive relative maximale d’énergie</th>
+<th style="text-align: right;">Résidu indépendant max / kU₀</th>
+<th style="text-align: right;">Résidu terminal natif (N)</th>
+<th>Seuil à 10⁻⁸ N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6,27 × 10⁻¹⁵</td>
+<td style="text-align: right;">5,77 × 10⁻¹⁵</td>
+<td style="text-align: right;">5,59 × 10⁻⁹</td>
+<td>Respecté</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2,50 × 10⁻¹⁴</td>
+<td style="text-align: right;">1,87 × 10⁻¹⁴</td>
+<td style="text-align: right;">5,96 × 10⁻⁸</td>
+<td>Dépassé</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4,71 × 10⁻¹⁴</td>
+<td style="text-align: right;">1,14 × 10⁻¹³</td>
+<td style="text-align: right;">1,55 × 10⁻⁷</td>
+<td>Dépassé</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,5</td>
+<td style="text-align: right;">1,74 × 10⁻¹³</td>
+<td style="text-align: right;">4,53 × 10⁻¹³</td>
+<td style="text-align: right;">6,57 × 10⁻⁷</td>
+<td>Dépassé</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque résolution publique est PASS et chaque verdict de vérification est WARNING. Les trois raffinements dépassent le seuil absolu terminal. Le contrôle par pas divise le résidu libre par la plus grande contribution dynamique. Le contrôle terminal emploie la force appliquée avec un plancher de 1 N. Pour ce système non chargé, son rapport a donc la même valeur numérique que le résidu exprimé en newtons. Le calcul indépendant utilise les états représentés et les coefficients analytiques, rapporte le résidu à kU₀ et fournit aussi le rapport à la somme des normes. La hausse du résidu terminal absolu au raffinement et la diminution de l’erreur de phase sont deux mesures distinctes.</p>
+<p>Les WARNING Newmark L01 et L03-A restent conservés. En particulier, les deux états terminaux de reprise L01 archivés dépassent 10⁻⁸ N avec un résidu de 1,3038516 × 10⁻⁸ N. Le WARNING terminal J23 de L03-A reste attaché à son propre calcul et son propre maillage.</p>
+<p>!Échange des énergies et écarts de bilan</p>
+<p>Énergies et dérives · Résidus natifs et indépendants · Statuts et résultats JSON · <a href="https://github.com/emptiesvoid-cloud/QF_solver/blob/5300c848c3908b248cdc355327105fc070441b3e/research/l03_a/REPORT.md">Réserves L03-A</a></p>
+<h2>Décision de clôture</h2>
+<p>Proposer la <strong>clôture bornée de L03 pour la release 0.3.0</strong>. Cette décision porte sur le témoin Newmark linéaire libre, les quatre pas étudiés et l’horizon de 0,8 ms. La convergence spatiale générale, les résonances mal conditionnées, la dynamique HEX8-L1 et la validation expérimentale demeurent hors de cette conclusion. Le rejeu des données, des bilans et des ordres n’appelle aucun solveur.</p>
+<p>Archives, reçus et manifestes</p>
+<hr>
+
+<h1>Oscillateur libre TET4 et propagateur Newmark</h1>
+<p>Le déplacement affine induit par la translation UX du nœud 1 porte une unique déformation normale εₓₓ. Pour le tétraèdre unité, le gradient de la fonction de forme du nœud 1 vaut (1,0,0) et le volume vaut 1/6 m³. Les deux constantes de Lamé donnent k=(λ+2μ)/6=612500000000/13 N/m. La masse consistante scalaire diagonale vaut ρV/10=130 kg. Ces opérandes sont ceux du problème discret avec tous les autres DDL bloqués. En particulier, la masse diagonnale de la structure réduite vaut 130 kg alors que la masse physique totale vaut 1 300 kg.</p>
+<p>Avec ω²=k/m et f₀=ω/(2π), u(t)=U₀ cos(ωt), v(t)=−U₀ω sin(ωt), a(t)=−ω²u(t). À l’état initial, a₀ est déterminée par l’équilibre, à charge nulle. L’énergie mécanique vaut E₀=kU₀²/2. Les contributions sont Ec=mv²/2 et Ep=ku²/2.</p>
+<p>Pour β=1/4 et γ=1/2, les deux relations cinématiques de Newmark se combinent avec aₙ=−ω²uₙ en la règle trapézoïdale sur (u,v). Posons r=ωh/2. Dans les coordonnées (u,v/ω), le propagateur exact de la grille est</p>
+<pre><code class="language-text">             1      [ 1-r²    2r   ]
+A(h) =  ------------[              ] .
+         1 + r²     [ -2r    1-r² ]
+</code></pre>
+<p>La matrice est orthogonale. L’angle de rotation par pas est θ=2 atan(r). La solution exacte de Newmark est obtenue en remplaçant ωt par nθ dans le triplet continu et en gardant la valeur physique de ω pour l’échelle de v et l’équilibre a=−ω²u. La fréquence numérique vaut θ/(2πh). Comme θ=ωh−ω³h³/12+O(h⁵), le déphasage à temps commun et le défaut de fréquence sont d’ordre deux. Le schéma conserve exactement E₀ en arithmétique réelle, malgré ce déphasage. La différence native vers cette trajectoire discrète mesure l’erreur algébrique et d’arrondi à grille fixée. La différence vers la trajectoire continue contient l’erreur de discrétisation temporelle.</p>
+<p>La référence continue est celle de l’oscillateur semi-discret défini par les matrices TET4. Elle est établie indépendamment des pas Newmark et de toute validation spatiale.</p>
+<hr>
+
+<h1>L03-C · Protocole prospectif</h1>
+<h2>Témoin et échantillonnage</h2>
+<p>Le modèle TET4 est le blob L01 exact <code>3eb16e1232d8849175172ef87f067bd5f0ebe45c</code>. Onze DDL sont fixés et UX au nœud 1 reste libre (indice global 3). L’état initial est u₀ = 10⁻⁴ m, v₀ = 0 et a₀ = −(k/m)u₀. Les charges et les deux coefficients Rayleigh sont nuls. La route choisie est <code>transient_dynamic/newmark</code> avec β=1/4 et γ=1/2. Les données d’entrée des quatre cas dérivent du même JSON en changeant uniquement le pas et le nombre de pas. La sonde native reste <code>vertex_ux</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Cas</th>
+<th style="text-align: right;">Pas (µs)</th>
+<th style="text-align: right;">Pas cumulés</th>
+<th style="text-align: right;">Durée (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Δt</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0,8</td>
+</tr>
+<tr>
+<td>Δt/2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0,8</td>
+</tr>
+<tr>
+<td>Δt/4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">0,8</td>
+</tr>
+<tr>
+<td>Δt/8</td>
+<td style="text-align: right;">2,5</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">0,8</td>
+</tr>
+</tbody>
+</table>
+<p>Le premier historique peut être transféré depuis le run L01 49638318702 après contrôle du modèle, du reçu, du manifeste, de la wheel et du contenu produit. Les roues de la campagne archivée et de la baseline locale doivent contenir les mêmes membres vérifiés. Sur prévol favorable, les trois raffinements sont les seuls nouveaux appels. Chaque cas est réservé une fois. Toute interruption est conservée. Le budget des jobs d’étude est 600 s et 2 Gio de commit avec un fil BLAS.</p>
+<p>La comparaison de convergence utilise les 40 instants positifs de la grille Δt. Le pas d’indice j du cas grossier correspond exactement au pas j×facteur sur le cas raffiné. Les écarts de temps enregistrés sont contrôlés à 10⁻¹⁴ s. Les données individuelles de chaque grille sont comparées aussi à leur propre solution discrète, à tous leurs pas. Aucun état de référence n’est construit par interpolation.</p>
+<h2>Observables et critères</h2>
+<ul>
+<li>Les échelles stables de u, v, a sont U₀, ωU₀ et ω²U₀. La fidélité de la résolution au schéma discret se mesure par le maximum global des erreurs absolues ainsi réduites, sur chaque grille, avec limite 10⁻⁹. Les erreurs vers la solution continue sont aussi publiées en RMS séparément sur les instants communs.</li>
+<li>L’amplitude d’état normalisée est √[(u/U₀)² + (v/(ωU₀))²]. La phase est l’argument déroulé de u/U₀ − i v/(ωU₀), ancré à 0 à l’état initial. La fréquence est la pente ajustée à l’origine en moindres carrés entre phase et temps, en Hz après division par 2π, sur les mêmes instants communs. Son erreur relative vers la fréquence discrète exacte doit rester ≤10⁻⁹.</li>
+<li>L’ordre pair à pair est log₂(e_h/e_{h/2}). Il est contrôlé sur les trois paires, pour les RMS continus de u, v, a et de phase et pour l’erreur relative de fréquence vers la fréquence continue. Intervalle prospectif [1,85, 2,15]. Les normes maximales et les ordres d’oracle sont descriptifs.</li>
+<li>Les énergies cinétique et potentielle sont recalculées sur l’état natif et rapprochées des champs retournés. La différence est rapportée à E₀=kU₀²/2. L’erreur des composantes et la dérive maximale de l’énergie totale sont limitées à 10⁻⁹ sur cette échelle.</li>
+<li>Le résidu de dynamique libre est Ma+Ku, évalué indépendamment avec les nombres représentés en précision étendue. Il est rapporté à kU₀ et la limite est 10⁻⁹. Le rapport |r|/(|Ma|+|Ku|) est fourni séparément. La garde native par pas à 10⁻⁷ divise le résidu par le maximum des termes dynamiques, avec le traitement natif des cas nuls. Le résidu terminal d’audit utilise une autre convention et le seuil 10⁻⁸. Les WARNING observés ou historiques sont conservés sans les substituer aux critères de convergence.</li>
+<li>Les quatre statuts API, verdicts de vérification, options Newmark, matrices et indices réduits sont contrôlés. L’accord des deux oracles doit être ≤10⁻¹² sur les échelles physiques. L’oracle principal est calculé en décimal étendu et le second par récurrence scalaire de Cayley, dans un autre processus.</li>
+</ul>
+<p>Déplacements, vitesses, accélérations et énergies sont extraits des sorties natives publiques. Les coefficients de masse et rigidité sont comparés à l’oracle analytique et au résultat L01. La résolution et les factorisations appartiennent à l’API native. Le bâti de relecture enregistre directement les opérandes réduits CSR du produit et les dimensions des conversions historiques.</p>
+</body></html>

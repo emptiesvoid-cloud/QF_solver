@@ -1,0 +1,447 @@
+{
+  "verdict": "PASS_BOUNDED_TEMPORAL_CONVERGENCE",
+  "baseline": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+  "archived_calls": 1,
+  "new_calls": 3,
+  "independent_oracle_max_scaled_error": 7.327631762137217e-15,
+  "cases": [
+    {
+      "case": "d1",
+      "time_step_s": 2e-05,
+      "steps": 40,
+      "source": "ARCHIVED_L01",
+      "status": "PASS",
+      "run_verdict": "WARNING",
+      "qualification": {
+        "status": "WARNING",
+        "run_verdict": "WARNING",
+        "blocking_errors": [],
+        "warnings": [
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "trust_score": 0.9,
+        "trust_score_non_certifying": true,
+        "evidence_level": "engineering_review",
+        "verification_profile": "engineering",
+        "maturity": {
+          "overall": "stable_after_reinforced_tests",
+          "analysis": "stable_after_reinforced_tests",
+          "method": "stable",
+          "elements": {
+            "TET4": "stable"
+          },
+          "discrete_entities": {}
+        },
+        "qualification_domain": {
+          "name": "tet4-linear-static-v1",
+          "status": "NOT_APPLICABLE",
+          "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+          "limits": {
+            "material_type": "isotropic_3d",
+            "young_modulus": {
+              "minimum_exclusive": 0.0,
+              "unit": "Pa"
+            },
+            "poisson_ratio": {
+              "minimum": 0.0,
+              "maximum": 0.45
+            },
+            "tet_min_quality": 0.05,
+            "tet_min_radius_ratio": 0.05,
+            "tet_max_aspect_ratio": 20.0,
+            "reduced_stiffness_condition_estimate_max": 1000000000000.0
+          }
+        }
+      },
+      "common_samples": 40,
+      "coarse_source_sha": "5300c848c3908b248cdc355327105fc070441b3e",
+      "frequency_native_Hz": 2994.0826606568367,
+      "frequency_continuous_Hz": 3029.910679374876,
+      "frequency_discrete_Hz": 2994.0826606568394,
+      "frequency_relative_to_discrete": 9.112921767898726e-16,
+      "phase_terminal_continuous_error_rad": -0.1800912646356334,
+      "max_discrete_scaled": 1.4881115188175925e-14,
+      "max_discrete_phase_error_rad": 1.5987211554602254e-14,
+      "max_amplitude_defect": 3.1086244689504383e-15,
+      "max_energy_drift": 6.273657330596934e-15,
+      "max_energy_components_error": 1.2064725635763334e-16,
+      "max_independent_residual_force_scale": 5.7730125277716366e-15,
+      "max_native_step_guard_relative": 1.806073215071773e-14,
+      "terminal_audit_residual_N": 5.587935447692871e-09,
+      "terminal_audit_comparison": "AT_OR_BELOW_1E-8",
+      "native_linear_max_relative_residual": 1.8105234538794594e-16,
+      "native_effective_factorization_count": 1,
+      "native_effective_factorization_solve_count": 40,
+      "rms_u": 0.07720026249917092,
+      "rms_v": 0.07239635678310835,
+      "rms_a": 0.07720026249917107,
+      "rms_phase": 0.1059232918245774,
+      "relative_frequency_error": 0.01182477719951512
+    },
+    {
+      "case": "d2",
+      "time_step_s": 1e-05,
+      "steps": 80,
+      "source": "NEW_NATIVE",
+      "status": "PASS",
+      "run_verdict": "WARNING",
+      "qualification": {
+        "status": "WARNING",
+        "run_verdict": "WARNING",
+        "blocking_errors": [],
+        "warnings": [
+          "1 audit warning(s) present.",
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "trust_score": 0.8200000000000001,
+        "trust_score_non_certifying": true,
+        "evidence_level": "engineering_review",
+        "verification_profile": "engineering",
+        "maturity": {
+          "overall": "stable_after_reinforced_tests",
+          "analysis": "stable_after_reinforced_tests",
+          "method": "stable",
+          "elements": {
+            "TET4": "stable"
+          },
+          "discrete_entities": {}
+        },
+        "qualification_domain": {
+          "name": "tet4-linear-static-v1",
+          "status": "NOT_APPLICABLE",
+          "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+          "limits": {
+            "material_type": "isotropic_3d",
+            "young_modulus": {
+              "minimum_exclusive": 0.0,
+              "unit": "Pa"
+            },
+            "poisson_ratio": {
+              "minimum": 0.0,
+              "maximum": 0.45
+            },
+            "tet_min_quality": 0.05,
+            "tet_min_radius_ratio": 0.05,
+            "tet_max_aspect_ratio": 20.0,
+            "reduced_stiffness_condition_estimate_max": 1000000000000.0
+          }
+        }
+      },
+      "common_samples": 40,
+      "coarse_source_sha": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+      "frequency_native_Hz": 3020.8091203748877,
+      "frequency_continuous_Hz": 3029.910679374876,
+      "frequency_discrete_Hz": 3020.8091203748854,
+      "frequency_relative_to_discrete": 7.526913034975701e-16,
+      "phase_terminal_continuous_error_rad": -0.04574942542492444,
+      "max_discrete_scaled": 2.4693115253229526e-14,
+      "max_discrete_phase_error_rad": 1.2434497875801753e-14,
+      "max_amplitude_defect": 1.2545520178264269e-14,
+      "max_energy_drift": 2.4973982066030102e-14,
+      "max_energy_components_error": 2.412945127152667e-16,
+      "max_independent_residual_force_scale": 1.8663240612812382e-14,
+      "max_native_step_guard_relative": 1.191350083628113e-13,
+      "terminal_audit_residual_N": 5.960464477539063e-08,
+      "terminal_audit_comparison": "ABOVE_1E-8",
+      "native_linear_max_relative_residual": 1.8500039667091688e-16,
+      "native_effective_factorization_count": 1,
+      "native_effective_factorization_solve_count": 80,
+      "rms_u": 0.019523493628375608,
+      "rms_v": 0.018515025553627714,
+      "rms_a": 0.019523493628375087,
+      "rms_phase": 0.02690818874472146,
+      "relative_frequency_error": 0.0030039034028112566
+    },
+    {
+      "case": "d4",
+      "time_step_s": 5e-06,
+      "steps": 160,
+      "source": "NEW_NATIVE",
+      "status": "PASS",
+      "run_verdict": "WARNING",
+      "qualification": {
+        "status": "WARNING",
+        "run_verdict": "WARNING",
+        "blocking_errors": [],
+        "warnings": [
+          "1 audit warning(s) present.",
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "trust_score": 0.8200000000000001,
+        "trust_score_non_certifying": true,
+        "evidence_level": "engineering_review",
+        "verification_profile": "engineering",
+        "maturity": {
+          "overall": "stable_after_reinforced_tests",
+          "analysis": "stable_after_reinforced_tests",
+          "method": "stable",
+          "elements": {
+            "TET4": "stable"
+          },
+          "discrete_entities": {}
+        },
+        "qualification_domain": {
+          "name": "tet4-linear-static-v1",
+          "status": "NOT_APPLICABLE",
+          "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+          "limits": {
+            "material_type": "isotropic_3d",
+            "young_modulus": {
+              "minimum_exclusive": 0.0,
+              "unit": "Pa"
+            },
+            "poisson_ratio": {
+              "minimum": 0.0,
+              "maximum": 0.45
+            },
+            "tet_min_quality": 0.05,
+            "tet_min_radius_ratio": 0.05,
+            "tet_max_aspect_ratio": 20.0,
+            "reduced_stiffness_condition_estimate_max": 1000000000000.0
+          }
+        }
+      },
+      "common_samples": 40,
+      "coarse_source_sha": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+      "frequency_native_Hz": 3027.6260367171535,
+      "frequency_continuous_Hz": 3029.910679374876,
+      "frequency_discrete_Hz": 3027.626036717216,
+      "frequency_relative_to_discrete": 2.0577305887815802e-14,
+      "phase_terminal_continuous_error_rad": -0.011483866543334997,
+      "max_discrete_scaled": 3.2633055970833006e-13,
+      "max_discrete_phase_error_rad": 3.2152058793144533e-13,
+      "max_amplitude_defect": 2.353672812205332e-14,
+      "max_energy_drift": 4.7052429979477004e-14,
+      "max_energy_components_error": 2.412945127152667e-16,
+      "max_independent_residual_force_scale": 1.135707670070683e-13,
+      "max_native_step_guard_relative": 1.4821244810418711e-13,
+      "terminal_audit_residual_N": 1.5459954738616943e-07,
+      "terminal_audit_comparison": "ABOVE_1E-8",
+      "native_linear_max_relative_residual": 1.7428365335220728e-16,
+      "native_effective_factorization_count": 1,
+      "native_effective_factorization_solve_count": 160,
+      "rms_u": 0.004893958046084815,
+      "rms_v": 0.004655193220366125,
+      "rms_a": 0.00489395804608813,
+      "rms_phase": 0.006754402827948287,
+      "relative_frequency_error": 0.0007540297056525459
+    },
+    {
+      "case": "d8",
+      "time_step_s": 2.5e-06,
+      "steps": 320,
+      "source": "NEW_NATIVE",
+      "status": "PASS",
+      "run_verdict": "WARNING",
+      "qualification": {
+        "status": "WARNING",
+        "run_verdict": "WARNING",
+        "blocking_errors": [],
+        "warnings": [
+          "1 audit warning(s) present.",
+          "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+        ],
+        "trust_score": 0.8200000000000001,
+        "trust_score_non_certifying": true,
+        "evidence_level": "engineering_review",
+        "verification_profile": "engineering",
+        "maturity": {
+          "overall": "stable_after_reinforced_tests",
+          "analysis": "stable_after_reinforced_tests",
+          "method": "stable",
+          "elements": {
+            "TET4": "stable"
+          },
+          "discrete_entities": {}
+        },
+        "qualification_domain": {
+          "name": "tet4-linear-static-v1",
+          "status": "NOT_APPLICABLE",
+          "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+          "limits": {
+            "material_type": "isotropic_3d",
+            "young_modulus": {
+              "minimum_exclusive": 0.0,
+              "unit": "Pa"
+            },
+            "poisson_ratio": {
+              "minimum": 0.0,
+              "maximum": 0.45
+            },
+            "tet_min_quality": 0.05,
+            "tet_min_radius_ratio": 0.05,
+            "tet_max_aspect_ratio": 20.0,
+            "reduced_stiffness_condition_estimate_max": 1000000000000.0
+          }
+        }
+      },
+      "common_samples": 40,
+      "coarse_source_sha": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+      "frequency_native_Hz": 3029.338936899123,
+      "frequency_continuous_Hz": 3029.910679374876,
+      "frequency_discrete_Hz": 3029.3389368989697,
+      "frequency_relative_to_discrete": 5.05885476801797e-14,
+      "phase_terminal_continuous_error_rad": -0.0028738911385648436,
+      "max_discrete_scaled": 8.476965785102576e-13,
+      "max_discrete_phase_error_rad": 7.194245199571014e-13,
+      "max_amplitude_defect": 8.681944052568724e-14,
+      "max_energy_drift": 1.7385269641134964e-13,
+      "max_energy_components_error": 1.2064725635763334e-16,
+      "max_independent_residual_force_scale": 4.5275239660023067e-13,
+      "max_native_step_guard_relative": 1.5470849146632254e-11,
+      "terminal_audit_residual_N": 6.565824151039124e-07,
+      "terminal_audit_comparison": "ABOVE_1E-8",
+      "native_linear_max_relative_residual": 1.8620337545827753e-16,
+      "native_effective_factorization_count": 1,
+      "native_effective_factorization_solve_count": 320,
+      "rms_u": 0.0012242932315842687,
+      "rms_v": 0.001165456677144997,
+      "rms_a": 0.0012242932315875618,
+      "rms_phase": 0.0016903207956974337,
+      "relative_frequency_error": 0.0001886994490118391
+    }
+  ],
+  "orders": [
+    {
+      "coarse": "d1",
+      "refined": "d2",
+      "metric": "rms_u",
+      "coarse_error": 0.07720026249917092,
+      "fine_error": 0.019523493628375608,
+      "observed_order": 1.98339451417617
+    },
+    {
+      "coarse": "d1",
+      "refined": "d2",
+      "metric": "rms_v",
+      "coarse_error": 0.07239635678310835,
+      "fine_error": 0.018515025553627714,
+      "observed_order": 1.9672205574376829
+    },
+    {
+      "coarse": "d1",
+      "refined": "d2",
+      "metric": "rms_a",
+      "coarse_error": 0.07720026249917107,
+      "fine_error": 0.019523493628375087,
+      "observed_order": 1.9833945141762115
+    },
+    {
+      "coarse": "d1",
+      "refined": "d2",
+      "metric": "rms_phase",
+      "coarse_error": 0.1059232918245774,
+      "fine_error": 0.02690818874472146,
+      "observed_order": 1.9769026751547716
+    },
+    {
+      "coarse": "d1",
+      "refined": "d2",
+      "metric": "relative_frequency_error",
+      "coarse_error": 0.01182477719951512,
+      "fine_error": 0.0030039034028112566,
+      "observed_order": 1.9769026751548346
+    },
+    {
+      "coarse": "d2",
+      "refined": "d4",
+      "metric": "rms_u",
+      "coarse_error": 0.019523493628375608,
+      "fine_error": 0.004893958046084815,
+      "observed_order": 1.9961375998860882
+    },
+    {
+      "coarse": "d2",
+      "refined": "d4",
+      "metric": "rms_v",
+      "coarse_error": 0.018515025553627714,
+      "fine_error": 0.004655193220366125,
+      "observed_order": 1.9917835854217323
+    },
+    {
+      "coarse": "d2",
+      "refined": "d4",
+      "metric": "rms_a",
+      "coarse_error": 0.019523493628375087,
+      "fine_error": 0.00489395804608813,
+      "observed_order": 1.9961375998850723
+    },
+    {
+      "coarse": "d2",
+      "refined": "d4",
+      "metric": "rms_phase",
+      "coarse_error": 0.02690818874472146,
+      "fine_error": 0.006754402827948287,
+      "observed_order": 1.9941451545875342
+    },
+    {
+      "coarse": "d2",
+      "refined": "d4",
+      "metric": "relative_frequency_error",
+      "coarse_error": 0.0030039034028112566,
+      "fine_error": 0.0007540297056525459,
+      "observed_order": 1.9941451545879865
+    },
+    {
+      "coarse": "d4",
+      "refined": "d8",
+      "metric": "rms_u",
+      "coarse_error": 0.004893958046084815,
+      "fine_error": 0.0012242932315842687,
+      "observed_order": 1.9990525932138525
+    },
+    {
+      "coarse": "d4",
+      "refined": "d8",
+      "metric": "rms_v",
+      "coarse_error": 0.004655193220366125,
+      "fine_error": 0.001165456677144997,
+      "observed_order": 1.997945673135836
+    },
+    {
+      "coarse": "d4",
+      "refined": "d8",
+      "metric": "rms_a",
+      "coarse_error": 0.00489395804608813,
+      "fine_error": 0.0012242932315875618,
+      "observed_order": 1.999052593210949
+    },
+    {
+      "coarse": "d4",
+      "refined": "d8",
+      "metric": "rms_phase",
+      "coarse_error": 0.006754402827948287,
+      "fine_error": 0.0016903207956974337,
+      "observed_order": 1.9985311504486152
+    },
+    {
+      "coarse": "d4",
+      "refined": "d8",
+      "metric": "relative_frequency_error",
+      "coarse_error": 0.0007540297056525459,
+      "fine_error": 0.0001886994490118391,
+      "observed_order": 1.9985311504489134
+    }
+  ],
+  "authenticated_restart_warning_context": {
+    "continuous": {
+      "sha256": "d74fdb282e3e40375bf966c57b99a7b7034fcb591160c1f38e7b642af85c37ea",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "1 audit warning(s) present.",
+        "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+      ],
+      "terminal_free_residual_N": 1.30385160446167e-08
+    },
+    "resumed": {
+      "sha256": "b62b6eac89410369160a9337f7a32f0d5d2801ee7aee1f10f53d8248f9b85cc7",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "1 audit warning(s) present.",
+        "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+      ],
+      "terminal_free_residual_N": 1.30385160446167e-08
+    }
+  },
+  "scope": "One unforced TET4 with one free DOF, four steps, common 0.8 ms horizon; Newmark average acceleration."
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L03-B2 · Réponse harmonique du témoin TET4</title>
+<style>
+:root{color:#172e44;background:#eff4f9;font-family:system-ui,sans-serif;line-height:1.55}
+body{max-width:67rem;margin:auto;background:white;padding:2rem clamp(1rem,5vw,4rem) 4rem}
+h1,h2{line-height:1.25}h1{color:#163d67}h2{margin-top:2.5rem}
+img{display:block;width:min(100%,52rem);margin:1.5rem auto;height:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:1.25rem 0}
+th,td{border-bottom:1px solid #d5e0ec;padding:.45rem .55rem;text-align:left}
+th{background:#e8f1fc}tr:nth-child(even){background:#f8fafc}
+code{overflow-wrap:anywhere}a{color:#184e99}hr{border:0;border-top:1px solid #c8d6e5;margin:2.5rem 0}
+@media print{body{padding:0}table,img{break-inside:avoid}}
+</style></head><body>
+<h1>L03-B2 · Réponse harmonique du témoin discret TET4</h1>
+<p><strong>BLOCKED sur la restitution publique de la route harmonique réduite dans la wheel installée.</strong> L’unique appel <code>modal_superposition</code> a parcouru les quatre fréquences sans amortissement. La construction de l’identité du résultat a ensuite levé <code>FileNotFoundError</code>. Aucun objet de résultat public n’a été renvoyé. Les réponses et résidus présentés comme références sont issus des deux calculs hors solveur. Les quatre projections modales internes capturées concordent avec la contraction indépendante.</p>
+<h2>Produit, référence et appel</h2>
+<p>La tête de <code>0.3.0</code> au démarrage était <code>6aef7a4064f8898ac47af9afa8ebb260a65f9050</code>, arbre <code>376a2088d5b4e30f89c6f377eb1b523199fa2772</code>. La wheel directe du run 49623519586 a été installée hors checkout. Ses 657 membres utiles ont été authentifiés à partir de l’artefact de construction, du contenu installé et des sources de la baseline. Son SHA-256 est <code>a20ad14ee20b985e35874b1cda98fac16fa7d18531bccc7ee0a0ef7ba6d252d1</code>. Les preuves B1 au commit <code>602fc2e121ae290f62cc74f4eb636affd4cc13e2</code> concordent avec les manifestes des archives publique et Owner effectivement relues. La branche de B1 et le candidat #200 sont hors du produit testé.</p>
+<p>La façade publique a accepté le prévol du témoin avec <code>modal_superposition</code>, trois modes et les quatre valeurs de <code>frequencies_hz</code>. La voie directe a été auditée par lecture des sources et prévol, avec calcul de sa référence dans les axes physiques. La voie réduite fournit au contrat public les coordonnées modales en plus des déplacements, ce qui a motivé son choix pour l’unique invocation. La géométrie, le matériau, la masse consistante et les appuis sont ceux de B1. Les charges UX, UY, UZ du nœud 1 valent (1, 2, −3) N, avec α=β=0.</p>
+<p><a href="https://github.com/emptiesvoid-cloud/QF_solver/pull/211">PR B1</a> · <a href="https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49623519586">Construction de la wheel</a> · Audit des routes · Protocole · Prévol et provenance</p>
+<h2>Cause du blocage après le balayage</h2>
+<p>Dans <code>_execution_identity</code>, la source de <code>reduced_harmonic.py</code> calcule le chemin du module de compatibilité via <code>Path(__file__).resolve().parents[4] / "src" / "solveur" / "compatibility" / "preflight.py"</code>. Dans le venv Windows, cette expression désigne <code>venv/Lib/src/solveur/compatibility/preflight.py</code>. Le module vérifié de la wheel réside dans <code>venv/Lib/site-packages/solveur/compatibility/preflight.py</code>. La lecture erronée se produit après la boucle fréquentielle et avant la construction du résultat réduit. Les quatre résolutions linéaires complexes, l’extraction modale interne et les quatre projections de charges ont été observées. Les déplacements et coordonnées de la boucle, eux, n’ont pas été capturés par le protocole de profilage et la façade ne les a pas retournés. Les champs natifs correspondants sont vides dans les CSV et nuls dans les JSON au sens JSON <code>null</code>.</p>
+<p>Le Job Object a exécuté un appel public harmonique, aucune invocation modale autonome, aucune résolution transitoire et aucune relance. Le traceur a identifié exactement six appels <code>toarray</code>, chacun en 3 × 3. La garde de rang en a réalisé deux, le contrôle de positivité de M et K deux, et la préparation de <code>eigh</code> deux. Le banc a relevé les coefficients des matrices natives dans leur stockage CSR. Les coefficients ainsi lus sont identiques aux matrices B1, et les opérateurs natifs n’ont fait l’objet d’aucune densification par le banc.</p>
+<p><a href="https://github.com/emptiesvoid-cloud/QF_solver/blob/6aef7a4064f8898ac47af9afa8ebb260a65f9050/src/solveur/core/analyses/reduced_harmonic.py#L1085-L1105">Source de l’identité de résultat</a> · Trace native · Reçus</p>
+<h2>Réponse de référence hors solveur</h2>
+<p>La réponse affichée est réelle en l’absence d’amortissement et hors pôles. Les valeurs sont des déplacements signés en nanomètres. La source CSV conserve leur précision de calcul, les amplitudes et les phases absolues et relatives à la charge.</p>
+<table>
+<thead>
+<tr>
+<th>Cas</th>
+<th style="text-align: right;">Fréquence (Hz)</th>
+<th style="text-align: right;">UX (nm)</th>
+<th style="text-align: right;">UY (nm)</th>
+<th style="text-align: right;">UZ (nm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td style="text-align: right;">1 538,577613001549</td>
+<td style="text-align: right;">+0,028599</td>
+<td style="text-align: right;">+1,523810</td>
+<td style="text-align: right;">−2,285714</td>
+</tr>
+<tr>
+<td>H2</td>
+<td style="text-align: right;">1 700,533151212238</td>
+<td style="text-align: right;">+0,030985</td>
+<td style="text-align: right;">−1,449477</td>
+<td style="text-align: right;">+2,174216</td>
+</tr>
+<tr>
+<td>H3</td>
+<td style="text-align: right;">2 878,415145406133</td>
+<td style="text-align: right;">+0,217687</td>
+<td style="text-align: right;">−0,068823</td>
+<td style="text-align: right;">+0,103234</td>
+</tr>
+<tr>
+<td>H4</td>
+<td style="text-align: right;">3 181,406213343620</td>
+<td style="text-align: right;">−0,207068</td>
+<td style="text-align: right;">−0,051971</td>
+<td style="text-align: right;">+0,077956</td>
+</tr>
+</tbody>
+</table>
+<p>Les signes de UY et UZ s’inversent entre H1 et H2. Celui de UX s’inverse entre H3 et H4. Pour chaque axe, le déphasage de la réponse par rapport à sa propre charge passe de 0° à 180° quand sa pulsation propre est franchie. Les modes excités sont le mode X et le sous-espace YZ. Les courbes et les symboles aux quatre fréquences représentent exclusivement la référence.</p>
+<p>!Amplitudes analytiques des trois DDL et abscisses du balayage</p>
+<p>!Phases analytiques par rapport aux charges de chaque axe</p>
+<p>L’oracle direct à 80 chiffres décimaux et la reconstruction par la base archivée B1 concordent à <strong>1,90 × 10⁻¹⁵</strong> au maximum par composante. Le résidu libre normalisé de cette reconstruction par ‖f‖₂=√14 N vaut au plus <strong>7,60 × 10⁻¹⁶</strong>. Son erreur rétrograde vaut au plus <strong>1,36 × 10⁻¹⁶</strong>. Le calcul d’appui de référence utilise K_cf−ω²M_cf et conserve l’inertie de couplage. Les efforts et réactions du produit ont le statut <code>NOT_VERIFIED_NATIVE_POST</code>.</p>
+<p>Déplacements et phases · Résidus · Dérivation</p>
+<h2>Doublet et projections</h2>
+<p>La base interne a les trois valeurs propres de B1 et un défaut de Gram en norme de Frobenius de <strong>3,85 × 10⁻¹⁶</strong>. Pour chaque fréquence, le vecteur modal lu au retour de la projection vaut (0,17541160386140586, −0,2631174057921088, 0,08770580193070293) dans l’ordre Y, Z, X de la base observée. La contraction indépendante Φᵀf retrouve ces valeurs à l’arrondi exact des données capturées.</p>
+<p>La relecture de B1 teste inversions, permutation et rotations de 37° et 113°. La reconstruction physique varie d’au plus <strong>3,27 × 10⁻¹⁶</strong> relativement, et son résidu normalisé reste inférieur à 7,60 × 10⁻¹⁶. Les coordonnées et charges se transforment par la transposée de la rotation. En ne gardant qu’un seul vecteur transverse et le mode X, la réponse transverse H1 est +1,523810 nm sur Y dans la première orientation et −2,285714 nm sur Z dans la seconde. Cette différence est produite par la troncature volontaire hors solveur.</p>
+<p>Transformations du doublet · Détail des projections</p>
+<h2>Verdicts par contrôle</h2>
+<table>
+<thead>
+<tr>
+<th>Contrôle</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disponibilité publique harmonique</td>
+<td>Réduite installée bloquée à la restitution. Directe auditée hors résolution</td>
+</tr>
+<tr>
+<td>Authenticité B1</td>
+<td>PASS, archives publique et Owner vérifiées</td>
+</tr>
+<tr>
+<td>Réponse longitudinale et transverse</td>
+<td>Références établies. Résultats publics indisponibles</td>
+</tr>
+<tr>
+<td>Amplitudes et phases</td>
+<td>Références établies. Comparaison publique indisponible</td>
+</tr>
+<tr>
+<td>Résidus dynamiques</td>
+<td>PASS hors solveur. Résidus publics indisponibles</td>
+</tr>
+<tr>
+<td>Reconstruction modale</td>
+<td>PASS hors solveur. Reconstruction renvoyée par la façade indisponible</td>
+</tr>
+<tr>
+<td>Projection modale des charges</td>
+<td>PASS sur les quatre observations internes</td>
+</tr>
+<tr>
+<td>Invariance du doublet</td>
+<td>PASS hors solveur</td>
+</tr>
+<tr>
+<td>Récupération native</td>
+<td>NOT_VERIFIED_NATIVE_POST</td>
+</tr>
+<tr>
+<td>Amortissement</td>
+<td>Capacités auditées. Témoin non amorti</td>
+</tr>
+<tr>
+<td>Convergence spatiale et qualification produit</td>
+<td>Hors évaluation sur ce témoin</td>
+</tr>
+</tbody>
+</table>
+<p>La double implémentation est indépendante en code et en processus, sur le même modèle discret. Le verdict <code>PASS_DISCRETE_HARMONIC_BENCHMARK</code> requiert une restitution native exploitable. Les WARNING Newmark L01 et L03-A demeurent. La convergence spatiale et la dynamique HEX8-L1 demeurent hors qualification de cette campagne. La feuille de route L03-B3 précise un futur essai de convergence temporelle Newmark.</p>
+<p>Verdicts structurés · Rejeu, archives et manifestes · Feuille de route L03-B3</p>
+<hr>
+
+<h1>Audit des routes du produit 0.3.0</h1>
+<h2>API et périmètre</h2>
+<p>La façade publique <code>qf_solver.load_model</code> → <code>qf_solver.solve_model</code> → <code>qf_solver.save_result</code> route <code>harmonic_response/direct_frequency</code> et son alias <code>harmonic_direct</code> vers <code>HarmonicResponseSolver</code>. Elle route <code>harmonic_response/modal_superposition</code> vers <code>ReducedHarmonicResponseSolver</code>. Les deux utilisent <code>frequency_grid</code>, dont la liste explicite <code>frequencies_hz</code> et la conversion ω=2πf. La route directe assemble le système physique K, M et C, puis résout le système complexe libre par SciPy à chaque fréquence. La route réduite prépare les opérateurs, extrait la base dans l'appel si nécessaire, résout l'impédance projetée et reconstruit les déplacements. La façade appelle la politique de vérification normale.</p>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Directe</th>
+<th>Réduite publique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TET4, TET10, HEX8 standard, HEX20</td>
+<td>Route déclarée et implémentée</td>
+<td>Expérimentale, matériaux élastiques isotropes</td>
+</tr>
+<tr>
+<td>BEAM2</td>
+<td>Expérimentale</td>
+<td>Expérimentale, matériau de poutre isotrope</td>
+</tr>
+<tr>
+<td>MITC3, MITC4</td>
+<td>Expérimentales et périmètres particuliers</td>
+<td>Refusées par la préparation modale</td>
+</tr>
+<tr>
+<td>WEDGE6</td>
+<td>Descripteur expérimental harmonique et inventaire produit classant le direct harmonique candidat</td>
+<td>Refusé par la préparation modale</td>
+</tr>
+<tr>
+<td>HEX8-L1 expérimental</td>
+<td>Pas de périmètre harmonique actif</td>
+<td>Refusé</td>
+</tr>
+</tbody>
+</table>
+<p>Le descripteur est une déclaration, distincte des gardes de la route. La préparation réduite borne l’ensemble à TET4, TET10, HEX8, HEX20 et BEAM2 et exclut MPC, RBE et contact. L’audit recoupe le routeur, <code>compatibility/preflight.py</code>, les descripteurs et <code>prepared_dynamic_system.py</code>. Le prévol installé du TET4 accepte les deux méthodes, et renvoie le statut <code>EXPERIMENTAL_ROUTE</code> pour la méthode réduite. Les résultats d’inventaire par famille sont archivés dans <code>PREFLIGHT.json</code>.</p>
+<h2>Charges, phases et amortissement</h2>
+<p>La route directe assemble des amplitudes réelles de modèle, qu’elle traite comme des phasors complexes à partie imaginaire nulle. Un signe négatif signifie une phase opposée à l’axe positif. La route réduite adapte ici ces mêmes charges par les canaux hérités et projette Φᵀf. Son objet interne accepte aussi des canaux complexes et des mappings par fréquence. La façade <code>solve_model</code> utilisée accepte le modèle et une identité source déclarée. L’identité de la wheel est prouvée séparément. La route réduite utilise des colonnes à normalisation massique et projette M et K. Par défaut, la route réduite reconstruit le champ complet si aucun sous-ensemble de sondes n’est demandé.</p>
+<p>Les deux routes emploient +iωC, cohérent avec Re(û exp(iωt)). La phase de sortie réduite est l’argument absolu du déplacement sur chaque axe, renvoyé en degrés dans <code>frequency_response[].displacements</code>. La comparaison retire l’argument de la charge pour identifier les inversions individuelles. Une phase de déplacement nul reste indéfinie dans l’analyse scientifique.</p>
+<p>Le direct classe l’amortissement physique Rayleigh par ses deux coefficients ou ses cibles lorsqu’elles sont admises par <code>dynamic_controls.py</code>. Le réduit accepte la projection de Rayleigh ou des ratios modaux prescrits qui suivent la règle des groupes dégénérés. Le mouvement de base uniforme est une option séparée de la route réduite. Les coefficients utilisés ici sont explicitement nuls. Aucun jeu de résultats amortis n’est demandé.</p>
+<h2>Sorties et gardes</h2>
+<p>Le direct renvoie les déplacements complexes nodaux, des résidus et un audit. Sa récupération harmonique dédiée concerne les coques. Le réduit renvoie les déplacements réels et imaginaires, les amplitudes, phases et coordonnées généralisées, l’identité et les résidus. Ses champs de réaction indiquent l’indisponibilité des réactions retenues. La récupération distincte de contraintes réduites exige les objets <code>PreparedDynamicSystem</code> et <code>ModalBasis</code> compatibles remis à la fonction dédiée. L’étude lit seulement les sorties publiques de l’appel réalisé pour statuer sur la disponibilité des efforts et réactions.</p>
+<p>Le seuil natif réduit pour l’erreur rétrograde est 10⁻⁸, dans l’espace réduit et, en base complète avec Rayleigh physique, sur le bloc libre. La garde de conditionnement de l’impédance mise à l’échelle avertit à 10⁻⁸ et refuse à 10⁻¹². Le code calcule le résidu réduit avec ‖Z_r‖_F‖q‖₂+‖g‖₂ et le résidu libre par la somme des normes des contributions séparées. Le direct utilise notamment le rapport entre le résidu libre et la norme du chargement. Les seuils de la présente étude sont enregistrés séparément.</p>
+<h2>Traçabilité de l’étude</h2>
+<p>Pendant l’unique invocation publique, un profil Python observe les conversions creuses et leurs dimensions, l’objet de préparation, la base et la projection réellement calculée. Les lectures du CSR conservent uniquement pointeurs, indices et coefficients. Les méthodes natives gardent leur code, paramètres de garde et ordre d’exécution. La deuxième implémentation hors processus solveur applique les formules scalaires de Lamé et des contractions indépendantes avec la base modale archivée B1. Elle traitera le même modèle discret que l’oracle décimal.</p>
+<hr>
+
+<h1>Références physiques et modales</h1>
+<p>Le TET4 affine B1 a un Jacobien identité et un volume de 1/6 m³. Les translations du nœud 1 ont pour gradient de forme (1,0,0). Avec μ = E/[2(1+ν)] et λ = Eν/[(1+ν)(1−2ν)], la rigidité réduite est diag(λ+2μ,μ,μ)/6. La masse consistante est [ρV(I+11ᵀ)/20] ⊗ I₃. En restreignant au nœud libre, M = 130 I₃ kg. Les matrices complètes rationnelles fournissent également les blocs d’appui K_cf et M_cf.</p>
+<p>Avec la convention u(t)=Re(û exp(iωt)) et ω=2πf, la dérivée première donne iωû et la seconde −ω²û. Pour C=0, chaque axe donne û_j = f_j/(K_jj−ω²M_jj). La charge est réelle. Au-dessous du pôle propre, le déphasage par rapport à la charge de l’axe vaut zéro. Au-dessus, il vaut π modulo 2π. Une composante de force négative porte déjà la phase absolue π. Les phases publiées mesurent les deux conventions.</p>
+<p>Dans la base complète massiquement orthonormée, g=Φᵀf et q_j=g_j/(λ_j−ω²), puis û=Φq. Si D est une matrice orthogonale sur le doublet, la nouvelle matrice de modes vaut ΦD et les nouvelles coordonnées et charges valent Dᵀq et Dᵀg. L’impédance du doublet est scalaire, ce qui donne ΦDDᵀq=Φq. Avec un seul vecteur transverse, le projecteur est de rang un. Sous la charge (2,−3) N, les projections sur Y et sur Z sont distinctes et mènent à des réponses différentes.</p>
+<p>La réaction au DDL bloqué est ici R_c=(K_cf−ω²M_cf+iωC_cf)û_f−f_c. Cette convention donne la force d’appui agissant sur la structure. L’inertie aux lignes bloquées apparaît via la masse consistante de couplage M_cf. Le calcul de cette référence d’appui accompagne les sorties publiques avec un statut distinct.</p>
+<p>Pour Rayleigh, C=αM+βK, et le pôle élargi conduit au dénominateur λ_j−ω²+iω(α+βλ_j) en masse unitaire. Pour un ratio modal ζ_j, le dernier terme vaut iω·2ζ_j√λ_j. La formulation native projetée distingue ces deux conventions et exige des ratios compatibles avec la rotation interne d’un groupe dégénéré. Le témoin exécuté fixe α=β=0.</p>
+<hr>
+
+<h1>L03-B2 · Protocole prospectif</h1>
+<h2>Témoin et portée</h2>
+<p>La baseline produit est <code>6aef7a4064f8898ac47af9afa8ebb260a65f9050</code>. La référence de structure et la base modale viennent du commit scientifique B1 <code>602fc2e121ae290f62cc74f4eb636affd4cc13e2</code>. Le TET4, la densité, les appuis et la masse consistante sont repris à l’identique. Les seules additions au modèle sont trois charges nodales de (1, 2, −3) N sur UX, UY et UZ du nœud 1, et la configuration harmonique. Aucun amortissement. Les pôles de l’oracle et les quatre valeurs d’entrée sont conservés dans le gel.</p>
+<p>La route <code>harmonic_response/modal_superposition</code> est choisie pour l’unique invocation publique, car le balayage renvoie le champ complexe complet et les coordonnées généralisées. La réponse directe est calculée analytiquement. Le code de la route <code>direct_frequency</code> est audité hors résolution. L’extraction de la base complète (trois modes) a lieu à l’intérieur de l’appel réduit sur les matrices 3 × 3. La route publique conserve la politique expérimentale native et ses gardes.</p>
+<h2>Mesures et seuils</h2>
+<ul>
+<li>Erreur complexe par DDL libre définie par |u−u₀|/|u₀|. Erreur d’amplitude selon la même échelle avec les modules. Limite 10⁻⁸. Pour u₀ nul, écart absolu maximal de 10⁻¹⁴ m.</li>
+<li>Phase en radians, écart circulaire minimal dans [0,π]. Limite 10⁻⁸ rad pour |u₀| supérieur à 10⁻¹⁴ m. Contrôle du signe réel pour chacun des douze résultats libres et des basculements H1→H2 en Y et Z, H3→H4 en X.</li>
+<li>Résidu r = (K−ω²M+iωC)u−f sur les DDL libres. Normalisation physique ‖r‖₂/‖f‖₂, avec ‖f‖₂ = √14 N. Erreur rétrograde normwise ‖r‖₂/(‖Z‖₂‖u‖₂+‖f‖₂), Z = K−ω²M+iωC. Les deux limites valent 10⁻⁸. Les gardes du produit et leurs autres dénominateurs sont relevés à part.</li>
+<li>Les charges modales et les coordonnées de la base native sont comparées par contractions à 10⁻⁸. L’appel est observé sans modification du produit. Le profilage permet de relever la base, les opérandes CSR et le retour de la projection interne. Les champs publics et les observations internes sont identifiés séparément dans les pièces.</li>
+<li>L’oracle indépendant et la reconstruction complète de B1 doivent concorder à 10⁻¹⁰. Inversions de signes, permutation, rotations de 37° et 113° avec critères 10⁻¹⁰ sur les déplacements, les charges et coordonnées transformées et le résidu normalisé. Les deux orientations du contre-exemple à une seule direction transverse doivent produire une réponse physique distincte. Ce test hors solveur porte sur la complétude du sous-espace.</li>
+<li>Réactions et efforts uniquement si le résultat les expose avec leur convention. La référence d’appui est le résidu global sur les DDL bloqués, avec ses termes inertiels. Qualification, analyses amorties et convergence sont hors mesure.</li>
+</ul>
+<h2>Exécution</h2>
+<p>Un Job Object Windows plafonne le commit à 2 Gio avec budget cumulé 3 600 s et un fil BLAS. L’unique appel public est réservé par un fichier à création exclusive. Le profil relève les occurrences, dimensions et appels parents des conversions natives, ainsi que l’extraction modale interne. Le banc lit les coefficients creux en CSR et ne matérialise aucun opérateur natif. Les appels observés au-delà de 12 × 12 sont refusés avant conversion. Les analyses de l’oracle, de la seconde implémentation et du rejeu n’importent aucun solveur.</p>
+<p>Les workflows GOV-030-C de la PR s’exécutent selon la politique du dépôt. Leurs reçus sont distincts du mandat local. Les mouvements de cible sont traités à l’intégration sans déplacer la baseline de la mesure.</p>
+<hr>
+
+<h1>L03-B3 · Convergence temporelle Newmark</h1>
+<p>Proposer un oscillateur autonome non amorti dont la réponse temporelle semi-discrète est fermée. Le TET4 de B1 fournit un mode simple X séparé du doublet. Une condition initiale modale longitudinale, ou un témoin scalaire équivalent déjà accepté par l’API publique, convient à condition que l’initialisation de déplacement, de vitesse et d’accélération soit traçable. Une validation préalable de cette API fait partie du futur mandat.</p>
+<p>Pour le même système discret, la même durée et les mêmes instants de comparaison, prévoir trois pas successivement divisés par deux. Figer les paramètres Newmark avant toute exécution et documenter la convention d’accélération initiale. La solution analytique libre permet de comparer déplacement et vitesse, et l’énergie mécanique discrète permet de suivre la conservation en l’absence de dissipation. Les erreurs à comparer sont la fréquence numérique, le déphasage cumulé, l’erreur d’amplitude, l’évolution énergétique et l’ordre observé de l’erreur d’état. Un faible résidu d’équilibre ne mesure pas ces quantités.</p>
+<p>Une future comparaison avec une solution continue nécessiterait un mandat de convergence spatiale distinct. Les WARNING Newmark L01 et L03-A demeurent. La qualification dynamique HEX8-L1 reste hors portée. L’existence d’une vérification modale archivée B1 ne résout pas le défaut de restitution constaté sur la wheel réduite harmonique en B2. Le prochain jalon requiert un mandat séparé.</p>
+</body></html>

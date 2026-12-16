@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "E:\qf_l03_b2_20261215\repo\research\l03_b2\native.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "E:\qf_l03_b2_20261215\repo\research\l03_b2\native.py", line 124, in main
+    result = qf_solver.solve_model(model, source_sha=BASE)
+  File "E:\qf_l03_b2_20261215\venv\Lib\site-packages\solveur\api\public.py", line 176, in solve_model
+    result = AnalysisRouter().solve(model, telemetry=telemetry, source_sha=source_sha)
+  File "E:\qf_l03_b2_20261215\venv\Lib\site-packages\solveur\core\router.py", line 66, in solve
+    return self._solve(model, telemetry=route_telemetry, source_sha=source_sha)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\qf_l03_b2_20261215\venv\Lib\site-packages\solveur\core\router.py", line 191, in _solve
+    return ReducedHarmonicResponseSolver().solve(model, source_sha=source_sha)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\qf_l03_b2_20261215\venv\Lib\site-packages\solveur\core\analyses\reduced_harmonic.py", line 447, in solve
+    execution_identity, provenance = _execution_identity(
+                                     ~~~~~~~~~~~~~~~~~~~^
+        prepared=prepared,
+        ^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        source_sha_origin=source_sha_origin,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\qf_l03_b2_20261215\venv\Lib\site-packages\solveur\core\analyses\reduced_harmonic.py", line 1102, in _execution_identity
+    implementation_hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in implementation_files}
+                                                       ~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\qf_l03_b2_20261215\\venv\\Lib\\src\\solveur\\compatibility\\preflight.py'

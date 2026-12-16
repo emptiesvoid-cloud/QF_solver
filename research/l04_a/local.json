@@ -1,0 +1,44 @@
+{
+  "guards": {
+    "basix_degree4": "Unsupported TET10 nonlinear quadrature 'basix_degree4'; allowed: code_aster_5, hammer4.",
+    "inverted_F": "Invalid finite deformation gradient determinant -1.000000e+00.",
+    "inverted_X": "Invalid TET10 reference orientation or volume.",
+    "negative_J": "Total-Lagrangian elasticity requires finite positive J = det(F)."
+  },
+  "modules": {
+    "solveur/__init__.py": "12219bb1a5aab5d17e7fb53ba6c2d25653e8ee18951e8f4604926c7e4783da3b",
+    "solveur/core/__init__.py": "c1025c672a51f5ec085eec32882938f1b04b3584630d49c285eda0dbc33e549c",
+    "solveur/core/nonlinear/__init__.py": "56d7f0b194845a5671c87b6c8db1c8823f5f10dcb56e7113746503d30aec94c8",
+    "solveur/core/nonlinear/contracts.py": "2682035ddab1a9adbb0e29785ec10f22fd19e896344c55b005ddadf1ea9afe3d",
+    "solveur/elements/__init__.py": "d2a12b7b69363460424e784adf0c765e941eaf9438048430fec2d0cfe86739ed",
+    "solveur/elements/solid/__init__.py": "3e20024ce85d3c47661d0d2f31c423a2e426d357e0437dc008670ddad29c45ea",
+    "solveur/elements/solid/common.py": "99fa6651da41859f5b82124b29433890eef22c2b75dd53d0f783a96b0d01a3a5",
+    "solveur/elements/solid/hex20.py": "dcc9f6a857134dacdb48174732b72121516c00dc081350b6af47e75c1755de60",
+    "solveur/elements/solid/hex8.py": "02e7a649bc585c8fd579e619592d5b2fd7a77eb04e861f78b4e3a63240f84bb9",
+    "solveur/elements/solid/quadrature.py": "10d0ff1ffd778147508df02032e032cdeeab9231d250be5298ca84b3b855bca9",
+    "solveur/elements/solid/tet10.py": "7a445696d284a14e5166c47cfd22171affe00e2729ab103aaf785802a976ced6",
+    "solveur/elements/solid/tet4.py": "f422979bca41b3ed1c488979d4f34ce7fd58985b568ef2b72b2ef44f59cffab6",
+    "solveur/elements/solid/total_lagrangian_j2.py": "bd50e7f4a769ed9e14f9158a27528faa65f5a9a2fe920d73afcfc22e87814178",
+    "solveur/materials/__init__.py": "c2488df7f69fd0de23eeac089346fe815ad79ee0fc0ffc824864384b3ec93967",
+    "solveur/materials/beam.py": "e3282118b88baa8959b1d7014ea9d6d37517f1beae123f62b45fcd40cf360dfe",
+    "solveur/materials/composite.py": "33684642d1d9b14cc193a48557819c147f07faffeca3cdc508f70d9fabdf326d",
+    "solveur/materials/failure.py": "3161297f929bed9597e72e7277de9a439fc51d14711da7ef82a35da1d0ad2bb0",
+    "solveur/materials/finite_strain_elastic.py": "757876588dc437f10614822883920a8a4fe27254eea88c2fcb9794ce2cd8ce35",
+    "solveur/materials/laminate.py": "54495cac7098df8750b18766fdd2f751dfcc9c25490e0589c496ad903a52b062",
+    "solveur/materials/orthotropic.py": "546b4ccec853cde3556ef98cfb7b92baa3bc4eb6f8ea6e7035ff9ed20c9f7391",
+    "solveur/materials/solid.py": "784d830c12354525918a1cfbc1a3cb81c7015d721b36533eeab115d4ec70b452"
+  },
+  "threads": [
+    {
+      "architecture": "Haswell",
+      "filepath": "E:\\qf_l04_a_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29"
+    }
+  ],
+  "volume_m3": 0.0008497499999999995
+}
