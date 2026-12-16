@@ -1,0 +1,12 @@
+{
+  "scientific_commit": "4cef0cd1463fd3f9ca0507725b2807f8121756d1",
+  "public_archive_sha256": "cf7cd078b52b3f6f5b7d40252033e56c26aa8d368740744df02a962c3521ac37",
+  "verified_public_entries": 46,
+  "verified_git_blobs": 47,
+  "owner": {
+    "sha256": "66595e7350e9333d42eeca49f83cd8b1c5b757c52ff980e5203d3a8b4875f431",
+    "verified_index_entries": 33,
+    "archived_wheel_sha256": "53ac837c1ed90eef324f54e6bc376dd410216b0ce64838c4ff66ac77cf31934d",
+    "archived_source_sha256": "360b28a5584cc9eb72be219f4d56a6c5d16b5a70cc26733c170b31c4abebc6fc"
+  }
+}
