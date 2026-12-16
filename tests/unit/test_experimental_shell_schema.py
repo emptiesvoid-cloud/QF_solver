@@ -369,7 +369,7 @@ def test_plate_law_and_canonical_shared_edge(kind):
 
 
 @pytest.mark.parametrize("family", ["MITC3", "MITC4"])
-def test_historical_roundtrip_and_v1_fail_closed(tmp_path, family):
+def test_historical_roundtrip_and_v1_fail_closed(tmp_path, family, caplog):
     path = ROOT / "examples" / (family.lower() + "_shell_static.json")
     before = path.read_bytes()
     model = qf.load_model(path)
@@ -390,10 +390,9 @@ def test_historical_roundtrip_and_v1_fail_closed(tmp_path, family):
         qf.load_model(saved)
     # The strict JSON reader rejects extra keys. The raw constructor has
     # always selected by type alone, even for elements with extra metadata.
-    with pytest.warns(UserWarning, match="explicit legacy type"):
-        legacy = qf.FiniteElementModel.from_raw(
-            nodes=data["nodes"], elements=data["elements"], materials=data["materials"]
-        )
+    caplog.clear()
+    legacy = qf.FiniteElementModel.from_raw(nodes=data["nodes"], elements=data["elements"], materials=data["materials"])
+    assert f"explicit legacy type {family}" in caplog.text
     assert legacy.elements == model.elements
     for identity in IDENTITIES:
         new = document(identity)

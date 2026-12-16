@@ -201,22 +201,35 @@ def test_shared_node_has_one_force_and_no_parent(variant):
 
 
 @pytest.mark.parametrize("family", ["MITC3", "MITC4"])
-def test_raw_metadata_does_not_change_type_or_defaults(family):
+def test_raw_metadata_does_not_change_type_or_defaults(family, caplog):
     path = Path(__file__).resolve().parents[2] / "examples" / (family.lower() + "_shell_static.json")
     data = json.loads(path.read_text(encoding="utf-8"))
     args = {k: data[k] for k in ("nodes", "elements", "materials")}
     raw = qf.FiniteElementModel.from_raw
     base = raw(**args)
     element = args["elements"][0]
+    caplog.clear()
     for hint in [{"formulation": "legacy"}, {"stabilization": None}, {"stabilization": {"legacy": True}}]:
         trial = dict(args, elements=[dict(element, **hint), *args["elements"][1:]])
         with warnings.catch_warnings():
             warnings.simplefilter("error")
             assert raw(**trial).elements == base.elements
-    for hint in [{"formulation": "QF-HCT3"}, {"formulation": "QF-MITC4D"}, {"stabilization": "N"}]:
+    assert not caplog.records
+    for hint in (
+        {"formulation": "QF-HCT3"},
+        {"formulation": "QF-MITC4D"},
+        {"stabilization": "N"},
+        {"stabilization": "D"},
+        {"formulation": "QF-MITC4D", "stabilization": "N"},
+    ):
         trial = dict(args, elements=[dict(element, **hint), *args["elements"][1:]])
-        with pytest.warns(UserWarning, match=family):
+        caplog.clear()
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
             result = raw(**trial)
+        assert len(caplog.records) == 1
+        assert caplog.records[0].levelname == "WARNING"
+        assert f"explicit legacy type {family}" in caplog.messages[0]
         assert result.elements == base.elements and result.analysis == base.analysis
         assert result.verification_profile == base.verification_profile
     for kind in ("QF-MITC4D", "QF-HCT3", "QF-MITC4D-N", "QF-MITC4D-D"):

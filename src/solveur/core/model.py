@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import logging
 from typing import Any
-import warnings
 
 import numpy as np
 
@@ -155,11 +155,12 @@ class FiniteElementModel:
                 if (isinstance(family, str) and family.upper() in RESERVED_TYPES) or (
                     isinstance(variant, str) and variant.upper() in ("N", "D")
                 ):
-                    warnings.warn(
-                        f"elements[{index}]: explicit legacy type {kind} selects {kind} only. "
-                        "Raw metadata cannot select experimental shells. Use experimental_model_from_dict.",
-                        UserWarning,
-                        stacklevel=2,
+                    # A Python warning may become a new input error under -W error.
+                    logging.getLogger(__name__).warning(
+                        "elements[%d]: explicit legacy type %s. Raw metadata cannot select experimental shells. "
+                        "Use experimental_model_from_dict for an experimental request.",
+                        index,
+                        kind,
                     )
             parsed_elements.append(
                 ElementDefinition(
