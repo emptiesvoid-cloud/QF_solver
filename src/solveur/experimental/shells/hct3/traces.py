@@ -64,11 +64,40 @@ def _action(coefficients, values, roots):
         return float(_decimal(rational) + sum((_decimal(a) / _root(r, precision) for a, r in edges), Decimal(0)))
 
 
+@lru_cache(maxsize=128)
+def _prepare_recovery(tri, k, state):
+    """Contract exact coefficients once for a triangle, piece and represented state."""
+    shape = jets(tri)
+    values = tuple(Fraction(x) for x in state)
+
+    def contract(row, offset):
+        # Keep each edge radical separate, exactly as in _action. All other
+        # products and their sums are rational and can be associated exactly.
+        rational = sum((c * values[i + offset] for i, c in enumerate(row)
+                        if i + offset not in (18, 19, 20) and c and values[i + offset]), Fraction())
+        edge = tuple(row[18 + j - offset] * values[18 + j] for j in range(3))
+        return (rational, *edge)
+
+    polynomial = tuple(contract(shape.polynomial[k, i], 9) for i in range(10))
+    strain = tuple(tuple(contract(shape.strain[k, i, j], 0) for i in range(3)) for j in range(9))
+    return values, shape.inverse, tuple(shape.rad[18:21]), polynomial, strain
+
+
 def _represented_kinematics(tri, k, L, state):
     """Apply the existing exact HCT polynomial and strain data at represented sites."""
-    shape = jets(tri)
-    values = tuple(Fraction(float(x)) for x in state)
-    roots = tuple(x if i in (18, 19, 20) else None for i, x in enumerate(shape.rad))
+    values, inverse, roots, polynomial, strain_coeff = _prepare_recovery(
+        tri, k, tuple(float(x) for x in state)
+    )
+    unit = (Fraction(1),) * 4
+    grouped_roots = (None, *roots)
+
+    def apply(group):
+        return _action(group, unit, grouped_roots)
+
+    def polynomial_terms(terms):
+        return tuple(sum((v * polynomial[i][g] for i, v in enumerate(terms) if v and polynomial[i][g]),
+                         Fraction()) for g in range(4))
+
     displacement, transverse, slopes, strain = [], [], [], []
     for location in L:
         bary = tuple(Fraction(float(x)) for x in location)
@@ -78,22 +107,18 @@ def _represented_kinematics(tri, k, L, state):
         powers = tuple(x**i * y**j for i, j in MONOMIALS)
         dx = tuple(i * x**(i-1) * y**j if i else Fraction() for i, j in MONOMIALS)
         dy = tuple(j * x**i * y**(j-1) if j else Fraction() for i, j in MONOMIALS)
-        poly = shape.polynomial[k]
-        def polynomial_terms(terms):
-            return tuple(sum((v * poly[i, c] for i, v in enumerate(terms)), Fraction()) for c in range(12))
         wrow, first, second = map(polynomial_terms, (powers, dx, dy))
-        prow = [tuple(first[i] * shape.inverse[0, j] + second[i] * shape.inverse[1, j]
-                      for i in range(12)) for j in range(2)]
+        prow = [tuple(first[i] * inverse[0, j] + second[i] * inverse[1, j]
+                      for i in range(4)) for j in range(2)]
         macro = [bary[2] / 3] * 3
         macro[k] += bary[0]
         macro[(k + 1) % 3] += bary[1]
         displacement.append([float(sum((macro[i] * values[3*i+j] for i in range(3)), Fraction()))
                              for j in range(3)])
-        transverse.append(_action(wrow, values[9:21], roots[9:21]))
-        slopes.append([_action(row, values[9:21], roots[9:21]) for row in prow])
-        for_row = shape.strain[k]
-        strain.append([_action(tuple(sum((bary[i] * for_row[i, j, c] for i in range(3)), Fraction())
-                                     for c in range(27)), values, roots) for j in range(9)])
+        transverse.append(apply(wrow))
+        slopes.append([apply(row) for row in prow])
+        strain.append([apply(tuple(sum((bary[i] * strain_coeff[j][i][g] for i in range(3)), Fraction())
+                                   for g in range(4))) for j in range(9)])
     return (np.asarray(displacement, float).reshape(-1, 3), np.asarray(transverse, float),
             np.asarray(slopes, float).reshape(-1, 2), np.asarray(strain, float).reshape(-1, 9))
 
