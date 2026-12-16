@@ -1,0 +1,172 @@
+{
+  "base": "6aef7a4064f8898ac47af9afa8ebb260a65f9050",
+  "commit": "6aef7a4064f8898ac47af9afa8ebb260a65f9050 376a2088d5b4e30f89c6f377eb1b523199fa2772 cd30baa31fab2b03cc5b22014ca873d4825efb22 3a03e0d36ab4127e4db741e268dd7d34234c7b16",
+  "confirmation_index": {
+    "discrepancies": [],
+    "total": 77
+  },
+  "current_python_files": 557,
+  "full_replay": {
+    "confirmation_index_sha256": "42bd0077361a62f96dc837d31740c84506eac1fe722b14b8cc190d568b317248",
+    "confirmation_report_sha256": "2a12a55d04424b076568a822a3fa3e9a7e8a41005a0ea0342741a3e98623523c",
+    "sealed_curve_sha256": "536ef51f254153e75d302003892fca9e4b958468d5c1bb8412c620dc4b5230c9",
+    "terra_audit_sha256": "aaa91fdd9cce59df76f0c328e88bbe4979ff8afb3ee230315e512d3628eb50eb"
+  },
+  "passed": true,
+  "producers": {
+    "aster": {
+      "accepted": 471,
+      "anchors": {
+        "discrepancies": [],
+        "total": 92
+      },
+      "bytes": 179728485,
+      "checkpoints": 0,
+      "corrections": 0,
+      "discrepancies": [],
+      "extra": [],
+      "increments": 0,
+      "manifest": "af549471f4056242471ecb864c9ffaa1292b82412dc72736dce2cf9343787ad6",
+      "packet": {
+        "discrepancies": [],
+        "total": 16
+      },
+      "runtime": {
+        "discrepancies": [],
+        "total": 16
+      },
+      "total": 13
+    },
+    "qf": {
+      "accepted": 471,
+      "anchors": {
+        "discrepancies": [],
+        "total": 20
+      },
+      "bytes": 24529514548,
+      "checkpoints": 471,
+      "corrections": 1063,
+      "discrepancies": [],
+      "extra": [],
+      "increments": 471,
+      "manifest": "d97aa7ecb8b197631321768f36f7a0c6b86f10deb1b6d41770e91d837a2cbfa7",
+      "packet": {
+        "discrepancies": [],
+        "total": 8
+      },
+      "runtime": {
+        "discrepancies": [],
+        "total": 7815
+      },
+      "total": 2019
+    }
+  },
+  "registry": "ea1d772da2d019c8e4aa6fb50e70a049988d5046ef64ced1ec35c610fa223491",
+  "src": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+  "supplementary": {
+    "R1": {
+      "actual": "b53c1eb29e999f44e50a0151d16623e5d0c1623ea2332b02c8e1211f6c202979",
+      "expected": "b53c1eb29e999f44e50a0151d16623e5d0c1623ea2332b02c8e1211f6c202979",
+      "verified": true
+    },
+    "dolfinx": {
+      "actual": "10d691318607ad2afb3e923bb5c608ee11e08d541e5795731dd6d5345e295d83",
+      "expected": "10d691318607ad2afb3e923bb5c608ee11e08d541e5795731dd6d5345e295d83",
+      "verified": true
+    },
+    "probes": {
+      "actual": "fcdc9ac843587af7d74e44093f0319fca9cc845448db18ac7d17ac2d3f3d8268",
+      "expected": "fcdc9ac843587af7d74e44093f0319fca9cc845448db18ac7d17ac2d3f3d8268",
+      "verified": true
+    },
+    "v8": {
+      "actual": "622f78302a9028aaecf38d3de2fad152a3dc480a3e0b1dec29ee2c1095e8213c",
+      "expected": "622f78302a9028aaecf38d3de2fad152a3dc480a3e0b1dec29ee2c1095e8213c",
+      "verified": true
+    }
+  },
+  "v2_failure": {
+    "manifest_sha256": "1d6f08ff80d4029b4936dc8b3e7bd0437df533509ca5dd2c8716406170791c6d",
+    "max": 1,
+    "receipt_sha256": "7d235116d0f2027395995473e52058733086946f6d5e3c422dd067817332b881",
+    "reservation_sha256": "86fc39c62c5ab5dac68dce7196763fec46bc57ba197c7a8c5942657046b3b90d",
+    "scope": "C48_030_QF_CERTIFIED_471_V2",
+    "status": "FAILED",
+    "used": 1
+  },
+  "v2_index": {
+    "discrepancies": [],
+    "total": 409
+  },
+  "wheels": {
+    "confirmation": {
+      "absent_current": [
+        "solveur/experimental/c48_assembly.py",
+        "solveur/experimental/c48_guard.py",
+        "solveur/experimental/c48_scope.py"
+      ],
+      "added_current": [
+        "solveur/experimental/r4_hex20_stiffness.py",
+        "solveur/experimental/r4_two_word.py",
+        "solveur/post/shell_nodal_frames.py"
+      ],
+      "changed_current": [
+        "solveur/api/qualification_scope.py",
+        "solveur/compatibility/preflight.py",
+        "solveur/core/assembly/assembler.py",
+        "solveur/core/audit.py",
+        "solveur/core/nonlinear/driver.py",
+        "solveur/core/nonlinear/load_control.py",
+        "solveur/core/nonlinear/solver.py",
+        "solveur/core/router.py",
+        "solveur/elements/solid/quadrature.py",
+        "solveur/elements/solid/total_lagrangian_j2.py",
+        "solveur/io/vtu_writer.py",
+        "solveur/loads/integration.py",
+        "solveur/paths.py",
+        "solveur/post/stress.py",
+        "solveur/verification/traceability.py"
+      ],
+      "git_tree": "4326525ed285cdc8ddb3aab76ea341b3b39d00f5",
+      "modules": 557,
+      "sha256": "13082e1f8097b008749bf3e40358c400256d7fb66fee3a8bd24e9b41f6845708",
+      "source": "555891fd0e9aa4e0d4b0ce0577788d2243447339",
+      "wheel_git_mismatch": [],
+      "wheel_installed_mismatch": []
+    },
+    "failed_v2": {
+      "absent_current": [
+        "solveur/experimental/c48_assembly.py",
+        "solveur/experimental/c48_guard.py",
+        "solveur/experimental/c48_scope.py"
+      ],
+      "added_current": [
+        "solveur/experimental/r4_hex20_stiffness.py",
+        "solveur/experimental/r4_two_word.py",
+        "solveur/post/shell_nodal_frames.py"
+      ],
+      "changed_current": [
+        "solveur/api/qualification_scope.py",
+        "solveur/compatibility/preflight.py",
+        "solveur/core/assembly/assembler.py",
+        "solveur/core/audit.py",
+        "solveur/core/nonlinear/driver.py",
+        "solveur/core/nonlinear/load_control.py",
+        "solveur/core/nonlinear/solver.py",
+        "solveur/elements/solid/quadrature.py",
+        "solveur/elements/solid/total_lagrangian_j2.py",
+        "solveur/io/vtu_writer.py",
+        "solveur/loads/integration.py",
+        "solveur/paths.py",
+        "solveur/post/stress.py",
+        "solveur/verification/traceability.py"
+      ],
+      "git_tree": "36605589419584124ae3f635abfc5b960a21f9e6",
+      "modules": 557,
+      "sha256": "78c46e8a00e56272f9699669e96f956a9dd5223642bccf29734221d27a7809da",
+      "source": "d1a97ecb2de03ca68b8fcf8b731270e2da2a59a1",
+      "wheel_git_mismatch": [],
+      "wheel_installed_mismatch": []
+    }
+  }
+}

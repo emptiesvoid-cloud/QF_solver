@@ -1,0 +1,326 @@
+{
+  "status": {
+    "H1": "CONFIRMED_IN_SCOPE",
+    "H2": "CONFIRMED_IN_SCOPE",
+    "H3": "CONFIRMED_IN_SCOPE",
+    "H4": "CONFIRMED_IN_SCOPE",
+    "H5": "CONFIRMED_IN_SCOPE",
+    "H6": "CONFIRMED_IN_SCOPE",
+    "H7": "CONFIRMED_IN_SCOPE",
+    "H8": "PARTIALLY_SUPPORTED"
+  },
+  "criteria": "PROTOCOL.md",
+  "decision": "PERSISTENT_DISCRETE_DIRECTOR_COUPLING",
+  "comparisons": 14210,
+  "failures": 0,
+  "threshold": 1e-08,
+  "domains": {
+    "geometry": {
+      "tests": 35,
+      "failed": 0,
+      "max_scaled": 8.326672684688674e-15,
+      "worst": {
+        "model": "N3",
+        "domain": "geometry",
+        "key": "chord frame",
+        "field": "",
+        "target_norm": 1.0,
+        "raw_gap": 8.326672684688674e-15,
+        "denominator": 1.0,
+        "normalizer": "absolute_scale",
+        "scaled": 8.326672684688674e-15,
+        "status": "PASS"
+      }
+    },
+    "matrix": {
+      "tests": 125,
+      "failed": 0,
+      "max_scaled": 1.6746987574732458e-12,
+      "worst": {
+        "model": "N3",
+        "domain": "matrix",
+        "key": "work sum",
+        "field": "",
+        "target_norm": 0.0034475787232270995,
+        "raw_gap": 3.1918951140084702e-15,
+        "denominator": 0.0019059518016388464,
+        "normalizer": "absolute_scale",
+        "scaled": 1.6746987574732458e-12,
+        "status": "PASS"
+      }
+    },
+    "projection": {
+      "tests": 330,
+      "failed": 0,
+      "max_scaled": 8.228172118548458e-13,
+      "worst": {
+        "model": "N3",
+        "domain": "projection",
+        "key": "p",
+        "field": "G1",
+        "target_norm": 1.0226360334704105e-05,
+        "raw_gap": 8.41442529802422e-18,
+        "denominator": 1.0226360334704105e-05,
+        "normalizer": "relative",
+        "scaled": 8.228172118548458e-13,
+        "status": "PASS"
+      }
+    },
+    "polynomial": {
+      "tests": 400,
+      "failed": 0,
+      "max_scaled": 2.767918273055558e-14,
+      "worst": {
+        "model": "N3",
+        "domain": "polynomial",
+        "key": "curvature",
+        "field": "DOUBLE_T2",
+        "target_norm": 0.008202886036850786,
+        "raw_gap": 2.3689817468808272e-17,
+        "denominator": 0.0008558712769599453,
+        "normalizer": "absolute_scale",
+        "scaled": 2.767918273055558e-14,
+        "status": "PASS"
+      }
+    },
+    "R0": {
+      "tests": 640,
+      "failed": 0,
+      "max_scaled": 4.180380000495809e-15,
+      "worst": {
+        "model": "N2",
+        "domain": "R0",
+        "key": "director derivative",
+        "field": "DOUBLE_T2",
+        "target_norm": 0.008216364258815475,
+        "raw_gap": 3.577867169202165e-18,
+        "denominator": 0.0008558712769599453,
+        "normalizer": "absolute_scale",
+        "scaled": 4.180380000495809e-15,
+        "status": "PASS"
+      }
+    },
+    "neutral": {
+      "tests": 24,
+      "failed": 0,
+      "max_scaled": 5.300924469105861e-15,
+      "worst": {
+        "model": "N3",
+        "domain": "neutral",
+        "key": "R3 derivative",
+        "field": "G2",
+        "target_norm": 0.0,
+        "raw_gap": 4.5369089944418536e-18,
+        "denominator": 0.0008558712769599453,
+        "normalizer": "absolute_scale",
+        "scaled": 5.300924469105861e-15,
+        "status": "PASS"
+      }
+    },
+    "R2": {
+      "tests": 480,
+      "failed": 0,
+      "max_scaled": 8.228172118548458e-13,
+      "worst": {
+        "model": "N3",
+        "domain": "R2",
+        "key": "tied_G",
+        "field": "G1",
+        "target_norm": 1.0226360334704105e-05,
+        "raw_gap": 8.41442529802422e-18,
+        "denominator": 1.0226360334704105e-05,
+        "normalizer": "relative",
+        "scaled": 8.228172118548458e-13,
+        "status": "PASS"
+      }
+    },
+    "R1": {
+      "tests": 80,
+      "failed": 0,
+      "max_scaled": 8.228172118548458e-13,
+      "worst": {
+        "model": "N3",
+        "domain": "R1",
+        "key": "raw_G",
+        "field": "G1",
+        "target_norm": 1.0226360334704105e-05,
+        "raw_gap": 8.41442529802422e-18,
+        "denominator": 1.0226360334704105e-05,
+        "normalizer": "relative",
+        "scaled": 8.228172118548458e-13,
+        "status": "PASS"
+      }
+    },
+    "MITC": {
+      "tests": 80,
+      "failed": 0,
+      "max_scaled": 6.505213034913027e-16,
+      "worst": {
+        "model": "N1",
+        "domain": "MITC",
+        "key": "operator effect",
+        "field": "DOUBLE_T2",
+        "target_norm": 0.0019983269198552978,
+        "raw_gap": 6.505213034913027e-19,
+        "denominator": 0.001,
+        "normalizer": "absolute_scale",
+        "scaled": 6.505213034913027e-16,
+        "status": "PASS"
+      }
+    },
+    "trace": {
+      "tests": 240,
+      "failed": 0,
+      "max_scaled": 6.91617044391782e-13,
+      "worst": {
+        "model": "N3",
+        "domain": "trace",
+        "key": "raw",
+        "field": "G1",
+        "target_norm": 2.045272066940821e-05,
+        "raw_gap": 1.4145450219146816e-17,
+        "denominator": 2.045272066940821e-05,
+        "normalizer": "relative",
+        "scaled": 6.91617044391782e-13,
+        "status": "PASS"
+      }
+    },
+    "energy": {
+      "tests": 480,
+      "failed": 0,
+      "max_scaled": 4.667374564852723e-10,
+      "worst": {
+        "model": "N3",
+        "domain": "energy",
+        "key": "shear",
+        "field": "SUPER_G2",
+        "target_norm": 2.4270856975401076e-07,
+        "raw_gap": 1.1328118051416526e-16,
+        "denominator": 2.4270856975401076e-07,
+        "normalizer": "relative",
+        "scaled": 4.667374564852723e-10,
+        "status": "PASS"
+      }
+    },
+    "law": {
+      "tests": 108,
+      "failed": 0,
+      "max_scaled": 6.91617044391782e-13,
+      "worst": {
+        "model": "N3",
+        "domain": "law",
+        "key": "jump_peak",
+        "field": "G1",
+        "target_norm": 2.045272066940821e-05,
+        "raw_gap": 1.4145450219146816e-17,
+        "denominator": 2.045272066940821e-05,
+        "normalizer": "relative",
+        "scaled": 6.91617044391782e-13,
+        "status": "PASS"
+      }
+    },
+    "work": {
+      "tests": 10380,
+      "failed": 0,
+      "max_scaled": 4.667374564852723e-10,
+      "worst": {
+        "model": "N3",
+        "domain": "work",
+        "key": "integral",
+        "field": "SUPER_G2/SUPER_G2/shear",
+        "target_norm": 4.854171395080215e-07,
+        "raw_gap": 2.2656236102833053e-16,
+        "denominator": 4.854171395080215e-07,
+        "normalizer": "relative",
+        "scaled": 4.667374564852723e-10,
+        "status": "PASS"
+      }
+    },
+    "rigid": {
+      "tests": 270,
+      "failed": 0,
+      "max_scaled": 1.6157263338676105e-12,
+      "worst": {
+        "model": "N3",
+        "domain": "rigid",
+        "key": "work_bending",
+        "field": "RR_Z",
+        "target_norm": 0.0,
+        "raw_gap": 8.465450562766823e-18,
+        "denominator": 5.2394086704663845e-06,
+        "normalizer": "absolute_scale",
+        "scaled": 1.6157263338676105e-12,
+        "status": "PASS"
+      }
+    },
+    "invariance": {
+      "tests": 390,
+      "failed": 0,
+      "max_scaled": 1.7155312926425562e-12,
+      "worst": {
+        "model": "N3",
+        "domain": "invariance",
+        "key": "work_bending",
+        "field": "SUPER_T2",
+        "target_norm": 0.0,
+        "raw_gap": 8.988369529127813e-18,
+        "denominator": 5.2394086704663845e-06,
+        "normalizer": "absolute_scale",
+        "scaled": 1.7155312926425562e-12,
+        "status": "PASS"
+      }
+    },
+    "B5b": {
+      "tests": 14,
+      "failed": 0,
+      "max_scaled": 2.533563636664126e-16,
+      "worst": {
+        "model": "FOLD",
+        "domain": "B5b",
+        "key": "twist",
+        "field": "G2",
+        "target_norm": 0.0004279356384799727,
+        "raw_gap": 1.0842021724855044e-19,
+        "denominator": 0.0004279356384799727,
+        "normalizer": "relative",
+        "scaled": 2.533563636664126e-16,
+        "status": "PASS"
+      }
+    },
+    "ratio": {
+      "tests": 134,
+      "failed": 0,
+      "max_scaled": 4.4960068039997926e-10,
+      "worst": {
+        "model": "N3",
+        "domain": "ratio",
+        "key": "shear_J",
+        "field": "SUPER_G2",
+        "target_norm": 0.24650667264747725,
+        "raw_gap": 1.1082956774544073e-10,
+        "denominator": 0.24650667264747725,
+        "normalizer": "relative",
+        "scaled": 4.4960068039997926e-10,
+        "status": "PASS"
+      }
+    }
+  },
+  "physical_fields_Raasch": "NOT_VERIFIED",
+  "global_attribution": "PARTIAL",
+  "historical_raw_FAIL": {
+    "case": "B5-N2",
+    "block": "membrane",
+    "B5_native_J": "0.0029905748234815227",
+    "native_J": "0.0029905748234815227",
+    "native_rel": "0.0",
+    "B5_Simpson_J": "0.00299057463078776",
+    "Gauss_J": "0.0029905746307876914",
+    "strain_rel": "2.2912512062283603e-14",
+    "mixed_rel": "6.443369139561861e-08",
+    "mixed_test": "FAIL",
+    "sym": "3.256125287370857e-17",
+    "min_eig_over_max": "-4.533712563465231e-16"
+  },
+  "native_Q12": "NOT_VERIFIED_NATIVE_POST",
+  "MITC4": "EXPERIMENTAL_ROUTE"
+}

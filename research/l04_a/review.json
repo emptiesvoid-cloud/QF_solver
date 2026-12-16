@@ -1,0 +1,79 @@
+{
+  "agree": 91,
+  "fixed": {
+    "R1_ref": {
+      "count": 770,
+      "maximum": 0.0003068259102292359
+    },
+    "export471_QF14": {
+      "count": 0,
+      "maximum": 4.889327101409435e-06
+    },
+    "probe_R1": {
+      "count": 0,
+      "maximum": 4.109460860490799e-06
+    },
+    "probe_ref": {
+      "count": 772,
+      "maximum": 0.0003054921980947256
+    },
+    "v8_R1": {
+      "count": 0,
+      "maximum": 3.2465322874486446e-06
+    },
+    "v8_anchored": {
+      "count": 0,
+      "maximum": 3.241031663492322e-06
+    },
+    "v8_probe": {
+      "count": 0,
+      "maximum": 4.8835063353180885e-06
+    },
+    "v8_ref": {
+      "count": 768,
+      "maximum": 0.00030724413227289915
+    }
+  },
+  "passed": false,
+  "primary_error_gap": 1.4879690396229577e-09,
+  "primary_limit_gap": 7.105427357601002e-15,
+  "threads": [
+    {
+      "architecture": "Haswell",
+      "filepath": "E:\\qf_l04_a_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29"
+    }
+  ],
+  "total": 91,
+  "trajectory": [
+    {
+      "count": 0,
+      "maximum": 0.0
+    },
+    {
+      "count": 0,
+      "maximum": 1.2140269973315299e-05
+    },
+    {
+      "count": 570354,
+      "maximum": 19.89023714698851
+    },
+    {
+      "count": 578370,
+      "maximum": 144.78920907899737
+    },
+    {
+      "count": 579919,
+      "maximum": 454.1644652709365
+    },
+    {
+      "count": 580271,
+      "maximum": 935.6121719926596
+    }
+  ]
+}

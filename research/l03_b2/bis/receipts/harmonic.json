@@ -1,0 +1,28 @@
+{
+  "exit_code": 0,
+  "stop_reason": null,
+  "elapsed_seconds": 2.5642988000035984,
+  "active_processes_after": 0,
+  "peak_sampled_process_count": 3,
+  "peak_job_commit_bytes": 164024320,
+  "job_commit_limit_bytes": 2147483648,
+  "active_process_limit": 8,
+  "captured_bytes": {
+    "stdout": 78,
+    "stderr": 0,
+    "total": 78
+  },
+  "peak_sampled_temporary_bytes": 63634,
+  "temporary_soft_limit_bytes": 536870912,
+  "peak_sampled_archive_bytes": 0,
+  "archive_soft_limit_bytes": 67108864,
+  "peak_sampled_rss_bytes": 128442368,
+  "rss_soft_limit_bytes": 2147483648,
+  "cpu_user_seconds": 1.34375,
+  "cpu_kernel_seconds": 0.71875,
+  "command_sha256": "3cc87e322f972c7621c7fe5bc69e3937305121b071d8d13023f5747237427cd1",
+  "logs": {
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "7f6347baa4cdaa91ad0d6f098695548df29f549c9dd8414be42fd70681365528"
+  }
+}
