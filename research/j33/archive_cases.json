@@ -1,0 +1,47 @@
+{
+  "J33S-002": {
+    "artifact_root": "research/j33s/results/c24-single-increment-002",
+    "contract_id": "J33S-C24-SINGLE-INCREMENT-002",
+    "summary_sha256": "44fda571177b9935f1d5f1c4ddce0d8fd0ada151900c033693a1b25e16769f13",
+    "source_commit": "f8bcb612eaf4f04c6a67e257aa681c9f43ecd6c0",
+    "source_tree": "ca3ec1a0b89fa9525a12129d5795b6f67147fb80",
+    "branch": "work/0.3.0-j33s-c24-002",
+    "source_inventory_sha256": "ea268de5b936519a848e0aaed6a99451ca55f5b5d998422a45bf376e50bc505f",
+    "input_sha256": "dd34b0a7e151512b2e794f814fbdf9cbf394242692f219e0320760bb2f3b13cf",
+    "contract_sha256": "4f382f1065e6220947dee57f40859facdfe9d2edbbab6178b41e1da994f44517",
+    "official_status": "PASS_CONTRACT_COMPLETED / TARGET_REACHED",
+    "expected_file_count": 24,
+    "expected_bytes": 8480372,
+    "historical_contract_name": "c24-continuation-002.json"
+  },
+  "J33U-003": {
+    "artifact_root": "research/j33u/results/c24-adaptive-continuation-003",
+    "contract_id": "J33U-C24-ADAPTIVE-CONTINUATION-003",
+    "summary_sha256": "641566844797514cf933205066ebf2fb0b1487222cb5759176e0e7d8490129a5",
+    "source_commit": "105892f2f8b6fb652c76341e1c57869008225555",
+    "source_tree": "894b613c1492acf06a54111e45fef6c51e970a32",
+    "branch": "work/0.3.0-j33u-c24-continuation-003",
+    "source_inventory_sha256": "7f0412480444914ab2ee243b80e98106929830e7d80dc825cc0ef3129bfdd306",
+    "input_sha256": "dd34b0a7e151512b2e794f814fbdf9cbf394242692f219e0320760bb2f3b13cf",
+    "contract_sha256": "ac45f6f87b3ea354b7afdc2a72fcd876bffc2a2939b9a57d64be706f34934413",
+    "official_status": "PYTEST_FAILED; runner PASS_CONTRACT_COMPLETED; STOPPED_AT_INCREMENT_CAP",
+    "expected_file_count": 76,
+    "expected_bytes": 28732625,
+    "historical_contract_name": "c24-adaptive-continuation-003.json"
+  },
+  "J33V-001": {
+    "artifact_root": "research/j33v/results/c24-adaptive-continuation-001",
+    "contract_id": "J33V-C24-ADAPTIVE-CONTINUATION-001",
+    "summary_sha256": "840a217009254392315d2a51a3b187327fef0873f671b223b5bed4f500ad6136",
+    "source_commit": "09c727eac1f5ee09d7f2527a2e0822c5a10b7efc",
+    "source_tree": "15343a1be883422d3b35ee1295785c68776443f6",
+    "branch": "work/0.3.0-j33v-c24-001",
+    "source_inventory_sha256": "61a9b296b8d98eead328d7a03491ff3b2d0a15c1e9db6a94839700d4bb4f18f8",
+    "input_sha256": "dd34b0a7e151512b2e794f814fbdf9cbf394242692f219e0320760bb2f3b13cf",
+    "contract_sha256": "0198c7a90b72764703190af0ec16544cce6317cdbca5d09fcd475b2e19995364",
+    "official_status": "RESULT_ARCHIVE_INCOMPLETE; pytest exit 0; campaign runner PASS_CONTRACT_COMPLETED",
+    "expected_file_count": 84,
+    "expected_bytes": 32100662,
+    "historical_contract_name": "c24-adaptive-continuation-001.json"
+  }
+}
