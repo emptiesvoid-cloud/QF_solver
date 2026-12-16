@@ -1,0 +1,43 @@
+{
+  "affected": 4,
+  "counts": [
+    {
+      "different": 0,
+      "level": 0,
+      "primary": 0,
+      "second": 0
+    },
+    {
+      "different": 0,
+      "level": 12,
+      "primary": 0,
+      "second": 0
+    },
+    {
+      "different": 2,
+      "level": 437,
+      "primary": 570352,
+      "second": 570354
+    },
+    {
+      "different": 2,
+      "level": 453,
+      "primary": 578368,
+      "second": 578370
+    },
+    {
+      "different": 0,
+      "level": 463,
+      "primary": 579919,
+      "second": 579919
+    },
+    {
+      "different": 0,
+      "level": 471,
+      "primary": 580271,
+      "second": 580271
+    }
+  ],
+  "extended_outside": 0,
+  "review_preserved": true
+}
