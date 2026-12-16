@@ -13,6 +13,7 @@ from solveur.core.model import FiniteElementModel
 from solveur.core.qualification import enforce_qualification_policy, qualification_summary
 from solveur.core.router import AnalysisRouter
 from solveur.core.telemetry.observer import TelemetryEmitter
+from solveur.experimental.shells.model import reject_experimental_model
 from solveur.io.audit_markdown import AuditMarkdownWriter
 from solveur.io.csv_writer import CsvResultWriter
 from solveur.io.evidence_verifier import EvidenceBundleVerifier, EvidenceVerificationReport
@@ -137,6 +138,7 @@ def import_gmsh_model(
 
 def check_mesh(model: FiniteElementModel) -> MeshReport:
     """Run mandatory mesh and model consistency checks."""
+    reject_experimental_model(model)
     return MeshValidator().validate(model)
 
 
@@ -153,6 +155,7 @@ def inspect_model(
     forensic serialization. ``values_warning_rows`` controls the explicit
     size warning attached to an exhaustive audit.
     """
+    reject_experimental_model(model)
     return ModelInspector().inspect(
         model,
         detail=detail,
@@ -173,6 +176,7 @@ def solve_model(
     experimental reduced harmonic and modal-Newmark routes. Supplying it does
     not verify that an installed distribution was built from that revision.
     """
+    reject_experimental_model(model)
     result = AnalysisRouter().solve(model, telemetry=telemetry, source_sha=source_sha)
     return enforce_qualification_policy(result, model) if enforce_policy else result
 
@@ -271,6 +275,7 @@ def save_result(result: object, path: str | Path, *, overwrite: bool = False) ->
 
 def save_model(model: FiniteElementModel, path: str | Path) -> None:
     """Save a finite-element input model as strict JSON."""
+    reject_experimental_model(model)
     JsonModelWriter().write(model, path)
 
 
