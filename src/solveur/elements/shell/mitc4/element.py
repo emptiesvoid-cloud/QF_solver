@@ -28,7 +28,10 @@ class MITC4Element:
 
     name = "MITC4"
 
-    def __init__(self, material: ShellMaterial, shear_scheme: ShearScheme = "mitc"):
+    def __init__(
+        self, material: ShellMaterial, shear_scheme: ShearScheme = "mitc", *, analysis_type: str = "linear_static"
+    ):
+        self.analysis_type = analysis_type
         self.material = material
         self.shear_scheme = shear_scheme
         g = 1.0 / math.sqrt(3.0)
@@ -108,6 +111,39 @@ class MITC4Element:
         centroid = coords_3d.mean(axis=0)
         coords_2d = ((coords_3d - centroid) @ T.T)[:, :2]
         return T, coords_2d
+
+    def calculation_map(self, coords_3d: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Return frame, planar coordinates and physical-to-planar DOF map.
+
+        The static isotropic MITC4 facet evaluates translations at projected
+        points. Its transpose returns the work-conjugate nodal forces and
+        moments at the physical nodes. Other formulations retain pure rotation.
+        """
+        x = np.asarray(coords_3d, dtype=float)
+        frame, xy = self.project_to_local_midplane(x)
+        axes = self.transform_dofs(frame)
+        if (
+            self.analysis_type != "linear_static"
+            or self.shear_scheme != "mitc"
+            or not isinstance(self.material, ShellMaterial)
+        ):
+            return frame, xy, axes
+
+        # The plane normal is perpendicular to both diagonals. Heights
+        # about the centroid therefore alternate (+z, -z, +z, -z).
+        # Subtract edges first, avoiding cancellation against the origin.
+        normal = frame[2]
+        height = 0.25 * np.dot((x[0] - x[1]) + (x[2] - x[3]), normal)
+        if height == 0.0:
+            return frame, xy, axes
+
+        transport = np.eye(4 * DOF_PER_NODE)
+        for i, z in enumerate((height, -height, height, -height)):
+            dx, dy, dz = -z * normal  # d = projected point - physical point
+            j = i * DOF_PER_NODE
+            # theta cross d = -skew(d) theta, before rotation of both triplets.
+            transport[j : j + 3, j + 3 : j + 6] = ((0, dz, -dy), (-dz, 0, dx), (dy, -dx, 0))
+        return frame, xy, axes @ transport
 
     def _check_jacobian(self, coords_2d: np.ndarray) -> None:
         dets = []
@@ -237,11 +273,9 @@ class MITC4Element:
         return 0.5 * (Ke + Ke.T)
 
     def stiffness(self, coords_3d: np.ndarray) -> np.ndarray:
-        coords_3d = np.asarray(coords_3d, dtype=float)
-        T, coords_2d = self.project_to_local_midplane(coords_3d)
+        T, coords_2d, Tdof = self.calculation_map(coords_3d)
         material = self._material_for_frame(T)
         Ke_local = self.stiffness_local(coords_2d, material)
-        Tdof = self.transform_dofs(T)
         return Tdof.T @ Ke_local @ Tdof
 
     def mass_local(self, coords_2d: np.ndarray) -> np.ndarray:
@@ -284,8 +318,7 @@ class MITC4Element:
         return 0.5 * (mass + mass.T)
 
     def stiffness_components(self, coords_3d: np.ndarray) -> dict[str, np.ndarray]:
-        T, coords_2d = self.project_to_local_midplane(coords_3d)
-        Tdof = self.transform_dofs(T)
+        T, coords_2d, Tdof = self.calculation_map(coords_3d)
         components = self.stiffness_local_components(coords_2d, self._material_for_frame(T))
         return {key: Tdof.T @ value @ Tdof for key, value in components.items()}
 

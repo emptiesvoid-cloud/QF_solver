@@ -36,6 +36,12 @@ class ElementSpec:
     material_types: tuple[str, ...]
     factory: Callable[[object], ElementProtocol]
 
+    def for_analysis(self, material: object, analysis_type: str) -> ElementProtocol:
+        """Keep assembly and element audit on the same analysis-specific route."""
+        if self.factory is Mitc4ShellElement:
+            return Mitc4ShellElement(material, analysis_type=analysis_type)
+        return self.factory(material)
+
 
 def _paired_l1_only(material: object) -> ElementProtocol:
     # A single 24-dof brick has no independent L1 stiffness.

@@ -1,0 +1,602 @@
+{
+  "checks": {
+    "NR1": {
+      "agreement": true,
+      "api": "RETURNED",
+      "dense": {
+        "active": true,
+        "calls": [
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.solvers.policy",
+            "function": "_positive_definite_evidence",
+            "line": 235,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          }
+        ]
+      },
+      "first": true,
+      "freeze": "7f069297e9b19f82388a7e2b8e5a9d9e44567c8f94b33ce81eabfab853d81d26",
+      "matrices": [
+        {
+          "condition_estimate": 16009883.160729077,
+          "data_norm": 17210883577.606575,
+          "density": 0.1304,
+          "diagonal_max": 3138498871.7948723,
+          "diagonal_min": 777.7777777777775,
+          "eigenvalue_max": 6512935506.753115,
+          "eigenvalue_min": -3.953645244358334e-07,
+          "is_symmetric": true,
+          "name": "stiffness",
+          "nnz": 2934,
+          "positive_definite_estimate": false,
+          "rank_estimate": 144,
+          "shape": [
+            150,
+            150
+          ],
+          "symmetry_relative_error": 7.498037028556588e-19
+        },
+        {
+          "condition_estimate": 16163894.812429376,
+          "data_norm": 16417353904.331116,
+          "density": 0.27469135802469136,
+          "diagonal_max": 3138498871.7948723,
+          "diagonal_min": 777.7777777777775,
+          "eigenvalue_max": 6503192399.815596,
+          "eigenvalue_min": 402.3283048597239,
+          "is_symmetric": true,
+          "name": "reduced_stiffness",
+          "nnz": 1424,
+          "positive_definite_estimate": true,
+          "rank_estimate": 72,
+          "shape": [
+            72,
+            72
+          ],
+          "symmetry_relative_error": 0.0
+        }
+      ],
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "rank": {
+        "checked": true,
+        "eigenvalue_max": 6503192399.815596,
+        "eigenvalue_min": 402.3283048597239,
+        "free_dof_count": 72,
+        "rank": 72,
+        "rank_basis": "fixed_dof_reduced",
+        "tolerance": 0.6503192399815596,
+        "zero_mode_count": 0
+      },
+      "receipts": {
+        "NR1": "ed9b714a14e4f4e222fa8598cf367880513678b7fa139e2f6184eab7b2f82df9",
+        "review-NR1": "7097a392784c5e457e47a01cd87558724e8152c084528f2c43848e48c55588d7",
+        "verify-NR1": "52b435c71710a51ba9ce05f644d18231bb986f7fa23627b27e10a7da2d36b689"
+      },
+      "second": true,
+      "solver": {
+        "matrix_contract": {
+          "positive_definite_assumed": false,
+          "positive_definite_evidence": "dense_cholesky",
+          "positive_definite_verified": true,
+          "positive_diagonal": true,
+          "real": true,
+          "symmetric": true
+        },
+        "rationale": "reduced matrix is real symmetric positive definite (dense Cholesky verified)",
+        "recommended_method": "cg",
+        "requested_method": "direct",
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 41472,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 173800,
+          "nnz": 1424,
+          "sparse_memory_bytes": 17380
+        },
+        "used_method": "direct",
+        "warnings": []
+      }
+    },
+    "NR2": {
+      "agreement": true,
+      "api": "RETURNED",
+      "dense": {
+        "active": true,
+        "calls": [
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.mesh.validation_rank",
+            "function": "check_mechanical_rank",
+            "line": 42,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.solvers.policy",
+            "function": "_positive_definite_evidence",
+            "line": 235,
+            "matrix": null,
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              150,
+              150
+            ],
+            "source": [
+              150,
+              150
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 85,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          },
+          {
+            "caller": "solveur.core.audit",
+            "function": "from_sparse",
+            "line": 86,
+            "matrix": "reduced_stiffness",
+            "method": "toarray",
+            "module": "scipy.sparse._compressed",
+            "returned": [
+              72,
+              72
+            ],
+            "source": [
+              72,
+              72
+            ]
+          }
+        ]
+      },
+      "first": true,
+      "freeze": "7f069297e9b19f82388a7e2b8e5a9d9e44567c8f94b33ce81eabfab853d81d26",
+      "matrices": [
+        {
+          "condition_estimate": 16343332.528068379,
+          "data_norm": 17526029740.562218,
+          "density": 0.1350222222222222,
+          "diagonal_max": 3342518056.1831956,
+          "diagonal_min": 738.8888888888888,
+          "eigenvalue_max": 6592215058.518486,
+          "eigenvalue_min": -2.608754084903695e-07,
+          "is_symmetric": true,
+          "name": "stiffness",
+          "nnz": 3038,
+          "positive_definite_estimate": false,
+          "rank_estimate": 144,
+          "shape": [
+            150,
+            150
+          ],
+          "symmetry_relative_error": 5.0602662837593955e-17
+        },
+        {
+          "condition_estimate": 16482011.448424976,
+          "data_norm": 16710747540.390707,
+          "density": 0.2797067901234568,
+          "diagonal_max": 3342518056.1831956,
+          "diagonal_min": 738.8888888888888,
+          "eigenvalue_max": 6581235144.983778,
+          "eigenvalue_min": 399.2980568893296,
+          "is_symmetric": true,
+          "name": "reduced_stiffness",
+          "nnz": 1450,
+          "positive_definite_estimate": true,
+          "rank_estimate": 72,
+          "shape": [
+            72,
+            72
+          ],
+          "symmetry_relative_error": 0.0
+        }
+      ],
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "rank": {
+        "checked": true,
+        "eigenvalue_max": 6581235144.983778,
+        "eigenvalue_min": 399.2980568893296,
+        "free_dof_count": 72,
+        "rank": 72,
+        "rank_basis": "fixed_dof_reduced",
+        "tolerance": 0.6581235144983778,
+        "zero_mode_count": 0
+      },
+      "receipts": {
+        "NR2": "b00bebdd936623a5967f20a330ed6290c4f2cc7e06eefd7d12910487f7f87274",
+        "review-NR2": "2c27bb3de58d2464702e0f3877d30ebc01bae54d10c64816fdcacf767027d1e3",
+        "verify-NR2": "faca5072d2650f7fa84d26eaa699398086edc9c91ca97baa52fd91efb8f87f23"
+      },
+      "second": true,
+      "solver": {
+        "matrix_contract": {
+          "positive_definite_assumed": false,
+          "positive_definite_evidence": "dense_cholesky",
+          "positive_definite_verified": true,
+          "positive_diagonal": true,
+          "real": true,
+          "symmetric": true
+        },
+        "rationale": "reduced matrix is real symmetric positive definite (dense Cholesky verified)",
+        "recommended_method": "cg",
+        "requested_method": "direct",
+        "resource_estimate": {
+          "dense_memory_estimate_bytes": 41472,
+          "direct_budget_exceeded": false,
+          "direct_memory_budget_bytes": null,
+          "direct_memory_estimate_bytes": 176920,
+          "nnz": 1450,
+          "sparse_memory_bytes": 17692
+        },
+        "used_method": "direct",
+        "warnings": []
+      }
+    },
+    "NR3": {
+      "agreement": true,
+      "api": "RETURNED",
+      "first": true,
+      "freeze": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+      "policy": {
+        "assessment": "PASS",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "PASS"
+      },
+      "receipts": {
+        "NR3": "6f05963271609e939346b7ca0572ca9268d8207a19e802813c8b43b2f6d41d71",
+        "review-NR3": "8ccf0064f85f4470ba3c3fc8b53b6cf084b97f74a5e60c9c441c756e727da985",
+        "verify-NR3": "936dadffabfc0185b7b634b76d1d9dc02a1282c77d90d174e5977457026dfe2a"
+      },
+      "second": true
+    },
+    "NR4": {
+      "agreement": true,
+      "api": "RETURNED",
+      "first": true,
+      "freeze": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "receipts": {
+        "NR4": "f011901037b9fd87b6320ae7222ad745a53d264b9ae9bdd0bc87f0b76e55f475",
+        "review-NR4": "65730b360724ea3c23d30a2e886855b43e25a6a3d7ff8bfdebde3bcbfb58891d",
+        "verify-NR4": "ce9ea889ecc6124d8029b3e67de4ee9ee07b4c8b544545ab31db6260e1061c53"
+      },
+      "second": true
+    },
+    "NR5": {
+      "agreement": true,
+      "api": "RETURNED",
+      "first": true,
+      "freeze": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "receipts": {
+        "NR5": "d0bb497d767c853527cc1f47ccf6346f8ff6c8e8e29f82ab97bad7fddba660d4",
+        "review-NR5": "536a0ebe34f29116dda5a7065d841bdc46c98ac74c8d35f29a4d2bb551b789bf",
+        "verify-NR5": "ecfaa1073e657b6b71396a990b36136f2bf619c1e8d43c8c1da48ce218ce88d8"
+      },
+      "second": true
+    },
+    "NR6": {
+      "agreement": true,
+      "api": "RETURNED",
+      "first": true,
+      "freeze": "e5bf8923b68ead4af482c9b7cb007df143dbe2f0d7f9a96adae6096c0dfc702f",
+      "policy": {
+        "assessment": "WARNING",
+        "backend": "scipy",
+        "errors": [],
+        "fallback": false,
+        "guard": 1e-07,
+        "method": "direct",
+        "status": "PASS",
+        "verdict": "WARNING"
+      },
+      "receipts": {
+        "NR6": "a5a469ab90b53f8fb35c8068d8d6ef2768899b1b90e86938f83604f9fff51dfb",
+        "review-NR6": "21db1c7096e637ddc811bea1418ec0973ac180fe9e5c0c07be99653f9966fde2",
+        "verify-NR6": "bc570073f3fb71af0d291665f3bbac52de99d83109cd8a546212c393cd4e9528"
+      },
+      "second": true
+    }
+  },
+  "decisions": {
+    "NR1": "PASS",
+    "NR2": "PASS",
+    "NR3": "PASS",
+    "NR4": "PASS",
+    "NR5": "PASS",
+    "NR6": "PASS"
+  },
+  "freeze": "7f069297e9b19f82388a7e2b8e5a9d9e44567c8f94b33ce81eabfab853d81d26",
+  "passed": true,
+  "peak_bytes": 1294934016,
+  "prior_s": 288.2221359000323,
+  "public_calls": 6,
+  "required": [
+    "NR1",
+    "NR2",
+    "NR3",
+    "NR4",
+    "NR5",
+    "NR6"
+  ],
+  "wheel": "c7a7c688ff05f939e3b6b05aa977e1b3552660ba1447eca0401dd39c11430176"
+}
