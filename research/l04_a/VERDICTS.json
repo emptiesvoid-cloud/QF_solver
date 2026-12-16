@@ -1,0 +1,66 @@
+{
+  "C48_provenance": {
+    "scope": "Sealed confirmation and primary inventories. Secondary packet R1 checked by artifact hash.",
+    "status": "PASS"
+  },
+  "constitutive_objectivity": {
+    "scope": "StVK at two materials and imposed rotations only.",
+    "status": "PASS"
+  },
+  "cross_trajectory_accuracy": {
+    "scope": "580271 of 580608 Cauchy components outside at step 471.",
+    "status": "FAIL"
+  },
+  "current_global_accuracy": {
+    "scope": "No new solve.",
+    "status": "NOT_EXECUTED"
+  },
+  "element_quadrature": {
+    "scope": "Affine cases pass. Both native rules fail quartic exactness on the nonaffine state.",
+    "status": "PARTIAL"
+  },
+  "energy_consistency": {
+    "scope": "Virtual work and first variation under the same integration rule.",
+    "status": "PASS"
+  },
+  "exact_quadrature_nonaffine": {
+    "scope": "20 differences out of 20 for the nonaffine integration group.",
+    "status": "FAIL"
+  },
+  "historical_global": {
+    "scope": "91 observations at six levels of the frozen pair only.",
+    "status": "PASS"
+  },
+  "internal_force": {
+    "scope": "Local first variation for each native rule.",
+    "status": "PASS"
+  },
+  "local_recovery": {
+    "scope": "At fixed kinematics only. QF terminal export and present local point checks.",
+    "status": "PASS"
+  },
+  "physical_validation": {
+    "scope": "No physical experiment or general validity determination.",
+    "status": "NOT_DEMONSTRATED"
+  },
+  "product_qualification": {
+    "scope": "PENDING_OWNER for historical global observations. No eligibility change.",
+    "status": "NOT_DEMONSTRATED"
+  },
+  "secondary_intermediate_count_identity": {
+    "scope": "Two additional symmetric components at each of 437 and 453 in the second floating-point evaluation.",
+    "status": "FAIL"
+  },
+  "stress_strain_consistency": {
+    "scope": "Independent GL, PK2, PK1 and Cauchy comparisons.",
+    "status": "PASS"
+  },
+  "tangent": {
+    "scope": "Local second variation and analytic split at fixed quadrature.",
+    "status": "PASS"
+  },
+  "transfer_current": {
+    "scope": "Historical assembly and Basix14 route absent.",
+    "status": "NOT_DEMONSTRATED"
+  }
+}

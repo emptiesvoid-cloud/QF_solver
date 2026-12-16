@@ -1,0 +1,153 @@
+{
+  "conversions": [
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        1,
+        1
+      ],
+      "caller": "solveur.mesh.validation_rank.check_mechanical_rank",
+      "line": 42
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        1,
+        1
+      ],
+      "caller": "solveur.mesh.validation_rank.check_mechanical_rank",
+      "line": 42
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        1,
+        1
+      ],
+      "caller": "solveur.core.solvers.policy._positive_definite_evidence",
+      "line": 235
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 86
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 86
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        12,
+        12
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 86
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        1,
+        1
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        1,
+        1
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 85
+    },
+    {
+      "function": "scipy.sparse._compressed.toarray",
+      "shape": [
+        1,
+        1
+      ],
+      "caller": "solveur.core.audit.from_sparse",
+      "line": 86
+    }
+  ],
+  "prepared": {
+    "free": [
+      3
+    ],
+    "M_ff_kg": 130.0,
+    "K_ff_N_m": 47115384615.38461,
+    "all_dofs": 12
+  },
+  "solves": 1,
+  "initial_acceleration": [
+    -36242.60355029586
+  ],
+  "error": null,
+  "elapsed_seconds": 0.4841048999951454
+}

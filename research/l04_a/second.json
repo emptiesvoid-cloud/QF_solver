@@ -1,0 +1,17 @@
+{
+  "count": 808,
+  "maximum": 8.567032077224621e-15,
+  "passed": true,
+  "threads": [
+    {
+      "architecture": "Haswell",
+      "filepath": "E:\\qf_l04_a_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29"
+    }
+  ]
+}

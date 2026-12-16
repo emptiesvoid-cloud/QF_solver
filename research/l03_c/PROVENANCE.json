@@ -1,0 +1,119 @@
+{
+  "baseline": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+  "source_tree": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+  "baseline_tree": "260f0d88973a6790f50c4eb9d6d4e395a4e77424",
+  "initial_remote_observed_utc": "2026-12-15T21:00:59Z",
+  "l01_model_blob": "3eb16e1232d8849175172ef87f067bd5f0ebe45c",
+  "model_sha256": "bcbaac278293528336588ceb06f0a6745f11de265b5936a7749e2a8f0817efe9",
+  "installed_wheel_sha256": "6cfc60c9a27a4ee3914bc86cff5c7c1813b30dc91aef50b438ece08da7fb0eb5",
+  "imports": {
+    "qf_solver": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
+    "solveur": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+  },
+  "equal_archive_and_baseline_wheel_members": 657,
+  "archive_commit": "5300c848c3908b248cdc355327105fc070441b3e",
+  "pipe_archives": {
+    "c-wheel": {
+      "run": 49645279782,
+      "id": 16930745729,
+      "sha256": "922cdd5e42a6e200865e77a45cb35dc9b104f77dc4677f6f82498c21a0fa56a1"
+    },
+    "c-manifest": {
+      "run": 49645279782,
+      "id": 16929831244,
+      "sha256": "76afb822276c168e456177d3edea5f5b801c625bc0310e3a2cab9a63985248cd"
+    },
+    "fallback-result": {
+      "run": 49638318702,
+      "id": 16928150751,
+      "sha256": "97adc762bd3f6dfbc51eb5722e5217bdf737ac7664e6e83c9fbd6616a4c1c07a"
+    },
+    "fallback-manifest": {
+      "run": 49638318702,
+      "id": 16927820322,
+      "sha256": "6f94eadb96dfd56168ab8300bc2eed03a83bfa5ac4bc26f707e012004bdb799a"
+    },
+    "fallback-wheel": {
+      "run": 49638318702,
+      "id": 16926987271,
+      "sha256": "a0a5ad088351a4a4429f43cb41c131654f767068f44610ca9aef8ced99465289"
+    }
+  },
+  "coarsest_disposition": "AUTHENTICATED_TRANSFER",
+  "archived_build_install_dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "8.4.1"
+  },
+  "baseline_build_install_dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "8.4.1"
+  },
+  "replay_dependencies": {
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.69.1",
+    "kiwisolver": "1.5.1",
+    "Markdown": "3.8.2",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "packaging": "26.4",
+    "pillow": "13.0.0",
+    "pip": "24.3.1",
+    "psutil": "7.0.0",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "qf-solver": "0.3.0",
+    "scipy": "1.15.2",
+    "threadpoolctl": "3.6.0",
+    "tzdata": "2026.6"
+  },
+  "restart_warnings_preserved": {
+    "continuous": {
+      "sha256": "d74fdb282e3e40375bf966c57b99a7b7034fcb591160c1f38e7b642af85c37ea",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "1 audit warning(s) present.",
+        "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+      ],
+      "terminal_free_residual_N": 1.30385160446167e-08
+    },
+    "resumed": {
+      "sha256": "b62b6eac89410369160a9337f7a32f0d5d2801ee7aee1f10f53d8248f9b85cc7",
+      "run_verdict": "WARNING",
+      "warnings": [
+        "1 audit warning(s) present.",
+        "Qualification scope 'tet4-transient-dynamic' is not readiness PASS."
+      ],
+      "terminal_free_residual_N": 1.30385160446167e-08
+    }
+  },
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "blas_threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "preflight_public_calls": 0
+}
