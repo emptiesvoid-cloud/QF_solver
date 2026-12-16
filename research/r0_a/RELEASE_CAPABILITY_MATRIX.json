@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "product": "QF Solver 0.3.0 candidate",
   "baseline": "v0.2.12",
-  "source_commit": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+  "source_commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
   "rows": [
     {
       "id": "R0A-001",
@@ -184,12 +184,15 @@
       "qualification": "EXPERIMENTAL_ROUTE",
       "observables": "Patch membrane, déplacements et moments de cas B1, témoin dynamique exact selon empreinte",
       "evidence": [
-        "src/solveur/elements/shell/mitc3.py",
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/214"
+        "research/r0_a/OWNER_DECISION_L02_Q3.md",
+        "research/l02_q3/SHELL_FINAL_REPORT.md",
+        "research/l02_q3/QUALIFICATION_MATRIX.json",
+        "research/l02_q3/PROVENANCE.md",
+        "src/solveur/elements/shell/mitc3.py"
       ],
       "limitations": "Les échecs de cisaillement mince et de précision Scordelis–Lo restent conservés. Récupération native distribuée limitée. Pas de qualification générique.",
-      "delta_0212": "Études et témoins exacts supplémentaires en 0.3.0, décision Q3 dans PR 214 en cours.",
-      "release_wording": "MITC3 reste EXPERIMENTAL_ROUTE. Les observations vérifiées sont limitées aux cas documentés."
+      "delta_0212": "Clôture documentaire Q3 intégrée par #214, merge 9dfe4cb1571fa80279ca86796fb0448038b3c07d le 2026-12-16 02:20:24 UTC. Qualifications officielles par empreinte inchangées; aucune promotion générique.",
+      "release_wording": "SHELL_RESEARCH_CLOSED_FOR_030 est approuvé pour une qualification documentaire bornée aux configurations et observables démontrées dans Q3. Le statut générique MITC reste EXPERIMENTAL_ROUTE."
     },
     {
       "id": "R0A-012",
@@ -201,13 +204,15 @@
       "qualification": "EXPERIMENTAL_ROUTE",
       "observables": "UZ de plaque et UZ signés A− et A+ du toit Scordelis–Lo 40×40, selon empreinte",
       "evidence": [
-        "src/solveur/compatibility/mitc4_static_lot07_030_owner_promotion.json",
-        "src/solveur/compatibility/mitc4_static_scordelis_lo_030_owner_promotion.json",
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/214"
+        "research/r0_a/OWNER_DECISION_L02_Q3.md",
+        "research/l02_q3/SHELL_FINAL_REPORT.md",
+        "research/l02_q3/QUALIFICATION_MATRIX.json",
+        "research/l02_q3/PROVENANCE.md",
+        "src/solveur/compatibility/mitc4_static_lot07_030_owner_promotion.json"
       ],
       "limitations": "Convergence 40→60 du toit en échec. N/M/Q diagnostiques, récupération native distribuée non vérifiée. Aucune qualification globale.",
-      "delta_0212": "Études 0.3.0 bornées et proposition Q3 distincte des qualifications historiques.",
-      "release_wording": "MITC4 reste EXPERIMENTAL_ROUTE hors observations exactes qualifiées par empreinte."
+      "delta_0212": "Clôture documentaire Q3 intégrée par #214, merge 9dfe4cb1571fa80279ca86796fb0448038b3c07d le 2026-12-16 02:20:24 UTC. Qualifications officielles par empreinte inchangées; aucune promotion générique.",
+      "release_wording": "SHELL_RESEARCH_CLOSED_FOR_030 est approuvé pour une qualification documentaire bornée aux configurations et observables démontrées dans Q3. Le statut générique MITC reste EXPERIMENTAL_ROUTE."
     },
     {
       "id": "R0A-013",
@@ -477,12 +482,13 @@
       "qualification": "NOT_DEMONSTRATED",
       "observables": "C48 historique 91 observations globales et échec de comparaison des contraintes de trajectoires",
       "evidence": [
-        "qualification/studies/c48_frozen_global_030/registry.json",
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/213",
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218"
+        "research/l04_a/REPORT.md",
+        "research/l04_a/VERDICTS.json",
+        "research/l04_a/C48_EVIDENCE_MATRIX.csv",
+        "research/l02_q3/PROVENANCE.md"
       ],
-      "limitations": "C48 reste hors de la base Q3. Le contrôle historique de 91 observations globales ne transfère pas la précision des contraintes Cauchy entre trajectoires, en FAIL. La quadrature non affine reste PARTIAL. Aucun transfert C48 ni qualification générale du post-traitement démontré.",
-      "delta_0212": "Travaux L04 postérieurs à 0.2.12, verdict produit non établi.",
+      "limitations": "Les 91 observations globales historiques C48 ne transfèrent pas la précision intertrajectoires. 580 271/580 608 composantes Cauchy restent hors tolérance, FAIL. Quadrature non affine PARTIAL. Aucun transfert C48 ni qualification générale du post-traitement. C48 et le candidat mécanique #200 sont exclus de la décision Q3.",
+      "delta_0212": "Preuves d’audit L04-A intégrées par #213, merge 8ecbad17c25499e189dbe1d7b9adb17408cedfe2 le 2026-12-16 00:31:43 UTC. Q3 exclut #200. Aucun changement de qualification C48.",
       "release_wording": "Les travaux L04 restent soumis à leurs contrats et décisions distincts."
     },
     {
@@ -778,7 +784,7 @@
         "https://github.com/emptiesvoid-cloud/QF_solver/pull/214"
       ],
       "limitations": "Moyenne refusée pour faces non coplanaires ou normales opposées. N/M/Q natifs distribués non vérifiés dans Q3. Reconstruction distincte.",
-      "delta_0212": "Repères nodaux compatibles ajoutés depuis 0.2.12. Q3 reste documentaire en PR 214.",
+      "delta_0212": "Repères nodaux compatibles ajoutés depuis 0.2.12. Q3 documentaire intégré par PR #214 dans 9dfe4cb1571fa80279ca86796fb0448038b3c07d.",
       "release_wording": "Résultantes disponibles selon méthode de récupération. Les champs reconstruits ont une portée distincte."
     },
     {
@@ -1049,16 +1055,18 @@
       "capability": "Campagne L04-B TET10",
       "availability": "EXPERIMENTAL",
       "formulation": "Étude de traction affine non linéaire à incréments",
-      "usage": "Bloc TET10 à quatre états du dossier PR 215",
+      "usage": "Bloc TET10 affine à quatre états du dossier L04-B #215, avec correction de récupération documentée dans L04-B-bis #218.",
       "qualification": "NOT_DEMONSTRATED",
       "observables": "Déplacements et réactions du cube affine sur quatre états. PASS_NATIVE_NONLINEAR_AFFINE_BENCHMARK sur le témoin. Le FAIL historique de localisation des points est conservé.",
       "evidence": [
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/215",
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218"
+        "research/l04_b/REPORT.md",
+        "research/l04_b/VERDICTS.json",
+        "research/l04_b_bis/REPORT.md",
+        "research/l04_b_bis/RECOVERY_CONTRACT.md"
       ],
-      "limitations": "Sur la tête cible 77a92c88, le correctif des coordonnées n’est pas intégré. #218 approuve la correction bornée, sous condition d’intégration. Les coordonnées post-traitées de #215 restent en FAIL historique. Pas de validation globale C48 ni de qualification générale.",
-      "delta_0212": "Travail postérieur à 0.2.12 sur branche séparée.",
-      "release_wording": "L04-B propose une preuve mécanique bornée du cube affine. La correction de localisation est approuvée séparément sous condition d’intégration."
+      "limitations": "Le PASS_NATIVE_NONLINEAR_AFFINE_BENCHMARK de #215 concerne le témoin mécanique et ses quatre états. Son FAIL historique de localisation des coordonnées des points de Gauss reste conservé. La correction L04-B-bis est intégrée via #218. Ni ces preuves ni le témoin n’établissent précision globale C48 ou qualification générale du post-traitement.",
+      "delta_0212": "L04-B recherche intégrée le 2026-12-16 via #215, merge 3d64196fbd4e997f53019f2f9d16e89af7317277. Correctif de localisation #218 intégré le 2026-12-16, merge cc1fa90c704681237fa940275ecb1ab93c5336d6. Verdict mécanique et correction limitée, sans promotion générale.",
+      "release_wording": "Le témoin mécanique affine L04-B et la correction de localisation L04-B-bis ont des preuves distinctes et bornées. Les échecs historiques et l’absence de qualification générale sont conservés."
     },
     {
       "id": "R0A-062",
@@ -1068,29 +1076,34 @@
       "formulation": "Convergence temporelle Newmark sur un degré libre",
       "usage": "Témoin TET4 à pas raffinés du dossier PR 216",
       "qualification": "NOT_DEMONSTRATED",
-      "observables": "Ordre 1,9672 à 1,9991 proposé avec avertissements et résidu absolu",
+      "observables": "PASS_BOUNDED_TEMPORAL_CONVERGENCE. Ordres observés 1,9672 à 1,9991 sur les observables et quatre pas. Résidu terminal natif dépasse 10⁻⁸ N aux trois pas raffinés, avec WARNING conservé.",
       "evidence": [
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/216"
+        "research/l03_c/REPORT.md",
+        "research/l03_c/RESULTS.json",
+        "research/l03_c/CONVERGENCE_ORDERS.csv"
       ],
-      "limitations": "Étude hors de la cible 77a92c88. Décision et intégration distinctes encore ouvertes. Pas de convergence spatiale démontrée.",
-      "delta_0212": "Travail postérieur à 0.2.12 sur branche séparée.",
-      "release_wording": "L03-C propose une convergence temporelle bornée au témoin à un degré libre."
+      "limitations": "Étude intégrée par #216. Témoin linéaire non amorti TET4 à un seul degré libre sur 0,8 ms. Les trois raffinements dépassent le seuil absolu du résidu terminal, les sorties API sont PASS et les verdicts de vérification WARNING. Aucune convergence spatiale, résonance mal conditionnée ou validation expérimentale générale.",
+      "delta_0212": "Preuve L03-C intégrée via merge 5020c70dd4fc435094dc5194fe31aa50439e6556 le 2026-12-15 23:54:56 UTC. Aucun changement d’implémentation ou promotion de qualification.",
+      "release_wording": "L03-C vérifie une convergence temporelle bornée de Newmark sur le témoin TET4 décrit. Les avertissements de résidu terminal restent partie des résultats."
     },
     {
       "id": "R0A-063",
       "domain": "Harmonique",
       "capability": "Témoin L03-B2 bis TET4",
       "availability": "EXPERIMENTAL",
-      "formulation": "Réponse directe de trois degrés libres sans amortissement",
-      "usage": "Quatre fréquences du dossier PR 212",
+      "formulation": "Superposition modale réduite (modal_superposition) avec base et projections pour la réponse harmonique. La solution directe est utilisée seulement comme oracle de référence.",
+      "usage": "TET4 à trois degrés libres, sans amortissement, quatre fréquences du témoin L03-B2 bis intégré.",
       "qualification": "NOT_DEMONSTRATED",
-      "observables": "Déplacements complexes et résidu du témoin, erreur relative maximale 2,579e-15",
+      "observables": "PASS_DISCRETE_HARMONIC_BENCHMARK sur la route réduite. Erreur complexe maximale 2,579e-15, écart de phase 0 rad, résidu normalisé 7,244e-16, erreur rétrograde 1,085e-16.",
       "evidence": [
-        "https://github.com/emptiesvoid-cloud/QF_solver/pull/212"
+        "research/l03_b2/bis/VERDICTS.json",
+        "research/l03_b2/bis/CLOSEOUT.md",
+        "research/l03_b2/bis/README.md",
+        "src/solveur/core/analyses/reduced_harmonic.py"
       ],
-      "limitations": "Étude hors de la cible 77a92c88. Efforts natifs, amortissement et convergence spatiale non vérifiés. BLOCKED initial conservé.",
-      "delta_0212": "Travail postérieur à 0.2.12 sur branche séparée.",
-      "release_wording": "L03-B2 bis propose une vérification harmonique discrète bornée."
+      "limitations": "Résultat natif PASS avec WARNING car la route reste expérimentale. Le BLOCKED initial est conservé comme échec historique. Efforts/réactions natifs NOT_VERIFIED_NATIVE_POST. Amortissement audité mais non exécuté. Convergence spatiale non évaluée sur un seul élément. Le produit ne reçoit aucune qualification générale.",
+      "delta_0212": "Dossier B2 bis et correction de provenance intégrés par #212, merge 67281a7880b04e65f25b06529a96128c110012d8 le 2026-12-15 23:21:33 UTC. Le témoin réduit s’appuie sur la route modal_superposition. Aucun changement de statut générique.",
+      "release_wording": "L03-B2 bis vérifie la réponse harmonique réduite d’un TET4 à trois degrés libres et quatre fréquences sans amortissement. La méthode directe sert uniquement d’oracle. Le statut générique de la route reste EXPERIMENTAL_ROUTE."
     },
     {
       "id": "R0A-064",
@@ -1867,9 +1880,9 @@
       "id": "R0A-111",
       "domain": "Post-traitement",
       "capability": "Correction L04-B-bis des points de Gauss",
-      "availability": "EXPERIMENTAL",
+      "availability": "IMPLEMENTED",
       "formulation": "Position référentielle isoparamétrique X(ξ) = Σ Nₐ(ξ) Xₐ, distincte de la position actuelle",
-      "usage": "Correction candidate pour les routes et éléments contrôlés dans #218, non intégrée à la cible 77a92c88",
+      "usage": "Correction intégrée à la cible 9dfe4cb pour les routes et éléments contrôlés par #218.",
       "qualification": "OWNER_ACCEPTED_BOUNDED",
       "observables": "24 sites terminaux et 96 positions sur quatre états TET10 Hammer4. Erreur maximale normalisée 8,01 × 10⁻¹⁷ pour un seuil 10⁻¹⁰. Écart historique reproduit de 33,541 mm. Autres champs JSON, CSV et VTU identiques selon contrat. Matrice de 20 combinaisons et 200 sites.",
       "evidence": [
@@ -1878,9 +1891,28 @@
         "https://github.com/emptiesvoid-cloud/QF_solver/blob/d38010c0825fe2333889605745407fdf049de333/research/l04_b_bis/RECOVERY_CONTRACT.md",
         "https://github.com/emptiesvoid-cloud/QF_solver/blob/d38010c0825fe2333889605745407fdf049de333/research/l04_b_bis/REGRESSION_MATRIX.json"
       ],
-      "limitations": "PASS_GAUSS_POINT_LOCALIZATION_FIX approuvé par Owner pour les cas vérifiés. Intégration sérielle et vérification après intégration confiées à R0-B. Le FAIL historique de #215 demeure. Les sorties centroïdales hors contrat, le transfert C48 et la qualification générale du post-traitement restent non démontrés. La précision Cauchy intertrajectoires C48 reste en FAIL, la quadrature non affine en PARTIAL.",
-      "delta_0212": "Correction du candidat #218 postérieure à 0.2.12. La cible actuelle ne contient pas la correction.",
-      "release_wording": "La correction de localisation référentielle est approuvée sur les routes et éléments vérifiés. Sa disponibilité dans la release dépend de son intégration."
+      "limitations": "PASS_GAUSS_POINT_LOCALIZATION_FIX approuvé par Owner pour les cas vérifiés et intégré. Le FAIL historique de localisation publié par #215 demeure dans la chronologie. Les sorties centroïdales hors contrat, le transfert C48 et la qualification générale du post-traitement restent non démontrés. La précision Cauchy intertrajectoires C48 demeure FAIL et la quadrature non affine PARTIAL.",
+      "delta_0212": "Correction du candidat #218 intégrée par merge cc1fa90c704681237fa940275ecb1ab93c5336d6 le 2026-12-16 01:44:52 UTC. Portée contrôlée uniquement, pas de qualification générique.",
+      "release_wording": "Les positions référentielles des points de Gauss sont corrigées et vérifiées sur les routes et éléments enregistrés. Cette décision n’étend pas la qualification du post-traitement."
+    },
+    {
+      "id": "R0A-112",
+      "domain": "Transitoire",
+      "capability": "HEX8-L1 en dynamique",
+      "availability": "NOT_IMPLEMENTED",
+      "formulation": "Aucune route Newmark ou dynamique HEX8-L1 implémentée dans le périmètre démontré",
+      "usage": "Aucun usage produit déclaré",
+      "qualification": "NOT_APPLICABLE",
+      "observables": "Aucune observation dynamique HEX8-L1",
+      "evidence": [
+        "research/l03_c/REPORT.md",
+        "research/l03_b2/REPORT.md",
+        "research/l03_b2/bis/VERDICTS.json",
+        "research/l03_a/REPORT.md"
+      ],
+      "limitations": "La dynamique HEX8-L1 est explicitement hors de la clôture L03. La preuve statique J7-L1 sur une observation n’implique aucune disponibilité dynamique.",
+      "delta_0212": "Aucun ajout dynamique HEX8-L1 dans les merges L03. Absence de promotion depuis 0.2.12.",
+      "release_wording": "HEX8-L1 dynamique n’est pas implémenté dans la portée produit auditée."
     }
   ]
 }

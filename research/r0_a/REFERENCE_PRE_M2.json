@@ -1,0 +1,981 @@
+{
+  "git_commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
+  "git_tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+  "runtime_roots_and_packaging": [
+    {
+      "path": "src",
+      "git_object": "3858382656e37b91ea28845319d23a555512b1d4"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_object": "99f273e44083986ae1b0ebdc138ae4e2ba2ce1ab"
+    },
+    {
+      "path": "MANIFEST.in",
+      "git_object": "9929267641318d77f5b68f0de35b284fe33d96b6"
+    },
+    {
+      "path": "qf_solver.py",
+      "git_object": "d6ac7b5df6def30de74deba62796f846be68581e"
+    },
+    {
+      "path": "mitc4_solver.py",
+      "git_object": "e9723b4296ca07a88e1869d60bc964f186675d41"
+    }
+  ],
+  "candidate_200": {
+    "head": "4a8e2f90cba1cd23b87fbdca4ee1889f06369b92",
+    "state": "EXCLUDED",
+    "candidate_fork_base": "451b6e124701248142513a3226d949123c7c0b9d",
+    "changed_source_blobs": {
+      "src/solveur/core/assembly/assembler.py": {
+        "excluded_candidate_blob": "c0aa2aa5e8b1113d70130d19aabd83870fdb38f3",
+        "baseline_blob": "a66d740c34295616805b532f026e8247d2ea5bb2"
+      },
+      "src/solveur/core/audit.py": {
+        "excluded_candidate_blob": "7d387d7bf53703469ad1de3a044018efbff1c7df",
+        "baseline_blob": "d24fe016ac4f9c6281ce0b037c660971fd7648e5"
+      },
+      "src/solveur/elements/registry.py": {
+        "excluded_candidate_blob": "12195166c3a97469625b861dd08e9c606c51cad0",
+        "baseline_blob": "467a75872f575e3c5fb9bf4676190d268abb7f87"
+      },
+      "src/solveur/elements/shell/mitc4/adapter.py": {
+        "excluded_candidate_blob": "38cf4881d4a6bc5d1e16c54bccdb2127d93525be",
+        "baseline_blob": "ec4d6b02258b07fe9463df3a83cc5aa8cc817499"
+      },
+      "src/solveur/elements/shell/mitc4/element.py": {
+        "excluded_candidate_blob": "7070eb845512365e3818d7c5c468fe9b57670593",
+        "baseline_blob": "7c9f7364ceb361c6072b182465ea28b9571a94bd"
+      },
+      "src/solveur/post/audit.py": {
+        "excluded_candidate_blob": "c334065f3a4ccd609b2cd643bae7fcd4d4686911",
+        "baseline_blob": "2745a10b9a49e5c5ef830f18a4367fa73183dd5e"
+      },
+      "src/solveur/post/stress.py": {
+        "excluded_candidate_blob": "413815c95cdeb71bce7d8a14bdf7dccd23278db5",
+        "baseline_blob": "968498917ee9aa2406c164f138e887fc9c08b3d1"
+      }
+    }
+  },
+  "l04_b_bis": {
+    "state": "CORRECTED_VERIFIED_BOUNDED",
+    "scope": "Reference Gauss positions in verified finite-kinematic recovery routes",
+    "pr": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
+    "reviewed_head": "d38010c0825fe2333889605745407fdf049de333",
+    "max_historical_discrepancy_m": 0.033541019662496854,
+    "candidate_max_error_normalized": 8.01e-17,
+    "candidate_limit_normalized": 1e-10,
+    "candidate_evidence_path": "research/l04_b_bis/REPORT.md"
+  },
+  "harmonic_patch_present": true,
+  "non_regression": [
+    {
+      "code": "distribution",
+      "observable": "Wheel directe, wheel du sdist et contrats d’installation",
+      "scope": "Ubuntu et Windows, Python 3.10 à 3.13",
+      "reference_result": "8/8 cellules, provenance harmonique vérifiée si #212 intégrée",
+      "evidence_path": ".github/workflows/candidate-distribution-030.yml",
+      "git_blob_at_target": "690e6e40b332e6dc04ef15a71812648cb9769883",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "l01",
+      "observable": "L01 natif installé",
+      "scope": "8 constructions, proposition, 8 prévols, 2 pilotes, 6 cellules et revue indépendante",
+      "reference_result": "26/26, séparés du contrôle agrégateur. Conserver les WARNING des résultats.",
+      "evidence_path": ".github/workflows/l01-mechanical-ci.yml",
+      "git_blob_at_target": "7be62a4c3c5023001ac45c29f86247886f5c0c81",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "api",
+      "observable": "API, manifeste et distributions",
+      "scope": "Imports qf_solver, CLI qf-solver, sérialisation des routes présentes",
+      "reference_result": "Contrats JSON et artefacts identifiés par SHA Git. Relever les erreurs, champs ou gardes modifiés.",
+      "evidence_path": "docs/reference/qf_solver_api.md",
+      "git_blob_at_target": "fcf68c83437b87c9a0061ce1abbc4f9204a510eb",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "shell",
+      "observable": "MITC3 et MITC4 isotropes",
+      "scope": "B1, B2a, B2b et Q3 à maillages, charges et empreintes fixés",
+      "reference_result": "SHELL_RESEARCH_CLOSED_FOR_030 documentaire. Statuts par empreinte. Préserver les défauts de cisaillement MITC3, refus B4, Raasch, limites N/M/Q et les deux UZ signés Scordelis–Lo 40×40.",
+      "evidence_path": "research/l02_q3/SHELL_FINAL_REPORT.md",
+      "git_blob_at_target": "34101c5082b64b8ac3307d26fba0ef517e7a7a4a",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "b3f",
+      "observable": "Cisaillement MITC3",
+      "scope": "Reproduction polynomiale et travaux généralisés",
+      "reference_result": "Six mouvements rigides vérifiés. Kirchhoff quadratique vérifié au seuil RMS/θ 10⁻⁸, quatre cubiques en échec. Cisaillement uniforme D3 atténué, erreur 92,6383 % à 25 mm et 76,1499 % à 12,5 mm. Contraste AC/BD et redistribution après équilibre à suivre.",
+      "evidence_path": "research/l02_b3f/REPORT.md",
+      "git_blob_at_target": "67a4244d0efa5ef93eb94eb392ef4a49ce218628",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "b3_release",
+      "observable": "Cisaillement MITC3 en plaque et tenue de la flèche",
+      "scope": "Plaques régulières N3 de 40×32 cellules, 2 et 20 mm, appuis et charge B1",
+      "reference_result": "Cisaillement Q en L² en échec à 74,804911 % et 15,811440 % pour une limite de 10 %. Conserver les résultats de flèche, travail et moments.",
+      "evidence_path": "research/l02_q3/RELEASE_SHELL_LIMITATIONS.md",
+      "git_blob_at_target": "441cea782de72b93af9cec5e29859e3f531895cd",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "shell_native",
+      "observable": "Récupération des champs de coque",
+      "scope": "Centres, faces et moyennes nodales B2a sous compatibilité de repère et de section",
+      "reference_result": "Axes, signe, nombre de contributions, incompatibilités et masques de présence. Champs distribués natifs NOT_VERIFIED_NATIVE_POST.",
+      "evidence_path": "research/l02_b2a/REPERE.md",
+      "git_blob_at_target": "ed9e3f043da23869313946222722817836c6808e",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "b4e",
+      "observable": "Membrane MITC4",
+      "scope": "Champ archivé D₂ et sept références sur la poutre pré-vrillée",
+      "reference_result": "12,7687 N/m bilinéaire et 12,5835 à 13,3207 N/m sur l’hélicoïde. Conserver les échecs globaux et l’exclusion du candidat #200.",
+      "evidence_path": "research/l02_b4e/REPORT.md",
+      "git_blob_at_target": "4b0313e7e3bd6eb665f7678f023399f411fb87a9",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "b5c",
+      "observable": "Directeur MITC4",
+      "scope": "Bandes cylindriques 8, 16 et 32 segments sur champs prescrits",
+      "reference_result": "PERSISTENT_DISCRETE_DIRECTOR_COUPLING, limites de torsion 2,619750 et 1,309875 µJ. Part dans la flèche de Raasch indéterminée.",
+      "evidence_path": "research/l02_b5c/REPORT.md",
+      "git_blob_at_target": "9f94526125e9b6e3e5511b96e55a281e27754cdc",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "j23",
+      "observable": "Transfert J23 TET10",
+      "scope": "Newmark direct, grille et pas archivés",
+      "reference_result": "PASS_TRANSFER sur huit comparaisons L03-A, résultat PASS et audit de résidu terminal WARNING.",
+      "evidence_path": "research/l03_a/REPORT.md",
+      "git_blob_at_target": "a7b2f72b7c2bc64c316354802b8ce62e8989b9c3",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "modal",
+      "observable": "Modes TET4",
+      "scope": "Mode simple et sous-espace du doublet L03-B1, archives L01",
+      "reference_result": "PASS_ARCHIVED_MODAL_TRANSFER. Comparer les fréquences et le projecteur du doublet. Préserver les conventions de masse et la portée à une seule grille.",
+      "evidence_path": "research/l03_b1/REPORT.md",
+      "git_blob_at_target": "e6cc078f7df97daf470aa18357646d2fce9f0818",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "harmonic",
+      "observable": "Harmonique TET4",
+      "scope": "Un TET4, quatre fréquences gelées, trois DDL libres, sans amortissement",
+      "reference_result": "BLOCKED initial et PASS_DISCRETE_HARMONIC_BENCHMARK après correction. Erreur relative max 2,579 × 10⁻¹⁵, audit WARNING. Efforts et réactions natifs hors contrôle.",
+      "evidence_path": "research/l03_b2/bis/VERDICTS.json",
+      "git_blob_at_target": "39e49c13cb082b1420a9856623261ccdd9b4e770",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "newmark",
+      "observable": "Newmark TET4",
+      "scope": "Un DDL libre, 20, 10, 5 et 2,5 µs, horizon 0,8 ms",
+      "reference_result": "PASS_BOUNDED_TEMPORAL_CONVERGENCE, ordres 1,9672 à 1,9991, quatre WARNING et trois dépassements terminaux. Convergence spatiale générale ouverte.",
+      "evidence_path": "research/l03_c/REPORT.md",
+      "git_blob_at_target": "90e725ea74e27b74e1fcac2bb9a97659443ab9e1",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "c48",
+      "observable": "Non-linéarité C48 historique",
+      "scope": "Archives C48, cinématique imposée et comparaison entre trajectoires",
+      "reference_result": "91 contrôles historiques reproduits, 580 271 composantes hors seuil sur 580 608. Transfert NOT_DEMONSTRATED, quadrature non affine PARTIAL.",
+      "evidence_path": "research/l04_a/VERDICTS.json",
+      "git_blob_at_target": "233799784205df31d7db280a323b29cc37c4ab7e",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "tet10_affine",
+      "observable": "Non-linéarité TET10 affine StVK",
+      "scope": "Quatre états à charge morte, nonlinear_static total_lagrangian, Hammer4",
+      "reference_result": "PASS_NATIVE_NONLINEAR_AFFINE_BENCHMARK, 24 entrées tensoriellement cohérentes. Coordinates FAIL historique, écart maximal 33,54 mm. Récupération historique PARTIAL, audit WARNING et écart de supervision conservés.",
+      "evidence_path": "research/l04_b/VERDICTS.json",
+      "git_blob_at_target": "ef08ff1ebf17816fd9eb23d8ef88f014e0fa3b2b",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "gauss",
+      "observable": "Localisation référentielle en cinématique finie",
+      "scope": "96 positions de quatre checkpoints L04-B, dont 24 au terminal, et témoins imposés",
+      "reference_result": "PASS_GAUSS_POINT_LOCALIZATION_FIX. Maximum 8,01 × 10⁻¹⁷ du diamètre, seuil 10⁻¹⁰. Préserver la convention référentielle, les indices et l’association positions–tenseurs.",
+      "evidence_path": "research/l04_b_bis/REGRESSION_MATRIX.json",
+      "git_blob_at_target": "177fed2a1ea107a45c0c55d7ede42d7abfa4658d",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "j7",
+      "observable": "J7 HEX8-L1 16×2×2",
+      "scope": "Exact JSON, traction distribuée, linear_static/direct SciPy",
+      "reference_result": "QUALIFIED_BOUNDED pour l’unique déplacement UZ signé pondéré de bout. Route expérimentale, réserve dynamique conservée.",
+      "evidence_path": "src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json",
+      "git_blob_at_target": "09282e4d9bb81e36972a9b7018493de4ba5879f1",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "hex20_r4",
+      "observable": "HEX20 R4 à deux mots",
+      "scope": "Observations archivées du JSON exact, équilibre à l’origine en deux mots",
+      "reference_result": "QUALIFIED_BOUNDED pour le sous-ensemble déclaré. Conserver le défaut en précision simple et la portée distincte regular-L2.",
+      "evidence_path": "src/solveur/compatibility/hex20_r4_030_owner_promotion.json",
+      "git_blob_at_target": "7a7ec999ff7aafc3a78e3f68bd78bc86500f64aa",
+      "availability_at_target": "PRESENT"
+    },
+    {
+      "code": "qualifications",
+      "observable": "Statuts officiels",
+      "scope": "Registre historique et manifestes de portée embarqués",
+      "reference_result": "Comparer empreintes, routes et observables aux fichiers du manifeste produit. Toute promotion exige une décision distincte.",
+      "evidence_path": "qualification/0_2_8/consolidated_registry.json",
+      "git_blob_at_target": "1cf0b223814c62cb41cf42a7ef9ed2927da221b7",
+      "availability_at_target": "PRESENT"
+    }
+  ],
+  "solver_source_tree": "c0b65dba4ce778a3557c7a8f15cda078e97e7536",
+  "audit_reference_kind": "integrated_target_before_r0_a_pr_217",
+  "integration_sequence": [
+    {
+      "pr": 209,
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/209",
+      "receipts": [
+        {
+          "phase": "before",
+          "sha256_receipt": "ef06bff451d2a139d871ee269fe5147685b39039800f39688de2bd3fad7bd11e",
+          "pr_head": "676acf00b9740f87c080f55a004d70592c4c3596",
+          "pr_base": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+          "revision": {
+            "commit": "4403be7d2c00facb2fa62b290af837b78d452dba",
+            "tree": "ffb8eb0567d3ffc16271827061771208c2c9c492",
+            "parents": [
+              "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+              "676acf00b9740f87c080f55a004d70592c4c3596"
+            ]
+          },
+          "event": "pull_request",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49663645188/job/152969914142",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49663645188"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49663645157/job/152971200862",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49663645157"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49663645497/job/152978781965",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49663645497"
+            }
+          ],
+          "receipt_name": "PR-209-before.json"
+        },
+        {
+          "phase": "after",
+          "sha256_receipt": "e4ecd94f0b725e125c11cad9eff2da35830428f7dad3fa413397259720b6a5d4",
+          "pr_head": "676acf00b9740f87c080f55a004d70592c4c3596",
+          "pr_base": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+          "revision": {
+            "commit": "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+            "tree": "ffb8eb0567d3ffc16271827061771208c2c9c492",
+            "parents": [
+              "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+              "676acf00b9740f87c080f55a004d70592c4c3596"
+            ]
+          },
+          "event": "push",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852110/job/152981114740",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852110"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852212/job/152982585015",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852212"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852127/job/152989580278",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852127"
+            }
+          ],
+          "receipt_name": "PR-209-after.json"
+        }
+      ]
+    },
+    {
+      "pr": 212,
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/212",
+      "receipts": [
+        {
+          "phase": "before",
+          "sha256_receipt": "3647bc05d4e3aa35be6a241740f393f2b1c1b7a1a45668689643dc6720aaea84",
+          "pr_head": "c8e52206d9938025355409069551089ce89aa3d2",
+          "pr_base": "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+          "revision": {
+            "commit": "57462dc6f99d1ec7502530a427920250e014b282",
+            "tree": "e7718e1394028c4cc9e5cba8dac2bc7b37880a74",
+            "parents": [
+              "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+              "c8e52206d9938025355409069551089ce89aa3d2"
+            ]
+          },
+          "event": "pull_request",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49669889931/job/152991780175",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49669889931"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49669889825/job/152992909830",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49669889825"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49669889846/job/153000312832",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49669889846"
+            }
+          ],
+          "receipt_name": "PR-212-before.json"
+        },
+        {
+          "phase": "after",
+          "sha256_receipt": "4c7bd62d03eb5c5b503f4fb11dea97fe35cf52cdca05c9c68c3aba591b3e8137",
+          "pr_head": "c8e52206d9938025355409069551089ce89aa3d2",
+          "pr_base": "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+          "revision": {
+            "commit": "67281a7880b04e65f25b06529a96128c110012d8",
+            "tree": "e7718e1394028c4cc9e5cba8dac2bc7b37880a74",
+            "parents": [
+              "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+              "c8e52206d9938025355409069551089ce89aa3d2"
+            ]
+          },
+          "event": "push",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925106/job/153002286388",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925106"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925072/job/153003263292",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925072"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672927137/job/153010808710",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672927137"
+            }
+          ],
+          "receipt_name": "PR-212-after.json"
+        }
+      ]
+    },
+    {
+      "pr": 216,
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/216",
+      "receipts": [
+        {
+          "phase": "before",
+          "sha256_receipt": "1ae61a5b21f6884b4d66314b88b870b263028fd8a541c5e1868618f6fabf2a35",
+          "pr_head": "a89e0f63a69fc0520f35d1b9f32d071f3e46450e",
+          "pr_base": "67281a7880b04e65f25b06529a96128c110012d8",
+          "revision": {
+            "commit": "258a6a3aa965235c03ddaf58b0377fb20ed1406b",
+            "tree": "efd14c82a0e086a27f99344d7fe4e989100733e1",
+            "parents": [
+              "67281a7880b04e65f25b06529a96128c110012d8",
+              "a89e0f63a69fc0520f35d1b9f32d071f3e46450e"
+            ]
+          },
+          "event": "pull_request",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787371/job/153012583056",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787371"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787419/job/153013870495",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787419"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787477/job/153019599471",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787477"
+            }
+          ],
+          "receipt_name": "PR-216-before.json"
+        },
+        {
+          "phase": "after",
+          "sha256_receipt": "021724cfdca94b14ef0e235eb9c6d8ea0e01361df139b0d568def29118d4d5a3",
+          "pr_head": "a89e0f63a69fc0520f35d1b9f32d071f3e46450e",
+          "pr_base": "67281a7880b04e65f25b06529a96128c110012d8",
+          "revision": {
+            "commit": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+            "tree": "efd14c82a0e086a27f99344d7fe4e989100733e1",
+            "parents": [
+              "67281a7880b04e65f25b06529a96128c110012d8",
+              "a89e0f63a69fc0520f35d1b9f32d071f3e46450e"
+            ]
+          },
+          "event": "push",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391794/job/153021607887",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391794"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391854/job/153022535258",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391854"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391990/job/153029932898",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391990"
+            }
+          ],
+          "receipt_name": "PR-216-after.json"
+        }
+      ]
+    },
+    {
+      "pr": 213,
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/213",
+      "receipts": [
+        {
+          "phase": "before",
+          "sha256_receipt": "ec6cd77a1a7433825de0e9b8515cc46bd600bd01f6251430421911a2621ef307",
+          "pr_head": "b7f838d9afee789dbed809666c177529264b8e25",
+          "pr_base": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+          "revision": {
+            "commit": "946f7d2cfda68fae1aef52eff1b0a7cef9aa2caa",
+            "tree": "08e12ecd4b1983b2659af90f81f6f4704bfa3994",
+            "parents": [
+              "5020c70dd4fc435094dc5194fe31aa50439e6556",
+              "b7f838d9afee789dbed809666c177529264b8e25"
+            ]
+          },
+          "event": "pull_request",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289991/job/153031678577",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289991"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289999/job/153032996136",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289999"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681290017/job/153039825164",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681290017"
+            }
+          ],
+          "receipt_name": "PR-213-before.json"
+        },
+        {
+          "phase": "after",
+          "sha256_receipt": "5a8bc0dd233dbedc434e6aceb0b9f3da4f3be93beb1ad084b45e02f145434107",
+          "pr_head": "b7f838d9afee789dbed809666c177529264b8e25",
+          "pr_base": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+          "revision": {
+            "commit": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+            "tree": "08e12ecd4b1983b2659af90f81f6f4704bfa3994",
+            "parents": [
+              "5020c70dd4fc435094dc5194fe31aa50439e6556",
+              "b7f838d9afee789dbed809666c177529264b8e25"
+            ]
+          },
+          "event": "push",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227461/job/153041925236",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227461"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227412/job/153043050755",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227412"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227734/job/153049518561",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227734"
+            }
+          ],
+          "receipt_name": "PR-213-after.json"
+        }
+      ]
+    },
+    {
+      "pr": 215,
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/215",
+      "receipts": [
+        {
+          "phase": "before",
+          "sha256_receipt": "b03a5218b68c82dc207f4a1af175a0b6c2a74bf0c1119c41b3ad2db5991f2da7",
+          "pr_head": "b86f3fb60bc74a4a64130916daa5932d19e2dce5",
+          "pr_base": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+          "revision": {
+            "commit": "5cb521009d270e36e8731789187a6a7693cf1605",
+            "tree": "049c6ac3a91945a481ea048928188fd54a9756db",
+            "parents": [
+              "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+              "b86f3fb60bc74a4a64130916daa5932d19e2dce5"
+            ]
+          },
+          "event": "pull_request",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108967/job/153051945630",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108967"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108893/job/153053480524",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108893"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108940/job/153059354096",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108940"
+            }
+          ],
+          "receipt_name": "PR-215-before.json"
+        },
+        {
+          "phase": "after",
+          "sha256_receipt": "a67e9d589fd2aa5550c82d240c5a9ed675c6d6c49a6de87ce652e5b70f53d448",
+          "pr_head": "b86f3fb60bc74a4a64130916daa5932d19e2dce5",
+          "pr_base": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+          "revision": {
+            "commit": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+            "tree": "049c6ac3a91945a481ea048928188fd54a9756db",
+            "parents": [
+              "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+              "b86f3fb60bc74a4a64130916daa5932d19e2dce5"
+            ]
+          },
+          "event": "push",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810733/job/153061123199",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810733"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810705/job/153061999639",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810705"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810973/job/153069025101",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810973"
+            }
+          ],
+          "receipt_name": "PR-215-after.json"
+        }
+      ]
+    },
+    {
+      "pr": 218,
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
+      "receipts": [
+        {
+          "phase": "before",
+          "sha256_receipt": "5c928af8f7f554930c1094bc92a4cdddad829b095a92c00a6e82c99b5946597a",
+          "pr_head": "270451e6cef68c9022aba155883220ce0ab3d214",
+          "pr_base": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+          "revision": {
+            "commit": "cae5690ed9605e5a077b54198cb6804aa7e1ff42",
+            "tree": "4654530636e71c2c362a7a7d2066e32b79e3030f",
+            "parents": [
+              "3d64196fbd4e997f53019f2f9d16e89af7317277",
+              "270451e6cef68c9022aba155883220ce0ab3d214"
+            ]
+          },
+          "event": "pull_request",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793089/job/153071202436",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793089"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793017/job/153072072886",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793017"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793025/job/153078211508",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793025"
+            }
+          ],
+          "receipt_name": "PR-218-before.json"
+        },
+        {
+          "phase": "after",
+          "sha256_receipt": "f8d428ea21fbbfc403347bc3648bf3f6bcba7a61f8331ee7d4a136e9a9a1b4fb",
+          "pr_head": "270451e6cef68c9022aba155883220ce0ab3d214",
+          "pr_base": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+          "revision": {
+            "commit": "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+            "tree": "4654530636e71c2c362a7a7d2066e32b79e3030f",
+            "parents": [
+              "3d64196fbd4e997f53019f2f9d16e89af7317277",
+              "270451e6cef68c9022aba155883220ce0ab3d214"
+            ]
+          },
+          "event": "push",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444820/job/153080173854",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444820"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444796/job/153081288176",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444796"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444920/job/153086680701",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444920"
+            }
+          ],
+          "receipt_name": "PR-218-after.json"
+        }
+      ]
+    },
+    {
+      "pr": 214,
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/214",
+      "receipts": [
+        {
+          "phase": "before",
+          "sha256_receipt": "6398db7cafc1fc0ea0d354425f3cc8abdc0224802bed8a721e60e4d6c10c88bc",
+          "pr_head": "b302aa3a1111abd0ca7343d5fbd6a01df3ef5c93",
+          "pr_base": "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+          "revision": {
+            "commit": "e4abf801287c2d0de9b43f8bd48050f773a0739e",
+            "tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+            "parents": [
+              "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+              "b302aa3a1111abd0ca7343d5fbd6a01df3ef5c93"
+            ]
+          },
+          "event": "pull_request",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884136/job/153088504803",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884136"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884248/job/153089555068",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884248"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884148/job/153095288000",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884148"
+            }
+          ],
+          "receipt_name": "PR-214-before.json"
+        },
+        {
+          "phase": "after",
+          "sha256_receipt": "6228e4965cdbff7015c63496d94df780a185c6bd61839b2c46fcbbfdcf67aa28",
+          "pr_head": "b302aa3a1111abd0ca7343d5fbd6a01df3ef5c93",
+          "pr_base": "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+          "revision": {
+            "commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
+            "tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+            "parents": [
+              "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+              "b302aa3a1111abd0ca7343d5fbd6a01df3ef5c93"
+            ]
+          },
+          "event": "push",
+          "checks": [
+            {
+              "name": "qf-030-software-complete",
+              "passed_dependencies": 1,
+              "expected_dependencies": 1,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49700636668/job/153097674465",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49700636668"
+            },
+            {
+              "name": "qf-030-distribution-complete",
+              "passed_dependencies": 8,
+              "expected_dependencies": 8,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49700636844/job/153098467697",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49700636844"
+            },
+            {
+              "name": "qf-030-l01-complete",
+              "passed_dependencies": 26,
+              "expected_dependencies": 26,
+              "app_id": 15368,
+              "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49700636696/job/153104164340",
+              "workflow_url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49700636696"
+            }
+          ],
+          "receipt_name": "PR-214-after.json"
+        }
+      ]
+    }
+  ],
+  "scientific_manifest_verification": {
+    "scope_commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
+    "listed_entries": 611,
+    "verified_entries": 611,
+    "differences": 0,
+    "receipt_sha256": "1b2c43d98b08e157d5054933162054f3a29bcdf5af5fd09d07c8b9dc7d3be4c6",
+    "campaigns": {
+      "l02_b3f": {
+        "verified": 88,
+        "listed": 88,
+        "manifest_git_blob": "b510156d68e82950d05941cfec6f5ed86dd58cc1",
+        "differences": {}
+      },
+      "l02_b4e": {
+        "verified": 54,
+        "listed": 54,
+        "manifest_git_blob": "6876dd120ea07ba89dcbfe6a51670993f7c0461a",
+        "differences": {}
+      },
+      "l02_b5c": {
+        "verified": 49,
+        "listed": 49,
+        "manifest_git_blob": "afab0334084f92c2736fe6511e40d8b4ac403efe",
+        "differences": {}
+      },
+      "l03_a": {
+        "verified": 54,
+        "listed": 54,
+        "manifest_git_blob": "b1bdaa1f247dd32a3125f4105e3a2d8d8a39db5e",
+        "differences": {}
+      },
+      "l03_b1": {
+        "verified": 73,
+        "listed": 73,
+        "manifest_git_blob": "6b8dc1f299d9d1a1ce9c0f8434fbe7dfa6e0628c",
+        "differences": {}
+      },
+      "l03_b2": {
+        "verified": 49,
+        "listed": 49,
+        "manifest_git_blob": "331e63c2c8364f5225781001f581f4dde38b3a60",
+        "differences": {}
+      },
+      "l03_b2/bis": {
+        "verified": 20,
+        "listed": 20,
+        "manifest_git_blob": "07e3641c37f1cd7c8f153e52c1606fe3d4ec7be0",
+        "differences": {}
+      },
+      "l04_a": {
+        "verified": 66,
+        "listed": 66,
+        "manifest_git_blob": "832bb1cac6249dc4e16a10486d9b48bb30e01cd0",
+        "differences": {}
+      },
+      "l02_q3": {
+        "verified": 10,
+        "listed": 10,
+        "manifest_git_blob": "a7c58901e0fa857188f5cf1cb8085985ac317365",
+        "differences": {}
+      },
+      "l04_b": {
+        "verified": 45,
+        "listed": 45,
+        "manifest_git_blob": "9bc5aeff9db264754ea36dbc16ae4ee952eb4278",
+        "differences": {}
+      },
+      "l03_c": {
+        "verified": 57,
+        "listed": 57,
+        "manifest_git_blob": "9ad4e06ffb20c6d367ae6227d6c262e78a60bd21",
+        "differences": {}
+      },
+      "l04_b_bis": {
+        "verified": 46,
+        "listed": 46,
+        "manifest_git_blob": "428c96b983c1f12649a7620f445a10d194ba6ed5",
+        "differences": {},
+        "verified_archive_only_members": {
+          "inputs/L04-B-public.zip": "cf7cd078b52b3f6f5b7d40252033e56c26aa8d368740744df02a962c3521ac37",
+          "terminal/after/element_results.csv": "a9ae390a3c459deb5c7be5e18d21c18954abe116696a5b039e13cc665b3e8e46",
+          "terminal/after/nodal_displacements.csv": "767c8337abcad707c0c8cb1fd1a929217ab43cafe1d9d11ec9f32d6dba5865e3",
+          "terminal/after/result.json": "745feb1d54c63aeb363598b14ba550216c684db2eba65ece2f3f4babe806d976",
+          "terminal/after/result.vtu": "78ed57bed0c9ba9959fa6566f022992154719e0acce4978777921ecf7d479044",
+          "terminal/before/element_results.csv": "761cab8d94bc01db96ec6991dd146f4b9c992239b05a0fbacb10127475d1dadc",
+          "terminal/before/nodal_displacements.csv": "767c8337abcad707c0c8cb1fd1a929217ab43cafe1d9d11ec9f32d6dba5865e3",
+          "terminal/before/result.json": "5b5e61ef19d9311b110fe9bbb6b6dba5ac1bf04c86d24c5ae270c6ecf1361d63",
+          "terminal/before/result.vtu": "78ed57bed0c9ba9959fa6566f022992154719e0acce4978777921ecf7d479044",
+          "tests/test_finite_kinematic_gauss_positions.py": "a85ae751d25a538d3ef6b62c8313843cdadbfb1f7b5ace230515ec625b6dc838",
+          "wheel/qf_solver-0.3.0-py3-none-any.whl": "d1407d6cd4de5bcb8a2e6886fb7e68b0d7730be59e15b4f70cbae07afbcb8c4c"
+        }
+      }
+    },
+    "interpretation": "Identity and integrity of the listed archived files; not a new FEM execution or general qualification.",
+    "receipt_name": "verif-sommes-FINAL.json"
+  },
+  "owner_handoff_and_restrictions": {
+    "shell": "SHELL_RESEARCH_CLOSED_FOR_030; generic MITC3 and MITC4 routes remain EXPERIMENTAL_ROUTE",
+    "l04": "PASS_GAUSS_POINT_LOCALIZATION_FIX in the verified scope; preserve prior localization FAIL, C48 trajectory FAIL, C48 transfer NOT_DEMONSTRATED and non-affine quadrature PARTIAL",
+    "hex8_l1_dynamic": "NOT_IMPLEMENTED",
+    "pr_217_ci": "Pending; checks on integrated target cannot substitute for checks on the future PR head."
+  }
+}

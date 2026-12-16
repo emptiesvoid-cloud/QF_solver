@@ -1,6 +1,6 @@
 {
   "schema": "qf-release-evidence-register-v1",
-  "baseline_commit": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+  "baseline_commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
   "q3_snapshot_commit": "53549f5adc7d942da2cf270e37b2366a8585b5b3",
   "hash_method": "SHA-256 of exact Git blob bytes, excluding working-tree line-ending conversions. Git object IDs identify the same bytes.",
   "scope_note": "Ce registre indexe les pièces citées et les sources sélectionnées. Un SHA atteste l’identité de la pièce, pas la validité mécanique ni une qualification nouvelle. Le statut d’intégration compare le blob du chemin à la base 77a92c88. Les résultats des PR distinctes restent attachés à leur commit. Les manifestes propres aux campagnes restent les références pour leurs pièces internes.",
@@ -16,7 +16,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B2A",
@@ -29,7 +35,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B2B",
@@ -42,7 +54,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/95c5274b51b579d5ccc98b8ace8ee7a93c9feb4e/research/l02_b2b/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B3A",
@@ -55,7 +73,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/71142ef4a7868e0ea0a435c6640481347d383e98/research/l02_b3a/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B3B",
@@ -68,7 +92,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/71142ef4a7868e0ea0a435c6640481347d383e98/research/l02_b3b/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B3C",
@@ -81,7 +111,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/86f840f269591834b4dfb3049943050434ba8606/research/l02_b3c/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B3D",
@@ -94,7 +130,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/334e05a8f646af636b67008d6fbb77ad219f1c58/research/l02_b3d/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B3E",
@@ -107,7 +149,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/7f9ae1ad66cd664d36e40999ea21fbb139de8b92/research/l02_b3e/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B3F",
@@ -118,9 +166,15 @@
       "kind": "campaign_report",
       "scope": "Champs cinématiques prescrits et condensation, causalité d’équilibre ouverte.",
       "status": "research_outside_Q3_base",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/9bd29f97fe29c4a236de055ab6371490180618c9/research/l02_b3f/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B4",
@@ -133,7 +187,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B4A",
@@ -146,7 +206,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/824a450b40c9bfb6e297783ea2be4abb373fd016/research/l02_b4a/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B4B",
@@ -159,7 +225,13 @@
       "status": "research_outside_Q3_base",
       "baseline_content": "absent_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/eb74dff1184d3f1d2af7645fa0c63a6c048891d8/research/l02_b4b/REPORT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "absent_at_final_baseline",
+      "integration_state": "not_present_at_final_baseline"
     },
     {
       "campaign": "L02-B4C",
@@ -172,7 +244,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/d3c7e084d491c8233d11448c555e646da2d39df0/research/l02_b4c/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B4D",
@@ -185,7 +263,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/3a03e0d36ab4127e4db741e268dd7d34234c7b16/research/l02_b4d/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B4E",
@@ -196,9 +280,15 @@
       "kind": "campaign_report",
       "scope": "Champ imposé D2 et bissectrice, résultat local uniquement.",
       "status": "research_outside_Q3_base",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/b9e373e4d7e72b7728a8076c700a53ac314d7943/research/l02_b4e/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B5",
@@ -211,7 +301,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/bee544960da6120c5d5ff09725b0224d2820f641/research/l02_b5/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B5A",
@@ -224,7 +320,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/54d844d3654759026ace03508d5db586992af06e/research/l02_b5a/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B5B",
@@ -237,7 +339,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/159908493bbc03ebc40afe1fb7a2c1caeddc839a/research/l02_b5b/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-B5C",
@@ -248,9 +356,15 @@
       "kind": "campaign_report",
       "scope": "Bande cylindrique, couplage discret persistant, causalité Raasch partielle.",
       "status": "research_outside_Q3_base",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/73cd7332f09868ae6959db14417a237d979f698a/research/l02_b5c/REPORT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q1",
@@ -263,7 +377,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/07d4d347631010cc302c08d81335ade096c1c4b9/research/l02_q1/QUALIFICATION_AUDIT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q2",
@@ -276,7 +396,13 @@
       "status": "historical_campaign",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/286526958edfe000cb1ce1ee0954b845c069ebe8/research/l02_q2/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -287,9 +413,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/OWNER_DECISION_DRAFT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -300,9 +432,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/SHELL_FINAL_REPORT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -313,9 +451,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/RELEASE_SHELL_LIMITATIONS.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -326,9 +470,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/QUALIFICATION_MATRIX.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -339,9 +489,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/PROVENANCE.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -352,9 +508,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/MITC3_QUALIFICATION_MATRIX.csv",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -365,9 +527,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/MITC4_QUALIFICATION_MATRIX.csv",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -378,9 +546,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/SHA256SUMS",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L02-Q3",
@@ -391,9 +565,15 @@
       "kind": "documentary_audit",
       "scope": "Q3, décision documentaire bornée et provenance des campagnes ; réserves par observable.",
       "status": "separate_PR_214_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/53549f5adc7d942da2cf270e37b2366a8585b5b3/research/l02_q3/POST_030_RESEARCH_ROADMAP.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -406,7 +586,13 @@
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/descriptors.py",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -419,7 +605,13 @@
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/core/qualification.py",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -432,7 +624,13 @@
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/api/qualification_scope.py",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -445,7 +643,13 @@
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/qualification/technical_content_coverage.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -458,7 +662,13 @@
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/.github/gov-030/checks-0.3.0.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -471,7 +681,13 @@
       "status": "source_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/.github/gov-030/README.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -484,7 +700,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/hex20_r4_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -497,7 +719,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -510,7 +738,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_frf_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -523,7 +757,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_modal_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -536,7 +776,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_newmark_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -549,7 +795,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_static_membrane_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -562,7 +814,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc3_static_wp04_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -575,7 +833,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_modal_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -588,7 +852,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_lot07_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -601,7 +871,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_lot07_t2_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -614,7 +890,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_scordelis_lo_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -627,7 +909,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/mitc4_static_wp04_030_owner_promotion.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "PRODUCT",
@@ -640,7 +928,13 @@
       "status": "bounded_record_at_baseline",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/src/solveur/compatibility/shell_dynamic_030_owner_promotions.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-A",
@@ -653,7 +947,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-A",
@@ -666,7 +966,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/PROVENANCE.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-A",
@@ -679,7 +985,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/EVIDENCE.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-A",
@@ -692,7 +1004,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/DYNAMIC_CAPABILITY_MATRIX.csv",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-A",
@@ -705,7 +1023,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_a/J23_COMPARISONS.csv",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B1",
@@ -718,7 +1042,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/REPORT.md",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B1",
@@ -731,7 +1061,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/PROVENANCE.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B1",
@@ -744,7 +1080,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/CHECKS.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B1",
@@ -757,7 +1099,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/CRITERIA.json",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B1",
@@ -770,7 +1118,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/EIGENPAIR_COMPARISON.csv",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B1",
@@ -783,7 +1137,13 @@
       "status": "integrated_documentary_evidence",
       "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/77a92c88f8a85e94fdbf8f13ea2013d9db99a36a/research/l03_b1/SUBSPACE_COMPARISON.csv",
-      "target_content": "identical_at_target"
+      "target_content": "identical_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "identical_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "identical_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2",
@@ -794,9 +1154,15 @@
       "kind": "campaign_evidence",
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/REPORT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2",
@@ -807,9 +1173,15 @@
       "kind": "campaign_evidence",
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/VERDICTS.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2",
@@ -820,9 +1192,15 @@
       "kind": "campaign_evidence",
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/EVIDENCE.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2",
@@ -833,9 +1211,15 @@
       "kind": "campaign_evidence",
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/EXECUTION_MANIFEST.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2",
@@ -846,9 +1230,15 @@
       "kind": "campaign_evidence",
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/HARMONIC_RESULTS.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2",
@@ -859,9 +1249,15 @@
       "kind": "campaign_evidence",
       "scope": "Premier appel harmonique réduit bloqué par chemin de provenance après balayage ; résultat public absent.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/SHA256SUMS",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2-bis",
@@ -872,9 +1268,15 @@
       "kind": "campaign_evidence",
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/CLOSEOUT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2-bis",
@@ -885,9 +1287,15 @@
       "kind": "campaign_evidence",
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/VERDICTS.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2-bis",
@@ -898,9 +1306,15 @@
       "kind": "campaign_evidence",
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/EXECUTION_MANIFEST.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2-bis",
@@ -911,9 +1325,15 @@
       "kind": "campaign_evidence",
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/HARMONIC_RESULTS.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2-bis",
@@ -924,9 +1344,15 @@
       "kind": "campaign_evidence",
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/REPLAY_RECEIPT.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-B2-bis",
@@ -937,9 +1363,15 @@
       "kind": "campaign_evidence",
       "scope": "Correctif local et appel public corrigé, TET4 trois DDL, quatre fréquences sans amortissement. WARNING natif, pas de qualification.",
       "status": "separate_PR_212_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/485246770874bcd3e23be486704a946b7fd61c76/research/l03_b2/bis/SHA256SUMS",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-C",
@@ -950,9 +1382,15 @@
       "kind": "campaign_evidence",
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/REPORT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-C",
@@ -963,9 +1401,15 @@
       "kind": "campaign_evidence",
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/PROVENANCE.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-C",
@@ -976,9 +1420,15 @@
       "kind": "campaign_evidence",
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/RESULTS.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-C",
@@ -989,9 +1439,15 @@
       "kind": "campaign_evidence",
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/CONVERGENCE_ORDERS.csv",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-C",
@@ -1002,9 +1458,15 @@
       "kind": "campaign_evidence",
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/DYNAMIC_RESIDUALS.csv",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L03-C",
@@ -1015,9 +1477,15 @@
       "kind": "campaign_evidence",
       "scope": "Newmark linéaire libre TET4 un DDL, ordre 1,9672–1,9991 sur quatre pas. WARNING et dépassements du résidu terminal conservés.",
       "status": "separate_PR_216_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/6ebfa066555fc0f4c5bc090042ecd061a4e43e37/research/l03_c/SHA256SUMS",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-A",
@@ -1028,9 +1496,15 @@
       "kind": "campaign_evidence",
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/REPORT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-A",
@@ -1041,9 +1515,15 @@
       "kind": "campaign_evidence",
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/VERDICTS.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-A",
@@ -1054,9 +1534,15 @@
       "kind": "campaign_evidence",
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/PROVENANCE.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-A",
@@ -1067,9 +1553,15 @@
       "kind": "campaign_evidence",
       "scope": "C48 historique, objectivité et cohérence locale, 91 contrôles globaux ; 580271 composantes hors tolérance entre trajectoires et quadrature non affine partielle. Transfert non démontré.",
       "status": "separate_PR_213_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/f64ecd2d04874691732d582ba001d773409f41c3/research/l04_a/SHA256SUMS",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B",
@@ -1080,9 +1572,15 @@
       "kind": "campaign_evidence",
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/REPORT.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B",
@@ -1093,9 +1591,15 @@
       "kind": "campaign_evidence",
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/VERDICTS.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B",
@@ -1106,9 +1610,15 @@
       "kind": "campaign_evidence",
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/EVIDENCE.md",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B",
@@ -1119,9 +1629,15 @@
       "kind": "campaign_evidence",
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/EXECUTION_MANIFEST.json",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B",
@@ -1132,9 +1648,15 @@
       "kind": "campaign_evidence",
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/FIELD_COMPARISON.csv",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B",
@@ -1145,9 +1667,15 @@
       "kind": "campaign_evidence",
       "scope": "Cube TET10 affine en traction, quatre états convergés ; récupération native partielle et positions de Gauss en échec. Aucun transfert général.",
       "status": "separate_PR_215_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/4cef0cd1463fd3f9ca0507725b2807f8121756d1/research/l04_b/SHA256SUMS",
-      "target_content": "absent_at_target"
+      "target_content": "absent_at_target",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1158,9 +1686,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/REPORT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/REPORT.md",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1171,9 +1705,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/RECOVERY_CONTRACT.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/RECOVERY_CONTRACT.md",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1184,9 +1724,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/REGRESSION_MATRIX.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/REGRESSION_MATRIX.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1197,9 +1743,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/CRITERIA.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/CRITERIA.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1210,9 +1762,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/GAUSS_POSITIONS_BEFORE_AFTER.csv"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/GAUSS_POSITIONS_BEFORE_AFTER.csv",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1223,9 +1781,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/EVIDENCE.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/EVIDENCE.md",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1236,9 +1800,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/SUPERVISION_DIAGNOSTIC.md"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/SUPERVISION_DIAGNOSTIC.md",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1249,9 +1819,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/SHA256SUMS"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/SHA256SUMS",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1262,9 +1838,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/L04-B-bis-public.zip"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/L04-B-bis-public.zip",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1275,9 +1857,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/L04-B-bis-public.zip.sha256"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/L04-B-bis-public.zip.sha256",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1288,9 +1876,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/BEFORE.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/BEFORE.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1301,9 +1895,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/AFTER.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/AFTER.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1314,9 +1914,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/HISTORICAL_AUTHENTICATION.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/HISTORICAL_AUTHENTICATION.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1327,9 +1933,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/WHEEL_PROVENANCE.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/WHEEL_PROVENANCE.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1340,9 +1952,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/WINDOWS_JOB_TRACE.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/WINDOWS_JOB_TRACE.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1353,9 +1971,15 @@
       "kind": "campaign_evidence",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/governance/L01_OWNER_PROPOSAL.json"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/research/l04_b_bis/evidence/governance/L01_OWNER_PROPOSAL.json",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1366,9 +1990,15 @@
       "kind": "candidate_source",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "different_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/src/solveur/post/stress.py"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/src/solveur/post/stress.py",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "different_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
     },
     {
       "campaign": "L04-B-bis",
@@ -1379,12 +2009,796 @@
       "kind": "candidate_source",
       "scope": "Correction bornee de la localisation referentielle des points de Gauss, routes et sorties testees. Rejeu a deplacements imposes, sans nouvelle resolution globale.",
       "status": "separate_PR_218_snapshot",
-      "baseline_content": "absent_at_baseline",
+      "baseline_content": "identical_at_baseline",
       "target_content": "absent_at_target",
-      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/tests/unit/test_finite_kinematic_gauss_positions.py"
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/blob/be32b8fe510cf34a6ce444da2fa7c905a0cac8d3/tests/unit/test_finite_kinematic_gauss_positions.py",
+      "historical_content_states": {
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a": "absent_at_baseline",
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041": "absent_at_target"
+      },
+      "integration_content": "identical_at_final_baseline",
+      "integration_state": "integrated_exact_blob"
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-207-after.json",
+      "sha256": "1b69db5a3a8bca9a4ddb27be6e41a4866279ea4040cfcdbe7e74471fb4fb6b31",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/207",
+      "phase": "after",
+      "pr": 207,
+      "tested_base": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+      "tested_head": "ad0f1d761e919e3c4b9c903f09a1ad571b49799b",
+      "synthetic_merge_commit": "59c0a5b6d60609903d568a1419a49a7b7b963ce6",
+      "synthetic_merge_tree": "c365c5a1b14532cb5eb5940c4ddc2b3232f8377c",
+      "parents": [
+        "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+        "ad0f1d761e919e3c4b9c903f09a1ad571b49799b"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49653285538/job/152932441751"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49653285755/job/152934341083"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49653285519/job/152944374753"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-207-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49653285538/job/152932441751",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49653285755/job/152934341083",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49653285519/job/152944374753",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/207"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-208-after.json",
+      "sha256": "46039af597318842ce10dc6073d8d400c9751307b039b99ad58d979e58feee16",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/208",
+      "phase": "after",
+      "pr": 208,
+      "tested_base": "59c0a5b6d60609903d568a1419a49a7b7b963ce6",
+      "tested_head": "0e738614412885605d5ed2dbee2175625f162000",
+      "synthetic_merge_commit": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+      "synthetic_merge_tree": "b7f35902ce3f42f0375390e17b96e687a77f65a0",
+      "parents": [
+        "59c0a5b6d60609903d568a1419a49a7b7b963ce6",
+        "0e738614412885605d5ed2dbee2175625f162000"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660291215/job/152957717390"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660291144/job/152960152976"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660291179/job/152967294241"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-208-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660291215/job/152957717390",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660291144/job/152960152976",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660291179/job/152967294241",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/208"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-209-after.json",
+      "sha256": "e4ecd94f0b725e125c11cad9eff2da35830428f7dad3fa413397259720b6a5d4",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/209",
+      "phase": "after",
+      "pr": 209,
+      "tested_base": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+      "tested_head": "676acf00b9740f87c080f55a004d70592c4c3596",
+      "synthetic_merge_commit": "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+      "synthetic_merge_tree": "ffb8eb0567d3ffc16271827061771208c2c9c492",
+      "parents": [
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+        "676acf00b9740f87c080f55a004d70592c4c3596"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852110/job/152981114740"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852212/job/152982585015"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852127/job/152989580278"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-209-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852110/job/152981114740",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852212/job/152982585015",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49666852127/job/152989580278",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/209"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-212-controles-tete-initiale.json",
+      "sha256": "2f6218a17393b289f11de0e8a8902220f350b17243cfcde5b5c41781a2b2c0d0",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/212",
+      "phase": "final_evidence_ledger",
+      "pr": null,
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-212-controles-tete-initiale.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/212"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-212-after.json",
+      "sha256": "4c7bd62d03eb5c5b503f4fb11dea97fe35cf52cdca05c9c68c3aba591b3e8137",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/212",
+      "phase": "after",
+      "pr": 212,
+      "tested_base": "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+      "tested_head": "c8e52206d9938025355409069551089ce89aa3d2",
+      "synthetic_merge_commit": "67281a7880b04e65f25b06529a96128c110012d8",
+      "synthetic_merge_tree": "e7718e1394028c4cc9e5cba8dac2bc7b37880a74",
+      "parents": [
+        "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+        "c8e52206d9938025355409069551089ce89aa3d2"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925106/job/153002286388"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925072/job/153003263292"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672927137/job/153010808710"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-212-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925106/job/153002286388",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672925072/job/153003263292",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49672927137/job/153010808710",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/212"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-213-before.json",
+      "sha256": "ec6cd77a1a7433825de0e9b8515cc46bd600bd01f6251430421911a2621ef307",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/213",
+      "phase": "before",
+      "pr": 213,
+      "tested_base": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+      "tested_head": "b7f838d9afee789dbed809666c177529264b8e25",
+      "synthetic_merge_commit": "946f7d2cfda68fae1aef52eff1b0a7cef9aa2caa",
+      "synthetic_merge_tree": "08e12ecd4b1983b2659af90f81f6f4704bfa3994",
+      "parents": [
+        "5020c70dd4fc435094dc5194fe31aa50439e6556",
+        "b7f838d9afee789dbed809666c177529264b8e25"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289991/job/153031678577"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289999/job/153032996136"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681290017/job/153039825164"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-213-before.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289991/job/153031678577",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681289999/job/153032996136",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49681290017/job/153039825164",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/213"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-213-after.json",
+      "sha256": "5a8bc0dd233dbedc434e6aceb0b9f3da4f3be93beb1ad084b45e02f145434107",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/213",
+      "phase": "after",
+      "pr": 213,
+      "tested_base": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+      "tested_head": "b7f838d9afee789dbed809666c177529264b8e25",
+      "synthetic_merge_commit": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+      "synthetic_merge_tree": "08e12ecd4b1983b2659af90f81f6f4704bfa3994",
+      "parents": [
+        "5020c70dd4fc435094dc5194fe31aa50439e6556",
+        "b7f838d9afee789dbed809666c177529264b8e25"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227461/job/153041925236"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227412/job/153043050755"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227734/job/153049518561"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-213-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227461/job/153041925236",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227412/job/153043050755",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49684227734/job/153049518561",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/213"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-214-before.json",
+      "sha256": "6398db7cafc1fc0ea0d354425f3cc8abdc0224802bed8a721e60e4d6c10c88bc",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/214",
+      "phase": "before",
+      "pr": 214,
+      "tested_base": "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+      "tested_head": "b302aa3a1111abd0ca7343d5fbd6a01df3ef5c93",
+      "synthetic_merge_commit": "e4abf801287c2d0de9b43f8bd48050f773a0739e",
+      "synthetic_merge_tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+      "parents": [
+        "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+        "b302aa3a1111abd0ca7343d5fbd6a01df3ef5c93"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884136/job/153088504803"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884248/job/153089555068"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884148/job/153095288000"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-214-before.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884136/job/153088504803",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884248/job/153089555068",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49697884148/job/153095288000",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/214"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-215-before.json",
+      "sha256": "b03a5218b68c82dc207f4a1af175a0b6c2a74bf0c1119c41b3ad2db5991f2da7",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/215",
+      "phase": "before",
+      "pr": 215,
+      "tested_base": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+      "tested_head": "b86f3fb60bc74a4a64130916daa5932d19e2dce5",
+      "synthetic_merge_commit": "5cb521009d270e36e8731789187a6a7693cf1605",
+      "synthetic_merge_tree": "049c6ac3a91945a481ea048928188fd54a9756db",
+      "parents": [
+        "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+        "b86f3fb60bc74a4a64130916daa5932d19e2dce5"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108967/job/153051945630"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108893/job/153053480524"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108940/job/153059354096"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-215-before.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108967/job/153051945630",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108893/job/153053480524",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49687108940/job/153059354096",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/215"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-215-after.json",
+      "sha256": "a67e9d589fd2aa5550c82d240c5a9ed675c6d6c49a6de87ce652e5b70f53d448",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/215",
+      "phase": "after",
+      "pr": 215,
+      "tested_base": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+      "tested_head": "b86f3fb60bc74a4a64130916daa5932d19e2dce5",
+      "synthetic_merge_commit": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+      "synthetic_merge_tree": "049c6ac3a91945a481ea048928188fd54a9756db",
+      "parents": [
+        "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+        "b86f3fb60bc74a4a64130916daa5932d19e2dce5"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810733/job/153061123199"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810705/job/153061999639"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810973/job/153069025101"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-215-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810733/job/153061123199",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810705/job/153061999639",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49689810973/job/153069025101",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/215"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-216-before.json",
+      "sha256": "1ae61a5b21f6884b4d66314b88b870b263028fd8a541c5e1868618f6fabf2a35",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/216",
+      "phase": "before",
+      "pr": 216,
+      "tested_base": "67281a7880b04e65f25b06529a96128c110012d8",
+      "tested_head": "a89e0f63a69fc0520f35d1b9f32d071f3e46450e",
+      "synthetic_merge_commit": "258a6a3aa965235c03ddaf58b0377fb20ed1406b",
+      "synthetic_merge_tree": "efd14c82a0e086a27f99344d7fe4e989100733e1",
+      "parents": [
+        "67281a7880b04e65f25b06529a96128c110012d8",
+        "a89e0f63a69fc0520f35d1b9f32d071f3e46450e"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787371/job/153012583056"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787419/job/153013870495"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787477/job/153019599471"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-216-before.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787371/job/153012583056",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787419/job/153013870495",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49675787477/job/153019599471",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/216"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-216-after.json",
+      "sha256": "021724cfdca94b14ef0e235eb9c6d8ea0e01361df139b0d568def29118d4d5a3",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/216",
+      "phase": "after",
+      "pr": 216,
+      "tested_base": "67281a7880b04e65f25b06529a96128c110012d8",
+      "tested_head": "a89e0f63a69fc0520f35d1b9f32d071f3e46450e",
+      "synthetic_merge_commit": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+      "synthetic_merge_tree": "efd14c82a0e086a27f99344d7fe4e989100733e1",
+      "parents": [
+        "67281a7880b04e65f25b06529a96128c110012d8",
+        "a89e0f63a69fc0520f35d1b9f32d071f3e46450e"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391794/job/153021607887"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391854/job/153022535258"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391990/job/153029932898"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-216-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391794/job/153021607887",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391854/job/153022535258",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49678391990/job/153029932898",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/216"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-218-passation.json",
+      "sha256": "3a866529a48fcc5dec25dfd380de2f94a3fad052da525dcba3be316cc6c419c6",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
+      "phase": "passation",
+      "pr": 218,
+      "tested_base": null,
+      "tested_head": "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3",
+      "synthetic_merge_commit": "5a05e8b50f5caeaca6e0185f43cba601e12f1b2a",
+      "synthetic_merge_tree": "16677cd656ff7a85b5725aaef3207c2f0a24d4ec",
+      "parents": [
+        "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+        "be32b8fe510cf34a6ce444da2fa7c905a0cac8d3"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660640254/job/152958779939"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660640389/job/152960732697"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49660640310/job/152970036784"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-218-passation.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-218-before.json",
+      "sha256": "5c928af8f7f554930c1094bc92a4cdddad829b095a92c00a6e82c99b5946597a",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
+      "phase": "before",
+      "pr": 218,
+      "tested_base": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+      "tested_head": "270451e6cef68c9022aba155883220ce0ab3d214",
+      "synthetic_merge_commit": "cae5690ed9605e5a077b54198cb6804aa7e1ff42",
+      "synthetic_merge_tree": "4654530636e71c2c362a7a7d2066e32b79e3030f",
+      "parents": [
+        "3d64196fbd4e997f53019f2f9d16e89af7317277",
+        "270451e6cef68c9022aba155883220ce0ab3d214"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793089/job/153071202436"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793017/job/153072072886"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793025/job/153078211508"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-218-before.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793089/job/153071202436",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793017/job/153072072886",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49692793025/job/153078211508",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "PR-218-after.json",
+      "sha256": "f8d428ea21fbbfc403347bc3648bf3f6bcba7a61f8331ee7d4a136e9a9a1b4fb",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
+      "phase": "after",
+      "pr": 218,
+      "tested_base": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+      "tested_head": "270451e6cef68c9022aba155883220ce0ab3d214",
+      "synthetic_merge_commit": "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+      "synthetic_merge_tree": "4654530636e71c2c362a7a7d2066e32b79e3030f",
+      "parents": [
+        "3d64196fbd4e997f53019f2f9d16e89af7317277",
+        "270451e6cef68c9022aba155883220ce0ab3d214"
+      ],
+      "checks": [
+        {
+          "name": "qf-030-software-complete",
+          "passed": 1,
+          "expected": 1,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444820/job/153080173854"
+        },
+        {
+          "name": "qf-030-distribution-complete",
+          "passed": 8,
+          "expected": 8,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444796/job/153081288176"
+        },
+        {
+          "name": "qf-030-l01-complete",
+          "passed": 26,
+          "expected": 26,
+          "url": "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444920/job/153086680701"
+        }
+      ],
+      "receipt_artifact": "R0-B handoff/registre-ci/PR-218-after.json",
+      "storage_note": "Le snapshot local est livre par le dossier R0-B. Le registre public conserve le nom et le SHA-256 du snapshot, avec les liens GitHub des controles lorsqu'ils existent.",
+      "github_links": [
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444820/job/153080173854",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444796/job/153081288176",
+        "https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49695444920/job/153086680701",
+        "https://github.com/emptiesvoid-cloud/QF_solver/pull/218"
+      ]
+    },
+    {
+      "campaign": "R0-B-integration",
+      "path": "verif-sommes-FINAL.json",
+      "sha256": "1b2c43d98b08e157d5054933162054f3a29bcdf5af5fd09d07c8b9dc7d3be4c6",
+      "kind": "external_ci_receipt_snapshot",
+      "scope": "Recu immuable local attestant les identites de tete, base, fusion synthetique et checks GOV-030-C, sans resultat scientifique nouveau.",
+      "status": "integration_receipt",
+      "baseline_content": "external_record_not_a_git_path",
+      "integration_state": "receipt_records_only",
+      "phase": "final_evidence_ledger",
+      "pr": null,
+      "verification_counts": {
+        "l02_b3f": {
+          "verified": 88,
+          "listed": 88,
+          "differences": {}
+        },
+        "l02_b4e": {
+          "verified": 54,
+          "listed": 54,
+          "differences": {}
+        },
+        "l02_b5c": {
+          "verified": 49,
+          "listed": 49,
+          "differences": {}
+        },
+        "l03_a": {
+          "verified": 54,
+          "listed": 54,
+          "differences": {}
+        },
+        "l03_b1": {
+          "verified": 73,
+          "listed": 73,
+          "differences": {}
+        },
+        "l03_b2": {
+          "verified": 49,
+          "listed": 49,
+          "differences": {}
+        },
+        "l03_b2/bis": {
+          "verified": 20,
+          "listed": 20,
+          "differences": {}
+        },
+        "l04_a": {
+          "verified": 66,
+          "listed": 66,
+          "differences": {}
+        },
+        "l02_q3": {
+          "verified": 10,
+          "listed": 10,
+          "differences": {}
+        },
+        "l04_b": {
+          "verified": 45,
+          "listed": 45,
+          "differences": {}
+        },
+        "l03_c": {
+          "verified": 57,
+          "listed": 57,
+          "differences": {}
+        },
+        "l04_b_bis": {
+          "verified": 46,
+          "listed": 46,
+          "differences": {}
+        }
+      },
+      "receipt_artifact": "R0-B handoff/verif-sommes-FINAL.json",
+      "storage_note": "Le nom et le SHA-256 du snapshot sont conserves. La copie locale appartient au dossier de livraison R0-B.",
+      "github_links": []
     }
   ],
-  "target_snapshot_commit": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+  "target_snapshot_commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
   "pr_218_observation": {
     "observed_at_utc": "2026-12-15T22:32:47Z",
     "pr_url": "https://github.com/emptiesvoid-cloud/QF_solver/pull/218",
@@ -1416,5 +2830,99 @@
       }
     ],
     "limits": "Etat GitHub observe, susceptible de changer. PR non integree a la cible 6ec3203a. La cloture L04_RESEARCH_CLOSED_FOR_030 reste conditionnee a une integration conforme et aux controles apres fusion. Les 24 sites terminaux et 96 sites-etats concernent la localisation verifiee. Le FAIL historique, le FAIL Cauchy C48, la quadrature PARTIAL et les qualifications generales NOT_DEMONSTRATED demeurent."
-  }
+  },
+  "historical_snapshots": [
+    {
+      "role": "initial_inventory_baseline",
+      "commit": "77a92c88f8a85e94fdbf8f13ea2013d9db99a36a",
+      "note": "Historique du registre initial avant intégration des dossiers L02/L03/L04."
+    },
+    {
+      "role": "previous_release_target_snapshot",
+      "commit": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+      "note": "Dernière cible comparée avant le créneau R0-B."
+    }
+  ],
+  "baseline_tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+  "product_source_tree": "c0b65dba4ce778a3557c7a8f15cda078e97e7536",
+  "integrations": [
+    {
+      "pr": 209,
+      "merge_commit": "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+      "tree": "ffb8eb0567d3ffc16271827061771208c2c9c492",
+      "base": "6ec3203a7658fbe6335ae534a27b67b39ea28041",
+      "head": "676acf00b9740f87c080f55a004d70592c4c3596",
+      "receipt": "PR-209-after.json"
+    },
+    {
+      "pr": 212,
+      "merge_commit": "67281a7880b04e65f25b06529a96128c110012d8",
+      "tree": "e7718e1394028c4cc9e5cba8dac2bc7b37880a74",
+      "base": "c06088941bfa83b1c5f3c2fd4b67d66c78677f69",
+      "head": "c8e52206d9938025355409069551089ce89aa3d2",
+      "receipt": "PR-212-after.json"
+    },
+    {
+      "pr": 216,
+      "merge_commit": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+      "tree": "efd14c82a0e086a27f99344d7fe4e989100733e1",
+      "base": "67281a7880b04e65f25b06529a96128c110012d8",
+      "head": "a89e0f63a69fc0520f35d1b9f32d071f3e46450e",
+      "receipt": "PR-216-after.json"
+    },
+    {
+      "pr": 213,
+      "merge_commit": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+      "tree": "08e12ecd4b1983b2659af90f81f6f4704bfa3994",
+      "base": "5020c70dd4fc435094dc5194fe31aa50439e6556",
+      "head": "b7f838d9afee789dbed809666c177529264b8e25",
+      "receipt": "PR-213-after.json"
+    },
+    {
+      "pr": 215,
+      "merge_commit": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+      "tree": "049c6ac3a91945a481ea048928188fd54a9756db",
+      "base": "8ecbad17c25499e189dbe1d7b9adb17408cedfe2",
+      "head": "b86f3fb60bc74a4a64130916daa5932d19e2dce5",
+      "receipt": "PR-215-after.json"
+    },
+    {
+      "pr": 218,
+      "merge_commit": "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+      "tree": "4654530636e71c2c362a7a7d2066e32b79e3030f",
+      "base": "3d64196fbd4e997f53019f2f9d16e89af7317277",
+      "head": "270451e6cef68c9022aba155883220ce0ab3d214",
+      "receipt": "PR-218-after.json"
+    },
+    {
+      "pr": 214,
+      "merge_commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
+      "tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+      "base": "cc1fa90c704681237fa940275ecb1ab93c5336d6",
+      "head": "b302aa3a1111abd0ca7343d5fbd6a01df3ef5c93",
+      "verified_synthetic_merge": "e4abf801287c2d0de9b43f8bd48050f773a0739e",
+      "verified_tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+      "receipt": "PR-214-before.json"
+    }
+  ],
+  "ci_receipt_source": "Les snapshots de reçus GitHub issus de la passation R0-B sont identifiés par leurs noms, SHA-256 et liens de contrôle. Les fichiers locaux sont fournis avec la livraison R0-B.",
+  "integration_state_summary": {
+    "final_target": "0.3.0",
+    "commit": "9dfe4cb1571fa80279ca86796fb0448038b3c07d",
+    "tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+    "product_source_tree": "c0b65dba4ce778a3557c7a8f15cda078e97e7536",
+    "merged_prs": [
+      209,
+      212,
+      216,
+      213,
+      215,
+      218,
+      214
+    ],
+    "scientific_statuses_unchanged": true,
+    "note": "Integration records document repository contents and workflow identity only. They do not promote generic qualification. Campaign failure and warning records remain in their primary evidence."
+  },
+  "target_snapshot_tree": "d00586bd7eaea87ad813e59834537b04e140f8cf",
+  "integration_order": "209, 212, 216, 213, 215, 218, 214"
 }
