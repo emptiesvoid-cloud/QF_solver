@@ -976,6 +976,22 @@
     "shell": "SHELL_RESEARCH_CLOSED_FOR_030; generic MITC3 and MITC4 routes remain EXPERIMENTAL_ROUTE",
     "l04": "PASS_GAUSS_POINT_LOCALIZATION_FIX in the verified scope; preserve prior localization FAIL, C48 trajectory FAIL, C48 transfer NOT_DEMONSTRATED and non-affine quadrature PARTIAL",
     "hex8_l1_dynamic": "NOT_IMPLEMENTED",
-    "pr_217_ci": "Pending; checks on integrated target cannot substitute for checks on the future PR head."
+    "pr_217_ci": "Pending; checks on integrated target cannot substitute for checks on the future PR head.",
+    "l03": {
+      "decision": "Clôture bornée L03 pour 0.3.0 approuvée par Owner",
+      "origin": "Mandat Owner du 15 décembre 2026, MANDAT — CLÔTURE L03 ET PRÉPARATION M2-A, premier message utilisateur du fil 01a27bb9-170b-7250-ba7f-c95e9cffdfd8, transmis par R0-B",
+      "verdicts": [
+        "PASS_TRANSFER",
+        "PASS_ARCHIVED_MODAL_TRANSFER",
+        "PASS_DISCRETE_HARMONIC_BENCHMARK",
+        "PASS_BOUNDED_TEMPORAL_CONVERGENCE"
+      ],
+      "scope": "J23; TET4 modal; quatre fréquences non amorties; TET4 non amorti à un DDL et convergence temporelle bornée",
+      "limitations": "WARNING Newmark, convergence spatiale et validation expérimentale générales non établies, dynamique HEX8-L1 NOT_IMPLEMENTED, aucune promotion générique",
+      "source_thread_id": "01a27bb9-170b-7250-ba7f-c95e9cffdfd8",
+      "source_turn_id": "01a27bb9-1c1f-7842-bd22-a2f81ee52654",
+      "source_message_id": "01a27bb9-1f59-76c1-977e-af68fe3b16bb",
+      "source_verified": "Lecture directe du premier message utilisateur du fil."
+    }
   }
 }
