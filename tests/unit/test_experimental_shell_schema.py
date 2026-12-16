@@ -388,8 +388,13 @@ def test_historical_roundtrip_and_v1_fail_closed(tmp_path, family):
     saved.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(qf.InputValidationError, match="stabilization"):
         qf.load_model(saved)
-    with pytest.raises(qf.InputValidationError):
-        qf.FiniteElementModel.from_raw(nodes=data["nodes"], elements=data["elements"], materials=data["materials"])
+    # The strict JSON reader rejects extra keys. The raw constructor has
+    # always selected by type alone, even for elements with extra metadata.
+    with pytest.warns(UserWarning, match="explicit legacy type"):
+        legacy = qf.FiniteElementModel.from_raw(
+            nodes=data["nodes"], elements=data["elements"], materials=data["materials"]
+        )
+    assert legacy.elements == model.elements
     for identity in IDENTITIES:
         new = document(identity)
         saved.write_text(json.dumps(new), encoding="utf-8")

@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+import hashlib
 import math
 import re
 from typing import Iterable, Literal, Protocol
 
 from .catalog import DOMAIN_REVISION, Selection
 from .model import Address, ExperimentalShellModel, Vector
-from .model_io import verified_document
+from .model_io import _canonical, verified_document
 
 Decision = Literal["PASS", "FAIL", "INCONCLUSIVE", "NOT_RUN"]
 SiteKind = Literal["ELEMENT_CENTER", "ELEMENT_CORNER", "INTEGRATION_POINT", "EDGE_TRACE", "PHYSICAL_POINT"]
@@ -32,6 +33,38 @@ class Scope:
             raise ValueError("Invalid request digest.")
         if not all((self.kernel_revision, self.storage_revision, self.recovery_revision, self.domain_revision)):
             raise ValueError("Every revision must be explicit.")
+
+
+@dataclass(frozen=True, slots=True)
+class DirectorBinding:
+    """Compare actual inputs with an independently authenticated source record.
+
+    Deriving a digest from an input is not evidence that the source is trusted.
+    The caller must obtain the expected binding from the approved producer.
+    """
+
+    source: str
+    source_record_sha256: str
+    mesh_sha256: str
+    atlas_sha256: str
+
+    @classmethod
+    def observed(cls, model: ExperimentalShellModel, source_record: bytes) -> DirectorBinding:
+        doc = verified_document(model)
+        if model.request.selection.plate or not isinstance(source_record, bytes) or not source_record:
+            raise ValueError("A shell atlas and explicit nonempty source evidence are required.")
+        mesh = {key: doc[key] for key in ("units", "nodes", "elements")}
+        atlas = doc["geometry"]
+        return cls(
+            atlas["sectors"][0]["source"],
+            hashlib.sha256(source_record).hexdigest(),
+            hashlib.sha256(_canonical(mesh)).hexdigest(),
+            hashlib.sha256(_canonical(atlas)).hexdigest(),
+        )
+
+    def require_model(self, model: ExperimentalShellModel, source_record: bytes) -> None:
+        if self != self.observed(model, source_record):
+            raise ValueError("Director source, mesh or oriented atlas mismatch.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,12 +192,60 @@ class Contribution:
 
 
 @dataclass(frozen=True, slots=True)
+class NodalSupport:
+    """One global resultant per loaded vertex, with every source row retained."""
+
+    node: int
+    rows: tuple[int, ...]
+
+    def __post_init__(self) -> None:
+        if type(self.node) is not int or self.node < 0 or not self.rows:
+            raise ValueError("A nodal support requires a vertex and source rows.")
+        if any(type(r) is not int or r < 0 for r in self.rows) or self.rows != tuple(sorted(set(self.rows))):
+            raise ValueError("Expected distinct source rows in input order.")
+
+
+@dataclass(frozen=True, slots=True)
 class GeneralizedLoad:
     scope: Scope
-    parent: int
+    parent: int | None
     channel: Literal["primary", "independent"]
-    support: str
+    support: str | NodalSupport
     values: OperandRef
+
+    def __post_init__(self) -> None:
+        if isinstance(self.support, NodalSupport):
+            if self.parent is not None or self.scope.selection.plate or self.channel != "primary":
+                raise ValueError("A shell nodal force has no incident element owner.")
+            if (self.values.shape, self.values.unit, self.values.frame) != ((3,), "N", "global"):
+                raise ValueError("Expected a global three-component force in N.")
+        elif type(self.parent) is not int or self.parent < 0 or not isinstance(self.support, str) or not self.support:
+            raise ValueError("An element load requires a parent and an explicit support.")
+
+
+def require_nodal_coverage(model: ExperimentalShellModel, scope: Scope, loads: Iterable[GeneralizedLoad]) -> None:
+    """Check the primary shell load stream before any future scatter."""
+    verified_document(model)
+    if (
+        scope.domain_revision != DOMAIN_REVISION
+        or scope.selection != model.request.selection
+        or scope.semantic_sha256 != model.semantic_sha256
+        or scope.selection.plate
+    ):
+        raise ValueError("Expected the current shell request.")
+    expected: dict[int, list[int]] = {}
+    for index, force in enumerate(model.request.loads):
+        expected.setdefault(force.node, []).append(index)
+    for load in loads:
+        if load.scope != scope or load.channel != "primary":
+            raise ValueError("Mixed load provenance.")
+        if isinstance(load.support, NodalSupport):
+            if tuple(expected.pop(load.support.node, ())) != load.support.rows:
+                raise ValueError("Duplicate, misplaced or incomplete nodal force.")
+        elif load.parent is None or load.parent >= len(model.request.elements):
+            raise ValueError("Unknown load parent.")
+    if expected:
+        raise ValueError("Missing nodal force.")
 
 
 @dataclass(frozen=True, slots=True)

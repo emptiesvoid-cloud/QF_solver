@@ -9,7 +9,7 @@ from typing import Literal
 from solveur.core.errors import InputValidationError
 
 FORMAT = "qf.experimental.shell/1"
-DOMAIN_REVISION = "shell-input/1"
+DOMAIN_REVISION = "shell-input/2"
 PLATE_DOFS = ("UX", "UY", "RZ", "w", "px", "py", "gx", "gy")
 SHELL_DOFS = ("UX", "UY", "UZ", "RX", "RY", "RZ")
 
@@ -23,7 +23,10 @@ class ShellIdentity(str, Enum):
 class ExperimentalShellError(InputValidationError):
     """Report a refusal with a machine-readable cause and a JSON field path."""
 
-    def __init__(self, code: str, path: str, message: str, *, stage: str = "input") -> None:
+    def __init__(
+        self, code: str, path: str, message: str, *, stage: str = "input", other_causes: tuple[str, ...] = ()
+    ) -> None:
+        self.causes = (code, *other_causes)
         self.code = code
         self.path = path
         self.stage = stage

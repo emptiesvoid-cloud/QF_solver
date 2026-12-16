@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from fractions import Fraction
 import math
 import sys
 
@@ -83,6 +84,32 @@ def _topology(cells: tuple[Cell, ...], count: int) -> set[Edge]:
     return set(joins)
 
 
+def _rounds_from_plane(point: Vector, origin: Vector, normal: Vector) -> bool:
+    """Does the binary64 rounding cell intersect the declared plane?
+
+    Origin and normal are fixed as supplied. Compute the support of the
+    rounding cell towards the plane, using exact products and the directional
+    spacing (asymmetric at powers of two). No coordinates are changed.
+    """
+    axes = [(x, o, n) for x, o, n in zip(point, origin, normal) if n]
+    if len(axes) == 1:
+        return axes[0][0] == axes[0][1]
+    distance = sum((Fraction(x) - Fraction(o)) * Fraction(n) for x, o, n in axes)
+    if not distance:
+        return True
+    reach = Fraction()
+    closed = True
+    for x, _, n in axes:
+        toward = -math.inf if (distance > 0) == (n > 0) else math.inf
+        adjacent = math.nextafter(x, toward)
+        gap = abs(adjacent - x) if math.isfinite(adjacent) else math.ulp(x)
+        reach += abs(Fraction(n)) * Fraction(gap) / 2
+        # At a midpoint, ties round to the even significand. The outer
+        # endpoint of the largest finite float rounds to infinity.
+        closed = closed and math.isfinite(adjacent) and float((Fraction(x) + Fraction(adjacent)) / 2) == x
+    return abs(distance) < reach or (closed and abs(distance) == reach)
+
+
 def _plate(nodes: tuple[Vector, ...], cells: tuple[Cell, ...], frame: PlateFrame) -> None:
     x, y, n = frame.axes
     if (
@@ -92,7 +119,7 @@ def _plate(nodes: tuple[Vector, ...], cells: tuple[Cell, ...], frame: PlateFrame
     ):
         raise Error("FRAME", "$.geometry.axes", "Expected a direct orthonormal plate frame.")
     for i, p in enumerate(nodes):
-        if dot(_delta(p, frame.origin), n) != 0:
+        if not _rounds_from_plane(p, frame.origin, n):
             raise Error("FALSE_PLANE", f"$.nodes[{i}]", "A common plane must be represented without projection.")
     for i, cell in enumerate(cells):
         a, b, c = (nodes[j] for j in cell.nodes)
@@ -102,10 +129,17 @@ def _plate(nodes: tuple[Vector, ...], cells: tuple[Cell, ...], frame: PlateFrame
 
 
 def is_planar_chart(nodes: tuple[Vector, ...], directors: dict[int, Vector], longest: float) -> bool:
-    normal = directors[0]
-    return all(max(map(abs, _delta(d, normal))) < _TRACE for d in directors.values()) and all(
-        abs(dot(_delta(p, nodes[0], longest), normal)) <= _TRACE for p in nodes
-    )
+    # Pairwise bounds. No distinguished vertex or director, even at the
+    # edge of trace agreement. Most curved charts return at the first test.
+    if any(max(axis) - min(axis) >= _TRACE for axis in zip(*directors.values())):
+        return False
+    origin = min(nodes)
+    offsets = tuple(_delta(p, origin, longest) for p in nodes)
+    for normal in set(directors.values()):
+        levels = [dot(v, normal) for v in offsets]
+        if max(levels) - min(levels) > _TRACE:
+            return False
+    return True
 
 
 def _chart(nodes: tuple[Vector, ...], cells: tuple[Cell, ...], atlas: DirectorAtlas) -> None:

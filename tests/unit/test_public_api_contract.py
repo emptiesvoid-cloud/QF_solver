@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 EXPECTED_PUBLIC_SYMBOLS = (
     "__version__",
+    "preflight_model",
+    "qualification_scope",
     "assess_result",
     "analyze_large_scaling",
     "analyze_petsc_tuning",
@@ -133,7 +135,7 @@ PROVISIONAL_SYMBOLS = set(EXPECTED_PUBLIC_SYMBOLS) - STABLE_SYMBOLS
 
 def test_public_facade_matches_documented_export_inventory() -> None:
     assert tuple(qf_solver.__all__) == EXPECTED_PUBLIC_SYMBOLS
-    assert len(EXPECTED_PUBLIC_SYMBOLS) == 77
+    assert len(EXPECTED_PUBLIC_SYMBOLS) == 79
     assert all(name == "__version__" or not name.startswith("_") for name in qf_solver.__all__)
     assert all(hasattr(qf_solver, name) for name in qf_solver.__all__)
 
@@ -141,7 +143,7 @@ def test_public_facade_matches_documented_export_inventory() -> None:
 def test_documented_stability_classification_covers_every_export() -> None:
     text = (ROOT / "docs" / "reference" / "qf_solver_api.md").read_text(encoding="utf-8")
     assert len(STABLE_SYMBOLS) == 30
-    assert len(PROVISIONAL_SYMBOLS) == 47
+    assert len(PROVISIONAL_SYMBOLS) == 49
     assert STABLE_SYMBOLS | PROVISIONAL_SYMBOLS == set(EXPECTED_PUBLIC_SYMBOLS)
     for name in STABLE_SYMBOLS:
         assert f"- `{name}" in text

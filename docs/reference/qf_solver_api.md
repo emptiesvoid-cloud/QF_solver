@@ -290,6 +290,8 @@ stability guarantee. They may raise the stable typed errors above, plus
 workflow-specific `OSError`, `ValueError`, or backend errors when an external
 tool or artifact is unavailable.
 
+- `preflight_model(model: Any) -> ModelCompatibilityReport` — inspect model compatibility before assembly. This does not run an analysis or qualify a result. `PROVISIONAL`.
+- `qualification_scope(path: str | Path) -> dict[str, Any]` — inspect the registered scope of a JSON input and any bounded archived observations. This does not qualify a new solution. `PROVISIONAL`.
 - `analyze_large_scaling(benchmark_paths: tuple[str | Path, ...], output_dir: str | Path, *, mode: str, weak_work_tolerance: float = 0.1, efficiency_warning_threshold: float = 0.6) -> dict[str, object]` — large scaling analysis; `PROVISIONAL`.
 - `analyze_petsc_tuning(benchmark_paths: tuple[str | Path, ...], output_dir: str | Path, *, topologies: tuple[str, ...], presets: tuple[str, ...], displacement_tolerance: float = 1e-08) -> dict[str, object]` — PETSc tuning comparison; `PROVISIONAL`.
 - `StructuredTet4ConvergencePlan(base_nx: int = 20, base_ny: int = 4, base_nz: int = 4, refinement_factors: tuple[int, ...] = (1, 2, 4, 8), decomposition: str = 'six', load_distribution: str = 'tributary') -> None` — structured TET4 study plan; `PROVISIONAL`.

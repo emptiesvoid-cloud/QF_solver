@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any
+import warnings
 
 import numpy as np
 
@@ -143,12 +144,23 @@ class FiniteElementModel:
         numeric scalars); booleans and strings are rejected rather than coerced,
         matching the strict JSON model-input contract.
         """
-        # A v1 triplet cannot keep a shell selector. Reject the lossy path before normalization.
+        # As in v1, only "type" selects the element. Keep historical raw
+        # metadata legal, but make an ineffective experimental hint visible.
         parsed_elements = []
         for index, item in enumerate(elements):
             kind = str(item["type"]).upper()
-            if kind in ("MITC3", "MITC4") and ("stabilization" in item or "formulation" in item):
-                raise InputValidationError(f"elements[{index}] cannot select an experimental formulation in v1.")
+            if kind in ("MITC3", "MITC4"):
+                family = item.get("formulation")
+                variant = item.get("stabilization")
+                if (isinstance(family, str) and family.upper() in RESERVED_TYPES) or (
+                    isinstance(variant, str) and variant.upper() in ("N", "D")
+                ):
+                    warnings.warn(
+                        f"elements[{index}]: explicit legacy type {kind} selects {kind} only. "
+                        "Raw metadata cannot select experimental shells. Use experimental_model_from_dict.",
+                        UserWarning,
+                        stacklevel=2,
+                    )
             parsed_elements.append(
                 ElementDefinition(
                     type=kind,

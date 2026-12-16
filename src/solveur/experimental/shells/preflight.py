@@ -36,6 +36,12 @@ class ShellInspection:
     qualification: Literal["NONE"] = "NONE"
 
     @property
+    def causes(self) -> tuple[Availability, ...]:
+        """Specific exclusion first, then the independent lack of a kernel."""
+        kernel = Availability.KERNEL_NOT_IMPLEMENTED
+        return (kernel,) if self.status is kernel else (self.status, kernel)
+
+    @property
     def resolved_id(self) -> ShellIdentity:
         return self.selection.resolved_id
 
@@ -61,19 +67,24 @@ def _outside_planar_coverage(request: ShellRequest) -> bool:
         )
         if not is_planar_chart(request.nodes, directors, longest):
             return False
-    # Sum components on the same support before classifying a load.
-    # Rational products avoid losing a cancellation on a rotated plate.
-    normal = tuple(Fraction(v) for v in directors[0])
-    projections: dict[tuple[int, int | None], Fraction] = {}
+    # At a vertex use its own material direction. For a constant traction
+    # the projection on interpolated directors vanishes identically iff it
+    # vanishes at every vertex of the support. Sum on that support first.
     nodal: dict[int, Fraction] = {}
+    projections: dict[tuple[int, int | None, int], Fraction] = {}
     for force in request.loads:
         component = ("UX", "UY", "UZ").index(force.dof)
-        nodal[force.node] = nodal.get(force.node, Fraction()) + Fraction(force.value) * normal[component]
+        direction = Fraction(directors[force.node][component])
+        nodal[force.node] = nodal.get(force.node, Fraction()) + Fraction(force.value) * direction
     for load in request.distributed_loads:
         if isinstance(load, Traction):
-            support = (load.element, load.edge)
-            projection = sum((Fraction(v) * n for v, n in zip(load.value, normal)), Fraction())
-            projections[support] = projections.get(support, Fraction()) + projection
+            corners = request.elements[load.element].nodes
+            if load.edge is not None:
+                corners = (corners[load.edge], corners[(load.edge + 1) % 4])
+            for node in corners:
+                support = (load.element, load.edge, node)
+                projection = sum((Fraction(v) * Fraction(n) for v, n in zip(load.value, directors[node])), Fraction())
+                projections[support] = projections.get(support, Fraction()) + projection
     if not any(nodal.values()) and not any(projections.values()):
         return False
     points = request.nodes
@@ -120,4 +131,5 @@ def solve_experimental_model(model: ExperimentalShellModel, *, allow_experimenta
         ", ".join(inspection.affected_fields),
         f"{inspection.resolved_id.value}: {inspection.reason}",
         stage="preflight",
+        other_causes=tuple(cause.value for cause in inspection.causes[1:]),
     )
