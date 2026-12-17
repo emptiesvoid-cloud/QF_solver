@@ -9,10 +9,10 @@ separate `qf.experimental.shell/1` envelope. A narrow HCT3 public route is
 wired to the native transaction, its independent Q12 resource and its existing
 numerical guards. Inspection checks the recorded plate geometry, material,
 analytic load and support, but does not execute or qualify the calculation.
-The exact wheel has not passed M2-J. MITC4D public execution remains closed:
-the native producer needs a separately trusted, request-bound source authority
-whose public issuance and trust policy have not been established.
-`qualification` remains `NONE`.
+The exact wheel has not passed M2-J. MITC4D requires a separately supplied,
+Owner-approved registry entry bound to the exact request and variant. The
+controlled M2-J registry pins cover only 26 reviewed inputs, not arbitrary
+meshes. N03-N and N03-D remain excluded. `qualification` remains `NONE`.
 
 | Input `formulation` | `stabilization` | Resolved identity |
 | --- | --- | --- |
@@ -88,15 +88,17 @@ statements do not qualify any new formulation or wheel.
 
 ## Controlled MITC4D campaign registry
 
-The Owner has named independent reviewer D for the prospective M2-J campaign
-only. The candidate contains **no approved registry**; MITC4D execution and
-recovery remain unavailable until D has performed the actual independent
-checks and an Owner-identifiable approval pins the resulting exact registry
-SHA-256 in `campaign_authority.APPROVED_REGISTRIES`. This pin is local trust
-configuration, not a cryptographic signature or protection from modification
-of the Python process. The registry must be obtained over the agreed controlled
-channel and reviewed by D before any M2-J opening. Its content is public
-technical evidence; never include private keys.
+The Owner named independent reviewer D for the prospective M2-J campaign.
+Two exact registry byte sequences are pinned in `campaign_authority.APPROVED_REGISTRIES`:
+the separate P01-N pilot and the collective registry covering 25 other reviewed
+inputs. They must be obtained through the controlled delivery channel and passed
+explicitly; they are not embedded in the package. Each entry covers only its
+exact model, variant, source record and revisions. New or modified meshes and
+variants require independent review, a separate Owner approval of the exact
+registry bytes and a newly reviewed candidate. There is no general public
+attestation service. The pins are local trust configuration, not cryptographic
+signatures or protection from modification of the Python process. Registry
+content is public technical evidence; never include private keys.
 
 The JSON envelope has exactly `schema` (`qf.m2j.director-registry/1`),
 `campaign` (`M2-J`), `issuer` (`M2-I1-BIS-D`), `owner_approval` (the

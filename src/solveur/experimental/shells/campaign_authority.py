@@ -13,8 +13,13 @@ from .catalog import ExperimentalShellError
 from .contracts import DirectorBinding, Scope
 from .mitc4d.directors import ApprovedInput
 
-# Installation requires a reviewed future release and identifiable Owner receipt.
-APPROVED_REGISTRIES = MappingProxyType({})
+# Exact bytes independently reviewed and approved by the Owner for M2-J only.
+APPROVED_REGISTRIES = MappingProxyType({
+    '03d7f91555341b1e9306f354a862f7fa5c215a61e17cc6d9ee237a788875514b':
+        'QF-030-M2-I6-P01-N-OWNER-20261217-001',
+    '203d1575ae290ba5271825fbedb026d3022c6fe8ecb5220be1ace8585c0ab03e':
+        'QF-030-M2-I6-MITC4D-COLLECTIVE-OWNER-20261217-001',
+})
 
 
 @dataclass(frozen=True)

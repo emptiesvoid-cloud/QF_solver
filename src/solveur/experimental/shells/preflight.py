@@ -144,13 +144,13 @@ def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection
     else:
         status = Availability.INDEPENDENT_ATTESTATION_REQUIRED
         fields = ("$.formulation", "$.stabilization", "$.geometry")
-        message = "Native kernel exists; independently trusted, request-bound source authority is not publicly provisioned."
+        message = "Native kernel exists; an independently trusted, request-bound source authority is required."
     return ShellInspection(choice, status, message, fields, checks, model.semantic_sha256, model.source_sha256,
                            available=status is Availability.HCT_NATIVE_CANDIDATE)
 
 
 def solve_experimental_model(model: ExperimentalShellModel, *, allow_experimental: bool, campaign_registry=None, attestation_id=None):
-    """Execute a bounded HCT3 transaction; MITC4D stays closed pending independent authority."""
+    """Execute a bounded native transaction with the required independent authority."""
     if allow_experimental is not True:
         raise ExperimentalShellError(
             "CONSENT_REQUIRED", "allow_experimental", "Explicit True is required.", stage="consent"
