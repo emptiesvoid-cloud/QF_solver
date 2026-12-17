@@ -47,7 +47,7 @@ class HCTKernel:
 
     def constraints(self, model, plan):
         self._require(model, plan)
-        return constraint_set(plan, self._plate, self._affine, self.port)
+        return constraint_set(plan, self._plate, self._affine, self.port, model.request.hct3_free_order)
 
     def contributions(self, model, plan):
         self._require(model, plan)

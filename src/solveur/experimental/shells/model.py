@@ -114,6 +114,9 @@ class ShellRequest:
     loads: tuple[NodalForce, ...]
     distributed_loads: tuple[Traction | PlateAction, ...]
     trace_constraints: tuple[TraceEquation, ...]
+    # An explicit HCT3 ordering strategy is part of the sealed request.
+    # None preserves the historical default and its existing semantic digest.
+    hct3_free_order: Literal["geometric_reverse_v1"] | None = None
 
 
 @dataclass(frozen=True, slots=True)

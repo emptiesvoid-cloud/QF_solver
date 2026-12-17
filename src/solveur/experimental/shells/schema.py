@@ -305,7 +305,15 @@ def parse_document(data: Any) -> ShellRequest:
     analysis = _object(doc["analysis"], "$.analysis", "type", "method", "parameters")
     if analysis["type"] != "linear_static" or analysis["method"] != "direct":
         raise Error("ANALYSIS", "$.analysis", "Only explicit linear_static/direct is a structural target.")
-    _object(analysis["parameters"], "$.analysis.parameters")
+    parameters = _mapping(analysis["parameters"], "$.analysis.parameters")
+    order = None
+    for key, value in parameters.items():
+        path = f"$.analysis.parameters.{key}"
+        if not choice.plate or key != "hct3_free_order":
+            raise Error("UNKNOWN_FIELD", path, "This field is not supported.")
+        if type(value) is not str or value != "geometric_reverse_v1":
+            raise Error("ORDER", path, "Expected the supported HCT3 ordering strategy.")
+        order = value
     nodes = tuple(_vector(v, f"$.nodes[{i}]") for i, v in enumerate(_array(doc["nodes"], "$.nodes", required=True)))
     section = _section(doc["materials"])
     cells = _cells(doc["elements"], choice, len(nodes), section)
@@ -323,4 +331,5 @@ def parse_document(data: Any) -> ShellRequest:
         _nodal(doc["loads"], choice, len(nodes)),
         _distributed(doc["distributed_loads"], choice, len(cells)),
         traces,
+        order,
     )

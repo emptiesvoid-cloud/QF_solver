@@ -264,7 +264,16 @@ def constraints(req, plate, keys):
     return result
 
 
-def permutation(plan, plate, affine):
+def check_free_order(plate, strategy):
+    """The alternative applies only to the geometric pressure route."""
+    if strategy not in (None, "geometric_reverse_v1"):
+        raise ValueError("Unsupported HCT3 free-DOF ordering")
+    if strategy is not None and plate.p0:
+        raise ValueError("Geometric free-DOF ordering requires the pressure route")
+
+
+def permutation(plan, plate, affine, strategy=None):
+    check_free_order(plate, strategy)
     if plate.p0:
         graph = {i: set() for i in range(len(affine.free))}
         for cell in plan.cells:
@@ -291,12 +300,18 @@ def permutation(plan, plate, affine):
 
     def split(q):
         if len(q) < 96:
-            return q
+            return q[::-1] if strategy else q
         axes = list(zip(*(xy[affine.free[i]] for i in q)))
         axis = max(axes, key=lambda a: max(a) - min(a))
         if max(axis) - min(axis) < 4:
-            return q
+            return q[::-1] if strategy else q
         mid = 2 * round((min(axis) + max(axis)) / 4)
+        if strategy:
+            return (
+                split([j for j, x in zip(q, axis) if x > mid])
+                + split([j for j, x in zip(q, axis) if x < mid])
+                + split([j for j, x in zip(q, axis) if x == mid])
+            )
         return (
             split([j for j, x in zip(q, axis) if x < mid])
             + split([j for j, x in zip(q, axis) if x > mid])
@@ -310,8 +325,8 @@ def permutation(plan, plate, affine):
     ]
 
 
-def constraint_set(plan, plate, affine, port):
-    order = permutation(plan, plate, affine)
+def constraint_set(plan, plate, affine, port, strategy=None):
+    order = permutation(plan, plate, affine, strategy)
     if sorted(order) != list(range(len(affine.free))):
         raise ValueError("Invalid free permutation")
     boundary = []

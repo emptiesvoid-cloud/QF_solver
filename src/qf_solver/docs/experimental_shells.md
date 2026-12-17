@@ -28,6 +28,18 @@ The separate `examples/experimental_shell_hct3_b1.json` is the documented
 10×8 plate input copied from the I4 B1 fixture, SHA-256
 `e3e5cc55ccf17a16055e4d290e5674c01a1d5916389569a83b46dc05bd5c4ec6`.
 
+For a documented HCT3 sinusoidal-pressure case, the optional input
+`analysis.parameters.hct3_free_order` may be set to
+`"geometric_reverse_v1"`. It selects the geometric free-DOF dissection with
+reversed subtrees and reversed leaves; it does not accept an arbitrary list of
+indices. The value is retained in the saved document and semantic digest, and
+the resulting permutation is sealed with the native constraints. Omission
+keeps the existing default and its previous semantic identity. Other values,
+MITC4D requests, and HCT3 patch laws are refused. This changes the ordering of
+the reduced operator and load presented to the numerical engine, not the
+physical geometry, contributions, boundary conditions, or recovery addresses.
+It is a controlled experimental option, not evidence of mechanical validation.
+
 ```python
 from qf_solver import load_experimental_model, inspect_experimental_model, save_experimental_model
 

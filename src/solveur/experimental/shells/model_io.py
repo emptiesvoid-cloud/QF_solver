@@ -49,6 +49,8 @@ def _document(request: ShellRequest) -> dict:
         "loads": [{"node": f.node, "dof": f.dof, "value": f.value} for f in request.loads],
         "distributed_loads": [_action(load) for load in request.distributed_loads],
     }
+    if request.hct3_free_order is not None:
+        doc["analysis"]["parameters"]["hct3_free_order"] = request.hct3_free_order
     geo = request.geometry
     if isinstance(geo, PlateFrame):
         doc["geometry"] = {"surface": "plane", "origin": list(geo.origin), "axes": [list(a) for a in geo.axes]}

@@ -88,14 +88,16 @@ def _kinematics(a):
     n = len(a.plan.addresses)
     if a.plate:
         aff = dofs.constraints(a.model.request, a.plate, a.plan.addresses)
-        order = dofs.permutation(a.plan, a.plate, aff)
+        order = dofs.permutation(a.plan, a.plate, aff, a.model.request.hct3_free_order)
 
         # Rebuild the producer's contract from the submitted supports, then
         # check every reference (including the natural/excluded boundary list).
         def check(ref, raw):
             require(s.bytes(ref) == raw, "Changed constraint record")
 
-        expected = dofs.constraint_set(a.plan, a.plate, aff, dofs.Port(s.scope, check, s))
+        expected = dofs.constraint_set(
+            a.plan, a.plate, aff, dofs.Port(s.scope, check, s), a.model.request.hct3_free_order
+        )
         require(c == expected, "Wrong plate constraint set")
     else:
         fixed = {(item.node, d) for item in a.model.request.fixed_dofs for d in item.dofs}

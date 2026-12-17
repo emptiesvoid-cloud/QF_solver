@@ -121,6 +121,7 @@ def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection
             if model.request.loads:
                 raise ValueError("Nodal loads are outside the documented plate laws")
             plate = geometry.certify(model)
+            dofs.check_free_order(plate, model.request.hct3_free_order)
             dofs.constraints(model.request, plate, dofs.addresses(model.request))
         except (ValueError, KeyError) as exc:
             status = Availability.HCT_DOMAIN_NOT_ADMITTED
