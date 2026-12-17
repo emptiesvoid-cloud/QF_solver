@@ -103,6 +103,18 @@ def check_shells(examples: Path, temp: Path):
                              "semantic_sha256": model.semantic_sha256,
                              "source_sha256": sha(original), "public_solve": "REFUSED"}
         if identity != "QF-HCT3":
+            from solveur.experimental.shells import campaign_authority
+            assert not campaign_authority.APPROVED_REGISTRIES
+            untrusted = temp / (identity + "-untrusted-registry.json")
+            untrusted.write_text("{}", encoding="utf-8")
+            try:
+                qf.solve_experimental_model(model, allow_experimental=True,
+                                            campaign_registry=untrusted, attestation_id="not-approved")
+            except qf.ExperimentalShellError as exc:
+                assert exc.code == "CAMPAIGN_ATTESTATION_REFUSED"
+            else:
+                raise AssertionError("Unapproved registry unexpectedly accepted")
+            results[identity]["untrusted_registry"] = "REFUSED"
             data = model.to_dict()
             data["materials"]["skin"]["t"] = 0.002
             data["loads"] = [{"node": 1, "dof": "UZ", "value": -1.0}]
@@ -256,6 +268,7 @@ def check_legacy(examples: Path, temp: Path):
         "mitc4_static_frozen/plate2mm/model.json": "a20a5140cd2ec133d37efeb0a576c1af620ddd88a3e43ca2edb4c8c4c28db7e8",
         "mitc4_static_frozen/scordelis_lo/model.json": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
         "mitc4_harmonic_frozen/model.json": "656440ffd471a9ecb88ae0f68c012162d22594e4e89e9bf2f5962a334e946386",
+        "mitc4_navier_modal_frozen.json": "8dfad2d189613679dcb83b966bd4b3f5a1295e632747e58a074f023b79f141e4",
     }.items():
         source = examples / path
         assert sha(source.read_bytes()) == digest

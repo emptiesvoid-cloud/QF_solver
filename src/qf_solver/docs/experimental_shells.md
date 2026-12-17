@@ -85,3 +85,38 @@ REC-T and QUATER limits apply. MITC4D Scordelis–Lo 20×20 remains a failure,
 40×40 is limited to the recorded signed displacements, curved local shear is
 inconclusive, and B2a recovery masks and provenance remain required. These
 statements do not qualify any new formulation or wheel.
+
+## Controlled MITC4D campaign registry
+
+The Owner has named independent reviewer D for the prospective M2-J campaign
+only. The candidate contains **no approved registry**; MITC4D execution and
+recovery remain unavailable until D has performed the actual independent
+checks and an Owner-identifiable approval pins the resulting exact registry
+SHA-256 in `campaign_authority.APPROVED_REGISTRIES`. This pin is local trust
+configuration, not a cryptographic signature or protection from modification
+of the Python process. The registry must be obtained over the agreed controlled
+channel and reviewed by D before any M2-J opening. Its content is public
+technical evidence; never include private keys.
+
+The JSON envelope has exactly `schema` (`qf.m2j.director-registry/1`),
+`campaign` (`M2-J`), `issuer` (`M2-I1-BIS-D`), `owner_approval` (the
+identifiable approval receipt), and `entries`. Each entry has `id`, `variant`
+(`N` or `D`), `semantic_sha256`, the four revisions (`kernel_revision`,
+`storage_revision`, `recovery_revision`, `domain_revision`), `binding`
+(`source`, `source_record_sha256`, `mesh_sha256`, `atlas_sha256`),
+`source_record_b64` (base64 of independently supplied source-record bytes),
+`local_nodes`, `origin`, `authority_sha256`, nonempty `checks` and nonempty
+`provenance`. D must independently establish the model, physical source, atlas,
+mesh, local chart, scope and checks. The native source record must use the
+existing I4 canonical chart contract. `authority_sha256` pins the native
+canonical object containing `scope`, `binding`, `local` and `origin`; a hash
+computed solely from an unreviewed submitted request is not a visa.
+
+Once an approved registry has been installed in a new identified release and
+all M2-J authorizations are separately in place, the API accepts its path and
+an explicit entry id on `solve_experimental_model`, `recover_experimental_shell`
+and `save_experimental_result` using `campaign_registry=` and `attestation_id=`.
+These operations do not waive N03, numerical guards or recovery restrictions.
+Export records the approved registry SHA, entry id and Owner approval. Calling
+solve performs a global mechanical calculation and is not authorized by this
+guide. An invalid or unrecognized registry is rejected before assembly.

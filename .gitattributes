@@ -120,3 +120,5 @@ research/j5c/contracts/** -text
 research/l02_b1/** -text
 scripts/development_autonomous_l02_b1.py text eol=lf
 scripts/l02_b1_job.py text eol=lf
+
+examples/mitc4_navier_modal_frozen.json -text

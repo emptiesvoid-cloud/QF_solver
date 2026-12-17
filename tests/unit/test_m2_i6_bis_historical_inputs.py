@@ -43,3 +43,14 @@ def test_frozen_mitc3_membrane_input_is_exact_and_preflighted(monkeypatch):
     model = qf.load_model(source)
     assert {element.type for element in model.elements} == {"MITC3"}
     assert qf.preflight_model(model).status in {"SUPPORTED_ROUTE", "EXPERIMENTAL_ROUTE"}
+
+
+def test_exact_navier_modal_input_is_preserved_and_preflighted(monkeypatch):
+    import hashlib
+    from pathlib import Path
+    import qf_solver as qf
+    path=Path(__file__).resolve().parents[2]/'examples'/'mitc4_navier_modal_frozen.json'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == '8dfad2d189613679dcb83b966bd4b3f5a1295e632747e58a074f023b79f141e4'
+    model=qf.load_model(path)
+    assert {element.type for element in model.elements} == {'MITC4'}
+    assert qf.preflight_model(model).status

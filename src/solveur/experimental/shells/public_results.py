@@ -12,7 +12,7 @@ from .catalog import ExperimentalShellError
 from .model_io import experimental_model_from_dict, verified_document
 
 
-def _accepted_run(run):
+def _accepted_run(run, *, campaign_registry=None, attestation_id=None):
     from .results import NativeRun
 
     if type(run) is not NativeRun:
@@ -23,17 +23,26 @@ def _accepted_run(run):
     assembly = run.solution.reduction.assembly
     verified_document(assembly.model)
     if not assembly.model.request.selection.plate:
-        raise ExperimentalShellError("INDEPENDENT_ATTESTATION_REQUIRED", "$.result", "MITC4D public recovery remains closed.", stage="recovery")
+        if campaign_registry is None:
+            raise ExperimentalShellError("INDEPENDENT_ATTESTATION_REQUIRED", "$.result", "An approved campaign registry is required.", stage="recovery")
+        from .campaign_authority import load_campaign_authority
+        from .model_io import _canonical
+        authority = load_campaign_authority(assembly.model, campaign_registry, attestation_id)
+        references = [ref for ref in assembly.store.inventory() if ref.role == "authority"]
+        if len(references) != 1 or _canonical(assembly.store.json(references[0])) != _canonical(authority.verify(assembly.model)):
+            raise ExperimentalShellError("CAMPAIGN_ATTESTATION_REFUSED", "$.result", "Result authority does not match the approved registry.", stage="recovery")
+    elif campaign_registry is not None or attestation_id is not None:
+        raise ExperimentalShellError("AUTHORITY_NOT_APPLICABLE", "$.authority", "Campaign authority is MITC4D only.", stage="recovery")
     return assembly
 
 
-def recover_experimental_shell(result, *, mode, parents=None):
+def recover_experimental_shell(result, *, mode, parents=None, campaign_registry=None, attestation_id=None):
     """Recover center or corner traces for explicit parents from one sealed HCT3 run.
 
     ``parents=None`` means all parents. HCT3's three one-sided center traces
     and all incident corner traces remain distinct; no averaging is performed.
     """
-    assembly = _accepted_run(result)
+    assembly = _accepted_run(result, campaign_registry=campaign_registry, attestation_id=attestation_id)
     if mode not in ("ELEMENT_CENTER", "ELEMENT_CORNER"):
         raise ExperimentalShellError("RECOVERY_MODE", "$.mode", "Select ELEMENT_CENTER or ELEMENT_CORNER.", stage="recovery")
     cells = assembly.plan.cells
@@ -49,7 +58,7 @@ def recover_experimental_shell(result, *, mode, parents=None):
     return result.recover(sites)
 
 
-def save_experimental_result(result, path, *, format):
+def save_experimental_result(result, path, *, format, campaign_registry=None, attestation_id=None):
     """Write a new directory of linked JSON, CSV or VTU files and read it back.
 
     Each format includes recovery JSON and a provenance manifest. CSV includes
@@ -63,7 +72,7 @@ def save_experimental_result(result, path, *, format):
         raise ExperimentalShellError("NATIVE_RESULT_TYPE", "$.result", "Recover a native run first.", stage="export")
     result.verify()
     run = result.source
-    assembly = _accepted_run(run)
+    assembly = _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
     if format not in ("json", "csv", "vtu"):
         raise ExperimentalShellError("EXPORT_FORMAT", "$.format", "Select json, csv or vtu.", stage="export")
     outputs = {"recovery.json"}
@@ -84,6 +93,15 @@ def save_experimental_result(result, path, *, format):
                 "source_sha256": model.source_sha256, "source_kind": "memory" if model.source_sha256 is None else "file",
                 "result_sha256": run.seal.sha256, "decision": run.decision, "qualification": "NONE",
                 "files": {name: hashlib.sha256(bundle[name]).hexdigest() for name in sorted(outputs)}}
+    if not model.request.selection.plate:
+        from .campaign_authority import APPROVED_REGISTRIES
+        registry_sha = hashlib.sha256(Path(campaign_registry).read_bytes()).hexdigest()
+        approval = APPROVED_REGISTRIES.get(registry_sha)
+        if not approval:
+            raise ExperimentalShellError("CAMPAIGN_ATTESTATION_REFUSED", "$.authority", "Registry changed before export.", stage="export")
+        manifest["campaign_authority"] = {"campaign": "M2-J", "issuer": "M2-I1-BIS-D",
+                                          "registry_sha256": registry_sha, "attestation_id": attestation_id,
+                                          "owner_approval": approval}
     destination = Path(path)
     try:
         destination.mkdir()
