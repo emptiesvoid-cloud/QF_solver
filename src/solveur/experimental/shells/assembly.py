@@ -176,6 +176,11 @@ class EvidenceStore:
         require(matrix.has_canonical_format and sparse_digest(matrix) == meta["sha256"], "Sparse buffer mismatch")
         return matrix
 
+    def staged(self):
+        if self._state != "OPEN":
+            raise RuntimeError("Not a provisional execution")
+        return tuple(self._data)
+
     def inventory(self):
         if self._state != "COMMITTED":
             raise RuntimeError("Only complete transactions may be exported")
@@ -236,6 +241,7 @@ class Assembly:
     rule: OperandRef | None
     plate: geometry.Plate | None
     pair_order: OperandRef | None
+    inventory: OperandRef
     seal: OperandRef
 
     def verify(self):
@@ -253,8 +259,17 @@ class Assembly:
             self.f12,
             self.rule,
             self.pair_order,
+            self.inventory,
         )
         require(self.store.bytes(self.seal) == _canonical(links), "Changed assembly links")
+        # Re-read the original producer inventory, including every constraint
+        # and nested reference. A digest of the links alone misses late mutation.
+        for item in self.store.json(self.inventory):
+            self.store.bytes(reference(item))
+        if self.plan.scope.selection.plate:
+            require(self.plate == geometry.certify(self.model), "Changed plate geometry")
+        else:
+            require(self.plate is None, "Changed family")
         for ref in (self.raw, self.stored):
             self.store.unpack(ref)
         for ref in (self.load, self.f12, self.rule, self.pair_order):
@@ -565,10 +580,11 @@ def assemble(model, *, authority=None, q12=None, original=None):
         f, f12 = _plate_loads(port, plan, loads, plate) if plate else _shell_loads(model, store, plan, loads)
         blocks = tuple(kernel.contributions(model, plan))
         stream, raw, h, pairs = _assemble_matrix(store, plan, blocks, plate, port)
-        links = _assembly_links(plan, constraints, blocks, loads, stream, raw, h, f, f12, rule, pairs)
+        inventory = store.record("producer/inventory", [asdict(ref) for ref in store.staged()])
+        links = _assembly_links(plan, constraints, blocks, loads, stream, raw, h, f, f12, rule, pairs, inventory)
         seal = store.record("assembly", links)
         result = Assembly(
-            model, store, plan, constraints, blocks, loads, stream, raw, h, f, f12, rule, plate, pairs, seal
+            model, store, plan, constraints, blocks, loads, stream, raw, h, f, f12, rule, plate, pairs, inventory, seal
         )
         result.verify()
         return result
