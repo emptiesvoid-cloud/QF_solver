@@ -85,10 +85,10 @@ def _canonical(document: dict) -> bytes:
     )
 
 
-def _make_model(document: Any, source_sha256: str | None) -> ExperimentalShellModel:
+def _make_model(document: Any, source_sha256: str | None, source_bytes: bytes | None = None) -> ExperimentalShellModel:
     request = parse_document(document)
     digest = hashlib.sha256(_canonical(_document(request))).hexdigest()
-    return ExperimentalShellModel(request, digest, source_sha256)
+    return ExperimentalShellModel(request, digest, source_sha256, source_bytes)
 
 
 def experimental_model_from_dict(data: dict) -> ExperimentalShellModel:
@@ -116,18 +116,22 @@ def _binary64(token: str) -> float:
     return result
 
 
+def _decode_source(raw: bytes) -> Any:
+    return json.loads(
+        raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_forbid_constant, parse_float=_binary64
+    )
+
+
 def load_experimental_model(path: str | Path) -> ExperimentalShellModel:
-    """Read one UTF-8 envelope, without schema fallback, evaluation or sidecar discovery."""
+    """Read one UTF-8 envelope and retain its exact immutable source bytes."""
     try:
         raw = Path(path).read_bytes()
-        document = json.loads(
-            raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_forbid_constant, parse_float=_binary64
-        )
+        document = _decode_source(raw)
     except Error:
         raise
     except (OSError, ValueError, RecursionError) as exc:
         raise Error("READ", "$", str(exc), stage="decode") from exc
-    return _make_model(document, hashlib.sha256(raw).hexdigest())
+    return _make_model(document, hashlib.sha256(raw).hexdigest(), raw)
 
 
 def verified_document(model: ExperimentalShellModel) -> dict:
@@ -136,7 +140,7 @@ def verified_document(model: ExperimentalShellModel) -> dict:
         raise Error("WRONG_INTERFACE", "$", "Expected an experimental shell model.")
     try:
         doc = _document(model.request)
-        parsed = _make_model(doc, model.source_sha256)
+        parsed = _make_model(doc, None)
         if (
             parsed.request != model.request
             or parsed.resolved_id is not model.resolved_id
@@ -144,6 +148,19 @@ def verified_document(model: ExperimentalShellModel) -> dict:
             or (model.source_sha256 is not None and not re.fullmatch("[0-9a-f]{64}", model.source_sha256))
         ):
             raise Error("INTEGRITY", "$", "Model and sealed request disagree.", stage="integrity")
+        if model.source_sha256 is None:
+            if model.source_bytes is not None:
+                raise Error("INTEGRITY", "$", "Memory input cannot claim file bytes.", stage="integrity")
+        else:
+            raw = model.source_bytes
+            if type(raw) is not bytes or hashlib.sha256(raw).hexdigest() != model.source_sha256:
+                raise Error("INTEGRITY", "$", "Missing or altered original source bytes.", stage="integrity")
+            try:
+                source = _make_model(_decode_source(raw), None)
+            except (Error, UnicodeError, ValueError, RecursionError) as exc:
+                raise Error("INTEGRITY", "$", "Original source is invalid.", stage="integrity") from exc
+            if source.semantic_sha256 != model.semantic_sha256 or source.request != model.request:
+                raise Error("INTEGRITY", "$", "Source bytes and physical request disagree.", stage="integrity")
         return doc
     except Error:
         raise

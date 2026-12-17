@@ -73,7 +73,9 @@ def test_analysis_matrix(identity, analysis, method):
             qf.experimental_model_from_dict(data)
     else:
         status = qf.inspect_experimental_model(qf.experimental_model_from_dict(data))
-        assert status.status is qf.ShellAvailability.KERNEL_NOT_IMPLEMENTED
+        expected = (qf.ShellAvailability.HCT_DOMAIN_NOT_ADMITTED if identity == "QF-HCT3"
+                    else qf.ShellAvailability.INDEPENDENT_ATTESTATION_REQUIRED)
+        assert status.status is expected
         assert status.resolved_id.value == identity
         assert status.experimental and not status.available and not status.domain_verified
         assert status.qualification == "NONE"
@@ -112,7 +114,8 @@ def test_closed_execution_and_cross_interface_barrier(monkeypatch, tmp_path, ide
     for value in (1, "yes", False, None):
         with pytest.raises(qf.ExperimentalShellError, match="CONSENT_REQUIRED"):
             qf.solve_experimental_model(model, allow_experimental=value)
-    with pytest.raises(qf.ExperimentalShellError, match="KERNEL_NOT_IMPLEMENTED") as refusal:
+    code = "HCT_DOMAIN_NOT_ADMITTED" if identity == "QF-HCT3" else "INDEPENDENT_ATTESTATION_REQUIRED"
+    with pytest.raises(qf.ExperimentalShellError, match=code) as refusal:
         qf.solve_experimental_model(model, allow_experimental=True)
     assert refusal.value.stage == "preflight"
     assert identity in str(refusal.value)
@@ -151,7 +154,7 @@ def test_planar_coverage_rejects_a_regime_without_identifying_a_benchmark(varian
     assert qf.inspect_experimental_model(qf.experimental_model_from_dict(d)).status == state.status
     d["materials"]["skin"]["t"] = 0.1 * factor
     state = qf.inspect_experimental_model(qf.experimental_model_from_dict(d))
-    assert state.status is qf.ShellAvailability.KERNEL_NOT_IMPLEMENTED and not state.available
+    assert state.status is qf.ShellAvailability.INDEPENDENT_ATTESTATION_REQUIRED and not state.available
 
 
 @pytest.mark.parametrize("variant", ["N", "D"])
@@ -186,7 +189,7 @@ def test_selections_remain_distinct_even_on_a_plane():
     a.to_dict()["geometry"]["sectors"][0]["directors"][0][1] = 100
     assert a.request.geometry.sectors[0].directors[0][1] == (0, 0, 1)
     assert b.request.geometry == a.request.geometry
-    assert not any(hasattr(qf, name) for name in ("recover_experimental_shell", "save_experimental_result"))
+    assert all(hasattr(qf, name) for name in ("recover_experimental_shell", "save_experimental_result"))
 
 
 @pytest.mark.parametrize(
@@ -383,7 +386,7 @@ def test_inclined_plate_combines_force_components_before_checking_scope(balance)
     data["geometry"]["sectors"][0]["directors"] = [[i, -unit, 0, unit] for i in range(4)]
     data["loads"] = [{"node": 1, "dof": "UX", "value": 2}, {"node": 1, "dof": "UZ", "value": 2 if balance else -2}]
     state = qf.inspect_experimental_model(qf.experimental_model_from_dict(data))
-    assert (state.status is qf.ShellAvailability.KERNEL_NOT_IMPLEMENTED) == balance
+    assert (state.status is qf.ShellAvailability.INDEPENDENT_ATTESTATION_REQUIRED) == balance
     assert not state.available
 
 

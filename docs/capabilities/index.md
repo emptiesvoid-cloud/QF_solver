@@ -13,9 +13,10 @@ approver: ""
 `0.2.12`.<br>
 **Rotating modal and Campbell:** `EXPERIMENTAL`, within their declared scope.
 
-QF-HCT3 and QF-MITC4D (explicit N or D) have a separate experimental input
-and inspection interface. Their public mechanical execution remains closed;
-historical MITC3 and MITC4 remain separate. See the
+QF-HCT3 and QF-MITC4D (explicit N or D) have a separate experimental interface.
+The bounded HCT3 path is wired for controlled wheel validation; MITC4D
+execution remains closed pending independently trusted authority. Historical
+MITC3 and MITC4 remain separate. See the
 [experimental shell guide](../../src/qf_solver/docs/experimental_shells.md).
 
 **0.2.12:** B* small-rotation

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "analysis": {"type": "linear_static", "method": "direct"},
+  "units": {"system": "SI"},
+  "verification_profile": "quick",
+  "nodes": [[0, 0, 0], [2, 0, 0], [0, 1, 0]],
+  "elements": [{"type": "MITC3", "nodes": [0, 1, 2], "material": "skin"}],
+  "materials": {
+    "skin": {"type": "shell_isotropic", "E": 70000000000.0, "nu": 0.3, "t": 0.02, "density": 2700.0}
+  },
+  "fixed_dofs": [
+    {"node": 0, "dofs": ["UX", "UY", "UZ", "RX", "RY", "RZ"]},
+    {"node": 1, "dofs": ["UY", "UZ", "RX", "RY", "RZ"]},
+    {"node": 2, "dofs": ["UZ", "RX", "RY", "RZ"]}
+  ],
+  "loads": [{"node": 1, "dof": "UX", "value": 140000.0}]
+}

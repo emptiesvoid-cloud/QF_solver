@@ -132,6 +132,10 @@ include = ["qf_solver*", "solveur*"]
 [tool.setuptools.data-files]
 examples = ["examples/*.json", "examples/wp_d02_dynamic_stress.py"]
 "examples/j7_hex8_l1_16" = ["qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json"]
+"examples/mitc4_static_frozen/plate20mm" = ["qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate20mm_40x32/model.json"]
+"examples/mitc4_static_frozen/plate2mm" = ["qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate2mm_40x32/model.json"]
+"examples/mitc4_static_frozen/scordelis_lo" = ["qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json"]
+"examples/mitc4_harmonic_frozen" = ["qualification/studies/mitc4_harmonic_030_8x2/model.json"]
 "examples/hex20_regular_l2" = [
   "examples/hex20_regular_l2/regular-l2.json", "examples/hex20_regular_l2/README.md",
   "examples/hex20_regular_l2/check.py", "examples/hex20_regular_l2/reference.py",

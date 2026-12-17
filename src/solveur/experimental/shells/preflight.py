@@ -1,4 +1,4 @@
-"""Availability policy. No solver, registry lookup, assembly or qualification route."""
+"""Experimental admission, including a bounded HCT3 native route."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from enum import Enum
 from fractions import Fraction
 from itertools import combinations
 import math
-from typing import Literal, NoReturn
+from typing import Literal
 
 from .catalog import DOMAIN_REVISION, ExperimentalShellError, Selection, ShellIdentity
 from .input_geometry import is_planar_chart
@@ -16,7 +16,12 @@ from .model_io import verified_document
 
 
 class Availability(str, Enum):
+    # Kept for callers that recognized the historical development status.
     KERNEL_NOT_IMPLEMENTED = "KERNEL_NOT_IMPLEMENTED"
+    HCT_NATIVE_CANDIDATE = "HCT_NATIVE_CANDIDATE"
+    HCT_DOMAIN_NOT_ADMITTED = "HCT_DOMAIN_NOT_ADMITTED"
+    Q12_UNAVAILABLE = "Q12_UNAVAILABLE"
+    INDEPENDENT_ATTESTATION_REQUIRED = "INDEPENDENT_ATTESTATION_REQUIRED"
     THIN_ROUTE_NOT_ADMITTED = "THIN_ROUTE_NOT_ADMITTED"
 
 
@@ -31,15 +36,16 @@ class ShellInspection:
     source_sha256: str | None
     domain_revision: str = DOMAIN_REVISION
     experimental: Literal[True] = True
-    available: Literal[False] = False
+    available: bool = False
     domain_verified: Literal[False] = False
     qualification: Literal["NONE"] = "NONE"
 
     @property
     def causes(self) -> tuple[Availability, ...]:
-        """Specific exclusion first, then the independent lack of a kernel."""
-        kernel = Availability.KERNEL_NOT_IMPLEMENTED
-        return (kernel,) if self.status is kernel else (self.status, kernel)
+        """Thin-route exclusion and the independent attestation are separate."""
+        if self.status is Availability.THIN_ROUTE_NOT_ADMITTED:
+            return (self.status, Availability.INDEPENDENT_ATTESTATION_REQUIRED)
+        return (self.status,)
 
     @property
     def resolved_id(self) -> ShellIdentity:
@@ -99,7 +105,7 @@ def _outside_planar_coverage(request: ShellRequest) -> bool:
 
 
 def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection:
-    """Check structure only. A valid input does not establish a mechanical capability."""
+    """Check the input and route only, without assembly, solve or qualification."""
     verified_document(model)
     choice = model.request.selection
     checks: tuple[str, ...]
@@ -108,24 +114,64 @@ def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection
         checks = ("plate_domain", "edge_traces", "stored_and_solved_operands", "assembled_residual", "independent_Q12")
     else:
         checks = ("surface_domain", "director_provenance", "rigid_modes", "weak_modes", "origin", "balance", "B2a")
-    if _outside_planar_coverage(model.request):
+    if choice.plate:
+        from .hct3 import dofs, geometry, resources
+
+        try:
+            if model.request.loads:
+                raise ValueError("Nodal loads are outside the documented plate laws")
+            plate = geometry.certify(model)
+            dofs.constraints(model.request, plate, dofs.addresses(model.request))
+        except (ValueError, KeyError) as exc:
+            status = Availability.HCT_DOMAIN_NOT_ADMITTED
+            fields = ("$.geometry", "$.elements", "$.materials", "$.loads", "$.trace_constraints")
+            message = str(exc)
+        else:
+            try:
+                resources.sealed_q12_bytes()
+            except (OSError, ValueError) as exc:
+                status = Availability.Q12_UNAVAILABLE
+                fields = ("$.formulation",)
+                message = f"The sealed independent Q12 resource is unavailable or invalid: {exc}"
+            else:
+                status = Availability.HCT_NATIVE_CANDIDATE
+                fields = ()
+                message = "Bounded HCT3 route is wired; numerical guards run only on the actual native transaction."
+    elif _outside_planar_coverage(model.request):
         status = Availability.THIN_ROUTE_NOT_ADMITTED
         fields = ("$.nodes", "$.materials", "$.geometry", "$.loads", "$.distributed_loads")
         message = "Planar transverse loading exceeds the documented ordinary span/thickness domain."
     else:
-        status = Availability.KERNEL_NOT_IMPLEMENTED
-        fields = ("$.formulation",) if choice.plate else ("$.formulation", "$.stabilization")
-        message = "Mechanical kernel and mandatory numerical guards are unavailable."
-    return ShellInspection(choice, status, message, fields, checks, model.semantic_sha256, model.source_sha256)
+        status = Availability.INDEPENDENT_ATTESTATION_REQUIRED
+        fields = ("$.formulation", "$.stabilization", "$.geometry")
+        message = "Native kernel exists; independently trusted, request-bound source authority is not publicly provisioned."
+    return ShellInspection(choice, status, message, fields, checks, model.semantic_sha256, model.source_sha256,
+                           available=status is Availability.HCT_NATIVE_CANDIDATE)
 
 
-def solve_experimental_model(model: ExperimentalShellModel, *, allow_experimental: bool) -> NoReturn:
-    """Execution boundary reserved for future integration. All requests currently fail before assembly."""
+def solve_experimental_model(model: ExperimentalShellModel, *, allow_experimental: bool):
+    """Execute a bounded HCT3 transaction; MITC4D stays closed pending independent authority."""
     if allow_experimental is not True:
         raise ExperimentalShellError(
             "CONSENT_REQUIRED", "allow_experimental", "Explicit True is required.", stage="consent"
         )
     inspection = inspect_experimental_model(model)
+    if inspection.status is Availability.HCT_NATIVE_CANDIDATE:
+        from .hct3.resources import sealed_q12_bytes
+        from .results import NativeRun, execute_native
+
+        run = execute_native(model, allow_experimental=True, q12=sealed_q12_bytes(), original=model.source_bytes)
+        if type(run) is not NativeRun:
+            raise ExperimentalShellError("NATIVE_RESULT_TYPE", "$.result", "Unexpected native result.", stage="guard")
+        run.verify()
+        if run.decision != "PASS":
+            failure = ExperimentalShellError(
+                "NUMERICAL_GUARD_REFUSED", "$.result", f"Native guards returned {run.decision}.", stage="guard"
+            )
+            # Preserve the committed adverse evidence for diagnosis; it is not acceptance.
+            failure.native_run = run
+            raise failure
+        return run
     raise ExperimentalShellError(
         inspection.status.value,
         ", ".join(inspection.affected_fields),

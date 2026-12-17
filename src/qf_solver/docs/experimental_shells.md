@@ -4,13 +4,15 @@ This document describes an unpublished technical candidate. The historical
 `MITC3` and `MITC4` routes keep their own inputs, defaults, and qualification
 boundaries. They are never substituted for the experimental identities.
 
-The candidate can read, save, and inspect three explicit selections using the
-separate `qf.experimental.shell/1` envelope. Inspection validates structure; it
-does not establish that the domain is covered or that a model can be solved.
-Public mechanical execution, recovery and result export for these new shells
-remain unavailable pending the applicable integration and M2-J validation.
-The `KERNEL_NOT_IMPLEMENTED` availability code describes the closed public
-service; experimental kernels do exist internally. `qualification` is `NONE`.
+The candidate reads, saves and inspects three explicit selections using the
+separate `qf.experimental.shell/1` envelope. A narrow HCT3 public route is
+wired to the native transaction, its independent Q12 resource and its existing
+numerical guards. Inspection checks the recorded plate geometry, material,
+analytic load and support, but does not execute or qualify the calculation.
+The exact wheel has not passed M2-J. MITC4D public execution remains closed:
+the native producer needs a separately trusted, request-bound source authority
+whose public issuance and trust policy have not been established.
+`qualification` remains `NONE`.
 
 | Input `formulation` | `stabilization` | Resolved identity |
 | --- | --- | --- |
@@ -22,6 +24,9 @@ The suffixed MITC4D identities are output identities, not input aliases.
 There is no default variant or automatic conversion from a historical model.
 The three `examples/experimental_shell_*_inspect.json` files are deliberately
 unloaded and are examples of input handling, not executable analysis cases.
+The separate `examples/experimental_shell_hct3_b1.json` is the documented
+10×8 plate input copied from the I4 B1 fixture, SHA-256
+`e3e5cc55ccf17a16055e4d290e5674c01a1d5916389569a83b46dc05bd5c4ec6`.
 
 ```python
 from qf_solver import load_experimental_model, inspect_experimental_model, save_experimental_model
@@ -31,6 +36,41 @@ inspection = inspect_experimental_model(model)
 print(inspection.resolved_id.value, inspection.status.value)
 save_experimental_model(model, "hct3-copy.json")  # writes a new file
 ```
+
+For the bounded B1 model, the following is the public execution and recovery
+interface. Calling `solve_experimental_model` performs a global mechanical
+solve; use it only in an authorized environment. The example is a procedure,
+not evidence that this wheel passed M2-J.
+
+```python
+from pathlib import Path
+import sys
+import qf_solver as qf
+
+model = qf.load_experimental_model(Path(sys.prefix) / "examples" / "experimental_shell_hct3_b1.json")
+assert qf.inspect_experimental_model(model).status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
+run = qf.solve_experimental_model(model, allow_experimental=True)
+fields = qf.recover_experimental_shell(run, mode="ELEMENT_CENTER", parents=[0])
+qf.save_experimental_result(fields, "hct3-output", format="vtu")  # new directory
+```
+
+The native decision must be `PASS`; a failed, unavailable or indeterminate
+guard raises `NUMERICAL_GUARD_REFUSED` and leaves the sealed adverse run on
+the exception as `native_run` for diagnosis. Recovery offers explicit
+`ELEMENT_CENTER` and `ELEMENT_CORNER` modes; `parents` can restrict work, and
+omitting it selects all parents. HCT3 one-sided traces remain separate. The
+export writes linked JSON/CSV/VTU files and a provenance manifest into a new
+directory, then checks them by reading them back. Large recoveries and JSON
+remain expensive; select parents deliberately. The QUATER correction does not
+remove the documented approximately 445 MiB JSON for 4,608 recovered sites.
+
+Loading from a file retains its exact immutable UTF-8 bytes and SHA-256 in the
+model. Each public boundary checks that those bytes still decode to the same
+semantic request; the bytes are transmitted to the native evidence store.
+An in-memory model has no file bytes or file SHA. Saving writes canonical bytes
+to a new path; loading that file creates a new raw SHA, while the semantic SHA
+remains the same. Original bytes are never reconstructed from a digest. Holding
+them costs memory proportional to the input size.
 
 The legacy CLI and API do not accept this envelope. Do not construct an
 internal authority from the request or bypass the public preflight: MITC4D

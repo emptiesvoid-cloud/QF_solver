@@ -45,7 +45,7 @@ def closed(doc, *, thin):
     model = qf.experimental_model_from_dict(doc)
     report = qf.inspect_experimental_model(model)
     assert not report.available and not report.domain_verified and report.qualification == "NONE"
-    causes = ("KERNEL_NOT_IMPLEMENTED",)
+    causes = ("INDEPENDENT_ATTESTATION_REQUIRED",)
     if thin:
         causes = ("THIN_ROUTE_NOT_ADMITTED", *causes)
     assert tuple(c.value for c in report.causes) == causes

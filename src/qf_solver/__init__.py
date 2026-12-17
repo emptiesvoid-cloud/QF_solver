@@ -23,3 +23,5 @@ load_experimental_model = _shells.load_experimental_model
 save_experimental_model = _shells.save_experimental_model
 inspect_experimental_model = _shells.inspect_experimental_model
 solve_experimental_model = _shells.solve_experimental_model
+recover_experimental_shell = _shells.recover_experimental_shell
+save_experimental_result = _shells.save_experimental_result

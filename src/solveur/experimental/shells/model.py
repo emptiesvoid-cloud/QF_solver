@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from .catalog import ExperimentalShellError, Selection, ShellIdentity
@@ -123,6 +123,9 @@ class ExperimentalShellModel:
     request: ShellRequest
     semantic_sha256: str
     source_sha256: str | None
+    # Exact file bytes, never a reconstructed representation. Memory-origin
+    # models have neither source bytes nor a source-file digest.
+    source_bytes: bytes | None = field(default=None, repr=False, compare=False)
 
     @property
     def resolved_id(self) -> ShellIdentity:

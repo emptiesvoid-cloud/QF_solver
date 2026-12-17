@@ -3,9 +3,10 @@
 ## 0.3.0 - Technical candidate (not published)
 
 - Include the sealed Q12 quadrature archive for the experimental HCT3 kernel,
-  with validation of its archive and array hashes, and provide inspection-only
-  examples for QF-HCT3 and the explicitly selected QF-MITC4D N/D identities.
-  Their public mechanical execution remains closed pending validation.
+  with validation of its archive and array hashes. The bounded HCT3 native
+  path retains its guards and exact source bytes; public MITC4D N/D execution
+  remains closed pending independent source authority. Mechanical validation
+  of the candidate wheel remains outstanding.
 - Distribute the bounded, offline J10 geometry, F36 prefix and J34C archive
   readers with explicit input paths; their historical failure and incomplete
   statuses remain unchanged, and the original archives are not bundled.
