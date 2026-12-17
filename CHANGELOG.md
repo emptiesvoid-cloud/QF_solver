@@ -20,8 +20,12 @@
   `python qf_solver.py` when running from a source checkout. The MITC4
   compatibility tools remain available while their script and evidence consumers
   are migrated.
-- The migration leaves the numerical formulations, model schemas and historical
-  qualification records intact. The candidate still uses the existing TET
+- The namespace migration itself preserves the model schemas and historical
+  qualification records. This statement concerns that migration only. Other
+  0.3.0 work includes the bounded L04-B-bis Gauss-point localization fix,
+  documented nonlinear and dynamics changes, and the separate experimental
+  shell kernels described above. Their evidence and restrictions remain
+  specific to the recorded cases. The candidate still uses the existing TET
   verification mesher and Green–Lagrange kernel.
 
 See the [API migration guide](docs/reference/api_stability.md).

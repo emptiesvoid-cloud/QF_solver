@@ -17,12 +17,17 @@ GitHub's automatically generated source archives are outside that audit. See
 
 ## User installation
 
-Install version 0.2.12 from `main` (requires Git):
+Install the published 0.2.12 source from its fixed tag (requires Git):
 
 ```bash
-python -m pip install "git+https://github.com/emptiesvoid-cloud/QF_solver.git@main"
+python -m pip install "git+https://github.com/emptiesvoid-cloud/QF_solver.git@v0.2.12"
 qf-solver --version
 ```
+
+For an unpublished 0.3.0 candidate, install the locally supplied wheel in an
+isolated environment from outside its source checkout. The wheel's filename
+alone does not identify a candidate: retain its SHA-256 and source commit.
+Candidate installation does not imply publication or scientific qualification.
 
 For the published 0.2.12 version, install from PyPI:
 
