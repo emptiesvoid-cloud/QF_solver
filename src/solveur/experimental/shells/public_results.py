@@ -55,7 +55,9 @@ def recover_experimental_shell(result, *, mode, parents=None, campaign_registry=
     sites = [(parent, i) for parent in selected for i, site in enumerate(cells[parent].sites) if site.kind == mode]
     if not sites:
         raise ExperimentalShellError("RECOVERY_MODE", "$.mode", "No matching sealed sites.", stage="recovery")
-    return result.recover(sites)
+    if assembly.model.request.selection.plate:
+        return result.recover(sites)
+    return result.recover(sites, campaign_registry=campaign_registry, attestation_id=attestation_id)
 
 
 def save_experimental_result(result, path, *, format, campaign_registry=None, attestation_id=None):

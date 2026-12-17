@@ -19,7 +19,8 @@ def registry(tmp_path, monkeypatch, variant='N', mutate=None, pin=True):
              'recovery_revision':a.scope.recovery_revision, 'domain_revision':a.scope.domain_revision,
              'binding':asdict(a.expected), 'source_record_b64':base64.b64encode(a.source_record).decode('ascii'),
              'local_nodes':a.local_nodes, 'origin':a.origin, 'authority_sha256':authority.expected_sha256,
-             'checks':['synthetic only'], 'provenance':'synthetic fixture, not an actual D visa'}
+             'checks':['synthetic only'], 'provenance':'synthetic fixture, not an actual D visa',
+             'producer_evidence':[{'description':'synthetic source fixture only','sha256':'1'*64}]}
     if mutate: mutate(entry)
     doc={'schema':'qf.m2j.director-registry/1','campaign':'M2-J','issuer':'M2-I1-BIS-D',
          'owner_approval':'synthetic approval only','entries':[entry]}
@@ -65,7 +66,7 @@ def test_campaign_registry_reaches_engine_boundary_without_global_assembly(tmp_p
     assert events == ['assembly-double','reduction-double','reduction-verify','engine-boundary','abort']
 
 
-@pytest.mark.parametrize('case', ('unknown_registry','model','variant','binding','source','chart','provenance','n03','id'))
+@pytest.mark.parametrize('case', ('unknown_registry','model','variant','binding','source','chart','provenance','n03','id','kernel_revision','recovery_revision','producer_evidence'))
 def test_campaign_registry_refuses_mismatch_before_assembly(tmp_path, monkeypatch, case):
     from solveur.experimental.shells import assembly
     monkeypatch.setattr(assembly,'assemble',lambda *a,**k: pytest.fail('global assembly entered'))
@@ -75,6 +76,9 @@ def test_campaign_registry_refuses_mismatch_before_assembly(tmp_path, monkeypatc
         if case=='source': e['source_record_b64']=base64.b64encode(b'{}').decode()
         if case=='chart': e['origin']=[1,0,0]
         if case=='provenance': e['provenance']=''
+        if case=='kernel_revision': e['kernel_revision']='foreign/1'
+        if case=='recovery_revision': e['recovery_revision']='foreign/1'
+        if case=='producer_evidence': e['producer_evidence']=[]
     model,path=registry(tmp_path,monkeypatch,mutate=mutate,pin=case!='unknown_registry')
     if case=='model':
         d=model.to_dict(); d['materials']['s']['E']*=0.9; model=qf.experimental_model_from_dict(d)
@@ -96,7 +100,7 @@ def test_campaign_recovery_checks_sealed_authority(tmp_path, monkeypatch):
     reference=SimpleNamespace(role='authority')
     assembly.store.inventory=lambda:(reference,)
     assembly.store.json=lambda ref:authority.verify(model)
-    monkeypatch.setattr(NativeRun,'recover',lambda self,sites:sites)
+    monkeypatch.setattr(NativeRun,'recover',lambda self,sites,**kwargs:sites)
     assert qf.recover_experimental_shell(run,mode='ELEMENT_CENTER',parents=[0],
                 campaign_registry=path,attestation_id='synthetic-1') == [(0,1),(0,3)]
     # Same native binding in a different approved registry must not relabel an old result.
@@ -129,3 +133,133 @@ def test_campaign_export_records_sealed_registry_identity(tmp_path, monkeypatch)
     assert manifest['campaign_authority']['registry_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert manifest['campaign_authority']['attestation_id'] == 'synthetic-1'
     assert manifest['campaign_authority']['owner_approval'] == 'synthetic approval only'
+
+
+def test_native_consumers_refuse_untrusted_authority_before_contribution(monkeypatch):
+    from solveur.experimental.shells import assembly, mitc4d
+    model, authority=shell('N')
+    monkeypatch.setattr(assembly, 'EvidenceStore', lambda *a,**k: pytest.fail('store created before authority check'))
+    with pytest.raises(qf.ExperimentalShellError, match='CAMPAIGN_ATTESTATION_REFUSED'):
+        assembly.assemble(model,authority=authority,original=None)
+    kernel=mitc4d.MITC4DKernel(authority.approved, lambda *a: pytest.fail('emitted before authority check'), object())
+    with pytest.raises(qf.ExperimentalShellError, match='CAMPAIGN_ATTESTATION_REFUSED'):
+        kernel.plan(model)
+
+
+def test_direct_native_recovery_refuses_adverse_and_unapproved(monkeypatch):
+    from solveur.experimental.shells import recovery
+    from test_m2_i6_bis_public_results import fake_run
+    model,_=shell('N')
+    with pytest.raises(ValueError,match='adverse'):
+        recovery.recover_native(fake_run(monkeypatch,model,'FAIL'),[])
+    with pytest.raises(qf.ExperimentalShellError,match='INDEPENDENT_ATTESTATION_REQUIRED'):
+        recovery.recover_native(fake_run(monkeypatch,model,'PASS'),[])
+
+
+@pytest.mark.parametrize('variant', ('N','D'))
+def test_approved_registry_reaches_local_kernel_plan_without_global_assembly(tmp_path, monkeypatch, variant):
+    from solveur.experimental.shells import assembly, mitc4d
+    from solveur.experimental.shells.campaign_authority import load_campaign_authority
+    model,path=registry(tmp_path,monkeypatch,variant)
+    authority=load_campaign_authority(model,path,'synthetic-1')
+    monkeypatch.setattr(assembly,'assemble',lambda *a,**k: pytest.fail('global assembly entered'))
+    store=assembly.EvidenceStore(authority.approved.scope)
+    kernel=mitc4d.MITC4DKernel(authority.approved,store.write,store)
+    plan=kernel.plan(model)
+    assert plan.scope.selection.stabilization == variant
+    assert len(plan.cells) == len(model.request.elements)
+
+
+def test_plain_authority_cannot_strip_campaign_provenance(tmp_path, monkeypatch):
+    from solveur.experimental.shells import assembly
+    from solveur.experimental.shells.campaign_authority import load_campaign_authority
+    model,path=registry(tmp_path,monkeypatch)
+    scoped=load_campaign_authority(model,path,'synthetic-1')
+    plain=assembly.SourceAuthority(scoped.approved,scoped.expected_sha256)
+    monkeypatch.setattr(assembly,'EvidenceStore',lambda *a,**k: pytest.fail('store created before authority check'))
+    with pytest.raises(ValueError,match='Campaign authority record mismatch'):
+        assembly.assemble(model,authority=plain,original=None)
+
+
+def test_two_approved_registries_cannot_relabel_a_result(tmp_path, monkeypatch):
+    from types import MappingProxyType, SimpleNamespace
+    from solveur.experimental.shells.campaign_authority import load_campaign_authority
+    from solveur.experimental.shells import campaign_authority
+    from solveur.experimental.shells.results import NativeRun
+    from test_m2_i6_bis_public_results import fake_run
+    first=tmp_path/'a'; second=tmp_path/'b'; first.mkdir(); second.mkdir()
+    model,a=registry(first,monkeypatch)
+    _,b=registry(second,monkeypatch,mutate=lambda e:e.update(provenance='another synthetic review'))
+    pins={hashlib.sha256(a.read_bytes()).hexdigest():'synthetic approval only',
+          hashlib.sha256(b.read_bytes()).hexdigest():'synthetic approval only'}
+    monkeypatch.setattr(campaign_authority,'APPROVED_REGISTRIES',MappingProxyType(pins))
+    authority=load_campaign_authority(model,a,'synthetic-1')
+    run=fake_run(monkeypatch,model); store=run.solution.reduction.assembly.store
+    ref=SimpleNamespace(role='authority'); store.inventory=lambda:(ref,); store.json=lambda _:authority.verify(model)
+    monkeypatch.setattr(NativeRun,'recover',lambda self,sites,**kwargs:sites)
+    assert qf.recover_experimental_shell(run,mode='ELEMENT_CENTER',campaign_registry=a,attestation_id='synthetic-1')
+    with pytest.raises(qf.ExperimentalShellError,match='CAMPAIGN_ATTESTATION_REFUSED'):
+        qf.recover_experimental_shell(run,mode='ELEMENT_CENTER',campaign_registry=b,attestation_id='synthetic-1')
+
+
+def test_registry_changed_between_validation_and_export_is_refused(tmp_path, monkeypatch):
+    from types import MappingProxyType, SimpleNamespace
+    from solveur.experimental.shells import campaign_authority, exports, recovery
+    from test_m2_i6_bis_public_results import fake_run
+    a_dir=tmp_path/'a'; b_dir=tmp_path/'b'; a_dir.mkdir(); b_dir.mkdir()
+    model,a=registry(a_dir,monkeypatch)
+    _,b=registry(b_dir,monkeypatch,mutate=lambda e:e.update(provenance='other synthetic source'))
+    raw_a,raw_b=a.read_bytes(),b.read_bytes()
+    monkeypatch.setattr(campaign_authority,'APPROVED_REGISTRIES',MappingProxyType({
+        hashlib.sha256(raw_a).hexdigest():'synthetic approval only',hashlib.sha256(raw_b).hexdigest():'synthetic approval only'}))
+    authority=campaign_authority.load_campaign_authority(model,a,'synthetic-1')
+    run=fake_run(monkeypatch,model); store=run.solution.reduction.assembly.store
+    ref=SimpleNamespace(role='authority'); store.inventory=lambda:(ref,); store.json=lambda _:authority.verify(model)
+    recovered=object.__new__(recovery.RecoveredNativeRun); object.__setattr__(recovered,'source',run)
+    monkeypatch.setattr(recovery.RecoveredNativeRun,'verify',lambda self:None)
+    monkeypatch.setattr(exports,'native_export_bundle',lambda _: {'recovery.json':b'{}'})
+    original_read=type(a).read_bytes; calls=[]
+    def switched(path):
+        if path==a:
+            calls.append(1)
+            return raw_a if len(calls)==1 else raw_b
+        return original_read(path)
+    monkeypatch.setattr(type(a),'read_bytes',switched)
+    with pytest.raises(qf.ExperimentalShellError,match='CAMPAIGN_ATTESTATION_REFUSED'):
+        qf.save_experimental_result(recovered,tmp_path/'out',format='json',campaign_registry=a,attestation_id='synthetic-1')
+    assert not (tmp_path/'out').exists() and len(calls)==2
+
+
+def test_two_entries_cannot_relabel_a_result(tmp_path, monkeypatch):
+    from types import MappingProxyType, SimpleNamespace
+    from solveur.experimental.shells import campaign_authority
+    from solveur.experimental.shells.results import NativeRun
+    from test_m2_i6_bis_public_results import fake_run
+    model,path=registry(tmp_path,monkeypatch)
+    doc=json.loads(path.read_bytes()); entry=dict(doc['entries'][0]); entry['id']='synthetic-2'; doc['entries'].append(entry)
+    raw=json.dumps(doc).encode(); path.write_bytes(raw)
+    monkeypatch.setattr(campaign_authority,'APPROVED_REGISTRIES',MappingProxyType({hashlib.sha256(raw).hexdigest():'synthetic approval only'}))
+    authority=campaign_authority.load_campaign_authority(model,path,'synthetic-1')
+    run=fake_run(monkeypatch,model); store=run.solution.reduction.assembly.store
+    ref=SimpleNamespace(role='authority'); store.inventory=lambda:(ref,); store.json=lambda _:authority.verify(model)
+    monkeypatch.setattr(NativeRun,'recover',lambda self,sites,**kwargs:sites)
+    with pytest.raises(qf.ExperimentalShellError,match='CAMPAIGN_ATTESTATION_REFUSED'):
+        qf.recover_experimental_shell(run,mode='ELEMENT_CENTER',campaign_registry=path,attestation_id='synthetic-2')
+
+
+def test_real_evidence_store_seals_campaign_authority(tmp_path, monkeypatch):
+    from dataclasses import asdict
+    from solveur.experimental.shells import assembly
+    from solveur.experimental.shells.campaign_authority import load_campaign_authority
+    model,path=registry(tmp_path,monkeypatch)
+    authority=load_campaign_authority(model,path,'synthetic-1')
+    store=assembly.EvidenceStore(authority.approved.scope)
+    authority_ref=store.record('authority',authority.verify(model))
+    inventory=store.record('producer/inventory',[asdict(ref) for ref in store.staged()])
+    store.commit()
+    recorded=store.json(inventory)
+    assert len(recorded)==1 and recorded[0]['sha256']==authority_ref.sha256
+    assert store.json(authority_ref)['campaign_authority']['registry_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
+    store._data[authority_ref]=b'{}'
+    with pytest.raises(ValueError,match='digest mismatch'):
+        store.bytes(authority_ref)

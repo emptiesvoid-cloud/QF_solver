@@ -13,7 +13,6 @@ from .assembly import EvidenceStore, reference
 from .contracts import DirectorBinding, NativeField, Scope, ShellResult, Site
 from .hct3 import dofs, geometry, traces
 from .mitc4d import MITC4DKernel
-from .mitc4d.directors import ApprovedInput
 from .mitc4d.geometry import shape as quad_shape
 from .model_io import _canonical
 from .recovery_archive import ArchivedState
@@ -120,14 +119,19 @@ class RecoveredNativeRun:
             raise ValueError("Changed recovery evidence")
 
 
-def recover_native(run, requested):
+def recover_native(run, requested, *, campaign_registry=None, attestation_id=None):
     """Use the actual verified I4 run, never solve or mutate its store."""
     from .results import NativeRun
 
     if not isinstance(run, NativeRun):
         raise TypeError("A NativeRun is required")
     run.verify()
+    if run.decision != "PASS":
+        raise ValueError("An adverse native decision cannot be recovered")
     a = run.solution.reduction.assembly
+    if not a.model.request.selection.plate:
+        from .public_results import _accepted_run
+        _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
     requested = tuple(requested)
     if a.plate is not None:
         validated = {}
@@ -152,8 +156,11 @@ def recover_native(run, requested):
     lifted = run.result.system.lifted_solution
     state = ArchivedState(asdict(a.store.scope), result_record, solution_record, assembly_record,
                           asdict(lifted), a.store.bytes(lifted), refs, payloads)
-    sampler = recover_hct3 if a.plate is not None else recover_mitc4d
-    fields, store = sampler(state, a.model, requested)
+    if a.plate is not None:
+        fields, store = recover_hct3(state, a.model, requested)
+    else:
+        fields, store = recover_mitc4d(state, a.model, requested, campaign_registry=campaign_registry,
+                                       attestation_id=attestation_id)
     original = run.result
     result = ShellResult(original.system, original.checks, original.reactions, fields, original.warnings)
     recovered = RecoveredNativeRun(run, result, store, _recovery_digest(run, fields))
@@ -271,7 +278,7 @@ def recover_hct3(state: ArchivedState, model, requested):
     return fields, store
 
 
-def recover_mitc4d(state: ArchivedState, model, requested):
+def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=None, attestation_id=None):
     """Recover specified I4 Q4 sites with the sealed source and explicit N/D."""
     if not isinstance(state, ArchivedState) or model.request.selection.plate:
         raise ValueError("An MITC4D archived state and model are required")
@@ -288,9 +295,14 @@ def recover_mitc4d(state: ArchivedState, model, requested):
     if state.refs.get(chart_ref["role"]) != chart_ref:
         raise ValueError("Unbound source chart")
     chart = json.loads(state.payloads[chart_ref["sha256"]])
-    source = json.loads(src)
-    approval = ApprovedInput(scope, DirectorBinding(**chart["source"]), src,
-                             tuple(map(tuple, source["local"])), tuple(source["origin"]))
+    from .campaign_authority import load_campaign_authority
+    authority = load_campaign_authority(model, campaign_registry, attestation_id)
+    approval = authority.approved
+    authority_ref = state.refs.get("authority")
+    if (approval.scope != scope or approval.expected != DirectorBinding(**chart["source"])
+            or approval.source_record != src or authority_ref is None
+            or state.payloads.get(authority_ref["sha256"]) != _canonical(authority.verify(model))):
+        raise ValueError("Archived authority does not match approved registry")
     store = EvidenceStore(scope)
     kernel = MITC4DKernel(approval, store.write, store)
     plan = kernel.plan(model)

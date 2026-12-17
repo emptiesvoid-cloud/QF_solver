@@ -89,7 +89,7 @@ class NativeRun:
             "Result evidence mismatch",
         )
 
-    def recover(self, sites):
+    def recover(self, sites, *, campaign_registry=None, attestation_id=None):
         """Recover specified (parent, site index) pairs from this sealed run.
 
         The original transaction and its decision remain unchanged. The returned
@@ -98,7 +98,7 @@ class NativeRun:
         """
         from .recovery import recover_native
 
-        return recover_native(self, sites)
+        return recover_native(self, sites, campaign_registry=campaign_registry, attestation_id=attestation_id)
 
     def element_energies(self):
         """Return work-conjugate element block energies from the sealed I4 state."""

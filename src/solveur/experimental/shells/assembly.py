@@ -571,7 +571,10 @@ def assemble(model, *, authority=None, q12=None, original=None):
         plate = geometry.certify(model)
     else:
         require(isinstance(authority, SourceAuthority) and q12 is None, "Independent source required")
+        from .campaign_authority import require_campaign_input
+        expected_envelope = require_campaign_input(model, authority.approved)
         envelope = authority.verify(model)
+        require(_canonical(envelope) == _canonical(expected_envelope), "Campaign authority record mismatch")
         scope = authority.approved.scope
         plate = None
     store = EvidenceStore(scope)

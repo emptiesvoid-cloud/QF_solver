@@ -74,6 +74,8 @@ class MITC4DKernel:
         require(
             scope.kernel_revision == KERNEL_REVISION and scope.recovery_revision == RECOVERY_REVISION, "KERNEL_REVISION"
         )
+        from ..campaign_authority import require_campaign_input
+        require_campaign_input(model, approval)
         d = approval.incidences(model)
         req = model.request
         section = req.material
@@ -133,6 +135,8 @@ class MITC4DKernel:
         return plan
 
     def _check(self, model, plan):
+        from ..campaign_authority import require_campaign_input
+        require_campaign_input(model, self._approval)
         plan.require_model(model)
         require(self._plan is not None and plan == self._plan and plan.scope == self._approval.scope, "PLAN_MISMATCH")
         directors = self._approval.incidences(model)

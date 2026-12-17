@@ -116,7 +116,7 @@ Once an approved registry has been installed in a new identified release and
 all M2-J authorizations are separately in place, the API accepts its path and
 an explicit entry id on `solve_experimental_model`, `recover_experimental_shell`
 and `save_experimental_result` using `campaign_registry=` and `attestation_id=`.
-These operations do not waive N03, numerical guards or recovery restrictions.
+The same registry and native revision checks are enforced at the native assembly and MITC4D producer boundaries. Native recovery also requires a PASS and the matching campaign registry. These operations do not waive N03, numerical guards or recovery restrictions.
 Export records the approved registry SHA, entry id and Owner approval. Calling
 solve performs a global mechanical calculation and is not authorized by this
 guide. An invalid or unrecognized registry is rejected before assembly.

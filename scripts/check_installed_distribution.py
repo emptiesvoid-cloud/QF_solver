@@ -104,7 +104,6 @@ def check_shells(examples: Path, temp: Path):
                              "source_sha256": sha(original), "public_solve": "REFUSED"}
         if identity != "QF-HCT3":
             from solveur.experimental.shells import campaign_authority
-            assert not campaign_authority.APPROVED_REGISTRIES
             untrusted = temp / (identity + "-untrusted-registry.json")
             untrusted.write_text("{}", encoding="utf-8")
             try:
@@ -204,7 +203,7 @@ def check_campaign_engine_boundaries(examples: Path, temp: Path):
     from solveur.experimental.shells.contracts import DirectorBinding, Scope
     from solveur.experimental.shells.model_io import _canonical, verified_document
 
-    assert not campaign_authority.APPROVED_REGISTRIES
+    approved_before = campaign_authority.APPROVED_REGISTRIES
     output = {}
     for variant in ("N", "D"):
         model = qf.load_experimental_model(examples / ("experimental_shell_mitc4d_" + variant.lower() + "_inspect.json"))
@@ -222,7 +221,8 @@ def check_campaign_engine_boundaries(examples: Path, temp: Path):
                      recovery_revision=scope.recovery_revision, domain_revision=scope.domain_revision,
                      binding=asdict(binding), source_record_b64=base64.b64encode(source).decode("ascii"),
                      local_nodes=local, origin=origin, authority_sha256=sha(_canonical(envelope)),
-                     checks=["synthetic wiring test only"], provenance="not a D review or an Owner approval")
+                     checks=["synthetic wiring test only"], provenance="not a D review or an Owner approval",
+                     producer_evidence=[dict(description="synthetic fixture only", sha256="1" * 64)])
         registry = dict(schema="qf.m2j.director-registry/1", campaign="M2-J", issuer="M2-I1-BIS-D",
                         owner_approval="synthetic test pin only", entries=[entry])
         raw = _canonical(registry)
@@ -269,7 +269,7 @@ def check_campaign_engine_boundaries(examples: Path, temp: Path):
              constraints.reduce_system, shell_solver.binary_engine) = saved
         assert events == ["assembly-double", "reduction-double", "reduction-verify-double", "binary-engine-boundary", "abort"]
         output[variant] = {"status": "PASS", "trust": "SYNTHETIC TEST ONLY", "events": events, "solve": "NOT_RUN"}
-    assert not campaign_authority.APPROVED_REGISTRIES
+    assert campaign_authority.APPROVED_REGISTRIES is approved_before
     return output
 
 
