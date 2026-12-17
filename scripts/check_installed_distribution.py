@@ -1,0 +1,183 @@
+"""Check a non-editable installed wheel without a global mechanical solve.
+
+Run from outside the checkout with the installed environment's Python. This is
+software evidence, not M2-J or a scientific qualification campaign.
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import importlib.metadata as metadata
+from importlib.resources import files
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+import qf_solver as qf
+import solveur
+from solveur.compatibility import preflight as legacy_preflight
+from solveur.core.assembly.assembler import GlobalAssembler
+from solveur.core.router import AnalysisRouter
+from solveur.experimental.shells import assembly as shell_assembly, solver as shell_solver
+from solveur.experimental.shells.hct3 import q12, resources
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def forbidden(*args, **kwargs):
+    raise AssertionError("Forbidden global assembly or solver entry")
+
+
+def under_prefix(path: Path) -> bool:
+    return path.resolve().is_relative_to(Path(sys.prefix).resolve())
+
+
+def check_record(dist):
+    checked = 0
+    for item in dist.files or ():
+        path = Path(dist.locate_file(item))
+        if not under_prefix(path):
+            raise AssertionError(f"Distribution entry outside environment: {path}")
+        if item.hash is None:
+            continue
+        data = path.read_bytes()
+        if item.size != len(data):
+            raise AssertionError(f"RECORD size mismatch: {item}")
+        digest = hashlib.new(item.hash.mode, data).digest()
+        encoded = base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
+        if encoded != item.hash.value:
+            raise AssertionError(f"RECORD hash mismatch: {item}")
+        checked += 1
+    if not checked:
+        raise AssertionError("No hashed RECORD entries")
+    return checked
+
+
+def check_shells(examples: Path, temp: Path):
+    identities = {
+        "experimental_shell_hct3_inspect.json": "QF-HCT3",
+        "experimental_shell_mitc4d_n_inspect.json": "QF-MITC4D-N",
+        "experimental_shell_mitc4d_d_inspect.json": "QF-MITC4D-D",
+    }
+    results = {}
+    for name, identity in identities.items():
+        source = examples / name
+        original = source.read_bytes()
+        model = qf.load_experimental_model(source)
+        inspection = qf.inspect_experimental_model(model)
+        assert inspection.resolved_id.value == identity
+        assert not inspection.available and not inspection.domain_verified
+        assert inspection.qualification == "NONE"
+        copy = temp / name
+        qf.save_experimental_model(model, copy)
+        again = qf.load_experimental_model(copy)
+        assert model.semantic_sha256 == again.semantic_sha256
+        assert source.read_bytes() == original
+        try:
+            qf.solve_experimental_model(model, allow_experimental=True)
+        except qf.ExperimentalShellError as exc:
+            assert exc.code == "KERNEL_NOT_IMPLEMENTED"
+        else:
+            raise AssertionError("Closed public service unexpectedly executed")
+        try:
+            qf.preflight_model(model)
+        except qf.ExperimentalShellError as exc:
+            assert exc.code == "WRONG_INTERFACE"
+        else:
+            raise AssertionError("Experimental input entered legacy preflight")
+        results[identity] = {"inspection": inspection.status.value,
+                             "semantic_sha256": model.semantic_sha256,
+                             "source_sha256": sha(original), "public_solve": "REFUSED"}
+        if identity != "QF-HCT3":
+            data = model.to_dict()
+            data["materials"]["skin"]["t"] = 0.002
+            data["loads"] = [{"node": 1, "dof": "UZ", "value": -1.0}]
+            thin = qf.experimental_model_from_dict(data)
+            try:
+                qf.solve_experimental_model(thin, allow_experimental=True)
+            except qf.ExperimentalShellError as exc:
+                assert exc.code == "THIN_ROUTE_NOT_ADMITTED"
+            else:
+                raise AssertionError("Thin transverse model unexpectedly admitted")
+            results[identity]["thin_guard"] = "THIN_ROUTE_NOT_ADMITTED"
+    return results
+
+
+def check_legacy(examples: Path, temp: Path):
+    names = ("tet4_static.json", "tet10_static.json", "hex8_g06_static.json", "hex20_g06_static.json",
+             "mitc3_shell_static.json", "mitc4_shell_static.json", "tet4_transient_dynamic.json",
+             "tet4_harmonic_response.json", "tet4_nonlinear_static.json", "hex8_eas_inspect.json")
+    report = {}
+    for name in names:
+        model = qf.load_model(examples / name)
+        types = [item.type for item in model.elements]
+        out = temp / ("legacy-" + name)
+        qf.save_model(model, out)
+        again = qf.load_model(out)
+        assert [item.type for item in again.elements] == types
+        assert (again.analysis.type, again.analysis.method) == (model.analysis.type, model.analysis.method)
+        decision = qf.preflight_model(model)
+        report[name] = {"types": sorted(set(types)), "analysis": model.analysis.type,
+                        "method": model.analysis.method, "preflight": decision.status}
+    frozen = examples / "j7_hex8_l1_16" / "model.json"
+    assert sha(frozen.read_bytes()) == "827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a"
+    model = qf.load_model(frozen)
+    assert set(item.type for item in model.elements) == {"HEX8_L1_EXPERIMENTAL"}
+    report["j7_hex8_l1_16/model.json"] = {"preflight": qf.preflight_model(model).status,
+                                           "sha256": sha(frozen.read_bytes())}
+    hex20 = examples / "hex20_regular_l2" / "regular-l2.json"
+    assert sha(hex20.read_bytes()) == "97b589bd793697c5d6513cf390bb250459f66b0d4fa3f5fc8491ba436ba3eb78"
+    assert set(item.type for item in qf.load_model(hex20).elements) == {"HEX20"}
+    report["hex20_regular_l2/regular-l2.json"] = {"sha256": sha(hex20.read_bytes()), "loaded": True}
+    return report
+
+
+def main():
+    prefix = Path(sys.prefix).resolve()
+    assert under_prefix(Path(qf.__file__)) and under_prefix(Path(solveur.__file__))
+    dist = metadata.distribution("qf-solver")
+    assert dist.version == qf.__version__ == "0.3.0"
+    record_count = check_record(dist)
+    registry = Path(legacy_preflight.REGISTRY_PATH)
+    assert under_prefix(registry) and registry.is_file()
+    json.loads(registry.read_text(encoding="utf-8"))
+    sealed = resources.sealed_q12_bytes()
+    assert sha(sealed) == q12.RULE_SHA and len(sealed) == 2385
+    for name in ("experimental_shells.md", "candidate_examples.md"):
+        assert files("qf_solver").joinpath("docs").joinpath(name).is_file()
+    from qf_solver.archive_tools import f36_prefix, j10_geometry, j34c_archive
+    assert all(under_prefix(Path(module.__file__)) for module in (f36_prefix, j10_geometry, j34c_archive))
+    assert set(j34c_archive.CASES) == {"J33S-002", "J33U-003", "J33V-001"}
+    assert "PYTEST_FAILED" in j34c_archive.CASES["J33U-003"]["official_status"]
+    assert "RESULT_ARCHIVE_INCOMPLETE" in j34c_archive.CASES["J33V-001"]["official_status"]
+    AnalysisRouter.solve = forbidden
+    GlobalAssembler.__init__ = forbidden
+    shell_assembly.assemble = forbidden
+    shell_solver.binary_engine = shell_solver.decimal_engine = forbidden
+    examples = prefix / "examples"
+    with tempfile.TemporaryDirectory(prefix="qf-i6-inspect-") as tmp:
+        temp = Path(tmp)
+        shell = check_shells(examples, temp)
+        legacy = check_legacy(examples, temp)
+    cli = prefix / ("Scripts/qf-solver.exe" if sys.platform == "win32" else "bin/qf-solver")
+    version = subprocess.run([str(cli), "--version"], check=True, capture_output=True, text=True).stdout.strip()
+    help_text = subprocess.run([str(cli), "--help"], check=True, capture_output=True, text=True).stdout
+    assert "0.3.0" in version and "check-mesh" in help_text
+    for tool in ("j10_geometry", "f36_prefix", "j34c_archive"):
+        subprocess.run([sys.executable, "-m", "qf_solver.archive_tools." + tool, "--help"],
+                       check=True, capture_output=True, text=True)
+    print(json.dumps({"status": "PASS", "python": sys.version, "prefix": str(prefix),
+                      "qf_solver": qf.__file__, "solveur": solveur.__file__, "version": dist.version,
+                      "record_entries_checked": record_count, "registry": str(registry),
+                      "registry_sha256": sha(registry.read_bytes()), "q12_sha256": sha(sealed),
+                      "cli_version": version, "archive_tool_help": "PASS", "shell_inputs": shell, "legacy_inputs": legacy,
+                      "global_solves": 0, "global_factorizations": 0}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

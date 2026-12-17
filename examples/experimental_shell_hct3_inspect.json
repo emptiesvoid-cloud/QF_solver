@@ -1,0 +1,11 @@
+{
+  "format": "qf.experimental.shell/1",
+  "formulation": "QF-HCT3",
+  "units": {"system": "SI"},
+  "analysis": {"type": "linear_static", "method": "direct", "parameters": {}},
+  "nodes": [[0, 0, 0], [1, 0, 0], [1, 0.8, 0]],
+  "elements": [{"type": "QF-HCT3", "nodes": [0, 1, 2], "material": "skin"}],
+  "materials": {"skin": {"type": "shell_isotropic", "E": 70000000000, "nu": 0.3, "t": 0.02}},
+  "geometry": {"surface": "plane", "origin": [0, 0, 0], "axes": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]},
+  "fixed_dofs": [], "trace_constraints": [], "loads": [], "distributed_loads": []
+}

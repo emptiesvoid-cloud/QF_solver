@@ -1,0 +1,47 @@
+# Example inputs in the unpublished 0.3.0 candidate
+
+Wheel data files are installed beneath the environment prefix, generally
+`<sys.prefix>/examples/`; obtain the prefix with `python -c "import sys; print(sys.prefix)"`.
+Copy an input to a working directory before use. Example availability and a
+completed analysis do not grant a general qualification.
+
+| Purpose | Input or procedure | Scope |
+| --- | --- | --- |
+| Linear solid | `examples/tet4_static.json` | Standard API or CLI model. |
+| Historic shells | `examples/mitc3_shell_static.json`, `examples/mitc4_shell_static.json` | Different historical formulations, with their own restrictions. |
+| New shell selection | `examples/experimental_shell_hct3_inspect.json`, `experimental_shell_mitc4d_n_inspect.json`, `experimental_shell_mitc4d_d_inspect.json` | Read and inspect only; see `experimental_shells.md`. |
+| Frozen HEX8-L1 | `examples/j7_hex8_l1_16/model.json` | Exact J7 input, SHA-256 `827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a`. Only its recorded signed weighted tip UZ has the cited bounded status; no extension to other geometries or dynamics. |
+| HEX8-EAS | `examples/hex8_eas_inspect.json` selects `HEX8_EAS_EXPERIMENTAL` in a one-element, homogeneous isotropic, small-strain, direct linear-static input. | Illustrative experimental input; no new solve has been run for this candidate. This is not a general EAS qualification; preserve the historical failed cases. See the [versioned route documentation](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/docs/verification/hex8-eas-experimental-route-2026-11-25.md). |
+| Frozen HEX20 L2 | `examples/hex20_regular_l2/regular-l2.json`; its `check.py` default validates the model without solving. | Exact model SHA-256 `97b589bd793697c5d6513cf390bb250459f66b0d4fa3f5fc8491ba436ba3eb78`; the formal scope applies only to the recorded model and conditions. |
+| Dynamics | `examples/tet4_transient_dynamic.json`, `tet4_harmonic_response.json`, `mitc3_newmark_cantilever.json` | Direct and reduced routes have separate applicability and evidence. |
+| Nonlinear | `examples/tet4_nonlinear_static.json`, `tet4_geometric_nonlinear_static.json`, `tet4_elastoplastic_static.json` | Inspect warnings and route-specific evidence. |
+| J23 transient archive | [Versioned J23 guide and offline replay](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/examples/j23_tet10_transient/README.md) | QF/Code_Aster comparison is descriptive; Abaqus is `NOT_RUN`. The replay needs its archived inputs and research scripts from that versioned source; they are not in the wheel. |
+
+## Offline archive tools
+
+Three bounded M3 readers are available with explicit input paths. They do not
+run the solver and do not bundle the original archives. Availability of a
+private or historical input must be established separately.
+
+```text
+python -m qf_solver.archive_tools.j10_geometry --help
+python -m qf_solver.archive_tools.f36_prefix --help
+python -m qf_solver.archive_tools.j34c_archive --help
+```
+
+J10 accepts only its authenticated [result JSON](https://github.com/emptiesvoid-cloud/QF_solver/blob/0d6b6384c7b334d664e7645d75c8413499b9036f/research/j10/results/diagnostic-2026-11-16/hex8_j7_distortion/result.json)
+and [geometry state](https://github.com/emptiesvoid-cloud/QF_solver/blob/0d6b6384c7b334d664e7645d75c8413499b9036f/research/j10/results/diagnostic-2026-11-16/hex8_j7_distortion/hex8_j7_distortion_states.npz).
+Download the raw bytes; the reader checks both SHA-256 values before writing.
+F36 retains the failed
+step 78 and the partial status of the accepted prefix. J34C accepts only the
+registered J33S-002, J33U-003 and J33V-001 cases and preserves the historical
+`PYTEST_FAILED` and `RESULT_ARCHIVE_INCOMPLETE` dispositions. These tools
+check saved evidence; they do not recompute mechanical balances or validate a
+new result. The exact J33V historical controller and full J33S-001 summary
+remain unavailable in the reviewed corpus.
+
+For supported historical models the public entry points are `qf_solver.load_model`,
+`qf_solver.inspect_model`, `qf_solver.preflight_model`, `qf_solver.solve_model`,
+and the `qf-solver` CLI. Consult `qf-solver --help` and the installed package's
+qualification records before choosing a route. Do not solve an experimental
+shell inspection example using these historical entry points.

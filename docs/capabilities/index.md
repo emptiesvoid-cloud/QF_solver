@@ -2,15 +2,21 @@
 doc_id: DOC-CAPABILITY-028-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.2.12
+applicable_version: 0.3.0-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver capability index
 
-**Current release documentation:** `0.2.12`<br>
+**This source:** `0.3.0` unpublished technical candidate; current public release:
+`0.2.12`.<br>
 **Rotating modal and Campbell:** `EXPERIMENTAL`, within their declared scope.
+
+QF-HCT3 and QF-MITC4D (explicit N or D) have a separate experimental input
+and inspection interface. Their public mechanical execution remains closed;
+historical MITC3 and MITC4 remain separate. See the
+[experimental shell guide](../../src/qf_solver/docs/experimental_shells.md).
 
 **0.2.12:** B* small-rotation
 frictional contact is recorded as `EXPERIMENTAL_BOUNDED` in a dedicated C01

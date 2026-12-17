@@ -2,6 +2,13 @@
 
 ## 0.3.0 - Technical candidate (not published)
 
+- Include the sealed Q12 quadrature archive for the experimental HCT3 kernel,
+  with validation of its archive and array hashes, and provide inspection-only
+  examples for QF-HCT3 and the explicitly selected QF-MITC4D N/D identities.
+  Their public mechanical execution remains closed pending validation.
+- Distribute the bounded, offline J10 geometry, F36 prefix and J34C archive
+  readers with explicit input paths; their historical failure and incomplete
+  statuses remain unchanged, and the original archives are not bundled.
 - Add the experimental paired `HEX8_L1_EXPERIMENTAL` route for the frozen J7
   16×2×2 input. CLI and API qualification queries recognize only its
   [archived signed weighted tip displacement](qualification/studies/j7_distorted_hex8_l1_16_native_030/).
