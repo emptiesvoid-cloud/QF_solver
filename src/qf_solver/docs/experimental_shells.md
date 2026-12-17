@@ -105,8 +105,9 @@ identifiable approval receipt), and `entries`. Each entry has `id`, `variant`
 `storage_revision`, `recovery_revision`, `domain_revision`), `binding`
 (`source`, `source_record_sha256`, `mesh_sha256`, `atlas_sha256`),
 `source_record_b64` (base64 of independently supplied source-record bytes),
-`local_nodes`, `origin`, `authority_sha256`, nonempty `checks` and nonempty
-`provenance`. D must independently establish the model, physical source, atlas,
+`local_nodes`, `origin`, `authority_sha256`, nonempty `checks`, nonempty
+`provenance`, and nonempty `producer_evidence` entries each containing exactly
+`description` and `sha256` for the independently reviewed source pieces. D must independently establish the model, physical source, atlas,
 mesh, local chart, scope and checks. The native source record must use the
 existing I4 canonical chart contract. `authority_sha256` pins the native
 canonical object containing `scope`, `binding`, `local` and `origin`; a hash

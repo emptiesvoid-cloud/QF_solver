@@ -50,7 +50,7 @@ def hct3_integration_sites(run, parent):
     return tuple(result)
 
 
-def element_energies(run):
+def element_energies(run, *, campaign_registry=None, attestation_id=None):
     """Element energies in joules from I4 blocks, including stabilization.
 
     These are matrix work values, not pointwise energy-density integration.
@@ -60,8 +60,8 @@ def element_energies(run):
 
     if not isinstance(run, NativeRun):
         raise TypeError("A NativeRun is required")
-    run.verify()
-    a = run.solution.reduction.assembly
+    from .public_results import _accepted_run
+    a = _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
     a.store.inventory()
     u = a.store.values(run.result.system.lifted_solution)
     rows = []
@@ -97,9 +97,9 @@ class RecoveredNativeRun:
     store: EvidenceStore
     digest: str
 
-    def nodal_averages(self, mode="center"):
+    def nodal_averages(self, mode="center", *, campaign_registry=None, attestation_id=None):
         """Return B2a-compatible means or explicit reasons for every node."""
-        return nodal_averages(self, mode)
+        return nodal_averages(self, mode, campaign_registry=campaign_registry, attestation_id=attestation_id)
 
     def verify(self):
         self.source.verify()
@@ -168,7 +168,7 @@ def recover_native(run, requested, *, campaign_registry=None, attestation_id=Non
     return recovered
 
 
-def nodal_averages(recovered, mode="center"):
+def nodal_averages(recovered, mode="center", *, campaign_registry=None, attestation_id=None):
     """Average complete Q4 parent populations using the historical B2a frame.
 
     Only strains, curvatures, tied shear and face von Mises scalars are
@@ -180,6 +180,8 @@ def nodal_averages(recovered, mode="center"):
     if not isinstance(recovered, RecoveredNativeRun):
         raise TypeError("A RecoveredNativeRun is required")
     recovered.verify()
+    from .public_results import _accepted_run
+    _accepted_run(recovered.source, campaign_registry=campaign_registry, attestation_id=attestation_id)
     if mode not in ("center", "corner"):
         raise ValueError("Explicit center or corner sampling required")
     a = recovered.source.solution.reduction.assembly
@@ -237,6 +239,34 @@ def nodal_averages(recovered, mode="center"):
     return tuple(output)
 
 
+
+def _verify_archive_chain(state):
+    """Follow authenticated result -> solution -> reduction -> assembly and lifted bytes."""
+    if not isinstance(state, ArchivedState):
+        raise TypeError("An archived state is required")
+    def linked(ref, expected=None):
+        if not isinstance(ref, dict) or state.refs.get(ref.get("role")) != ref:
+            raise ValueError("Unbound archived reference")
+        payload = state.payloads.get(ref.get("sha256"))
+        if not isinstance(payload, bytes) or hashlib.sha256(payload).hexdigest() != ref["sha256"]:
+            raise ValueError("Archived operand digest mismatch")
+        if expected is not None and payload != _canonical(expected):
+            raise ValueError("Archived record differs from linked bytes")
+        return payload
+    result_ref = state.refs.get("result")
+    linked(result_ref, state.result)
+    if state.result.get("decision") != "PASS":
+        raise ValueError("An adverse archived decision cannot be recovered")
+    linked(state.result["solution"], state.solution)
+    reduction = json.loads(linked(state.solution["reduction"]))
+    linked(reduction["assembly"], state.assembly)
+    lifted = state.solution["trace"]["lifted_solution"]
+    if _canonical(lifted) != _canonical(state.lifted_ref):
+        raise ValueError("Archived lifted reference differs from solution")
+    if linked(lifted) != state.lifted_bytes:
+        raise ValueError("Archived lifted bytes differ from solution")
+
+
 def recover_hct3(state: ArchivedState, model, requested):
     """Recover specific (parent, site-index) pairs from an authenticated I4 state.
 
@@ -246,6 +276,7 @@ def recover_hct3(state: ArchivedState, model, requested):
     """
     if not isinstance(state, ArchivedState) or not model.request.selection.plate:
         raise ValueError("An HCT3 archived state and model are required")
+    _verify_archive_chain(state)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:
         raise ValueError("Request differs from archived state")
@@ -282,6 +313,7 @@ def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=
     """Recover specified I4 Q4 sites with the sealed source and explicit N/D."""
     if not isinstance(state, ArchivedState) or model.request.selection.plate:
         raise ValueError("An MITC4D archived state and model are required")
+    _verify_archive_chain(state)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:
         raise ValueError("Request differs from archived state")

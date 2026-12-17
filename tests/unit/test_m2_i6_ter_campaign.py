@@ -128,7 +128,7 @@ def test_campaign_export_records_sealed_registry_identity(tmp_path, monkeypatch)
     object.__setattr__(result,'source',run)
     monkeypatch.setattr(recovery.RecoveredNativeRun,'verify',lambda self:None)
     document={'model':model.to_dict(),'scope':{'semantic_sha256':model.semantic_sha256},'decision':'PASS','qualification':'NONE'}
-    monkeypatch.setattr(exports,'native_export_bundle',lambda value:{'recovery.json':json.dumps(document).encode()})
+    monkeypatch.setattr(exports,'native_export_bundle',lambda value,**kwargs:{'recovery.json':json.dumps(document).encode()})
     manifest=qf.save_experimental_result(result,tmp_path/'out',format='json',campaign_registry=path,attestation_id='synthetic-1')
     assert manifest['campaign_authority']['registry_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert manifest['campaign_authority']['attestation_id'] == 'synthetic-1'
@@ -217,7 +217,7 @@ def test_registry_changed_between_validation_and_export_is_refused(tmp_path, mon
     ref=SimpleNamespace(role='authority'); store.inventory=lambda:(ref,); store.json=lambda _:authority.verify(model)
     recovered=object.__new__(recovery.RecoveredNativeRun); object.__setattr__(recovered,'source',run)
     monkeypatch.setattr(recovery.RecoveredNativeRun,'verify',lambda self:None)
-    monkeypatch.setattr(exports,'native_export_bundle',lambda _: {'recovery.json':b'{}'})
+    monkeypatch.setattr(exports,'native_export_bundle',lambda _,**kwargs: {'recovery.json':b'{}'})
     original_read=type(a).read_bytes; calls=[]
     def switched(path):
         if path==a:
@@ -263,3 +263,45 @@ def test_real_evidence_store_seals_campaign_authority(tmp_path, monkeypatch):
     store._data[authority_ref]=b'{}'
     with pytest.raises(ValueError,match='digest mismatch'):
         store.bytes(authority_ref)
+
+
+def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
+    from dataclasses import replace
+    from solveur.experimental.shells.recovery import _verify_archive_chain
+    from solveur.experimental.shells.recovery_archive import ArchivedState
+    from solveur.experimental.shells.model_io import _canonical
+    payloads={}; refs={}
+    def add(role,data):
+        raw=data if isinstance(data,bytes) else _canonical(data)
+        ref={'role':role,'sha256':hashlib.sha256(raw).hexdigest()}
+        refs[role]=ref; payloads[ref['sha256']]=raw; return ref
+    lifted=add('lifted_solution',b'actual-lifted-bytes')
+    assembly={'identity':'synthetic'}; a=add('assembly',assembly)
+    reduction=add('reduction',{'assembly':a})
+    solution={'reduction':reduction,'trace':{'lifted_solution':lifted}}; sol=add('solution',solution)
+    result={'solution':sol,'decision':'PASS'}; add('result',result)
+    state=ArchivedState({},result,solution,assembly,lifted,b'actual-lifted-bytes',refs,payloads)
+    _verify_archive_chain(state)
+    with pytest.raises(ValueError,match='lifted bytes'):
+        _verify_archive_chain(replace(state,lifted_bytes=b'changed'))
+    with pytest.raises(ValueError,match='record differs'):
+        _verify_archive_chain(replace(state,result={'solution':sol,'decision':'FAIL'}))
+    failure={'solution':sol,'decision':'FAIL'}; failure_ref={'role':'result','sha256':hashlib.sha256(_canonical(failure)).hexdigest()}
+    failing=replace(state,result=failure,refs={**refs,'result':failure_ref},payloads={**payloads,failure_ref['sha256']:_canonical(failure)})
+    with pytest.raises(ValueError,match='adverse'):
+        _verify_archive_chain(failing)
+
+
+def test_derived_results_refuse_adverse_native_run(monkeypatch):
+    from solveur.experimental.shells import exports, recovery
+    from test_m2_i6_bis_public_results import fake_run
+    from test_experimental_shell_native import plate
+    run=fake_run(monkeypatch,plate(),'FAIL')
+    with pytest.raises(qf.ExperimentalShellError,match='NUMERICAL_GUARD_REFUSED'):
+        recovery.element_energies(run)
+    recovered=object.__new__(recovery.RecoveredNativeRun); object.__setattr__(recovered,'source',run)
+    monkeypatch.setattr(recovery.RecoveredNativeRun,'verify',lambda self:None)
+    with pytest.raises(qf.ExperimentalShellError,match='NUMERICAL_GUARD_REFUSED'):
+        recovery.nodal_averages(recovered)
+    with pytest.raises(qf.ExperimentalShellError,match='NUMERICAL_GUARD_REFUSED'):
+        exports.native_export_bundle(recovered)

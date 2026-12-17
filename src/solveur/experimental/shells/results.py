@@ -100,11 +100,11 @@ class NativeRun:
 
         return recover_native(self, sites, campaign_registry=campaign_registry, attestation_id=attestation_id)
 
-    def element_energies(self):
+    def element_energies(self, *, campaign_registry=None, attestation_id=None):
         """Return work-conjugate element block energies from the sealed I4 state."""
         from .recovery import element_energies
 
-        return element_energies(self)
+        return element_energies(self, campaign_registry=campaign_registry, attestation_id=attestation_id)
 
     def hct3_integration_sites(self, parent):
         """Return the archived Q8 transverse integration sites of one parent."""

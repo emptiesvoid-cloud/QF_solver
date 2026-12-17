@@ -82,7 +82,8 @@ def save_experimental_result(result, path, *, format, campaign_registry=None, at
         outputs.update(("fields.csv", "nodal_averages.csv"))
     if format == "vtu":
         outputs.update(("mesh.vtu", "samples.vtu"))
-    bundle = native_export_bundle(result)
+    bundle = (native_export_bundle(result) if assembly.model.request.selection.plate else
+              native_export_bundle(result, campaign_registry=campaign_registry, attestation_id=attestation_id))
     model = assembly.model
     refs = [ref for ref in assembly.store.inventory() if ref.role == "original"]
     if model.source_sha256 is None:

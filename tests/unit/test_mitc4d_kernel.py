@@ -123,6 +123,18 @@ def _solution(store, q):
     return ref
 
 
+
+@pytest.fixture(autouse=True)
+def _synthetic_i3_trust_for_local_kernel_tests(monkeypatch):
+    """The historical double/1 harness simulates trust, never an Owner/D visa.
+
+    This is test-process-only: production assembly and registry guards remain
+    tested separately with the actual campaign authority implementation.
+    """
+    from solveur.experimental.shells import campaign_authority
+    monkeypatch.setattr(campaign_authority, "require_campaign_input", lambda model, approved: None)
+
+
 def test_ports_full_trace_and_recovery(tmp_path):
     for option in ("N", "D"):
         doc = _specimen(option)

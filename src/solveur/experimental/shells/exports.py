@@ -78,7 +78,7 @@ def _vtu(points, cells, point_arrays):
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
-def native_export_bundle(recovered):
+def native_export_bundle(recovered, *, campaign_registry=None, attestation_id=None):
     """Export JSON, CSV and two linked VTUs without recalculation or smoothing.
 
     ``mesh.vtu`` represents the original mesh. ``samples.vtu`` uses one vertex
@@ -94,7 +94,8 @@ def native_export_bundle(recovered):
         raise TypeError("A RecoveredNativeRun is required")
     recovered.verify()
     run = recovered.source
-    assembly = run.solution.reduction.assembly
+    from .public_results import _accepted_run
+    assembly = _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
     req = assembly.model.request
     original = assembly.store
     source_u = original.values(run.result.system.lifted_solution)
@@ -162,7 +163,8 @@ def native_export_bundle(recovered):
             if item[key] is not None:
                 item[key] = str(item[key])
         checks.append(item)
-    averages = {} if req.selection.plate else {mode: recovered.nodal_averages(mode) for mode in ("center", "corner")}
+    averages = {} if req.selection.plate else {mode: recovered.nodal_averages(
+        mode, campaign_registry=campaign_registry, attestation_id=attestation_id) for mode in ("center", "corner")}
     average_csv = io.StringIO(newline="")
     aw = csv.DictWriter(average_csv, fieldnames=("node", "mode", "status", "present", "parents", "locations",
                                                 "axes", "values"), lineterminator="\n")
@@ -175,7 +177,8 @@ def native_export_bundle(recovered):
                          "values": json.dumps(row["values"]) if row["values"] is not None else ""})
     energy = [{"parent": parent, "mechanisms_J": dict(mechanisms), "total_J": total,
                "method": "one half signed element matrix work; includes stabilization"}
-              for parent, mechanisms, total in run.element_energies()]
+              for parent, mechanisms, total in run.element_energies(
+                  campaign_registry=campaign_registry, attestation_id=attestation_id)]
     doc = {"format": "qf.experimental.shell.native-recovery/1", "scope": asdict(original.scope),
            "source_result": asdict(run.seal), "source_lifted": asdict(run.result.system.lifted_solution),
            "recovery_digest": recovered.digest, "decision": run.decision, "warnings": run.result.warnings,
