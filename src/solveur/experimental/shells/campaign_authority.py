@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
@@ -32,6 +33,23 @@ def load_campaign_authority(model, path, attestation_id):
     boundary against a person able to alter the installed Python process.
     """
     from .assembly import SourceAuthority
+
+    @dataclass(frozen=True)
+    class CampaignSourceAuthority(SourceAuthority):
+        registry_sha256: str
+        attestation_id: str
+        owner_approval: str
+
+        def verify(self, actual):
+            record = super().verify(actual)
+            record["campaign_authority"] = {
+                "campaign": "M2-J", "issuer": "M2-I1-BIS-D",
+                "registry_sha256": self.registry_sha256,
+                "attestation_id": self.attestation_id,
+                "owner_approval": self.owner_approval,
+            }
+            return record
+
     try:
         if not isinstance(attestation_id, str) or not attestation_id:
             raise ValueError('An explicit attestation id is required')
@@ -72,7 +90,7 @@ def load_campaign_authority(model, path, attestation_id):
         source = base64.b64decode(entry['source_record_b64'], validate=True)
         local = tuple(tuple(row) for row in entry['local_nodes'])
         origin = tuple(entry['origin'])
-        authority = SourceAuthority(ApprovedInput(scope, binding, source, local, origin), entry['authority_sha256'])
+        authority = CampaignSourceAuthority(ApprovedInput(scope, binding, source, local, origin), entry['authority_sha256'], digest, attestation_id, approval)
         authority.verify(model)
         authority.approved.incidences(model)
         return authority

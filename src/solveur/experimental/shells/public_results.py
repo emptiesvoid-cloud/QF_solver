@@ -97,11 +97,14 @@ def save_experimental_result(result, path, *, format, campaign_registry=None, at
         from .campaign_authority import APPROVED_REGISTRIES
         registry_sha = hashlib.sha256(Path(campaign_registry).read_bytes()).hexdigest()
         approval = APPROVED_REGISTRIES.get(registry_sha)
-        if not approval:
+        expected_campaign = {"campaign": "M2-J", "issuer": "M2-I1-BIS-D",
+                             "registry_sha256": registry_sha, "attestation_id": attestation_id,
+                             "owner_approval": approval}
+        references = [ref for ref in assembly.store.inventory() if ref.role == "authority"]
+        if (not approval or len(references) != 1
+                or assembly.store.json(references[0]).get("campaign_authority") != expected_campaign):
             raise ExperimentalShellError("CAMPAIGN_ATTESTATION_REFUSED", "$.authority", "Registry changed before export.", stage="export")
-        manifest["campaign_authority"] = {"campaign": "M2-J", "issuer": "M2-I1-BIS-D",
-                                          "registry_sha256": registry_sha, "attestation_id": attestation_id,
-                                          "owner_approval": approval}
+        manifest["campaign_authority"] = expected_campaign
     destination = Path(path)
     try:
         destination.mkdir()

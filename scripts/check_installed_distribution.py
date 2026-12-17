@@ -195,6 +195,84 @@ def check_hct_engine_boundary(examples: Path):
     return {"status": "PASS", "source_sha256": sha(raw), "events": events, "global_assembly": "DOUBLED", "solve": "NOT_RUN"}
 
 
+
+def check_campaign_engine_boundaries(examples: Path, temp: Path):
+    """Synthetic trust injection exercises installed N/D dispatch, never a D visa."""
+    from dataclasses import asdict
+    from types import MappingProxyType
+    from solveur.experimental.shells import campaign_authority, constraints, mitc4d
+    from solveur.experimental.shells.contracts import DirectorBinding, Scope
+    from solveur.experimental.shells.model_io import _canonical, verified_document
+
+    assert not campaign_authority.APPROVED_REGISTRIES
+    output = {}
+    for variant in ("N", "D"):
+        model = qf.load_experimental_model(examples / ("experimental_shell_mitc4d_" + variant.lower() + "_inspect.json"))
+        doc = verified_document(model)
+        local, origin = doc["nodes"], [0.0, 0.0, 0.0]
+        source = _canonical(dict(mesh={k: doc[k] for k in ("units", "nodes", "elements")},
+                                 atlas=doc["geometry"], axes="global", units="SI", map="translation",
+                                 local=local, origin=origin, precision="source binary64", seam="one smooth sector"))
+        binding = DirectorBinding.observed(model, source)
+        scope = Scope(model.request.selection, model.semantic_sha256, mitc4d.KERNEL_REVISION,
+                      shell_assembly.STORAGE, mitc4d.RECOVERY_REVISION)
+        envelope = dict(scope=asdict(scope), binding=asdict(binding), local=local, origin=origin)
+        entry = dict(id="synthetic", variant=variant, semantic_sha256=model.semantic_sha256,
+                     kernel_revision=scope.kernel_revision, storage_revision=scope.storage_revision,
+                     recovery_revision=scope.recovery_revision, domain_revision=scope.domain_revision,
+                     binding=asdict(binding), source_record_b64=base64.b64encode(source).decode("ascii"),
+                     local_nodes=local, origin=origin, authority_sha256=sha(_canonical(envelope)),
+                     checks=["synthetic wiring test only"], provenance="not a D review or an Owner approval")
+        registry = dict(schema="qf.m2j.director-registry/1", campaign="M2-J", issuer="M2-I1-BIS-D",
+                        owner_approval="synthetic test pin only", entries=[entry])
+        raw = _canonical(registry)
+        path = temp / ("synthetic-registry-" + variant + ".json")
+        path.write_bytes(raw)
+        events = []
+        class ReachedEngine(Exception): pass
+        class Store:
+            def abort(self): events.append("abort")
+        class AssemblyDouble: store = Store()
+        a = AssemblyDouble()
+        class ReductionDouble:
+            assembly, decimal = a, False
+            B, b = object(), object()
+            def verify(self): events.append("reduction-verify-double")
+        reduced = ReductionDouble()
+        def assembly_double(actual, *, authority, q12, original):
+            record = authority.verify(model)
+            assert actual is model and q12 is None and original == model.source_bytes
+            assert record["campaign_authority"]["registry_sha256"] == sha(raw)
+            events.append("assembly-double")
+            return a
+        def reduction_double(actual):
+            assert actual is a
+            events.append("reduction-double")
+            return reduced
+        def engine_double(store, matrix, rhs):
+            assert store is a.store and matrix is reduced.B and rhs is reduced.b
+            events.append("binary-engine-boundary")
+            raise ReachedEngine
+        saved = (campaign_authority.APPROVED_REGISTRIES, shell_assembly.assemble,
+                 constraints.reduce_system, shell_solver.binary_engine)
+        try:
+            campaign_authority.APPROVED_REGISTRIES = MappingProxyType({sha(raw): "synthetic test pin only"})
+            shell_assembly.assemble, constraints.reduce_system, shell_solver.binary_engine = assembly_double, reduction_double, engine_double
+            try:
+                qf.solve_experimental_model(model, allow_experimental=True, campaign_registry=path, attestation_id="synthetic")
+            except ReachedEngine:
+                pass
+            else:
+                raise AssertionError("Synthetic MITC4D route did not reach engine boundary")
+        finally:
+            (campaign_authority.APPROVED_REGISTRIES, shell_assembly.assemble,
+             constraints.reduce_system, shell_solver.binary_engine) = saved
+        assert events == ["assembly-double", "reduction-double", "reduction-verify-double", "binary-engine-boundary", "abort"]
+        output[variant] = {"status": "PASS", "trust": "SYNTHETIC TEST ONLY", "events": events, "solve": "NOT_RUN"}
+    assert not campaign_authority.APPROVED_REGISTRIES
+    return output
+
+
 def check_existing_exact_options(examples: Path):
     """Check opt-in adapters and their bounds; stop before assembly."""
     from solveur.core.nonlinear.robustness import NonlinearRobustnessOptions
@@ -306,6 +384,7 @@ def main():
         shell = check_shells(examples, temp)
         legacy = check_legacy(examples, temp)
         hct_route = check_hct_engine_boundary(examples)
+        campaign_routes = check_campaign_engine_boundaries(examples, temp)
         existing_options = check_existing_exact_options(examples)
     cli = prefix / ("Scripts/qf-solver.exe" if sys.platform == "win32" else "bin/qf-solver")
     version = subprocess.run([str(cli), "--version"], check=True, capture_output=True, text=True).stdout.strip()
@@ -320,6 +399,7 @@ def main():
                       "registry_sha256": sha(registry.read_bytes()), "q12_sha256": sha(sealed),
                       "cli_version": version, "archive_tool_help": "PASS", "shell_inputs": shell, "legacy_inputs": legacy,
                       "hct_engine_boundary": hct_route,
+                      "campaign_engine_boundaries": campaign_routes,
                       "existing_exact_options": existing_options,
                       "global_solves": 0, "global_factorizations": 0}, indent=2))
 
