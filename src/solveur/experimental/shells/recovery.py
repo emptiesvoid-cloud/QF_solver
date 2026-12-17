@@ -282,8 +282,13 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
     linked(reduction["assembly"], state.assembly)
     inventory_ref = state.assembly["refs"][-1]
     inventory = json.loads(linked(inventory_ref))
-    if not isinstance(inventory, list):
+    if not isinstance(inventory, list) or any(not isinstance(item, dict) for item in inventory):
         raise ValueError("Invalid producer inventory")
+    roles = [item.get("role") for item in inventory]
+    if len(set(roles)) != len(roles):
+        raise ValueError("Duplicate producer inventory role")
+    for item in inventory:
+        linked(item)
     if state.scope.get("selection", {}).get("formulation") == "QF-MITC4D":
         for role in ("authority", "director_source"):
             ref = state.refs.get(role)
@@ -297,6 +302,24 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
         raise ValueError("Archived lifted bytes differ from solution")
 
 
+
+def _verify_archived_hct_sites(state, model, requested):
+    """Accept only integration sites reconstructed from the verified native archive."""
+    explicit = [site for site in requested if isinstance(site, Site)]
+    if not explicit:
+        return
+    if any(site.kind != "INTEGRATION_POINT" for site in explicit):
+        raise ValueError("Use indexed I4 sites or archived integration points")
+    from .recovery_archive import restore_native_run
+    restored = restore_native_run(state, model)
+    admitted = {}
+    for site in explicit:
+        if site.parent not in admitted:
+            admitted[site.parent] = hct3_integration_sites(restored, site.parent)
+        if site not in admitted[site.parent]:
+            raise ValueError("Unrecognized integration site")
+
+
 def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None):
     """Recover specific (parent, site-index) pairs from an authenticated I4 state.
 
@@ -307,6 +330,8 @@ def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None):
     if not isinstance(state, ArchivedState) or not model.request.selection.plate:
         raise ValueError("An HCT3 archived state and model are required")
     _verify_archive_chain(state, result_sha256=result_sha256, require_local192=geometry.certify(model).nx == 80)
+    requested = tuple(requested)
+    _verify_archived_hct_sites(state, model, requested)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:
         raise ValueError("Request differs from archived state")

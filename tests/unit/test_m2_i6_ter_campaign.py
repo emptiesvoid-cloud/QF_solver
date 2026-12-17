@@ -278,7 +278,8 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
     lifted=add('lifted_solution',b'actual-lifted-bytes')
     authority=add('authority',{'synthetic':'only'})
     source=add('director_source',b'synthetic producer source')
-    inventory=add('producer/inventory',[authority,source])
+    chart=add('chart',{'synthetic':'chart'})
+    inventory=add('producer/inventory',[authority,source,chart])
     assembly={'refs':[inventory]}; a=add('assembly',assembly)
     reduction=add('reduction',{'assembly':a})
     solution={'reduction':reduction,'trace':{'lifted_solution':lifted}}; sol=add('solution',solution)
@@ -287,9 +288,11 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
     state=ArchivedState({'selection':{'formulation':'QF-MITC4D'}},result,solution,assembly,lifted,b'actual-lifted-bytes',refs,payloads)
     pin=refs['result']['sha256']
     _verify_archive_chain(state,result_sha256=pin)
+    with pytest.raises(ValueError,match='digest mismatch'):
+        _verify_archive_chain(replace(state,payloads={**payloads,chart['sha256']:b'corrupt'}),result_sha256=pin)
     with pytest.raises(ValueError,match='pinned result'):
         _verify_archive_chain(state,result_sha256='0'*64)
-    with pytest.raises(ValueError,match='authority is not in'):
+    with pytest.raises(ValueError,match='Unbound archived reference|authority is not in'):
         _verify_archive_chain(replace(state,refs={**refs,'authority':{'role':'authority','sha256':'0'*64}}),result_sha256=pin)
     with pytest.raises(ValueError,match='lifted bytes'):
         _verify_archive_chain(replace(state,lifted_bytes=b'changed'),result_sha256=pin)
@@ -319,3 +322,17 @@ def test_derived_results_refuse_adverse_native_run(monkeypatch):
         recovery.nodal_averages(recovered)
     with pytest.raises(qf.ExperimentalShellError,match='NUMERICAL_GUARD_REFUSED'):
         exports.native_export_bundle(recovered)
+
+
+def test_direct_hct_archive_rejects_changed_quadrature_weights(monkeypatch):
+    from dataclasses import replace
+    from solveur.experimental.shells import recovery, recovery_archive
+    from solveur.experimental.shells.contracts import Site, OperandRef
+    ref=OperandRef('synthetic','0'*64,(),'json/1','1','plate')
+    site=Site(0,'INTEGRATION_POINT',12,(0.0,0.2,0.3,0.5),(0.2,0.3,0.0),ref,None,None,0.1,0.2)
+    restored=object()
+    monkeypatch.setattr(recovery_archive,'restore_native_run',lambda state,model:restored)
+    monkeypatch.setattr(recovery,'hct3_integration_sites',lambda run,parent:(site,))
+    recovery._verify_archived_hct_sites(object(),object(),(site,))
+    with pytest.raises(ValueError,match='Unrecognized integration site'):
+        recovery._verify_archived_hct_sites(object(),object(),(replace(site,weight_physical=0.4),))

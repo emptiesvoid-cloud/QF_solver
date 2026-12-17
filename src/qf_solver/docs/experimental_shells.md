@@ -130,3 +130,7 @@ source must occur in that inventory and match the pinned campaign registry.
 `NativeRun.recover` supplies its already verified result seal automatically.
 A caller-supplied digest is not evidence that the caller obtained it through an
 independent trusted channel. Diagnostic adverse runs are not accepted results.
+Direct archive recovery rechecks every producer-inventory payload and rejects
+duplicate roles. For HCT3 integration points, it reconstructs the verified
+native run and compares each supplied site and weight with the archived Q8
+sites; this costs additional time and transient memory. No solve is repeated.
