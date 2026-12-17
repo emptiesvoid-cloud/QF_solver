@@ -317,7 +317,7 @@ def test_no_defaults_and_negative_coverage_only():
             parse(doc)
     for option in ("N", "D"):
         doc = _specimen(option)
-        thin = ("THIN_ROUTE_NOT_ADMITTED", "KERNEL_NOT_IMPLEMENTED")
+        thin = ("THIN_ROUTE_NOT_ADMITTED", "INDEPENDENT_ATTESTATION_REQUIRED")
         ordinary = thin[1:]
         store = Double()
         k = MITC4DKernel(_producer(option), store.write, store)

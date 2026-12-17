@@ -276,20 +276,34 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
         ref={'role':role,'sha256':hashlib.sha256(raw).hexdigest()}
         refs[role]=ref; payloads[ref['sha256']]=raw; return ref
     lifted=add('lifted_solution',b'actual-lifted-bytes')
-    assembly={'identity':'synthetic'}; a=add('assembly',assembly)
+    authority=add('authority',{'synthetic':'only'})
+    source=add('director_source',b'synthetic producer source')
+    inventory=add('producer/inventory',[authority,source])
+    assembly={'refs':[inventory]}; a=add('assembly',assembly)
     reduction=add('reduction',{'assembly':a})
     solution={'reduction':reduction,'trace':{'lifted_solution':lifted}}; sol=add('solution',solution)
-    result={'solution':sol,'decision':'PASS'}; add('result',result)
-    state=ArchivedState({},result,solution,assembly,lifted,b'actual-lifted-bytes',refs,payloads)
-    _verify_archive_chain(state)
+    checks=[{'check':name,'decision':'PASS'} for name in ('factorization','engine','permuted','reduced','assembled','balance','strain')]
+    result={'solution':sol,'decision':'PASS','checks':checks}; add('result',result)
+    state=ArchivedState({'selection':{'formulation':'QF-MITC4D'}},result,solution,assembly,lifted,b'actual-lifted-bytes',refs,payloads)
+    pin=refs['result']['sha256']
+    _verify_archive_chain(state,result_sha256=pin)
+    with pytest.raises(ValueError,match='pinned result'):
+        _verify_archive_chain(state,result_sha256='0'*64)
+    with pytest.raises(ValueError,match='authority is not in'):
+        _verify_archive_chain(replace(state,refs={**refs,'authority':{'role':'authority','sha256':'0'*64}}),result_sha256=pin)
     with pytest.raises(ValueError,match='lifted bytes'):
-        _verify_archive_chain(replace(state,lifted_bytes=b'changed'))
+        _verify_archive_chain(replace(state,lifted_bytes=b'changed'),result_sha256=pin)
     with pytest.raises(ValueError,match='record differs'):
-        _verify_archive_chain(replace(state,result={'solution':sol,'decision':'FAIL'}))
-    failure={'solution':sol,'decision':'FAIL'}; failure_ref={'role':'result','sha256':hashlib.sha256(_canonical(failure)).hexdigest()}
+        _verify_archive_chain(replace(state,result={'solution':sol,'decision':'FAIL'}),result_sha256=pin)
+    failure={'solution':sol,'decision':'FAIL','checks':checks}; failure_ref={'role':'result','sha256':hashlib.sha256(_canonical(failure)).hexdigest()}
     failing=replace(state,result=failure,refs={**refs,'result':failure_ref},payloads={**payloads,failure_ref['sha256']:_canonical(failure)})
     with pytest.raises(ValueError,match='adverse'):
-        _verify_archive_chain(failing)
+        _verify_archive_chain(failing,result_sha256=failure_ref['sha256'])
+    absent={'solution':sol,'decision':'PASS','checks':checks[:-1]}
+    absent_ref={'role':'result','sha256':hashlib.sha256(_canonical(absent)).hexdigest()}
+    incomplete=replace(state,result=absent,refs={**refs,'result':absent_ref},payloads={**payloads,absent_ref['sha256']:_canonical(absent)})
+    with pytest.raises(ValueError,match='required passing checks'):
+        _verify_archive_chain(incomplete,result_sha256=absent_ref['sha256'])
 
 
 def test_derived_results_refuse_adverse_native_run(monkeypatch):

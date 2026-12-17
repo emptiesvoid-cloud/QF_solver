@@ -121,3 +121,12 @@ The same registry and native revision checks are enforced at the native assembly
 Export records the approved registry SHA, entry id and Owner approval. Calling
 solve performs a global mechanical calculation and is not authorized by this
 guide. An invalid or unrecognized registry is rejected before assembly.
+
+Direct fixed-state archive recovery requires the independently trusted result
+SHA-256 as `result_sha256=`. The stored verdict and all required checks must
+pass; result, solution, reduction, assembly, lifted bytes and the sealed
+producer inventory are rechecked. For MITC4D, both the authority and director
+source must occur in that inventory and match the pinned campaign registry.
+`NativeRun.recover` supplies its already verified result seal automatically.
+A caller-supplied digest is not evidence that the caller obtained it through an
+independent trusted channel. Diagnostic adverse runs are not accepted results.

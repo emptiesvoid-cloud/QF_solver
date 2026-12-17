@@ -157,10 +157,10 @@ def recover_native(run, requested, *, campaign_registry=None, attestation_id=Non
     state = ArchivedState(asdict(a.store.scope), result_record, solution_record, assembly_record,
                           asdict(lifted), a.store.bytes(lifted), refs, payloads)
     if a.plate is not None:
-        fields, store = recover_hct3(state, a.model, requested)
+        fields, store = recover_hct3(state, a.model, requested, result_sha256=run.seal.sha256)
     else:
         fields, store = recover_mitc4d(state, a.model, requested, campaign_registry=campaign_registry,
-                                       attestation_id=attestation_id)
+                                       attestation_id=attestation_id, result_sha256=run.seal.sha256)
     original = run.result
     result = ShellResult(original.system, original.checks, original.reactions, fields, original.warnings)
     recovered = RecoveredNativeRun(run, result, store, _recovery_digest(run, fields))
@@ -240,7 +240,7 @@ def nodal_averages(recovered, mode="center", *, campaign_registry=None, attestat
 
 
 
-def _verify_archive_chain(state):
+def _verify_archive_chain(state, *, result_sha256, require_local192=False):
     """Follow authenticated result -> solution -> reduction -> assembly and lifted bytes."""
     if not isinstance(state, ArchivedState):
         raise TypeError("An archived state is required")
@@ -254,12 +254,42 @@ def _verify_archive_chain(state):
             raise ValueError("Archived record differs from linked bytes")
         return payload
     result_ref = state.refs.get("result")
+    if (not isinstance(result_sha256, str) or len(result_sha256) != 64
+            or not isinstance(result_ref, dict) or result_ref.get("sha256") != result_sha256):
+        raise ValueError("An independently pinned result digest is required")
     linked(result_ref, state.result)
     if state.result.get("decision") != "PASS":
         raise ValueError("An adverse archived decision cannot be recovered")
+    checks = state.result.get("checks")
+    if not isinstance(checks, list) or any(not isinstance(c, dict) for c in checks):
+        raise ValueError("Archived checks missing")
+    decisions = {c.get("check"): c.get("decision") for c in checks}
+    required = {"factorization", "engine", "permuted", "reduced", "assembled", "balance"}
+    formulation = state.scope.get("selection", {}).get("formulation")
+    if formulation == "QF-HCT3":
+        required.update(("independent_Q12", "closed_f8"))
+        if require_local192:
+            required.add("local192")
+    elif formulation == "QF-MITC4D":
+        required.add("strain")
+    else:
+        raise ValueError("Unknown archived formulation")
+    if (len(decisions) != len(checks) or not required.issubset(decisions)
+            or any(value != "PASS" for value in decisions.values())):
+        raise ValueError("Archived PASS lacks required passing checks")
     linked(state.result["solution"], state.solution)
     reduction = json.loads(linked(state.solution["reduction"]))
     linked(reduction["assembly"], state.assembly)
+    inventory_ref = state.assembly["refs"][-1]
+    inventory = json.loads(linked(inventory_ref))
+    if not isinstance(inventory, list):
+        raise ValueError("Invalid producer inventory")
+    if state.scope.get("selection", {}).get("formulation") == "QF-MITC4D":
+        for role in ("authority", "director_source"):
+            ref = state.refs.get(role)
+            if ref is None or sum(item == ref for item in inventory) != 1:
+                raise ValueError(f"{role} is not in the sealed producer inventory")
+            linked(ref)
     lifted = state.solution["trace"]["lifted_solution"]
     if _canonical(lifted) != _canonical(state.lifted_ref):
         raise ValueError("Archived lifted reference differs from solution")
@@ -267,7 +297,7 @@ def _verify_archive_chain(state):
         raise ValueError("Archived lifted bytes differ from solution")
 
 
-def recover_hct3(state: ArchivedState, model, requested):
+def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None):
     """Recover specific (parent, site-index) pairs from an authenticated I4 state.
 
     The producer plan is rebuilt and compared to the sealed I4 plan before
@@ -276,7 +306,7 @@ def recover_hct3(state: ArchivedState, model, requested):
     """
     if not isinstance(state, ArchivedState) or not model.request.selection.plate:
         raise ValueError("An HCT3 archived state and model are required")
-    _verify_archive_chain(state)
+    _verify_archive_chain(state, result_sha256=result_sha256, require_local192=geometry.certify(model).nx == 80)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:
         raise ValueError("Request differs from archived state")
@@ -309,11 +339,11 @@ def recover_hct3(state: ArchivedState, model, requested):
     return fields, store
 
 
-def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=None, attestation_id=None):
+def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=None, attestation_id=None, result_sha256=None):
     """Recover specified I4 Q4 sites with the sealed source and explicit N/D."""
     if not isinstance(state, ArchivedState) or model.request.selection.plate:
         raise ValueError("An MITC4D archived state and model are required")
-    _verify_archive_chain(state)
+    _verify_archive_chain(state, result_sha256=result_sha256)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:
         raise ValueError("Request differs from archived state")
