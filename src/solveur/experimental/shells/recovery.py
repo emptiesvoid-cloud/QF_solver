@@ -389,6 +389,9 @@ def _verified_archive_run(state, model, result_sha256, existing=None):
     a = r.assembly
     if a.model.semantic_sha256 != model.semantic_sha256 or run.decision != "PASS":
         raise ValueError("Archived native model or decision differs")
+    if (t.raw != a.raw or t.stored != a.stored or t.load != a.load
+            or t.reduced != r.kr or t.reduced_load != r.fr or t.scaling != r.scale):
+        raise ValueError("Archived trace differs from assembly or reduction")
     checks = {check.check: check for check in run.result.checks}
     if len(checks) != len(run.result.checks) or checks.get("factorization") != _factor_check(solution):
         raise ValueError("Archived factorization evidence differs from the native engine")
@@ -416,6 +419,37 @@ def _verified_archive_run(state, model, result_sha256, existing=None):
     balance = checks["balance"].operands
     if len(balance) != 4 or balance[2].role != "reactions" or balance[3].role != "mechanics":
         raise ValueError("Archived balance operands incomplete")
+    from fractions import Fraction
+    def compare_bounds(check, bounds):
+        try:
+            lower = None if bounds["lower"] is None else Fraction(bounds["lower"])
+            upper = None if bounds["upper"] is None else Fraction(bounds["upper"])
+            if (bounds["status"] != check.decision or lower != check.lower or upper != check.upper
+                    or check.limit != Fraction(1, 100000000)):
+                raise ValueError("Archived guard bounds differ: " + check.check)
+        except (KeyError, TypeError, ZeroDivisionError) as exc:
+            raise ValueError("Archived guard bounds missing: " + check.check) from exc
+    for name in ("engine", "permuted", "reduced", "assembled", "strain", "closed_f8", "local192"):
+        if name in checks:
+            compare_bounds(checks[name], a.store.json(checks[name].operands[-1])["bounds"])
+    metrics = a.store.json(balance[-1])["metrics"]
+    gaps = metrics.get("gaps", {})
+    if (metrics.get("status") != "PASS" or not gaps or any(value is None for value in gaps.values())
+            or max(Fraction(value) for value in gaps.values()) != checks["balance"].upper
+            or checks["balance"].lower != checks["balance"].upper
+            or checks["balance"].limit != Fraction(1, 100000000)):
+        raise ValueError("Archived balance evidence differs")
+    if a.plate is not None:
+        q12 = checks["independent_Q12"]
+        proof = a.store.json(q12.operands[3])
+        readings = proof.get("readings", {})
+        if set(readings) != {"q12", "closed", "split"} or any(x.get("status") != "PASS" for x in readings.values()):
+            raise ValueError("Archived Q12 readings incomplete")
+        compare_bounds(q12, readings["q12"])
+        reads = a.store.json(q12.operands[4])
+        expected = {_canonical(asdict(ref)) for ref in (t.lifted_solution, a.f12, a.rule)}
+        if not isinstance(reads, list) or len(reads) != 3 or {_canonical(item) for item in reads} != expected:
+            raise ValueError("Archived Q12 read set differs")
     return run
 
 

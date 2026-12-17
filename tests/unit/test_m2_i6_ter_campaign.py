@@ -364,6 +364,7 @@ def test_direct_hct_archive_rejects_changed_quadrature_weights(monkeypatch):
 
 def test_archived_native_guard_operands_match_verified_system(monkeypatch):
     from types import SimpleNamespace as NS
+    from fractions import Fraction
     from solveur.experimental.shells import recovery, results
     model=NS(semantic_sha256='synthetic-model')
     ref=lambda name:NS(role=name)
@@ -371,11 +372,15 @@ def test_archived_native_guard_operands_match_verified_system(monkeypatch):
     kp,fp,permuted=ref('kp'),ref('fp'),ref('pi')
     kr,fr,free=ref('kr'),ref('fr'),ref('free')
     stored,lifted,load,aseal,rseal=ref('stored'),ref('lifted'),ref('load'),ref('assembly'),ref('reduction')
-    trace=NS(engine_matrix=matrix,engine_rhs=rhs,raw_solution=raw,lifted_solution=lifted)
-    assembly=NS(model=model,plate=None,stored=stored,load=load,seal=aseal)
-    reduction=NS(assembly=assembly,kp=kp,fp=fp,kr=kr,fr=fr,seal=rseal)
+    raw_matrix,scale=ref('raw'),ref('scale')
+    trace=NS(engine_matrix=matrix,engine_rhs=rhs,raw_solution=raw,lifted_solution=lifted,
+             raw=raw_matrix,stored=stored,load=load,reduced=kr,reduced_load=fr,scaling=scale)
+    def read_record(ref):
+        return {'metrics':{'status':'PASS','gaps':{'test':0.0}}} if ref.role=='mechanics' else {'bounds':{'status':'PASS','lower':'0','upper':'0'}}
+    assembly=NS(model=model,plate=None,raw=raw_matrix,stored=stored,load=load,seal=aseal,store=NS(json=read_record))
+    reduction=NS(assembly=assembly,kp=kp,fp=fp,kr=kr,fr=fr,scale=scale,seal=rseal)
     solution=NS(reduction=reduction,trace=trace,permuted=permuted,free=free)
-    def check(name,*operands): return NS(check=name,decision='PASS',operands=operands)
+    def check(name,*operands): return NS(check=name,decision='PASS',operands=operands,lower=Fraction(0),upper=Fraction(0),limit=Fraction(1,100000000))
     factor=check('factorization',ref('factor'))
     checks=[factor,check('engine',matrix,rhs,raw,ref('guard/engine')),
             check('permuted',kp,fp,permuted,ref('guard/permuted')),
@@ -390,6 +395,14 @@ def test_archived_native_guard_operands_match_verified_system(monkeypatch):
     monkeypatch.setattr(results.NativeRun,'verify',lambda self:None)
     monkeypatch.setattr(results,'_factor_check',lambda actual:factor)
     assert recovery._verified_archive_run(object(),model,'trusted',existing=run) is run
+    trace.raw=ref('wrong-raw')
+    with pytest.raises(ValueError,match='trace differs'):
+        recovery._verified_archive_run(object(),model,'trusted',existing=run)
+    trace.raw=raw_matrix
+    assembly.store.json=lambda item: {'metrics':{'status':'PASS','gaps':{'test':0.0}}} if item.role=='mechanics' else {'bounds':{'status':'PASS','lower':'1','upper':'1'}}
+    with pytest.raises(ValueError,match='guard bounds differ'):
+        recovery._verified_archive_run(object(),model,'trusted',existing=run)
+    assembly.store.json=read_record
     checks[1]=check('engine',ref('wrong'),rhs,raw,ref('guard/engine'))
     object.__setattr__(run,'result',NS(checks=tuple(checks)))
     with pytest.raises(ValueError,match='guard operands differ'):
