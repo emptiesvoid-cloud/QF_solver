@@ -277,8 +277,48 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
     if (len(decisions) != len(checks) or not required.issubset(decisions)
             or any(value != "PASS" for value in decisions.values())):
         raise ValueError("Archived PASS lacks required passing checks")
+    reference_fields = {"role", "sha256", "shape", "representation", "unit", "frame"}
+    for check in checks:
+        operands = check.get("operands")
+        if (not isinstance(operands, (list, tuple)) or not operands
+                or any(not isinstance(ref, dict) or set(ref) != reference_fields for ref in operands)):
+            raise ValueError("Archived check lacks valid operand evidence")
+        name = check["check"]
+        roles_in_check = [ref["role"] for ref in operands]
+        if name in {"engine", "permuted", "reduced", "assembled", "strain"} and "guard/" + name not in roles_in_check:
+            raise ValueError("Archived guard proof missing")
+        if name == "balance" and "mechanics" not in roles_in_check:
+            raise ValueError("Archived mechanics proof missing")
+        if name in {"closed_f8", "local192"} and name not in roles_in_check:
+            raise ValueError("Archived HCT proof missing")
+        if name == "independent_Q12" and not any(role.endswith("/virtual/proof") for role in roles_in_check):
+            raise ValueError("Archived Q12 proof missing")
     linked(state.result["solution"], state.solution)
+    trace = state.solution.get("trace")
+    trace_refs = ("raw", "stored", "load", "reduced", "reduced_load", "scaling", "engine_matrix",
+                  "engine_rhs", "engine_options", "raw_solution", "lifted_solution")
+    if (not isinstance(trace, dict) or any(not isinstance(trace.get(name), dict)
+            or set(trace[name]) != reference_fields for name in trace_refs)
+            or not isinstance(trace.get("factor_checks"), (list, tuple))):
+        raise ValueError("Archived engine trace incomplete")
+    options = json.loads(linked(trace["engine_options"]))
+    if options.get("engine") == "scipy._superlu.gstrf":
+        expected_factor_roles = ["engine/quality", "engine/L", "engine/U", "engine/perm_r", "engine/perm_c", "engine/pivots"]
+    elif options.get("engine") == "P0 LDLt":
+        expected_factor_roles = ["engine/quality", "engine/L", "engine/pivots"]
+    else:
+        raise ValueError("Archived engine is unrecognized")
+    factors = trace["factor_checks"]
+    if options.get("nrhs") != 1 or any(not isinstance(ref, dict) for ref in factors) or [ref.get("role") for ref in factors] != expected_factor_roles:
+        raise ValueError("Archived factor evidence incomplete")
+    factor_check = next(c for c in checks if c["check"] == "factorization")
+    expected_operands = [trace["engine_options"], trace["engine_matrix"], trace["engine_rhs"], trace["raw_solution"], *factors]
+    if _canonical(factor_check["operands"]) != _canonical(expected_operands):
+        raise ValueError("Archived factor check operands differ")
     reduction = json.loads(linked(state.solution["reduction"]))
+    if (not isinstance(reduction.get("operands"), list) or len(reduction["operands"]) != 8
+            or any(not isinstance(ref, dict) or set(ref) != reference_fields for ref in reduction["operands"][:7])):
+        raise ValueError("Archived reduction operands incomplete")
     linked(reduction["assembly"], state.assembly)
     inventory_ref = state.assembly["refs"][-1]
     inventory = json.loads(linked(inventory_ref))
@@ -304,7 +344,7 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
     # inventory. Follow all structured operand references, including nested
     # sparse-matrix components and JSON evidence, without copying their bytes.
     visited = set()
-    reference_fields = {"role", "sha256", "shape", "representation", "unit", "frame"}
+    role_set = set(roles)
     def visit(value):
         if isinstance(value, dict):
             if set(value) == reference_fields:
@@ -317,13 +357,13 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
                 payload = linked(value)
                 # Every producer payload was already checked above. Avoid
                 # decoding large model/source JSON merely to visit it again.
-                if (role not in roles and role != "producer/inventory"
+                if (role not in role_set and role != "producer/inventory"
                         and value.get("representation") in ("json/1", "json-utf8", "i4/json")):
                     visit(json.loads(payload))
                 return
             for child in value.values():
                 visit(child)
-        elif isinstance(value, list):
+        elif isinstance(value, (list, tuple)):
             for child in value:
                 visit(child)
     for record in (state.result, state.solution, reduction, state.assembly):

@@ -282,22 +282,30 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
     chart=add('chart',{'synthetic':'chart'})
     inventory=add('producer/inventory',[authority,source,chart])
     assembly={'refs':[inventory]}; a=add('assembly',assembly)
-    reduction=add('reduction',{'assembly':a})
-    solution={'reduction':reduction,'trace':{'lifted_solution':lifted}}; sol=add('solution',solution)
-    proof=add('guard-proof',b'synthetic guard proof')
+    reduction_refs=[add('reduction-'+str(i),b'reduction-'+bytes([i])) for i in range(7)]+[None]
+    reduction=add('reduction',{'assembly':a,'operands':reduction_refs})
+    options=add('engine/options',{'engine':'scipy._superlu.gstrf','nrhs':1})
     component=add('engine-matrix/data',b'synthetic sparse data')
     matrix=add('engine-matrix',{'data':component})
-    checks=[{'check':name,'decision':'PASS','operands':[proof] if name=='strain' else [matrix] if name=='engine' else []} for name in ('factorization','engine','permuted','reduced','assembled','balance','strain')]
+    rhs=add('engine/rhs',b'rhs'); raw_solution=add('engine/z',b'z')
+    factors=[add(role,{'test':role}) for role in ('engine/quality','engine/L','engine/U','engine/perm_r','engine/perm_c','engine/pivots')]
+    trace={'raw':chart,'stored':chart,'load':source,'reduced':reduction_refs[0],
+           'reduced_load':reduction_refs[1],'scaling':reduction_refs[4],
+           'engine_matrix':matrix,'engine_rhs':rhs,'engine_options':options,
+           'raw_solution':raw_solution,'lifted_solution':lifted,'factor_checks':factors}
+    solution={'reduction':reduction,'trace':trace}; sol=add('solution',solution)
+    proof=add('guard-proof',b'synthetic guard proof')
+    checks=[{'check':'factorization','decision':'PASS','operands':[options,matrix,rhs,raw_solution,*factors]}]
+    for name in ('engine','permuted','reduced','assembled','strain'):
+        checks.append({'check':name,'decision':'PASS','operands':[proof,add('guard/'+name,b'proof-'+name.encode())]})
+    checks.append({'check':'balance','decision':'PASS','operands':[add('mechanics',b'mechanics')]})
     result={'solution':sol,'decision':'PASS','checks':checks}; add('result',result)
     state=ArchivedState({'selection':{'formulation':'QF-MITC4D'}},result,solution,assembly,lifted,b'actual-lifted-bytes',refs,payloads)
     pin=refs['result']['sha256']
     _verify_archive_chain(state,result_sha256=pin)
-    with pytest.raises(ValueError,match='digest mismatch'):
-        _verify_archive_chain(replace(state,payloads={**payloads,chart['sha256']:b'corrupt'}),result_sha256=pin)
-    with pytest.raises(ValueError,match='digest mismatch'):
-        _verify_archive_chain(replace(state,payloads={**payloads,proof['sha256']:b'corrupt'}),result_sha256=pin)
-    with pytest.raises(ValueError,match='digest mismatch'):
-        _verify_archive_chain(replace(state,payloads={**payloads,component['sha256']:b'corrupt'}),result_sha256=pin)
+    for damaged in (chart,proof,component):
+        with pytest.raises(ValueError,match='digest mismatch'):
+            _verify_archive_chain(replace(state,payloads={**payloads,damaged['sha256']:b'corrupt'}),result_sha256=pin)
     with pytest.raises(ValueError,match='pinned result'):
         _verify_archive_chain(state,result_sha256='0'*64)
     with pytest.raises(ValueError,match='Unbound archived reference|authority is not in'):
@@ -306,15 +314,23 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
         _verify_archive_chain(replace(state,lifted_bytes=b'changed'),result_sha256=pin)
     with pytest.raises(ValueError,match='record differs'):
         _verify_archive_chain(replace(state,result={'solution':sol,'decision':'FAIL'}),result_sha256=pin)
-    failure={'solution':sol,'decision':'FAIL','checks':checks}; failure_ref={**refs['result'],'sha256':hashlib.sha256(_canonical(failure)).hexdigest()}
-    failing=replace(state,result=failure,refs={**refs,'result':failure_ref},payloads={**payloads,failure_ref['sha256']:_canonical(failure)})
+    def change_result(result):
+        ref={**refs['result'],'sha256':hashlib.sha256(_canonical(result)).hexdigest()}
+        return replace(state,result=result,refs={**refs,'result':ref},payloads={**payloads,ref['sha256']:_canonical(result)}),ref['sha256']
+    failing,failed_pin=change_result({'solution':sol,'decision':'FAIL','checks':checks})
     with pytest.raises(ValueError,match='adverse'):
-        _verify_archive_chain(failing,result_sha256=failure_ref['sha256'])
-    absent={'solution':sol,'decision':'PASS','checks':checks[:-1]}
-    absent_ref={**refs['result'],'sha256':hashlib.sha256(_canonical(absent)).hexdigest()}
-    incomplete=replace(state,result=absent,refs={**refs,'result':absent_ref},payloads={**payloads,absent_ref['sha256']:_canonical(absent)})
+        _verify_archive_chain(failing,result_sha256=failed_pin)
+    incomplete,incomplete_pin=change_result({'solution':sol,'decision':'PASS','checks':checks[:-1]})
     with pytest.raises(ValueError,match='required passing checks'):
-        _verify_archive_chain(incomplete,result_sha256=absent_ref['sha256'])
+        _verify_archive_chain(incomplete,result_sha256=incomplete_pin)
+    empty_checks=[{**c,'operands':[]} if c['check']=='factorization' else c for c in checks]
+    empty,empty_pin=change_result({'solution':sol,'decision':'PASS','checks':empty_checks})
+    with pytest.raises(ValueError,match='operand evidence'):
+        _verify_archive_chain(empty,result_sha256=empty_pin)
+    tuple_checks=[{**c,'operands':tuple(c['operands'])} if c['check']=='strain' else c for c in checks]
+    same=replace(state,result={'solution':sol,'decision':'PASS','checks':tuple_checks},payloads={**payloads,proof['sha256']:b'corrupt'})
+    with pytest.raises(ValueError,match='digest mismatch'):
+        _verify_archive_chain(same,result_sha256=pin)
 
 
 def test_derived_results_refuse_adverse_native_run(monkeypatch):
