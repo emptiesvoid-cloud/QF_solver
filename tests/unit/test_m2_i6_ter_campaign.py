@@ -403,6 +403,13 @@ def test_archived_native_guard_operands_match_verified_system(monkeypatch):
     with pytest.raises(ValueError,match='guard bounds differ'):
         recovery._verified_archive_run(object(),model,'trusted',existing=run)
     assembly.store.json=read_record
+    checks[1]=check('engine',matrix,rhs,raw,ref('guard/engine'))
+    checks[1].lower=checks[1].upper=Fraction(1)
+    object.__setattr__(run,'result',NS(checks=tuple(checks)))
+    assembly.store.json=lambda item: {'metrics':{'status':'PASS','gaps':{'test':0.0}}} if item.role=='mechanics' else {'bounds':{'status':'PASS','lower':'1','upper':'1'}}
+    with pytest.raises(ValueError,match='guard bounds differ'):
+        recovery._verified_archive_run(object(),model,'trusted',existing=run)
+    assembly.store.json=read_record
     checks[1]=check('engine',ref('wrong'),rhs,raw,ref('guard/engine'))
     object.__setattr__(run,'result',NS(checks=tuple(checks)))
     with pytest.raises(ValueError,match='guard operands differ'):

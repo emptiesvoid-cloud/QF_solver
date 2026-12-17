@@ -425,7 +425,8 @@ def _verified_archive_run(state, model, result_sha256, existing=None):
             lower = None if bounds["lower"] is None else Fraction(bounds["lower"])
             upper = None if bounds["upper"] is None else Fraction(bounds["upper"])
             if (bounds["status"] != check.decision or lower != check.lower or upper != check.upper
-                    or check.limit != Fraction(1, 100000000)):
+                    or check.limit != Fraction(1, 100000000) or lower is None or upper is None
+                    or lower < 0 or lower > upper or upper > check.limit):
                 raise ValueError("Archived guard bounds differ: " + check.check)
         except (KeyError, TypeError, ZeroDivisionError) as exc:
             raise ValueError("Archived guard bounds missing: " + check.check) from exc
@@ -437,13 +438,17 @@ def _verified_archive_run(state, model, result_sha256, existing=None):
     if (metrics.get("status") != "PASS" or not gaps or any(value is None for value in gaps.values())
             or max(Fraction(value) for value in gaps.values()) != checks["balance"].upper
             or checks["balance"].lower != checks["balance"].upper
-            or checks["balance"].limit != Fraction(1, 100000000)):
+            or checks["balance"].limit != Fraction(1, 100000000)
+            or checks["balance"].upper < 0 or checks["balance"].upper > checks["balance"].limit):
         raise ValueError("Archived balance evidence differs")
     if a.plate is not None:
         q12 = checks["independent_Q12"]
         proof = a.store.json(q12.operands[3])
         readings = proof.get("readings", {})
-        if set(readings) != {"q12", "closed", "split"} or any(x.get("status") != "PASS" for x in readings.values()):
+        if (set(readings) != {"q12", "closed", "split"}
+                or any(x.get("status") != "PASS" or x.get("lower") is None or x.get("upper") is None
+                       or Fraction(x["lower"]) < 0 or Fraction(x["lower"]) > Fraction(x["upper"])
+                       or Fraction(x["upper"]) > Fraction(1, 100000000) for x in readings.values())):
             raise ValueError("Archived Q12 readings incomplete")
         compare_bounds(q12, readings["q12"])
         reads = a.store.json(q12.operands[4])
