@@ -300,6 +300,34 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
         raise ValueError("Archived lifted reference differs from solution")
     if linked(lifted) != state.lifted_bytes:
         raise ValueError("Archived lifted bytes differ from solution")
+    # Guards and factorization evidence are produced after the producer
+    # inventory. Follow all structured operand references, including nested
+    # sparse-matrix components and JSON evidence, without copying their bytes.
+    visited = set()
+    reference_fields = {"role", "sha256", "shape", "representation", "unit", "frame"}
+    def visit(value):
+        if isinstance(value, dict):
+            if set(value) == reference_fields:
+                role = value.get("role")
+                if role in visited:
+                    if state.refs.get(role) != value:
+                        raise ValueError("Inconsistent archived reference")
+                    return
+                visited.add(role)
+                payload = linked(value)
+                # Every producer payload was already checked above. Avoid
+                # decoding large model/source JSON merely to visit it again.
+                if (role not in roles and role != "producer/inventory"
+                        and value.get("representation") in ("json/1", "json-utf8", "i4/json")):
+                    visit(json.loads(payload))
+                return
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+    for record in (state.result, state.solution, reduction, state.assembly):
+        visit(record)
 
 
 

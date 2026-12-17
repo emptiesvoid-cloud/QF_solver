@@ -273,7 +273,8 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
     payloads={}; refs={}
     def add(role,data):
         raw=data if isinstance(data,bytes) else _canonical(data)
-        ref={'role':role,'sha256':hashlib.sha256(raw).hexdigest()}
+        ref={'role':role,'sha256':hashlib.sha256(raw).hexdigest(),'shape':[],
+             'representation':'i4/json' if not isinstance(data,bytes) else 'source-bytes','unit':'1','frame':'global'}
         refs[role]=ref; payloads[ref['sha256']]=raw; return ref
     lifted=add('lifted_solution',b'actual-lifted-bytes')
     authority=add('authority',{'synthetic':'only'})
@@ -283,13 +284,20 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
     assembly={'refs':[inventory]}; a=add('assembly',assembly)
     reduction=add('reduction',{'assembly':a})
     solution={'reduction':reduction,'trace':{'lifted_solution':lifted}}; sol=add('solution',solution)
-    checks=[{'check':name,'decision':'PASS'} for name in ('factorization','engine','permuted','reduced','assembled','balance','strain')]
+    proof=add('guard-proof',b'synthetic guard proof')
+    component=add('engine-matrix/data',b'synthetic sparse data')
+    matrix=add('engine-matrix',{'data':component})
+    checks=[{'check':name,'decision':'PASS','operands':[proof] if name=='strain' else [matrix] if name=='engine' else []} for name in ('factorization','engine','permuted','reduced','assembled','balance','strain')]
     result={'solution':sol,'decision':'PASS','checks':checks}; add('result',result)
     state=ArchivedState({'selection':{'formulation':'QF-MITC4D'}},result,solution,assembly,lifted,b'actual-lifted-bytes',refs,payloads)
     pin=refs['result']['sha256']
     _verify_archive_chain(state,result_sha256=pin)
     with pytest.raises(ValueError,match='digest mismatch'):
         _verify_archive_chain(replace(state,payloads={**payloads,chart['sha256']:b'corrupt'}),result_sha256=pin)
+    with pytest.raises(ValueError,match='digest mismatch'):
+        _verify_archive_chain(replace(state,payloads={**payloads,proof['sha256']:b'corrupt'}),result_sha256=pin)
+    with pytest.raises(ValueError,match='digest mismatch'):
+        _verify_archive_chain(replace(state,payloads={**payloads,component['sha256']:b'corrupt'}),result_sha256=pin)
     with pytest.raises(ValueError,match='pinned result'):
         _verify_archive_chain(state,result_sha256='0'*64)
     with pytest.raises(ValueError,match='Unbound archived reference|authority is not in'):
@@ -298,12 +306,12 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
         _verify_archive_chain(replace(state,lifted_bytes=b'changed'),result_sha256=pin)
     with pytest.raises(ValueError,match='record differs'):
         _verify_archive_chain(replace(state,result={'solution':sol,'decision':'FAIL'}),result_sha256=pin)
-    failure={'solution':sol,'decision':'FAIL','checks':checks}; failure_ref={'role':'result','sha256':hashlib.sha256(_canonical(failure)).hexdigest()}
+    failure={'solution':sol,'decision':'FAIL','checks':checks}; failure_ref={**refs['result'],'sha256':hashlib.sha256(_canonical(failure)).hexdigest()}
     failing=replace(state,result=failure,refs={**refs,'result':failure_ref},payloads={**payloads,failure_ref['sha256']:_canonical(failure)})
     with pytest.raises(ValueError,match='adverse'):
         _verify_archive_chain(failing,result_sha256=failure_ref['sha256'])
     absent={'solution':sol,'decision':'PASS','checks':checks[:-1]}
-    absent_ref={'role':'result','sha256':hashlib.sha256(_canonical(absent)).hexdigest()}
+    absent_ref={**refs['result'],'sha256':hashlib.sha256(_canonical(absent)).hexdigest()}
     incomplete=replace(state,result=absent,refs={**refs,'result':absent_ref},payloads={**payloads,absent_ref['sha256']:_canonical(absent)})
     with pytest.raises(ValueError,match='required passing checks'):
         _verify_archive_chain(incomplete,result_sha256=absent_ref['sha256'])

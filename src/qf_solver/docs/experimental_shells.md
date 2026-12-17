@@ -134,3 +134,6 @@ Direct archive recovery rechecks every producer-inventory payload and rejects
 duplicate roles. For HCT3 integration points, it reconstructs the verified
 native run and compares each supplied site and weight with the archived Q8
 sites; this costs additional time and transient memory. No solve is repeated.
+The archive verifier also follows the result's guard and factorization operand
+references, including referenced sparse-matrix component records, and checks
+their content hashes. These checks do not replace independent numerical review.
