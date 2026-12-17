@@ -23,11 +23,17 @@ def recovery_json(state: ArchivedState, fields, store):
     if _canonical(asdict(store.scope)) != _canonical(state.scope):
         raise ValueError("Mixed recovery scope")
     rows = []
+    # Consecutive fields often share a frame; keep only the most recent one.
+    last_frame_ref = None
+    last_frame = None
     for field in fields:
         if field.scope != store.scope:
             raise ValueError("Mixed field scope")
         row = asdict(field)
-        row["frame_record"] = store.json(field.site.frame)
+        if field.site.frame != last_frame_ref:
+            last_frame_ref = field.site.frame
+            last_frame = store.json(last_frame_ref)
+        row["frame_record"] = last_frame
         if field.value is None:
             row["present"] = False
             row["values"] = None
@@ -99,12 +105,17 @@ def native_export_bundle(recovered):
                "unavailable_reason")
     writer = csv.DictWriter(csvbuf, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
+    # Consecutive fields often share a frame; keep only the most recent one.
+    last_frame_ref = None
+    last_frame = None
     for number, field in enumerate(recovered.result.fields):
         site = field.site
-        frame = recovered.store.json(site.frame)
+        if site.frame != last_frame_ref:
+            last_frame_ref = site.frame
+            last_frame = recovered.store.json(last_frame_ref)
         raw = None if field.value is None else recovered.store.values(field.value)
         vals = [None] if raw is None else np.asarray(raw).reshape(-1).tolist()
-        record = {"field_id": number, "field": asdict(field), "frame": frame,
+        record = {"field_id": number, "field": asdict(field), "frame": last_frame,
                   "present": raw is not None, "values": None if raw is None else raw.tolist()}
         records.append(record)
         for component, value in enumerate(vals):

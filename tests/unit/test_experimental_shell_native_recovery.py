@@ -4,6 +4,7 @@ from dataclasses import replace
 import csv
 import io
 import json
+import sys
 
 import numpy as np
 import pytest
@@ -60,7 +61,22 @@ def test_native_recovery_fixed_state_double(monkeypatch, tmp_path):
             assert [v["weight"] for v in averaged[1]["locations"]] == [0.5, 0.5]
             assert set(averaged[1]["values"]) == {"membrane_strain", "curvature", "shear_strain",
                                                     "shell_top_von_mises", "shell_bottom_von_mises"}
+        frame_reads = []
+        read_frame = complete.store.json
+
+        def observe_frame(ref):
+            if sys._getframe(1).f_code.co_name == "native_export_bundle":
+                frame_reads.append(ref)
+            return read_frame(ref)
+
+        monkeypatch.setattr(complete.store, "json", observe_frame)
         bundle = native_export_bundle(complete)
+        expected_reads = []
+        for field in complete.result.fields:
+            if not expected_reads or expected_reads[-1] != field.site.frame:
+                expected_reads.append(field.site.frame)
+        assert frame_reads == expected_reads
+        assert len(frame_reads) < len(complete.result.fields)
         document = json.loads(bundle["recovery.json"])
         rows = list(csv.DictReader(io.StringIO(bundle["fields.csv"].decode())))
         mean_rows = list(csv.DictReader(io.StringIO(bundle["nodal_averages.csv"].decode())))
@@ -113,6 +129,19 @@ def test_native_recovery_fixed_state_double(monkeypatch, tmp_path):
             replace(recovered, digest="0" * 64).verify()
         with pytest.raises(ValueError):
             run.recover([(0, 0), (0, 0)])
+        import solveur.experimental.shells.exports as export_module
+
+        def fail_export(*args, **kwargs):
+            raise MemoryError("export failure witness")
+
+        with monkeypatch.context() as context:
+            context.setattr(export_module, "_vtu", fail_export)
+            with pytest.raises(MemoryError, match="export failure witness"):
+                native_export_bundle(complete)
+        with monkeypatch.context() as context:
+            context.setattr(complete.store, "json", fail_export)
+            with pytest.raises(MemoryError, match="export failure witness"):
+                native_export_bundle(complete)
     assert calls == ["imposed, no solve or factorization"] * 2
 
 
