@@ -2,16 +2,232 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
+import hashlib
 import json
+import math
+
+import numpy as np
 
 from .assembly import EvidenceStore, reference
-from .contracts import DirectorBinding, Scope
+from .contracts import DirectorBinding, NativeField, Scope, ShellResult, Site
 from .hct3 import dofs, geometry, traces
 from .mitc4d import MITC4DKernel
 from .mitc4d.directors import ApprovedInput
+from .mitc4d.geometry import shape as quad_shape
 from .model_io import _canonical
 from .recovery_archive import ArchivedState
+
+
+def hct3_integration_sites(run, parent):
+    """Use stored quadrature barycentrics and weights, not a new integration rule."""
+    from .results import NativeRun
+
+    if not isinstance(run, NativeRun):
+        raise TypeError("A NativeRun is required")
+    run.verify()
+    a = run.solution.reduction.assembly
+    a.store.inventory()
+    if a.plate is None or type(parent) is not int or not 0 <= parent < len(a.plan.cells):
+        raise ValueError("An HCT3 parent is required")
+    matches = [b for b in a.blocks if b.parent == parent and b.mechanism == "transverse"]
+    if len(matches) != 1:
+        raise ValueError("Missing transverse operator")
+    detail = a.store.json(matches[0].operator)
+    L = a.store.values(reference(detail["arrays"]["L"]))
+    W = a.store.values(reference(detail["arrays"]["weights"]))
+    if L.shape != (3, 64, 3) or W.shape != (3, 64) or np.any(W <= 0):
+        raise ValueError("Invalid stored integration rule")
+    result = []
+    for k in range(3):
+        vertices = a.plate.cells[parent].triangle.vertices(k)[[2, 0, 1]]
+        determinant = abs(float(np.linalg.det(vertices[1:] - vertices[0])))
+        if not math.isfinite(determinant) or determinant <= 0:
+            raise ValueError("Invalid integration map")
+        for i in range(64):
+            physical = float(W[k, i])
+            result.append(traces.physical_site(a.model, a.plan, a.plate, parent, 12 + k * 64 + i, k, L[k, i],
+                                              kind="INTEGRATION_POINT", weights=(physical / determinant, physical)))
+    return tuple(result)
+
+
+def element_energies(run):
+    """Element energies in joules from I4 blocks, including stabilization.
+
+    These are matrix work values, not pointwise energy-density integration.
+    Each physical block is counted once with the signed local scatter.
+    """
+    from .results import NativeRun
+
+    if not isinstance(run, NativeRun):
+        raise TypeError("A NativeRun is required")
+    run.verify()
+    a = run.solution.reduction.assembly
+    a.store.inventory()
+    u = a.store.values(run.result.system.lifted_solution)
+    rows = []
+    for cell in a.plan.cells:
+        mechanisms = []
+        for block in (x for x in a.blocks if x.parent == cell.parent):
+            sl = (slice(0, 9) if block.mechanism == "plane_drill" else slice(9, 27)) if a.plate else slice(None)
+            local = u[np.asarray(cell.indices[sl])] * np.asarray(cell.signs[sl])
+            matrix = a.store.values(block.stiffness)
+            value = 0.5 * math.fsum(float(local[i]) * float(matrix[i, j]) * float(local[j])
+                                     for i in range(len(local)) for j in range(len(local)))
+            if not math.isfinite(value):
+                raise ArithmeticError("Nonfinite element work")
+            mechanisms.append((block.mechanism, value))
+        if not mechanisms:
+            raise ValueError("Missing element blocks")
+        rows.append((cell.parent, tuple(mechanisms), math.fsum(x[1] for x in mechanisms)))
+    return tuple(rows)
+
+
+def _recovery_digest(source, fields):
+    return hashlib.sha256(_canonical({"source_result": asdict(source.seal),
+                                      "lifted_solution": asdict(source.result.system.lifted_solution),
+                                      "fields": [asdict(field) for field in fields]})).hexdigest()
+
+
+@dataclass(frozen=True)
+class RecoveredNativeRun:
+    """I4 result plus direct fields in a separate, committed transaction."""
+
+    source: object
+    result: ShellResult
+    store: EvidenceStore
+    digest: str
+
+    def nodal_averages(self, mode="center"):
+        """Return B2a-compatible means or explicit reasons for every node."""
+        return nodal_averages(self, mode)
+
+    def verify(self):
+        self.source.verify()
+        original = self.source.result
+        if (self.result.system, self.result.checks, self.result.reactions, self.result.warnings) != (
+            original.system, original.checks, original.reactions, original.warnings
+        ):
+            raise ValueError("Changed native result")
+        if self.store.scope != original.system.scope:
+            raise ValueError("Mixed recovery scope")
+        self.store.inventory()
+        for field in self.result.fields:
+            self.store.bytes(field.site.frame)
+            if field.value is not None:
+                self.store.bytes(field.value)
+        if self.digest != _recovery_digest(self.source, self.result.fields):
+            raise ValueError("Changed recovery evidence")
+
+
+def recover_native(run, requested):
+    """Use the actual verified I4 run, never solve or mutate its store."""
+    from .results import NativeRun
+
+    if not isinstance(run, NativeRun):
+        raise TypeError("A NativeRun is required")
+    run.verify()
+    a = run.solution.reduction.assembly
+    requested = tuple(requested)
+    if a.plate is not None:
+        validated = {}
+        for item in requested:
+            if isinstance(item, Site):
+                if item.kind != "INTEGRATION_POINT":
+                    raise ValueError("Use indexed I4 sites or archived integration points")
+                if item.parent not in validated:
+                    validated[item.parent] = hct3_integration_sites(run, item.parent)
+                if item not in validated[item.parent]:
+                    raise ValueError("Unrecognized integration site")
+    inventory = a.store.inventory()  # Requires the original transaction to be committed.
+    # Match the JSON representation used by the sealed I4 records (notably
+    # array shapes are lists there, while OperandRef stores tuples).
+    refs = {ref.role: json.loads(_canonical(asdict(ref))) for ref in inventory}
+    if len(refs) != len(inventory):
+        raise ValueError("Duplicate operand roles")
+    payloads = {ref.sha256: a.store.bytes(ref) for ref in inventory}
+    result_record = a.store.json(run.seal)
+    solution_record = a.store.json(run.solution.seal)
+    assembly_record = a.store.json(a.seal)
+    lifted = run.result.system.lifted_solution
+    state = ArchivedState(asdict(a.store.scope), result_record, solution_record, assembly_record,
+                          asdict(lifted), a.store.bytes(lifted), refs, payloads)
+    sampler = recover_hct3 if a.plate is not None else recover_mitc4d
+    fields, store = sampler(state, a.model, requested)
+    original = run.result
+    result = ShellResult(original.system, original.checks, original.reactions, fields, original.warnings)
+    recovered = RecoveredNativeRun(run, result, store, _recovery_digest(run, fields))
+    recovered.verify()
+    return recovered
+
+
+def nodal_averages(recovered, mode="center"):
+    """Average complete Q4 parent populations using the historical B2a frame.
+
+    Only strains, curvatures, tied shear and face von Mises scalars are
+    admissible. Center and corner populations are never mixed. Resultants and
+    stress tensors are deliberately excluded.
+    """
+    from solveur.post.shell_nodal_frames import ShellRecoveryGeometry, _valid_frame, average_shell_contributions
+
+    if not isinstance(recovered, RecoveredNativeRun):
+        raise TypeError("A RecoveredNativeRun is required")
+    recovered.verify()
+    if mode not in ("center", "corner"):
+        raise ValueError("Explicit center or corner sampling required")
+    a = recovered.source.solution.reduction.assembly
+    if a.plate is not None:
+        raise ValueError("B2a averaging is not defined for HCT3")
+    req = a.model.request
+    index = {}
+    for field in recovered.result.fields:
+        site = field.site
+        key = (site.parent, site.kind, site.index, site.face, field.name)
+        if key in index:
+            raise ValueError("Duplicate parent field")
+        index[key] = field
+    output = []
+    for node, xyz in enumerate(req.nodes):
+        parents = [i for i, element in enumerate(req.elements) if node in element.nodes]
+        shell, locations, reasons = [], [], []
+        sectors = {req.elements[p].sector for p in parents}
+        if len(sectors) != 1:
+            reasons.append("incompatible_sectors")
+        for parent in parents:
+            element = req.elements[parent]
+            local = element.nodes.index(node)
+            kind, site_index = ("ELEMENT_CENTER", 0) if mode == "center" else ("ELEMENT_CORNER", local)
+            needed = [(None, "membrane_strain"), (None, "curvature"), (None, "shear_strain"),
+                      ("+d", "face_von_mises"), ("-d", "face_von_mises")]
+            selected = [index.get((parent, kind, site_index, face, name)) for face, name in needed]
+            if any(field is None or field.value is None for field in selected):
+                reasons.append("incomplete_parent_fields")
+                continue
+            center = selected[0].site
+            if center.sector != element.sector or any(x.site.parent != parent for x in selected):
+                reasons.append("incompatible_parent")
+                continue
+            frame = _valid_frame(recovered.store.json(center.frame).get("axes"))
+            # The experimental model admits one homogeneous section per request.
+            geo = ShellRecoveryGeometry(parent, req.selection.resolved_id.value, repr(req.material), frame,
+                                        np.asarray([req.nodes[i] for i in element.nodes]), False)
+            values = [recovered.store.values(x.value).tolist() for x in selected]
+            contribution = dict(membrane_strain=values[0], curvature=values[1], shear_strain=values[2],
+                                shell_top_von_mises=values[3], shell_bottom_von_mises=values[4])
+            shell.append((geo, contribution))
+            locations.append({"parent": parent, "kind": kind, "index": site_index,
+                              "position_m": center.position, "weight": 1.0 / len(parents)})
+        if reasons or len(shell) != len(parents) or not parents:
+            output.append({"node": node, "kind": mode, "status": sorted(set(reasons or ["missing_parent"])),
+                           "parents": parents, "locations": locations, "values": None})
+            continue
+        row = average_shell_contributions(node, np.asarray(xyz), shell, [])
+        status = row["shell_recovery"]["status"]
+        keys = ("membrane_strain", "curvature", "shear_strain", "shell_top_von_mises", "shell_bottom_von_mises")
+        output.append({"node": node, "kind": mode, "status": status, "parents": parents,
+                       "locations": locations, "axes": row["shell_recovery"].get("axes"),
+                       "values": {key: row[key] for key in keys} if status == "defined" else None})
+    return tuple(output)
 
 
 def recover_hct3(state: ArchivedState, model, requested):
@@ -39,7 +255,11 @@ def recover_hct3(state: ArchivedState, model, requested):
     lifted = reference(state.lifted_ref)
     store.write(lifted, state.lifted_bytes)
     sites = []
-    for parent, index in requested:
+    for item in requested:
+        if isinstance(item, Site):
+            sites.append(item)
+            continue
+        parent, index = item
         if type(parent) is not int or type(index) is not int or not 0 <= parent < len(plan.cells):
             raise ValueError("Unknown parent")
         cell = plan.cells[parent]
@@ -85,6 +305,15 @@ def recover_mitc4d(state: ArchivedState, model, requested):
         if not 0 <= index < len(plan.cells[parent].sites):
             raise ValueError("Unknown site")
         sites.append(plan.cells[parent].sites[index])
-    fields = tuple(kernel.sample(model, plan, lifted, tuple(sites)))
+    fields = list(kernel.sample(model, plan, lifted, tuple(sites)))
+    q = np.frombuffer(state.lifted_bytes, dtype="<f8")
+    for site in sites:
+        interpolation = quad_shape(np.asarray([site.natural]))[0][0]
+        local = q[np.asarray(plan.cells[site.parent].indices)].reshape(4, 6)
+        sampled = interpolation @ local
+        for name, value, unit in (("displacement", sampled[:3], "m"), ("rotation", sampled[3:], "rad")):
+            ref = store.array(f"kinematics/{site.parent}/{site.kind}/{site.index}/{name}",
+                              np.asarray(value, dtype="<f8"), unit)
+            fields.append(NativeField(scope, name, site, ref, None, site.kind != "ELEMENT_CENTER"))
     store.commit()
-    return fields, store
+    return tuple(fields), store

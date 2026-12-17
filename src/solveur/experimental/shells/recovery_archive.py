@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -112,3 +112,103 @@ def read_lifted(path, *, archive_sha256, result_sha256, selection):
     if not np.isfinite(np.frombuffer(data, dtype="<f8")).all():
         raise ValueError("Nonfinite lifted state")
     return ArchivedState(scope, result, solution, assembly, ref, data, by_role, payloads)
+
+
+def restore_native_run(state: ArchivedState, model):
+    """Rehydrate and verify an authenticated I4 run without assembling or solving.
+
+    The caller must first use read_lifted with independently trusted pins.
+    Every stored reference is rechecked and the original I4 verification methods
+    validate the reconstructed assembly, reduction, trace and result seals.
+    """
+    from fractions import Fraction
+
+    from .assembly import Assembly, EvidenceStore, reference
+    from .constraints import Reduction
+    from .contracts import (CellMap, CheckEvidence, ConstraintSet, Contribution, GeneralizedLoad, KinematicPlan,
+                            NodalSupport, Reaction, Scope, ShellResult, Site, SystemTrace)
+    from .hct3 import dofs, geometry
+    from .model import Address
+    from .model_io import _canonical
+    from .results import NativeRun
+    from .solver import Solution
+
+    if not isinstance(state, ArchivedState) or model.semantic_sha256 != state.scope["semantic_sha256"]:
+        raise ValueError("Wrong archived request")
+    s = state.scope
+    scope = Scope(model.request.selection, s["semantic_sha256"], s["kernel_revision"], s["storage_revision"],
+                  s["recovery_revision"], s["domain_revision"])
+    if _canonical(asdict(scope)) != _canonical(s):
+        raise ValueError("Wrong archived selection")
+    store = EvidenceStore(scope)
+    for role, item in state.refs.items():
+        if role != item["role"]:
+            raise ValueError("Wrong operand role")
+        ref = reference(item)
+        store.write(ref, state.payloads[ref.sha256])
+    store.commit()
+
+    def r(item):
+        if item is None:
+            return None
+        if state.refs.get(item["role"]) != item:
+            raise ValueError("Unbound operand")
+        return reference(item)
+
+    def address(item):
+        return Address(item["dof"], item["node"], tuple(item["edge"]) if item["edge"] is not None else None)
+
+    def site(item):
+        return Site(item["parent"], item["kind"], item["index"], tuple(item["natural"]), tuple(item["position"]),
+                    r(item["frame"]), item["sector"], item["face"], item["weight_reference"], item["weight_physical"])
+
+    a = state.assembly
+    p = a["plan"]
+    if p["scope"] != s:
+        raise ValueError("Wrong plan scope")
+    cells = tuple(CellMap(c["parent"], tuple(c["indices"]), tuple(c["signs"]), r(c["reference_coordinates"]),
+                          tuple(site(x) for x in c["sites"])) for c in p["cells"])
+    plan = KinematicPlan(scope, tuple(address(x) for x in p["addresses"]), tuple(p["scales"]), cells)
+    c = a["constraints"]
+    constraints = ConstraintSet(scope, *(r(c[k]) for k in ("equations", "prescribed", "lifting", "free_basis",
+                                                             "permutation", "dual")),
+                                tuple(r(x) for x in c["natural_boundaries"]))
+    blocks = tuple(Contribution(scope, x["parent"], x["mechanism"], x["sequence"], r(x["operator"]),
+                                r(x["stiffness"])) for x in a["blocks"])
+    loads = []
+    for item in a["loads"]:
+        support = item["support"]
+        if isinstance(support, dict):
+            support = NodalSupport(support["node"], tuple(support["rows"]))
+        loads.append(GeneralizedLoad(scope, item["parent"], item["channel"], support, r(item["values"])))
+    refs = [r(x) for x in a["refs"]]
+    plate = geometry.certify(model) if scope.selection.plate else None
+    assembly = Assembly(model, store, plan, constraints, blocks, tuple(loads), *refs[:6], plate,
+                        refs[6], refs[7], r(state.refs["assembly"]))
+    red_data = store.json(r(state.solution["reduction"]))
+    aff = red_data["affine"]
+    def pairs(rows):
+        return tuple(tuple(tuple(pair) for pair in row) for row in rows)
+    affine = dofs.Affine(tuple(aff["pivots"]), tuple(aff["free"]), tuple(aff["lift"]), pairs(aff["rows"]),
+                         pairs(aff["equations"]))
+    reduction = Reduction(assembly, affine, tuple(red_data["order"]), *(r(x) for x in red_data["operands"]),
+                          r(state.solution["reduction"]))
+    tr = state.solution["trace"]
+    if tr["scope"] != s or _canonical(tr["constraints"]) != _canonical(asdict(constraints)):
+        raise ValueError("Wrong trace scope or constraints")
+    trace = SystemTrace(scope, r(tr["raw"]), r(tr["stored"]), r(tr["load"]), constraints, r(tr["reduced"]),
+                        r(tr["reduced_load"]), r(tr["scaling"]), r(tr["engine_matrix"]), r(tr["engine_rhs"]),
+                        r(tr["engine_options"]), tuple(r(x) for x in tr["factor_checks"]), r(tr["raw_solution"]),
+                        r(tr["lifted_solution"]))
+    solution = Solution(reduction, trace, r(state.solution["permuted"]), r(state.solution["free"]),
+                        r(state.result["solution"]))
+    checks = tuple(CheckEvidence(scope, x["check"], tuple(r(v) for v in x["operands"]), x["decision"],
+                                 *(None if x[k] is None else Fraction(x[k]) for k in ("lower", "upper", "limit")),
+                                 None if x["peak"] is None else address(x["peak"]), tuple(x["warnings"]))
+                   for x in state.result["checks"])
+    reactions = tuple(Reaction(scope, address(x["address"]), r(x["value"]), tuple(x["origin"]))
+                      for x in state.result["reactions"])
+    result = ShellResult(trace, checks, reactions, (), tuple(state.result["warnings"]))
+    run = NativeRun(solution, result, state.result["decision"], r(state.refs["result"]))
+    run.verify()
+    return run

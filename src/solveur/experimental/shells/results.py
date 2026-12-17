@@ -89,6 +89,29 @@ class NativeRun:
             "Result evidence mismatch",
         )
 
+    def recover(self, sites):
+        """Recover specified (parent, site index) pairs from this sealed run.
+
+        The original transaction and its decision remain unchanged. The returned
+        object holds a separate committed recovery transaction and a ShellResult
+        that retains the original trace, checks, reactions and warnings.
+        """
+        from .recovery import recover_native
+
+        return recover_native(self, sites)
+
+    def element_energies(self):
+        """Return work-conjugate element block energies from the sealed I4 state."""
+        from .recovery import element_energies
+
+        return element_energies(self)
+
+    def hct3_integration_sites(self, parent):
+        """Return the archived Q8 transverse integration sites of one parent."""
+        from .recovery import hct3_integration_sites
+
+        return hct3_integration_sites(self, parent)
+
 
 def _finish(solution):
     r = solution.reduction
