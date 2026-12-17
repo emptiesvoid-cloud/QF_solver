@@ -14,7 +14,10 @@ from solveur.experimental.shells.catalog import ExperimentalShellError
 from solveur.experimental.shells.hct3 import geometry
 from solveur.experimental.shells.model_io import experimental_model_from_dict as parse
 from test_hct3_q12 import RESOURCE
-from test_mitc4d_kernel import _producer, _specimen
+from test_mitc4d_kernel import _specimen
+from solveur.experimental.shells.contracts import DirectorBinding, Scope
+from solveur.experimental.shells.mitc4d.directors import ApprovedInput
+from solveur.experimental.shells.catalog import Selection, ShellIdentity
 
 # Pinned independently from the I3 trace-N / trace-D source envelopes with
 # storage revision native-i4/1. This authority covers only that synthetic patch.
@@ -25,8 +28,23 @@ PINS = {
 
 
 def shell(option):
-    source = _producer(option)
-    a = replace(source, scope=replace(source.scope, storage_revision=assembly.STORAGE))
+    # The source record comes from the original authenticated I3 archive.
+    # No field of the submitted document participates in constructing the grant.
+    raw = (Path(__file__).parent / "fixtures/i4_q4_source.json").read_bytes()
+    source = json.loads(raw)
+    binding = DirectorBinding(
+        "table:synthetic/v1",
+        "ca65957ac265a08c946bd4f6eafc660d68c036a1219ec51792976937544990f1",
+        "6b70f0307a25e13ee088d91463aee3c2752bee6f9fc02b9ee278d5f308aca1e0",
+        "351e6c42e0c695556c850662d970c17dc84eff19b84c217a6cc9ea1dc8a82696",
+    )
+    semantic = {
+        "N": "010fc560fb9fc5e9ac8119da8de7e46246aac7c0323df9e6eeec182b768cc4fb",
+        "D": "1ab1353f9b97df450cccf180a927a83f15949bbc93ef1742ecb1b81d77a05d70",
+    }
+    choice = Selection("QF-MITC4D", option, ShellIdentity("QF-MITC4D-" + option))
+    scope = Scope(choice, semantic[option], "mitc4d-m2g/1", assembly.STORAGE, "mitc4d-native/1")
+    a = ApprovedInput(scope, binding, raw, tuple(map(tuple, source["local"])), tuple(source["origin"]))
     return parse(_specimen(option)), assembly.SourceAuthority(a, PINS[option])
 
 
@@ -250,3 +268,63 @@ def test_native_n03_preflight():
         assert err.value.code == "THIN_ROUTE_NOT_ADMITTED" and err.value.stage == "preflight"
         assert model.resolved_id.value in str(err.value)
         print(option, model.semantic_sha256, err.value)
+
+
+def test_signed_relabelling():
+    """Same certified AC geometry, relabelled vertices, cycled corners and reversed parent order."""
+    from solveur.experimental.shells.model import Address
+
+    model = plate()
+    doc = model.to_dict()
+    count = len(doc["nodes"])
+    doc["nodes"].reverse()
+    doc["elements"].reverse()
+    for cell in doc["elements"]:
+        ids = cell["nodes"]
+        cell["nodes"] = [count - 1 - i for i in ids[1:] + ids[:1]]
+    for equation in doc["trace_constraints"]:
+        for term in equation["terms"]:
+            term["node"] = count - 1 - term["node"]
+    first = assembly.assemble(model, q12=RESOURCE)
+    second = assembly.assemble(parse(doc), q12=RESOURCE)
+    index = {a: i for i, a in enumerate(second.plan.addresses)}
+    permutation = []
+    signs = []
+    for a in first.plan.addresses:
+        if a.edge is not None:
+            i, j = a.edge
+            target = Address("m", edge=(count - 1 - j, count - 1 - i))
+            signs.append(-1)
+        else:
+            target = Address(a.dof, node=count - 1 - a.node)
+            signs.append(1)
+        permutation.append(index[target])
+    assert len(set(permutation)) == 1050 and signs.count(-1) == 258
+    H = first.store.unpack(first.stored)
+    other = second.store.unpack(second.stored)[permutation, :][:, permutation]
+    S = sparse.diags(signs)
+    delta = H - S @ other @ S
+    sections = {}
+    for i, a in enumerate(first.plan.addresses):
+        sections.setdefault(a.dof, []).append(i)
+    peak = 0.0
+    zero_gap = 0.0
+    for left, rows in sections.items():
+        for right, cols in sections.items():
+            norm = abs(H[rows, :][:, cols]).max()
+            defect = abs(delta[rows, :][:, cols]).max()
+            if {left[0], right[0]} == {"p", "g"}:
+                zero_gap = max(zero_gap, norm, abs(other[rows, :][:, cols]).max())
+                assert zero_gap <= 1e-10 * (70e9 * 0.002**3 / (12 * (1 - 0.3**2)))
+            elif norm:
+                peak = max(peak, defect / norm)
+                assert defect <= 1e-10 * norm
+            else:
+                assert not defect
+    for f, g in ((first.load, second.load), (first.f12, second.f12)):
+        x = first.store.values(f)
+        y = second.store.values(g)[permutation] * signs
+        assert max(abs(x - y)) <= 1e-12 * max(abs(x))
+    print("258 reversed edge means, per-block maximum", peak, "p-g absolute", zero_gap)
+    first.store.commit()
+    second.store.commit()

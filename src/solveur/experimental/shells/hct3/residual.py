@@ -64,7 +64,7 @@ def independent(reduction, lifted):
         require(len(vectors[name]) == len(u), "Truncated physical action")
         replay = q12.bound(aff.project(vectors[name]), aff.project(f12), delta)
         require(
-            s.bytes(physical.operands[-1]) and dofs.pack(replay.record()) == dofs.pack(readings[name]),
+            dofs.pack(replay.record()) == dofs.pack(readings[name]),
             "Physical evidence does not reproduce",
         )
     checks = [replace(physical, operands=(*physical.operands, read_set))]

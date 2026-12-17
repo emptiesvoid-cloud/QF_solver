@@ -42,7 +42,7 @@ def test_exact_guards():
     print("AC80 upper", float(hi), "relative margin (%)", float(100 * (d - hi) / d), "counterexample FAIL")
 
 
-def manufactured(a):
+def manufactured(plate_geometry, addresses):
     # Independent P0 polynomial values. The quadratic gradient along an edge
     # integrates exactly by Simpson's rule, in the canonical normal direction.
     ratio = 0.02**2 / (5 * (1 - 0.3))
@@ -50,7 +50,7 @@ def manufactured(a):
     def field(point):
         x, y = point
         z = 0.0
-        if a.plate.law == geometry.QUADRATIC:
+        if plate_geometry.law == geometry.QUADRATIC:
             return 1e-4 * np.array(
                 [
                     x + 0.3 * y,
@@ -68,10 +68,10 @@ def manufactured(a):
         w = x * x * (1 + x / 3 - y / 4) + ratio * (x * (1 + 0.4 * y) + 0.3 * x * x)
         return 1e-4 * np.array([z, z, z, w, 2 * x + x * x - 0.5 * x * y + gx, -x * x / 4 + gy, gx, gy])
 
-    points = np.array(a.plate.xy)
+    points = np.array(plate_geometry.xy)
     values = np.array([field(x) for x in points])
     u = list(values.ravel())
-    for addr in a.plan.addresses[len(u) :]:
+    for addr in addresses[len(u) :]:
         i, j = addr.edge
         d = points[j] - points[i]
         n = np.array([-d[1], d[0]]) / np.linalg.norm(d)
@@ -110,7 +110,7 @@ def test_imposed_physical_controls():
     for kind in (geometry.QUADRATIC, geometry.CUBIC):
         a = assembly.assemble(plate(kind), q12=RESOURCE)
         r = constraints.reduce_system(a)
-        ref = imposed(a, manufactured(a))
+        ref = imposed(a, manufactured(a.plate, a.plan.addresses))
         report = guards.physical(r, ref)
         summary(a, ref, report)
         reads = next(x for x in a.store.staged() if x.role == "virtual/reads")

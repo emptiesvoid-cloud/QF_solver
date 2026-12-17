@@ -119,7 +119,9 @@ class EvidenceStore:
         self._data.clear()
         self._state = "ABORTED"
 
-    def capture(self, role, payload, shape, representation, unit, frame="global"):
+    def capture(self, role, payload, shape, representation, unit, frame=None):
+        if frame is None:
+            frame = "plate" if self.scope.selection.plate else "global"
         ref = OperandRef(role, hashlib.sha256(payload).hexdigest(), shape, representation, unit, frame)
         self.write(ref, payload)
         require(self.bytes(ref) == payload, "Capture readback mismatch")
@@ -520,8 +522,27 @@ def _shell_loads(model, store, plan, loads):
     return store.array("force", force, "N,N*m"), None
 
 
-def assemble(model, *, authority=None, q12=None, original=None):
-    """Build a provisional native system. Final verification owns commit/abort."""
+def _numeric_profile():
+    """Probe the operations on this process without changing its rounding mode."""
+    one = np.float64(1.0)
+    ulp = np.float64(2.0**-52)
+    half = ulp / 2
+    require(
+        one + half == one
+        and (one + ulp) + half == one + 2 * ulp
+        and -one - half == -one
+        and (-one - ulp) - half == -one - 2 * ulp,
+        "Expected round-to-nearest-even",
+    )
+    with np.errstate(under="ignore"):
+        minimum = np.float64(np.finfo(np.float64).tiny)
+        tiny = minimum / 2
+        require(tiny > 0 and tiny + tiny == minimum, "Gradual underflow required")
+    return dict(binary64="nearest-even midpoint probes", subnormal="gradual probe", numpy=np.__version__)
+
+
+def preflight_native(model):
+    """Reject uncovered thin requests before invoking any kernel or store."""
     inspection = inspect_experimental_model(model)
     if inspection.status is Availability.THIN_ROUTE_NOT_ADMITTED:
         raise ExperimentalShellError(
@@ -531,6 +552,12 @@ def assemble(model, *, authority=None, q12=None, original=None):
             stage="preflight",
             other_causes=tuple(c.value for c in inspection.causes[1:]),
         )
+    return inspection
+
+
+def assemble(model, *, authority=None, q12=None, original=None):
+    """Build a provisional native system. Final verification owns commit/abort."""
+    inspection = preflight_native(model)
     if model.source_sha256 is not None:
         require(
             isinstance(original, bytes) and hashlib.sha256(original).hexdigest() == model.source_sha256,
@@ -549,6 +576,7 @@ def assemble(model, *, authority=None, q12=None, original=None):
         plate = None
     store = EvidenceStore(scope)
     try:
+        store.record("numeric/profile", _numeric_profile())
         store.record("request", verified_document(model))
         if original is not None:
             require(model.source_sha256 is not None, "Unbound source file")

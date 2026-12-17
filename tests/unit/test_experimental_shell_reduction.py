@@ -95,3 +95,6 @@ def test_arithmetic_engine_capture():
     with pytest.raises(ValueError):
         solver.binary_engine(s, matrix, replace(rhs, sha256="0" * 64))
     s.commit()
+    from test_experimental_shell_route import save_evidence
+
+    save_evidence(s, "arithmetic", "Standalone arithmetic / actual SuperLU and LDLt / no FE system")

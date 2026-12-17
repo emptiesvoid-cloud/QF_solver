@@ -1,0 +1,137 @@
+"""Private I4 execution and sealed results. Public BIS preflight remains closed."""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from fractions import Fraction
+
+from . import assembly, constraints, guards, solver
+from .assembly import require
+from .catalog import ExperimentalShellError
+from .contracts import CheckEvidence, Decision, OperandRef, Reaction, ShellResult
+from .model_io import _canonical
+
+
+def _factor_check(solution):
+    t = solution.trace
+    r = solution.reduction
+    s = r.assembly.store
+    options = s.json(t.engine_options)
+    operands = (t.engine_options, t.engine_matrix, t.engine_rhs, t.raw_solution, *t.factor_checks)
+    # A missing factorization cannot validate even an exact imposed solution.
+    if not t.factor_checks:
+        return CheckEvidence(
+            s.scope, "factorization", operands, "NOT_RUN", None, None, None, None, ("NO_FACTOR_CAPTURE",)
+        )
+    roles = ["engine/quality", "engine/L"]
+    if not r.decimal:
+        roles += ["engine/U", "engine/perm_r", "engine/perm_c"]
+    roles.append("engine/pivots")
+    require([ref.role for ref in t.factor_checks] == roles, "Incomplete factor evidence")
+    expected = "P0 LDLt" if r.decimal else "scipy._superlu.gstrf"
+    require(options["engine"] == expected and options["nrhs"] == 1, "Unexpected engine")
+    quality = s.json(t.factor_checks[0])
+    require(Fraction(quality["pivot_min"]) > 0, "Invalid minimum pivot")
+    peak = max(Fraction(quality[k]) for k in ("factor_defect", "structure_defect"))
+    limit = Fraction(1, 10**10)
+    return CheckEvidence(
+        s.scope, "factorization", operands, "PASS" if peak <= limit else "FAIL", peak, peak, limit, None, ()
+    )
+
+
+def _reactions(r, values):
+    a = r.assembly
+    s = a.store
+    support = sorted({i for row in r.affine.equations for i, _ in row})
+    origin = a.model.request.geometry.origin if a.plate else (0.0, 0.0, 0.0)
+    for i in support:
+        addr = a.plan.addresses[i]
+        unit = "N" if addr.dof in ("UX", "UY", "UZ", "w") else "N*m"
+        ref = s.array(f"reaction/{i}", values[i : i + 1], unit)
+        yield Reaction(s.scope, addr, ref, origin)
+
+
+def _record(solution, result, decision):
+    checks = []
+    for check in result.checks:
+        row = asdict(check)
+        for k in ("lower", "upper", "limit"):
+            if row[k] is not None:
+                row[k] = str(row[k])
+        checks.append(row)
+    return dict(
+        solution=asdict(solution.seal),
+        checks=checks,
+        reactions=[asdict(x) for x in result.reactions],
+        warnings=result.warnings,
+        decision=decision,
+    )
+
+
+@dataclass(frozen=True)
+class NativeRun:
+    solution: solver.Solution
+    result: ShellResult
+    decision: Decision
+    seal: OperandRef
+
+    def verify(self):
+        self.solution.verify()
+        a = self.solution.reduction.assembly
+        require(self.result.system == self.solution.trace and not self.result.fields, "Different result system")
+        for item in self.result.checks:
+            for ref in item.operands:
+                a.store.bytes(ref)
+        for reaction in self.result.reactions:
+            a.store.bytes(reaction.value)
+        require(
+            a.store.bytes(self.seal) == _canonical(_record(self.solution, self.result, self.decision)),
+            "Result evidence mismatch",
+        )
+
+
+def _finish(solution):
+    r = solution.reduction
+    a = r.assembly
+    s = a.store
+    t = solution.trace
+    solution.verify()
+    checks = [_factor_check(solution), *guards.algebraic(solution)]
+    physical = guards.physical(r, t.lifted_solution)
+    checks.extend(physical.checks)
+    required = ["factorization", "engine", "permuted", "reduced", "assembled", "balance"]
+    if a.plate:
+        required.extend(["independent_Q12", "closed_f8"])
+        if a.plate.nx == 80:
+            required.append("local192")
+        history = guards.HISTORY
+    else:
+        required.append("strain")
+        history = guards.SHELL_HISTORY
+    decision = guards.aggregate(checks, required)
+    warnings = history + tuple(x for c in checks for x in c.warnings)
+    reactions = tuple(_reactions(r, s.values(physical.reactions)))
+    result = ShellResult(t, tuple(checks), reactions, (), warnings)
+    seal = s.record("result", _record(solution, result, decision))
+    run = NativeRun(solution, result, decision, seal)
+    run.verify()
+    return run
+
+
+def execute_native(model, *, allow_experimental, authority=None, q12=None, original=None):
+    """Integrator entry only. One transaction, one selected kernel and one RHS."""
+    if allow_experimental is not True:
+        raise ExperimentalShellError(
+            "CONSENT_REQUIRED", "allow_experimental", "Explicit True required", stage="consent"
+        )
+    assembly.preflight_native(model)
+    a = assembly.assemble(model, authority=authority, q12=q12, original=original)
+    try:
+        r = constraints.reduce_system(a)
+        run = _finish(solver.solve_reduced(r))
+        # Commit preserves a complete adverse decision too. It is not approval.
+        a.store.commit()
+        return run
+    except BaseException:
+        a.store.abort()
+        raise

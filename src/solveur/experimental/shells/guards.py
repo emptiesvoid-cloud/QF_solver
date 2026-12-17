@@ -18,11 +18,11 @@ from .mitc4d.balance import direct_action
 HISTORY = (
     "P2-12 / P3-01 AC80 WARNING: Q12 9.995668207029499e-9, margin 0.04332%, w 21667",
     "Excluded alternative FAIL 1.1240805893777715e-8 at 21667 (224 and 320 bits)",
-    "P3-03 raw reduced FAIL 1.002974592e-8; P3-04 previous Q12 FAIL 1.377155347e-8",
+    "P3-03 raw reduced FAIL 1.002974592e-8. P3-04 previous Q12 FAIL 1.377155347e-8",
 )
 SHELL_HISTORY = (
-    "N03-N/D excluded, mixed shear FAIL; Lot07 forbidden",
-    "Scordelis-Lo 20x20 FAIL, 40x40 displacements only; local curved shear INCONCLUSIVE",
+    "N03-N/D excluded, mixed shear FAIL. Lot07 forbidden",
+    "Scordelis-Lo 20x20 FAIL, 40x40 displacements only. Local curved shear INCONCLUSIVE",
 )
 
 
