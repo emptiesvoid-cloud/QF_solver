@@ -143,6 +143,9 @@ def recover_native(run, requested, *, campaign_registry=None, attestation_id=Non
                     validated[item.parent] = hct3_integration_sites(run, item.parent)
                 if item not in validated[item.parent]:
                     raise ValueError("Unrecognized integration site")
+        # Do not keep the first 192-sites-per-parent cache alive during the
+        # separate archive-bound comparison below.
+        del validated
     inventory = a.store.inventory()  # Requires the original transaction to be committed.
     # Match the JSON representation used by the sealed I4 records (notably
     # array shapes are lists there, while OperandRef stores tuples).
@@ -157,10 +160,11 @@ def recover_native(run, requested, *, campaign_registry=None, attestation_id=Non
     state = ArchivedState(asdict(a.store.scope), result_record, solution_record, assembly_record,
                           asdict(lifted), a.store.bytes(lifted), refs, payloads)
     if a.plate is not None:
-        fields, store = recover_hct3(state, a.model, requested, result_sha256=run.seal.sha256)
+        fields, store = recover_hct3(state, a.model, requested, result_sha256=run.seal.sha256, _verified_run=run)
     else:
         fields, store = recover_mitc4d(state, a.model, requested, campaign_registry=campaign_registry,
-                                       attestation_id=attestation_id, result_sha256=run.seal.sha256)
+                                       attestation_id=attestation_id, result_sha256=run.seal.sha256,
+                                       _verified_run=run)
     original = run.result
     result = ShellResult(original.system, original.checks, original.reactions, fields, original.warnings)
     recovered = RecoveredNativeRun(run, result, store, _recovery_digest(run, fields))
@@ -371,7 +375,51 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
 
 
 
-def _verify_archived_hct_sites(state, model, requested):
+
+def _verified_archive_run(state, model, result_sha256, existing=None):
+    """Use native seal/operand verification and bind each guard to its system."""
+    from .recovery_archive import restore_native_run
+    from .results import NativeRun, _factor_check
+    run = restore_native_run(state, model) if existing is None else existing
+    if type(run) is not NativeRun or run.seal.sha256 != result_sha256:
+        raise ValueError("Archived native result does not match trusted pin")
+    run.verify()
+    solution = run.solution
+    r, t = solution.reduction, solution.trace
+    a = r.assembly
+    if a.model.semantic_sha256 != model.semantic_sha256 or run.decision != "PASS":
+        raise ValueError("Archived native model or decision differs")
+    checks = {check.check: check for check in run.result.checks}
+    if len(checks) != len(run.result.checks) or checks.get("factorization") != _factor_check(solution):
+        raise ValueError("Archived factorization evidence differs from the native engine")
+    prefixes = {
+        "engine": (t.engine_matrix, t.engine_rhs, t.raw_solution),
+        "permuted": (r.kp, r.fp, solution.permuted),
+        "reduced": (r.kr, r.fr, solution.free),
+        "assembled": (a.stored, t.lifted_solution, a.load, r.seal),
+        "balance": (t.lifted_solution, a.load),
+    }
+    if a.plate is None:
+        prefixes["strain"] = (a.seal, t.lifted_solution, a.load)
+    else:
+        prefixes["independent_Q12"] = (t.lifted_solution, a.f12, a.rule)
+        q12 = checks.get("independent_Q12")
+        if q12 is None or len(q12.operands) != 5 or q12.operands[4].role != "virtual/reads":
+            raise ValueError("Archived Q12 read evidence missing")
+        prefixes["closed_f8"] = (t.lifted_solution, a.load, q12.operands[3])
+        if a.plate.nx == 80:
+            prefixes["local192"] = (t.lifted_solution, a.load, a.seal)
+    for name, prefix in prefixes.items():
+        check = checks.get(name)
+        if check is None or check.decision != "PASS" or tuple(check.operands[:len(prefix)]) != prefix:
+            raise ValueError("Archived guard operands differ from the native system: " + name)
+    balance = checks["balance"].operands
+    if len(balance) != 4 or balance[2].role != "reactions" or balance[3].role != "mechanics":
+        raise ValueError("Archived balance operands incomplete")
+    return run
+
+
+def _verify_archived_hct_sites(state, model, requested, verified_run=None):
     """Accept only integration sites reconstructed from the verified native archive."""
     explicit = [site for site in requested if isinstance(site, Site)]
     if not explicit:
@@ -379,7 +427,7 @@ def _verify_archived_hct_sites(state, model, requested):
     if any(site.kind != "INTEGRATION_POINT" for site in explicit):
         raise ValueError("Use indexed I4 sites or archived integration points")
     from .recovery_archive import restore_native_run
-    restored = restore_native_run(state, model)
+    restored = restore_native_run(state, model) if verified_run is None else verified_run
     admitted = {}
     for site in explicit:
         if site.parent not in admitted:
@@ -388,7 +436,7 @@ def _verify_archived_hct_sites(state, model, requested):
             raise ValueError("Unrecognized integration site")
 
 
-def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None):
+def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None, _verified_run=None):
     """Recover specific (parent, site-index) pairs from an authenticated I4 state.
 
     The producer plan is rebuilt and compared to the sealed I4 plan before
@@ -398,8 +446,9 @@ def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None):
     if not isinstance(state, ArchivedState) or not model.request.selection.plate:
         raise ValueError("An HCT3 archived state and model are required")
     _verify_archive_chain(state, result_sha256=result_sha256, require_local192=geometry.certify(model).nx == 80)
+    verified = _verified_archive_run(state, model, result_sha256, existing=_verified_run)
     requested = tuple(requested)
-    _verify_archived_hct_sites(state, model, requested)
+    _verify_archived_hct_sites(state, model, requested, verified_run=verified)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:
         raise ValueError("Request differs from archived state")
@@ -432,11 +481,12 @@ def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None):
     return fields, store
 
 
-def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=None, attestation_id=None, result_sha256=None):
+def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=None, attestation_id=None, result_sha256=None, _verified_run=None):
     """Recover specified I4 Q4 sites with the sealed source and explicit N/D."""
     if not isinstance(state, ArchivedState) or model.request.selection.plate:
         raise ValueError("An MITC4D archived state and model are required")
     _verify_archive_chain(state, result_sha256=result_sha256)
+    _verified_archive_run(state, model, result_sha256, existing=_verified_run)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:
         raise ValueError("Request differs from archived state")

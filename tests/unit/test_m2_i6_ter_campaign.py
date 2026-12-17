@@ -360,3 +360,37 @@ def test_direct_hct_archive_rejects_changed_quadrature_weights(monkeypatch):
     recovery._verify_archived_hct_sites(object(),object(),(site,))
     with pytest.raises(ValueError,match='Unrecognized integration site'):
         recovery._verify_archived_hct_sites(object(),object(),(replace(site,weight_physical=0.4),))
+
+
+def test_archived_native_guard_operands_match_verified_system(monkeypatch):
+    from types import SimpleNamespace as NS
+    from solveur.experimental.shells import recovery, results
+    model=NS(semantic_sha256='synthetic-model')
+    ref=lambda name:NS(role=name)
+    matrix,rhs,raw=ref('engine/B'),ref('engine/b'),ref('engine/z')
+    kp,fp,permuted=ref('kp'),ref('fp'),ref('pi')
+    kr,fr,free=ref('kr'),ref('fr'),ref('free')
+    stored,lifted,load,aseal,rseal=ref('stored'),ref('lifted'),ref('load'),ref('assembly'),ref('reduction')
+    trace=NS(engine_matrix=matrix,engine_rhs=rhs,raw_solution=raw,lifted_solution=lifted)
+    assembly=NS(model=model,plate=None,stored=stored,load=load,seal=aseal)
+    reduction=NS(assembly=assembly,kp=kp,fp=fp,kr=kr,fr=fr,seal=rseal)
+    solution=NS(reduction=reduction,trace=trace,permuted=permuted,free=free)
+    def check(name,*operands): return NS(check=name,decision='PASS',operands=operands)
+    factor=check('factorization',ref('factor'))
+    checks=[factor,check('engine',matrix,rhs,raw,ref('guard/engine')),
+            check('permuted',kp,fp,permuted,ref('guard/permuted')),
+            check('reduced',kr,fr,free,ref('guard/reduced')),
+            check('assembled',stored,lifted,load,rseal,ref('guard/assembled')),
+            check('strain',aseal,lifted,load,ref('guard/strain')),
+            check('balance',lifted,load,ref('reactions'),ref('mechanics'))]
+    run=object.__new__(results.NativeRun)
+    object.__setattr__(run,'solution',solution);object.__setattr__(run,'decision','PASS')
+    object.__setattr__(run,'seal',NS(sha256='trusted'))
+    object.__setattr__(run,'result',NS(checks=tuple(checks)))
+    monkeypatch.setattr(results.NativeRun,'verify',lambda self:None)
+    monkeypatch.setattr(results,'_factor_check',lambda actual:factor)
+    assert recovery._verified_archive_run(object(),model,'trusted',existing=run) is run
+    checks[1]=check('engine',ref('wrong'),rhs,raw,ref('guard/engine'))
+    object.__setattr__(run,'result',NS(checks=tuple(checks)))
+    with pytest.raises(ValueError,match='guard operands differ'):
+        recovery._verified_archive_run(object(),model,'trusted',existing=run)
