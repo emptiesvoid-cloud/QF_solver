@@ -67,6 +67,10 @@ def algebraic(solution):
     a = r.assembly
     s = a.store
     t = solution.trace
+    if a.plate is None:
+        from .mitc4d.projection import verify_system
+
+        verify_system(solution)
     checks = []
     for label, matrix, load, state, order in (
         ("reduced", r.kr, r.fr, solution.free, range(len(r.order))),

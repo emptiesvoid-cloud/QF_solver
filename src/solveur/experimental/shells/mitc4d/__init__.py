@@ -22,7 +22,7 @@ from ..contracts import (
 )
 from ..model import Address, ExperimentalShellModel
 from . import loads as actions
-from . import recovery
+from . import recovery, work
 from .directors import ApprovedInput
 from .geometry import SITES, require
 from .operators import BLOCKS, Element, material
@@ -165,6 +165,10 @@ class MITC4DKernel:
                 unit = "1/m" if name in ("bending", "torsion") else "1"
                 op = self._array("operator/" + label, b[..., columns], unit + "/(m,rad)", frame)
                 stiffness = self._array("stiffness/" + label, k[sequence], "(N,N*m)/(m,rad)", "global")
+                # Diagnostic expansion, sealed in producer/inventory before reduction.
+                # Only the original high block is a mechanical contribution.
+                low = work.low_coefficients(b[..., columns], law[columns, columns], element.W, k[sequence])
+                self._array(work.PREFIX + label, low, stiffness.unit, stiffness.sha256)
                 yield Contribution(plan.scope, parent, name, sequence, op, stiffness)
 
     def loads(self, model: ExperimentalShellModel, plan: KinematicPlan) -> Iterable[GeneralizedLoad]:
