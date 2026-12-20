@@ -17,7 +17,7 @@ def test_synthetic_source_binding_validates_exact_request_locally(variant, monke
     incidences = authority.approved.incidences(model)
     assert envelope["scope"]["semantic_sha256"] == model.semantic_sha256
     assert incidences.shape == (2, 4, 3)
-    assert qf.inspect_experimental_model(model).status is qf.ShellAvailability.INDEPENDENT_ATTESTATION_REQUIRED
+    assert qf.inspect_experimental_model(model).status is qf.ShellAvailability.MITC4D_PUBLIC_EXCLUDED
 
 
 @pytest.mark.parametrize("change", ("pin", "source", "physical_request", "variant", "local_chart"))

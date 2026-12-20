@@ -318,7 +318,7 @@ def test_no_defaults_and_negative_coverage_only():
     for option in ("N", "D"):
         doc = _specimen(option)
         thin = ("THIN_ROUTE_NOT_ADMITTED", "INDEPENDENT_ATTESTATION_REQUIRED")
-        ordinary = thin[1:]
+        ordinary = ("MITC4D_PUBLIC_EXCLUDED",)
         store = Double()
         k = MITC4DKernel(_producer(option), store.write, store)
         for surface in ("plane", "smooth", "warped"):

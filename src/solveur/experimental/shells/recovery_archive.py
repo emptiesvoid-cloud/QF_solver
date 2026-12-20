@@ -115,6 +115,16 @@ def read_lifted(path, *, archive_sha256, result_sha256, selection):
 
 
 def restore_native_run(state: ArchivedState, model):
+    """Keep adverse evidence inspectable while enforcing the release scope on success."""
+    from .catalog import require_release_family
+
+    run = _replay_native_run(state, model)
+    if run.decision == "PASS":
+        require_release_family(run.solution.reduction.assembly.model.request.selection, "archive")
+    return run
+
+
+def _replay_native_run(state: ArchivedState, model):
     """Rehydrate and verify an authenticated I4 run without assembling or solving.
 
     The caller must first use read_lifted with independently trusted pins.

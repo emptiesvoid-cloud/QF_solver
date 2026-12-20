@@ -12,6 +12,7 @@ from scipy import sparse
 from scipy.sparse.linalg._dsolve import _superlu
 
 from .assembly import require, sparse_digest
+from .catalog import require_release_family
 from .constraints import P0_CONTEXT, Reduction, decimal_matrix, decimal_vector, lift, read_decimal
 from .contracts import OperandRef, SystemTrace
 from .hct3.dofs import Port
@@ -81,6 +82,7 @@ def _binary_quality(L, U, piv, B, plate):
 
 def binary_engine(store, expected_matrix, expected_rhs):
     """Call the same compiled gstrf primitive as splu, after the final index conversion."""
+    require_release_family(store.scope.selection, "engine")
     s = store
     B = s.unpack(expected_matrix)
     n = B.shape[0]
@@ -156,6 +158,7 @@ def _decimal_factors(store, upper, factors, pivots):
 
 def decimal_engine(store, expected_matrix, expected_rhs, front_ref):
     """Single upper-front LDLᵀ, indexed in the order already applied by reduction."""
+    require_release_family(store.scope.selection, "engine")
     with localcontext(P0_CONTEXT):
         work = read_decimal(store, expected_matrix)
         b = list(read_decimal(store, expected_rhs))
@@ -232,6 +235,7 @@ def _links(r, t, yp, y):
 def solve_reduced(r: Reduction) -> Solution:
     r.verify()
     a = r.assembly
+    require_release_family(a.model.request.selection, "solver")
     s = a.store
     if r.decimal:
         capture = decimal_engine(s, r.B, r.b, r.fronts)

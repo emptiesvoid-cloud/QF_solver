@@ -63,6 +63,16 @@ class Selection:
         return 27 if self.plate else 24
 
 
+def require_release_family(selection: Selection, stage: str) -> None:
+    """0.3.0 has no campaign override for either reserved MITC4D identity."""
+    if selection.resolved_id is not ShellIdentity.HCT3:
+        raise ExperimentalShellError(
+            "MITC4D_PUBLIC_EXCLUDED", "$.formulation",
+            "QF-MITC4D N/D are inspection-only in 0.3.0, including previously attested inputs.",
+            stage=stage,
+        )
+
+
 def resolve_selection(document: dict) -> Selection:
     family = document.get("formulation")
     if type(family) is str and family == "QF-HCT3":

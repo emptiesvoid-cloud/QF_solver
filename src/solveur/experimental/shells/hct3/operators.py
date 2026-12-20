@@ -27,11 +27,11 @@ def constants(t, p0):
     return ext, ext * t**2 / 12, (5 / 6) * (E / (2 * (1 + NU))) * t
 
 
-def samples(tri):
+def samples(tri, *, weights8=None):
     basis = jets(tri)
     for k in range(3):
         vertices = tri.vertices(k)[[2, 0, 1]]
-        L, Y, w = duffy(vertices, 8)
+        L, Y, w = duffy(vertices, 8, weights8=weights8)
         # Bank visits (O, Xi, Xj). Jet polynomials use (Xi, Xj, O).
         local = L[:, [1, 2, 0]]
         yield Y, w, local, basis.sample(k, local)
@@ -173,14 +173,14 @@ def _comparisons(tri, mm, blocks):
 
 
 @lru_cache(maxsize=64)
-def construct(tri: Triangle, t: float, p0: bool):
+def construct(tri: Triangle, t: float, p0: bool, *, weights8=None):
     if (p0 and t != 0.02) or t not in (0.002, 0.02, 0.2):
         raise ValueError("Unattested section")
     _, D, S = constants(t, p0)
     plane, meta = planar(tri, t, D)
     bending, shear, total = np.zeros((3, 18, 18))
     record = {key: [] for key in ("points", "weights", "L", "H", "G", "bending", "shear")}
-    for y, w, L, (_, _, B) in samples(tri):
+    for y, w, L, (_, _, B) in samples(tri, weights8=weights8):
         H = np.ascontiguousarray(B[:, :3, 9:])
         G = np.ascontiguousarray(B[:, 3:5, 9:])
         kb = D * np.einsum("qij,qik,q->jk", H, ELASTIC @ H, w)

@@ -22,6 +22,7 @@ class Availability(str, Enum):
     HCT_DOMAIN_NOT_ADMITTED = "HCT_DOMAIN_NOT_ADMITTED"
     Q12_UNAVAILABLE = "Q12_UNAVAILABLE"
     INDEPENDENT_ATTESTATION_REQUIRED = "INDEPENDENT_ATTESTATION_REQUIRED"
+    MITC4D_PUBLIC_EXCLUDED = "MITC4D_PUBLIC_EXCLUDED"
     THIN_ROUTE_NOT_ADMITTED = "THIN_ROUTE_NOT_ADMITTED"
 
 
@@ -141,36 +142,22 @@ def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection
     elif _outside_planar_coverage(model.request):
         status = Availability.THIN_ROUTE_NOT_ADMITTED
         fields = ("$.nodes", "$.materials", "$.geometry", "$.loads", "$.distributed_loads")
-        message = "Planar transverse loading exceeds the documented ordinary span/thickness domain."
+        message = "Planar transverse loading exceeds the documented ordinary span/thickness domain. MITC4D execution is also excluded in 0.3.0."
     else:
-        status = Availability.INDEPENDENT_ATTESTATION_REQUIRED
+        status = Availability.MITC4D_PUBLIC_EXCLUDED
         fields = ("$.formulation", "$.stabilization", "$.geometry")
-        message = "Native kernel exists; an independently trusted, request-bound source authority is required."
+        message = "Inspection only in 0.3.0. No registry or attestation enables public MITC4D execution."
     return ShellInspection(choice, status, message, fields, checks, model.semantic_sha256, model.source_sha256,
                            available=status is Availability.HCT_NATIVE_CANDIDATE)
 
 
 def solve_experimental_model(model: ExperimentalShellModel, *, allow_experimental: bool, campaign_registry=None, attestation_id=None):
-    """Execute a bounded native transaction with the required independent authority."""
+    """Execute the admitted HCT3 route. Registries do not enable MITC4D."""
     if allow_experimental is not True:
         raise ExperimentalShellError(
             "CONSENT_REQUIRED", "allow_experimental", "Explicit True is required.", stage="consent"
         )
     inspection = inspect_experimental_model(model)
-    if inspection.status is Availability.INDEPENDENT_ATTESTATION_REQUIRED and campaign_registry is not None:
-        from .campaign_authority import load_campaign_authority
-        from .results import NativeRun, execute_native
-
-        authority = load_campaign_authority(model, campaign_registry, attestation_id)
-        run = execute_native(model, allow_experimental=True, authority=authority, original=model.source_bytes)
-        if type(run) is not NativeRun:
-            raise ExperimentalShellError("NATIVE_RESULT_TYPE", "$.result", "Unexpected native result.", stage="guard")
-        run.verify()
-        if run.decision != "PASS":
-            failure = ExperimentalShellError("NUMERICAL_GUARD_REFUSED", "$.result", f"Native guards returned {run.decision}.", stage="guard")
-            failure.native_run = run
-            raise failure
-        return run
     if inspection.status is Availability.HCT_NATIVE_CANDIDATE:
         if campaign_registry is not None or attestation_id is not None:
             raise ExperimentalShellError("AUTHORITY_NOT_APPLICABLE", "$.authority", "Campaign authority is MITC4D only.", stage="preflight")

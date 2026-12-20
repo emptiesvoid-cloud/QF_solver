@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from .catalog import ExperimentalShellError
+from .catalog import ExperimentalShellError, require_release_family
 from .model_io import experimental_model_from_dict, verified_document
 
 
@@ -22,6 +22,7 @@ def _accepted_run(run, *, campaign_registry=None, attestation_id=None):
         raise ExperimentalShellError("NUMERICAL_GUARD_REFUSED", "$.result", "The native decision is adverse.", stage="recovery")
     assembly = run.solution.reduction.assembly
     verified_document(assembly.model)
+    require_release_family(assembly.model.request.selection, "recovery")
     if not assembly.model.request.selection.plate:
         if campaign_registry is None:
             raise ExperimentalShellError("INDEPENDENT_ATTESTATION_REQUIRED", "$.result", "An approved campaign registry is required.", stage="recovery")

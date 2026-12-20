@@ -10,6 +10,7 @@ import math
 import numpy as np
 
 from .assembly import EvidenceStore, reference
+from .catalog import require_release_family
 from .contracts import DirectorBinding, NativeField, Scope, ShellResult, Site
 from .hct3 import dofs, geometry, traces
 from .mitc4d import MITC4DKernel
@@ -64,22 +65,30 @@ def element_energies(run, *, campaign_registry=None, attestation_id=None):
     a = _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
     a.store.inventory()
     u = a.store.values(run.result.system.lifted_solution)
-    rows = []
-    for cell in a.plan.cells:
-        mechanisms = []
-        for block in (x for x in a.blocks if x.parent == cell.parent):
-            sl = (slice(0, 9) if block.mechanism == "plane_drill" else slice(9, 27)) if a.plate else slice(None)
-            local = u[np.asarray(cell.indices[sl])] * np.asarray(cell.signs[sl])
-            matrix = a.store.values(block.stiffness)
-            value = 0.5 * math.fsum(float(local[i]) * float(matrix[i, j]) * float(local[j])
-                                     for i in range(len(local)) for j in range(len(local)))
-            if not math.isfinite(value):
-                raise ArithmeticError("Nonfinite element work")
-            mechanisms.append((block.mechanism, value))
-        if not mechanisms:
-            raise ValueError("Missing element blocks")
-        rows.append((cell.parent, tuple(mechanisms), math.fsum(x[1] for x in mechanisms)))
-    return tuple(rows)
+    # Read each verified contribution once, in the same order as the
+    # producer. Cross-check the signed work against the canonical block
+    # that supplied the triplets. CSR rounding is checked separately.
+    rows = [[] for _ in a.plan.cells]
+    for block in a.blocks:
+        cell = a.plan.cells[block.parent]
+        sl = slice(0, 9) if block.mechanism == "plane_drill" else slice(9, 27)
+        state = u[np.asarray(cell.indices[sl])]
+        local = state * np.asarray(cell.signs[sl])
+        matrix = a.store.values(block.stiffness)
+        canonical = a.store.values(reference(a.store.json(block.operator)["raw"]))
+        value = _block_work(local, matrix)
+        if value != _block_work(state, canonical):
+            raise ValueError("HCT3 energy disagrees with assembled block")
+        rows[cell.parent].append((block.mechanism, value))
+    return tuple((i, tuple(items), math.fsum(value for _, value in items)) for i, items in enumerate(rows))
+
+
+def _block_work(state, matrix):
+    total = 0.5 * math.fsum(float(state[i]) * float(matrix[i, j]) * float(state[j])
+                            for i in range(len(state)) for j in range(len(state)))
+    if not math.isfinite(total):
+        raise ArithmeticError("Nonfinite element work")
+    return total
 
 
 def _recovery_digest(source, fields):
@@ -128,6 +137,7 @@ class RecoveredNativeRun:
         if self.digest != _recovery_digest(self.source, self.result.fields):
             raise ValueError("Changed recovery evidence")
         a = self.source.solution.reduction.assembly
+        require_release_family(a.model.request.selection, "recovery")
         lifted = original.system.lifted_solution
         args = (a.model, a.plan.scope, asdict(a.plan), lifted, a.store.bytes(lifted), self.requested)
         if a.plate is None:
@@ -544,6 +554,7 @@ def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=
     if not isinstance(state, ArchivedState) or model.request.selection.plate:
         raise ValueError("An MITC4D archived state and model are required")
     _verify_archive_chain(state, result_sha256=result_sha256)
+    require_release_family(model.request.selection, "archive")
     _verified_archive_run(state, model, result_sha256, existing=_verified_run)
     s = state.scope
     if model.semantic_sha256 != s["semantic_sha256"]:

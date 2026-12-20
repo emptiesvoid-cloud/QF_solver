@@ -221,11 +221,15 @@ def gauss(n):
     return a, weight
 
 
-def duffy(vertices, n):
+def duffy(vertices, n, *, weights8=None):
     """Primary order only. Q12 has its own sealed rule and mapping."""
     if n not in (3, 8):
         raise ValueError("Invalid primary order")
     a, w = gauss(n)
+    if weights8 is not None:
+        if n != 8 or len(weights8) != n:
+            raise ValueError("Invalid archived Q8 line rule")
+        w = np.asarray(weights8, dtype=float)
     r = np.repeat(a, n)
     s = np.tile(a, n) * (1 - r)
     L = np.column_stack([1 - r - s, r, s])

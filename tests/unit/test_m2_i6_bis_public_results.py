@@ -47,7 +47,7 @@ def test_recovery_refuses_adverse_and_unadmitted_runs(monkeypatch):
         qf.recover_experimental_shell(failed, mode="ELEMENT_CENTER")
     model, _ = shell("N")
     unadmitted = fake_run(monkeypatch, model)
-    with pytest.raises(qf.ExperimentalShellError, match="INDEPENDENT_ATTESTATION_REQUIRED"):
+    with pytest.raises(qf.ExperimentalShellError, match="MITC4D_PUBLIC_EXCLUDED"):
         qf.recover_experimental_shell(unadmitted, mode="ELEMENT_CENTER")
 
 

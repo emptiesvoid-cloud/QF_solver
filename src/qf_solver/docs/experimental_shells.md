@@ -9,10 +9,11 @@ separate `qf.experimental.shell/1` envelope. A narrow HCT3 public route is
 wired to the native transaction, its independent Q12 resource and its existing
 numerical guards. Inspection checks the recorded plate geometry, material,
 analytic load and support, but does not execute or qualify the calculation.
-The exact wheel has not passed M2-J. MITC4D requires a separately supplied,
-Owner-approved registry entry bound to the exact request and variant. The
-controlled M2-J registry pins cover only 26 reviewed inputs, not arbitrary
-meshes. N03-N and N03-D remain excluded. `qualification` remains `NONE`.
+The exact wheel has not passed M2-J. In 0.3.0 both MITC4D variants are
+inspection-only. Public execution stops before assembly with
+`MITC4D_PUBLIC_EXCLUDED` even for all 26 previously reviewed registry entries.
+N03-N and N03-D retain `THIN_ROUTE_NOT_ADMITTED`. No implicit substitution
+to MITC4 is available. The qualification field remains `NONE`.
 
 | Input `formulation` | `stabilization` | Resolved identity |
 | --- | --- | --- |
@@ -84,9 +85,8 @@ to a new path; loading that file creates a new raw SHA, while the semantic SHA
 remains the same. Original bytes are never reconstructed from a digest. Holding
 them costs memory proportional to the input size.
 
-The legacy CLI and API do not accept this envelope. Do not construct an
-internal authority from the request or bypass the public preflight: MITC4D
-needs independent source and local-coordinate attestations. N03 is rejected
+The legacy CLI and API do not accept this envelope. The archived director
+attestations do not enable execution. N03 is rejected
 before assembly for both variants. An installed wheel can expose this guide via
 `importlib.resources.files("qf_solver").joinpath("docs").joinpath("experimental_shells.md")`.
 
@@ -98,7 +98,18 @@ REC-T and QUATER limits apply. MITC4D Scordelis–Lo 20×20 remains a failure,
 inconclusive, and B2a recovery masks and provenance remain required. These
 statements do not qualify any new formulation or wheel.
 
-## Controlled MITC4D campaign registry
+## HCT3 operator and energy checks
+
+The numerical decision requires the original guards and a replay of both
+physical blocks for each parent. The replay compares signed stiffness,
+canonical coefficients, scatter, raw sums and the symmetric matrix. The
+reported element energy uses those verified blocks and the lifted displacement.
+Summation and storage rounding can separate the sum from a single global
+matrix product. Failure to reproduce an operator prevents validated recovery.
+Archive compatibility covers the current line rule and the recorded pairs
+of historical quadrature weights. A missing or unrecognized rule is refused.
+
+## Historical MITC4D campaign registry
 
 The Owner named independent reviewer D for the prospective M2-J campaign.
 Two exact registry byte sequences are pinned in `campaign_authority.APPROVED_REGISTRIES`:
@@ -127,16 +138,14 @@ existing I4 canonical chart contract. `authority_sha256` pins the native
 canonical object containing `scope`, `binding`, `local` and `origin`; a hash
 computed solely from an unreviewed submitted request is not a visa.
 
-Once an approved registry has been installed in a new identified release and
-all M2-J authorizations are separately in place, the API accepts its path and
-an explicit entry id on `solve_experimental_model`, `recover_experimental_shell`
-and `save_experimental_result` using `campaign_registry=` and `attestation_id=`.
-The same registry and native revision checks are enforced at the native assembly and MITC4D producer boundaries. Native recovery also requires a PASS and the matching campaign registry. These operations do not waive N03, numerical guards or recovery restrictions.
-Export records the approved registry SHA, entry id and Owner approval. Calling
-solve performs a global mechanical calculation and is not authorized by this
-guide. An invalid or unrecognized registry is rejected before assembly.
+The arguments `campaign_registry` and `attestation_id` cannot open any
+mechanical route in this candidate. An old favorable result cannot authorize
+public recovery, averaging, element energies or linked exports. Archived
+adverse states can be examined diagnostically. The enriched balance remains
+diagnostic only. A new review and a separate Owner decision would be required
+for a future release.
 
-Direct fixed-state archive recovery requires the independently trusted result
+Direct HCT3 fixed-state archive recovery requires the independently trusted result
 SHA-256 as `result_sha256=`. The stored verdict and all required checks must
 pass; result, solution, reduction, assembly, lifted bytes and the sealed
 producer inventory are rechecked. For MITC4D, both the authority and director

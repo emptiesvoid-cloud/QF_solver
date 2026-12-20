@@ -35,6 +35,7 @@ def test_hct_public_route_reaches_engine_boundary_with_original_bytes(tmp_path, 
         store = Store()
 
     native_assembly = AssemblyDouble()
+    native_assembly.model = model
 
     class ReductionDouble:
         assembly = native_assembly
@@ -82,9 +83,9 @@ def test_unadmitted_shells_and_thin_n03_stop_before_assembly(monkeypatch):
     for variant in ("N", "D"):
         model, _ = shell(variant)
         info = qf.inspect_experimental_model(model)
-        assert info.status is qf.ShellAvailability.INDEPENDENT_ATTESTATION_REQUIRED
+        assert info.status is qf.ShellAvailability.MITC4D_PUBLIC_EXCLUDED
         assert not info.available and info.qualification == "NONE"
-        with pytest.raises(qf.ExperimentalShellError, match="INDEPENDENT_ATTESTATION_REQUIRED"):
+        with pytest.raises(qf.ExperimentalShellError, match="MITC4D_PUBLIC_EXCLUDED"):
             qf.solve_experimental_model(model, allow_experimental=True)
         with pytest.raises(qf.ExperimentalShellError, match="THIN_ROUTE_NOT_ADMITTED"):
             qf.solve_experimental_model(n03(variant), allow_experimental=True)

@@ -149,6 +149,10 @@ def verify_inputs(solution):
     expected = _plate_inputs(a, check) if a.plate is not None else _shell_inputs(a, check)
     require(expected == (a.load, a.f12), "Full load mismatch")
     require(solution.trace.load == a.load, "Detached consumed load")
+    if a.plate is not None:
+        from .hct3.attestation import verify_projection
+
+        verify_projection(a, check, names)
     # Reuse the recorded constrained and free maps, including the affine lift.
     aff, order = constraints._kinematics(replace(a, store=check))
     require((aff, order) == (r.affine, r.order), "Wrong physical reduction")

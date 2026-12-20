@@ -551,9 +551,9 @@ def _numeric_profile():
 
 
 def preflight_native(model):
-    """Reject uncovered thin requests before invoking any kernel or store."""
+    """Admit only the bounded HCT3 route before invoking a kernel or store."""
     inspection = inspect_experimental_model(model)
-    if inspection.status is Availability.THIN_ROUTE_NOT_ADMITTED:
+    if inspection.status is not Availability.HCT_NATIVE_CANDIDATE:
         raise ExperimentalShellError(
             inspection.status.value,
             ", ".join(inspection.affected_fields),
