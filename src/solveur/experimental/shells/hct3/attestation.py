@@ -99,6 +99,19 @@ def _check_rows(a, row, col, values, raw, stored):
     return unique, asymmetry
 
 
+def _rank_report(record, current, p0):
+    """Check the dimensionless diagnostic after the independent local rank test."""
+    checks = record.get("checks") if isinstance(record, dict) else None
+    reported = checks.get("ratio") if isinstance(checks, dict) else None
+    # Keep the P0 SVD rule. For eigvalsh allow one binary64 spacing at
+    # spectral scale (lambda_max / lambda_max), not at the small eigenvalue.
+    limit = 1e-11 if p0 else math.ulp(1.0)
+    require(type(reported) is float and 1e-11 < reported <= 1
+            and 1e-11 < current <= 1 and abs(reported - current) <= limit,
+            "HCT3 reported rank ratio")
+    return reported
+
+
 def verify_projection(a, check, inventory):
     """Compare every coefficient before a result can be sealed or restored."""
     def verify_member(ref, payload):
@@ -107,17 +120,12 @@ def verify_projection(a, check, inventory):
 
     class ProjectionPort(dofs.Port):
         def record(self, name, data, unit="SI", shape=()):
-            # The last retained singular value is a LAPACK diagnostic, not
-            # an operand. Recompute the rank and its cutoff unconditionally.
-            # Only its reported ratio may vary within the original rank
-            # resolution. No coefficient or work uses this substitution.
-            if a.plate.p0 and name.endswith("/operator"):
+            # Only the checked LAPACK diagnostic may use its archived spelling.
+            # Rebuild and bind the complete record, including every coefficient.
+            if name.endswith("/operator"):
                 ref = inventory.get(self.prefix + name)
                 require(ref is not None, "Missing HCT3 operator")
-                reported = check.json(ref).get("checks", {}).get("ratio")
-                current = data["checks"]["ratio"]
-                require(type(reported) is float and 1e-11 < reported <= 1
-                        and abs(reported - current) <= 1e-11, "HCT3 reported rank ratio")
+                reported = _rank_report(check.json(ref), data["checks"]["ratio"], a.plate.p0)
                 data = dict(data, checks=dict(data["checks"], ratio=reported))
             return super().record(name, data, unit, shape)
 
