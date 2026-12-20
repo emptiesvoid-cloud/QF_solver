@@ -27,7 +27,7 @@ QF-MITC4D with explicit N or D selection. A bounded HCT3 native path is wired
 for controlled validation, including verification of physical blocks, sparse
 coefficients, energies and the independent Q12 resource. MITC4D remains
 inspection-only in 0.3.0, including previously attested inputs. Historical
-MITC3 and MITC4 keep their separate routes. See the
+MITC3 and MITC4 keep their separate routes. Requests for MITC4D do not fall back to either historical formulation. See the
 [shell input guide](src/qf_solver/docs/experimental_shells.md) and the three
 `experimental_shell_*_inspect.json` examples. The guide is included in the
 wheel under `qf_solver/docs/`.

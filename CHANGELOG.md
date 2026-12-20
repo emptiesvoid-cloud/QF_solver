@@ -7,7 +7,7 @@
   path rechecks both signed blocks against physical operators and the
   actual assembly before accepting results or exporting element energies.
   MITC4D N/D public execution and validated recovery remain closed in
-  0.3.0 even for reviewed registries. Wheel validation remains outstanding.
+  0.3.0 even for reviewed registries. Final mechanical validation of the HCT3 route remains pending.
 - Distribute the bounded, offline J10 geometry, F36 prefix and J34C archive
   readers with explicit input paths; their historical failure and incomplete
   statuses remain unchanged, and the original archives are not bundled.

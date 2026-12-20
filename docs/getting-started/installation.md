@@ -85,7 +85,7 @@ python -m pip install "qf-solver[docs]"
 result dependency. `large` adds HDF5 and MPI/PETSc support used by the
 large-model route. `hpc` adds the optional SLEPc integration. `docs` adds the
 MkDocs/MkDocs Material site builder and the controlled Markdown/PDF tooling.
-These extras describe optional workflows. They are not required for core
+The 0.3.0 candidate also declares the optional eas-diagnostic extra (psutil) for the EAS diagnostic workflow. These extras describe optional workflows. They are not required for core
 import or small standard examples.
 Calling an HDF5 API without `h5py` raises a typed `InfrastructureError`;
 importing `qf_solver` does not require `h5py`.
@@ -126,7 +126,8 @@ HEX8-SRI, mixed-dynamics, mixed-MPC, mixed-multimaterial, `.inp`, mixed-HDF5
 and contact owner/delivery records. Historical 0.2.7 capability metadata is
 retained separately.
 
-Raw NPZ/HDF5 arrays, full campaign output, caches, debug artifacts and
+The candidate includes the sealed HCT3 Q12 NPZ resource used at runtime.
+Raw campaign arrays, full campaign output, caches, debug artifacts and
 temporary files are intentionally excluded from package data. They remain
 repository evidence and are not required for importing or using the base
 package. Exact source selection, contents and artifact hashes are controlled
