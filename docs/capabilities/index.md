@@ -9,15 +9,33 @@ approver: ""
 
 # QF Solver capability index
 
-**This source:** `0.3.0` unpublished technical candidate; current public release:
-`0.2.12`.<br>
+**Candidate documentation:** `0.3.0` (unpublished)<br>
+**Current published release:** `0.2.12` (2026-11-08)<br>
 **Rotating modal and Campbell:** `EXPERIMENTAL`, within their declared scope.
 
-QF-HCT3 and QF-MITC4D (explicit N or D) have a separate experimental interface.
-The bounded HCT3 path is wired for controlled wheel validation; MITC4D
-execution remains closed pending independently trusted authority. Historical
-MITC3 and MITC4 remain separate. See the
-[experimental shell guide](../../src/qf_solver/docs/experimental_shells.md).
+## Experimental shells in the candidate
+
+| Explicit identity | Scope of the candidate |
+| --- | --- |
+| QF-HCT3 | Controlled validation of the bounded plate route. A successful preflight leaves qualification at `NONE`. |
+| QF-MITC4D-N and QF-MITC4D-D | Inspection only. Both variants refuse execution before assembly, including for previously attested inputs. Validated recovery and exports are closed. |
+| Historical MITC3 and MITC4 | Existing inputs, defaults and evidence limits. No automatic substitution. |
+
+The installed guide `qf_solver/docs/experimental_shells.md`
+documents the separate input format, the N03 thin-plate refusal and the
+restrictions on the HCT3 examples. The tools described in `qf_solver/docs/candidate_examples.md`
+read saved J10, F36 and J34C data and preserve their original status.
+
+### Reading saved HCT3 results
+
+Keep the original Python, NumPy and BLAS/LAPACK environment with saved results.
+An otherwise intact archive may fail an exact operator check on another
+platform. The same B1 record was accepted on Windows and refused on Linux
+during candidate testing.
+Treat a refusal as final for that environment. Keep the original digests
+and use the producing environment to investigate.
+
+## Published evidence
 
 **0.2.12:** B* small-rotation
 frictional contact is recorded as `EXPERIMENTAL_BOUNDED` in a dedicated C01
@@ -52,7 +70,7 @@ scope and counts; this current index does not rewrite it.
 | Linear | MITC4 static sinusoidal plate, 2 mm, lot 07 R2 | `QUALIFIED_BOUNDED` — [public register and R2 evidence identities](https://github.com/emptiesvoid-cloud/QF_solver/blob/0.3.0/src/solveur/compatibility/mitc4_static_lot07_t2_030_owner_promotion.json) | Only the frozen 40×32 planar isotropic JSON with prescribed supports and coherent sinusoidal load, `linear_static/direct` with SciPy. R2 passed the free residual limit of 1e−8 and the five accuracy criteria after one bounded correction. The Owner accepted the native `WARNING` for this model. The original residual `FAIL` and the R1 archive-limit `TECHNICAL_STOP` remain part of the evidence history. |
 | Linear | MITC4 Scordelis–Lo soft 40×40 | `QUALIFIED_BOUNDED` for two observations — [public register](https://github.com/emptiesvoid-cloud/QF_solver/blob/0.3.0/src/solveur/compatibility/mitc4_static_scordelis_lo_030_owner_promotion.json), [point contract and evidence](https://github.com/emptiesvoid-cloud/QF_solver/tree/0.3.0/qualification/studies/mitc4_static_030_scordelis_lo_40x40) | Only the two signed global UZ values at A− and A+ of the exact JSON, tested separately in `linear_static/direct` with SciPy. CLI and API list them in `observable_qualification`. The roof route remains `EXPERIMENTAL_ROUTE`. The Owner accepted the native `WARNING` for these observations. The 40→60 convergence check remains `FAIL` and N/M/Q remain diagnostic. C80 corrects an archived state and X6040 measures one refinement path. |
 | Linear | J7 distorted HEX8-L1 16×2×2 | `QUALIFIED_BOUNDED` for one observation — [public register](https://github.com/emptiesvoid-cloud/QF_solver/blob/0.3.0/src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json), [archived native observation](https://github.com/emptiesvoid-cloud/QF_solver/tree/0.3.0/qualification/studies/j7_distorted_hex8_l1_16_native_030) | Signed weighted tip UZ only, on the frozen JSON under the specified distributed traction. The native `linear_static/direct` SciPy result is −493.336395462386 m with at most 0.897870% relative error. The route stays experimental, and both engineering warnings remain. Other outputs and new solves are outside scope. The historical HEX8-SRI case remains excluded at 2%. |
-| Linear | Frozen single-element HEX20 R4 | `QUALIFIED_BOUNDED` for the archived two-word observations | Exact JSON and wheel-generated rigidity with two-word equilibrium at the origin. The moment ratio is 9.38628e-24 at a 1e-12 limit. The single-word displacement check fails at 4.26364e-10. The ordinary solve route and HEX20 regular-L2 retain their existing scope. [Evidence and replay](../../qualification/studies/hex20_r4_frozen_native_030/README.md) |
+| Linear | Frozen single-element HEX20 R4 | `QUALIFIED_BOUNDED` for the archived two-word observations | Exact JSON and wheel-generated rigidity with two-word equilibrium at the origin. The moment ratio is 9.38628e-24 at a 1e-12 limit. The single-word displacement check fails at 4.26364e-10. The ordinary solve route and HEX20 regular-L2 retain their existing scope. See `qualification/studies/hex20_r4_frozen_native_030/README.md` in the source tree |
 | Dynamics | Modal | Route-dependent — [registry](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/consolidated_registry.json) | Controlled linear eigenvalue cases; mass formulation and family coverage vary by route. |
 | Dynamics | MITC4 modal 16×4 witness | `QUALIFIED_BOUNDED` | Frozen planar isotropic cantilever, four `eigh` modes, one refinement iteration, and `experimental_exact_mitc4_modal_guard=true` at `1e-8`. The general MITC4 modal route remains experimental. |
 | Dynamics | MITC4 modal Navier 16×16 witness | `QUALIFIED_BOUNDED` | Frozen isotropic simply supported square plate, six SciPy `eigh` modes, zero refinement and `experimental_exact_navier_modal_guard=true` at `1e-7`. Navier comparison covers four frequencies and the UZ subspaces for mode 1, the 2–3 doublet and mode 4. The sealed execution retains the Owner-accepted generic traceability warning. |
@@ -66,7 +84,7 @@ scope and counts; this current index does not rewrite it.
 | Rotating dynamics | Campbell / modal tracking | `EXPERIMENTAL` — [WP06 contract](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/qualification/0_2_11/wp06_campbell_contract.json) | Explicit speed sweep over the WP05 model; complex MAC and ambiguity-preserving tracks. High-frequency pair ambiguous at 100 rad/s; no forced response or validated critical-speed prediction. |
 | Material NL | Small-strain J2 | `QUALIFIED_BOUNDED` — [registry](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/consolidated_registry.json) | Recorded homogeneous constitutive cases and element combinations only. |
 | Geometric NL | Total-Lagrangian StVK | Audited `GO_WITH_LIMITATIONS`; maturity not promoted — [audit](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/qualification/0_2_9/wp04f/wp04_final_closure_audit.json) | Selected static serial TET4/HEX8 cases within explicit deformation/formulation bounds; excludes contact, dynamics, MPI/PETSc and high-order routes. |
-| Geometric NL | Frozen C48×4×4 global response | Proposed `QUALIFIED_BOUNDED` pending Owner decision | [Archived pair and registry](../../qualification/studies/c48_frozen_global_030/README.md). Only the 91 global checks at steps 0, 12, 437, 453, 463 and 471 of the pinned QF wheel and Code_Aster trajectory. Cross-trajectory Cauchy remains `FAIL`. The public CLI and API retain their existing verdicts. |
+| Geometric NL | Frozen C48×4×4 global response | Proposed `QUALIFIED_BOUNDED` pending Owner decision | See the archived pair and registry in `qualification/studies/c48_frozen_global_030/README.md` in the source tree. Only the 91 global checks at steps 0, 12, 437, 453, 463 and 471 of the pinned QF wheel and Code_Aster trajectory. Cross-trajectory Cauchy remains `FAIL`. The public CLI and API retain their existing verdicts. |
 | Coupled NL | Material + geometry | Owner-accepted bounded evidence — [WP10 decision](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/qualification/0_2_9/wp10_owner_acceptance.json) | Selected static cases across recorded families; not frictional contact, dynamics, Code_Aster correlation or MPI. |
 | J2 rotations | Corotational J2 | `QUALIFIED_BOUNDED` within accepted scope — [Owner decision](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/qualification/0_2_9/owner_decisions.json) | HEX8 route; large rotations with small local strains. Not general multiplicative finite-strain plasticity. |
 | Contact | Frictionless penalty | `EXPERIMENTAL_BOUNDED` — [capability record](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/wp13_07d_contact_capability_record.json) | Node-to-triangle, penalty, bounded small-sliding cases; not self-contact or impact dynamics. |

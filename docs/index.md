@@ -2,14 +2,15 @@
 doc_id: DOC-STATE-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.2.12
+applicable_version: 0.3.0-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver
 
-**Current release documentation:** `0.2.12` (2026-11-08)<br>
+**Candidate documentation:** `0.3.0` (unpublished)<br>
+**Current published release:** `0.2.12` (2026-11-08)<br>
 **Published 0.2.11 DOI:** [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487)<br>
 **Project concept DOI:** [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897)
 
@@ -18,6 +19,11 @@ The maintained project overview and release archive are available at
 [published versions](https://qfsolver.org/versions). This source branch
 contains the 0.3.0 development candidate. Check each technical page's
 version and scope when using historical evidence.
+
+For the 0.3.0 candidate, see [installation](getting-started/installation.md)
+and [capabilities](capabilities/index.md). The QF-HCT3 plate route is under
+controlled validation. Both QF-MITC4D variants are available for inspection
+only. Historical MITC3 and MITC4 models keep their existing routes.
 
 QF Solver is an inspectable Python finite-element solver for structural
 mechanics and dynamics, intended for engineering-method development,

@@ -99,7 +99,9 @@ def test_public_release_status_copy_distinguishes_release_and_tagged_source() ->
     assert "10.5281/zenodo.23214487" in index
     assert "2026-11-08" in index
     assert "10.5281/zenodo.24053923" in readme
-    assert "Current release" in normalized_index
+    assert "**Current published release:** `0.2.12`" in normalized_index
+    assert "**Candidate documentation:** `0.3.0` (unpublished)" in normalized_index
+    assert "QF Solver 0.3.0 is the current documentation baseline for this candidate" in normalized_roadmap
     assert "comparison overview is based on 0.2.11" in normalized_comparisons
     assert (
         "not been refreshed against the 0.2.10 release"
@@ -152,6 +154,9 @@ def test_current_public_surfaces_use_consistent_version_without_promotion(relati
     version = "0.2.12" if relative in main_pages else "0.2.11"
     if relative == "architecture.md":
         version = "0.3.0"
+    if relative in {"index.md", "capabilities/index.md", "getting-started/installation.md"}:
+        version = "0.3.0-candidate"
+        assert "0.2.12" in content and "unpublished" in content
     assert f"applicable_version: {version}" in content
     normalized = " ".join(content.split()).lower()
     for stale in (
@@ -168,7 +173,10 @@ def test_current_public_surfaces_use_consistent_version_without_promotion(relati
         assert "general qualification" in normalized
     elif relative == "capabilities/index.md":
         assert "status: controlled_candidate" in normalized
-        assert "**current release documentation:** `0.2.12`" in normalized
+        assert "**current published release:** `0.2.12`" in normalized
+        assert "**candidate documentation:** `0.3.0` (unpublished)" in normalized
+        assert "qf-mitc4d-n and qf-mitc4d-d | inspection only" in normalized
+        assert "qf-hct3 | controlled validation" in normalized
         assert "**0.2.12:**" in normalized
         release = (DOCS / "whats-new" / "0.2.12.md").read_text(encoding="utf-8").lower()
         assert "published on **2026-11-08**" in release

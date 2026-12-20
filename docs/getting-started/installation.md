@@ -2,20 +2,37 @@
 doc_id: DOC-START-PUB-001
 revision: 1.0
 status: controlled_candidate
-applicable_version: 0.2.12
+applicable_version: 0.3.0-candidate
 reviewer: ""
 approver: ""
 ---
 
 # Installation
 
-This guide applies to QF Solver `0.2.12`, published on PyPI. The selected
-release contract and checksum manifest record its wheel and sdist hashes.
+This guide applies to QF Solver `0.3.0` as an unpublished candidate.
+The current published release is `0.2.12`. Its release contract and
+checksum manifest identify the published wheel and sdist.
 GitHub's automatically generated source archives are outside that audit. See
 [What's New in 0.2.12](../whats-new/0.2.12.md) and
 [the capability index](../capabilities/index.md) for maturity boundaries.
 
-## User installation
+## Local 0.3.0 candidate
+
+Use a fresh virtual environment outside the source checkout. Verify the
+supplied wheel against its SHA-256 manifest and record the source commit.
+Replace the path below with the path to that exact wheel.
+
+```bash
+python -m pip install /path/to/qf_solver-0.3.0-py3-none-any.whl
+qf-solver --version
+```
+
+The version string alone cannot distinguish builds. Installation does
+not establish scientific qualification. See the
+installed guide `qf_solver/docs/candidate_examples.md` for
+inspection commands and archive restrictions.
+
+## Published 0.2.12 release
 
 Install the published 0.2.12 source from its fixed tag (requires Git):
 
@@ -23,11 +40,6 @@ Install the published 0.2.12 source from its fixed tag (requires Git):
 python -m pip install "git+https://github.com/emptiesvoid-cloud/QF_solver.git@v0.2.12"
 qf-solver --version
 ```
-
-For an unpublished 0.3.0 candidate, install the locally supplied wheel in an
-isolated environment from outside its source checkout. The wheel's filename
-alone does not identify a candidate: retain its SHA-256 and source commit.
-Candidate installation does not imply publication or scientific qualification.
 
 For the published 0.2.12 version, install from PyPI:
 
