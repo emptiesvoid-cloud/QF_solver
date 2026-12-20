@@ -80,7 +80,7 @@ Depuis la racine d'un checkout neuf, dans PowerShell, exécuter le bloc
 des NPZ J13 dont les SHA sont contrôlés, à retrouver dans l'archive historique
 ou dans l'objet Git `c4ce0c8d`. Le bloc suivant reconstruit ensuite les deux
 CSV de grille et prépare tous les fichiers à vérifier. Il s'appuie uniquement
-sur ces exports régénérés. [Préflight de la fiche de couverture](j23-c3d10-couverture-temporelle.md#préflight-local-et-tests)
+sur ces exports régénérés. [Préflight de la fiche de couverture](j23-c3d10-couverture-temporelle.md#preflight-local-et-tests)
 
 ~~~powershell
 $root = (Get-Location).Path
