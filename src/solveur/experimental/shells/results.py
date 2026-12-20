@@ -9,6 +9,7 @@ from . import assembly, constraints, guards, solver
 from .assembly import require
 from .catalog import ExperimentalShellError
 from .contracts import CheckEvidence, Decision, OperandRef, Reaction, ShellResult
+from .factor_attestation import measured_quality
 from .model_io import _canonical
 
 
@@ -34,6 +35,11 @@ def _factor_check(solution):
     require(Fraction(quality["pivot_min"]) > 0, "Invalid minimum pivot")
     peak = max(Fraction(quality[k]) for k in ("factor_defect", "structure_defect"))
     limit = Fraction(1, 10**10)
+    measured = measured_quality(solution)
+    # A recorded adverse result must stay adverse. No favorable summary
+    # can attest its own factors, even with freshly recomputed links.
+    if peak <= limit:
+        require(_canonical(quality) == _canonical(measured), "Factor summary mismatch")
     return CheckEvidence(
         s.scope, "factorization", operands, "PASS" if peak <= limit else "FAIL", peak, peak, limit, None, ()
     )
@@ -79,6 +85,15 @@ class NativeRun:
         self.solution.verify()
         a = self.solution.reduction.assembly
         require(self.result.system == self.solution.trace and not self.result.fields, "Different result system")
+        factors = [item for item in self.result.checks if item.check == "factorization"]
+        require(factors == [_factor_check(self.solution)], "Unverified factor decision")
+        require(self.decision == guards.aggregate(self.result.checks, _required(a)), "Inconsistent guard decision")
+        if a.plate is None:
+            from .mitc4d.balance import verify_record
+            from .mitc4d.projection import verify_system
+
+            verify_system(self.solution)
+            verify_record(a, self.result)
         for item in self.result.checks:
             for ref in item.operands:
                 a.store.bytes(ref)
@@ -113,25 +128,29 @@ class NativeRun:
         return hct3_integration_sites(self, parent)
 
 
+def _required(a):
+    names = ["factorization", "engine", "permuted", "reduced", "assembled", "balance"]
+    if a.plate:
+        names.extend(["independent_Q12", "closed_f8"])
+        if a.plate.nx == 80:
+            names.append("local192")
+    else:
+        names.append("strain")
+    return names
+
+
 def _finish(solution):
     r = solution.reduction
     a = r.assembly
     s = a.store
     t = solution.trace
     solution.verify()
-    checks = [_factor_check(solution), *guards.algebraic(solution)]
+    algebraic = guards.algebraic(solution)
+    checks = [_factor_check(solution), *algebraic]
     physical = guards.physical(r, t.lifted_solution)
     checks.extend(physical.checks)
-    required = ["factorization", "engine", "permuted", "reduced", "assembled", "balance"]
-    if a.plate:
-        required.extend(["independent_Q12", "closed_f8"])
-        if a.plate.nx == 80:
-            required.append("local192")
-        history = guards.HISTORY
-    else:
-        required.append("strain")
-        history = guards.SHELL_HISTORY
-    decision = guards.aggregate(checks, required)
+    history = guards.HISTORY if a.plate else guards.SHELL_HISTORY
+    decision = guards.aggregate(checks, _required(a))
     warnings = history + tuple(x for c in checks for x in c.warnings)
     reactions = tuple(_reactions(r, s.values(physical.reactions)))
     result = ShellResult(t, tuple(checks), reactions, (), warnings)

@@ -46,7 +46,7 @@ def low_coefficients(rows, law, weights, high):
 def _check_rounding(remainder, scale, low):
     """Check the rounding cell independently by integer midpoint comparisons."""
     # The exact difference must lie within half the spacing towards it.
-    # exp = -1074 also covers signed zero, subnormals and the first normal bin.
+    # frexp(0) reports exponent 0. Its rounding cell instead ends at half a subnormal.
     for r, value in zip(remainder.flat, low.flat, strict=True):
         if not r:
             require(value != 0 or not np.signbit(value), "WORK_ZERO_SIGN")
@@ -54,6 +54,9 @@ def _check_rounding(remainder, scale, low):
         x = float(value)
         if not x:
             require(bool(np.signbit(value)) == (r < 0), "WORK_ZERO_SIGN")
+            # At the midpoint the even significand is zero. Keep the sign of G-H.
+            require((abs(r) << 1075) <= scale, "WORK_LOW_ROUNDING")
+            continue
         m, e = math.frexp(abs(x))
         step = max(-1074, e - 53 - int(m == 0.5 and (r < 0) == (x > 0)))
         delta = 2 * abs(r)

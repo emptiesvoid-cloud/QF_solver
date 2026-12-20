@@ -146,7 +146,8 @@ def _kinematics(a):
     return aff, tuple(order)
 
 
-def _decimal_reduction(a, aff, order):
+def _decimal_projection(a, aff, order):
+    """Pure restriction, congruence and front order, also used to verify a sealed trace."""
     store = a.store
     h = store.unpack(a.stored).tocoo()
     coefficients = {(int(i), int(j)): v for i, j, v in zip(h.row, h.col, h.data)}
@@ -190,6 +191,13 @@ def _decimal_reduction(a, aff, order):
         for j in g:
             graph[j].update(k for k in g if k > j)
     rhs = [v * x for v, x in zip(d, fp)]
+    return kr, fr, kp, fp, d, upper, rhs, fronts
+
+
+def _decimal_reduction(a, aff, order):
+    store = a.store
+    n = len(order)
+    kr, fr, kp, fp, d, upper, rhs, fronts = _decimal_projection(a, aff, order)
     return (
         decimal_matrix(store, "Kr", kr, n, "SI"),
         decimal_vector(store, "fr", fr, "N,Nm"),

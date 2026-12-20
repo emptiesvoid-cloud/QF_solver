@@ -39,13 +39,26 @@ def _binary_factors(s, lu, B):
     identity = np.arange(B.shape[0])
     require(np.array_equal(lu.perm_r, identity) and np.array_equal(lu.perm_c, identity), "Hidden permutation")
     require(np.isfinite(piv).all() and np.all(piv > 0), "Nonpositive SuperLU pivot")
+    quality = _binary_quality(L, U, piv, B, s.scope.selection.plate)
+    return (
+        s.record("engine/quality", quality),
+        s.matrix("engine/L", L, "1"),
+        s.matrix("engine/U", U, "1"),
+        s.array("engine/perm_r", lu.perm_r, "index"),
+        s.array("engine/perm_c", lu.perm_c, "index"),
+        s.array("engine/pivots", piv, "1"),
+    )
+
+
+def _binary_quality(L, U, piv, B, plate):
+    """Measure the supplied arrays, both at capture and on independent readback."""
     defect = _inf(L @ U - B) / _inf(B)
     symmetry = _inf(U - sparse.diags(piv) @ L.T) / _inf(U)
     require(defect <= 1e-10 and symmetry <= 1e-10, "Inconsistent SuperLU factors")
     quality = dict(
         factor_defect=defect, structure_defect=symmetry, pivot_min=float(piv.min()), pivot_max=float(piv.max())
     )
-    if not s.scope.selection.plate:
+    if not plate:
         # Selected inverse in the filled band (no extra right-hand side).
         n = len(piv)
         width = int(max(L.indices - np.repeat(np.arange(n), np.diff(L.indptr))))
@@ -63,14 +76,7 @@ def _binary_factors(s, lu, B):
             scaled_condition_lower=float(max(B.diagonal()) * max(inverse)),
             scaled_condition_upper=float(_inf(B) * sum(inverse)),
         )
-    return (
-        s.record("engine/quality", quality),
-        s.matrix("engine/L", L, "1"),
-        s.matrix("engine/U", U, "1"),
-        s.array("engine/perm_r", lu.perm_r, "index"),
-        s.array("engine/perm_c", lu.perm_c, "index"),
-        s.array("engine/pivots", piv, "1"),
-    )
+    return quality
 
 
 def binary_engine(store, expected_matrix, expected_rhs):
@@ -125,7 +131,7 @@ def binary_engine(store, expected_matrix, expected_rhs):
     return Capture(matrix, rhs, opt, factors, raw)
 
 
-def _decimal_factors(store, upper, factors, pivots):
+def _decimal_quality(upper, factors, pivots):
     # Reconstruct the represented triangular product on its fill pattern.
     actual = defaultdict(Decimal)
     for k, (column, pivot) in enumerate(zip(factors, pivots, strict=True)):
@@ -136,14 +142,13 @@ def _decimal_factors(store, upper, factors, pivots):
     norm = max(map(abs, upper.values()))
     defect = max(abs(actual.get(key, 0) - upper.get(key, 0)) for key in actual.keys() | upper.keys()) / norm
     require(defect <= Decimal("1e-10"), "Inconsistent LDL factors")
+    return dict(factor_defect=str(defect), structure_defect="0", pivot_min=str(min(pivots)), pivot_max=str(max(pivots)))
+
+
+def _decimal_factors(store, upper, factors, pivots):
     n = len(pivots)
     return (
-        store.record(
-            "engine/quality",
-            dict(
-                factor_defect=str(defect), structure_defect="0", pivot_min=str(min(pivots)), pivot_max=str(max(pivots))
-            ),
-        ),
+        store.record("engine/quality", _decimal_quality(upper, factors, pivots)),
         decimal_matrix(store, "engine/L", {(i, k): x for k, col in enumerate(factors) for i, x in col.items()}, n, "1"),
         decimal_vector(store, "engine/pivots", pivots, "1"),
     )

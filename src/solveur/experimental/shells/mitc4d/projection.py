@@ -60,6 +60,7 @@ def verify_system(solution):
     stream = s.json(a.stream)
     row, col, values = (s.values(reference(v)) for v in stream["triplets"])
     require(stream["base"] == 0 and len(row) == len(col) == len(values) == 300 * len(a.plan.cells), "Work COO")
+    require(len(a.blocks) == 5 * len(a.plan.cells), "Work block cardinality")
     for p, cell in enumerate(a.plan.cells):
         ids = np.asarray(cell.indices)
         parts = a.blocks[p * 5 : p * 5 + 5]

@@ -13,9 +13,13 @@ from .projection import same
 
 
 def _lows(a):
-    entries = [reference(x) for x in a.store.json(a.inventory) if x["role"].startswith(precision.PREFIX)]
-    lows = {x.role: x for x in entries}
-    require(len(lows) == len(entries) == len(a.blocks) == 5 * len(a.plan.cells), "Work inventory")
+    entries = [reference(x) for x in a.store.json(a.inventory)]
+    by_role = {x.role: x for x in entries}
+    lows = {k: v for k, v in by_role.items() if k.startswith(precision.PREFIX)}
+    require(len(entries) == len(by_role) and len(lows) == len(a.blocks) == 5 * len(a.plan.cells), "Work inventory")
+    for block in a.blocks:
+        for ref in (block.operator, block.stiffness):
+            require(by_role.get(ref.role) == ref, "Work inventory binding")
     return lows
 
 
@@ -54,6 +58,14 @@ def _read_low(a, lows, block, rows, high, op, k):
     label = f"{block.parent}/{block.mechanism}"
     require(block.operator.role == "operator/" + label and block.stiffness.role == "stiffness/" + label, "Work role")
     require(block.operator.frame == a.plan.cells[block.parent].reference_coordinates.sha256, "Work chart link")
+    measure = "1/m" if block.mechanism in ("bending", "torsion") else "1"
+    require(
+        block.operator.representation == block.stiffness.representation == "binary64-le-C"
+        and block.operator.unit == measure + "/(m,rad)"
+        and block.stiffness.unit == "(N,N*m)/(m,rad)"
+        and block.stiffness.frame == "global",
+        "Work metadata",
+    )
     same(op, rows, "Work operator")
     same(k, high, "Work high")
     ref = lows.pop(precision.PREFIX + label, None)
@@ -135,3 +147,18 @@ def direct_action(a, u):
         for i, x in zip(cell.indices, action, strict=True):
             sums[i].append(x)
     return np.array([math.fsum(row) for row in sums]), math.fsum(energies), diagnostics
+
+
+def verify_record(a, result):
+    """Check enriched evidence again when reading a sealed result, including adverse states."""
+    records = [check for check in result.checks if check.check == "balance"]
+    require(len(records) == 1 and len(records[0].operands) == 4, "Missing balance proof")
+    lifted, load, _, record = records[0].operands
+    require(lifted == result.system.lifted_solution and load == a.load and record.role == "mechanics", "Work proof")
+    blocks = a.store.json(record)["blocks"]
+    expanded = any(item["role"].startswith(precision.PREFIX) for item in a.store.json(a.inventory))
+    if not expanded and not any("work_precision" in block for block in blocks):
+        # Pre-expansion I4 results have only the original mechanical channel.
+        return
+    _, _, measured = direct_action(a, a.store.values(lifted))
+    require(blocks == measured, "Stored work diagnostics mismatch")
