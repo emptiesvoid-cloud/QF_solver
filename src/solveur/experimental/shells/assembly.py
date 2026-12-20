@@ -178,6 +178,11 @@ class EvidenceStore:
         require(matrix.has_canonical_format and sparse_digest(matrix) == meta["sha256"], "Sparse buffer mismatch")
         return matrix
 
+    def references(self):
+        """Read-only enumeration for internal verification, including before commit."""
+        require(self._state in ("OPEN", "COMMITTED"), "Unavailable evidence")
+        return tuple(self._data)
+
     def staged(self):
         if self._state != "OPEN":
             raise RuntimeError("Not a provisional execution")
@@ -210,21 +215,25 @@ class SourceAuthority:
             a.scope.semantic_sha256 == model.semantic_sha256 and a.scope.selection == model.request.selection,
             "Unapproved physical input",
         )
-        source = json.loads(a.source_record)
-        document = verified_document(model)
-        expected = dict(
-            mesh={k: document[k] for k in ("units", "nodes", "elements")},
-            atlas=document["geometry"],
-            axes="global",
-            units="SI",
-            map="translation",
-            local=a.local_nodes,
-            origin=a.origin,
-            precision="source binary64",
-            seam="one smooth sector",
-        )
-        require(_canonical(source) == _canonical(expected), "Unauthenticated chart or seam")
+        verify_source_chart(model, a.source_record, a.local_nodes, a.origin)
         return record
+
+
+def verify_source_chart(model, source_record, local, origin):
+    """Check chart semantics separately from the external envelope approval."""
+    document = verified_document(model)
+    expected = dict(
+        mesh={k: document[k] for k in ("units", "nodes", "elements")},
+        atlas=document["geometry"],
+        axes="global",
+        units="SI",
+        map="translation",
+        local=local,
+        origin=origin,
+        precision="source binary64",
+        seam="one smooth sector",
+    )
+    require(_canonical(json.loads(source_record)) == _canonical(expected), "Unauthenticated chart or seam")
 
 
 @dataclass(frozen=True)

@@ -96,6 +96,8 @@ class RecoveredNativeRun:
     result: ShellResult
     store: EvidenceStore
     digest: str
+    requested: tuple
+    approval: object | None
 
     def nodal_averages(self, mode="center", *, campaign_registry=None, attestation_id=None):
         """Return B2a-compatible means or explicit reasons for every node."""
@@ -103,6 +105,14 @@ class RecoveredNativeRun:
 
     def verify(self):
         self.source.verify()
+        self.verify_fields()
+
+    def verify_fields(self):
+        """Check the field values against the verified solution, not just their new digest."""
+        if not self.requested or not self.result.fields:
+            raise ValueError("Missing recovery sites or fields")
+        if self.source.decision != "PASS":
+            raise ValueError("An adverse native decision cannot be recovered")
         original = self.source.result
         if (self.result.system, self.result.checks, self.result.reactions, self.result.warnings) != (
             original.system, original.checks, original.reactions, original.warnings
@@ -117,6 +127,18 @@ class RecoveredNativeRun:
                 self.store.bytes(field.value)
         if self.digest != _recovery_digest(self.source, self.result.fields):
             raise ValueError("Changed recovery evidence")
+        a = self.source.solution.reduction.assembly
+        lifted = original.system.lifted_solution
+        args = (a.model, a.plan.scope, asdict(a.plan), lifted, a.store.bytes(lifted), self.requested)
+        if a.plate is None:
+            measured, _ = _sample_shell(self.approval, *args)
+        else:
+            if self.approval is not None:
+                raise ValueError("Unexpected plate authority")
+            _verify_archived_hct_sites(None, a.model, self.requested, verified_run=self.source)
+            measured, _ = _sample_plate(*args)
+        if self.result.fields != measured:
+            raise ValueError("Fields differ from verified solution")
 
 
 def recover_native(run, requested, *, campaign_registry=None, attestation_id=None):
@@ -125,14 +147,15 @@ def recover_native(run, requested, *, campaign_registry=None, attestation_id=Non
 
     if not isinstance(run, NativeRun):
         raise TypeError("A NativeRun is required")
-    run.verify()
-    if run.decision != "PASS":
-        raise ValueError("An adverse native decision cannot be recovered")
-    a = run.solution.reduction.assembly
-    if not a.model.request.selection.plate:
-        from .public_results import _accepted_run
-        _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
-    requested = tuple(requested)
+    from .public_results import _accepted_run
+    a = _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
+    approval = None
+    if a.plate is None:
+        from .campaign_authority import load_campaign_authority
+        approval = load_campaign_authority(a.model, campaign_registry, attestation_id).approved
+    requested = tuple(x if isinstance(x, Site) else tuple(x) for x in requested)
+    if not requested:
+        raise ValueError("No recovery sites")
     if a.plate is not None:
         validated = {}
         for item in requested:
@@ -167,8 +190,8 @@ def recover_native(run, requested, *, campaign_registry=None, attestation_id=Non
                                        _verified_run=run)
     original = run.result
     result = ShellResult(original.system, original.checks, original.reactions, fields, original.warnings)
-    recovered = RecoveredNativeRun(run, result, store, _recovery_digest(run, fields))
-    recovered.verify()
+    recovered = RecoveredNativeRun(run, result, store, _recovery_digest(run, fields), requested, approval)
+    recovered.verify_fields()
     return recovered
 
 
@@ -183,9 +206,9 @@ def nodal_averages(recovered, mode="center", *, campaign_registry=None, attestat
 
     if not isinstance(recovered, RecoveredNativeRun):
         raise TypeError("A RecoveredNativeRun is required")
-    recovered.verify()
     from .public_results import _accepted_run
     _accepted_run(recovered.source, campaign_registry=campaign_registry, attestation_id=attestation_id)
+    recovered.verify_fields()
     if mode not in ("center", "corner"):
         raise ValueError("Explicit center or corner sampling required")
     a = recovered.source.solution.reduction.assembly
@@ -267,19 +290,12 @@ def _verify_archive_chain(state, *, result_sha256, require_local192=False):
     checks = state.result.get("checks")
     if not isinstance(checks, list) or any(not isinstance(c, dict) for c in checks):
         raise ValueError("Archived checks missing")
-    decisions = {c.get("check"): c.get("decision") for c in checks}
-    required = {"factorization", "engine", "permuted", "reduced", "assembled", "balance"}
+    from .guards import combine, required_names
     formulation = state.scope.get("selection", {}).get("formulation")
-    if formulation == "QF-HCT3":
-        required.update(("independent_Q12", "closed_f8"))
-        if require_local192:
-            required.add("local192")
-    elif formulation == "QF-MITC4D":
-        required.add("strain")
-    else:
+    if formulation not in ("QF-MITC4D", "QF-HCT3"):
         raise ValueError("Unknown archived formulation")
-    if (len(decisions) != len(checks) or not required.issubset(decisions)
-            or any(value != "PASS" for value in decisions.values())):
+    required = required_names(plate=formulation == "QF-HCT3", local192=require_local192)
+    if combine([(c.get("check"), c.get("decision")) for c in checks], required) != "PASS":
         raise ValueError("Archived PASS lacks required passing checks")
     reference_fields = {"role", "sha256", "shape", "representation", "unit", "frame"}
     for check in checks:
@@ -495,14 +511,17 @@ def recover_hct3(state: ArchivedState, model, requested, *, result_sha256=None, 
                   s["storage_revision"], s["recovery_revision"], s["domain_revision"])
     if _canonical(asdict(scope)) != _canonical(s):
         raise ValueError("Scope mismatch")
+    return _sample_plate(model, scope, state.assembly["plan"], reference(state.lifted_ref), state.lifted_bytes, requested)
+
+
+def _sample_plate(model, scope, recorded_plan, lifted, data, requested):
     store = EvidenceStore(scope)
     port = dofs.Port(scope, store.write, store)
     plate = geometry.certify(model)
     plan = dofs.make_plan(model, plate, port)
-    if _canonical(asdict(plan)) != _canonical(state.assembly["plan"]):
+    if _canonical(asdict(plan)) != _canonical(recorded_plan):
         raise ValueError("Rebuilt plan differs from I4")
-    lifted = reference(state.lifted_ref)
-    store.write(lifted, state.lifted_bytes)
+    store.write(lifted, data)
     sites = []
     for item in requested:
         if isinstance(item, Site):
@@ -547,13 +566,17 @@ def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=
             or approval.source_record != src or authority_ref is None
             or state.payloads.get(authority_ref["sha256"]) != _canonical(authority.verify(model))):
         raise ValueError("Archived authority does not match approved registry")
+    return _sample_shell(approval, model, scope, state.assembly["plan"], reference(state.lifted_ref),
+                         state.lifted_bytes, requested)
+
+
+def _sample_shell(approval, model, scope, recorded_plan, lifted, data, requested):
     store = EvidenceStore(scope)
     kernel = MITC4DKernel(approval, store.write, store)
     plan = kernel.plan(model)
-    if _canonical(asdict(plan)) != _canonical(state.assembly["plan"]):
+    if _canonical(asdict(plan)) != _canonical(recorded_plan):
         raise ValueError("Rebuilt plan differs from I4")
-    lifted = reference(state.lifted_ref)
-    store.write(lifted, state.lifted_bytes)
+    store.write(lifted, data)
     sites = []
     for parent, index in requested:
         if type(parent) is not int or type(index) is not int or not 0 <= parent < len(plan.cells):
@@ -562,7 +585,7 @@ def recover_mitc4d(state: ArchivedState, model, requested, *, campaign_registry=
             raise ValueError("Unknown site")
         sites.append(plan.cells[parent].sites[index])
     fields = list(kernel.sample(model, plan, lifted, tuple(sites)))
-    q = np.frombuffer(state.lifted_bytes, dtype="<f8")
+    q = np.frombuffer(data, dtype="<f8")
     for site in sites:
         interpolation = quad_shape(np.asarray([site.natural]))[0][0]
         local = q[np.asarray(plan.cells[site.parent].indices)].reshape(4, 6)

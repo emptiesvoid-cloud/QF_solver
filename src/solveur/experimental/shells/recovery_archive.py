@@ -145,6 +145,8 @@ def restore_native_run(state: ArchivedState, model):
         if role != item["role"]:
             raise ValueError("Wrong operand role")
         ref = reference(item)
+        if ref.sha256 not in state.payloads:
+            raise ValueError("Missing archived payload")
         store.write(ref, state.payloads[ref.sha256])
     store.commit()
 
@@ -161,6 +163,16 @@ def restore_native_run(state: ArchivedState, model):
     def site(item):
         return Site(item["parent"], item["kind"], item["index"], tuple(item["natural"]), tuple(item["position"]),
                     r(item["frame"]), item["sector"], item["face"], item["weight_reference"], item["weight_physical"])
+
+    # Re-check detached decoded objects too. A successful byte read conveys no verdict.
+    if not {"assembly", "solution", "result"} <= state.refs.keys():
+        raise ValueError("Missing archived record")
+    for role, record in (("assembly", state.assembly), ("solution", state.solution), ("result", state.result)):
+        if store.bytes(r(state.refs[role])) != _canonical(record):
+            raise ValueError("Detached archived " + role)
+    lifted = state.solution["trace"]["lifted_solution"]
+    if state.lifted_ref != lifted or store.bytes(r(lifted)) != state.lifted_bytes:
+        raise ValueError("Detached archived displacement")
 
     a = state.assembly
     p = a["plan"]

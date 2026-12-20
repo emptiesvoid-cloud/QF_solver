@@ -12,15 +12,17 @@ from .geometry import GAUSS
 from .projection import same
 
 
-def _lows(a):
+def _lows(a, legacy=False):
     entries = [reference(x) for x in a.store.json(a.inventory)]
     by_role = {x.role: x for x in entries}
     lows = {k: v for k, v in by_role.items() if k.startswith(precision.PREFIX)}
-    require(len(entries) == len(by_role) and len(lows) == len(a.blocks) == 5 * len(a.plan.cells), "Work inventory")
+    count = 0 if legacy else len(a.blocks)
+    require(len(entries) == len(by_role) and len(lows) == count and len(a.blocks) == 5 * len(a.plan.cells),
+            "Work inventory")
     for block in a.blocks:
         for ref in (block.operator, block.stiffness):
             require(by_role.get(ref.role) == ref, "Work inventory binding")
-    return lows
+    return None if legacy else lows
 
 
 def _reference(a, parent, law, directors):
@@ -68,6 +70,8 @@ def _read_low(a, lows, block, rows, high, op, k):
     )
     same(op, rows, "Work operator")
     same(k, high, "Work high")
+    if lows is None:
+        return None, None
     ref = lows.pop(precision.PREFIX + label, None)
     require(
         ref is not None and ref.frame == block.stiffness.sha256 and ref.shape == (24, 24)
@@ -77,13 +81,13 @@ def _read_low(a, lows, block, rows, high, op, k):
     return ref, a.store.values(ref)
 
 
-def direct_action(a, u):
+def direct_action(a, u, *, legacy=False):
     """Contract strains first, retaining the fifth channel separately."""
     store = a.store
     sums = [[] for _ in u]
     diagnostics = []
     energies = []
-    lows = _lows(a)
+    lows = _lows(a, legacy)
     req = a.model.request
     section = req.material
     matrix = material(section.t, section.E, section.nu)
@@ -117,6 +121,10 @@ def direct_action(a, u):
         gap = float(max(abs(action - raw)))
         difference = abs(energy - work)
         require(gap <= 1e-10 * scale and difference <= 1e-10 * work_scale, "Block work or action mismatch")
+        # A legacy reader still checks the operators and the physical zero condition.
+        # It never adds an expansion to the old evidence or promotes its raw decision.
+        if legacy:
+            low = precision.low_coefficients(op, law, np.asarray(weights), k)
         detail = precision.evaluate(op, law, np.asarray(weights), k, low, q, energy)
         # A rounded double zero cannot certify an exact null strain work.
         require(energy or work or detail["reference_zero"], "Unverified zero work")
@@ -131,12 +139,12 @@ def direct_action(a, u):
                 work_gap_J=difference,
                 work_scale_J=work_scale,
                 mixed_relative=difference / abs(energy) if energy else None,
-                work_precision=dict(
+                **({} if legacy else {"work_precision": dict(
                     role=ref.role,
                     low_sha256=ref.sha256,
                     high_sha256=block.stiffness.sha256,
                     **detail,
-                ),
+                )}),
                 strains=strains.tolist(),
                 efforts=efforts.tolist(),
                 direct=action.tolist(),
@@ -147,18 +155,3 @@ def direct_action(a, u):
         for i, x in zip(cell.indices, action, strict=True):
             sums[i].append(x)
     return np.array([math.fsum(row) for row in sums]), math.fsum(energies), diagnostics
-
-
-def verify_record(a, result):
-    """Check enriched evidence again when reading a sealed result, including adverse states."""
-    records = [check for check in result.checks if check.check == "balance"]
-    require(len(records) == 1 and len(records[0].operands) == 4, "Missing balance proof")
-    lifted, load, _, record = records[0].operands
-    require(lifted == result.system.lifted_solution and load == a.load and record.role == "mechanics", "Work proof")
-    blocks = a.store.json(record)["blocks"]
-    expanded = any(item["role"].startswith(precision.PREFIX) for item in a.store.json(a.inventory))
-    if not expanded and not any("work_precision" in block for block in blocks):
-        # Pre-expansion I4 results have only the original mechanical channel.
-        return
-    _, _, measured = direct_action(a, a.store.values(lifted))
-    require(blocks == measured, "Stored work diagnostics mismatch")

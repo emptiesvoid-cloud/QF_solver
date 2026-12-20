@@ -82,27 +82,15 @@ class NativeRun:
     seal: OperandRef
 
     def verify(self):
-        self.solution.verify()
-        a = self.solution.reduction.assembly
-        require(self.result.system == self.solution.trace and not self.result.fields, "Different result system")
-        factors = [item for item in self.result.checks if item.check == "factorization"]
-        require(factors == [_factor_check(self.solution)], "Unverified factor decision")
-        require(self.decision == guards.aggregate(self.result.checks, _required(a)), "Inconsistent guard decision")
-        if a.plate is None:
-            from .mitc4d.balance import verify_record
-            from .mitc4d.projection import verify_system
+        """Recompute all mandatory guards even when the sealed status is adverse."""
+        from .validation import checked_solution
 
-            verify_system(self.solution)
-            verify_record(a, self.result)
-        for item in self.result.checks:
-            for ref in item.operands:
-                a.store.bytes(ref)
-        for reaction in self.result.reactions:
-            a.store.bytes(reaction.value)
-        require(
-            a.store.bytes(self.seal) == _canonical(_record(self.solution, self.result, self.decision)),
-            "Result evidence mismatch",
-        )
+        expected = _derive(checked_solution(self.solution), reading=True)
+        require(self.result == expected.result and self.decision == expected.decision
+                and self.seal == expected.seal, "Native result differs from mechanical replay")
+        store = self.solution.reduction.assembly.store
+        require(store.bytes(self.seal) == _canonical(_record(self.solution, self.result, self.decision)),
+                "Result evidence mismatch")
 
     def recover(self, sites, *, campaign_registry=None, attestation_id=None):
         """Recover specified (parent, site index) pairs from this sealed run.
@@ -129,17 +117,13 @@ class NativeRun:
 
 
 def _required(a):
-    names = ["factorization", "engine", "permuted", "reduced", "assembled", "balance"]
-    if a.plate:
-        names.extend(["independent_Q12", "closed_f8"])
-        if a.plate.nx == 80:
-            names.append("local192")
-    else:
-        names.append("strain")
-    return names
+    return guards.required_names(plate=a.plate is not None, local192=bool(a.plate and a.plate.nx == 80))
 
 
-def _finish(solution):
+def _derive(solution, *, reading):
+    """The sole decision path for production and immutable readback."""
+    from .validation import legacy_work, verify_inputs
+
     r = solution.reduction
     a = r.assembly
     s = a.store
@@ -147,7 +131,10 @@ def _finish(solution):
     solution.verify()
     algebraic = guards.algebraic(solution)
     checks = [_factor_check(solution), *algebraic]
-    physical = guards.physical(r, t.lifted_solution)
+    physical = guards.physical(r, t.lifted_solution, legacy=reading and legacy_work(a))
+    # No result can be sealed until the full load and constraints are proven,
+    # including components invisible to the free-space residual and work.
+    verify_inputs(solution)
     checks.extend(physical.checks)
     history = guards.HISTORY if a.plate else guards.SHELL_HISTORY
     decision = guards.aggregate(checks, _required(a))
@@ -155,7 +142,11 @@ def _finish(solution):
     reactions = tuple(_reactions(r, s.values(physical.reactions)))
     result = ShellResult(t, tuple(checks), reactions, (), warnings)
     seal = s.record("result", _record(solution, result, decision))
-    run = NativeRun(solution, result, decision, seal)
+    return NativeRun(solution, result, decision, seal)
+
+
+def _finish(solution):
+    run = _derive(solution, reading=False)
     run.verify()
     return run
 

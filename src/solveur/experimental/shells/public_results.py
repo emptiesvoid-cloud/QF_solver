@@ -28,6 +28,10 @@ def _accepted_run(run, *, campaign_registry=None, attestation_id=None):
         from .campaign_authority import load_campaign_authority
         from .model_io import _canonical
         authority = load_campaign_authority(assembly.model, campaign_registry, attestation_id)
+        refs = {ref.role: ref for ref in assembly.store.inventory()}
+        if (authority.approved.scope != assembly.plan.scope or "director_source" not in refs
+                or assembly.store.bytes(refs["director_source"]) != authority.approved.source_record):
+            raise ExperimentalShellError("CAMPAIGN_ATTESTATION_REFUSED", "$.result", "Wrong director source.", stage="recovery")
         references = [ref for ref in assembly.store.inventory() if ref.role == "authority"]
         if len(references) != 1 or _canonical(assembly.store.json(references[0])) != _canonical(authority.verify(assembly.model)):
             raise ExperimentalShellError("CAMPAIGN_ATTESTATION_REFUSED", "$.result", "Result authority does not match the approved registry.", stage="recovery")
@@ -72,7 +76,6 @@ def save_experimental_result(result, path, *, format, campaign_registry=None, at
 
     if type(result) is not RecoveredNativeRun:
         raise ExperimentalShellError("NATIVE_RESULT_TYPE", "$.result", "Recover a native run first.", stage="export")
-    result.verify()
     run = result.source
     assembly = _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
     if format not in ("json", "csv", "vtu"):

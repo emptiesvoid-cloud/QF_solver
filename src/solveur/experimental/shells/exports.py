@@ -47,7 +47,11 @@ def recovery_json(state: ArchivedState, fields, store):
         "source_result": state.refs["result"],
         "source_solution": state.result["solution"],
         "source_lifted": state.lifted_ref,
-        "decision": state.result["decision"],
+        # A low-level inspection has no model or external authority to validate a PASS.
+        "purpose": "DIAGNOSTIC_ONLY",
+        "validated": False,
+        "source_decision": state.result["decision"],
+        "decision": "NOT_RUN" if state.result["decision"] == "PASS" else state.result["decision"],
         "warnings": state.result["warnings"],
         "fields": rows,
     }
@@ -92,11 +96,11 @@ def native_export_bundle(recovered, *, campaign_registry=None, attestation_id=No
 
     if not isinstance(recovered, RecoveredNativeRun):
         raise TypeError("A RecoveredNativeRun is required")
-    recovered.verify()
     run = recovered.source
     from .public_results import _accepted_run
     assembly = _accepted_run(run, campaign_registry=campaign_registry, attestation_id=attestation_id)
     req = assembly.model.request
+    recovered.verify_fields()
     original = assembly.store
     source_u = original.values(run.result.system.lifted_solution)
     records, samples, values, field_ids, components, masks = [], [], [], [], [], []

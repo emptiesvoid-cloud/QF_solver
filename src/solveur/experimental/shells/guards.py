@@ -26,14 +26,30 @@ SHELL_HISTORY = (
 )
 
 
+def required_names(*, plate, local192=False):
+    names = {"factorization", "engine", "permuted", "reduced", "assembled", "balance"}
+    if plate:
+        names.update(("independent_Q12", "closed_f8"))
+        if local192:
+            names.add("local192")
+    else:
+        names.add("strain")
+    return names
+
+
 def aggregate(checks, required):
-    decisions = {c.check: c.decision for c in checks}
-    require(len(decisions) == len(checks), "Duplicate decision")
+    return combine([(c.check, c.decision) for c in checks], required)
+
+
+def combine(items, required):
+    """Same vetoes for native and serialized checks. Claims alone never authorize recovery."""
+    decisions = dict(items)
+    require(len(decisions) == len(items), "Duplicate decision")
     if "FAIL" in decisions.values():
         return "FAIL"
     if not required or not set(required) <= decisions.keys() or "NOT_RUN" in decisions.values():
         return "NOT_RUN"
-    if any(v != "PASS" for v in decisions.values()):
+    if set(decisions) != set(required) or any(v != "PASS" for v in decisions.values()):
         return "INCONCLUSIVE"
     return "PASS"
 
@@ -205,7 +221,7 @@ def _balance(r, lifted, full, force, other, external, energy, extra):
     return Balance((check,), reaction_ref, record, metrics)
 
 
-def physical(r, lifted):
+def physical(r, lifted, *, legacy=False):
     """Check an actual lifted vector or a clearly identified fixed-state witness.
 
     This function never asserts that any engine ran.
@@ -242,7 +258,7 @@ def physical(r, lifted):
             == ("lifted_solution", "m,rad", "global", "binary64-le-C"),
             "Wrong delivered displacement",
         )
-        direct, energy, extra = direct_action(a, u)
+        direct, energy, extra = direct_action(a, u, legacy=legacy)
         other = list(map(Q, direct))
         external = force
         direct_free = aff.project(other)
