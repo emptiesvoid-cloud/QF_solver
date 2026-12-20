@@ -42,13 +42,29 @@ physical geometry, contributions, boundary conditions, or recovery addresses.
 It is a controlled experimental option, not evidence of mechanical validation.
 
 ```python
+from pathlib import Path
+import sys
 from qf_solver import load_experimental_model, inspect_experimental_model, save_experimental_model
 
-model = load_experimental_model("experimental_shell_hct3_inspect.json")
+examples = Path(sys.prefix) / "examples"
+model = load_experimental_model(examples / "experimental_shell_hct3_inspect.json")
 inspection = inspect_experimental_model(model)
 print(inspection.resolved_id.value, inspection.status.value)
 save_experimental_model(model, "hct3-copy.json")  # writes a new file
 ```
+
+For the two MITC4D examples, inspection reports `MITC4D_PUBLIC_EXCLUDED`.
+Neither an explicit choice of variant nor a registry changes that status.
+A thin transverse input may report the more specific `THIN_ROUTE_NOT_ADMITTED`.
+These refusals occur before assembly. Historical MITC3 and MITC4 inputs keep
+their own defaults.
+
+## Controlled HCT3 validation
+
+`HCT_NATIVE_CANDIDATE` reports eligibility for the controlled trial only.
+It leaves `domain_verified=False` and `qualification="NONE"`. The candidate
+requires validation on the distributed files before a release decision.
+The historical AC80 warning and P3-03 and P3-04 failures remain on record.
 
 For the bounded B1 model, the following is the public execution and recovery
 interface. Calling `solve_experimental_model` performs a global mechanical

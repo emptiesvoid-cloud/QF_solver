@@ -81,6 +81,9 @@ def check_shells(examples: Path, temp: Path):
         assert inspection.resolved_id.value == identity
         assert not inspection.available and not inspection.domain_verified
         assert inspection.qualification == "NONE"
+        assert inspection.status.value == (
+            "HCT_DOMAIN_NOT_ADMITTED" if identity == "QF-HCT3" else "MITC4D_PUBLIC_EXCLUDED"
+        )
         copy = temp / name
         qf.save_experimental_model(model, copy)
         again = qf.load_experimental_model(copy)
@@ -89,8 +92,7 @@ def check_shells(examples: Path, temp: Path):
         try:
             qf.solve_experimental_model(model, allow_experimental=True)
         except qf.ExperimentalShellError as exc:
-            expected = "HCT_DOMAIN_NOT_ADMITTED" if identity == "QF-HCT3" else "INDEPENDENT_ATTESTATION_REQUIRED"
-            assert exc.code == expected
+            assert exc.code == inspection.status.value and exc.stage == "preflight"
         else:
             raise AssertionError("Closed public service unexpectedly executed")
         try:
@@ -109,6 +111,12 @@ def check_shells(examples: Path, temp: Path):
             try:
                 qf.solve_experimental_model(model, allow_experimental=True,
                                             campaign_registry=untrusted, attestation_id="not-approved")
+            except qf.ExperimentalShellError as exc:
+                assert exc.code == "MITC4D_PUBLIC_EXCLUDED" and exc.stage == "preflight"
+            else:
+                raise AssertionError("A registry argument opened the excluded route")
+            try:
+                campaign_authority.load_campaign_authority(model, untrusted, "not-approved")
             except qf.ExperimentalShellError as exc:
                 assert exc.code == "CAMPAIGN_ATTESTATION_REFUSED"
             else:
@@ -136,7 +144,16 @@ def check_hct_engine_boundary(examples: Path):
     raw = source.read_bytes()
     assert sha(raw) == "e3e5cc55ccf17a16055e4d290e5674c01a1d5916389569a83b46dc05bd5c4ec6"
     model = qf.load_experimental_model(source)
-    assert qf.inspect_experimental_model(model).status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
+    inspection = qf.inspect_experimental_model(model)
+    assert inspection.status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
+    assert inspection.available and not inspection.domain_verified and inspection.qualification == "NONE"
+    for consent in (False, None, 1):
+        try:
+            qf.solve_experimental_model(model, allow_experimental=consent)
+        except qf.ExperimentalShellError as exc:
+            assert exc.code == "CONSENT_REQUIRED" and exc.stage == "consent"
+        else:
+            raise AssertionError("HCT3 execution must require explicit consent")
     assert hasattr(qf, "recover_experimental_shell") and hasattr(qf, "save_experimental_result")
     events = []
 
@@ -151,6 +168,7 @@ def check_hct_engine_boundary(examples: Path):
         store = Store()
 
     a = AssemblyDouble()
+    a.model = model
 
     class ReductionDouble:
         assembly, decimal = a, False
@@ -196,10 +214,10 @@ def check_hct_engine_boundary(examples: Path):
 
 
 def check_campaign_engine_boundaries(examples: Path, temp: Path):
-    """Synthetic trust injection exercises installed N/D dispatch, never a D visa."""
+    """A valid synthetic binding must never unlock N/D, even with consent."""
     from dataclasses import asdict
     from types import MappingProxyType
-    from solveur.experimental.shells import campaign_authority, constraints, mitc4d
+    from solveur.experimental.shells import campaign_authority, mitc4d, results
     from solveur.experimental.shells.contracts import DirectorBinding, Scope
     from solveur.experimental.shells.model_io import _canonical, verified_document
 
@@ -228,47 +246,28 @@ def check_campaign_engine_boundaries(examples: Path, temp: Path):
         raw = _canonical(registry)
         path = temp / ("synthetic-registry-" + variant + ".json")
         path.write_bytes(raw)
-        events = []
-        class ReachedEngine(Exception): pass
-        class Store:
-            def abort(self): events.append("abort")
-        class AssemblyDouble: store = Store()
-        a = AssemblyDouble()
-        class ReductionDouble:
-            assembly, decimal = a, False
-            B, b = object(), object()
-            def verify(self): events.append("reduction-verify-double")
-        reduced = ReductionDouble()
-        def assembly_double(actual, *, authority, q12, original):
-            record = authority.verify(model)
-            assert actual is model and q12 is None and original == model.source_bytes
-            assert record["campaign_authority"]["registry_sha256"] == sha(raw)
-            events.append("assembly-double")
-            return a
-        def reduction_double(actual):
-            assert actual is a
-            events.append("reduction-double")
-            return reduced
-        def engine_double(store, matrix, rhs):
-            assert store is a.store and matrix is reduced.B and rhs is reduced.b
-            events.append("binary-engine-boundary")
-            raise ReachedEngine
-        saved = (campaign_authority.APPROVED_REGISTRIES, shell_assembly.assemble,
-                 constraints.reduce_system, shell_solver.binary_engine)
+        # main() has already made assembly and both engines fatal. Authenticate
+        # the test input separately so rejection cannot hide a broken fixture.
         try:
             campaign_authority.APPROVED_REGISTRIES = MappingProxyType({sha(raw): "synthetic test pin only"})
-            shell_assembly.assemble, constraints.reduce_system, shell_solver.binary_engine = assembly_double, reduction_double, engine_double
-            try:
-                qf.solve_experimental_model(model, allow_experimental=True, campaign_registry=path, attestation_id="synthetic")
-            except ReachedEngine:
-                pass
-            else:
-                raise AssertionError("Synthetic MITC4D route did not reach engine boundary")
+            authority = campaign_authority.load_campaign_authority(model, path, "synthetic")
+            assert authority.verify(model)["campaign_authority"]["registry_sha256"] == sha(raw)
+            refusals = {}
+            for route, call, options in (
+                ("public", qf.solve_experimental_model, dict(campaign_registry=path, attestation_id="synthetic")),
+                ("native", results.execute_native, dict(authority=authority, original=model.source_bytes)),
+            ):
+                try:
+                    call(model, allow_experimental=True, **options)
+                except qf.ExperimentalShellError as exc:
+                    assert exc.code == "MITC4D_PUBLIC_EXCLUDED" and exc.stage == "preflight"
+                    refusals[route] = exc.code
+                else:
+                    raise AssertionError(f"Excluded {variant} entered {route} execution")
         finally:
-            (campaign_authority.APPROVED_REGISTRIES, shell_assembly.assemble,
-             constraints.reduce_system, shell_solver.binary_engine) = saved
-        assert events == ["assembly-double", "reduction-double", "reduction-verify-double", "binary-engine-boundary", "abort"]
-        output[variant] = {"status": "PASS", "trust": "SYNTHETIC TEST ONLY", "events": events, "solve": "NOT_RUN"}
+            campaign_authority.APPROVED_REGISTRIES = approved_before
+        output[variant] = {"status": "PASS", "trust": "SYNTHETIC TEST ONLY", "refusals": refusals,
+                           "assembly": "NOT_ENTERED", "solve": "NOT_RUN"}
     assert campaign_authority.APPROVED_REGISTRIES is approved_before
     return output
 
@@ -357,6 +356,8 @@ def check_legacy(examples: Path, temp: Path):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Distribution checks require enabled Python assertions")
     prefix = Path(sys.prefix).resolve()
     assert under_prefix(Path(qf.__file__)) and under_prefix(Path(solveur.__file__))
     dist = metadata.distribution("qf-solver")
@@ -366,7 +367,8 @@ def main():
     assert under_prefix(registry) and registry.is_file()
     json.loads(registry.read_text(encoding="utf-8"))
     sealed = resources.sealed_q12_bytes()
-    assert sha(sealed) == q12.RULE_SHA and len(sealed) == 2385
+    assert sha(sealed) == q12.RULE_SHA == "0b43be510d37c39b261c87ef1fe021573f8a45b084cf8dcfd2ad5b6ca50a339c"
+    assert len(sealed) == 2385
     for name in ("experimental_shells.md", "candidate_examples.md"):
         assert files("qf_solver").joinpath("docs").joinpath(name).is_file()
     from qf_solver.archive_tools import f36_prefix, j10_geometry, j34c_archive
