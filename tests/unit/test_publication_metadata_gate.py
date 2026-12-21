@@ -183,6 +183,7 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
     assert "Publication status at the 0.3.0 candidate freeze on 2026-12-21" in readme
     assert citation["version"] == "0.3.0"
     assert "10.5281/zenodo.22697897" in citation["message"]
+    assert "2026-12-21 candidate freeze" in citation["message"]
     assert "doi" not in citation
     assert "date-released" not in citation
     assert "## 0.2.12 - Released (2026-11-08)" in changelog

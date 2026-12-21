@@ -9,6 +9,8 @@ approver: ""
 
 # Installation
 
+Publication status below is recorded at the 2026-12-21 candidate freeze.
+
 This guide applies to QF Solver `0.3.0` as an unpublished candidate.
 The current published release is `0.2.12`. Its release contract and
 checksum manifest identify the published wheel and sdist.
