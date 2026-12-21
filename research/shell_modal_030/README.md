@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Qualification des trois routes dynamiques ouvertes
 
 Base distante observée `de837f9460bcdd0dccd3469935832b40723ea299`. Revue pilotée par Astra, avec deux contre-vérifications Sol distinctes. Le dossier contient les rejeux et la préparation scientifique. Le registre produit et les décisions historiques conservent leurs identités.
@@ -60,7 +62,7 @@ python -B research/shell_modal_030/mitc4/replay_wp13_08.py --export-operators "$
 python -B -m research.shell_modal_030.assess_trial --historical-operators "$env:TEMP/mitc4-modal-16x4-rejeu.npz"
 python -B research/shell_modal_030/equation_partition.py "$env:TEMP/mitc4-modal-16x4-rejeu.npz"
 python -B research/shell_modal_030/beam_reference.py
-python -B research/shell_modal_030/beam_reference.py --j5b C:/Users/fari/Documents/qf_solver_030_j5b/research/j5b/results/diagnostic-2026-11-16/attempt-0001
+python -B research/shell_modal_030/beam_reference.py --j5b [LOCAL_PATH_WITHHELD_001]
 python -B research/shell_modal_030/mitc3/offline_reference.py audit
 python -B -m research.shell_modal_030.trial_double "$env:TEMP/mitc4-modal-16x4-rejeu.npz"
 ```

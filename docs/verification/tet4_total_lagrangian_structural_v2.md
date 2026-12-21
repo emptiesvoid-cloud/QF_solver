@@ -125,6 +125,8 @@ divergence de l'algorithme QF_solver.
 
 ![Flambement QF_solver, CalculiX et Euler](../assets/reviews/tet4_tl_calculix_structural_buckling.png)
 
+La charge critique TET4 converge vers Euler avec le raffinement. À 24 000 éléments, QF_solver et CalculiX donnent 850,340 et 850,640, soit 0,035 % d’écart. L’écart à Euler demeure lié à la discrétisation.
+
 ## Correlation Code_Aster TETRA4
 
 Code_Aster est utilise dans son domaine `GREEN_LAGRANGE + ELAS`, c'est-a-dire
@@ -137,7 +139,11 @@ deflexion laterale totale QF_solver/Code_Aster vaut `1.69e-9` relatif.
 
 ![Contraintes QF_solver et Code_Aster](../assets/reviews/tet4_tl_code_aster_stress.png)
 
+Dans le patch affine Code_Aster TETRA4, l’écart relatif sur le second tenseur de Piola–Kirchhoff vaut 8,54e−5. La comparaison emploie GREEN_LAGRANGE + ELAS et conserve la convention de contrainte.
+
 ![Branche imparfaite QF_solver et Code_Aster](../assets/reviews/tet4_tl_code_aster_column.png)
+
+Pour la colonne imparfaite 16 × 4 × 4 avec e0/L=0,005, chargée jusqu’à 0,8 Pcr, l’écart maximal relatif de déflexion latérale totale avec Code_Aster est de 1,69e−9. Cette branche reste propre au cas étudié.
 
 L'operateur de flambement lineaire `RIGI_GEOM` de Code_Aster n'est pas documente
 pour la meme modelisation solide `3D/TETRA4`. Aucun resultat poutre ou coque

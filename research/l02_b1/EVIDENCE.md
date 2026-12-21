@@ -1,6 +1,8 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # L02-B1 · Provenance, limites et reproduction
 
-[Rapport](REPORT.md) · [Méthode](METHODS.md) · [Archive publique](evidence.tar.xz) · [Reçu du conteneur](public-receipt.json) · [Reçus des ZIP](bundle-receipt.json)
+[Rapport](REPORT.md) · [Méthode](METHODS.md) · [Limites de la projection](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) · [Reçu du conteneur](public-receipt.json) · [Reçus des ZIP](bundle-receipt.json)
 
 ## Identités
 
@@ -17,19 +19,19 @@
 | Contre-vérification, SHA-256 du JSON | `8232ebb4e50033bf2dd1bab951674e8b6614d2155cd78616c6bfe487070def82` |
 | [Agrégat](summary/results.json) | `b78a806ea54af8674f62cadd8f40ddd041e348bd7ae504cbe722b431e26f42f1` |
 | Archive publique TAR/XZ, 49 998 756 octets | `ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541` |
-| Archive locale complète `E:/qf_l02_b1_20261215/delivery/L02-B1-full.zip` | `9c86a9112e041a3a1823acf217f5e246127ab9ea6247a413531a610e9833656e` |
+| Archive locale complète `[LOCAL_PATH_WITHHELD_001]` | `9c86a9112e041a3a1823acf217f5e246127ab9ea6247a413531a610e9833656e` |
 
-Les commits locaux reprennent l’auteur et le committer configurés `QF Solver Governance <284553195+emptiesvoid-cloud@users.noreply.github.com>`. L’acteur GitHub du push et la fusion synthétique CI se vérifient séparément dans la PR. Le contexte de l’agent principal à l’ouverture indiquait `gpt-6.3-astra`. Le niveau d’effort effectif n’est pas attesté. L’agent de contre-revue a travaillé dans un contexte séparé, sans identité de modèle distincte vérifiée.
+Les métadonnées de compte et les détails d’orchestration locale sont conservés dans le dossier privé.
 
 ## Contrôle du produit
 
 Les entrées de construction de la baseline sont extraites par `git archive` et vérifiées par identifiants de blobs et SHA-256. L’archive `setup/source.json` inclut les sources et les données de distribution. Le premier lancement isolé `python -I -m build` ne trouvait pas le module installé uniquement dans le profil utilisateur. Ce constat est conservé dans `setup/build`. La construction accomplie avec `pip wheel . --no-deps --no-cache-dir --verbose` utilise les mêmes blobs et l’isolation PEP 517, avec setuptools 84.2.1. Les deux flux intégraux sont dans `setup/wheel-build/logs`. Les avertissements d’exclusion de caches Python sont conservés. Le pilote de préparation initial et celui du build réussi sont dans leurs dossiers respectifs. Le chemin du worktree est ensuite résolu par `Path.home()` dans le lanceur gelé.
 
-Windows 10 version 19045, CPython 3.13.1 x64, NumPy 2.2.6, SciPy 1.15.2, Matplotlib 3.10.3, pytest 8.4.1, psutil 7.0.0 et threadpoolctl 3.6.0. L’installation neuve passe `pip check`. Les 569 fichiers des espaces `solveur` et `qf_solver` sont identiques entre sources, wheel et installation, sans fichier produit manquant ou ajouté. Les données installées de la wheel sont également rapprochées des blobs. Le détail est dans `campaign/inventory.json` et `setup/versions/logs/stdout.log`. Les imports proviennent de `E:/qf_l02_b1_20261215/venv/Lib/site-packages`. Les deux bibliothèques OpenBLAS indiquent un fil. L’interpréteur est lancé en mode isolé, sans cache bytecode, hors checkout.
+Windows 10 version 19045, CPython 3.13.1 x64, NumPy 2.2.6, SciPy 1.15.2, Matplotlib 3.10.3, pytest 8.4.1, psutil 7.0.0 et threadpoolctl 3.6.0. L’installation neuve passe `pip check`. Les 569 fichiers des espaces `solveur` et `qf_solver` sont identiques entre sources, wheel et installation, sans fichier produit manquant ou ajouté. Les données installées de la wheel sont également rapprochées des blobs. Le détail est dans `campaign/inventory.json` et `setup/versions/logs/stdout.log`. Les imports proviennent de `[LOCAL_PATH_WITHHELD_002]`. Les deux bibliothèques OpenBLAS indiquent un fil. L’interpréteur est lancé en mode isolé, sans cache bytecode, hors checkout.
 
 ## Un seul appel et une capture passive par cellule
 
-Le [point d’entrée de développement](../../scripts/development_autonomous.py) délègue le seul sélecteur `l02-b1` au [superviseur dédié](../../scripts/development_autonomous_l02_b1.py). Le [pilote séquentiel](run_matrix.ps1) passe le nodeid exact, le worktree et la raison. Contrôles de racine, branche, ascendance, empreintes, import enfant, verrou Windows et réservation exclusive précèdent l’appel. Les JUnit correspondent à un seul test chacun. Aucune reprise d’un état retourné, aucune création de cas en plus de la liste de 24.
+Le [point d’entrée de développement](../../scripts/development_autonomous.py) délègue le seul sélecteur `l02-b1` au [superviseur dédié](../../scripts/development_autonomous_l02_b1.py). Le pilote séquentiel historique (script non distribué dans cette projection) passe le nodeid exact, le worktree et la raison. Contrôles de racine, branche, ascendance, empreintes, import enfant, verrou Windows et réservation exclusive précèdent l’appel. Les JUnit correspondent à un seul test chacun. Aucune reprise d’un état retourné, aucune création de cas en plus de la liste de 24.
 
 Chaque entrée demande `linear_static` et `direct`, avec le profil `engineering`, paramètres vides et `enforce_policy=True`. Le backend demandé par défaut est `auto`. SciPy creux et la méthode directe sont utilisés dans les 24 cas sans repli. La garde de résidu produit reste à `10⁻⁷`. Les plus grands modèles ont 8 118 DDL totaux et 7 823 libres. Les diagnostics denses préexistants sont réservés ici aux petits patchs par leurs propres limites. Le [rang mécanique](../../src/solveur/mesh/validation_rank.py) porte sur 72 DDL libres pour 150 totaux, sous la limite totale de 180. La [politique SPD](../../src/solveur/core/solvers/policy.py) permet la preuve de Cholesky jusqu’à 256 DDL libres. L’[audit](../../src/solveur/core/audit.py) est éligible sur les carrés de dimensions 150 et 72 sous la limite 200. C’est une analyse statique des conversions. Les rapports produits confirment les dimensions, le rang et les quatre preuves `dense_cholesky`. Aucune trace dynamique des appels de conversion n’est revendiquée.
 
@@ -75,12 +77,12 @@ Le [supplément S1](supplement.py) est une relecture annoncée séparément apr�
 
 ## Vérification hors ligne
 
-L’[archive publique](evidence.tar.xz) contient l’arbre `campaign` et la préparation `setup`, avec les modèles, les sources exécutées, la wheel, le journal intégral de build, les contrats, les reçus, les deux flux et les 24 exports JSON. Le fichier `SHA256.json` décrit 837 membres, auxquels s’ajoute l’inventaire lui-même. `public-mapping.json` relie les empreintes des 108 fichiers dont le profil Windows ou le nom du poste ont été masqués. Il recense 34 omissions, le TAR des entrées Git et des fichiers temporaires. Aucun opérande, export JSON natif, modèle ou script scientifique gelé n’a été occulté. Le ZIP complet local conserve les fichiers originaux. Les octets de chaque membre du ZIP public intermédiaire ont été conservés par le [conditionnement TAR/XZ](public_archive.py).
+L’archive historique, non redistribuée dans cette version ([limites de la projection](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md)), contenait l’arbre `campaign` et la préparation `setup`, avec les modèles, les sources exécutées, la wheel, le journal intégral de build, les contrats, les reçus, les deux flux et les 24 exports JSON. Le fichier `SHA256.json` décrit 837 membres, auxquels s’ajoute l’inventaire lui-même. `public-mapping.json` relie les empreintes des 108 fichiers dont le profil Windows ou le nom du poste ont été masqués. Il recense 34 omissions, le TAR des entrées Git et des fichiers temporaires. Aucun opérande, export JSON natif, modèle ou script scientifique gelé n’a été occulté. Le ZIP complet local conserve les fichiers originaux. Les octets de chaque membre du ZIP public intermédiaire ont été conservés par le [conditionnement TAR/XZ](public_archive.py).
 
 Depuis la racine du dépôt avec Python 3.13, choisir une destination inexistante. La commande suivante vérifie l’empreinte publique avant extraction, puis les fichiers, les identités originales reliées aux occultations, les réservations, les exports, les JUnit et les 70 reçus. Elle n’importe pas QF.
 
 ```powershell
-python -I -B research/l02_b1/verify_archive.py research/l02_b1/evidence.tar.xz E:/B1-verification
+python -I -B research/l02_b1/verify_archive.py research/l02_b1/evidence.tar.xz [LOCAL_PATH_WITHHELD_003]
 ```
 
 Le contrôle a été exécuté sous Job Object sur un répertoire neuf et a retrouvé 24 appels uniques. À l’intérieur du dossier extrait, `campaign/models/<id>` donne le modèle et les contrôles. `campaign/<id>` contient `primary.npz`, `K.npz`, `reduced.npz`, `transform.npz`, `native.json`, `native-fields.npz`, `recovered.npz`, `metrics.json`, l’identité et les reçus. `campaign/jobs/<id>` et `campaign/jobs/post-<id>` donnent les commandes et mesures. Les temps des Jobs de synthèse figurent dans leurs reçus.

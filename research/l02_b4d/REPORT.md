@@ -6,7 +6,7 @@ L’espace commun engendré par les douze directions basses de chaque opérateur
 
 La distinction décisive concerne le couplage aux charges. Les douze modes propres de chaque système pris séparément représentent moins de 0,16 % de sa compliance. En soustrayant deux formes propres presque parallèles, leur rotation commune au bord libre s’annule en grande partie. La différence normalisée révèle une déformation distribuée, beaucoup mieux couplée à FY et FZ. Sa rigidité membranaire chute de 63,42 à 12,80 N/m. Ce résultat explique la majeure partie de l’écart entre les deux opérateurs. Il laisse ouverte la valeur physique correcte de cette rigidité.
 
-[Rapport HTML autonome](REPORT.html) · [Dérivation](DERIVATION.md) · [Protocole prospectif](PROTOCOL.md) · [Méthode spectrale](SPECTRAL_METHOD.md) · [Preuves](EVIDENCE.md) · [Limites](LIMITATIONS.md)
+[Rapport HTML autonome](REPORT.html) · [Dérivation](DERIVATION.md) · [Protocole prospectif](PROTOCOL.md) · [Méthode spectrale](SPECTRAL_METHOD.md) · [Provenance](EVIDENCE.md) · [Limites](LIMITATIONS.md). Les archives historiques complètes ne sont pas redistribuées.
 
 ## 1. Les quatre lectures historiques
 
@@ -141,3 +141,6 @@ Le cas A1 concerne le travail dans l’union, critère gelé avant lecture. La f
 **Proposition ciblée, sans lancement.** Conserver D₂ comme champ physique figé et sa bissectrice comme témoin. Vérifier indépendamment la variation de métrique sur la surface Q4 physique et sur une reconstruction lisse explicitement choisie. Séparer rotation du bord et déformation distribuée par travaux polarisés, contrôler la superposition rigide et la sensibilité aux conventions de reconstruction. Le but est de mesurer quelle résistance membranaire est justifiée sur ce champ particulier. Aucune restauration arbitraire de K₀ et aucun réglage de perçage.
 
 La PR #200 demeure expérimentale. La proposition ne lance pas B4e. Les [hypothèses](HYPOTHESES.json) et les [limites](LIMITATIONS.md) conservent les questions ouvertes.
+
+
+**Portée des documents publics.** Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

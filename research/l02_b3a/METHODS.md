@@ -1,5 +1,7 @@
 # Dérivation et protocole de contrôle
 
+> Les fichiers de résultats cités restent dans l’arbre Git complet de la même révision et sont omis des exports allégés. La lecture d’un export allégé ne permet pas de vérifier ces données ou de rejouer les contrôles correspondants.
+
 [Rapport](REPORT.md) · [Exécution et reçus](README.md) · [Plan enregistré](plan.json)
 
 ## 1. Entrées et conventions
@@ -92,7 +94,7 @@ La dernière relation utilise la symétrie du maillage pair et du sinus. La comp
 
 Dans `src/solveur/elements/shell/mitc4/element.py`, lignes 31–48 et 125–227, les lignes covariantes sont prises au milieu des deux arêtes de chaque direction. Dans [−1,1]², la première est interpolée selon η et la seconde selon ξ. Le retour se fait par J⁻¹ au point courant. Sur les rectangles alignés, cela revient à interpoler ℓ/h entre bas et haut pour Qₓ/S, entre gauche et droite pour Qᵧ/S. Le code par arêtes utilise [0,1]², avec (ξ,η) = (2u−1,2v−1). La rigidité emploie les quatre points ±1/√3. L’énergie du champ supposé est intégrée exactement sur ces rectangles.
 
-Les lignes 655–680 et 734–762 de `src/solveur/post/stress.py` récupèrent les valeurs au centre du Q4 et au barycentre du T3. Les axes locaux sont stockés en lignes, d’où Q_XY = Rᵀ Q_local. Le contrôle porte sur l’orientation, le déterminant, la position, les indices et la loi Q = Sγ. Les sources de la wheel B1 et du commit sont comparées pour ces opérateurs, la condensation, le matériau et la récupération après normalisation des fins de ligne. Voir `wheel_sources` dans [audit.json](results/audit.json).
+Les lignes 655–680 et 734–762 de `src/solveur/post/stress.py` récupèrent les valeurs au centre du Q4 et au barycentre du T3. Les axes locaux sont stockés en lignes, d’où Q_XY = Rᵀ Q_local. Le contrôle porte sur l’orientation, le déterminant, la position, les indices et la loi Q = Sγ. Les sources de la wheel B1 et du commit sont comparées pour ces opérateurs, la condensation, le matériau et la récupération après normalisation des fins de ligne. Voir `wheel_sources` dans audit.json (`results/audit.json`, arbre complet).
 
 ## 6. Précision et indépendance
 

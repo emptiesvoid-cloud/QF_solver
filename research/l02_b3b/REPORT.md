@@ -1,5 +1,7 @@
 # L02-B3b · La triangulation déplace le défaut de cisaillement MITC3
 
+> Les fichiers de résultats cités restent dans l’arbre Git complet de la même révision et sont omis des exports allégés. La lecture d’un export allégé ne permet pas de vérifier ces données ou de rejouer les contrôles correspondants.
+
 **QF Solver 0.3.0 · 15 décembre 2026 · Expérience de développement sur une plaque de 2 mm, grille 40 × 32**
 
 La succession des diagonales commande la phase du défaut. **Le passage du damier aux colonnes déplace et amplifie l’alternance.** À nombre égal de diagonales AC et BD, l’erreur L² de cisaillement passe de **74,8049 % à 107,3915 %**. La composante en colonnes représente 98,8484 % de la nouvelle erreur quadratique. **Avec AC partout, l’erreur descend à 31,1756 %**, mais elle se concentre au pourtour et les deux triangles d’un même carré se compensent souvent. Aucune des deux variantes ne satisfait la limite de 10 %.
@@ -65,7 +67,7 @@ Les composantes Rx, Ry et Mz de la résultante sont nulles. Les contraintes impo
 
 ## 3. Que devient l’alternance ?
 
-![Erreur par carré et erreur multipliée par le signe de la diagonale, mêmes échelles](results/phases.png)
+Figure « Erreur par carré et erreur multipliée par le signe de la diagonale, mêmes échelles » (`results/phases.png`, arbre complet)
 
 Le produit de l’erreur par le signe σ de la diagonale rend visible l’enveloppe du mode. Le tableau donne la part de **l’intégrale quadratique brute** portée par chaque projection indépendante. Le seuil descriptif de dominance, fixé avant calcul, est 50 %. Les parts des trois projections ne sont pas un découpage additif.
 
@@ -90,7 +92,7 @@ En COL, c’est surtout l’erreur **Y** qui suit σ Q̄ₓ. Les moyennes de deu
 
 Les trois premières lignes ferment le total. Les deux dernières le partitionnent indépendamment. La variance de l’erreur inclut la variation du champ exact dans le triangle. Sur les arêtes diagonales, 92,19 % des paires AC ont un produit scalaire négatif entre les deux moyennes d’erreur, contre 0 % pour DAM et 6,56 % pour COL. En COL, les deux populations de carrés d’orientation opposée donnent séparément 107,3915 % d’erreur relative. Aucune orientation isolée n’explique l’échec.
 
-![Cartes par triangle des normes et des composantes signées](results/facettes.png)
+Figure « Cartes par triangle des normes et des composantes signées » (`results/facettes.png`, arbre complet)
 
 ### Le gain AC résiste-t-il à la suppression de toute moyenne ?
 
@@ -132,9 +134,9 @@ Les lignes donnent la connectivité utilisée pour reconstruire Q et les colonne
 | Variation du carré due à la réponse sur le nouvel opérateur | −2,13901 | −1,08291 |
 | Variation nette du carré | **−0,46239** | **+0,59372** |
 
-Les normes de différences de champs sont rapportées à ‖Q exact‖. Les trois dernières lignes utilisent son carré. L’interaction vectorielle ne se déduit pas d’une soustraction de normes. La double différence du **scalaire** erreur quadratique vaut −5,62368 et −3,10528. [Valeurs complètes et produits scalaires](results/crossed.json).
+Les normes de différences de champs sont rapportées à ‖Q exact‖. Les trois dernières lignes utilisent son carré. L’interaction vectorielle ne se déduit pas d’une soustraction de normes. La double différence du **scalaire** erreur quadratique vaut −5,62368 et −3,10528. Valeurs complètes et produits scalaires (`results/crossed.json`, arbre complet).
 
-![Variations locales de l’erreur quadratique et interaction](results/effets.png)
+Figure « Variations locales de l’erreur quadratique et interaction » (`results/effets.png`, arbre complet)
 
 ## 5. Rotations et condensation
 
@@ -154,7 +156,7 @@ Le vecteur p combine la pente moyenne de la flèche et les rotations de coin. Le
 | p (× 10⁻⁹) | 10,2420 | 44,9575 | 27,0414 |
 | r (× 10⁻⁹) | 158,0781 | 147,4707 | 147,6067 |
 
-Le coefficient Y de σ S f_d r/3 projeté sur la phase prescrite est presque invariant, de 1,58771 à 1,58870. En AC, le coefficient de S f p devient −1,72989, celui de σ S k X p vaut +0,21785 et celui du terme en X r vaut −0,00033. Il ne reste que +0,07632. En COL, S f p ne fournit que −0,00596 en Y. Avec les autres termes, il reste +1,71017. En X, la compensation en colonnes ramène le coefficient total à +0,01694. [Coefficients signés des quatre termes et de la cible](results/rotation_terms.csv).
+Le coefficient Y de σ S f_d r/3 projeté sur la phase prescrite est presque invariant, de 1,58771 à 1,58870. En AC, le coefficient de S f p devient −1,72989, celui de σ S k X p vaut +0,21785 et celui du terme en X r vaut −0,00033. Il ne reste que +0,07632. En COL, S f p ne fournit que −0,00596 en Y. Avec les autres termes, il reste +1,71017. En X, la compensation en colonnes ramène le coefficient total à +0,01694. Coefficients signés des quatre termes et de la cible (`results/rotation_terms.csv`, arbre complet).
 
 Sur les moyennes des carrés, le produit scalaire de la part de G due à Δp avec G, divisé par ‖G‖², vaut 77,10 % en AC et 58,51 % en COL. Le complément vient de Δr. Il s’agit d’une attribution algébrique signée de la **réponse moyenne**, non d’une répartition de l’erreur totale. La condensation pondère les deux directions et participe au mécanisme. Les contrôles locaux ne montrent aucun défaut d’élimination. Aucun état d’équilibre sans condensation n’a été calculé.
 

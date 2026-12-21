@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Provenance et rejeu
 
 Le produit de référence historique est `5300c848c3908b248cdc355327105fc070441b3e`. La baseline produit vérifiée avant le gel est `77a92c88f8a85e94fdbf8f13ea2013d9db99a36a`. La branche a suivi `59c0a5b6d60609903d568a1419a49a7b7b963ce6` après la consolidation #207. Cette avance ne contient que `research/l02_b3f/`. L’arbre source produit est `b60d0c3b331f5e320a0bf038f2606135c1926e44` aux trois étapes. La candidate a pour arbre source `7599f5dee4e0985f3bed4b4b4502ee508d0e4cf5`.
@@ -15,8 +17,8 @@ py -3.13 -B package.py verify L04-B-bis-public.zip
 Sous Windows, préparer un venv CPython 3.13 (mesure publiée avec 3.13.1), en y installant NumPy 2.2.6, SciPy 1.15.2, matplotlib 3.10.3, threadpoolctl 3.6.0 et la wheel candidate contenue dans le ZIP. Depuis le répertoire extrait, exécuter les commandes suivantes. Le superviseur enregistre le budget Windows avec les adaptateurs gelés du dépôt. Les versions et empreintes des modules sont vérifiées dans le rejeu.
 
 ```powershell
-$python = 'C:/chemin/venv/Scripts/pythonw.exe'
-$scripts = 'C:/chemin/qf_solver/scripts'
+$python = '[LOCAL_PATH_WITHHELD_001]'
+$scripts = '[LOCAL_PATH_WITHHELD_002]'
 $base = (Get-Location).Path
 $wheel = "$base/wheel/qf_solver-0.3.0-py3-none-any.whl"
 py -3.13 -B supervise_replay.py $scripts $python "$base/job-after" "$base/replay.py" after "$base/inputs/L04-B-public.zip" $wheel "$base/after.json" --terminal-exports "$base/after-terminal"

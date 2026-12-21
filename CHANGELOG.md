@@ -1,41 +1,67 @@
 # Changelog
 
-## 0.3.0 - Technical candidate (not published)
+## 0.3.0 - Bounded release
 
-Publication status in this entry is recorded at the 2026-12-21 candidate freeze.
+This entry describes the changes since 0.2.12 and the limits of the selected 0.3.0 distributions.
 
-- Keep QF-HCT3 as `EXPERIMENTAL` and QF-MITC4D-N and QF-MITC4D-D as
-  `RESEARCH`, with distinct identities. All three accept public input inspection;
-  public HCT3 resolution and MITC4D resolution are closed before assembly.
-  MITC4D validated recovery and export remain closed. No historical formulation
-  is substituted. The sealed HCT3 Q12 resource remains distributed for research
-  and archived-state verification. M2-J demonstrated numerical guard failures on
-  the documented AC80 and DAM80 large states, and no general safe mesh or size
-  boundary is claimed. Historical favorable witnesses and warnings retain their
-  exact scopes. See the [bounded HCT3 evidence](docs/capabilities/index.md#hct3-bounded-evidence).
-- Distribute the bounded, offline J10 geometry, F36 prefix and J34C archive
-  readers with explicit input paths; their historical failure and incomplete
-  statuses remain unchanged, and the original archives are not bundled.
-- Add the experimental paired `HEX8_L1_EXPERIMENTAL` route for the frozen J7
-  16×2×2 input. CLI and API qualification queries recognize only its
-  [archived signed weighted tip displacement](qualification/studies/j7_distorted_hex8_l1_16_native_030/).
-  The full model remains experimental and the generic rank guard is unchanged.
-- `qf_solver` is the supported Python facade. Import documented symbols such as
-  `solve_model` from `qf_solver`. The wheel still contains `solveur` as the
-  implementation package, with the top-level 0.2.x compatibility exports removed.
-- Replace `solveur-ef` with `qf-solver` and `python main_solveur.py` with
-  `python qf_solver.py` when running from a source checkout. The MITC4
-  compatibility tools remain available while their script and evidence consumers
-  are migrated.
-- The namespace migration itself preserves the model schemas and historical
-  qualification records. This statement concerns that migration only. Other
-  0.3.0 work includes the bounded L04-B-bis Gauss-point localization fix,
-  documented nonlinear and dynamics changes, and the separate experimental
-  shell kernels described above. Their evidence and restrictions remain
-  specific to the recorded cases. The candidate still uses the existing TET
-  verification mesher and Green–Lagrange kernel.
+### Interfaces and migration
 
-See the [API migration guide](docs/reference/api_stability.md).
+- Add `preflight_model` and `qualification_scope` to the existing `qf_solver`
+  facade. Keep `qf-solver` and the separate MITC4 compatibility command.
+  Remove top-level `solveur` compatibility exports, `solveur-ef` and the
+  `main_solveur.py` launcher. Use `python qf_solver.py` from a checkout.
+- Include selected frozen inputs, two installed guides and offline J10
+  geometry, F36 prefix and J34C archive readers. Supply authenticated
+  inputs separately. The readers preserve historical failure states.
+
+### Elements and analysis
+
+- Add paired experimental HEX8-L1 and mean-divergence HEX8-EAS6 with
+  local QR condensation and recovery. Keep the two specialized J7 tools
+  distinct from the internal SRI kernel. The frozen J7 decision covers
+  one archived signed weighted displacement.
+- Add QUAD8 nodal traction on HEX20 and distinguish regular-L2 bending
+  from the archived R4 two-word force and moment observations. Preserve
+  the failed single-word check and the TET4-L3 energy failure.
+- Record exact MITC3 and MITC4 static, modal, harmonic and Newmark cases,
+  including the 2 mm and 20 mm MITC4 plates. Scordelis–Lo covers two
+  signed displacements only. Refinement, shear, pre-twisted beam and
+  Raasch limitations remain.
+- Add explicit input inspection for QF-HCT3 (`EXPERIMENTAL`) and
+  QF-MITC4D-N and QF-MITC4D-D (`RESEARCH`). All three refuse public
+  resolution before assembly and have qualification `NONE`. No automatic
+  substitution is made. Preserve the HCT3 Q12 threshold of `1e-8`, the AC80/DAM80
+  failures and closed MITC4D validated recovery and export.
+
+### Numerical corrections and evidence
+
+- Use relative gradients on the TET4 and HEX8 Total Lagrangian paths.
+  Add bounded C24 continuation and secant prediction, F36 compensated
+  TET10 updates and restart controls, and opt-in EAS and Newton residual
+  checks. The F36 step-78 failure remains.
+- Refine Coulomb contact checks and opening and reclosure memory.
+  Preserve the restricted B* scope and the negative parent decision.
+- Record J23 Newmark transfer and L03 modal and temporal comparisons.
+  Correct reduced harmonic provenance in L03-B2-bis and TET10 Gauss
+  locations in L04-B-bis. Retain the C48 stress discrepancy and the
+  original warnings. Extend compatible shell-frame recovery.
+- Reconcile software and distribution checks and the L01 comparison
+  records. No scientific status changes follow from CI. Full repository
+  distribution remains outside the selected package review.
+
+### Reproduction and distribution
+
+- Distinguish the self-contained mesh and scope checks from comparisons
+  requiring external tools or original data. Document the results and
+  limits of historical studies where figures or archives cannot be
+  redistributed. No replay or replacement result is implied.
+- Preserve the historical `G03=FAIL` and `WP14=HOLD_NOT_PROMOTED` decisions.
+
+See the [release notes](docs/whats-new/0.3.0.md),
+[reproduction guide](docs/verification/reproduction-0.3.0.md),
+[capability matrix](docs/capabilities/0.3.0.md),
+[bounded HCT3 evidence](docs/capabilities/index.md#hct3-bounded-evidence)
+and [API migration guide](docs/reference/api_stability.md).
 
 ## 0.2.12 - Released (2026-11-08)
 

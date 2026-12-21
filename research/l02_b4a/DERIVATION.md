@@ -1,6 +1,6 @@
 # Du sommet réel au point de calcul
 
-[Rapport](REPORT.md) · [Critères antérieurs au calcul](PROTOCOL.md) · [Rejeu](METHODS.md)
+[Rapport](REPORT.md) · [Critères antérieurs au calcul](PROTOCOL.md) · [Méthodes et limites de lecture](METHODS.md)
 
 Le raisonnement concerne la petite déformation du quadrilatère isotrope de la wheel B2a. Il porte sur la rigidité statique. La rotation du repère est une rotation propre. Le transport entre deux points est une hypothèse cinématique de bras rigide. Elle est exacte pour les six champs rigides infinitésimaux. Son prolongement à un champ déformant reste une hypothèse de modélisation.
 
@@ -85,3 +85,6 @@ M_x(g)-M_{x'}(g)=\sum_{e,i}(x_i-x'_{ei})\times f_{ei}=\Delta M.
 $$
 
 Chaque élément a sa propre projection du même nœud. Utiliser une projection moyenne après assemblage changerait l’identité. Le résidu natif vaut interne moins appliqué. Sur les appuis il donne les réactions, sur les DDL libres il subsiste numériquement. Par conséquent $M_{\rm appliqué}+M_{\rm réactions}+M_{\rm libre}=M_x(g)$ à l’erreur d’accumulation près. La comparaison directe avec ΔM laisse aussi le petit moment projeté. Le signe du défaut est l’opposé de celui du couple de transport. Cette équation explique un défaut passé. Elle ne prédit pas la solution en déplacement d’un autre système.
+
+
+**Portée des documents publics.** Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

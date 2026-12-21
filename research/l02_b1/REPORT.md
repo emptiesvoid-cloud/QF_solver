@@ -4,7 +4,7 @@
 
 **Réserve d’exploitation commune.** Une déformation nodale obtenue en moyennant des composantes dans plusieurs repères locaux ne se lit pas comme un tenseur XY. Le patch régulier MITC3 en donne un contre-exemple directement dans l’export JSON. Pour cette étude, utiliser les résultats élémentaires avec leurs axes et la reconstruction en repère commun.
 
-[Tableaux des 24 cellules](summary/TABLES.md) · [Données CSV](summary/cells.csv) · [Agrégat JSON](summary/results.json) · [Résidus dyadiques et nœud témoin](READBACK.md) · [Méthode](METHODS.md) · [Preuves et reproduction](EVIDENCE.md)
+[Tableaux des 24 cellules](summary/TABLES.md) · [Données CSV](summary/cells.csv) · [Agrégat JSON](summary/results.json) · [Résidus dyadiques et nœud témoin](READBACK.md) · [Méthode](METHODS.md) · [Provenance historique](EVIDENCE.md)
 
 ## Ce que les calculs ont établi
 
@@ -87,3 +87,6 @@ Clore B1 avec les deux échecs de cisaillement MITC3, les réserves de quadratur
 B2 peut d’abord traiter le repère nodal sans résolution globale. Réutiliser les quatre patchs et les deux plaques distordues archivés, comparer une moyenne en repère commun à la moyenne publiée, distinguer les scalaires des tenseurs et formuler un contrat explicite de repère pour les sorties. Ensuite seulement, sous mandat distinct, proposer au plus quatre calculs de coques courbes sur un témoin documenté, deux familles et deux tailles, avec oracle, conventions de rotations et budget fixés avant exécution. Aucun calcul B2 n’a été lancé.
 
 Les douze états A3/A3-bis du cube restent inchangés. TET4 N3 conserve son échec `e_s = 0,061536068627070124 > 0,05`. Les limites des contraintes reconstruites, l’absence du journal de build A3 et le [FAIL L01 historique](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49389136044) demeurent. Aucun rejeu A3, calcul J7, changement produit, fusion ou publication de release.
+
+
+**Portée des documents publics.** Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

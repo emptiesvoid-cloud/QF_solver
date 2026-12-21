@@ -1,6 +1,6 @@
 {
   "archive_bytes": 117545,
-  "archive_dir": "C:\\qf_mitc030_exact_controller\\.codex\\development-runs\\worktrees\\mitc3_frf_030_exact_r2\\physical\\9b3a9e34e1c9",
+  "archive_dir": "[LOCAL_PATH_WITHHELD_001]",
   "aster_completed_files": [
     "aster-00.json",
     "aster-01.json",
@@ -18,14 +18,14 @@
       "identity": {
         "branch": "diagnostic/mitc3-frf-exact-controller",
         "head": "a4895eff3f9ea26ced0542cba6097e4aa30ade3c",
-        "root": "C:\\qf_mitc030_exact_controller",
+        "root": "[LOCAL_PATH_WITHHELD_002]",
         "status_short": "",
         "tree": "7250a9846c88e1b05601f88cb0fb5f932388485e"
       },
       "runtime": {
         "psutil_version": "7.2.2",
         "pytest_version": "8.4.1",
-        "python_executable": "C:\\Python313\\python.exe",
+        "python_executable": "[LOCAL_PATH_WITHHELD_003]",
         "python_version": "3.13.1"
       },
       "sha256": {
@@ -39,16 +39,16 @@
     "docker": {
       "context": "desktop-linux",
       "daemon": "0fe27a36-393f-4a01-ab6d-e30a3f14160e 2",
-      "executable": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+      "executable": "[LOCAL_PATH_WITHHELD_004]",
       "image": "sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435"
     },
     "historical_ledgers": {
       "c2e4e71b388c": {
-        "path": "C:\\Users\\fari\\Documents\\qf_solver\\.codex\\development-runs\\node-attempt-ledger-mitc3-frf-030-capture-r1.json",
+        "path": "[LOCAL_PATH_WITHHELD_005]",
         "sha256": "418158ba1c07b2d4249c894123b682bfe783611e231e5580bfdd9de02b4ea9b0"
       },
       "f0adf0cb1c85": {
-        "path": "C:\\Users\\fari\\Documents\\qf_solver\\.codex\\development-runs\\node-attempt-ledger-mitc3-frf-030.json",
+        "path": "[LOCAL_PATH_WITHHELD_006]",
         "sha256": "4106c5cf9e5e959cb0e771e83c0dcf46cadeca3fff626af65e7c2e3998c86298"
       }
     },
@@ -66,21 +66,21 @@
     "source": {
       "branch": "diagnostic/mitc3-frf-exact-guard",
       "head": "0c894169ed036e8f9e4653d2c72b258768e9fbc6",
-      "root": "C:\\qf_mitc030_exact",
+      "root": "[LOCAL_PATH_WITHHELD_007]",
       "src_sha256": "e3749c7c9188d53d876eaef9e6e6f0398a5d6d44e0f59c0897f9386edf9854ad",
       "status_short": "",
       "tree": "b8f9bfc1e7e55cbe096497c7f509212894b8b560"
     }
   },
   "command": [
-    "C:\\Python313\\python.exe",
+    "[LOCAL_PATH_WITHHELD_003]",
     "-B",
-    "C:\\qf_mitc030_exact_controller\\scripts\\development_autonomous_mitc3_exact.py",
+    "[LOCAL_PATH_WITHHELD_008]",
     "_child",
     "execute",
-    "C:\\qf_mitc030_exact_controller\\.codex\\development-runs\\worktrees\\mitc3_frf_030_exact_r2\\physical\\9b3a9e34e1c9\\capture",
+    "[LOCAL_PATH_WITHHELD_009]",
     "qf-mitc3-exact-9b3a9e34e1c9",
-    "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE"
+    "[LOCAL_PATH_WITHHELD_010]"
   ],
   "container_memory": {
     "peak_anon_plus_shmem_bytes": 309354496,
@@ -274,7 +274,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "ledger_path": "C:\\qf_mitc030_exact_controller\\.codex\\development-runs\\node-attempt-ledger-mitc3-frf-030-exact-r2.json",
+  "ledger_path": "[LOCAL_PATH_WITHHELD_011]",
   "mechanics": "PASS",
   "owner_receipt": {
     "receipt": {

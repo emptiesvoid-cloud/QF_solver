@@ -15,7 +15,10 @@ import subprocess
 import tarfile
 from zipfile import ZipFile
 
-from scripts.check_publication_metadata import check_publication_metadata
+if __package__:
+    from scripts.check_publication_metadata import check_publication_metadata
+else:
+    from check_publication_metadata import check_publication_metadata
 
 PROFILE = "PYPI_030_BOUNDED"
 TAG = "v0.3.0"

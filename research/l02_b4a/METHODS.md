@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # L02-B4a · Méthodes, provenance et reproduction
 
 [Décision](REPORT.md) · [Dérivation](DERIVATION.md) · [Critères](PROTOCOL.md) · [Environnement](installation.json) · [Registre des jobs](receipts.json) · [Livraison](delivery.json)
@@ -13,9 +15,9 @@ La [PR B4 #193](https://github.com/emptiesvoid-cloud/QF_solver/pull/193) était 
 | Gel B4, ancêtre de la tête B4 | `a730982383691767bc59dea40eea221db767bde2` |
 | Tête B4 | `9b42c0659ed2922c2ce07d22b9ddc0316b67cffd` |
 | Fusion synthétique B4, parents cible puis tête | `015fe5663773632ae886748151991b42eb954930` |
-| [Archive B2a](https://github.com/emptiesvoid-cloud/QF_solver/blob/cf06504fc3f75ce771b2a365560e60e4cb986da1/research/l02_b2a/L02-B2a-public.zip), 116 fichiers hors index | `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` |
+| Archive B2a historique, non redistribuée ([limites de la projection](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md)), 116 fichiers hors index | `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` |
 | Wheel qf_solver-0.3.0-py3-none-any.whl | `ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39` |
-| [Archive B4 publique](https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/L02-B4-public.zip), 418 fichiers hors index | `971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7` |
+| Archive B4 historique, non redistribuée ([limites de la projection](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md)), 418 fichiers hors index | `971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7` |
 | Archive B4 locale complète, 419 fichiers hors index | `cd4b14413bec16d2e08a1bbf16b58c68db20389da037649af45711093533e352` |
 | [Gel B4a](https://github.com/emptiesvoid-cloud/QF_solver/commit/2d9f61349226dfed208bc392f73206d6b02c0877) | `2d9f61349226dfed208bc392f73206d6b02c0877` |
 | [Empreintes du gel](freeze.json) | `f3a9033273eb08866a7372e7b5c9e60cbcdc117e472f1d8aacc1b219ec87da1e` |
@@ -23,7 +25,7 @@ La [PR B4 #193](https://github.com/emptiesvoid-cloud/QF_solver/pull/193) était 
 
 La wheel provient du ZIP B2a, avec comparaison octet par octet à celle du ZIP complet B4. Les matrices, vecteurs, exports natifs et tableaux de gauchissement et d’énergie correspondants des deux ZIP B4 ont été comparés. Les 658 entrées de l’inventaire B2a concordent avec Git. Les 570 fichiers des paquets installés concordent avec la wheel et les sources inventoriées. La différence Git de `src/` et `pyproject.toml` entre B2a et la cible est vide. Seule la wheel installée fournit les modules de calcul. Aucune construction de remplacement.
 
-Le dossier de campagne est `E:/qf_l02_b4a_20261215`, avec worktree `repo` et environnement `venv` distincts. L’archive locale d’origine est `E:/qf_l02_b4_20261215/delivery/L02-B4-full.zip`. Les documents [REPORT](https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/REPORT.md), [METHODS](https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/METHODS.md), le contrat, les résultats et le fichier de moments B4 restent des références historiques. Les décisions de B4a ne modifient aucun statut antérieur.
+Le dossier de campagne est `[LOCAL_PATH_WITHHELD_001]`, avec worktree `repo` et environnement `venv` distincts. L’archive locale d’origine est `[LOCAL_PATH_WITHHELD_002]`. Les documents [REPORT](https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/REPORT.md), [METHODS](https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/METHODS.md), le contrat, les résultats et le fichier de moments B4 restent des références historiques. Les décisions de B4a ne modifient aucun statut antérieur.
 
 ## Calcul et indépendance
 

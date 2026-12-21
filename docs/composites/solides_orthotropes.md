@@ -298,17 +298,31 @@ conditions aux limites et l'assemblage. Cette correlation couvre
 
 ![Eprouvette perforee QF_solver](../assets/reviews/orthotropic_perforated_qf.png)
 
+
 ![Eprouvette perforee CalculiX](../assets/reviews/orthotropic_perforated_calculix.png)
 
+Pour l’éprouvette perforée, CalculiX compare le champ nodal du modèle TET4 orthotrope orienté à 30° autour de Z. L’écart du champ est compatible avec la précision d’écriture du fichier FRD.
+
+
 ![Eprouvette perforee Code_Aster](../assets/reviews/orthotropic_perforated_code_aster.png)
+
+La comparaison Code_Aster de l’éprouvette perforée utilise la même orientation et le même chargement réparti. Le tableau distingue le champ de déplacement du pic de von Mises, pour ce cas uniquement.
+
 
 ### Equerre 3D
 
 ![Equerre QF_solver](../assets/reviews/orthotropic_lbracket_qf.png)
 
+
 ![Equerre CalculiX](../assets/reviews/orthotropic_lbracket_calculix.png)
 
+Pour l’équerre à angle rentrant, la comparaison CalculiX porte sur le champ de déplacement sous effort transversal. Les valeurs du tableau sont limitées par la précision du champ nodal FRD.
+
+
 ![Equerre Code_Aster](../assets/reviews/orthotropic_lbracket_code_aster.png)
+
+Le cas équerre utilise une orientation à 25° autour de Z. La comparaison Code_Aster examine le champ nodal et le pic de von Mises pour ce chargement et cette orientation.
+
 
 Reproduction complete :
 
@@ -430,7 +444,11 @@ chargement axial uniaxial. Les orientations curvilignes, les sollicitations
 multiaxiales et une structure complexe sont toujours a verifier avant toute
 extension du domaine d'emploi.
 
+
 ![Correlation Newmark orthotrope avec Code_Aster](../assets/reviews/orthotropic_code_aster_newmark.png){ .result-figure }
+
+Dans le témoin Newmark orthotrope axial, l’accord sur le pic de UX concerne une discrétisation et une sollicitation uniaxiales communes. Il ne couvre pas les orientations courbes ni les chargements multiaxiaux.
+
 
 ```powershell
 python .\scripts\run_orthotropic_modal_newmark_vnv.py `

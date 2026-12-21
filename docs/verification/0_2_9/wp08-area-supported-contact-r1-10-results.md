@@ -101,4 +101,9 @@ Historical R1.9 FAIL evidence remains preserved. No replay, independent global F
 
 Treat R1.10 as successful **experimental execution**, but retain the slip refinement outcome as unresolved. Before making a formal WP08 claim, decide and freeze a follow-up investigation that checks the M3 loss of edge contact and explains the displacement discrepancy without changing acceptance thresholds after the fact. Any new mechanics or benchmark variant needs its own prospective binding and Owner authorization.
 
-Machine-readable hashes and case bindings: [R1.10 final audit](../../../qualification/0_2_9/wp08_surface_stiffness_remediation/area_supported_r1_10_20260926/r1_10_final_audit.json). The compact M2/M3 execution summary is [final.json](../../../qualification/0_2_9/wp08_surface_stiffness_remediation/area_supported_r1_10_20260926/M2_M3/final.json).
+Machine-readable hashes and case bindings: [R1.10 final audit](../../../qualification/0_2_9/wp08_surface_stiffness_remediation/area_supported_r1_10_20260926/r1_10_final_audit.json). The compact M2/M3 summary records the six diagnostic gates. M3 slip retained 87.5% of the nominal contact area and the slip displacement remained mesh-sensitive.
+
+> The original execution record is withheld. The public extract below preserves selected information only.
+
+
+The [public extract of the WP08 R1.10 area-supported contact](../../evidence/g03_public_projection/84567162bb366b1068f4.json) records the available details. It is a derived summary with a separate digest. The original file and its execution context cannot be reconstructed from this extract.

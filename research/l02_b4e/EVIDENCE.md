@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # L02-B4e · Piste de vérification
 
 ## Identités primaires
@@ -45,7 +47,7 @@ Environnement de référence Windows, CPython 3.13, dépendances exactes dans re
 Dans un répertoire vierge avec le code de la PR et le ZIP public, l'invocation de relecture suivante vérifie les empreintes avant d'exécuter uniquement les scripts locaux identiques aux pièces archivées. Utiliser un dossier de sortie neuf et l'enveloppe Windows ci-dessous pour la campagne.
 
 ```powershell
-python -I -B research/l02_b4e/replay.py research/l02_b4e/L02-B4e-public.zip E:/qf_b4e_replay
+python -I -B research/l02_b4e/replay.py research/l02_b4e/L02-B4e-public.zip [LOCAL_PATH_WITHHELD_001]
 ```
 
 La commande scientifique enregistrée est passée par supervise.py et le même adaptateur Job Object que B4d. Le superviseur accepte une racine isolée contenant repo, venv, data, les journaux et les sorties des portes précédentes. Pour l'étape replay, placer le ZIP dans package. Le lecteur ne charge aucune bibliothèque solveur. Il réexécute les cinq scripts de gate à summarize dans des processus neufs, exige un seul fil et compare les produits numériques à l'octet, à l'exception des métadonnées des bibliothèques liées de gate.json. La comparaison stricte peut révéler un changement de pile flottante sur un autre ordinateur.

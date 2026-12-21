@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "E:\qf_l02_a1_20261214\source\research\l02_a1\audit_primary.py", line 157, in <module>
-    main(sys.argv[1],sys.argv[2])
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "E:\qf_l02_a1_20261214\source\research\l02_a1\audit_primary.py", line 149, in main
-    'solver_limit':float(match.group(2)), 'returned_physical_state':False,
-                   ~~~~~^^^^^^^^^^^^^^^^
-ValueError: could not convert string to float: '1.000000e-07.'

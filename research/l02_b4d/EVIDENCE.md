@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # L02-B4d · Chaîne de preuve et reproduction
 
 ## Sources et gel
@@ -21,7 +23,7 @@ Le protocole e14534411cd04c16323969df4d61948b2ded3f84 précède les mesures. Le 
 
 Python 3.13.1, NumPy 2.2.6, SciPy 1.15.2, OpenBLAS 0.3.29 et 0.3.28 à un fil. Installation dédiée depuis [les versions gelées](requirements-windows.txt). [supervise.py](supervise.py) appelle l’adaptateur Windows vérifié sous verrou. Chaque reçu porte l’empreinte de sa commande, les journaux, le temps facturé, le cumul, le commit de pointe du Job Object et le décompte final des processus. Les [reçus avant empaquetage](RECEIPTS.json) et le [complément de clôture](DELIVERY.json) forment un seul registre. Les contrôles CI standard sont séparés.
 
-La première extraction inputs s’est arrêtée sur une hypothèse incorrecte du lecteur concernant la présence de SHA256.json dans B4a. Le [lecteur initial](incidents/inputs-original.py.txt), son erreur et le temps sont conservés. Le lecteur corrigé vérifie l’égalité binaire avec le ZIP Git, le SHA-256 complet et les CRC des 53 membres de B4a. Les cinq autres ZIP ont un manifeste interne vérifié. Le reçu inputs-zip clôt cet incident avant toute mesure ou factorisation.
+La première extraction inputs s’est arrêtée sur une hypothèse incorrecte du lecteur concernant la présence de SHA256.json dans B4a. Le lecteur initial (source historique non distribuée ici), son erreur et le temps sont conservés. Le lecteur corrigé vérifie l’égalité binaire avec le ZIP Git, le SHA-256 complet et les CRC des 53 membres de B4a. Les cinq autres ZIP ont un manifeste interne vérifié. Le reçu inputs-zip clôt cet incident avant toute mesure ou factorisation.
 
 | Opération par opérateur | Nombre |
 |---|---:|
@@ -54,12 +56,12 @@ Les CSV utilisent le point décimal, les unités SI et des fractions de 0 à 1 p
 
 ## Archives
 
-Le [ZIP public](L02-B4d-public.zip) contient les données requises, les vecteurs, les matrices creuses, les reçus de mesure, les scripts, les six figures, le HTML et SHA256.json. Les dossiers study, spectral et b4c conservent les entrées historiques B4c. Les dossiers spectrum et analysis décrivent B4d. Le ZIP local L02-B4d-full.zip ajoute les six archives sources et les deux wheels historiques. Les deux livraisons sont dans E:/qf_l02_b4d_20261215/delivery/. Les manifestes de clôture sont extérieurs aux ZIP pour éviter une empreinte circulaire. Le fichier [SHA256SUMS](SHA256SUMS) couvre tous les fichiers publiés sauf lui-même.
+Le ZIP historique, non redistribué dans cette version ([limites de la projection](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md)), contenait les données requises, les vecteurs, les matrices creuses, les reçus de mesure, les scripts, les six figures, le HTML et SHA256.json. Les dossiers study, spectral et b4c conservent les entrées historiques B4c. Les dossiers spectrum et analysis décrivent B4d. Le ZIP local L02-B4d-full.zip ajoute les six archives sources et les deux wheels historiques. Les deux livraisons sont dans [LOCAL_PATH_WITHHELD_001] Les manifestes de clôture sont extérieurs aux ZIP pour éviter une empreinte circulaire. Le fichier [SHA256SUMS](SHA256SUMS) couvre tous les fichiers publiés sauf lui-même.
 
 Pour vérifier les résultats sans relancer le spectre, contrôler d’abord l’empreinte externe du ZIP. Dans un environnement Windows isolé avec les versions fixées, utiliser le lecteur suivant sous la même supervision depuis le dossier scientifique, avec un répertoire neuf.
 
 ```powershell
-python -I -B replay.py L02-B4d-public.zip E:/qf_b4d_independent_read
+python -I -B replay.py L02-B4d-public.zip [LOCAL_PATH_WITHHELD_002]
 ```
 
 [replay.py](replay.py) contrôle tous les membres et le gel des entrées publiques avant d’appeler [review.py](review.py) dans un processus distinct. La relecture réassemble directement depuis les Ke archivées et utilise les matrices avant homogénéisation, une sommation compensée et les petites décompositions symétriques projetées. Elle ne réimporte pas le lecteur principal, ne charge pas QF et ne factorise aucune matrice globale. La deuxième preuve [proof.py](proof.py) établit indépendamment les inégalités locales par reste de Gram à diagonale dominante positive. Indépendance de code et de processus avec les mêmes données et le même auteur.

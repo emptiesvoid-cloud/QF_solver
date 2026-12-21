@@ -4,20 +4,13 @@ Le [rapport scientifique](REPORT.md) et la [revue HTML](REVUE.html) réunissent 
 
 ## Intégrité
 
-L’[archive publique reproductible](evidence.tar.xz) contient 185 fichiers indexés et pèse 84 648 744 octets. SHA-256 `4fa2410eaa344badcc181854ceb66db9c16d41b92bb82e50bb099e734d06085f`. [Inventaire d’archive](archive.json) et [manifeste du dossier](SHA256SUMS.txt). La preuve B3c d’origine est imbriquée à l’octet. Les chemins locaux de 28 journaux ou fichiers de commande reçoivent des alias. L’inventaire embarqué conserve leurs empreintes originales. Les tableaux numériques, opérandes et sources gardent leurs octets.
+La [projection publique partielle](../../docs/evidence/g03_public_archives/l02_b3d-projection.tar.xz) conserve les seuls membres retenus après revue. Les journaux, commandes et reçus retirés empêchent de reconstituer l’archive historique. Les anciens SHA-256 et manifestes ne valident pas cette projection. Le rejeu complet exige les originaux authentifiés.
 
 ## Relecture reproductible
 
-Dans un espace dédié, avec Python 3.13 et les dépendances épinglées dans [requirements.txt](requirements.txt), les commandes suivantes vérifient et extraient un nouveau dossier puis exécutent uniquement des contrôles de lecture. Les prérequis incluent Python 3.13 pour `math.fma`, NumPy et SciPy. Aucune wheel QF n’est nécessaire.
+La relecture historique utilisait Python 3.13 et les dépendances épinglées dans [requirements.txt](requirements.txt). Le rejeu exact nécessite la collection initiale. Les prérequis incluent Python 3.13 pour `math.fma`, NumPy et SciPy. Aucune wheel QF n’est nécessaire.
 
-```powershell
-$env:OPENBLAS_NUM_THREADS = '1'
-$env:MKL_NUM_THREADS = '1'
-$env:OMP_NUM_THREADS = '1'
-$env:BLIS_NUM_THREADS = '1'
-python -I -B archive_io.py unpack evidence.tar.xz preuve-b3d
-python -I -B archive_io.py replay preuve-b3d verification-b3d
-```
+La procédure de relecture historique dépend de l’archive complète et de ses reçus. Elle n’est pas autonome dans cet arbre.
 
 Le lecteur retrouve les résidus FMA et dyadiques, la reconstruction des champs, les énergies, les largeurs et les phases, sur les résultats corrigés enregistrés. Cette commande n’exécute pas de factorisation. L’environnement de production a fait passer ces opérations dans le Job Object Windows. Les commandes de résolution du banc sont conservées comme reçus d’exécution, avec les réservations consommées. Les méthodes locales ne chargent aucun module du produit.
 

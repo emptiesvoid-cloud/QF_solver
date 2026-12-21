@@ -340,6 +340,23 @@ tool or artifact is unavailable.
 - `verify_large_qualification(path: str | Path, *, target_dofs: int = 1000000, max_solver_residual: float = 1e-06) -> LargeQualificationVerification` — verify large qualification evidence; `PROVISIONAL`.
 - `write_petsc_profile_report(profile_paths: tuple[str | Path, ...], output_dir: str | Path, *, labels: tuple[str, ...] | None = None) -> dict[str, object]` — write PETSc profile reports; `PROVISIONAL`.
 
+## Explicit experimental shell imports
+
+The 0.3.0 facade adds twelve explicit names outside `__all__`.
+Use `experimental_model_from_dict` or `load_experimental_model` for the
+separate `qf.experimental.shell/1` envelope. Use `inspect_experimental_model`
+and `save_experimental_model` for inspection and input serialization.
+`ExperimentalShellModel`, `ShellIdentity`, `ShellAvailability`,
+`ShellInspection` and `ExperimentalShellError` identify the model, its
+selection, status, report and errors.
+
+`solve_experimental_model` refuses all three public solves before assembly.
+`recover_experimental_shell` and `save_experimental_result` retain separate
+provenance and verdict checks for eligible HCT3 archives. Validated MITC4D
+recovery and export remain closed. The [inspection example](../getting-started/0.3.0.md)
+uses this separate interface. The normal `preflight_model` and
+`qualification_scope` contracts are described in the [scope tables](../verification/0.3.0.md).
+
 ## Public CLI boundary
 
 The supported console command is `qf-solver`. It exposes the documented model,

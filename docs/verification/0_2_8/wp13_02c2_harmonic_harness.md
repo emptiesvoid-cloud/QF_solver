@@ -14,7 +14,7 @@ WP13-02C harmonic campaign and does not modify its contract, gates, solver
 formulation, result manifest or archive.
 
 The corrected record is
-[manifest.json](https://github.com/emptiesvoid-cloud/QF_solver/blob/0b356330bdbf63ca6c0406d9a5f816bd75246764/qualification/0_2_8/wp13_02c2_harmonic_harness/manifest.json)
+historical manifest.json (original evidence retained separately)
 with its machine-readable micro-check arrays in
 [wp13_02c2_harness_arrays.npz](https://github.com/emptiesvoid-cloud/QF_solver/blob/0b356330bdbf63ca6c0406d9a5f816bd75246764/qualification/0_2_8/wp13_02c2_harmonic_harness/wp13_02c2_harness_arrays.npz).
 The evidence schema is

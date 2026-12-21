@@ -164,8 +164,8 @@ son manifeste.
 `ELAS_ORTH` pour les modelisations de coques stratifiees DKT/DST. La campagne
 `VNV-COMP-NAFEMS-R0031-CODEASTER-004` execute Code_Aster 18.1.0 DST/DSQ dans
 une image Docker epinglee et obtient un verdict `PASS_EXTERNAL_CORRELATION`.
-La formulation et les commandes sont decrites dans les
-[manuels Code_Aster](https://www.code-aster.org/V2/doc/v11/fr/man_u/u4/u4.42.03.pdf).
+La formulation et les commandes sont decrites dans la
+[notice Code_Aster U4.42.03, DEFI_COMPOSITE](https://code-aster.org/doc/v17/manuals/man_u/u4/u4.42.03/index.html) (notice v17, référence historique v11).
 
 <a id="ref-comp-nafems-r0031"></a>
 **REF-COMP-NAFEMS-R0031.** NAFEMS R0031/1,

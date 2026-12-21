@@ -2,7 +2,7 @@
 
 **Décision pour 0.3.0.** Proposer un développement contrôlé B4b. Le changement de point d’application manque dans la cinématique native. Sur les douze géométries examinées, un bras rigide signé et son dual rétablissent les invariances élémentaires visées. La précision mécanique de ce prolongement aux déplacements déformants reste ouverte. **Le produit demeure inchangé et les quatre refus B4 restent des refus.**
 
-[Dérivation](DERIVATION.md) · [Protocole gelé](PROTOCOL.md) · [Méthodes et rejeu](METHODS.md) · [Opérateurs](data/operators.json) · [Mouvements](data/rigid.csv) · [Archive](L02-B4a-public.zip) · [Empreintes](SHA256.json)
+[Dérivation](DERIVATION.md) · [Protocole gelé](PROTOCOL.md) · [Méthodes et limites](METHODS.md) · [Opérateurs](data/operators.json) · [Mouvements](data/rigid.csv) · [Empreintes historiques](SHA256.json). L’archive intégrale B4a n’est pas redistribuée.
 
 ## 1. Du défaut extérieur à l’élément
 
@@ -105,3 +105,9 @@ La [relecture rationnelle complémentaire](roundoff.json), choisie après observ
 4. Si les essais élémentaires le justifient et après autorisation distincte, vérifier sur assemblages les patchs, la stabilité, la convergence, le verrouillage et les champs. Envisager ensuite une nouvelle comparaison FY/FZ de la poutre pré-vrillée avec raffinements et références gelées. Toute solution devrait être nouvelle et passer les contrôles publics existants.
 
 Aucun développement B4b, changement produit, fusion ou acte de qualification dans cette livraison.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+**Portée des documents publics.** Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

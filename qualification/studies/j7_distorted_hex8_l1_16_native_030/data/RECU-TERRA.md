@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Reçu Terra — J7 HEX8-L1 natif 16×2×2
 
 Verdict : recevabilité scientifique favorable pour une décision Owner strictement limitée à la flèche pondérée signée de cet état et de ce modèle, sous réserve de préserver les exclusions et WARNING. L'essai scellé constitue une exécution native du cas inscrit ; il ne qualifie ni le modèle entier, ni HEX8-L1 en général, ni une nouvelle sortie calculée. L'Owner décide la publication ou qualification de l'observable. Aucun lancement, résolution ni réservation par cet audit.
@@ -14,4 +16,4 @@ Limites rejouées : 36 translations nodales identiques pour deux champs de cisai
 
 Sortie publique PASS numérique et WARNING : « Maturity 'experimental' is used under profile 'engineering'. » et « Qualification scope 'unscoped' is not readiness PASS. » Aucun blocage affiché. Une qualification par observation ne doit effacer ni ces avertissements ni le verdict de portée du modèle.
 
-Reproduction sans solve : python -I -S -B E:/QF-J7-L1-native-030/terra/independent.py ; E:/QF-J7-L1-native-030/trial-venv/Scripts/python.exe -I -B E:/QF-J7-L1-native-030/terra/rank.py. Scripts et mesures SHA-256 respectifs : independent.py 8e250647bd73b2be36fe54e25eeacdd6ef1e686d432818bf21f3dae4b2252778 ; rank.py 16ff1e5daf5bad943e44ccbda615b1b4d8228aa77bf25f735cb29893b58fbd85 ; measures.txt 5dc0d35c7f949925664f4a913aa9065b4b3336a66ecc2843b435b1fabfd8f345 ; rank.json 0843f0e8f21834a912c4bd4816aaa2e54e9f05a6d164726f2a480417941acd08.
+Reproduction sans solve : python -I -S -B [LOCAL_PATH_WITHHELD_001] ; [LOCAL_PATH_WITHHELD_002] -I -B [LOCAL_PATH_WITHHELD_003] Scripts et mesures SHA-256 respectifs : independent.py 8e250647bd73b2be36fe54e25eeacdd6ef1e686d432818bf21f3dae4b2252778 ; rank.py 16ff1e5daf5bad943e44ccbda615b1b4d8228aa77bf25f735cb29893b58fbd85 ; measures.txt 5dc0d35c7f949925664f4a913aa9065b4b3336a66ecc2843b435b1fabfd8f345 ; rank.json 0843f0e8f21834a912c4bd4816aaa2e54e9f05a6d164726f2a480417941acd08.

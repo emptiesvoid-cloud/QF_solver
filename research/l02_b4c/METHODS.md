@@ -15,7 +15,7 @@ La branche de recherche part de 451b6e124701248142513a3226d949123c7c0b9d sur 0.3
 | Produit B4b | a334b82235fde9315cbe4e9a9be98cfd1b4004b7 |
 | Wheel K₁ | c7a7c688ff05f939e3b6b05aa977e1b3552660ba1447eca0401dd39c11430176 |
 
-Le lecteur [inputs.py](inputs.py) compare les manifestes des ZIP, les octets entre archives, le modèle, les états, les opérandes, les extractions natives et les six modules des wheels avec Git. Il ne substitue aucune version installée. Les découpages publics des états natifs conservent les empreintes des fichiers complets, statuts, contrôles d’équilibre, repères et DDL. Les objets complets sont dans la livraison Owner. Les conventions continues de B5a sont lues au commit 54d844d3654759026ace03508d5db586992af06e.
+Le lecteur historique comparait les manifestes, modèles, états, opérandes et modules des deux wheels avec leurs identités Git. Les extraits publics conservent les empreintes des fichiers complets, statuts, contrôles d’équilibre, repères et DDL. Les objets complets ne sont pas redistribués. Les conventions continues de B5a sont identifiées par le commit `54d844d3654759026ace03508d5db586992af06e`.
 
 Le [protocole](PROTOCOL.md) précède les mesures au commit 92a4ef92d3bddfe2f48eb0bc7ae6f9b90f4cc73f. Le premier gel des entrées et lecteurs est 67590df8b05732ac8b4f2ca13350e642448600bc. Les corrections instrumentales ont été gelées avant reprise. La [liste finale](freeze.json) est celle du commit f53bdab1b05e943586fe6519c44fecd2ee5a80ea. La lecture complémentaire des cordes, des produits croisés rigide-déformant et des angles entre espaces est descriptive. Elle n’introduit aucun critère rétrospectif.
 

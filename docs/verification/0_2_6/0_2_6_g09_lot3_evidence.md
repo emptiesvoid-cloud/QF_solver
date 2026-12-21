@@ -31,7 +31,13 @@ acceptance criterion. Its transition warning is just above the predeclared
 predeclared adapter limits. This keeps the external statement bounded and
 prevents the transition warning from being hidden by active-branch reporting.
 
+
 ![External contact curves on the second TET4 mesh](../../assets/reviews/g09_lot3_contact_code_aster_curves_mesh6.png)
+
+The TET4 mesh comparison retains the active-branch agreement and the transition warning separately. The transition error is about 5.26% on the 6×4×4 mesh, above the 5% warning limit. The complete gap curve remains sensitive to the penalty and exact-constraint formulations.
+
+*The removed figures cannot be redistributed in this documentation. The summaries describe recorded results and do not reproduce the plots.*
+
 
 The Code_Aster structural curve has ten load points. Its overall normalized
 gap-curve difference is `0.5499121110155485` on the `8x4x4` run and

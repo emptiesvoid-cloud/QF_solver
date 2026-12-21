@@ -41,11 +41,11 @@
     "C": "tests/l02_a1/test_cases.py::test_l02_a1_C_mean_4",
     "D": "tests/l02_a1/test_cases.py::test_l02_a1_D_hex8_4"
   },
-  "output_root": "E:\\qf_l02_a1_20261214\\run",
-  "python": "E:\\qf_l02_a1_20261214\\venv\\Scripts\\python.exe",
+  "output_root": "[LOCAL_PATH_WITHHELD_001]",
+  "python": "[LOCAL_PATH_WITHHELD_002]",
   "qualification": "development only; no promotion",
-  "root": "E:\\qf_l02_a1_20261214\\source",
+  "root": "[LOCAL_PATH_WITHHELD_003]",
   "schema": "qf-l02-a1-development-v1",
-  "wheel": "E:\\qf_l02_a1_20261214\\wheel\\qf_solver-0.3.0-py3-none-any.whl",
+  "wheel": "[LOCAL_PATH_WITHHELD_004]",
   "wheel_sha256": "c9d77d5826e0b99c4572634b68bde8b6eb8f52e98f5cde736fd55175c7650b94"
 }

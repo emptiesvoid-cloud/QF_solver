@@ -45,18 +45,9 @@ Le SHA-256 du checkpoint QF terminal d’origine est `31b6c7d2e949df91813b7292da
 
 ## Exemple de reprise high/low
 
-L’exemple HL05 restaure l’état accepté 1507 et l’état précédent 1472. La vérification locale hors FEM va jusqu’à la construction du prédicteur sécant du pas 1630. Le [modèle de reprise](resume/model.json) contient des références portables. Les deux modèles d’origine et leurs deux checkpoints sont dans [l’archive d’entrées](resume/accepted-inputs.zip). Les modèles historiques conservent leurs métadonnées et leurs empreintes. Leurs anciens chemins internes n’interviennent pas lors de la restauration de ces états.
+Le témoin HL05 porte sur la restauration des états acceptés aux pas 1472 et 1507, puis sur la construction du prédicteur sécant pour le pas 1630. Le [modèle de reprise](resume/model.json) décrit le contrat. La capture historique a obtenu quatre corrections et un déplacement moyen UZ de 0,206858127338 m. Le résidu restauré était de 6,81 × 10⁻¹¹ avec les deux mots et de 1,36 × 10⁻⁹ avec le seul mot haut, pour une tolérance de 10⁻⁹.
 
-Depuis un checkout installé avec `python -m pip install -e .`, contrôler l’identité des entrées, les appuis et la construction du prédicteur sans résoudre :
+Les deux modèles et leurs points de reprise ne sont pas redistribués avec cet exemple. Le script historique de restauration dépend de ces entrées. Le rejeu complet et le calcul sous charge ne sont donc pas reproductibles à partir de cette seule page. Les valeurs décrivent la capture conservée et ne qualifient pas une nouvelle trajectoire.
 
-```sh
-python examples/f36_tet10/resume.py
-```
 
-La commande affiche les pas 1472 et 1507, la cible 1630 et un rapport de prédiction voisin de 3,51428571429. L’option `--run` lance la résolution FEM de cet incrément. Les résultats décrits ci-dessous proviennent de la capture archivée. La commande de résolution requiert un nouveau dossier de sortie.
-
-```sh
-python examples/f36_tet10/resume.py --run results/f36-hl05
-```
-
-La capture HL05 archivée donne un segment convergé à `p = 0,6488853503184714`, quatre corrections, 10 584 mots bas non nuls, UZ moyen = 0,206858127338 m et une énergie de 10,9492767743 J. Le résidu libre restauré vaut 6,81e−11 avec les deux mots et 1,36e−9 avec le mot haut seul, pour une tolérance Newton de 1e−9. Le garde direct a accepté les quatre corrections. Le contrôleur complémentaire exact est configuré, avec recours conditionnel à `psutil` s’il doit être déclenché. Lors d’une résolution, l’exemple écrit un JSON et un checkpoint retenu au pas 1630. Le script contrôle le segment, la convergence, la présence du checkpoint et du mot bas, le déterminant positif, le résidu et les deux bornes du témoin Code_Aster (2 µm sur la flèche, 3e−5 relatif sur l’énergie Hammer4).
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.

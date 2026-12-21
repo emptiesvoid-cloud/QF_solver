@@ -1,0 +1,1177 @@
+{
+  "audit_status": "FAIL_CLOSED",
+  "campaign": "R3 expanded Code_Aster same-mesh correlation",
+  "case_count": 144,
+  "case_pass_count": 0,
+  "cases": {
+    "hex20_rectangular_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_001]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_002]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_003]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_004]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_005]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_006]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_007]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_008]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_009]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_010]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_011]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_rectangular_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_012]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_013]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_014]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_015]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_016]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_017]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_018]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_019]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_020]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_021]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_022]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_023]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_short_block_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_024]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_025]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_026]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_027]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_028]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_029]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_030]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_031]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_032]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_033]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_034]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_035]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex20_slender_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_036]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_037]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_038]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_039]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_040]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_041]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_042]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_043]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_044]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_045]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_046]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_047]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_rectangular_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_048]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_049]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_050]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_051]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_052]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_053]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_054]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_055]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_056]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_057]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_058]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_059]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_short_block_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_060]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_061]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_062]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_063]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_064]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_065]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_066]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_067]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_068]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_069]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_070]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_071]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "hex8_slender_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_072]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_073]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_074]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_075]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_076]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_077]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_078]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_079]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_080]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_081]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_082]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_083]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_rectangular_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_084]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_085]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_086]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_087]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_088]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_089]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_090]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_091]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_092]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_093]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_094]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_095]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_short_block_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_096]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_097]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_098]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_099]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_100]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_101]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_102]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_103]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_104]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_105]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_106]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_107]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet10_slender_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_108]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_109]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_110]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_111]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_112]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_113]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_114]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_115]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_116]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_117]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_118]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_119]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_rectangular_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_120]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_121]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_122]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_123]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_124]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_125]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_126]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_127]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_128]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_129]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_130]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_131]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_short_block_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_132]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h1_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_133]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h1_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_134]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h1_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_135]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h1_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_136]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h2_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_137]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h2_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_138]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h2_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_139]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h2_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_140]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h3_axial_x": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_141]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h3_combined_xyz": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_142]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h3_transverse_y": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_143]'"
+      ],
+      "status": "FAIL_CLOSED"
+    },
+    "tet4_slender_beam_h3_transverse_z": {
+      "errors": [
+        "missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_144]'"
+      ],
+      "status": "FAIL_CLOSED"
+    }
+  },
+  "contract_sha256": "91ca0b310763209fa010955e723e21d8d09ca6bc0141f5317d167bab711896e3",
+  "errors": [
+    "summary case coverage differs from frozen contract",
+    "tet4_slender_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_133]'",
+    "tet4_slender_beam_h1_axial_x: summary status differs from independent audit",
+    "tet4_slender_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_135]'",
+    "tet4_slender_beam_h1_transverse_y: summary status differs from independent audit",
+    "tet4_slender_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_136]'",
+    "tet4_slender_beam_h1_transverse_z: summary status differs from independent audit",
+    "tet4_slender_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_134]'",
+    "tet4_slender_beam_h1_combined_xyz: summary status differs from independent audit",
+    "tet4_slender_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_137]'",
+    "tet4_slender_beam_h2_axial_x: summary status differs from independent audit",
+    "tet4_slender_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_139]'",
+    "tet4_slender_beam_h2_transverse_y: summary status differs from independent audit",
+    "tet4_slender_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_140]'",
+    "tet4_slender_beam_h2_transverse_z: summary status differs from independent audit",
+    "tet4_slender_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_138]'",
+    "tet4_slender_beam_h2_combined_xyz: summary status differs from independent audit",
+    "tet4_slender_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_141]'",
+    "tet4_slender_beam_h3_axial_x: summary status differs from independent audit",
+    "tet4_slender_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_143]'",
+    "tet4_slender_beam_h3_transverse_y: summary status differs from independent audit",
+    "tet4_slender_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_144]'",
+    "tet4_slender_beam_h3_transverse_z: summary status differs from independent audit",
+    "tet4_slender_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_142]'",
+    "tet4_slender_beam_h3_combined_xyz: summary status differs from independent audit",
+    "tet4_rectangular_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_109]'",
+    "tet4_rectangular_beam_h1_axial_x: summary status differs from independent audit",
+    "tet4_rectangular_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_111]'",
+    "tet4_rectangular_beam_h1_transverse_y: summary status differs from independent audit",
+    "tet4_rectangular_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_112]'",
+    "tet4_rectangular_beam_h1_transverse_z: summary status differs from independent audit",
+    "tet4_rectangular_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_110]'",
+    "tet4_rectangular_beam_h1_combined_xyz: summary status differs from independent audit",
+    "tet4_rectangular_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_113]'",
+    "tet4_rectangular_beam_h2_axial_x: summary status differs from independent audit",
+    "tet4_rectangular_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_115]'",
+    "tet4_rectangular_beam_h2_transverse_y: summary status differs from independent audit",
+    "tet4_rectangular_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_116]'",
+    "tet4_rectangular_beam_h2_transverse_z: summary status differs from independent audit",
+    "tet4_rectangular_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_114]'",
+    "tet4_rectangular_beam_h2_combined_xyz: summary status differs from independent audit",
+    "tet4_rectangular_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_117]'",
+    "tet4_rectangular_beam_h3_axial_x: summary status differs from independent audit",
+    "tet4_rectangular_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_119]'",
+    "tet4_rectangular_beam_h3_transverse_y: summary status differs from independent audit",
+    "tet4_rectangular_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_120]'",
+    "tet4_rectangular_beam_h3_transverse_z: summary status differs from independent audit",
+    "tet4_rectangular_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_118]'",
+    "tet4_rectangular_beam_h3_combined_xyz: summary status differs from independent audit",
+    "tet4_short_block_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_121]'",
+    "tet4_short_block_h1_axial_x: summary status differs from independent audit",
+    "tet4_short_block_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_123]'",
+    "tet4_short_block_h1_transverse_y: summary status differs from independent audit",
+    "tet4_short_block_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_124]'",
+    "tet4_short_block_h1_transverse_z: summary status differs from independent audit",
+    "tet4_short_block_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_122]'",
+    "tet4_short_block_h1_combined_xyz: summary status differs from independent audit",
+    "tet4_short_block_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_125]'",
+    "tet4_short_block_h2_axial_x: summary status differs from independent audit",
+    "tet4_short_block_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_127]'",
+    "tet4_short_block_h2_transverse_y: summary status differs from independent audit",
+    "tet4_short_block_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_128]'",
+    "tet4_short_block_h2_transverse_z: summary status differs from independent audit",
+    "tet4_short_block_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_126]'",
+    "tet4_short_block_h2_combined_xyz: summary status differs from independent audit",
+    "tet4_short_block_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_129]'",
+    "tet4_short_block_h3_axial_x: summary status differs from independent audit",
+    "tet4_short_block_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_131]'",
+    "tet4_short_block_h3_transverse_y: summary status differs from independent audit",
+    "tet4_short_block_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_132]'",
+    "tet4_short_block_h3_transverse_z: summary status differs from independent audit",
+    "tet4_short_block_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_130]'",
+    "tet4_short_block_h3_combined_xyz: summary status differs from independent audit",
+    "hex8_slender_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_061]'",
+    "hex8_slender_beam_h1_axial_x: summary status differs from independent audit",
+    "hex8_slender_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_063]'",
+    "hex8_slender_beam_h1_transverse_y: summary status differs from independent audit",
+    "hex8_slender_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_064]'",
+    "hex8_slender_beam_h1_transverse_z: summary status differs from independent audit",
+    "hex8_slender_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_062]'",
+    "hex8_slender_beam_h1_combined_xyz: summary status differs from independent audit",
+    "hex8_slender_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_065]'",
+    "hex8_slender_beam_h2_axial_x: summary status differs from independent audit",
+    "hex8_slender_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_067]'",
+    "hex8_slender_beam_h2_transverse_y: summary status differs from independent audit",
+    "hex8_slender_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_068]'",
+    "hex8_slender_beam_h2_transverse_z: summary status differs from independent audit",
+    "hex8_slender_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_066]'",
+    "hex8_slender_beam_h2_combined_xyz: summary status differs from independent audit",
+    "hex8_slender_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_069]'",
+    "hex8_slender_beam_h3_axial_x: summary status differs from independent audit",
+    "hex8_slender_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_071]'",
+    "hex8_slender_beam_h3_transverse_y: summary status differs from independent audit",
+    "hex8_slender_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_072]'",
+    "hex8_slender_beam_h3_transverse_z: summary status differs from independent audit",
+    "hex8_slender_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_070]'",
+    "hex8_slender_beam_h3_combined_xyz: summary status differs from independent audit",
+    "hex8_rectangular_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_037]'",
+    "hex8_rectangular_beam_h1_axial_x: summary status differs from independent audit",
+    "hex8_rectangular_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_039]'",
+    "hex8_rectangular_beam_h1_transverse_y: summary status differs from independent audit",
+    "hex8_rectangular_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_040]'",
+    "hex8_rectangular_beam_h1_transverse_z: summary status differs from independent audit",
+    "hex8_rectangular_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_038]'",
+    "hex8_rectangular_beam_h1_combined_xyz: summary status differs from independent audit",
+    "hex8_rectangular_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_041]'",
+    "hex8_rectangular_beam_h2_axial_x: summary status differs from independent audit",
+    "hex8_rectangular_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_043]'",
+    "hex8_rectangular_beam_h2_transverse_y: summary status differs from independent audit",
+    "hex8_rectangular_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_044]'",
+    "hex8_rectangular_beam_h2_transverse_z: summary status differs from independent audit",
+    "hex8_rectangular_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_042]'",
+    "hex8_rectangular_beam_h2_combined_xyz: summary status differs from independent audit",
+    "hex8_rectangular_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_045]'",
+    "hex8_rectangular_beam_h3_axial_x: summary status differs from independent audit",
+    "hex8_rectangular_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_047]'",
+    "hex8_rectangular_beam_h3_transverse_y: summary status differs from independent audit",
+    "hex8_rectangular_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_048]'",
+    "hex8_rectangular_beam_h3_transverse_z: summary status differs from independent audit",
+    "hex8_rectangular_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_046]'",
+    "hex8_rectangular_beam_h3_combined_xyz: summary status differs from independent audit",
+    "hex8_short_block_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_049]'",
+    "hex8_short_block_h1_axial_x: summary status differs from independent audit",
+    "hex8_short_block_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_051]'",
+    "hex8_short_block_h1_transverse_y: summary status differs from independent audit",
+    "hex8_short_block_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_052]'",
+    "hex8_short_block_h1_transverse_z: summary status differs from independent audit",
+    "hex8_short_block_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_050]'",
+    "hex8_short_block_h1_combined_xyz: summary status differs from independent audit",
+    "hex8_short_block_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_053]'",
+    "hex8_short_block_h2_axial_x: summary status differs from independent audit",
+    "hex8_short_block_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_055]'",
+    "hex8_short_block_h2_transverse_y: summary status differs from independent audit",
+    "hex8_short_block_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_056]'",
+    "hex8_short_block_h2_transverse_z: summary status differs from independent audit",
+    "hex8_short_block_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_054]'",
+    "hex8_short_block_h2_combined_xyz: summary status differs from independent audit",
+    "hex8_short_block_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_057]'",
+    "hex8_short_block_h3_axial_x: summary status differs from independent audit",
+    "hex8_short_block_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_059]'",
+    "hex8_short_block_h3_transverse_y: summary status differs from independent audit",
+    "hex8_short_block_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_060]'",
+    "hex8_short_block_h3_transverse_z: summary status differs from independent audit",
+    "hex8_short_block_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_058]'",
+    "hex8_short_block_h3_combined_xyz: summary status differs from independent audit",
+    "tet10_slender_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_097]'",
+    "tet10_slender_beam_h1_axial_x: summary status differs from independent audit",
+    "tet10_slender_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_099]'",
+    "tet10_slender_beam_h1_transverse_y: summary status differs from independent audit",
+    "tet10_slender_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_100]'",
+    "tet10_slender_beam_h1_transverse_z: summary status differs from independent audit",
+    "tet10_slender_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_098]'",
+    "tet10_slender_beam_h1_combined_xyz: summary status differs from independent audit",
+    "tet10_slender_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_101]'",
+    "tet10_slender_beam_h2_axial_x: summary status differs from independent audit",
+    "tet10_slender_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_103]'",
+    "tet10_slender_beam_h2_transverse_y: summary status differs from independent audit",
+    "tet10_slender_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_104]'",
+    "tet10_slender_beam_h2_transverse_z: summary status differs from independent audit",
+    "tet10_slender_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_102]'",
+    "tet10_slender_beam_h2_combined_xyz: summary status differs from independent audit",
+    "tet10_slender_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_105]'",
+    "tet10_slender_beam_h3_axial_x: summary status differs from independent audit",
+    "tet10_slender_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_107]'",
+    "tet10_slender_beam_h3_transverse_y: summary status differs from independent audit",
+    "tet10_slender_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_108]'",
+    "tet10_slender_beam_h3_transverse_z: summary status differs from independent audit",
+    "tet10_slender_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_106]'",
+    "tet10_slender_beam_h3_combined_xyz: summary status differs from independent audit",
+    "tet10_rectangular_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_073]'",
+    "tet10_rectangular_beam_h1_axial_x: summary status differs from independent audit",
+    "tet10_rectangular_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_075]'",
+    "tet10_rectangular_beam_h1_transverse_y: summary status differs from independent audit",
+    "tet10_rectangular_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_076]'",
+    "tet10_rectangular_beam_h1_transverse_z: summary status differs from independent audit",
+    "tet10_rectangular_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_074]'",
+    "tet10_rectangular_beam_h1_combined_xyz: summary status differs from independent audit",
+    "tet10_rectangular_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_077]'",
+    "tet10_rectangular_beam_h2_axial_x: summary status differs from independent audit",
+    "tet10_rectangular_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_079]'",
+    "tet10_rectangular_beam_h2_transverse_y: summary status differs from independent audit",
+    "tet10_rectangular_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_080]'",
+    "tet10_rectangular_beam_h2_transverse_z: summary status differs from independent audit",
+    "tet10_rectangular_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_078]'",
+    "tet10_rectangular_beam_h2_combined_xyz: summary status differs from independent audit",
+    "tet10_rectangular_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_081]'",
+    "tet10_rectangular_beam_h3_axial_x: summary status differs from independent audit",
+    "tet10_rectangular_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_083]'",
+    "tet10_rectangular_beam_h3_transverse_y: summary status differs from independent audit",
+    "tet10_rectangular_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_084]'",
+    "tet10_rectangular_beam_h3_transverse_z: summary status differs from independent audit",
+    "tet10_rectangular_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_082]'",
+    "tet10_rectangular_beam_h3_combined_xyz: summary status differs from independent audit",
+    "tet10_short_block_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_085]'",
+    "tet10_short_block_h1_axial_x: summary status differs from independent audit",
+    "tet10_short_block_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_087]'",
+    "tet10_short_block_h1_transverse_y: summary status differs from independent audit",
+    "tet10_short_block_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_088]'",
+    "tet10_short_block_h1_transverse_z: summary status differs from independent audit",
+    "tet10_short_block_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_086]'",
+    "tet10_short_block_h1_combined_xyz: summary status differs from independent audit",
+    "tet10_short_block_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_089]'",
+    "tet10_short_block_h2_axial_x: summary status differs from independent audit",
+    "tet10_short_block_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_091]'",
+    "tet10_short_block_h2_transverse_y: summary status differs from independent audit",
+    "tet10_short_block_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_092]'",
+    "tet10_short_block_h2_transverse_z: summary status differs from independent audit",
+    "tet10_short_block_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_090]'",
+    "tet10_short_block_h2_combined_xyz: summary status differs from independent audit",
+    "tet10_short_block_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_093]'",
+    "tet10_short_block_h3_axial_x: summary status differs from independent audit",
+    "tet10_short_block_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_095]'",
+    "tet10_short_block_h3_transverse_y: summary status differs from independent audit",
+    "tet10_short_block_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_096]'",
+    "tet10_short_block_h3_transverse_z: summary status differs from independent audit",
+    "tet10_short_block_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_094]'",
+    "tet10_short_block_h3_combined_xyz: summary status differs from independent audit",
+    "hex20_slender_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_025]'",
+    "hex20_slender_beam_h1_axial_x: summary status differs from independent audit",
+    "hex20_slender_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_027]'",
+    "hex20_slender_beam_h1_transverse_y: summary status differs from independent audit",
+    "hex20_slender_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_028]'",
+    "hex20_slender_beam_h1_transverse_z: summary status differs from independent audit",
+    "hex20_slender_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_026]'",
+    "hex20_slender_beam_h1_combined_xyz: summary status differs from independent audit",
+    "hex20_slender_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_029]'",
+    "hex20_slender_beam_h2_axial_x: summary status differs from independent audit",
+    "hex20_slender_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_031]'",
+    "hex20_slender_beam_h2_transverse_y: summary status differs from independent audit",
+    "hex20_slender_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_032]'",
+    "hex20_slender_beam_h2_transverse_z: summary status differs from independent audit",
+    "hex20_slender_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_030]'",
+    "hex20_slender_beam_h2_combined_xyz: summary status differs from independent audit",
+    "hex20_slender_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_033]'",
+    "hex20_slender_beam_h3_axial_x: summary status differs from independent audit",
+    "hex20_slender_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_035]'",
+    "hex20_slender_beam_h3_transverse_y: summary status differs from independent audit",
+    "hex20_slender_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_036]'",
+    "hex20_slender_beam_h3_transverse_z: summary status differs from independent audit",
+    "hex20_slender_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_034]'",
+    "hex20_slender_beam_h3_combined_xyz: summary status differs from independent audit",
+    "hex20_rectangular_beam_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_001]'",
+    "hex20_rectangular_beam_h1_axial_x: summary status differs from independent audit",
+    "hex20_rectangular_beam_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_003]'",
+    "hex20_rectangular_beam_h1_transverse_y: summary status differs from independent audit",
+    "hex20_rectangular_beam_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_004]'",
+    "hex20_rectangular_beam_h1_transverse_z: summary status differs from independent audit",
+    "hex20_rectangular_beam_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_002]'",
+    "hex20_rectangular_beam_h1_combined_xyz: summary status differs from independent audit",
+    "hex20_rectangular_beam_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_005]'",
+    "hex20_rectangular_beam_h2_axial_x: summary status differs from independent audit",
+    "hex20_rectangular_beam_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_007]'",
+    "hex20_rectangular_beam_h2_transverse_y: summary status differs from independent audit",
+    "hex20_rectangular_beam_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_008]'",
+    "hex20_rectangular_beam_h2_transverse_z: summary status differs from independent audit",
+    "hex20_rectangular_beam_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_006]'",
+    "hex20_rectangular_beam_h2_combined_xyz: summary status differs from independent audit",
+    "hex20_rectangular_beam_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_009]'",
+    "hex20_rectangular_beam_h3_axial_x: summary status differs from independent audit",
+    "hex20_rectangular_beam_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_011]'",
+    "hex20_rectangular_beam_h3_transverse_y: summary status differs from independent audit",
+    "hex20_rectangular_beam_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_012]'",
+    "hex20_rectangular_beam_h3_transverse_z: summary status differs from independent audit",
+    "hex20_rectangular_beam_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_010]'",
+    "hex20_rectangular_beam_h3_combined_xyz: summary status differs from independent audit",
+    "hex20_short_block_h1_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_013]'",
+    "hex20_short_block_h1_axial_x: summary status differs from independent audit",
+    "hex20_short_block_h1_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_015]'",
+    "hex20_short_block_h1_transverse_y: summary status differs from independent audit",
+    "hex20_short_block_h1_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_016]'",
+    "hex20_short_block_h1_transverse_z: summary status differs from independent audit",
+    "hex20_short_block_h1_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_014]'",
+    "hex20_short_block_h1_combined_xyz: summary status differs from independent audit",
+    "hex20_short_block_h2_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_017]'",
+    "hex20_short_block_h2_axial_x: summary status differs from independent audit",
+    "hex20_short_block_h2_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_019]'",
+    "hex20_short_block_h2_transverse_y: summary status differs from independent audit",
+    "hex20_short_block_h2_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_020]'",
+    "hex20_short_block_h2_transverse_z: summary status differs from independent audit",
+    "hex20_short_block_h2_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_018]'",
+    "hex20_short_block_h2_combined_xyz: summary status differs from independent audit",
+    "hex20_short_block_h3_axial_x: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_021]'",
+    "hex20_short_block_h3_axial_x: summary status differs from independent audit",
+    "hex20_short_block_h3_transverse_y: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_023]'",
+    "hex20_short_block_h3_transverse_y: summary status differs from independent audit",
+    "hex20_short_block_h3_transverse_z: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_024]'",
+    "hex20_short_block_h3_transverse_z: summary status differs from independent audit",
+    "hex20_short_block_h3_combined_xyz: missing/invalid raw case evidence: FileNotFoundError: [Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_022]'",
+    "hex20_short_block_h3_combined_xyz: summary status differs from independent audit"
+  ],
+  "limitations": [
+    "bounded homogeneous isotropic 3D small-strain linear-static elasticity only",
+    "only TET4, HEX8, TET10, and HEX20 are covered; no wedge, pyramid, shell, or beam family",
+    "three simple rectangular block geometries, three low-to-moderate structured mesh sizes, and four prescribed distal-face traction directions",
+    "mesh labels H1/H2/H3 define model diversity only; no mesh-convergence or asymptotic accuracy claim",
+    "same discrete mesh, material, boundary conditions, and consistent nodal force vector are supplied to both solvers",
+    "no stress-field comparison, material nonlinearity, geometric nonlinearity, contact, friction, dynamics, buckling, continuation, or MPI/PETSc claim",
+    "correlation between two FEM implementations is not experimental validation",
+    "this supplemental R3.4 campaign does not alter existing WP12 R2 results, R3.2 or R3.3 failures, Owner decisions, points, or global ledger"
+  ],
+  "manifest_sha256": "b482c84debe6d4d75098f4ca149ad362f2d077bc528e0a54cb4ec3530e5e81ec",
+  "official_points_changed": false,
+  "work_package": "WP12"
+}

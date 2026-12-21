@@ -97,6 +97,10 @@ Un ecart documente n'est jamais transforme en validation mecanique.
 
 ### Vues comparees et convergences
 
+Deux anciennes légendes ont été écartées. Le maillage modal MITC4 ne décrit pas la dynamique transverse BEAM2. Les contraintes statiques TET4 ne décrivent pas une réponse dynamique. Les comparaisons chiffrées conservent leurs limites initiales.
+
+Voir la [note sur les deux légendes](../evidence/g03_public_projection/MISLABELLED_FIGURES.md), la [comparaison transverse BEAM2](../verification/beam2_transverse_dynamic_code_aster.md) et la [comparaison dynamique TET4](../verification/tet4_dynamic_code_aster.md).
+
 ![Convergence structurelle TET10.](../assets/generated/content_closure/tet10_structural_convergence.png){ .result-figure }
 
 *Convergence structurelle TET10. Empreinte SHA-256 : `577d9384ca2c54d84af899fe6355c9453899d6e5a675f51b6b8dafa16fee91bd`.*
@@ -105,9 +109,9 @@ Un ecart documente n'est jamais transforme en validation mecanique.
 
 *Deformee CalculiX C3D10 de reference. Empreinte SHA-256 : `ce463693e78cc14e99ccd8a20b665f2476925cd2d94329072ddfc5393b32ce02`.*
 
-![Panneau conique ajoure QF_solver.](../assets/generated/content_closure/mitc4_conical_qf_deformation.png){ .result-figure }
+![Géométrie du panneau conique ajouré QF Solver.](../assets/generated/content_closure/mitc4_conical_qf_deformation.png){ .result-figure }
 
-*Panneau conique ajoure QF_solver. Empreinte SHA-256 : `0a80a6ed13678f33811c20dc69514063212e78573a34ce43ec78855ffb7c5749`.*
+*Géométrie du panneau conique ajouré QF Solver. Empreinte SHA-256 : `0a80a6ed13678f33811c20dc69514063212e78573a34ce43ec78855ffb7c5749`.*
 
 ![Panneau conique ajoure CalculiX.](../assets/generated/content_closure/mitc4_conical_calculix_deformation.png){ .result-figure }
 
@@ -145,25 +149,17 @@ Un ecart documente n'est jamais transforme en validation mecanique.
 
 *Contraintes Total-Lagrangian comparees a Code_Aster. Empreinte SHA-256 : `701e36818b0ba8b12644f70464e7f387599efd5fe8ae6df78c315784c76814d9`.*
 
-![Contact normal compare a Code_Aster.](../assets/generated/content_closure/contact_code_aster_comparison.png){ .result-figure }
+![Comparaison de contact avec frottement et Code_Aster.](../assets/generated/content_closure/contact_code_aster_comparison.png){ .result-figure }
 
-*Contact normal compare a Code_Aster. Empreinte SHA-256 : `bfa3dd28ab41ab2e76b6083ed8fdd7078af12aa04ae9ec26cd50de442856c819`.*
+*Comparaison de contact avec frottement et Code_Aster. Empreinte SHA-256 : `bfa3dd28ab41ab2e76b6083ed8fdd7078af12aa04ae9ec26cd50de442856c819`.*
 
-![MITC3+ modal, Newmark et harmonique compares a Code_Aster DKT.](../assets/generated/content_closure/mitc3_dynamic_code_aster.png){ .result-figure }
+![Comparaison dynamique MITC3+ multicouche avec Code_Aster.](../assets/generated/content_closure/mitc3_dynamic_code_aster.png){ .result-figure }
 
-*MITC3+ modal, Newmark et harmonique compares a Code_Aster DKT. Empreinte SHA-256 : `de92d228e8134e5e1ebc80800a83479bda94efd7fe2c9612db8ead0faa9778fa`.*
+*Comparaison dynamique MITC3+ multicouche avec Code_Aster. Empreinte SHA-256 : `de92d228e8134e5e1ebc80800a83479bda94efd7fe2c9612db8ead0faa9778fa`.*
 
-![TET10 modal, Newmark et harmonique compares a Code_Aster TETRA10.](../assets/generated/content_closure/tet10_dynamic_code_aster.png){ .result-figure }
+![Premier mode TET10. Cette vue seule ne compare ni Newmark ni la réponse harmonique.](../assets/generated/content_closure/tet10_dynamic_code_aster.png){ .result-figure }
 
-*TET10 modal, Newmark et harmonique compares a Code_Aster TETRA10. Empreinte SHA-256 : `d7a02003b8d23213b36c92c5808a88c86b0d343424cef66963ff41f74351a9f7`.*
-
-![BEAM2 transverse modal, Newmark et harmonique compares a Code_Aster POU_D_E.](../assets/generated/content_closure/beam2_transverse_dynamic_code_aster.png){ .result-figure }
-
-*BEAM2 transverse modal, Newmark et harmonique compares a Code_Aster POU_D_E. Empreinte SHA-256 : `283c62ac36c44ecf7169eaf1c7ea5aea52b59287d015180e7c7c75fa2f454957`.*
-
-![TET4 modal, Newmark et harmonique compares a Code_Aster TETRA4.](../assets/generated/content_closure/tet4_dynamic_code_aster.png){ .result-figure }
-
-*TET4 modal, Newmark et harmonique compares a Code_Aster TETRA4. Empreinte SHA-256 : `701e36818b0ba8b12644f70464e7f387599efd5fe8ae6df78c315784c76814d9`.*
+*Premier mode TET10. Cette vue seule ne compare ni Newmark ni la réponse harmonique. Empreinte SHA-256 : `d7a02003b8d23213b36c92c5808a88c86b0d343424cef66963ff41f74351a9f7`.*
 
 ![BEAM2: QF_solver et Code_Aster.](../assets/generated/content_closure/beam2_code_aster_dynamic.png){ .result-figure }
 

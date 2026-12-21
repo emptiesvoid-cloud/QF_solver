@@ -238,7 +238,7 @@ d'interpolation ou lorsque le maillage peut etre suffisamment raffine.
 
 - [Gmsh reference manual](https://gmsh.info/doc/texinfo/gmsh.html) : maillage
   transfinite et extrusion pour des sequences structurees reproductibles.
-- [Code_Aster R3.01.01](https://code-aster.org/doc/v12/en/man_r/r3/r3.01.01.pdf)
+- [Code_Aster R3.01.01](https://code-aster.org/doc/v17/manuals/man_r/r3/r3.01.01/index.html) (notice v17, référence historique v12)
   : familles d'elements mecaniques et conventions de discretisation.
 - [Felippa, 1992](https://doi.org/10.1016/0045-7949(92)90407-Q) : rigidites
   fermees pour tetraedres a deformation lineaire et quadratique.

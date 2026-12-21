@@ -1,6 +1,6 @@
 {
   "scope": "two local imposed fields, no global solve",
-  "operator_origin": "E:\\qf_l02_a1_20261214\\venv\\Lib\\site-packages\\solveur\\experimental\\j7_l1\\pair.py",
+  "operator_origin": "[LOCAL_PATH_WITHHELD_001]",
   "straight_opposite_shear": {
     "nodal_trace_equal": true,
     "nodes": 12,

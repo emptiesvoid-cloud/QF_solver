@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Décision Owner pour MITC3-FRF-030-24x6
 
 Le 7 décembre 2026, l’Owner a accepté le témoin comparatif archivé dans son périmètre gelé. La décision porte sur le déplacement complexe moyen signé en pointe de la console isotrope plane 24 × 6, aux quatre fréquences du lot R2, avec le garde exact du banc scientifique `0c894169ed036e8f9e4653d2c72b258768e9fbc6`. Elle est consignée dans le [registre du témoin](owner-review.json).
@@ -57,8 +59,8 @@ Pour contrôler également les worktrees d’origine, les sources et les coeffic
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
-$r1 = 'C:/qf_mitc030_evidence/qf-capture-r1/bundle-readcheck/attempt/capture/rejection/system.npz'
-& C:/Python313/python -B research/mitc3_frf_030_owner/check_transfer.py C:/qf_mitc030_exact C:/qf_mitc030_exact_controller $r1
-$env:PYTHONPATH = 'C:/qf_mitc030_exact/src'
-& C:/Python313/python -B C:/qf_mitc030_exact/research/mitc3_frf_030/exact_guard/replay_guard.py $r1
+$r1 = '[LOCAL_PATH_WITHHELD_001]'
+& [LOCAL_PATH_WITHHELD_002] -B research/mitc3_frf_030_owner/check_transfer.py [LOCAL_PATH_WITHHELD_003] [LOCAL_PATH_WITHHELD_004] $r1
+$env:PYTHONPATH = '[LOCAL_PATH_WITHHELD_005]'
+& [LOCAL_PATH_WITHHELD_002] -B [LOCAL_PATH_WITHHELD_006] $r1
 ~~~

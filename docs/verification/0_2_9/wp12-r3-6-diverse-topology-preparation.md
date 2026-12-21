@@ -64,8 +64,8 @@ caractères, commençant par une lettre, avec `N` réservé aux anciens labels
 `N1`, `N2`, etc. Le décodeur d’audit accepte les deux formats. Les fichiers et
 labels des campagnes antérieures ne sont pas réécrits.
 
-Références officielles : [syntaxe ASTER et limite de 80 caractères](https://code-aster.org/doc/v11/fr/man_u/u1/u1.03.00.pdf),
-[lecture de maillage Code_Aster](https://code-aster.org/V2/doc/v12/en/man_u/u7/u7.01.21.pdf).
+Références officielles : syntaxe ASTER et limite de 80 caractères dans le document historique U1.03.00 v11 (voir aussi les [principes de fonctionnement, U1.03.00, édition v17](https://code-aster.org/doc/v17/manuals/man_u/u1/u1.03.00/index.html)),
+lecture MED décrite dans le document historique U7.01.21 v12 (voir aussi l’[opérateur LIRE_MAILLAGE, U4.21.01, édition v17](https://code-aster.org/doc/v17/manuals/man_u/u4/u4.21.01/index.html)).
 
 ## Vérifications effectuées
 

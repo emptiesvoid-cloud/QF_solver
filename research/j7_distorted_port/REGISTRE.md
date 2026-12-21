@@ -57,20 +57,6 @@ Le premier passage du comparateur a rencontré une différence de schéma au con
 
 ## Reproduction
 
-La wheel testée a le SHA-256 `ceb21e37f5d18df62cce23a3bea6a01e809061fe5623efb8eb125a0677dffb4b`. La vérification a utilisé Python 3.13.1 sur Windows, NumPy 2.2.6, SciPy 1.15.2 et un thread par bibliothèque BLAS. `pip check` réussit. La wheel a été construite au commit produit. Le commit de preuves ajoute uniquement ce registre, le comparateur et les mesures.
+La vérification historique a comparé une wheel de développement aux résultats du prototype sur le témoin J7 distordu. Les bras centre et divergence moyenne retrouvent les quatre bilans avec la restitution à deux mots. Le témoin régulier garde son verdict expérimental exact. La comparaison de flèche continue du bras moyen reste exclue à 2 % sur le maillage 4×2×2.
 
-Depuis le worktree du port, utiliser un répertoire extérieur neuf. La commande finale attend le répertoire externe contenant les archives, le rapport du prototype, le rapport historique et l’intégration des tractions de bord selon l’arborescence et les empreintes vérifiées par le comparateur. Les pièces archivées sont disponibles séparément.
-
-~~~powershell
-$evidence = Join-Path $env:TEMP ("j7-distorted-wheel-" + [guid]::NewGuid())
-python -B -m build --wheel --outdir (Join-Path $evidence 'dist')
-Copy-Item -LiteralPath 'research/j7_distorted_port/verify_wheel.py' -Destination $evidence
-Set-Location $evidence
-$researchArchiveRoot = (Resolve-Path -LiteralPath (Read-Host 'Répertoire externe des archives J7')).Path
-python -m venv ./venv
-./venv/Scripts/python.exe -m pip install ./dist/qf_solver-0.3.0-py3-none-any.whl numpy==2.2.6 scipy==1.15.2 threadpoolctl==3.6.0
-./venv/Scripts/python.exe -m pip check
-./venv/Scripts/python.exe -I -B ./verify_wheel.py exercise $researchArchiveRoot ./run --wheel ./dist/qf_solver-0.3.0-py3-none-any.whl
-~~~
-
-[Test de la wheel](verify_wheel.py)
+Le comparateur historique dépendait de la wheel et d’archives de recherche externes. Le script de vérification et les entrées nécessaires ne constituent pas un rejeu complet redistribué ici. Les droits de redistribution des pièces absentes ne sont pas établis. La portée du modèle et les restrictions de chaque témoin restent inchangées.

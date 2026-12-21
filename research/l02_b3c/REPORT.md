@@ -1,5 +1,7 @@
 # L02-B3c · Le défaut AC se resserre avec la maille
 
+> Les fichiers de résultats cités restent dans l’arbre Git complet de la même révision et sont omis des exports allégés. La lecture d’un export allégé ne permet pas de vérifier ces données ou de rejouer les contrôles correspondants.
+
 **Sur les déplacements obtenus**, la zone AC qui contient 80 % de l’erreur quadratique passe de **16,41–17,19 mm** à **7,81–8,59 mm** quand le pas passe de 25 à 12,5 mm. Son épaisseur reste proche de deux tiers de maille. L’amplitude diminue aussi. L’erreur L² globale de cisaillement descend de **31,1756 % à 17,5046 %**. Elle dépasse toujours la limite de 10 %. Sur DAM, elle reste à **66,9692 %** et le motif en damier explique 99,9073 % de son carré.
 
 **Les deux états fins échouent au contrôle historique du résidu libre.** Les appels publics ont abouti avec la politique active. Les écarts d’équilibre normalisés en norme infinie valent 3,1911 × 10⁻⁸ et 2,6266 × 10⁻⁸ pour une limite de 10⁻⁸. Les mesures décrivent donc les champs archivés, sans certifier la même précision sur les solutions discrètes exactes. Aucune qualification, aucune correction de formulation.
@@ -19,9 +21,9 @@ Plaque sinusoïdale de Reissner–Mindlin de 1 × 0,8 m et 2 mm d’épaisseur. 
 | DAM80 | 0,0655 | 0,1010 | 0,0984 | 1,7109 | **66,9692** |
 | COL40 | 0,2744 | 0,4155 | 0,4054 | 3,4819 | **107,3915** |
 
-Les quatre autres erreurs de précision baissent dans les deux familles. AC80 donne une flèche centrale de −30,4700 µm et un travail de 6,09199 µJ. DAM80 donne −30,4674 µm et 6,09147 µJ. La référence centrale vaut −30,4874 µm. Les décisions figurent séparément dans [decisions.json](results/decisions.json), les valeurs non arrondies dans [states.csv](results/states.csv).
+Les quatre autres erreurs de précision baissent dans les deux familles. AC80 donne une flèche centrale de −30,4700 µm et un travail de 6,09199 µJ. DAM80 donne −30,4674 µm et 6,09147 µJ. La référence centrale vaut −30,4874 µm. Les décisions figurent séparément dans decisions.json (`results/decisions.json`, arbre complet), les valeurs non arrondies dans states.csv (`results/states.csv`, arbre complet).
 
-![Erreur de cisaillement intégrée sur chaque triangle natif](results/facets.png)
+Figure « Erreur de cisaillement intégrée sur chaque triangle natif » (`results/facets.png`, arbre complet)
 
 ## 2. Largeur et amplitude
 
@@ -35,7 +37,7 @@ La largeur wα contient la fraction α de **toute** l’intégrale E = ∫‖Q�
 
 Les deux premières lignes satisfont la fenêtre H1 [0,35 ; 0,65] et excluent la fenêtre H2 [0,80 ; 1,25]. La queue w90 se contracte davantage en unités de maille. Les profils ne se superposent donc pas exactement. Le témoin DAM conserve w50 entre 112,5 et 125 mm et w80 entre 200 et 212,5 mm aux deux niveaux. Son erreur est répartie dans le domaine.
 
-![Profils cumulatifs et RMS en distance physique et rapportée à la maille](results/distance.png)
+Figure « Profils cumulatifs et RMS en distance physique et rapportée à la maille » (`results/distance.png`, arbre complet)
 
 | Part de E dans la bande en % | 1 couche | 2 couches | 4 couches | 12,5 mm | 25 mm | 50 mm | 100 mm | 200 mm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -44,7 +46,7 @@ Les deux premières lignes satisfont la fenêtre H1 [0,35 ; 0,65] et excluent la
 | DAM40 | 10,578 | 21,168 | 42,044 | 5,298 | 10,578 | 21,168 | 42,044 | 77,450 |
 | DAM80 | 5,294 | 10,593 | 21,197 | 5,294 | 10,593 | 21,197 | 42,098 | 77,522 |
 
-Les colonnes sont emboîtées. Chacune a son propre complément intérieur. Les [intégrales régionales](results/regions.csv) incluent les aires, les deux normalisations, les quantiles et les maxima. Les [tranches physiques](results/distance.csv) et [anneaux natifs](results/native_rings.csv) sont disjoints au sein de chaque profil.
+Les colonnes sont emboîtées. Chacune a son propre complément intérieur. Les intégrales régionales (`results/regions.csv`, arbre complet) incluent les aires, les deux normalisations, les quantiles et les maxima. Les tranches physiques (`results/distance.csv`, arbre complet) et anneaux natifs (`results/native_rings.csv`, arbre complet) sont disjoints au sein de chaque profil.
 
 | AC, premier anneau | Aire (m²) | E (N²) | RMS (N/m) | L² local | Part de E |
 |---|---:|---:|---:|---:|---:|
@@ -63,7 +65,7 @@ La part du premier anneau augmente alors que son erreur intégrée baisse de 67,
 
 Les rapports des erreurs L² relatives intérieures changent d’un facteur 2,513 et 2,371. L’avantage d’AC s’accentue. La référence exacte est plus faible au centre, ce qui explique en partie l’écart entre erreur relative et amplitude. La RMS absolue du cœur AC descend de 0,010461 à 0,004021 N/m.
 
-La comparaison utilise les mêmes 5 120 carrés physiques de 12,5 mm et intègre le carré de l’erreur **avant** regroupement. En passant d’AC40 à AC80, 5 106 carrés s’améliorent, dont les 4 560 de l’intérieur à 25 mm. Les 14 dégradations sont au pourtour. À pas fin, AC améliore 4 556 de ces 4 560 carrés intérieurs face à DAM, contre seulement 318 sur 560 dans la bande. Le gain est donc étendu et ne résulte pas d’une moyenne de vecteurs opposés. Les pertes locales subsistent. Voir [changements par zone](results/tile_changes.csv).
+La comparaison utilise les mêmes 5 120 carrés physiques de 12,5 mm et intègre le carré de l’erreur **avant** regroupement. En passant d’AC40 à AC80, 5 106 carrés s’améliorent, dont les 4 560 de l’intérieur à 25 mm. Les 14 dégradations sont au pourtour. À pas fin, AC améliore 4 556 de ces 4 560 carrés intérieurs face à DAM, contre seulement 318 sur 560 dans la bande. Le gain est donc étendu et ne résulte pas d’une moyenne de vecteurs opposés. Les pertes locales subsistent. Voir changements par zone (`results/tile_changes.csv`, arbre complet).
 
 | Part de E global en %, découpage à 25 mm | Gauche | Droite | Bas | Haut | Coins réunis | Intermédiaire | Cœur |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -74,15 +76,15 @@ La comparaison utilise les mêmes 5 120 carrés physiques de 12,5 mm et intègre
 
 Chaque côté exclut ses deux coins. Sur AC, la RMS des côtés verticaux passe de 0,10614 à 0,06096 N/m et celle des horizontaux de 0,07824 à 0,04493 N/m. Les maxima se situent vers le milieu des côtés. Les marches alternées du profil AC40 proviennent aussi du découpage de chaque carré de 25 mm en demi-largeurs de mesure, qui traversent des triangles de niveaux d’erreur différents.
 
-![RMS le long des quatre côtés, hors coins](results/sides.png)
+Figure « RMS le long des quatre côtés, hors coins » (`results/sides.png`, arbre complet)
 
-Dans les quatre coins de 25 × 25 mm, l’erreur relative AC passe de 153,97 à 67,56 %, mais leur RMS agrégée descend de 0,01530 à 0,00671 N/m. La norme analytique locale y est faible. Sud-ouest et nord-est passent chacun de 0,02072 à 0,00796 N/m, sud-est et nord-ouest de 0,00622 à 0,00518 N/m. La symétrie par paires suit la diagonale. Les coins ne dominent pas l’intégrale. Voir les [profils de distance aux coins](results/corner.csv).
+Dans les quatre coins de 25 × 25 mm, l’erreur relative AC passe de 153,97 à 67,56 %, mais leur RMS agrégée descend de 0,01530 à 0,00671 N/m. La norme analytique locale y est faible. Sud-ouest et nord-est passent chacun de 0,02072 à 0,00796 N/m, sud-est et nord-ouest de 0,00622 à 0,00518 N/m. La symétrie par paires suit la diagonale. Les coins ne dominent pas l’intégrale. Voir les profils de distance aux coins (`results/corner.csv`, arbre complet).
 
-![Détail des coins dans le repère physique de la plaque](results/corners.png)
+Figure « Détail des coins dans le repère physique de la plaque » (`results/corners.png`, arbre complet)
 
 ## 4. Mécanismes observés
 
-![Moyenne signée de la composante X de l’erreur](results/signed.png)
+Figure « Moyenne signée de la composante X de l’erreur » (`results/signed.png`, arbre complet)
 
 Les trois premières colonnes de la décomposition ci-dessous ferment E. Les deux dernières représentent chacune une lecture différente de la même erreur. La moyenne élémentaire seule est la somme des deux premières colonnes.
 
@@ -97,7 +99,7 @@ Le contraste AC/DAM persiste. Sur AC80, la dispersion au sein des paires de tria
 
 ### Rotations et différence mixte
 
-La dérivation B3a donne deux termes dont le signe dépend explicitement de la diagonale. Le détail figure dans les [méthodes](METHODS.md) et les [coefficients régionaux](results/term_zones.csv). La pente et la rotation moyenne de coin se compensent fortement dans p. Le terme r est la différence mixte des rotations aux quatre coins. La correction interne δ entre avec un poids 1/2 dans le cisaillement moyen du triangle.
+La dérivation B3a donne deux termes dont le signe dépend explicitement de la diagonale. Le détail figure dans les [méthodes](METHODS.md) et les coefficients régionaux (`results/term_zones.csv`, arbre complet). La pente et la rotation moyenne de coin se compensent fortement dans p. Le terme r est la différence mixte des rotations aux quatre coins. La correction interne δ entre avec un poids 1/2 dans le cisaillement moyen du triangle.
 
 | RMS sur la plaque | p | r | Rotation de coin | Rotation interne | δ |
 |---|---:|---:|---:|---:|---:|

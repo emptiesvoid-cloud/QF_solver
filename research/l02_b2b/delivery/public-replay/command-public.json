@@ -1,26 +1,26 @@
 {
   "adapter_sha256": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
   "argv": [
-    "E:\\qf_l02_b2b_20261215\\venv\\Scripts\\python.exe",
+    "[LOCAL_PATH_WITHHELD_001]",
     "-I",
     "-B",
-    "E:\\qf_l02_b2b_20261215\\campaign\\frozen\\research\\l02_b2b\\replay.py",
+    "[LOCAL_PATH_WITHHELD_002]",
     "--archive",
-    "E:\\qf_l02_b2b_20261215\\delivery\\L02-B2b-public.zip",
+    "[LOCAL_PATH_WITHHELD_003]",
     "--extract",
-    "E:\\qf_l02_b2b_20261215\\reread\\public"
+    "[LOCAL_PATH_WITHHELD_004]"
   ],
-  "cwd": "E:\\qf_l02_b2b_20261215",
+  "cwd": "[LOCAL_PATH_WITHHELD_005]",
   "disk_paths": [
-    "C:\\Users\\private\\.codex\\worktrees\\l02-b2b\\qf_solver",
-    "E:\\qf_l02_b2b_20261215"
+    "[LOCAL_PATH_WITHHELD_006]",
+    "[LOCAL_PATH_WITHHELD_005]"
   ],
   "environment": {
     "BLIS_NUM_THREADS": "1",
     "GOTO_NUM_THREADS": "1",
     "MKL_NUM_THREADS": "1",
     "MPLBACKEND": "Agg",
-    "MPLCONFIGDIR": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp\\mpl",
+    "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_007]",
     "NUMEXPR_NUM_THREADS": "1",
     "OMP_NUM_THREADS": "1",
     "OPENBLAS_NUM_THREADS": "1",
@@ -28,9 +28,9 @@
     "PIP_RETRIES": "0",
     "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
     "PYTHONNOUSERSITE": "1",
-    "TEMP": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp",
-    "TMP": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp",
-    "TMPDIR": "E:\\qf_l02_b2b_20261215\\campaign\\jobs\\public-replay\\tmp",
+    "TEMP": "[LOCAL_PATH_WITHHELD_008]",
+    "TMP": "[LOCAL_PATH_WITHHELD_008]",
+    "TMPDIR": "[LOCAL_PATH_WITHHELD_008]",
     "VECLIB_MAXIMUM_THREADS": "1"
   },
   "limits": {

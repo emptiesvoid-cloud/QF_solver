@@ -46,10 +46,9 @@ La dernière colonne rapporte le maximum d’écart absolu à la crête absolue 
 
 ## Rejouer depuis le dépôt
 
-Depuis la racine du dépôt, avec Python, NumPy et Matplotlib, choisir une destination neuve.
+Le rejeu historique compare les réponses archivées sur deux sondes et 100 torseurs d’appui. Les [temps et déplacements](data/sondes-uz.csv), les [torseurs](data/torseurs.csv) et les [maxima](data/maxima.csv) sont les résultats publics de cette tentative. Les différences sont descriptives pour ce maillage et ce chargement. Le contrat J23 ne qualifie pas une autre route.
 
-~~~sh
-python examples/j23_tet10_transient/replay.py --output tmp/j23-rejeu-002
-~~~
+L’archive de la tentative 002 et les entrées externes ne sont pas redistribuées ici. Le script historique de rejeu dépend de cette archive et ne peut pas régénérer les résultats depuis ce seul dépôt. Le [manifeste](data/provenance.json) conserve les identités de provenance. La [matrice multi-modèles](../../docs/verification/campagne-multi-modeles-0.3.0.md#comparaison-transitoire-j23-avec-code_aster) décrit la portée en 0.3.0. La documentation publique de [code_aster](https://code-aster.org/en) présente le solveur externe.
 
-Le rejeu vérifie le [manifeste SHA-256](data/provenance.json), les deux grilles, les 81 appuis et les résultats de la tentative 002 avant de régénérer les trois CSV et la figure. Il lit l’[archive publiable](data/tentative-002.zip), qui embarque le paquet J13 gelé sous `case/` (maillage `j13.mail`, modèle, table nodale, chargement, decks, grilles et référence QF). Sous `attempt-002/` figurent les réactions nodales et les UZ natifs, le reçu du calcul, son manifeste et les métriques archivées. Le rejeu s’effectue hors FEM, sans Docker ni archive externe. La [matrice multi-modèles](../../docs/verification/campagne-multi-modeles-0.3.0.md#comparaison-transitoire-j23-avec-code_aster) situe ces résultats dans la 0.3.0.
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.

@@ -36,7 +36,7 @@ Les sorties JSON et le JSON imbriqué dans le CSV ont été relus et comparés c
 
 ## Supervision, wheel et portée du verdict
 
-Le rejeu installé sous CPython 3.13.1 a vérifié 557 modules octet par octet. La wheel candidate est incluse dans l’archive publique. Le rejeu terminal avec `pythonw.exe` produit le même enregistrement numérique que `python.exe`, avec un pic de deux membres du Job et zéro résiduel. Les 15 reçus de rejeu, de mise au point et de sondes publiés totalisent 46,09 s et culminent à 138 670 080 octets de commit de Job. Les deux bibliothèques BLAS sont observées à un fil. Le compte historique de trois est conservé. La sonde contemporaine a observé simultanément deux Python et `conhost.exe` rattachés au Job. [Diagnostic séparé](SUPERVISION_DIAGNOSTIC.md) · [Provenance et rejeu](EVIDENCE.md)
+Le rejeu installé sous CPython 3.13.1 a vérifié 557 modules. Les 15 reçus historiques totalisent 46,09 s et culminent à 138 670 080 octets de commit de Job. Le contrôle terminal comparait `pythonw.exe` et `python.exe`. Le compte historique de trois processus est conservé. Voir [PR #218](https://github.com/emptiesvoid-cloud/QF_solver/pull/218) pour la correction de localisation bornée. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 Le mandat local a consommé zéro résolution globale, zéro appel public de résolution, zéro factorisation ou densification globale ou réduite et zéro relance C48 ou F36.
 
@@ -49,3 +49,13 @@ Le mandat local a consommé zéro résolution globale, zéro appel public de ré
 | Quadrature non affine L04-A | `PARTIAL` |
 
 La clôture bornée proposée de L04 pour 0.3.0 porte sur la mécanique du témoin affine et la correction de la localisation vérifiée. Le dossier scientifique #215 garde son verdict historique `PARTIAL` sur la récupération telle qu’elle était publiée.
+
+
+**Portée des documents publics.** Consulter [`EVIDENCE.md`](EVIDENCE.md). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`SUPERVISION_DIAGNOSTIC.md`](SUPERVISION_DIAGNOSTIC.md)

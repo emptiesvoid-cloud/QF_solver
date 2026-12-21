@@ -99,7 +99,11 @@ pas son composite multicouche sur un quadrangle lineaire a quatre noeuds.
 | `16x4` | `0,000941 %` |
 | `32x8` | `0,0310 %` |
 
+
 ![Correlation composite CalculiX](../assets/reviews/calculix_composite_correlation.png)
+
+La comparaison CalculiX S8R concerne le déplacement UZ global du panneau plat symétrique aux trois maillages. Le résultat externe est borné à cette réponse et ne valide pas les contraintes interlaminaires.
+
 
 Le verdict externe est `PASS_EXTERNAL_CORRELATION`. Cette preuve porte sur la
 reponse globale d'un panneau plat symetrique; elle ne valide ni les contraintes
@@ -206,7 +210,11 @@ L'accord couvre les contraintes tangentielles de pli sur la couronne definie;
 il ne couvre ni `S13`, ni les singularites de bord libre, ni delaminage,
 endommagement ou rupture.
 
+
 ![Convergence contraintes par pli coniques](../assets/reviews/composite_conical_ply_stress_calculix_convergence.png)
+
+Sur le panneau conique, les écarts de contraintes de pli sont évalués dans les axes matériaux sur la couronne définie. Le dernier écart L2 est de 0,298 % et les incréments restent indiqués au tableau. Les pics de bord libre et S13 sont exclus.
+
 
 ## Coque courbe et assemblage VNV-COMP-CURVED-ASSEMBLY-006
 
@@ -258,9 +266,16 @@ Les increments entre les deux derniers maillages valent `0,245 %` pour
 QF_solver et `0,0376 %` pour CalculiX. Tous les criteres passent et le verdict
 est `PASS_EXTERNAL_CORRELATION`.
 
+
 ![Correlation courbe CalculiX](../assets/reviews/curved_composite_calculix_correlation.png)
 
+La comparaison CalculiX S8R du panneau courbe suit le déplacement longitudinal sur les trois niveaux. Le dernier écart indiqué est de 0,184 %. Cette mesure ne s’étend pas à toutes les directions de chargement.
+
+
 ![Deformee courbe CalculiX](../assets/reviews/curved_composite_calculix_deformation.png)
+
+La comparaison des déformées du panneau courbe repose sur l’axe longitudinal et sur des repères matériels compatibles. La projection des axes du premier essai oblique ne représentait pas la même convention.
+
 
 Cette preuve est volontairement bornee a l'axe longitudinal. Le premier jeu
 exploratoire oblique tournait les reperes CalculiX en 3D avant leur projection,

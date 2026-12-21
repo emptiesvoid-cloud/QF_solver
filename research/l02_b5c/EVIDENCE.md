@@ -1,6 +1,6 @@
 # B5c · Sources, contrôles et reproduction
 
-[Rapport](REPORT.md) · [Dossier de provenance](PROVENANCE.json) · [ZIP public](L02-B5c-public.zip) · [SHA-256 externes](SHA256SUMS) · [Reçu du rejeu](PUBLIC_REPLAY.json)
+Le [dossier B5c, PR #209](https://github.com/emptiesvoid-cloud/QF_solver/pull/209) compare des champs prescrits et la neutralité du directeur continu sur des bandes cylindriques. Le rejeu porte sur des données gelées, sans résolution globale. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Sources historiques
 
@@ -12,7 +12,7 @@
 
 La base distante initiale [5899bb07e6aaca1cc465dd7605652f4b718ad7e0](https://github.com/emptiesvoid-cloud/QF_solver/commit/5899bb07e6aaca1cc465dd7605652f4b718ad7e0) correspond à la clôture de la consolidation. La tête d'intégration de #199, a9026fbc8b25eb51d86d985991edba85ef175c06, contient le même dossier B5 que le commit scientifique. Les têtes #202 et #205 correspondent aux références de départ.
 
-Le [prévol](prepare.py) rapproche 56, 64 et 57 fichiers de leurs objets Git et des trois manifestes, puis vérifie individuellement 104, 127 et 80 entrées de leurs archives publiques. Les 303 entrées de l'archive Owner B5b sont authentifiées localement. Son SHA-256 vaut `e953cd8921105fb550c4311d0c6df02cd5e974cd3cadc8dbbe70804046634b48`. Les fichiers des trois dossiers scientifiques concordent avec cette copie.
+Le contrôle historique a rapproché 56, 64 et 57 fichiers de B5, B5a et B5b de leurs objets Git et manifestes, puis contrôlé 104, 127 et 80 entrées indexées. La provenance privée demeure hors distribution. Voir [PR #209](https://github.com/emptiesvoid-cloud/QF_solver/pull/209) et [PR #205](https://github.com/emptiesvoid-cloud/QF_solver/pull/205). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 L'unique wheel utilisée est la copie B2a archivée dans B5b. SHA-256 `ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39`. Les 570 membres des paquets solveur et qf_solver ont été confrontés par empreinte aux blobs du [commit de construction 0bf5612c2a99108897b9654d5383bd568d784457](https://github.com/emptiesvoid-cloud/QF_solver/tree/0bf5612c2a99108897b9654d5383bd568d784457/src/solveur/elements/shell/mitc4) puis aux fichiers installés. Aucun opérateur candidat B4b n'est chargé.
 
@@ -40,20 +40,24 @@ Les tableaux NPZ sont préfixés par le nom de géométrie. Les axes suivent l'o
 
 ## Rejeu public
 
-Télécharger l'archive, vérifier sa ligne dans le manifeste externe et l'extraire dans un nouveau dossier court hors checkout sur Windows x64. Utiliser CPython 3.13.1 et les dépendances épinglées. Le premier appel contrôle INDEX.json avant l'installation. Le second lance uniquement les cinq lecteurs et rendus à partir des entrées gelées.
+Le rejeu historique B5c contrôlait l’index avant la lecture des entrées gelées. Les prédictions fermées et la lecture indépendante partageaient les paramètres et conventions physiques. La provenance privée ne fait pas partie des données redistribuées. Les commandes et les archives retirées ne permettent plus de rejeu public strict.
 
-```powershell
-py -3.13 -m venv .\venv
-.\venv\Scripts\python.exe -I -B study\supervise.py
-.\venv\Scripts\python.exe -I -B -m pip install -r inputs\requirements-windows.txt
-.\venv\Scripts\python.exe -I -B -m pip install --no-deps --no-index inputs\qf_solver-0.3.0-py3-none-any.whl
-.\venv\Scripts\python.exe -I -B study\supervise.py --replay
-```
+Le superviseur historique contrôlait les empreintes des scripts, fixait le plafond de commit à 2 Gio, limitait BLAS à un fil et vérifiait les descendants. Le budget cumulé de 1 800 s concernait le temps scientifique supervisé. Les CI hébergées sont distinctes.
 
-Le rejeu public ne requiert pas les données privées de provenance Owner. Les sources de B5, B5a et B5b restent identifiables aux commits ci-dessus. La wheel historique est incluse à l'identique. La vérification d'origine de prepare.py utilise les trois instantanés Git et le ZIP Owner local. Cette étape initiale est documentée et exclue du rejeu public.
-
-Le [superviseur](supervise.py) contrôle les empreintes des deux scripts Windows du dépôt, fixe le plafond de commit du Job Object à 2 Gio, verrouille le dossier, limite BLAS à un fil et vérifie l'extinction des descendants. [RECEIPTS.json](RECEIPTS.json) rassemble les reçus de préparation et de mesure. Le budget total de 1 800 s s'applique au temps scientifique supervisé. Les CI hébergées sont distinctes.
-
-Les résultats du rejeu se trouvent dans output et le bilan dans comparison.json. Les CSV et JSON sont comparés à l'octet et les NPZ tableau par tableau. Les deux NPZ prédictifs sont aussi liés à leurs empreintes. Des différences de bibliothèque mathématique peuvent rompre un rejeu strict sur une autre machine. Les écarts de rendu sont distingués. Le manifeste SHA256SUMS, le ZIP et PUBLIC_REPLAY.json sont extérieurs au contenu indexé pour éviter toute autoréférence.
+Les contrôles historiques distinguaient les comparaisons CSV et JSON à l’octet, les tableaux NPZ par valeur et les différences de rendu. Une autre bibliothèque mathématique peut modifier les derniers bits. Les entrées retirées ne sont pas redistribuées.
 
 Les liens et statuts effectifs des trois contrôles obligatoires GOV-030-C figurent dans la PR brouillon, avec les identités Git testées. La copie Owner locale conserve les sources historiques, les reçus complets, les contrôles de publication et les vérifications de CI. Aucun contrôle logiciel n'accorde une qualification mécanique.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`REPORT.md`](REPORT.md)
+- [`PROVENANCE.json`](PROVENANCE.json)
+- [`SHA256SUMS`](SHA256SUMS)
+- [`PUBLIC_REPLAY.json`](PUBLIC_REPLAY.json)
+- [`RECEIPTS.json`](RECEIPTS.json)

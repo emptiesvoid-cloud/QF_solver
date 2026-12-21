@@ -1,5 +1,10 @@
 # Provenance scientifique et portée de l’audit
 
+> Les empreintes identifient les collections consultées à la date de
+> l’audit. Les conteneurs ne sont pas redistribués. Les tableaux décrivent
+> les vérifications historiques et leurs limites. Sans les entrées et sorties
+> authentifiées, ils ne permettent pas un rejeu identique.
+
 La tête de travail de `0.3.0` vérifiée pour Q3 est [`5300c848c3908b248cdc355327105fc070441b3e`](https://github.com/emptiesvoid-cloud/QF_solver/commit/5300c848c3908b248cdc355327105fc070441b3e). Les états GitHub et têtes des vingt PR ont été lus par l’API du dépôt puis confrontés aux références Git. Chaque fusion citée est ancêtre de la base Q3. Le contenu scientifique des dossiers fusionnés a été comparé aux arbres correspondants de la base. Pour les preuves en brouillon, seule leur révision identifiée intervient dans l’analyse. Au total, l’audit a confronté **1372 blobs Git** des 21 dossiers à leurs octets exportés. Les SHA de rapport, références et liens sont aussi disponibles par machine dans la [matrice JSON](QUALIFICATION_MATRIX.json).
 
 ## Identités des campagnes
@@ -36,25 +41,25 @@ Les PR #207, #208 et #209 ont été vérifiées sur leur propre contenu document
 
 | Dossier | Archive publique | SHA-256 mesuré | Fichiers dans l’archive | Relecture de l’index principal |
 |---|---|---|---:|---|
-| B1 | [evidence.tar.xz](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/evidence.tar.xz) | `ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541` | 838 | 837 entrées indexées conformes |
-| B2A | [L02-B2a-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/L02-B2a-public.zip) | `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` | 117 | 116 entrées indexées conformes |
-| B2B | [L02-B2b-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/95c5274b51b579d5ccc98b8ace8ee7a93c9feb4e/research/l02_b2b/L02-B2b-public.zip) | `fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a` | 228 | 227 entrées indexées conformes |
-| B3B | [evidence.tar.xz](https://github.com/emptiesvoid-cloud/QF_solver/blob/71142ef4a7868e0ea0a435c6640481347d383e98/research/l02_b3b/evidence.tar.xz) | `2d4c79cc8e15d7e91027078013e3c5f7b1d32ebde5ebcebbdc167b2fb13ccedd` | 298 | ZIP lié au blob Git · voir réserves |
-| B3C | [evidence.tar.xz](https://github.com/emptiesvoid-cloud/QF_solver/blob/86f840f269591834b4dfb3049943050434ba8606/research/l02_b3c/evidence.tar.xz) | `1ccf6f0a0d43ba1a49808be044d7f014404a8807ef5cad30c41bc37ed07a0c7f` | 553 | ZIP lié au blob Git · voir réserves |
-| B3D | [evidence.tar.xz](https://github.com/emptiesvoid-cloud/QF_solver/blob/334e05a8f646af636b67008d6fbb77ad219f1c58/research/l02_b3d/evidence.tar.xz) | `4fa2410eaa344badcc181854ceb66db9c16d41b92bb82e50bb099e734d06085f` | 186 | ZIP lié au blob Git · voir réserves |
-| B3E | [evidence.tar.xz](https://github.com/emptiesvoid-cloud/QF_solver/blob/7f9ae1ad66cd664d36e40999ea21fbb139de8b92/research/l02_b3e/evidence.tar.xz) | `af8166aa31fefacaca7453c7233c34da3f06506a5bc493adfc77bf4e8149617d` | 440 | ZIP lié au blob Git · voir réserves |
-| B3F | [evidence.tar.xz](https://github.com/emptiesvoid-cloud/QF_solver/blob/9bd29f97fe29c4a236de055ab6371490180618c9/research/l02_b3f/evidence.tar.xz) | `07db91a83250e36bbfb2b9a85a033bc0232b48dfd13fabec8963ef37de1cb70c` | 287 | 286 entrées indexées conformes |
-| B4 | [L02-B4-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/9b42c0659ed2922c2ce07d22b9ddc0316b67cffd/research/l02_b4/L02-B4-public.zip) | `971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7` | 419 | 418 entrées indexées conformes |
-| B4A | [L02-B4a-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/824a450b40c9bfb6e297783ea2be4abb373fd016/research/l02_b4a/L02-B4a-public.zip) | `1c78c096aaebfd25d9257a6fbe749150aceab34ead6314747d08f8a9312dccc8` | 53 | 52 entrées indexées conformes |
+| B1 | Archive historique non redistribuée | `ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541` | 838 | 837 entrées indexées conformes |
+| B2A | Archive historique non redistribuée | `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` | 117 | 116 entrées indexées conformes |
+| B2B | Archive historique non redistribuée | `fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a` | 228 | 227 entrées indexées conformes |
+| B3B | Archive historique non redistribuée | `2d4c79cc8e15d7e91027078013e3c5f7b1d32ebde5ebcebbdc167b2fb13ccedd` | 298 | ZIP lié au blob Git · voir réserves |
+| B3C | Archive historique non redistribuée | `1ccf6f0a0d43ba1a49808be044d7f014404a8807ef5cad30c41bc37ed07a0c7f` | 553 | ZIP lié au blob Git · voir réserves |
+| B3D | Archive historique non redistribuée | `4fa2410eaa344badcc181854ceb66db9c16d41b92bb82e50bb099e734d06085f` | 186 | ZIP lié au blob Git · voir réserves |
+| B3E | Archive historique non redistribuée | `af8166aa31fefacaca7453c7233c34da3f06506a5bc493adfc77bf4e8149617d` | 440 | ZIP lié au blob Git · voir réserves |
+| B3F | Archive historique non redistribuée | `07db91a83250e36bbfb2b9a85a033bc0232b48dfd13fabec8963ef37de1cb70c` | 287 | 286 entrées indexées conformes |
+| B4 | Archive historique non redistribuée | `971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7` | 419 | 418 entrées indexées conformes |
+| B4A | Archive historique non redistribuée | `1c78c096aaebfd25d9257a6fbe749150aceab34ead6314747d08f8a9312dccc8` | 53 | 52 entrées indexées conformes |
 | B4B | [L02-B4b-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/eb74dff1184d3f1d2af7645fa0c63a6c048891d8/research/l02_b4b/L02-B4b-public.zip) | `3a0e88fecad4fbdd642e3e8c888c8aa0e186b235f1b030632ac3b6ed5e0ae2b4` | 614 | 613 entrées indexées conformes |
-| B4C | [L02-B4c-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/d3c7e084d491c8233d11448c555e646da2d39df0/research/l02_b4c/L02-B4c-public.zip) | `5a0cfc20eeed2b219138405e9c1b7709d4472a23f192968d584c06f57dcffa35` | 212 | 211 entrées indexées conformes |
-| B4D | [L02-B4d-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/3a03e0d36ab4127e4db741e268dd7d34234c7b16/research/l02_b4d/L02-B4d-public.zip) | `2a9c6a968f01a6d61dd561ce1dc334eb55bed4d524c41bec65112d754d4dd176` | 266 | 265 entrées indexées conformes |
-| B4E | [L02-B4e-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/b9e373e4d7e72b7728a8076c700a53ac314d7943/research/l02_b4e/L02-B4e-public.zip) | `2d05d7b108b609a1cff5d96177de0d8d7d6b464bf78f1352d203c6f62f40bec4` | 184 | 183 entrées indexées conformes |
-| B5 | [L02-B5-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/bee544960da6120c5d5ff09725b0224d2820f641/research/l02_b5/L02-B5-public.zip) | `7393733714c97be0c6ee9a5cccc3e041643b42e3218895bf3dbddc8445317dc6` | 105 | 104 entrées indexées conformes |
-| B5A | [L02-B5a-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/54d844d3654759026ace03508d5db586992af06e/research/l02_b5a/L02-B5a-public.zip) | `c4511de906480e5e6e42078928725307cbe041d8dff379d2000dba359682c1c7` | 128 | 127 entrées indexées conformes |
-| B5B | [L02-B5b-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/159908493bbc03ebc40afe1fb7a2c1caeddc839a/research/l02_b5b/L02-B5b-public.zip) | `14044479dd55eb2e14c26518f2ee58f0353a88ad5259924b89d8b8726bca4792` | 81 | 80 entrées indexées conformes |
-| B5C | [L02-B5c-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/73cd7332f09868ae6959db14417a237d979f698a/research/l02_b5c/L02-B5c-public.zip) | `3d58a7015caee5b96ac5976b805b731ee7e5e48a74a6732ae6c7155e5c364ad5` | 61 | 60 entrées indexées conformes |
-| Q2 | [E1-public.zip](https://github.com/emptiesvoid-cloud/QF_solver/blob/286526958edfe000cb1ce1ee0954b845c069ebe8/research/l02_q2/E1-public.zip) | `4243b2a79950510678ef29f35ab4241309b019f5843a4cb33b9db3aad1e4adf9` | 85 | 84 entrées indexées conformes |
+| B4C | Archive historique non redistribuée | `5a0cfc20eeed2b219138405e9c1b7709d4472a23f192968d584c06f57dcffa35` | 212 | 211 entrées indexées conformes |
+| B4D | Archive historique non redistribuée | `2a9c6a968f01a6d61dd561ce1dc334eb55bed4d524c41bec65112d754d4dd176` | 266 | 265 entrées indexées conformes |
+| B4E | Archive historique non redistribuée | `2d05d7b108b609a1cff5d96177de0d8d7d6b464bf78f1352d203c6f62f40bec4` | 184 | 183 entrées indexées conformes |
+| B5 | Archive historique non redistribuée | `7393733714c97be0c6ee9a5cccc3e041643b42e3218895bf3dbddc8445317dc6` | 105 | 104 entrées indexées conformes |
+| B5A | Archive historique non redistribuée | `c4511de906480e5e6e42078928725307cbe041d8dff379d2000dba359682c1c7` | 128 | 127 entrées indexées conformes |
+| B5B | Archive historique non redistribuée | `14044479dd55eb2e14c26518f2ee58f0353a88ad5259924b89d8b8726bca4792` | 81 | 80 entrées indexées conformes |
+| B5C | Archive historique non redistribuée | `3d58a7015caee5b96ac5976b805b731ee7e5e48a74a6732ae6c7155e5c364ad5` | 61 | 60 entrées indexées conformes |
+| Q2 | Archive historique non redistribuée | `4243b2a79950510678ef29f35ab4241309b019f5843a4cb33b9db3aad1e4adf9` | 85 | 84 entrées indexées conformes |
 
 - Q1 contient sept fichiers scellés et son manifeste. Les 67 lignes CSV et JSON concordent champ pour champ. Q2 couvre 32 fichiers et son manifeste, avec 84 entrées contrôlées dans le ZIP E1.
 - B1 contient 837 entrées indexées dans son archive, le fichier d’index en plus. Son SHA-256 correspond à celui cité par Q2. Les manifests historiques de préparation comportent également des chemins de campagne et de construction qui ne sont pas des chemins de la publication.

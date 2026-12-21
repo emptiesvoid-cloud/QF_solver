@@ -62,7 +62,7 @@ def test_candidate_citation_has_unpublished_version_metadata() -> None:
     assert '__version__ = "0.3.0"' in runtime
     assert 'title: "QF Solver"' in citation
     assert 'version: "0.3.0"' in citation
-    assert "unreleased candidate" in citation
+    assert "without asserting a release date or version DOI" in citation
     assert "date-released:" not in citation
     assert "doi:" not in citation
     assert "10.5281/zenodo.22697897" in citation
@@ -85,7 +85,7 @@ def test_candidate_citation_has_unpublished_version_metadata() -> None:
 
     assert "0.2.8" in _text("README.md")
     assert "0.2.8" in _text("CHANGELOG.md")
-    assert "This source describes the unpublished QF Solver 0.3.0 technical candidate." in _text("README.md")
+    assert "QF Solver 0.3.0 is a bounded release" in _text("README.md")
     assert "10.5281/zenodo.23106744" in _text("README.md")
     assert "10.5281/zenodo.22697897" in _text("README.md")
     assert "qf-solver==0.2.12" in _text("README.md")

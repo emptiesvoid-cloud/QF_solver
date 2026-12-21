@@ -27,6 +27,17 @@ qualification. See the [0.2.12 release overview](../whats-new/0.2.12.md).
 
 ## Candidate scope
 
+The [reproduction guide](../verification/reproduction-0.3.0.md) identifies
+which checks use installed data. A new public benchmark would need
+redistributable inputs, declared dependencies, predefined observables and
+a separate review. Replacing a withheld figure or archive does not change
+a past validation decision.
+
+The [0.3.0 matrix](../capabilities/0.3.0.md) and [release notes](../whats-new/0.3.0.md)
+distinguish available methods from off-line studies, limited observations
+and deferred work. In particular, the C24 and F36 controls, HEX8-L1,
+EAS6 and two-word HEX20 records do not authorize broad extensions.
+
 QF-HCT3 is `EXPERIMENTAL`: input inspection is available and public resolution
 is closed before assembly. QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`, with
 inspection only and no public resolution or validated recovery. Historical

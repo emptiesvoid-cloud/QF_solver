@@ -9,6 +9,10 @@ approver: ""
 
 # When should I use QF Solver?
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 QF Solver is an open-source Python finite-element solver for structural
 mechanics and dynamics. It emphasizes inspectable formulations, explicit
 solver diagnostics and traceable verification evidence. This 0.2.11 guide

@@ -42,8 +42,13 @@ THRESHOLDS_CHANGED = NO
 WP12_POINTS_CHANGED = NO
 ```
 
-The machine audit is [wp12_external_vv_r3_4_execution_audit.json](../../../qualification/0_2_9/wp12_external_vv_r3_4_execution_audit.json). The independent full-matrix audit is [wp12_external_vv_r3_4_expanded_audit.json](../../../qualification/0_2_9/wp12_external_vv_r3_4_expanded_audit.json); the partial raw tree remains local and ignored, with its sibling manifest versioned.
+The machine audit is [wp12_external_vv_r3_4_execution_audit.json](../../../qualification/0_2_9/wp12_external_vv_r3_4_execution_audit.json). The full-matrix audit records zero passes out of 144. The first Code_Aster case failed on the node label before the static solve, leaving 143 cases unstarted. The partial raw tree remains local and ignored, with its sibling manifest versioned.
 
 ## Next exporter rule
 
 The mesh reader accepts alphabetic labels, but `FORCE_NODALE/NOEUD` requires node labels of the form `N` followed by an integer. The next revision will therefore use `N1`, `N2`, … for nodes while using one-character alphabetic element identifiers (`A`…`Z`) to keep even HEX20 H3 connectivity records within 80 columns. Regression tests must verify both the native mesh text and force-card references before a new contract is frozen. R3.4's contract, logs, manifest, and fail-closed audit remain preserved; no R3.4 raw result is reusable.
+
+> The original execution record is withheld. The public extract below preserves selected information only.
+
+
+The [public extract of the WP12 expanded comparison R3.4](../../evidence/g03_public_projection/7f336d9727c2bc4d5364.json) records the available details. It is a derived summary with a separate digest. The original file and its execution context cannot be reconstructed from this extract.

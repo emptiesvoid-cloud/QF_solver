@@ -575,6 +575,6 @@
   "elapsed_seconds": 0.07903880000230856,
   "error": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: 'E:\\\\qf_l03_b2_20261215\\\\venv\\\\Lib\\\\src\\\\solveur\\\\compatibility\\\\preflight.py'"
+    "message": "[Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_001]'"
   }
 }

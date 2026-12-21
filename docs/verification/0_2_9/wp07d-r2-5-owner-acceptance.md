@@ -57,5 +57,10 @@ directory `qualification/0_2_9/wp07d_contact_requalification_r2/runs_r2_5/`.
 They are excluded from Git; their external WP16 archive is still pending.
 Preserve this worktree or archive those raw files before removing it.
 
-See the [machine-readable Owner decision](../../../qualification/0_2_9/wp07d_contact_requalification_r2/wp07d_r2_5_owner_acceptance.json)
-and the [R2.5 final analysis](../../../qualification/0_2_9/wp07d_contact_requalification_r2/analysis_final_r2_5.json).
+The [machine-readable Owner decision](../../../qualification/0_2_9/wp07d_contact_requalification_r2/wp07d_r2_5_owner_acceptance.json) defines the historical scope.
+The final R2.5 analysis records the ACTIVE_SET and PENALTY checks, including the retained PENALTY/M1 warning.
+
+> The original execution record is withheld. The public extract below preserves selected information only.
+
+
+The [public extract of the WP07-D R2.5 contact analysis](../../evidence/g03_public_projection/0379c3c5e64ed25267fd.json) records the available details. It is a derived summary with a separate digest. The original file and its execution context cannot be reconstructed from this extract.

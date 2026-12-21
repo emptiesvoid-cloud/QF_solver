@@ -1,5 +1,7 @@
 # L02-B3c · Chaîne de preuve
 
+> Les fichiers de résultats cités restent dans l’arbre Git complet de la même révision et sont omis des exports allégés. La lecture d’un export allégé ne permet pas de vérifier ces données ou de rejouer les contrôles correspondants.
+
 La branche cible `0.3.0` a été observée à `cf06504fc3f75ce771b2a365560e60e4cb986da1` à l’ouverture. Avant publication, la cible a avancé à `0ba501209eae907586f7a1db06766318930f2d9f` avec la PR 196, sans changement des fichiers du banc ou de la référence B1. Arbre de travail, environnement virtuel et résultats dédiés. La branche de recherche est `emptiesvoids-cloud/l02-b3c-mitc3-edge-refinement`. L’étude reste indépendante des travaux B4 et Q1.
 
 | Référence | Identité vérifiée |
@@ -48,7 +50,7 @@ Les deux réservations portent les nœuds exacts, la justification, l’empreint
 
 ## Limites du constat
 
-L’écart maximal sur les métriques numériques entre les cinq relectures et les mesures sources est nul sur cet environnement. Les tableaux CSV comparés sont identiques octet pour octet et les tableaux numériques rejoués issus des NPZ contiennent les mêmes valeurs. La somme quadratique ferme à 3,20e−15 pour les identités élémentaires, de paires et de directions, et à 1,03e−12 pour les intégrales et partitions régionales. La tolérance de 10⁻¹⁰ est respectée. Ces contrôles ne valident pas la précision mécanique du déplacement discret. Le dénominateur des résidus libres, les valeurs absolues et les positions de leurs maxima sont conservés dans [maxima.csv](results/maxima.csv).
+L’écart maximal sur les métriques numériques entre les cinq relectures et les mesures sources est nul sur cet environnement. Les tableaux CSV comparés sont identiques octet pour octet et les tableaux numériques rejoués issus des NPZ contiennent les mêmes valeurs. La somme quadratique ferme à 3,20e−15 pour les identités élémentaires, de paires et de directions, et à 1,03e−12 pour les intégrales et partitions régionales. La tolérance de 10⁻¹⁰ est respectée. Ces contrôles ne valident pas la précision mécanique du déplacement discret. Le dénominateur des résidus libres, les valeurs absolues et les positions de leurs maxima sont conservés dans maxima.csv (`results/maxima.csv`, arbre complet).
 
 ## Intégration continue de la première publication
 

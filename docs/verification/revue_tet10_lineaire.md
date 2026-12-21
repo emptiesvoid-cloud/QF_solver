@@ -9,7 +9,7 @@ approver: ""
 
 # Revue mecanique TET10 lineaire
 
-[Telecharger la revue PDF autonome](../assets/reviews/revue_mecanique_tet10_lineaire.pdf)
+La revue TET10 porte sur l’élasticité isotrope en petites déformations. Les contrôles incluent géométrie, quadrature, convergence et comparaison externe, avec recommandations de raffinement.
 
 Cette revue borne le TET10 isotrope en petites deformations. Elle ne constitue
 ni une certification, ni une revue independante. Le dossier automatique est
@@ -82,6 +82,8 @@ vaut `12,7961 / 12,7965 Hz` contre `12,8519 Hz` pour Euler-Bernoulli, soit
 
 ![Premier mode TET10](../assets/reviews/tet10_modal_mode1.png)
 
+La première paire de flexion du témoin TET10 vaut 12,7961 et 12,7965 Hz, contre 12,8519 Hz pour Euler–Bernoulli. L’écart maximal est de 0,434 %.
+
 ## Correlation externe
 
 CalculiX 2.20 utilise 1 063 C3D10, 1 992 noeuds, la meme connectivite, les
@@ -90,6 +92,8 @@ valent `6,84e-5` sur le champ de deplacement complet et `6,45e-5` sur la
 rotation terminale.
 
 ![Deformee CalculiX C3D10](../assets/reviews/calculix_c3d10_deformation.png)
+
+Sur le maillage courbe commun de 1 063 C3D10, l’écart relatif du champ de déplacement est de 6,84e−5 et celui de la rotation terminale de 6,45e−5. Les coordonnées, blocages et charges sont identiques dans ce témoin.
 
 ## Quasi-incompressibilite
 
@@ -137,3 +141,5 @@ mecanique. Signature : **declaration electronique self_review du 18 juillet
 Cette auto-revue n'est pas independante et ne constitue pas une certification.
 Enregistrement machine-readable :
 `qualification/reviews/tet10_linear_2026-07-18.json`.
+
+> Certaines pièces détaillées de cette série ne sont pas redistribuées avec la documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

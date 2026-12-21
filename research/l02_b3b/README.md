@@ -1,22 +1,24 @@
 # L02-B3a et L02-B3b · Dossier de revue
 
+> Les fichiers de résultats cités restent dans l’arbre Git complet de la même révision et sont omis des exports allégés. La lecture d’un export allégé ne permet pas de vérifier ces données ou de rejouer les contrôles correspondants.
+
 **Résultat principal.** À 2 mm, N3, l’erreur de cisaillement MITC3 vaut 74,8049 % sur le damier historique, 31,1756 % sur AC uniforme et 107,3915 % sur les colonnes alternées. Le seuil B1 de 10 % reste dépassé. La campagne de développement est close, avec deux appels publics et aucune relance de modèle.
 
-[Rapport B3b](REPORT.md) · [Méthode](METHODS.md) · [Protocole prospectif](PROTOCOL.md) · [Contrat quantitatif](contract.json) · [Rapport B3a](../l02_b3a/REPORT.md) · [Dérivation B3a](../l02_b3a/METHODS.md) · [Carte historique](../l02_b3a/results/parite.png)
+[Rapport B3b](REPORT.md) · [Méthode](METHODS.md) · [Protocole prospectif](PROTOCOL.md) · [Contrat quantitatif](contract.json) · [Rapport B3a](../l02_b3a/REPORT.md) · [Dérivation B3a](../l02_b3a/METHODS.md) · Carte historique (`../l02_b3a/results/parite.png`, arbre complet)
 
 ## Ce que contient le dossier
 
 | Entrée | Usage |
 |---|---|
-| [États](results/states.csv) · [Synthèse](results/summary.json) | Erreurs en fractions, énergies, réactions, ressources, décompositions et décisions séparées. |
-| [DAM](results/DAM/metrics.json) · [AC](results/AC/metrics.json) · [COL](results/COL/metrics.json) | Mesures B1 sur les états natifs. Dans les mêmes répertoires, `diagnostic.json` et `crosscheck.json`. |
-| [Projections](results/projections.csv) · [Rotations](results/rotation_terms.csv) · [Croisements](results/crossed.json) | La première partie du nom désigne la connectivité, la deuxième les déplacements. Six croisements hors équilibre. |
+| États (`results/states.csv`, arbre complet) · Synthèse (`results/summary.json`, arbre complet) | Erreurs en fractions, énergies, réactions, ressources, décompositions et décisions séparées. |
+| DAM (`results/DAM/metrics.json`, arbre complet) · AC (`results/AC/metrics.json`, arbre complet) · COL (`results/COL/metrics.json`, arbre complet) | Mesures B1 sur les états natifs. Dans les mêmes répertoires, `diagnostic.json` et `crosscheck.json`. |
+| Projections (`results/projections.csv`, arbre complet) · Rotations (`results/rotation_terms.csv`, arbre complet) · Croisements (`results/crossed.json`, arbre complet) | La première partie du nom désigne la connectivité, la deuxième les déplacements. Six croisements hors équilibre. |
 | [Lecture par zone et par paire](readout.json) · [Calcul](readout.py) | Tables arithmétiques complémentaires, sans appel au produit. |
-| [Facettes](results/facettes.png) · [Phases](results/phases.png) · [Effets](results/effets.png) | Normes et erreurs signées, compensation et interactions. |
+| Facettes (`results/facettes.png`, arbre complet) · Phases (`results/phases.png`, arbre complet) · Effets (`results/effets.png`, arbre complet) | Normes et erreurs signées, compensation et interactions. |
 | [Modèle AC](models/AC/model.json) · [Modèle COL](models/COL/model.json) · [Gel des sources](sources.json) · [Gel des entrées](manifest.json) | Les fichiers exacts des deux appels et leurs contrôles de prévol. |
-| [Archive publique combinée](evidence.tar.xz) · [Empreinte et éditions](archive.json) · [Manifeste du dossier](SHA256SUMS.txt) | 26 718 908 octets, 297 fichiers inventoriés en plus de `SHA256.json`. |
+| Archive combinée historique, non redistribuée · [Empreinte et éditions](archive.json) · [Manifeste du dossier](SHA256SUMS.txt) | L’édition historique comptait 297 fichiers inventoriés en plus de `SHA256.json`. |
 | [Reçu AC](receipts/AC-receipt.json) · [Reçu COL](receipts/COL-receipt.json) · [Clôture](receipts/closed.json) · [Supervision et livraison](receipts/delivery.json) | Appels, journaux, exception de relecture, pics, durée et vérifications après conditionnement. |
-
+Le dossier complet historique regroupait l’édition B3a, les modèles et les contrôles de prévol, les deux états AC et COL, les matrices creuses et les reçus. Les métriques indépendantes comprenaient les lignes de rigidité évaluées, les rotations et les contrôles à 60 chiffres. Les empreintes identifient ces pièces. Leur contenu intégral n’est pas redistribué ici.
 L’archive contient l’édition publique B3a, `campaign/frozen`, modèles, charges, contrôles et prédictions, puis les deux dossiers `campaign/AC` et `campaign/COL`. Chacun contient notamment l’export JSON natif intégral, `product.json`, `native-fields.npz`, `primary.npz`, les trois matrices creuses, le relevé d’observation et les reçus. Sous `campaign/results`, chaque état comprend aussi les champs indépendants, les lignes de rigidité évaluées, les données nodales et de carré, les rotations et les contrôles à 60 chiffres. Les commandes et sorties de supervision sont sous `jobs`. La wheel d’origine se trouve dans l’archive B1, sans duplication de distribution dans ce dossier.
 
 ## Provenance
@@ -38,7 +40,7 @@ Le corps de la PR brouillon indique la tête de publication et les résultats Gi
 
 | Objet | SHA-256 |
 |---|---|
-| [Archive B1](../l02_b1/evidence.tar.xz) | `ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541` |
+| Archive B1 historique, non redistribuée | `ece99a88307cff843d2425a4fa504c777dabcf380cf20c441ac8ccb65b1ea541` |
 | Wheel B1 `qf_solver-0.3.0-py3-none-any.whl` | `0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2` |
 | ZIP Owner B3a original | `0d29ae6748f25b612ebb4aa395ce88d150b769eef91103d3ce66ce7fa427a7d3` |
 | B3a `RAPPORT.html` | `81ae0fbd62c5b32450693af695527af42932486148660597d84256cc8fa02609` |
@@ -48,7 +50,7 @@ Le corps de la PR brouillon indique la tête de publication et les résultats Gi
 | Scellé des sources B3b | `6b687cfd53d4693bb8c3ea76ba65fff3caa5b21d615605f1f55261114b57a20b` |
 | Manifeste B3b avant appel | `2115968532327933bdc9524ece29f2f0bffec826fb676be2a59923b967b3da3c` |
 | Modèle AC | `92d8834fb78c47908eb3a96a5b7e47c05d0ac16a98727c488451406707b41994` |
-| Modèle COL | `389bbb3c015a2ceee75ad024492ee712265dc05de9c3e05510b0a835bd3f2c05` |
+Dans l’édition historique combinée, les empreintes des fichiers de travail et celles de l’édition publique étaient associées. Les 34 substitutions concernaient des chemins ou noms de machine. Les modèles, vecteurs, exports natifs, scripts gelés, matrices et tables numériques des trois états étaient conservés dans cette édition. La vérification publique ne reconstituait pas les noms locaux supprimés.
 | Archive publique B3a + B3b | `2d4c79cc8e15d7e91027078013e3c5f7b1d32ebde5ebcebbdc167b2fb13ccedd` |
 
 [Le contrôle d’entrée](intake.py) a confronté avant calcul les 77 fichiers au ZIP Owner, son empreinte latérale, les 76 lignes du manifeste et les dix reçus. Le [relevé d’origine](receipts/b3a.json) conserve les empreintes des fichiers. Les originaux et le ZIP sont restés intacts en local. Pour la [copie publique B3a](../l02_b3a/provenance.json), les préfixes locaux ont été remplacés et le README porte un avertissement. Le manifeste historique reste celui du paquet privé. Les 18 différences d’édition y sont reliées par leurs deux empreintes. Le ZIP privé n’est pas requis pour vérifier la copie publique. Le recalcul de son empreinte propre exige naturellement le fichier original.
@@ -76,29 +78,12 @@ Limites inchangées de 4 Gio de commit, 256 processus et 1 200 s au maximum par 
 
 ## Relecture sans QF et sans résolution
 
-Depuis la racine du dépôt, avec Python 3.13 et un répertoire de travail neuf extérieur au dépôt. Les deux vérificateurs d’archives utilisent la bibliothèque standard. L’analyse arithmétique requiert NumPy 2.2.6, SciPy 1.15.2, Matplotlib 3.10.3, threadpoolctl 3.6.0 et leurs dépendances. Les versions complètes sont dans `setup/requirements.txt` de l’archive combinée. Le code de lecture ne nécessite pas l’installation de la wheel. La procédure suivante n’invoque ni le banc natif ni le solveur.
+La relecture arithmétique historique comparait les tableaux, les lectures de parité et les figures aux empreintes publiées. Elle utilisait les états archivés et ne lançait pas le solveur. Les archives combinée et B1 ont été retirées de cette distribution publique. Les seuls manifestes et résumés ne permettent pas une reproduction intégrale. Les octets des figures peuvent varier selon les bibliothèques et les polices. Les tolérances scientifiques restent celles du contrat.
 
-```powershell
-$work = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-New-Item -ItemType Directory -Path $work | Out-Null
-$b1 = Join-Path $work 'B1'
-$b3 = Join-Path $work 'B3'
-$out = Join-Path $work 'tables'
-$more = Join-Path $work 'readout.json'
-python -I -B research/l02_b3b/verify_delivery.py
-python -I -B research/l02_b1/verify_archive.py research/l02_b1/evidence.tar.xz $b1
-python -I -B research/l02_b3b/verify_archive.py $b3 --history $b1
-$env:OPENBLAS_NUM_THREADS = '1'
-$env:MKL_NUM_THREADS = '1'
-$env:OMP_NUM_THREADS = '1'
-$env:BLIS_NUM_THREADS = '1'
-$env:MPLBACKEND = 'Agg'
-$env:MPLCONFIGDIR = Join-Path $work 'mpl'
-python -I -B "$b3/campaign/frozen/research/l02_b3b/analyse.py" "$b3/campaign" "$b1/campaign" $out
-python -I -B research/l02_b3b/readout.py "$b3/campaign" $more
-python -I -B research/l02_b3b/verify_delivery.py --replay $out --readout $more
-```
+Le [vérificateur historique](verify_archive.py) a contrôlé les 297 entrées, les 77 identités B3a, les deux appels sérialisés, les reçus, les scellés et les 23 entrées B1. Les sorties et journaux originaux sont conservés en privé. Les [sommes de la relecture](receipts/delivery.json) identifient les opérations historiques.
 
-Le dernier contrôle exige une reproduction binaire stricte sur la plateforme de publication. Les polices, le moteur graphique, les bibliothèques et l’ordre des opérations flottantes peuvent changer des octets sur une autre plateforme. Les tolérances scientifiques restent celles du contrat. `--wheel-points` est réservé à la lecture locale scellée des opérateurs de la wheel. Leurs tableaux et les écarts mesurés sont déjà dans l’archive. La relecture sans QF ne régénère pas ces matrices.
 
-Le [vérificateur public](verify_archive.py) a contrôlé les 297 entrées, les 77 identités B3a, les deux appels sérialisés, les reçus, les scellés et les 23 entrées B1. [Sortie du contrôle](receipts/verify-public/stdout.log) · [Journal de relecture](receipts/read-public/stdout.log) · [Sommes de la relecture](receipts/delivery.json).
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+**Portée des documents publics.** Consulter [`l02_b3b-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_b3b-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

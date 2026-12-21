@@ -1,7 +1,7 @@
 {
   "b1_public_sha256": "96ca25c6589b64950ae89ac43b581db03c9ad53510c1188172f0b141f160e8f7",
   "b1_owner": {
-    "path": "E:\\qf_l03_b1_20261215\\owner\\L03-B1-Owner.zip",
+    "path": "[LOCAL_PATH_WITHHELD_001]",
     "status": "VERIFIED",
     "sha256": "7ad9cfb8251bc4cfce7cd5b2cc42cae68d60a5d771d513e57579991dd1160a2c",
     "members": 127
@@ -20,7 +20,7 @@
   "wheel_authenticated_payload_members": 657,
   "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
   "platform": "Windows-10-10.0.19045-SP0",
-  "prefix": "E:\\qf_l03_b2_20261215\\venv",
+  "prefix": "[LOCAL_PATH_WITHHELD_002]",
   "dependencies": {
     "contourpy": "1.4.0",
     "cycler": "0.12.1",
@@ -41,8 +41,8 @@
     "tzdata": "2026.6"
   },
   "import_origins": {
-    "qf_solver": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-    "solveur": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+    "qf_solver": "[LOCAL_PATH_WITHHELD_003]",
+    "solveur": "[LOCAL_PATH_WITHHELD_004]"
   },
   "blas_threadpools": [
     {
@@ -50,7 +50,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_005]",
       "version": "0.3.29",
       "threading_layer": "pthreads",
       "architecture": "Haswell"
@@ -60,7 +60,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_006]",
       "version": "0.3.28",
       "threading_layer": "pthreads",
       "architecture": "Haswell"

@@ -1,6 +1,6 @@
 # Inventaire des preuves
 
-[Rapport](REPORT.md) · [Méthodes de rejeu](METHODS.md) · [Manifeste](SHA256SUMS) · [Archive publique](L02-B5a-public.zip)
+Voir [PR #202](https://github.com/emptiesvoid-cloud/QF_solver/pull/202) pour B5a et [PR #199](https://github.com/emptiesvoid-cloud/QF_solver/pull/199) pour les deux états B5. B5a relit ces états sans nouvelle résolution globale. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique. Documents conservés. [Rapport](REPORT.md) · [Méthodes historiques](METHODS.md).
 
 ## Identités vérifiées
 
@@ -47,3 +47,13 @@ Les cartes et les figures sont numérotées de 01 à 09 dans [figures](figures).
 [Les reçus](RECEIPTS.json) lient chaque Job à sa commande, ses sources présentes à l'instant de l'appel, ses journaux, son horloge et son pic de commit. Les huit Jobs de production des preuves, incident compris, ont consommé 21,359 s cumulées. Le pic est de 410 439 680 octets pour une limite de 2 147 483 648. Un seul fil BLAS, verrou exclusif, aucun descendant actif à la fermeture de chaque Job. Le premier lecteur de tableaux de la phase graphique a échoué avant tracé sur l'addition d'un chemin Windows et d'une chaîne. La correction des parenthèses a permis la lecture des tables inchangées. Le code de sortie 1 du Job 07 reste publié.
 
 La supervision des traitements locaux est distincte des workflows hébergés du dépôt. Les trois contrôles obligatoires GOV-030-C, leurs URL et leurs conclusions réelles sont suivis dans le brouillon de PR. Ils ne constituent pas une qualification mécanique du crochet. Le journal complet de campagne et les deux versions du lecteur sont également conservés dans l'archive Owner locale.
+
+
+**Portée des documents publics.** Consulter [`l02_b5a-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_b5a-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`SHA256SUMS`](SHA256SUMS)

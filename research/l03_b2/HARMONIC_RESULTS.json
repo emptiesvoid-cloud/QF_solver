@@ -7,8 +7,8 @@
     "public_entry": "qf_solver.solve_model",
     "reserved_at_utc": "2026-12-15T20:06:12.094270+00:00",
     "imports": {
-      "qf_solver": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-      "solveur": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+      "qf_solver": "[LOCAL_PATH_WITHHELD_001]",
+      "solveur": "[LOCAL_PATH_WITHHELD_002]"
     },
     "blas_threadpools": [
       {
@@ -16,7 +16,7 @@
         "internal_api": "openblas",
         "num_threads": 1,
         "prefix": "libscipy_openblas",
-        "filepath": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+        "filepath": "[LOCAL_PATH_WITHHELD_003]",
         "version": "0.3.29",
         "threading_layer": "pthreads",
         "architecture": "Haswell"
@@ -26,7 +26,7 @@
         "internal_api": "openblas",
         "num_threads": 1,
         "prefix": "libscipy_openblas",
-        "filepath": "E:\\qf_l03_b2_20261215\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+        "filepath": "[LOCAL_PATH_WITHHELD_004]",
         "version": "0.3.28",
         "threading_layer": "pthreads",
         "architecture": "Haswell"
@@ -35,7 +35,7 @@
   },
   "failure": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: 'E:\\\\qf_l03_b2_20261215\\\\venv\\\\Lib\\\\src\\\\solveur\\\\compatibility\\\\preflight.py'"
+    "message": "[Errno 2] No such file or directory: '[LOCAL_PATH_WITHHELD_005]'"
   },
   "records": [
     {

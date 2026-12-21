@@ -20,6 +20,11 @@ GitHub's automatically generated source archives are outside that audit. See
 
 ## Local 0.3.0 candidate
 
+See the [installed examples](0.3.0.md) and [migration guide](../reference/api_stability.md).
+Use Python 3.10 or later. Installation checks cover Python 3.10–3.13
+on Windows and Linux for the selected R4 artifacts. Separate builds
+have separate hashes and need their own checks.
+
 Use a fresh virtual environment outside the source checkout. Verify the
 supplied wheel against its SHA-256 manifest and record the source commit.
 Replace the path below with the path to that exact wheel.
@@ -73,14 +78,17 @@ print(qf_solver.__version__)
 
 ## Optional extras
 
-The optional extras are intended for specific workflows:
+For optional extras, use the same release as the solver. The following
+commands select the historical 0.2.12 distribution. For a supplied
+0.3.0 wheel, use the local wheel path with its extra, for example
+`python -m pip install "./qf_solver-0.3.0-py3-none-any.whl[hdf5]"`.
 
 ```bash
-python -m pip install "qf-solver[mesh]"
-python -m pip install "qf-solver[hdf5]"
-python -m pip install "qf-solver[large]"
-python -m pip install "qf-solver[hpc]"
-python -m pip install "qf-solver[docs]"
+python -m pip install "qf-solver[mesh]==0.2.12"
+python -m pip install "qf-solver[hdf5]==0.2.12"
+python -m pip install "qf-solver[large]==0.2.12"
+python -m pip install "qf-solver[hpc]==0.2.12"
+python -m pip install "qf-solver[docs]==0.2.12"
 ```
 
 `mesh` adds mesh tooling. `hdf5` adds only the optional family-aware HDF5

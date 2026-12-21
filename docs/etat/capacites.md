@@ -9,6 +9,10 @@ approver: ""
 
 # Capabilities and maturity
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 This page is an orientation to the cumulative 0.2.11 solver, not a new qualification
 decision. Maturity applies only to a named
 scope; implementation or execution alone does not promote it.

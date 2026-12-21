@@ -29,7 +29,7 @@ Les résolutions et ordres d’interpolation ne sont pas strictement équivalent
 
 ## Exécution et preuves
 
-Le préflight doit confirmer branche `codex/wp13-r2-multifamily`, arbre propre, contrat gelé, parent d’exécution exact, policy digest inchangé et hashes sources conformes. Le runner refuse un autre dossier de sortie ou un dossier brut déjà rempli. Il vérifie le type exact de chaque élément, l’intégrité finie du résultat complet et les 24 incréments.
+Le contrat de préflight historique est conservé dans les archives privées associées à ce rapport.
 
 Les résultats complets (`result.json`), maillages et rapports d’import restent sous `qualification/0_2_9/wp13_r2_multifamily/raw/`, ignoré par Git pour éviter de gonfler le dépôt. Le manifeste versionné doit fournir les tailles et SHA-256 de chaque fichier brut. Le rapport compact, l’enregistrement d’exécution et le manifeste restent versionnés. Un hash de manifeste ne remplace pas une archive externe.
 

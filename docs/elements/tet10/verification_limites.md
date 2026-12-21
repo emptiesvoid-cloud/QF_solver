@@ -115,7 +115,11 @@ exacte pour le patch affine, mais une recuperation de contraintes generales
 reste une approximation de post-traitement et ne doit pas masquer les
 singularites.
 
+
 ![Premier mode propre TET10](../../assets/reviews/tet10_modal_mode1.png)
+
+Le premier mode TET10 appartient à une paire de flexion presque double sur la section carrée. Les fréquences de la paire sont 12,7961 et 12,7965 Hz, contre 12,8519 Hz pour la référence analytique.
+
 
 ## Correlation Externe Sur Le Meme Maillage
 
@@ -136,7 +140,11 @@ L'accord est obtenu sans projection entre maillages. La precision d'ecriture du
 fichier FRD limite la mesure de l'ecart; cette campagne ne compare pas encore
 les contraintes aux points d'integration.
 
+
 ![Deformee CalculiX C3D10](../../assets/reviews/calculix_c3d10_deformation.png)
+
+Sur le dernier arbre courbe de torsion, CalculiX C3D10 et QF_solver utilisent les mêmes nœuds, connectivités et charges. Les écarts du champ nodal et de la rotation terminale sont limités par la précision du fichier FRD. Les contraintes aux points d’intégration restent hors comparaison.
+
 
 ## Caracterisation Quasi-Incompressible
 

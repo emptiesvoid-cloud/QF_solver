@@ -47,8 +47,7 @@ of a higher-order compatible pyramid family.
 At `t = 1` every `(r, s)` represents the apex. The nodal values are
 unambiguous there, but reference derivatives and the collapsed-coordinate
 Jacobian are not a valid evaluation point. This is a known limitation of
-isoparametric PYRAMID5 mappings; [Axom documents the corresponding near-apex
-Jacobian singularity](https://axom.readthedocs.io/en/feature-white238-inlet_variant_containers/doxygen/html/classaxom_1_1mint_1_1Lagrange_3_01mint_1_1PYRAMID_01_4.html).
+isoparametric PYRAMID5 mappings; [Axom 0.10.1 describes the linear pyramid basis](https://axom.readthedocs.io/en/v0.10.1/axom/mint/docs/sphinx/sections/fem.html). [The development class reference](https://axom.readthedocs.io/en/develop/doxygen/html/classaxom_1_1mint_1_1Lagrange_3_01mint_1_1PYRAMID_01_4.html) also warns of near-apex Jacobian singularity.
 
 Therefore WP09 never evaluates derivatives or quadrature at the apex. The
 candidate scope is restricted to a convex planar QUAD4 base, a non-coplanar

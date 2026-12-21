@@ -197,7 +197,7 @@ available for Owner review. The strict-monotone q-continuity interpretation is
 explicitly not frozen pending that review. No dedicated R2 runner or
 independent reference implementation exists yet; D execution remains
 unauthorized. See the [guard hardening audit](wp06d-r2-guard-hardening.md)
-and [R2 contract/path-gate preparation](wp06d-r2-contract-path-gates.md).
+and [R2 runner preparation](wp06d-r2-runner-safety-preparation.md). The separate path-gate note is unavailable. The [structural contract](wp06d-structural-limit-point-contract.md) records the historical criteria and does not authorize an R2 run.
 
 ## WP06-D bounded experimental decision
 
