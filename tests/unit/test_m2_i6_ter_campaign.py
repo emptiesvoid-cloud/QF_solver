@@ -21,10 +21,13 @@ def registry(tmp_path, monkeypatch, variant='N', mutate=None, pin=True):
              'local_nodes':a.local_nodes, 'origin':a.origin, 'authority_sha256':authority.expected_sha256,
              'checks':['synthetic only'], 'provenance':'synthetic fixture, not an actual D visa',
              'producer_evidence':[{'description':'synthetic source fixture only','sha256':'1'*64}]}
-    if mutate: mutate(entry)
+    if mutate:
+        mutate(entry)
     doc={'schema':'qf.m2j.director-registry/1','campaign':'M2-J','issuer':'M2-I1-BIS-D',
          'owner_approval':'synthetic approval only','entries':[entry]}
-    data=json.dumps(doc,ensure_ascii=False).encode('utf-8'); p=tmp_path/'registry.json'; p.write_bytes(data)
+    data=json.dumps(doc,ensure_ascii=False).encode('utf-8')
+    p=tmp_path/'registry.json'
+    p.write_bytes(data)
     if pin:
         monkeypatch.setattr(campaign_authority,'APPROVED_REGISTRIES',MappingProxyType({hashlib.sha256(data).hexdigest():doc['owner_approval']}))
     return model,p
@@ -49,18 +52,29 @@ def test_campaign_registry_refuses_mismatch_before_assembly(tmp_path, monkeypatc
     from solveur.experimental.shells import assembly
     monkeypatch.setattr(assembly,'assemble',lambda *a,**k: pytest.fail('global assembly entered'))
     def mutate(e):
-        if case=='variant': e['variant']='D'
-        if case=='binding': e['binding']['atlas_sha256']='0'*64
-        if case=='source': e['source_record_b64']=base64.b64encode(b'{}').decode()
-        if case=='chart': e['origin']=[1,0,0]
-        if case=='provenance': e['provenance']=''
-        if case=='kernel_revision': e['kernel_revision']='foreign/1'
-        if case=='recovery_revision': e['recovery_revision']='foreign/1'
-        if case=='producer_evidence': e['producer_evidence']=[]
+        if case=='variant':
+            e['variant']='D'
+        if case=='binding':
+            e['binding']['atlas_sha256']='0'*64
+        if case=='source':
+            e['source_record_b64']=base64.b64encode(b'{}').decode()
+        if case=='chart':
+            e['origin']=[1,0,0]
+        if case=='provenance':
+            e['provenance']=''
+        if case=='kernel_revision':
+            e['kernel_revision']='foreign/1'
+        if case=='recovery_revision':
+            e['recovery_revision']='foreign/1'
+        if case=='producer_evidence':
+            e['producer_evidence']=[]
     model,path=registry(tmp_path,monkeypatch,mutate=mutate,pin=case!='unknown_registry')
     if case=='model':
-        d=model.to_dict(); d['materials']['s']['E']*=0.9; model=qf.experimental_model_from_dict(d)
-    if case=='n03': model=n03('N')
+        d=model.to_dict()
+        d['materials']['s']['E']*=0.9
+        model=qf.experimental_model_from_dict(d)
+    if case=='n03':
+        model=n03('N')
     from solveur.experimental.shells.campaign_authority import load_campaign_authority
     with pytest.raises(qf.ExperimentalShellError):
         load_campaign_authority(model, path, 'other' if case == 'id' else 'synthetic-1')
@@ -102,7 +116,8 @@ def test_campaign_export_refused_even_with_sealed_registry_identity(tmp_path, mo
     from test_m2_i6_bis_public_results import fake_run
     model,path=registry(tmp_path,monkeypatch)
     authority=load_campaign_authority(model,path,'synthetic-1')
-    run=fake_run(monkeypatch,model); assembly=run.solution.reduction.assembly
+    run=fake_run(monkeypatch,model)
+    assembly=run.solution.reduction.assembly
     reference=SimpleNamespace(role='authority')
     assembly.store.inventory=lambda:(reference,)
     assembly.store.json=lambda ref:authority.verify(model)
@@ -168,15 +183,21 @@ def test_two_approved_registries_cannot_relabel_a_result(tmp_path, monkeypatch):
     from solveur.experimental.shells import campaign_authority
     from solveur.experimental.shells.results import NativeRun
     from test_m2_i6_bis_public_results import fake_run
-    first=tmp_path/'a'; second=tmp_path/'b'; first.mkdir(); second.mkdir()
+    first=tmp_path/'a'
+    second=tmp_path/'b'
+    first.mkdir()
+    second.mkdir()
     model,a=registry(first,monkeypatch)
     _,b=registry(second,monkeypatch,mutate=lambda e:e.update(provenance='another synthetic review'))
     pins={hashlib.sha256(a.read_bytes()).hexdigest():'synthetic approval only',
           hashlib.sha256(b.read_bytes()).hexdigest():'synthetic approval only'}
     monkeypatch.setattr(campaign_authority,'APPROVED_REGISTRIES',MappingProxyType(pins))
     authority=load_campaign_authority(model,a,'synthetic-1')
-    run=fake_run(monkeypatch,model); store=run.solution.reduction.assembly.store
-    ref=SimpleNamespace(role='authority'); store.inventory=lambda:(ref,); store.json=lambda _:authority.verify(model)
+    run=fake_run(monkeypatch,model)
+    store=run.solution.reduction.assembly.store
+    ref=SimpleNamespace(role='authority')
+    store.inventory=lambda:(ref,)
+    store.json=lambda _:authority.verify(model)
     monkeypatch.setattr(NativeRun,'recover',lambda self,sites,**kwargs:sites)
     with pytest.raises(qf.ExperimentalShellError, match='MITC4D_PUBLIC_EXCLUDED'):
         qf.recover_experimental_shell(run,mode='ELEMENT_CENTER',campaign_registry=a,attestation_id='synthetic-1')
@@ -188,19 +209,27 @@ def test_export_is_refused_before_any_registry_read(tmp_path, monkeypatch):
     from types import MappingProxyType, SimpleNamespace
     from solveur.experimental.shells import campaign_authority, exports, recovery
     from test_m2_i6_bis_public_results import fake_run
-    a_dir=tmp_path/'a'; b_dir=tmp_path/'b'; a_dir.mkdir(); b_dir.mkdir()
+    a_dir=tmp_path/'a'
+    b_dir=tmp_path/'b'
+    a_dir.mkdir()
+    b_dir.mkdir()
     model,a=registry(a_dir,monkeypatch)
     _,b=registry(b_dir,monkeypatch,mutate=lambda e:e.update(provenance='other synthetic source'))
     raw_a,raw_b=a.read_bytes(),b.read_bytes()
     monkeypatch.setattr(campaign_authority,'APPROVED_REGISTRIES',MappingProxyType({
         hashlib.sha256(raw_a).hexdigest():'synthetic approval only',hashlib.sha256(raw_b).hexdigest():'synthetic approval only'}))
     authority=campaign_authority.load_campaign_authority(model,a,'synthetic-1')
-    run=fake_run(monkeypatch,model); store=run.solution.reduction.assembly.store
-    ref=SimpleNamespace(role='authority'); store.inventory=lambda:(ref,); store.json=lambda _:authority.verify(model)
-    recovered=object.__new__(recovery.RecoveredNativeRun); object.__setattr__(recovered,'source',run)
+    run=fake_run(monkeypatch,model)
+    store=run.solution.reduction.assembly.store
+    ref=SimpleNamespace(role='authority')
+    store.inventory=lambda:(ref,)
+    store.json=lambda _:authority.verify(model)
+    recovered=object.__new__(recovery.RecoveredNativeRun)
+    object.__setattr__(recovered,'source',run)
     monkeypatch.setattr(recovery.RecoveredNativeRun,'verify',lambda self:None)
     monkeypatch.setattr(exports,'native_export_bundle',lambda _,**kwargs: {'recovery.json':b'{}'})
-    original_read=type(a).read_bytes; calls=[]
+    original_read=type(a).read_bytes
+    calls=[]
     def switched(path):
         if path==a:
             calls.append(1)
@@ -218,12 +247,19 @@ def test_two_entries_cannot_relabel_a_result(tmp_path, monkeypatch):
     from solveur.experimental.shells.results import NativeRun
     from test_m2_i6_bis_public_results import fake_run
     model,path=registry(tmp_path,monkeypatch)
-    doc=json.loads(path.read_bytes()); entry=dict(doc['entries'][0]); entry['id']='synthetic-2'; doc['entries'].append(entry)
-    raw=json.dumps(doc).encode(); path.write_bytes(raw)
+    doc=json.loads(path.read_bytes())
+    entry=dict(doc['entries'][0])
+    entry['id']='synthetic-2'
+    doc['entries'].append(entry)
+    raw=json.dumps(doc).encode()
+    path.write_bytes(raw)
     monkeypatch.setattr(campaign_authority,'APPROVED_REGISTRIES',MappingProxyType({hashlib.sha256(raw).hexdigest():'synthetic approval only'}))
     authority=campaign_authority.load_campaign_authority(model,path,'synthetic-1')
-    run=fake_run(monkeypatch,model); store=run.solution.reduction.assembly.store
-    ref=SimpleNamespace(role='authority'); store.inventory=lambda:(ref,); store.json=lambda _:authority.verify(model)
+    run=fake_run(monkeypatch,model)
+    store=run.solution.reduction.assembly.store
+    ref=SimpleNamespace(role='authority')
+    store.inventory=lambda:(ref,)
+    store.json=lambda _:authority.verify(model)
     monkeypatch.setattr(NativeRun,'recover',lambda self,sites,**kwargs:sites)
     with pytest.raises(qf.ExperimentalShellError,match='MITC4D_PUBLIC_EXCLUDED'):
         qf.recover_experimental_shell(run,mode='ELEMENT_CENTER',campaign_registry=path,attestation_id='synthetic-2')
@@ -252,36 +288,43 @@ def test_archived_result_chain_rejects_adverse_or_unbound_lifted_bytes():
     from solveur.experimental.shells.recovery import _verify_archive_chain
     from solveur.experimental.shells.recovery_archive import ArchivedState
     from solveur.experimental.shells.model_io import _canonical
-    payloads={}; refs={}
+    payloads={}
+    refs={}
     def add(role,data):
         raw=data if isinstance(data,bytes) else _canonical(data)
         ref={'role':role,'sha256':hashlib.sha256(raw).hexdigest(),'shape':[],
              'representation':'i4/json' if not isinstance(data,bytes) else 'source-bytes','unit':'1','frame':'global'}
-        refs[role]=ref; payloads[ref['sha256']]=raw; return ref
+        refs[role]=ref
+        payloads[ref['sha256']]=raw
+        return ref
     lifted=add('lifted_solution',b'actual-lifted-bytes')
     authority=add('authority',{'synthetic':'only'})
     source=add('director_source',b'synthetic producer source')
     chart=add('chart',{'synthetic':'chart'})
     inventory=add('producer/inventory',[authority,source,chart])
-    assembly={'refs':[inventory]}; a=add('assembly',assembly)
+    assembly={'refs':[inventory]}
+    a=add('assembly',assembly)
     reduction_refs=[add('reduction-'+str(i),b'reduction-'+bytes([i])) for i in range(7)]+[None]
     reduction=add('reduction',{'assembly':a,'operands':reduction_refs})
     options=add('engine/options',{'engine':'scipy._superlu.gstrf','nrhs':1})
     component=add('engine-matrix/data',b'synthetic sparse data')
     matrix=add('engine-matrix',{'data':component})
-    rhs=add('engine/rhs',b'rhs'); raw_solution=add('engine/z',b'z')
+    rhs=add('engine/rhs',b'rhs')
+    raw_solution=add('engine/z',b'z')
     factors=[add(role,{'test':role}) for role in ('engine/quality','engine/L','engine/U','engine/perm_r','engine/perm_c','engine/pivots')]
     trace={'raw':chart,'stored':chart,'load':source,'reduced':reduction_refs[0],
            'reduced_load':reduction_refs[1],'scaling':reduction_refs[4],
            'engine_matrix':matrix,'engine_rhs':rhs,'engine_options':options,
            'raw_solution':raw_solution,'lifted_solution':lifted,'factor_checks':factors}
-    solution={'reduction':reduction,'trace':trace}; sol=add('solution',solution)
+    solution={'reduction':reduction,'trace':trace}
+    sol=add('solution',solution)
     proof=add('guard-proof',b'synthetic guard proof')
     checks=[{'check':'factorization','decision':'PASS','operands':[options,matrix,rhs,raw_solution,*factors]}]
     for name in ('engine','permuted','reduced','assembled','strain'):
         checks.append({'check':name,'decision':'PASS','operands':[proof,add('guard/'+name,b'proof-'+name.encode())]})
     checks.append({'check':'balance','decision':'PASS','operands':[add('mechanics',b'mechanics')]})
-    result={'solution':sol,'decision':'PASS','checks':checks}; add('result',result)
+    result={'solution':sol,'decision':'PASS','checks':checks}
+    add('result',result)
     state=ArchivedState({'selection':{'formulation':'QF-MITC4D'}},result,solution,assembly,lifted,b'actual-lifted-bytes',refs,payloads)
     pin=refs['result']['sha256']
     _verify_archive_chain(state,result_sha256=pin)
@@ -322,7 +365,8 @@ def test_derived_results_refuse_adverse_native_run(monkeypatch):
     run=fake_run(monkeypatch,plate(),'FAIL')
     with pytest.raises(qf.ExperimentalShellError,match='NUMERICAL_GUARD_REFUSED'):
         recovery.element_energies(run)
-    recovered=object.__new__(recovery.RecoveredNativeRun); object.__setattr__(recovered,'source',run)
+    recovered=object.__new__(recovery.RecoveredNativeRun)
+    object.__setattr__(recovered,'source',run)
     monkeypatch.setattr(recovery.RecoveredNativeRun,'verify',lambda self:None)
     with pytest.raises(qf.ExperimentalShellError,match='NUMERICAL_GUARD_REFUSED'):
         recovery.nodal_averages(recovered)
@@ -349,7 +393,8 @@ def test_archived_native_guard_operands_match_verified_system(monkeypatch):
     from fractions import Fraction
     from solveur.experimental.shells import recovery, results
     model=NS(semantic_sha256='synthetic-model')
-    ref=lambda name:NS(role=name)
+    def ref(name):
+        return NS(role=name)
     matrix,rhs,raw=ref('engine/B'),ref('engine/b'),ref('engine/z')
     kp,fp,permuted=ref('kp'),ref('fp'),ref('pi')
     kr,fr,free=ref('kr'),ref('fr'),ref('free')
@@ -371,7 +416,8 @@ def test_archived_native_guard_operands_match_verified_system(monkeypatch):
             check('strain',aseal,lifted,load,ref('guard/strain')),
             check('balance',lifted,load,ref('reactions'),ref('mechanics'))]
     run=object.__new__(results.NativeRun)
-    object.__setattr__(run,'solution',solution);object.__setattr__(run,'decision','PASS')
+    object.__setattr__(run,'solution',solution)
+    object.__setattr__(run,'decision','PASS')
     object.__setattr__(run,'seal',NS(sha256='trusted'))
     object.__setattr__(run,'result',NS(checks=tuple(checks)))
     monkeypatch.setattr(results.NativeRun,'verify',lambda self:None)

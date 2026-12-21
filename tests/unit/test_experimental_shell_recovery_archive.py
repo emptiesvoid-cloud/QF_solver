@@ -25,7 +25,8 @@ def test_lifted_archive_provenance(tmp_path):
 
     vector = ref("lifted_solution", bytes(8), "binary64-le-C", (1,), "m,rad")
     trace = {"scope": scope, "lifted_solution": vector}
-    encode = lambda x: json.dumps(x).encode()
+    def encode(x):
+        return json.dumps(x).encode()
     assembly = ref("assembly", encode({"plan": {"scope": scope, "addresses": [{}]}}), "i4/json")
     reduction = ref("reduction", encode({"assembly": assembly}), "i4/json")
     solution = ref("solution", encode({"trace": trace, "reduction": reduction}), "i4/json")

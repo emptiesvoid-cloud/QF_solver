@@ -15,7 +15,8 @@ def _permuted_and_rotated(document):
     """Change physical frame and all node labels, retaining the pressure input."""
     d = deepcopy(document)
     count = len(d["nodes"])
-    mapping = lambda index: count - 1 - index
+    def mapping(index):
+        return count - 1 - index
     d["nodes"] = [[-y, x, z] for x, y, z in reversed(d["nodes"])]
     for element in d["elements"]:
         element["nodes"] = [mapping(index) for index in element["nodes"]]

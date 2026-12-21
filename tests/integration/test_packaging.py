@@ -97,6 +97,13 @@ def test_runtime_distribution_excludes_repository_only_trees():
     assert set(data_files) == {
         "examples",
         "examples/contact/frictional_bstar_small_rotation",
+        "examples/hex20_regular_l2",
+        "examples/hex20_regular_l2/data",
+        "examples/j7_hex8_l1_16",
+        "examples/mitc4_harmonic_frozen",
+        "examples/mitc4_static_frozen/plate20mm",
+        "examples/mitc4_static_frozen/plate2mm",
+        "examples/mitc4_static_frozen/scordelis_lo",
         "examples/vnv_026_g06",
         "qualification",
         "qualification/0_2_7",
@@ -135,14 +142,31 @@ def test_runtime_distribution_excludes_repository_only_trees():
     }
     package_data = data["tool"]["setuptools"]["package-data"]
     assert "j7_hex8_l1_16_030_owner_promotion.json" in package_data["solveur.compatibility"]
-    serialized = repr((data_files, package_data))
-    assert "qualification/studies" not in serialized
-    assert "tests/" not in serialized
-    assert "docs/" not in serialized
-    assert "qualification/reviews" not in serialized
-    assert "qualification/vnv" not in serialized
-    assert ".npz" not in serialized
-    assert ".h5" not in serialized
+    # The seven additional destinations and the two small package-data families
+    # were reviewed in R3. Match the finite inventory, not arbitrary study trees
+    # or every file that happens to match a glob.
+    from scripts.validate_030_distribution import resolve_distribution_resources
+
+    source_data, wheel_data, packaged, sdist_only = resolve_distribution_resources(PROJECT_ROOT, data["tool"]["setuptools"])
+    assert len(source_data) == len(wheel_data) == 103
+    assert len(packaged) == 17
+    assert sdist_only == ("scripts/check_distribution_cell.py", "scripts/check_installed_distribution.py")
+    studies = {path for path in source_data if path.startswith("qualification/studies/")}
+    assert studies == {
+        "qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json",
+        "qualification/studies/mitc4_harmonic_030_8x2/model.json",
+        "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json",
+        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate20mm_40x32/model.json",
+        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate2mm_40x32/model.json",
+    }
+    assert {name for name in packaged if name.startswith("qf_solver/docs/")} == {
+        "qf_solver/docs/candidate_examples.md", "qf_solver/docs/experimental_shells.md"
+    }
+    assert {name for name in packaged if name.endswith(".npz")} == {"solveur/experimental/shells/hct3/data/q12.npz"}
+    for path in (*source_data, *packaged):
+        assert all(forbidden not in path for forbidden in ("tests/", "qualification/reviews/", "qualification/vnv/"))
+        assert not path.endswith(".h5")
+    assert all(not path.endswith(".npz") for path in source_data)
 
 
 def test_large_container_is_optional_tooling_not_a_root_runtime_file():
