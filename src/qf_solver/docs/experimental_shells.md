@@ -5,15 +5,19 @@ This document describes an unpublished technical candidate. The historical
 boundaries. They are never substituted for the experimental identities.
 
 The candidate reads, saves and inspects three explicit selections using the
-separate `qf.experimental.shell/1` envelope. A narrow HCT3 public route is
-wired to the native transaction, its independent Q12 resource and its existing
-numerical guards. Inspection checks the recorded plate geometry, material,
-analytic load and support, but does not execute or qualify the calculation.
-The exact wheel has not passed M2-J. In 0.3.0 both MITC4D variants are
-inspection-only. Public execution stops before assembly with
-`MITC4D_PUBLIC_EXCLUDED` even for all 26 previously reviewed registry entries.
-N03-N and N03-D retain `THIN_ROUTE_NOT_ADMITTED`. No implicit substitution
-to MITC4 is available. The qualification field remains `NONE`.
+separate `qf.experimental.shell/1` envelope. QF-HCT3 is `EXPERIMENTAL`;
+QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`. Public input inspection remains
+available for all three; public resolution is closed before assembly. Existing
+HCT3 archive recovery retains its original checks. Public HCT3 resolution stops with
+`HCT_PUBLIC_EXCLUDED` after technical input checks; malformed or unsupported
+inputs may instead report their more specific input or domain error. MITC4D
+execution stops before assembly with `MITC4D_PUBLIC_EXCLUDED`, even for all 26
+previously reviewed registry entries; N03-N and N03-D retain
+`THIN_ROUTE_NOT_ADMITTED`. No identity is substituted for a historical element.
+Inspection never qualifies a calculation; the qualification field is `NONE`.
+`ShellInspection.maturity` reports the Owner-assigned status above. Its legacy
+`experimental=True` flag describes this separate interface, not the maturity
+of each formulation.
 
 | Input `formulation` | `stabilization` | Resolved identity |
 | --- | --- | --- |
@@ -29,7 +33,7 @@ The separate `examples/experimental_shell_hct3_b1.json` is the documented
 10×8 plate input copied from the I4 B1 fixture, SHA-256
 `e3e5cc55ccf17a16055e4d290e5674c01a1d5916389569a83b46dc05bd5c4ec6`.
 
-For a documented HCT3 sinusoidal-pressure case, the optional input
+For a documented HCT3 sinusoidal-pressure input, the optional input
 `analysis.parameters.hct3_free_order` may be set to
 `"geometric_reverse_v1"`. It selects the geometric free-DOF dissection with
 reversed subtrees and reversed leaves; it does not accept an arbitrary list of
@@ -39,7 +43,7 @@ keeps the existing default and its previous semantic identity. Other values,
 MITC4D requests, and HCT3 patch laws are refused. This changes the ordering of
 the reduced operator and load presented to the numerical engine, not the
 physical geometry, contributions, boundary conditions, or recovery addresses.
-It is a controlled experimental option, not evidence of mechanical validation.
+It is retained for input inspection and private research, not public resolution or evidence of mechanical validation.
 
 ```python
 from pathlib import Path
@@ -59,43 +63,35 @@ A thin transverse input may report the more specific `THIN_ROUTE_NOT_ADMITTED`.
 These refusals occur before assembly. Historical MITC3 and MITC4 inputs keep
 their own defaults.
 
-## Controlled HCT3 validation
+## HCT3 public boundary and historical evidence
 
-`HCT_NATIVE_CANDIDATE` reports eligibility for the controlled trial only.
-It leaves `domain_verified=False` and `qualification="NONE"`. The candidate
-requires validation on the distributed files before a release decision.
-The historical AC80 warning and P3-03 and P3-04 failures remain on record.
+A structurally admitted HCT3 request reports `HCT_PUBLIC_EXCLUDED`,
+`available=False`, `domain_verified=False` and `qualification="NONE"`.
+The public `solve_experimental_model` call refuses before assembly even with
+explicit consent. It never substitutes MITC3 or MITC4. The private research
+integrator and the original numerical guards remain in the implementation;
+they are not a public execution route or an authorization to run research.
 
-For the bounded B1 model, the following is the public execution and recovery
-interface. Calling `solve_experimental_model` performs a global mechanical
-solve; use it only in an authorized environment. The example is a procedure,
-not evidence that this wheel passed M2-J.
+M2-J showed numerical failures on the documented 80×64, 2 mm AC and DAM plates
+in both recorded orders. This is a demonstrated defect on those states, not
+merely missing validation. Other inputs have incomplete validation; no general
+safe bound on mesh size, thickness or conditioning follows from these results.
+The mechanical threshold remains 1e-8. Historical AC80 and DAM80 warnings,
+the AC80 0.04332% margin and the recorded P3 failures remain unchanged.
 
-```python
-from pathlib import Path
-import sys
-import qf_solver as qf
-
-model = qf.load_experimental_model(Path(sys.prefix) / "examples" / "experimental_shell_hct3_b1.json")
-assert qf.inspect_experimental_model(model).status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
-run = qf.solve_experimental_model(model, allow_experimental=True)
-fields = qf.recover_experimental_shell(run, mode="ELEMENT_CENTER", parents=[0])
-qf.save_experimental_result(fields, "hct3-output", format="vtu")  # new directory
-```
-
-The native decision must be `PASS`; a failed, unavailable or indeterminate
-guard raises `NUMERICAL_GUARD_REFUSED` and leaves the sealed adverse run on
-the exception as `native_run` for diagnosis. Recovery offers explicit
-`ELEMENT_CENTER` and `ELEMENT_CORNER` modes; `parents` can restrict work, and
-omitting it selects all parents. HCT3 one-sided traces remain separate. The
-export writes linked JSON/CSV/VTU files and a provenance manifest into a new
-directory, then checks them by reading them back. Large recoveries and JSON
-remain expensive; select parents deliberately. The QUATER correction does not
-remove the documented approximately 445 MiB JSON for 4,608 recovered sites.
+The earlier candidate has four scoped P0-2 cubic-patch lines, three P0-1
+quadratic-patch lines with one Linux direct-wheel harness stop before the engine, and
+three favorable P2-05 lines plus a favorable fixed-state reread after a
+Windows direct-wheel harness failure. P2-05 covers one 40×32, 2 mm pressure
+model and the original order only. These observations are tied to the earlier
+candidate and their original installations; they do not authorize resolution
+or qualify the new wheel. B1 has two historical fixed-state replays, not a
+new solve on each distribution. Authenticated saved results retain their
+original provenance and decision; reading one does not validate a new run.
 
 Loading from a file retains its exact immutable UTF-8 bytes and SHA-256 in the
 model. Each public boundary checks that those bytes still decode to the same
-semantic request; the bytes are transmitted to the native evidence store.
+semantic request. Private native transactions bind those bytes to their evidence store.
 An in-memory model has no file bytes or file SHA. Saving writes canonical bytes
 to a new path; loading that file creates a new raw SHA, while the semantic SHA
 remains the same. Original bytes are never reconstructed from a digest. Holding
@@ -155,8 +151,8 @@ canonical object containing `scope`, `binding`, `local` and `origin`; a hash
 computed solely from an unreviewed submitted request is not a visa.
 
 The arguments `campaign_registry` and `attestation_id` cannot open any
-mechanical route in this candidate. An old favorable result cannot authorize
-public recovery, averaging, element energies or linked exports. Archived
+mechanical route in this candidate. For MITC4D, an old favorable result cannot authorize public recovery,
+averaging, element energies or linked exports. Archived
 adverse states can be examined diagnostically. The enriched balance remains
 diagnostic only. A new review and a separate Owner decision would be required
 for a future release.

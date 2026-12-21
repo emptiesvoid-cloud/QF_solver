@@ -79,6 +79,7 @@ def check_shells(examples: Path, temp: Path):
             raise AssertionError("Altered source bytes were accepted")
         inspection = qf.inspect_experimental_model(model)
         assert inspection.resolved_id.value == identity
+        assert inspection.maturity == ("EXPERIMENTAL" if identity == "QF-HCT3" else "RESEARCH")
         assert not inspection.available and not inspection.domain_verified
         assert inspection.qualification == "NONE"
         assert inspection.status.value == (
@@ -101,7 +102,7 @@ def check_shells(examples: Path, temp: Path):
             assert exc.code == "WRONG_INTERFACE"
         else:
             raise AssertionError("Experimental input entered legacy preflight")
-        results[identity] = {"inspection": inspection.status.value,
+        results[identity] = {"inspection": inspection.status.value, "maturity": inspection.maturity,
                              "semantic_sha256": model.semantic_sha256,
                              "source_sha256": sha(original), "public_solve": "REFUSED"}
         if identity != "QF-HCT3":
@@ -137,16 +138,14 @@ def check_shells(examples: Path, temp: Path):
 
 
 def check_hct_engine_boundary(examples: Path):
-    """Use doubles through the native binary-engine entry, without assembly or solve."""
-    from solveur.experimental.shells import constraints
-
+    """Check public exclusion and the private technical preflight without assembly."""
     source = examples / "experimental_shell_hct3_b1.json"
     raw = source.read_bytes()
     assert sha(raw) == "e3e5cc55ccf17a16055e4d290e5674c01a1d5916389569a83b46dc05bd5c4ec6"
     model = qf.load_experimental_model(source)
     inspection = qf.inspect_experimental_model(model)
-    assert inspection.status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
-    assert inspection.available and not inspection.domain_verified and inspection.qualification == "NONE"
+    assert inspection.status is qf.ShellAvailability.HCT_PUBLIC_EXCLUDED
+    assert not inspection.available and not inspection.domain_verified and inspection.qualification == "NONE"
     for consent in (False, None, 1):
         try:
             qf.solve_experimental_model(model, allow_experimental=consent)
@@ -154,7 +153,20 @@ def check_hct_engine_boundary(examples: Path):
             assert exc.code == "CONSENT_REQUIRED" and exc.stage == "consent"
         else:
             raise AssertionError("HCT3 execution must require explicit consent")
+    try:
+        qf.solve_experimental_model(model, allow_experimental=True)
+    except qf.ExperimentalShellError as exc:
+        assert exc.code == "HCT_PUBLIC_EXCLUDED" and exc.stage == "preflight"
+    else:
+        raise AssertionError("Excluded HCT3 public route unexpectedly executed")
+    technical = shell_assembly.preflight_native(model)
+    assert technical.status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
+    assert technical.qualification == "NONE"
     assert hasattr(qf, "recover_experimental_shell") and hasattr(qf, "save_experimental_result")
+
+    # The private integrator is exercised only against inert doubles. This is
+    # a software wiring check, not an actual assembly, factorization or solve.
+    from solveur.experimental.shells import constraints, results
     events = []
 
     class ReachedEngine(Exception):
@@ -201,16 +213,17 @@ def check_hct_engine_boundary(examples: Path):
         constraints.reduce_system = reduction_double
         shell_solver.binary_engine = engine_double
         try:
-            qf.solve_experimental_model(model, allow_experimental=True)
+            results.execute_native(model, allow_experimental=True, q12=resources.sealed_q12_bytes(), original=raw)
         except ReachedEngine:
             pass
         else:
-            raise AssertionError("Native engine boundary was not reached")
+            raise AssertionError("Private doubled engine boundary was not reached")
     finally:
         shell_assembly.assemble, constraints.reduce_system, shell_solver.binary_engine = saved
     assert events == ["assembly-double", "reduction-double", "reduction-verify-double", "binary-engine-boundary", "abort"]
-    return {"status": "PASS", "source_sha256": sha(raw), "events": events, "global_assembly": "DOUBLED", "solve": "NOT_RUN"}
-
+    return {"status": "PASS", "source_sha256": sha(raw), "public": "HCT_PUBLIC_EXCLUDED",
+            "private_technical_preflight": technical.status.value, "private_events": events,
+            "global_assembly": "DOUBLED", "solve": "NOT_RUN"}
 
 
 def check_campaign_engine_boundaries(examples: Path, temp: Path):

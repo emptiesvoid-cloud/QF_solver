@@ -25,11 +25,18 @@ qualification. See the [0.2.12 release overview](../whats-new/0.2.12.md).
 
 ## Candidate scope
 
-The QF-HCT3 plate route requires validation on the exact distributions.
-QF-MITC4D-N and QF-MITC4D-D remain closed to public analysis and validated
-recovery. Any later change of scope requires a separate candidate and
-verification. The J10, F36 and J34C tools inspect archived data offline.
-They preserve historical failures and missing evidence.
+QF-HCT3 is `EXPERIMENTAL`: input inspection is available and public resolution
+is closed before assembly. QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`, with
+inspection only and no public resolution or validated recovery. Historical
+MITC3 and MITC4 are separate, without automatic substitution. Specific HCT3
+large-state failures are demonstrated; a safe general boundary is not.
+
+The 0.3.1 scientific objective is to extend HCT3 validation and, subject to
+favorable scientific results and a separate decision, prepare experimental
+activation of MITC4D. Neither qualification nor an activation date is promised.
+Any change of scope requires a separate candidate and verification. The J10,
+F36 and J34C tools inspect archived data offline and retain historical failures
+and missing evidence.
 
 ## Current direction
 

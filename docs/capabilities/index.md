@@ -17,13 +17,15 @@ approver: ""
 
 | Explicit identity | Scope of the candidate |
 | --- | --- |
-| QF-HCT3 | Controlled validation of the bounded plate route. A successful preflight leaves qualification at `NONE`. |
-| QF-MITC4D-N and QF-MITC4D-D | Inspection only. Both variants refuse execution before assembly, including for previously attested inputs. Validated recovery and exports are closed. |
+| QF-HCT3 | `EXPERIMENTAL`; input inspection and previously authenticated archive recovery. Public resolution is refused before assembly, qualification `NONE`. Specific large AC80/DAM80 states have demonstrated numerical failures; no general safe size has been established. |
+| QF-MITC4D-N and QF-MITC4D-D | `RESEARCH`; inspection only. Both variants refuse execution before assembly, including for previously attested inputs. Validated recovery and exports are closed. |
 | Historical MITC3 and MITC4 | Existing inputs, defaults and evidence limits. No automatic substitution. |
 
 The installed guide `qf_solver/docs/experimental_shells.md`
 documents the separate input format, the N03 thin-plate refusal and the
-restrictions on the HCT3 examples. The tools described in `qf_solver/docs/candidate_examples.md`
+restrictions on the HCT3 examples. The [bounded HCT3 evidence](#hct3-bounded-evidence)
+retains favorable witnesses and adverse observations with their original scopes.
+The tools described in `qf_solver/docs/candidate_examples.md`
 read saved J10, F36 and J34C data and preserve their original status.
 
 ### Reading saved HCT3 results
@@ -34,6 +36,55 @@ platform. The same B1 record was accepted on Windows and refused on Linux
 during candidate testing.
 Treat a refusal as final for that environment. Keep the original digests
 and use the producing environment to investigate.
+
+## HCT3 bounded evidence
+
+This page describes an unpublished candidate, not an independent acceptance or
+release authorization. QF-HCT3 remains `EXPERIMENTAL`, with `qualification=NONE`.
+The public interface reads, saves and inspects inputs, but refuses every HCT3
+resolution before global assembly. This conservative boundary is independent of
+filename, benchmark name, mesh ordering, coordinate frame and support labels.
+The implementation retains its private research integrator and numerical guards;
+research access does not confer public support or authorization to compute.
+Previously saved HCT3 states can only be read or recovered through their existing
+provenance and guard checks. Their original decision and provenance are not a
+new solve or a qualification of this candidate.
+
+### Evidence and its limits
+
+The independent large-state review used candidate commit
+`78231277416049782c54ad846b2cd15a7dbb7cfc`, tree
+`7d7e2946b5cf9aee211670e9c0f2db382724de24`, and its separately identified
+Windows 3.13 and Linux 3.12 installations. It reported the following:
+
+| Observation | Evidence retained | Boundary |
+| --- | --- | --- |
+| P0-2 cubic patch | Four favorable scoped lines on the exact input and recorded installations. | Does not establish other inputs or a new candidate solve. |
+| P0-1 quadratic patch | Three favorable scoped lines; Linux direct-wheel harness stopped before the engine. | No common four-installation success; no blanket claim. |
+| P2-05 pressure | Three favorable scoped lines and a favorable Windows direct-wheel fixed-state reread after a harness failure. | One 40×32, 2 mm model, original order, recorded controls and installations only; the incident remains. |
+| B1, 10×8 | Historical Windows and Linux fixed-state replays. | These are not new resolutions on each distribution. |
+| P2-11, P2-12, P3-03 and P3-04 | Specific 80×64, 2 mm DAM and AC states in original and geometric-reverse order: 13 native failures, two public failures with incomplete native captures, one interrupted restitution. | Eight distinct model/platform numerical datasets underlie 16 distribution attempts. They do not prove a general mesh-size or conditioning threshold. |
+
+The 13 complete native captures all failed balance; nine also failed the Q12,
+closed-f8 and local-192 checks. The independent fixed-state investigation
+identified accumulated double-precision bending-block rounding as the main
+contribution to the observed balance defect, with additional contributions from
+storage, summation and engine residuals. This is a demonstrated numerical
+failure for these states. Missing evidence for other inputs is incomplete
+validation, not proof of the same defect.
+
+The mechanical limit remains **1e-8**. The historical AC80 warning at 0.04332%
+margin, the excluded alternative at 1.1240805893777715e-8, the DAM80 and P3
+failures, and all other original warnings remain. P0-1, P0-2 and P2-05 are not
+silently promoted to a new source commit. The previous independent assessment
+was conditional and did not grant global M2-J acceptance. Identity of a kernel
+alone cannot establish equivalence of changed public interfaces or installations.
+
+QF-MITC4D-N and QF-MITC4D-D remain `RESEARCH` and input-inspection only, without
+resolution, validated recovery or substitution. Historical MITC3 and MITC4
+remain separate and retain their own recorded scopes and restrictions. The
+0.3.1 objective is to extend HCT3 validation and conditionally prepare MITC4D
+experimental activation; no date or qualification is promised.
 
 ## Published evidence
 

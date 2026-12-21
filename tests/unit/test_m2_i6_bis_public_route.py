@@ -13,9 +13,9 @@ class ReachedEngine(Exception):
 
 
 @pytest.mark.parametrize("kind", ("B1", "P0"))
-def test_hct_public_route_reaches_engine_boundary_with_original_bytes(tmp_path, monkeypatch, kind):
-    from solveur.experimental.shells import assembly, constraints, solver
-    from solveur.experimental.shells.hct3 import geometry, q12
+def test_hct_public_refuses_and_private_doubles_reach_engine_boundary(tmp_path, monkeypatch, kind):
+    from solveur.experimental.shells import assembly, constraints, results, solver
+    from solveur.experimental.shells.hct3 import geometry, q12, resources
 
     source = plate(geometry.PRESSURE if kind == "B1" else geometry.QUADRATIC).to_dict()
     raw = json.dumps(source, indent=2).encode("utf-8")
@@ -23,8 +23,8 @@ def test_hct_public_route_reaches_engine_boundary_with_original_bytes(tmp_path, 
     path.write_bytes(raw)
     model = qf.load_experimental_model(path)
     info = qf.inspect_experimental_model(model)
-    assert info.status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
-    assert info.available and not info.domain_verified and info.qualification == "NONE"
+    assert info.status is qf.ShellAvailability.HCT_PUBLIC_EXCLUDED
+    assert not info.available and not info.domain_verified and info.qualification == "NONE"
     events = []
 
     class Store:
@@ -70,8 +70,12 @@ def test_hct_public_route_reaches_engine_boundary_with_original_bytes(tmp_path, 
     monkeypatch.setattr(constraints, "reduce_system", intercept_reduction)
     monkeypatch.setattr(solver, "binary_engine", intercept_engine)
     monkeypatch.setattr(solver, "decimal_engine", intercept_engine)
-    with pytest.raises(ReachedEngine):
+    with pytest.raises(qf.ExperimentalShellError, match="HCT_PUBLIC_EXCLUDED") as refusal:
         qf.solve_experimental_model(model, allow_experimental=True)
+    assert refusal.value.stage == "preflight" and not events
+    # Private research integration is exercised only with inert doubles.
+    with pytest.raises(ReachedEngine):
+        results.execute_native(model, allow_experimental=True, q12=resources.sealed_q12_bytes(), original=raw)
     engine = "decimal-engine-boundary" if kind == "P0" else "binary-engine-boundary"
     assert events == ["assembly-double", "reduction-double", "reduction-verify-double", engine, "abort"]
 
@@ -92,16 +96,18 @@ def test_unadmitted_shells_and_thin_n03_stop_before_assembly(monkeypatch):
 
 
 @pytest.mark.parametrize("decision", ("FAIL", "NOT_RUN", "INCONCLUSIVE"))
-def test_hct_guard_failure_is_not_public_acceptance(monkeypatch, decision):
+def test_hct_public_refusal_does_not_consume_any_native_result(monkeypatch, decision):
     from solveur.experimental.shells import results
 
     run = object.__new__(results.NativeRun)
     object.__setattr__(run, "decision", decision)
     monkeypatch.setattr(results.NativeRun, "verify", lambda self: None)
-    monkeypatch.setattr(results, "execute_native", lambda *a, **k: run)
-    with pytest.raises(qf.ExperimentalShellError, match="NUMERICAL_GUARD_REFUSED") as failure:
+    calls = []
+    monkeypatch.setattr(results, "execute_native", lambda *a, **k: calls.append(run) or run)
+    with pytest.raises(qf.ExperimentalShellError, match="HCT_PUBLIC_EXCLUDED") as failure:
         qf.solve_experimental_model(plate(), allow_experimental=True)
-    assert failure.value.stage == "guard" and failure.value.native_run is run
+    assert failure.value.stage == "preflight" and calls == []
+    assert not hasattr(failure.value, "native_run")
 
 
 def test_hct_support_or_q12_failure_refuses_before_assembly(monkeypatch):

@@ -175,8 +175,10 @@ def test_current_public_surfaces_use_consistent_version_without_promotion(relati
         assert "status: controlled_candidate" in normalized
         assert "**current published release:** `0.2.12`" in normalized
         assert "**candidate documentation:** `0.3.0` (unpublished)" in normalized
-        assert "qf-mitc4d-n and qf-mitc4d-d | inspection only" in normalized
-        assert "qf-hct3 | controlled validation" in normalized
+        assert "qf-mitc4d-n and qf-mitc4d-d | `research`; inspection only" in normalized
+        assert "qf-hct3 | `experimental`; input inspection" in normalized
+        assert "public resolution is refused before assembly" in normalized
+        assert "demonstrated numerical failures" in normalized
         assert "**0.2.12:**" in normalized
         release = (DOCS / "whats-new" / "0.2.12.md").read_text(encoding="utf-8").lower()
         assert "published on **2026-11-08**" in release

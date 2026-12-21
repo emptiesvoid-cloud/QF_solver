@@ -31,7 +31,7 @@ from .mitc4d.directors import ApprovedInput
 from .mitc4d.operators import BLOCKS
 from .model import ExperimentalShellModel
 from .model_io import _canonical, verified_document
-from .preflight import Availability, inspect_experimental_model
+from .preflight import Availability, _inspect_experimental_model
 
 STORAGE = "native-i4/1"
 STIFFNESS = "work-conjugate SI"
@@ -551,8 +551,8 @@ def _numeric_profile():
 
 
 def preflight_native(model):
-    """Admit only the bounded HCT3 route before invoking a kernel or store."""
-    inspection = inspect_experimental_model(model)
+    """Apply the private research preflight before invoking a kernel or store."""
+    inspection = _inspect_experimental_model(model)
     if inspection.status is not Availability.HCT_NATIVE_CANDIDATE:
         raise ExperimentalShellError(
             inspection.status.value,

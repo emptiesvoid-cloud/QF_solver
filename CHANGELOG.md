@@ -2,12 +2,15 @@
 
 ## 0.3.0 - Technical candidate (not published)
 
-- Include the sealed Q12 quadrature archive for the experimental HCT3 kernel,
-  with validation of its archive and array hashes. The bounded HCT3 native
-  path rechecks both signed blocks against physical operators and the
-  actual assembly before accepting results or exporting element energies.
-  MITC4D N/D public execution and validated recovery remain closed in
-  0.3.0 even for reviewed registries. Final mechanical validation of the HCT3 route remains pending.
+- Keep QF-HCT3 as `EXPERIMENTAL` and QF-MITC4D-N and QF-MITC4D-D as
+  `RESEARCH`, with distinct identities. All three accept public input inspection;
+  public HCT3 resolution and MITC4D resolution are closed before assembly.
+  MITC4D validated recovery and export remain closed. No historical formulation
+  is substituted. The sealed HCT3 Q12 resource remains distributed for research
+  and archived-state verification. M2-J demonstrated numerical guard failures on
+  the documented AC80 and DAM80 large states, and no general safe mesh or size
+  boundary is claimed. Historical favorable witnesses and warnings retain their
+  exact scopes. See the [bounded HCT3 evidence](docs/capabilities/index.md#hct3-bounded-evidence).
 - Distribute the bounded, offline J10 geometry, F36 prefix and J34C archive
   readers with explicit input paths; their historical failure and incomplete
   statuses remain unchanged, and the original archives are not bundled.

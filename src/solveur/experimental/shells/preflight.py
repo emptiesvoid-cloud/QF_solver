@@ -1,8 +1,8 @@
-"""Experimental admission, including a bounded HCT3 native route."""
+"""Experimental shell inspection and the 0.3.0 public execution boundary."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 from fractions import Fraction
 from itertools import combinations
@@ -18,7 +18,9 @@ from .model_io import verified_document
 class Availability(str, Enum):
     # Kept for callers that recognized the historical development status.
     KERNEL_NOT_IMPLEMENTED = "KERNEL_NOT_IMPLEMENTED"
+    # Technical status used by the private research integrator only.
     HCT_NATIVE_CANDIDATE = "HCT_NATIVE_CANDIDATE"
+    HCT_PUBLIC_EXCLUDED = "HCT_PUBLIC_EXCLUDED"
     HCT_DOMAIN_NOT_ADMITTED = "HCT_DOMAIN_NOT_ADMITTED"
     Q12_UNAVAILABLE = "Q12_UNAVAILABLE"
     INDEPENDENT_ATTESTATION_REQUIRED = "INDEPENDENT_ATTESTATION_REQUIRED"
@@ -51,6 +53,11 @@ class ShellInspection:
     @property
     def resolved_id(self) -> ShellIdentity:
         return self.selection.resolved_id
+
+    @property
+    def maturity(self) -> Literal["EXPERIMENTAL", "RESEARCH"]:
+        """Owner-assigned maturity, distinct from availability and qualification."""
+        return self.selection.maturity
 
 
 # Outer extent of M2-G ordinary-route planar transverse specimens in SI:
@@ -105,8 +112,8 @@ def _outside_planar_coverage(request: ShellRequest) -> bool:
     return any(math.dist(a, b) / t > _MAX_DOCUMENTED_SPAN_RATIO for a, b in combinations(points, 2))
 
 
-def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection:
-    """Check the input and route only, without assembly, solve or qualification."""
+def _inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection:
+    """Internal technical preflight; this does not authorize public execution."""
     verified_document(model)
     choice = model.request.selection
     checks: tuple[str, ...]
@@ -151,31 +158,28 @@ def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection
                            available=status is Availability.HCT_NATIVE_CANDIDATE)
 
 
+def inspect_experimental_model(model: ExperimentalShellModel) -> ShellInspection:
+    """Inspect an experimental request without assembly, solve or qualification."""
+    inspection = _inspect_experimental_model(model)
+    if inspection.status is Availability.HCT_NATIVE_CANDIDATE:
+        return replace(
+            inspection,
+            status=Availability.HCT_PUBLIC_EXCLUDED,
+            reason=("Public QF-HCT3 resolution is closed in 0.3.0 before assembly; "
+                    "large-state numerical failures are documented and no general safe domain is established."),
+            affected_fields=("$.formulation",),
+            available=False,
+        )
+    return inspection
+
+
 def solve_experimental_model(model: ExperimentalShellModel, *, allow_experimental: bool, campaign_registry=None, attestation_id=None):
-    """Execute the admitted HCT3 route. Registries do not enable MITC4D."""
+    """Refuse experimental shell execution in the 0.3.0 public interface."""
     if allow_experimental is not True:
         raise ExperimentalShellError(
             "CONSENT_REQUIRED", "allow_experimental", "Explicit True is required.", stage="consent"
         )
     inspection = inspect_experimental_model(model)
-    if inspection.status is Availability.HCT_NATIVE_CANDIDATE:
-        if campaign_registry is not None or attestation_id is not None:
-            raise ExperimentalShellError("AUTHORITY_NOT_APPLICABLE", "$.authority", "Campaign authority is MITC4D only.", stage="preflight")
-        from .hct3.resources import sealed_q12_bytes
-        from .results import NativeRun, execute_native
-
-        run = execute_native(model, allow_experimental=True, q12=sealed_q12_bytes(), original=model.source_bytes)
-        if type(run) is not NativeRun:
-            raise ExperimentalShellError("NATIVE_RESULT_TYPE", "$.result", "Unexpected native result.", stage="guard")
-        run.verify()
-        if run.decision != "PASS":
-            failure = ExperimentalShellError(
-                "NUMERICAL_GUARD_REFUSED", "$.result", f"Native guards returned {run.decision}.", stage="guard"
-            )
-            # Preserve the committed adverse evidence for diagnosis; it is not acceptance.
-            failure.native_run = run
-            raise failure
-        return run
     raise ExperimentalShellError(
         inspection.status.value,
         ", ".join(inspection.affected_fields),

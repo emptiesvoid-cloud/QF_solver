@@ -55,6 +55,11 @@ class Selection:
         return self.resolved_id is ShellIdentity.HCT3
 
     @property
+    def maturity(self) -> Literal["EXPERIMENTAL", "RESEARCH"]:
+        """Owner-assigned maturity, independent of input or execution status."""
+        return "EXPERIMENTAL" if self.plate else "RESEARCH"
+
+    @property
     def nodal_dofs(self) -> tuple[str, ...]:
         return PLATE_DOFS if self.plate else SHELL_DOFS
 

@@ -22,12 +22,14 @@ and is not a general-purpose replacement for industrial FEA software.
 **This source describes the unpublished QF Solver 0.3.0 technical candidate.** The current QF Solver release is `0.2.12`. See [what's new in 0.2.12](docs/whats-new/0.2.12.md)
 and the official website, [qfsolver.org](https://qfsolver.org/).
 
-The candidate provides an experimental shell interface for QF-HCT3 and
-QF-MITC4D with explicit N or D selection. A bounded HCT3 native path is wired
-for controlled validation, including verification of physical blocks, sparse
-coefficients, energies and the independent Q12 resource. MITC4D remains
-inspection-only in 0.3.0, including previously attested inputs. Historical
-MITC3 and MITC4 keep their separate routes. Requests for MITC4D do not fall back to either historical formulation. See the
+The candidate retains QF-HCT3 as `EXPERIMENTAL` and QF-MITC4D-N/D as
+`RESEARCH`, with explicit, separate identities. Their input interfaces support
+inspection; public resolution is closed before assembly for all three. Existing
+HCT3 archive recovery remains subject to its original verification requirements;
+neither MITC4D variant can execute or produce validated recovery.
+M2-J demonstrated numerical failures on specific large HCT3 states; no general
+safe mesh-size boundary has been established. The historical MITC3 and MITC4
+routes remain separate and no experimental identity falls back to them. See the
 [shell input guide](src/qf_solver/docs/experimental_shells.md) and the three
 `experimental_shell_*_inspect.json` examples. The guide is included in the
 wheel under `qf_solver/docs/`.

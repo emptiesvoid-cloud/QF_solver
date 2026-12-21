@@ -21,9 +21,12 @@ contains the 0.3.0 development candidate. Check each technical page's
 version and scope when using historical evidence.
 
 For the 0.3.0 candidate, see [installation](getting-started/installation.md)
-and [capabilities](capabilities/index.md). The QF-HCT3 plate route is under
-controlled validation. Both QF-MITC4D variants are available for inspection
-only. Historical MITC3 and MITC4 models keep their existing routes.
+and [capabilities](capabilities/index.md). QF-HCT3 is `EXPERIMENTAL`;
+QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`. Their public input interfaces support
+inspection; resolution is closed before assembly. Existing HCT3 archive recovery
+retains its verification requirements. Specific HCT3 large
+states have demonstrated numerical failures, while other cases remain
+incompletely validated. Historical MITC3 and MITC4 keep their existing routes.
 
 QF Solver is an inspectable Python finite-element solver for structural
 mechanics and dynamics, intended for engineering-method development,

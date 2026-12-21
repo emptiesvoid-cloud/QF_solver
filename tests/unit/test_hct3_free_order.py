@@ -29,8 +29,8 @@ def test_order_strategy_is_explicit_closed_and_roundtrips(tmp_path):
     assert selected.semantic_sha256 != default.semantic_sha256
     assert default.to_dict()["analysis"]["parameters"] == {}
     assert selected.to_dict()["analysis"]["parameters"] == {"hct3_free_order": STRATEGY}
-    assert qf.inspect_experimental_model(default).status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
-    assert qf.inspect_experimental_model(selected).status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
+    assert qf.inspect_experimental_model(default).status is qf.ShellAvailability.HCT_PUBLIC_EXCLUDED
+    assert qf.inspect_experimental_model(selected).status is qf.ShellAvailability.HCT_PUBLIC_EXCLUDED
     path = tmp_path / "selected.json"
     qf.save_experimental_model(selected, path)
     saved = qf.load_experimental_model(path)
@@ -53,7 +53,7 @@ def test_patch_laws_do_not_admit_geometric_order():
     for kind in (geometry.QUADRATIC, geometry.CUBIC):
         default = plate(kind)
         selected = with_order(default)
-        assert qf.inspect_experimental_model(default).status is qf.ShellAvailability.HCT_NATIVE_CANDIDATE
+        assert qf.inspect_experimental_model(default).status is qf.ShellAvailability.HCT_PUBLIC_EXCLUDED
         assert qf.inspect_experimental_model(selected).status is qf.ShellAvailability.HCT_DOMAIN_NOT_ADMITTED
         with pytest.raises(ValueError, match="pressure route"):
             dofs.check_free_order(geometry.certify(selected), STRATEGY)
