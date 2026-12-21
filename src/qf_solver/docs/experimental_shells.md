@@ -1,6 +1,6 @@
 # Experimental shell inputs in the 0.3.0 candidate
 
-This document describes an unpublished technical candidate. The historical
+At the 2026-12-21 candidate freeze, this document describes an unpublished technical candidate. The historical
 `MITC3` and `MITC4` routes keep their own inputs, defaults, and qualification
 boundaries. They are never substituted for the experimental identities.
 

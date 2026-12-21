@@ -2,6 +2,8 @@
 
 ## 0.3.0 - Technical candidate (not published)
 
+Publication status in this entry is recorded at the 2026-12-21 candidate freeze.
+
 - Keep QF-HCT3 as `EXPERIMENTAL` and QF-MITC4D-N and QF-MITC4D-D as
   `RESEARCH`, with distinct identities. All three accept public input inspection;
   public HCT3 resolution and MITC4D resolution are closed before assembly.

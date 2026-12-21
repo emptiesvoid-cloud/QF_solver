@@ -38,7 +38,8 @@ Issues = "https://github.com/emptiesvoid-cloud/QF_solver/issues"
 Documentation = "https://qfsolver.org/getting-started"
 DOI = "https://doi.org/10.5281/zenodo.22697897"
 Changelog = "https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CHANGELOG.md"
-"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"
+"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"
+"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"
 
 [project.optional-dependencies]
 eas-diagnostic = [

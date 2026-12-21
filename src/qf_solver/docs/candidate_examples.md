@@ -1,5 +1,7 @@
 # Example inputs in the unpublished 0.3.0 candidate
 
+Publication status is recorded at the 2026-12-21 candidate freeze.
+
 Wheel data files are installed beneath the environment prefix, generally
 `<sys.prefix>/examples/`; obtain the prefix with `python -c "import sys; print(sys.prefix)"`.
 Copy an input to a working directory before use. Example availability and a

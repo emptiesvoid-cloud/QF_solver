@@ -9,6 +9,7 @@ approver: ""
 
 # QF Solver
 
+**Publication status at the 2026-12-21 candidate freeze:**<br>
 **Candidate documentation:** `0.3.0` (unpublished)<br>
 **Current published release:** `0.2.12` (2026-11-08)<br>
 **Published 0.2.11 DOI:** [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487)<br>

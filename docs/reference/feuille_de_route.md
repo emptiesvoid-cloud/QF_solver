@@ -9,6 +9,8 @@ approver: ""
 
 # Public roadmap
 
+The publication status below is recorded at the 2026-12-21 candidate freeze.
+
 QF Solver 0.3.0 is the current documentation baseline for this candidate.
 QF Solver 0.2.12 is the current documentation baseline for `main` and was
 published on 2026-11-08. QF Solver 0.2.12 is the current published release. The previous 0.2.11 release has version DOI

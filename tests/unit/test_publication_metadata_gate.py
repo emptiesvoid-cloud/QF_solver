@@ -178,6 +178,9 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     assert 'version = "0.3.0"' in project
+    assert '"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"' in project
+    assert '"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"' in project
+    assert "Publication status at the 0.3.0 candidate freeze on 2026-12-21" in readme
     assert citation["version"] == "0.3.0"
     assert "10.5281/zenodo.22697897" in citation["message"]
     assert "doi" not in citation

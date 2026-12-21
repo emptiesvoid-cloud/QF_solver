@@ -9,6 +9,7 @@ approver: ""
 
 # QF Solver capability index
 
+**Publication status at the 2026-12-21 candidate freeze:**<br>
 **Candidate documentation:** `0.3.0` (unpublished)<br>
 **Current published release:** `0.2.12` (2026-11-08)<br>
 **Rotating modal and Campbell:** `EXPERIMENTAL`, within their declared scope.
@@ -39,7 +40,7 @@ and use the producing environment to investigate.
 
 ## HCT3 bounded evidence
 
-This page describes an unpublished candidate, not an independent acceptance or
+At the 2026-12-21 freeze this page describes an unpublished candidate, not an independent acceptance or
 release authorization. QF-HCT3 remains `EXPERIMENTAL`, with `qualification=NONE`.
 The public interface reads, saves and inspects inputs, but refuses every HCT3
 resolution before global assembly. This conservative boundary is independent of

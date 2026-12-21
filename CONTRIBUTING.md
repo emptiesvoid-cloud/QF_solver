@@ -16,6 +16,8 @@ cases.
 
 ## Current release state
 
+Release status below is a snapshot from the 2026-12-21 candidate freeze.
+
 QF Solver `0.2.12` (`v0.2.12`) is the current published release. See the
 [release notes](docs/whats-new/0.2.12.md). The project concept DOI is
 [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897);
