@@ -19,8 +19,25 @@ reproducible studies. An implemented route or a converged example is not
 automatically qualified or physically validated. The project is not certified
 and is not a general-purpose replacement for industrial FEA software.
 
+**Publication status at the 0.3.0 candidate freeze on 2026-12-21:**
+
 **This source describes the unpublished QF Solver 0.3.0 technical candidate.** The current QF Solver release is `0.2.12`. See [what's new in 0.2.12](docs/whats-new/0.2.12.md)
 and the official website, [qfsolver.org](https://qfsolver.org/).
+
+The candidate retains QF-HCT3 as `EXPERIMENTAL` and QF-MITC4D-N/D as
+`RESEARCH`, with explicit, separate identities. Their input interfaces support
+inspection; public resolution is closed before assembly for all three. Existing
+HCT3 archive recovery remains subject to its original verification requirements;
+neither MITC4D variant can execute or produce validated recovery.
+M2-J demonstrated numerical failures on specific large HCT3 states; no general
+safe mesh-size boundary has been established. The historical MITC3 and MITC4
+routes remain separate and no experimental identity falls back to them. See the
+[shell input guide](src/qf_solver/docs/experimental_shells.md) and the three
+`experimental_shell_*_inspect.json` examples. The guide is included in the
+wheel under `qf_solver/docs/`.
+The [candidate example guide](src/qf_solver/docs/candidate_examples.md) also
+identifies the frozen J7 HEX8-L1 input, the bounded HEX8-EAS route, and the
+archived J23 transient replay.
 
 On this page: [Capabilities](#capabilities) · [Modeling](#elements-materials-and-modeling) ·
 [How it works](#how-qf-solver-works) · [Installation](#installation) ·
@@ -235,7 +252,14 @@ python -m pip install /path/to/qf_solver-0.3.0-py3-none-any.whl
 qf-solver --version
 ```
 
-Install the published version 0.2.12 from PyPI:
+To install the latest published version from PyPI, independent of this
+candidate snapshot:
+
+```bash
+python -m pip install qf-solver
+```
+
+To install the specific historical 0.2.12 release from PyPI:
 
 ```bash
 python -m pip install "qf-solver==0.2.12"
@@ -587,7 +611,7 @@ and the controlling evidence record for the chosen analysis.
 
 ## Current release and citation
 
-QF Solver `0.3.0` is an unpublished technical candidate. Use the project concept DOI
+At the 2026-12-21 candidate freeze, QF Solver `0.3.0` is an unpublished technical candidate. Use the project concept DOI
 [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897) to cite
 QF Solver across versions, and consult [`CITATION.cff`](CITATION.cff) for
 citation details. The 0.2.12 version DOI is

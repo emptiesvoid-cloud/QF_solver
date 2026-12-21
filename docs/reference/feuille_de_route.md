@@ -2,13 +2,16 @@
 doc_id: DOC-REF-004
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.2.12
+applicable_version: 0.3.0-candidate
 reviewer: ""
 approver: ""
 ---
 
 # Public roadmap
 
+The publication status below is recorded at the 2026-12-21 candidate freeze.
+
+QF Solver 0.3.0 is the current documentation baseline for this candidate.
 QF Solver 0.2.12 is the current documentation baseline for `main` and was
 published on 2026-11-08. QF Solver 0.2.12 is the current published release. The previous 0.2.11 release has version DOI
 [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487). Version
@@ -21,6 +24,21 @@ The 0.2.12 release does not change the Owner-approved WP12 state
 `WP12_CLOSED_BOUNDED_FOR_0_2_12_ALPHA`; bounded dispositions preserve the
 recorded FAIL, INCONCLUSIVE and NOT_ACQUIRED states and do not grant general
 qualification. See the [0.2.12 release overview](../whats-new/0.2.12.md).
+
+## Candidate scope
+
+QF-HCT3 is `EXPERIMENTAL`: input inspection is available and public resolution
+is closed before assembly. QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`, with
+inspection only and no public resolution or validated recovery. Historical
+MITC3 and MITC4 are separate, without automatic substitution. Specific HCT3
+large-state failures are demonstrated; a safe general boundary is not.
+
+The 0.3.1 scientific objective is to extend HCT3 validation and, subject to
+favorable scientific results and a separate decision, prepare experimental
+activation of MITC4D. Neither qualification nor an activation date is promised.
+Any change of scope requires a separate candidate and verification. The J10,
+F36 and J34C tools inspect archived data offline and retain historical failures
+and missing evidence.
 
 ## Current direction
 

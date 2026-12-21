@@ -6,8 +6,8 @@ and installation in eight cells; it does not run L01 mechanics. Its green cells
 are not mechanical witnesses. The two Windows series and their redacted JUnit
 reports remain available in the evidence directory.
 
-The versioned [L01 CI workflow](../../.github/workflows/l01-mechanical-ci.yml)
-and [registry](../../tests/l01/ci-registry.json) describe a proposed CI-specific
+The versioned L01 CI workflow ([`.github/workflows/l01-mechanical-ci.yml`](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/.github/workflows/l01-mechanical-ci.yml))
+and registry ([`tests/l01/ci-registry.json`](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/tests/l01/ci-registry.json)) describe a proposed CI-specific
 route. It constructs both wheel paths separately in each of the eight OS/Python
 cells and prepares one unsigned manifest covering all 16 wheel identities.
 It then collects all eight exact case nodes in isolated installed environments

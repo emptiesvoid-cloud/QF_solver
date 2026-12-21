@@ -40,6 +40,9 @@ class AnalysisRouter:
         source_sha: str | None = None,
     ) -> object:
         """Solve a model and preserve the original exception after failure telemetry."""
+        from solveur.experimental.shells.model import reject_experimental_model
+
+        reject_experimental_model(model)
 
         if not isinstance(model.analysis, AnalysisSettings):
             model.analysis = AnalysisSettings.from_raw(model.analysis)

@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import csv
 from email import policy
 from email.parser import BytesParser
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -18,6 +21,7 @@ import tempfile
 import zipfile
 
 from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 try:
     import tomllib
@@ -72,8 +76,8 @@ def validate_names(entries: list[tuple[str, int]]) -> set[str]:
     return names
 
 
-def check_inventory(actual, expected, metadata_prefix, optional=()):
-    unexpected = {name for name in actual - expected if not name.startswith(metadata_prefix)} - set(optional)
+def check_inventory(actual, expected):
+    unexpected = actual - expected
     require(not unexpected and expected <= actual,
             f"Unexpected members: {sorted(unexpected)}; missing members: {sorted(expected - actual)}")
 
@@ -85,35 +89,147 @@ def metadata(raw: bytes, project: dict) -> dict:
     dependencies = [Requirement(value) for value in msg.get_all("Requires-Dist", [])]
     require({str(req) for req in dependencies if req.marker is None} == set(project["dependencies"]),
             "Runtime dependency metadata mismatch")
-    require(set(msg.get_all("Provides-Extra", [])) == set(project["optional-dependencies"]), "Extras mismatch")
+    extras = project["optional-dependencies"]
+    require(set(msg.get_all("Provides-Extra", [])) == set(extras), "Extras mismatch")
+    require(set(msg.get_all("License-File", [])) == set(project["license-files"]), "License-file metadata mismatch")
+    if isinstance(project.get("license"), str):
+        require(msg["License-Expression"] == project["license"], "License expression mismatch")
+    if "description" in project:
+        require(msg["Summary"] == project["description"], "Summary metadata mismatch")
+    require(set(msg.get_all("Project-URL", [])) == {f"{name}, {url}" for name, url in project.get("urls", {}).items()},
+            "Project URL metadata mismatch")
+
+    def identity(req):
+        return canonicalize_name(req.name), str(req.specifier), frozenset(req.extras), req.url
+
+    require(len(dependencies) == len(project["dependencies"]) + sum(len(items) for items in extras.values()),
+            "Dependency metadata count mismatch")
+    for extra, expected in extras.items():
+        marker_text = f'extra == "{canonicalize_name(extra)}"'
+        for declaration in expected:
+            item = Requirement(declaration)
+            matches = [req for req in dependencies if identity(req) == identity(item) and req.marker is not None
+                       and marker_text in str(req.marker)]
+            require(len(matches) == 1, f"Extra dependency mismatch: {extra} / {declaration}")
+            for version in ("3.10", "3.11", "3.12", "3.13"):
+                env = {"python_version": version, "extra": extra}
+                require(matches[0].marker.evaluate(env) == (item.marker is None or item.marker.evaluate(env)),
+                        f"Extra dependency marker mismatch: {extra} / {declaration}")
     return {"name": msg["Name"], "version": msg["Version"], "python": msg["Requires-Python"],
             "requires_dist": sorted(str(req) for req in dependencies)}
+
+
+def _metadata_content(raw: bytes):
+    """Compare all metadata fields and the description, allowing line endings only."""
+    msg = BytesParser(policy=policy.default).parsebytes(raw)
+    return ([(key, str(value)) for key, value in msg.items()], msg.get_payload().replace("\r\n", "\n"))
+
+
+def _source_file(source: Path, relative: str) -> Path:
+    path = PurePosixPath(relative)
+    require(relative == path.as_posix() and not path.is_absolute() and ".." not in path.parts
+            and "\\" not in relative, f"Unsafe source path: {relative}")
+    result = source.joinpath(*path.parts)
+    require(result.is_file() and not result.is_symlink() and result.resolve().is_relative_to(source.resolve()),
+            f"Declared distribution resource missing or unsafe: {relative}")
+    return result
+
+
+def resolve_distribution_resources(source: Path, setuptools: dict) -> tuple[dict, dict, dict, tuple[str, ...]]:
+    """Resolve only the finite inventory reviewed on R3; a glob is not an allowance."""
+    inventory_path = source / "scripts/distribution_030_inventory.json"
+    contract = json.loads(inventory_path.read_text(encoding="utf-8"))
+    require(set(contract) == {"schema", "reference_commit", "data_files", "package_data", "sdist_only", "pinned_sha256"}
+            and contract["schema"] == "qf-030-reviewed-distribution-inventory/1"
+            and contract["reference_commit"] == "b0319c09a755bd8655261a1dfb9a2410c7ff84de",
+            "Invalid reviewed 0.3.0 distribution inventory")
+    allowed_scripts = ("scripts/check_distribution_cell.py", "scripts/check_installed_distribution.py")
+    require(tuple(contract["sdist_only"]) == allowed_scripts, "Wrong sdist-only scripts")
+    data_config, package_config = setuptools["data-files"], setuptools["package-data"]
+    require(set(data_config) == set(contract["data_files"]), "Data-file destinations differ from reviewed inventory")
+    require(set(package_config) == set(contract["package_data"]), "Package-data families differ from reviewed inventory")
+
+    def matches(base: Path, patterns: list[str], relative_base: Path) -> list[str]:
+        found = set()
+        for pattern in patterns:
+            paths = [p for p in base.glob(pattern) if p.is_file()]
+            require(bool(paths), f"Declared distribution resource missing: {pattern}")
+            for path in paths:
+                relative = path.relative_to(relative_base).as_posix()
+                _source_file(source, path.relative_to(source).as_posix())
+                require(relative not in found, f"Resource declared more than once: {relative}")
+                found.add(relative)
+        return sorted(found)
+
+    source_data, wheel_data, package_data = {}, {}, {}
+    for location, patterns in data_config.items():
+        entry = contract["data_files"][location]
+        require(set(entry) == {"patterns", "files"} and patterns == entry["patterns"],
+                f"Unreviewed data-file patterns: {location}")
+        paths = matches(source, patterns, source)
+        require(paths == entry["files"], f"Data-file members differ from reviewed inventory: {location}")
+        for path in paths:
+            member = f"{STEM}.data/data/{location}/{PurePosixPath(path).name}"
+            require(member not in wheel_data, f"Duplicate wheel data destination: {member}")
+            wheel_data[member] = _source_file(source, path)
+            source_data[path] = wheel_data[member]
+    for package, patterns in package_config.items():
+        entry = contract["package_data"][package]
+        require(set(entry) == {"patterns", "files"} and patterns == entry["patterns"],
+                f"Unreviewed package-data patterns: {package}")
+        base = source / "src" / Path(package.replace(".", "/"))
+        paths = matches(base, patterns, base)
+        require(paths == entry["files"], f"Package-data members differ from reviewed inventory: {package}")
+        for path in paths:
+            member = f"{package.replace('.', '/')}/{path}"
+            require(member not in package_data, f"Duplicate package-data member: {member}")
+            package_data[member] = _source_file(source, f"src/{member}")
+    for path, digest in contract["pinned_sha256"].items():
+        require(hashlib.sha256(_source_file(source, path).read_bytes()).hexdigest() == digest,
+                f"Frozen distribution resource differs: {path}")
+    for path in allowed_scripts:
+        _source_file(source, path)
+    return source_data, wheel_data, package_data, allowed_scripts
+
+
+def _verify_record(archive: zipfile.ZipFile, names: set[str]) -> None:
+    record = f"{STEM}.dist-info/RECORD"
+    rows = list(csv.reader(io.StringIO(archive.read(record).decode("utf-8"), newline="")))
+    require(all(len(row) == 3 for row in rows) and len(rows) == len(names)
+            and len({row[0] for row in rows}) == len(rows) and {row[0] for row in rows} == names,
+            "Wheel RECORD inventory mismatch")
+    for name, binding, size in rows:
+        if name == record:
+            require((binding, size) == ("", ""), "Wheel RECORD must not hash itself")
+            continue
+        data = archive.read(name)
+        encoded = base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b"=").decode("ascii")
+        require((binding, size) == ("sha256=" + encoded, str(len(data))), f"Wheel RECORD mismatch: {name}")
 
 
 def inspect_distributions(source: Path, sdist: Path, wheels: tuple[Path, Path]) -> tuple[dict, list[dict]]:
     config = tomllib.loads((source / "pyproject.toml").read_text(encoding="utf-8"))
     project = config["project"]
     require(project["version"] == VERSION, "This contract is specific to the 0.3.0 candidate")
-    setuptools = config["tool"]["setuptools"]
+    source_data, wheel_data, package_data, sdist_only = resolve_distribution_resources(
+        source, config["tool"]["setuptools"]
+    )
     code = {
-        file.relative_to(source / "src").as_posix()
+        file.relative_to(source / "src").as_posix(): file
         for package in ("solveur", "qf_solver")
         for file in (source / "src" / package).rglob("*.py")
     }
-    package_data = {
-        f"{package.replace('.', '/')}/{name}"
-        for package, names in setuptools["package-data"].items()
-        for name in names
-    }
-    source_data = set()
-    wheel_data = set()
-    for location, patterns in setuptools["data-files"].items():
-        for pattern in patterns:
-            matches = list(source.glob(pattern))
-            require(bool(matches), f"Declared distribution resource missing: {pattern}")
-            for match in matches:
-                source_data.add(match.relative_to(source).as_posix())
-                wheel_data.add(f"{STEM}.data/data/{location}/{match.name}")
+    require(bool(code), "No source modules for distribution")
+    for name in code:
+        _source_file(source, f"src/{name}")
+    runtime = {**code, **package_data, **wheel_data}
+    require(len(runtime) == len(code) + len(package_data) + len(wheel_data), "Overlapping runtime members")
+    base_files = {"pyproject.toml", "MANIFEST.in", "README.md", "CHANGELOG.md", "CITATION.cff",
+                  *project["license-files"], *sdist_only}
+    source_files = {**source_data, **{f"src/{name}": file for name, file in {**code, **package_data}.items()},
+                    **{name: _source_file(source, name) for name in base_files}}
+    sdist_generated = {"PKG-INFO", "setup.cfg", *(f"src/qf_solver.egg-info/{name}" for name in
+                       ("PKG-INFO", "SOURCES.txt", "dependency_links.txt", "entry_points.txt", "requires.txt", "top_level.txt"))}
 
     with tarfile.open(sdist) as archive:
         members = [member for member in archive if not member.isdir()]
@@ -121,23 +237,44 @@ def inspect_distributions(source: Path, sdist: Path, wheels: tuple[Path, Path]) 
         names = validate_names([(member.name, member.size) for member in members])
         require(all(name.startswith(STEM + "/") for name in names), "Unexpected sdist root")
         names = {name.removeprefix(STEM + "/") for name in names}
-        expected = source_data | {f"src/{name}" for name in code | package_data} | {
-            "pyproject.toml", "MANIFEST.in", "README.md", "CHANGELOG.md", "CITATION.cff", "PKG-INFO",
-            *project["license-files"],
-        }
-        check_inventory(names, expected, "src/qf_solver.egg-info/", ("setup.cfg",))
-        info = metadata(archive.extractfile(f"{STEM}/PKG-INFO").read(), project)
+        check_inventory(names, set(source_files) | sdist_generated)
+        for name, path in source_files.items():
+            require(archive.extractfile(f"{STEM}/{name}").read() == path.read_bytes(),
+                    f"Sdist source bytes differ: {name}")
+        source_meta = archive.extractfile(f"{STEM}/PKG-INFO").read()
+        egg_meta = archive.extractfile(f"{STEM}/src/qf_solver.egg-info/PKG-INFO").read()
+        require(_metadata_content(source_meta) == _metadata_content(egg_meta), "Sdist metadata copies differ")
+        egg_info = {name: archive.extractfile(f"{STEM}/src/qf_solver.egg-info/{name}").read().replace(b"\r\n", b"\n")
+                    for name in ("entry_points.txt", "top_level.txt")}
+        listed = archive.extractfile(f"{STEM}/src/qf_solver.egg-info/SOURCES.txt").read().decode("utf-8").splitlines()
+        require(len(listed) == len(set(listed)) and set(listed) == names - {"PKG-INFO", "setup.cfg"},
+                "Sdist SOURCES inventory differs")
+        info = metadata(source_meta, project)
         sdist_count = len(names)
 
+    dist_info = f"{STEM}.dist-info/"
+    wheel_generated = {dist_info + name for name in ("METADATA", "WHEEL", "entry_points.txt", "top_level.txt", "RECORD")}
+    licenses = {dist_info + "licenses/" + name: _source_file(source, name) for name in project["license-files"]}
     payloads = []
     for wheel in wheels:
         require(wheel.name == f"{STEM}-py3-none-any.whl", f"Unexpected wheel tag: {wheel.name}")
         with zipfile.ZipFile(wheel) as archive:
             names = validate_names([(item.filename, item.file_size) for item in archive.infolist() if not item.is_dir()])
-            expected = code | package_data | wheel_data
-            check_inventory(names, expected, f"{STEM}.dist-info/")
-            require(metadata(archive.read(f"{STEM}.dist-info/METADATA"), project) == info, "Wheel metadata differs")
-            payloads.append({name: hashlib.sha256(archive.read(name)).hexdigest() for name in expected})
+            check_inventory(names, set(runtime) | set(licenses) | wheel_generated)
+            require(archive.testzip() is None, "Wheel CRC check failed")
+            _verify_record(archive, names)
+            for name, path in {**runtime, **licenses}.items():
+                require(archive.read(name) == path.read_bytes(), f"Wheel source bytes differ: {name}")
+            wheel_meta = archive.read(dist_info + "METADATA")
+            require(metadata(wheel_meta, project) == info and _metadata_content(wheel_meta) == _metadata_content(source_meta),
+                    "Wheel metadata differs")
+            for name, original in egg_info.items():
+                require(archive.read(dist_info + name).replace(b"\r\n", b"\n") == original,
+                        f"Wheel and sdist entry metadata differ: {name}")
+            wheel_tags = archive.read(dist_info + "WHEEL").decode("utf-8").splitlines()
+            require("Root-Is-Purelib: true" in wheel_tags and "Tag: py3-none-any" in wheel_tags,
+                    "Wheel tags differ")
+            payloads.append({name: hashlib.sha256(archive.read(name)).hexdigest() for name in runtime})
     require(payloads[0] == payloads[1], "Direct wheel and wheel from sdist differ in runtime payload bytes")
     return info, [
         {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size,

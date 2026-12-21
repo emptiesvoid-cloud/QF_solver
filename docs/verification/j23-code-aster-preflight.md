@@ -1,7 +1,7 @@
 # J23 Code_Aster sur la maille J13
 
 **Préflight hors résolution transitoire.** Cette fiche décrit le banc avant calcul.
-Le [rejeu de la tentative 002](../../examples/j23_tet10_transient/README.md)
+Le rejeu de la tentative 002 ([`examples/j23_tet10_transient/README.md`](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/examples/j23_tet10_transient/README.md))
 documente les résultats Code_Aster et le statut J23/Abaqus `NOT_RUN`. Le dossier Aster s'ajoute au
 [candidat de couverture J23](j23-c3d10-couverture-temporelle.md).
 
@@ -16,7 +16,7 @@ Le label OCI du dérivé pointe sur la base
 qui est le digest de l'exécution F36 (SHA-256 de son manifeste
 `c53334e38e4cab40623800a90156aae6fde8e43265556dc425f8eb91609fca01`).
 Les deux images exécutent le même préflight d’assemblage J23. Le lanceur du
-transitoire utilise l’image F36 et exige un paquet préparé pour cette image. [Registre du pilote J7](campagne-multi-modeles-0.3.0.md#hex8-sri-j7) · [Dossier F36](../../examples/f36_tet10/README.md)
+transitoire utilise l’image F36 et exige un paquet préparé pour cette image. [Registre du pilote J7](campagne-multi-modeles-0.3.0.md#hex8-sri-j7) · Dossier F36 ([`examples/f36_tet10/README.md`](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/examples/f36_tet10/README.md))
 
 ## Correspondance mécanique
 
@@ -87,7 +87,7 @@ pas de référence mécanique.
 
 Depuis le worktree Aster, définir `QF_RESEARCH_ARCHIVE_ROOT` vers la racine
 de l'archive historique J23 contenant les NPZ d'entrée. La
-[fiche de couverture](j23-c3d10-couverture-temporelle.md#préflight-local-et-tests)
+[fiche de couverture](j23-c3d10-couverture-temporelle.md#preflight-local-et-tests)
 donne aussi la commande d'extraction des NPZ depuis l'objet Git `c4ce0c8d`.
 
 ### Préparer et contrôler hors résolution

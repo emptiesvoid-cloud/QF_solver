@@ -5,7 +5,7 @@ Branche `emptiesvoids-cloud/j23-c3d10-time-coverage`. Le contrat externe histori
 `J23-ABAQUS-TET10-FLEXURE-001` se lit avec
 `git show c4ce0c8d:research/j23/transient_flexure_reference/contract.json`.
 Il prévoit des métriques descriptives. Les seuils de corrélation de la campagne
-demeurent prospectifs. [Contrat public](../../research/j23/transient_flexure_reference/contract.json) · [Campagne](campagne-multi-modeles-0.3.0.md#comparabilité-j23-vérifiée-hors-fem)
+demeurent prospectifs. Contrat public ([`research/j23/transient_flexure_reference/contract.json`](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/research/j23/transient_flexure_reference/contract.json)) · [Campagne](campagne-multi-modeles-0.3.0.md#comparabilite-j23-verifiee-hors-fem)
 
 ## Grilles et règle d'appariement
 

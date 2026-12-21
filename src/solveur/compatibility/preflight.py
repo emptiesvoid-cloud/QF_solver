@@ -352,6 +352,9 @@ def _load_categories(model: Any) -> tuple[str, ...]:
 
 def preflight_model(model: Any) -> ModelCompatibilityReport:
     """Build a model report before any assembly or solver is entered."""
+    from solveur.experimental.shells.model import reject_experimental_model
+
+    reject_experimental_model(model)
 
     analysis_settings = getattr(model, "analysis", None)
     analysis = str(getattr(analysis_settings, "type", "linear_static"))

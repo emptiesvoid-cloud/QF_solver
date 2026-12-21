@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import logging
 from typing import Any
 
 import numpy as np
@@ -16,6 +17,7 @@ from solveur.core.rbe import Rbe2Definition, Rbe3Definition, rbe2_constraints, r
 from solveur.elements.registry import ElementRegistry
 from solveur.elements.discrete import ConcentratedMass, RotatingDisk, SpringDefinition
 from solveur.loads.entities import DistributedLoad, parse_distributed_loads
+from solveur.experimental.shells.catalog import RESERVED_TYPES
 
 
 @dataclass(frozen=True)
@@ -25,6 +27,10 @@ class ElementDefinition:
     type: str
     nodes: tuple[int, ...]
     material: str
+
+    def __post_init__(self) -> None:
+        if str(self.type).upper() in RESERVED_TYPES:
+            raise InputValidationError("Experimental shell identities require the experimental model API.")
 
 
 @dataclass(frozen=True)
@@ -138,14 +144,31 @@ class FiniteElementModel:
         numeric scalars); booleans and strings are rejected rather than coerced,
         matching the strict JSON model-input contract.
         """
-        parsed_elements = [
-            ElementDefinition(
-                type=str(item["type"]).upper(),
-                nodes=tuple(int(node) for node in item["nodes"]),
-                material=str(item["material"]),
+        # As in v1, only "type" selects the element. Keep historical raw
+        # metadata legal, but make an ineffective experimental hint visible.
+        parsed_elements = []
+        for index, item in enumerate(elements):
+            kind = str(item["type"]).upper()
+            if kind in ("MITC3", "MITC4"):
+                family = item.get("formulation")
+                variant = item.get("stabilization")
+                if (isinstance(family, str) and family.upper() in RESERVED_TYPES) or (
+                    isinstance(variant, str) and variant.upper() in ("N", "D")
+                ):
+                    # A Python warning may become a new input error under -W error.
+                    logging.getLogger(__name__).warning(
+                        "elements[%d]: explicit legacy type %s. Raw metadata cannot select experimental shells. "
+                        "Use experimental_model_from_dict for an experimental request.",
+                        index,
+                        kind,
+                    )
+            parsed_elements.append(
+                ElementDefinition(
+                    type=kind,
+                    nodes=tuple(int(node) for node in item["nodes"]),
+                    material=str(item["material"]),
+                )
             )
-            for item in elements
-        ]
         paired = any(element.type == "HEX8_L1_EXPERIMENTAL" for element in parsed_elements)
         if paired or any(element.type == "HEX8_EAS_EXPERIMENTAL" for element in parsed_elements):
             for index, item in enumerate(fixed_dofs or []):

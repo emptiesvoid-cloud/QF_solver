@@ -1,0 +1,316 @@
+{
+  "schema": "qf-030-reviewed-distribution-inventory/1",
+  "reference_commit": "b0319c09a755bd8655261a1dfb9a2410c7ff84de",
+  "data_files": {
+    "examples": {
+      "patterns": [
+        "examples/*.json",
+        "examples/wp_d02_dynamic_stress.py"
+      ],
+      "files": [
+        "examples/beam2_cantilever.json",
+        "examples/experimental_shell_hct3_b1.json",
+        "examples/experimental_shell_hct3_inspect.json",
+        "examples/experimental_shell_mitc4d_d_inspect.json",
+        "examples/experimental_shell_mitc4d_n_inspect.json",
+        "examples/frictional_contact_plane.json",
+        "examples/frictionless_contact_plane.json",
+        "examples/frictionless_contact_surface.json",
+        "examples/hex20_g06_analytic.json",
+        "examples/hex20_g06_j2.json",
+        "examples/hex20_g06_static.json",
+        "examples/hex8_eas_inspect.json",
+        "examples/hex8_g06_analytic.json",
+        "examples/hex8_g06_j2.json",
+        "examples/hex8_g06_static.json",
+        "examples/invalid_inverted_tet4.json",
+        "examples/mitc3_laminate_harmonic.json",
+        "examples/mitc3_membrane_frozen.json",
+        "examples/mitc3_modal_cantilever.json",
+        "examples/mitc3_newmark_cantilever.json",
+        "examples/mitc3_shell_static.json",
+        "examples/mitc4_dynamic_multicomponent.json",
+        "examples/mitc4_harmonic_cantilever.json",
+        "examples/mitc4_laminate_static.json",
+        "examples/mitc4_modal_cantilever.json",
+        "examples/mitc4_navier_modal_frozen.json",
+        "examples/mitc4_newmark_cantilever.json",
+        "examples/mitc4_shell_static.json",
+        "examples/rbe2_rigid_arm.json",
+        "examples/rbe2_rigid_offset_combined_wrench.json",
+        "examples/rbe3_unequal_weight_projection.json",
+        "examples/spring_mass_oscillator.json",
+        "examples/tet10_g06_analytic.json",
+        "examples/tet10_orthotropic_newmark.json",
+        "examples/tet10_orthotropic_static.json",
+        "examples/tet10_static.json",
+        "examples/tet4_body_force.json",
+        "examples/tet4_compression.json",
+        "examples/tet4_dynamic_free_vibration.json",
+        "examples/tet4_dynamic_sdof_free_vibration.json",
+        "examples/tet4_dynamic_tabulated_load.json",
+        "examples/tet4_elastoplastic_static.json",
+        "examples/tet4_g06_analytic.json",
+        "examples/tet4_geometric_nonlinear_static.json",
+        "examples/tet4_harmonic_response.json",
+        "examples/tet4_harmonic_sdof_response.json",
+        "examples/tet4_linear_buckling.json",
+        "examples/tet4_modal_unit.json",
+        "examples/tet4_nonlinear_static.json",
+        "examples/tet4_orthotropic_modal.json",
+        "examples/tet4_orthotropic_static.json",
+        "examples/tet4_pressure.json",
+        "examples/tet4_static.json",
+        "examples/tet4_transient_dynamic.json",
+        "examples/wp_d02_dynamic_stress.py"
+      ]
+    },
+    "examples/j7_hex8_l1_16": {
+      "patterns": [
+        "qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json"
+      ],
+      "files": [
+        "qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json"
+      ]
+    },
+    "examples/mitc4_static_frozen/plate20mm": {
+      "patterns": [
+        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate20mm_40x32/model.json"
+      ],
+      "files": [
+        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate20mm_40x32/model.json"
+      ]
+    },
+    "examples/mitc4_static_frozen/plate2mm": {
+      "patterns": [
+        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate2mm_40x32/model.json"
+      ],
+      "files": [
+        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate2mm_40x32/model.json"
+      ]
+    },
+    "examples/mitc4_static_frozen/scordelis_lo": {
+      "patterns": [
+        "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json"
+      ],
+      "files": [
+        "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json"
+      ]
+    },
+    "examples/mitc4_harmonic_frozen": {
+      "patterns": [
+        "qualification/studies/mitc4_harmonic_030_8x2/model.json"
+      ],
+      "files": [
+        "qualification/studies/mitc4_harmonic_030_8x2/model.json"
+      ]
+    },
+    "examples/hex20_regular_l2": {
+      "patterns": [
+        "examples/hex20_regular_l2/regular-l2.json",
+        "examples/hex20_regular_l2/README.md",
+        "examples/hex20_regular_l2/check.py",
+        "examples/hex20_regular_l2/reference.py",
+        "examples/hex20_regular_l2/plot.py",
+        "examples/hex20_regular_l2/rejections.md"
+      ],
+      "files": [
+        "examples/hex20_regular_l2/README.md",
+        "examples/hex20_regular_l2/check.py",
+        "examples/hex20_regular_l2/plot.py",
+        "examples/hex20_regular_l2/reference.py",
+        "examples/hex20_regular_l2/regular-l2.json",
+        "examples/hex20_regular_l2/rejections.md"
+      ]
+    },
+    "examples/hex20_regular_l2/data": {
+      "patterns": [
+        "examples/hex20_regular_l2/data/*.json",
+        "examples/hex20_regular_l2/data/*.csv",
+        "examples/hex20_regular_l2/data/*.png"
+      ],
+      "files": [
+        "examples/hex20_regular_l2/data/historical-audit.json",
+        "examples/hex20_regular_l2/data/regular-comparison.csv",
+        "examples/hex20_regular_l2/data/regular-comparison.png",
+        "examples/hex20_regular_l2/data/regular-l1-assessment.json",
+        "examples/hex20_regular_l2/data/regular-l2-assessment.json",
+        "examples/hex20_regular_l2/data/regular-l3-assessment.json"
+      ]
+    },
+    "examples/vnv_026_g06": {
+      "patterns": [
+        "examples/vnv_026_g06/*.json"
+      ],
+      "files": [
+        "examples/vnv_026_g06/hex8_mesh_01.json",
+        "examples/vnv_026_g06/hex8_mesh_02.json",
+        "examples/vnv_026_g06/hex8_mesh_04.json",
+        "examples/vnv_026_g06/hex8_mesh_08.json"
+      ]
+    },
+    "examples/contact/frictional_bstar_small_rotation": {
+      "patterns": [
+        "examples/contact/frictional_bstar_small_rotation/model_r14_bstar_slip.json",
+        "examples/contact/frictional_bstar_small_rotation/README.md",
+        "examples/contact/frictional_bstar_small_rotation/run_example.py"
+      ],
+      "files": [
+        "examples/contact/frictional_bstar_small_rotation/README.md",
+        "examples/contact/frictional_bstar_small_rotation/model_r14_bstar_slip.json",
+        "examples/contact/frictional_bstar_small_rotation/run_example.py"
+      ]
+    },
+    "qualification": {
+      "patterns": [
+        "qualification/benchmarks.json",
+        "qualification/campaign.json",
+        "qualification/demonstrations.json",
+        "qualification/element_analysis_matrix.json",
+        "qualification/formulas.json",
+        "qualification/requirements.json",
+        "qualification/release_vv_0_2_1.json",
+        "qualification/technical_content_coverage.json"
+      ],
+      "files": [
+        "qualification/benchmarks.json",
+        "qualification/campaign.json",
+        "qualification/demonstrations.json",
+        "qualification/element_analysis_matrix.json",
+        "qualification/formulas.json",
+        "qualification/release_vv_0_2_1.json",
+        "qualification/requirements.json",
+        "qualification/technical_content_coverage.json"
+      ]
+    },
+    "qualification/0_2_7": {
+      "patterns": [
+        "qualification/0_2_7/capability_registry_v2.json"
+      ],
+      "files": [
+        "qualification/0_2_7/capability_registry_v2.json"
+      ]
+    },
+    "qualification/hex20_regular_l2": {
+      "patterns": [
+        "qualification/hex20_regular_l2/scope.json",
+        "qualification/hex20_regular_l2/owner_promotion.json",
+        "qualification/hex20_regular_l2/criteria.json",
+        "qualification/hex20_regular_l2/verify_archived.py"
+      ],
+      "files": [
+        "qualification/hex20_regular_l2/criteria.json",
+        "qualification/hex20_regular_l2/owner_promotion.json",
+        "qualification/hex20_regular_l2/scope.json",
+        "qualification/hex20_regular_l2/verify_archived.py"
+      ]
+    },
+    "qualification/0_2_8": {
+      "patterns": [
+        "qualification/0_2_8/consolidated_registry.json",
+        "qualification/0_2_8/wp10_hex8_sri_owner_gate_final.json",
+        "qualification/0_2_8/wp13_02d_mixed_dynamics_delivery.json",
+        "qualification/0_2_8/wp13_03d_mixed_mpc_owner_delivery.json",
+        "qualification/0_2_8/wp13_04d_multimaterial_owner_delivery.json",
+        "qualification/0_2_8/wp13_05_inp_import_capability_record.json",
+        "qualification/0_2_8/wp13_05c_registry_reconciliation_erratum.json",
+        "qualification/0_2_8/wp13_06d_mixed_hdf5_capability_record.json",
+        "qualification/0_2_8/wp13_07d_contact_capability_record.json"
+      ],
+      "files": [
+        "qualification/0_2_8/consolidated_registry.json",
+        "qualification/0_2_8/wp10_hex8_sri_owner_gate_final.json",
+        "qualification/0_2_8/wp13_02d_mixed_dynamics_delivery.json",
+        "qualification/0_2_8/wp13_03d_mixed_mpc_owner_delivery.json",
+        "qualification/0_2_8/wp13_04d_multimaterial_owner_delivery.json",
+        "qualification/0_2_8/wp13_05_inp_import_capability_record.json",
+        "qualification/0_2_8/wp13_05c_registry_reconciliation_erratum.json",
+        "qualification/0_2_8/wp13_06d_mixed_hdf5_capability_record.json",
+        "qualification/0_2_8/wp13_07d_contact_capability_record.json"
+      ]
+    },
+    "requirements": {
+      "patterns": [
+        "requirements/baseline-standard.txt",
+        "requirements/baseline-large-linux.txt"
+      ],
+      "files": [
+        "requirements/baseline-large-linux.txt",
+        "requirements/baseline-standard.txt"
+      ]
+    }
+  },
+  "package_data": {
+    "qf_solver": {
+      "patterns": [
+        "docs/*.md"
+      ],
+      "files": [
+        "docs/candidate_examples.md",
+        "docs/experimental_shells.md"
+      ]
+    },
+    "qf_solver.archive_tools": {
+      "patterns": [
+        "archive_cases.json"
+      ],
+      "files": [
+        "archive_cases.json"
+      ]
+    },
+    "solveur.experimental.shells.hct3": {
+      "patterns": [
+        "data/q12.npz"
+      ],
+      "files": [
+        "data/q12.npz"
+      ]
+    },
+    "solveur.compatibility": {
+      "patterns": [
+        "mitc3_frf_030_owner_promotion.json",
+        "mitc4_modal_030_owner_promotion.json",
+        "mitc3_modal_030_owner_promotion.json",
+        "mitc3_newmark_030_owner_promotion.json",
+        "mitc3_static_wp04_030_owner_promotion.json",
+        "mitc3_static_membrane_030_owner_promotion.json",
+        "mitc4_static_wp04_030_owner_promotion.json",
+        "mitc4_static_lot07_030_owner_promotion.json",
+        "mitc4_static_lot07_t2_030_owner_promotion.json",
+        "mitc4_static_scordelis_lo_030_owner_promotion.json",
+        "j7_hex8_l1_16_030_owner_promotion.json",
+        "hex20_r4_030_owner_promotion.json",
+        "shell_dynamic_030_owner_promotions.json"
+      ],
+      "files": [
+        "hex20_r4_030_owner_promotion.json",
+        "j7_hex8_l1_16_030_owner_promotion.json",
+        "mitc3_frf_030_owner_promotion.json",
+        "mitc3_modal_030_owner_promotion.json",
+        "mitc3_newmark_030_owner_promotion.json",
+        "mitc3_static_membrane_030_owner_promotion.json",
+        "mitc3_static_wp04_030_owner_promotion.json",
+        "mitc4_modal_030_owner_promotion.json",
+        "mitc4_static_lot07_030_owner_promotion.json",
+        "mitc4_static_lot07_t2_030_owner_promotion.json",
+        "mitc4_static_scordelis_lo_030_owner_promotion.json",
+        "mitc4_static_wp04_030_owner_promotion.json",
+        "shell_dynamic_030_owner_promotions.json"
+      ]
+    }
+  },
+  "sdist_only": [
+    "scripts/check_distribution_cell.py",
+    "scripts/check_installed_distribution.py"
+  ],
+  "pinned_sha256": {
+    "qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json": "827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a",
+    "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate20mm_40x32/model.json": "94701babc23b3b51c15e8d034610d3daefb960f1af0467848d1c5dbe41805a46",
+    "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate2mm_40x32/model.json": "a20a5140cd2ec133d37efeb0a576c1af620ddd88a3e43ca2edb4c8c4c28db7e8",
+    "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+    "qualification/studies/mitc4_harmonic_030_8x2/model.json": "656440ffd471a9ecb88ae0f68c012162d22594e4e89e9bf2f5962a334e946386",
+    "examples/hex20_regular_l2/regular-l2.json": "97b589bd793697c5d6513cf390bb250459f66b0d4fa3f5fc8491ba436ba3eb78",
+    "examples/experimental_shell_hct3_b1.json": "e3e5cc55ccf17a16055e4d290e5674c01a1d5916389569a83b46dc05bd5c4ec6",
+    "src/solveur/experimental/shells/hct3/data/q12.npz": "0b43be510d37c39b261c87ef1fe021573f8a45b084cf8dcfd2ad5b6ca50a339c"
+  }
+}

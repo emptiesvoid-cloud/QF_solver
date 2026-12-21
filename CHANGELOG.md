@@ -2,6 +2,20 @@
 
 ## 0.3.0 - Technical candidate (not published)
 
+Publication status in this entry is recorded at the 2026-12-21 candidate freeze.
+
+- Keep QF-HCT3 as `EXPERIMENTAL` and QF-MITC4D-N and QF-MITC4D-D as
+  `RESEARCH`, with distinct identities. All three accept public input inspection;
+  public HCT3 resolution and MITC4D resolution are closed before assembly.
+  MITC4D validated recovery and export remain closed. No historical formulation
+  is substituted. The sealed HCT3 Q12 resource remains distributed for research
+  and archived-state verification. M2-J demonstrated numerical guard failures on
+  the documented AC80 and DAM80 large states, and no general safe mesh or size
+  boundary is claimed. Historical favorable witnesses and warnings retain their
+  exact scopes. See the [bounded HCT3 evidence](docs/capabilities/index.md#hct3-bounded-evidence).
+- Distribute the bounded, offline J10 geometry, F36 prefix and J34C archive
+  readers with explicit input paths; their historical failure and incomplete
+  statuses remain unchanged, and the original archives are not bundled.
 - Add the experimental paired `HEX8_L1_EXPERIMENTAL` route for the frozen J7
   16×2×2 input. CLI and API qualification queries recognize only its
   [archived signed weighted tip displacement](qualification/studies/j7_distorted_hex8_l1_16_native_030/).
@@ -13,8 +27,12 @@
   `python qf_solver.py` when running from a source checkout. The MITC4
   compatibility tools remain available while their script and evidence consumers
   are migrated.
-- The migration leaves the numerical formulations, model schemas and historical
-  qualification records intact. The candidate still uses the existing TET
+- The namespace migration itself preserves the model schemas and historical
+  qualification records. This statement concerns that migration only. Other
+  0.3.0 work includes the bounded L04-B-bis Gauss-point localization fix,
+  documented nonlinear and dynamics changes, and the separate experimental
+  shell kernels described above. Their evidence and restrictions remain
+  specific to the recorded cases. The candidate still uses the existing TET
   verification mesher and Green–Lagrange kernel.
 
 See the [API migration guide](docs/reference/api_stability.md).

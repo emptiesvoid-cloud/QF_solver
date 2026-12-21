@@ -2,6 +2,7 @@
 
 from solveur.compatibility import preflight_model
 from solveur.api.qualification_scope import qualification_scope
+from solveur.experimental import shells as shells
 
 from solveur.api.public import (
     assess_result,

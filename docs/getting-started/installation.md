@@ -2,25 +2,44 @@
 doc_id: DOC-START-PUB-001
 revision: 1.0
 status: controlled_candidate
-applicable_version: 0.2.12
+applicable_version: 0.3.0-candidate
 reviewer: ""
 approver: ""
 ---
 
 # Installation
 
-This guide applies to QF Solver `0.2.12`, published on PyPI. The selected
-release contract and checksum manifest record its wheel and sdist hashes.
+Publication status below is recorded at the 2026-12-21 candidate freeze.
+
+This guide applies to QF Solver `0.3.0` as an unpublished candidate.
+The current published release is `0.2.12`. Its release contract and
+checksum manifest identify the published wheel and sdist.
 GitHub's automatically generated source archives are outside that audit. See
 [What's New in 0.2.12](../whats-new/0.2.12.md) and
 [the capability index](../capabilities/index.md) for maturity boundaries.
 
-## User installation
+## Local 0.3.0 candidate
 
-Install version 0.2.12 from `main` (requires Git):
+Use a fresh virtual environment outside the source checkout. Verify the
+supplied wheel against its SHA-256 manifest and record the source commit.
+Replace the path below with the path to that exact wheel.
 
 ```bash
-python -m pip install "git+https://github.com/emptiesvoid-cloud/QF_solver.git@main"
+python -m pip install /path/to/qf_solver-0.3.0-py3-none-any.whl
+qf-solver --version
+```
+
+The version string alone cannot distinguish builds. Installation does
+not establish scientific qualification. See the
+installed guide `qf_solver/docs/candidate_examples.md` for
+inspection commands and archive restrictions.
+
+## Published 0.2.12 release
+
+Install the published 0.2.12 source from its fixed tag (requires Git):
+
+```bash
+python -m pip install "git+https://github.com/emptiesvoid-cloud/QF_solver.git@v0.2.12"
 qf-solver --version
 ```
 
@@ -68,7 +87,7 @@ python -m pip install "qf-solver[docs]"
 result dependency. `large` adds HDF5 and MPI/PETSc support used by the
 large-model route. `hpc` adds the optional SLEPc integration. `docs` adds the
 MkDocs/MkDocs Material site builder and the controlled Markdown/PDF tooling.
-These extras describe optional workflows. They are not required for core
+The 0.3.0 candidate also declares the optional eas-diagnostic extra (psutil) for the EAS diagnostic workflow. These extras describe optional workflows. They are not required for core
 import or small standard examples.
 Calling an HDF5 API without `h5py` raises a typed `InfrastructureError`;
 importing `qf_solver` does not require `h5py`.
@@ -109,7 +128,8 @@ HEX8-SRI, mixed-dynamics, mixed-MPC, mixed-multimaterial, `.inp`, mixed-HDF5
 and contact owner/delivery records. Historical 0.2.7 capability metadata is
 retained separately.
 
-Raw NPZ/HDF5 arrays, full campaign output, caches, debug artifacts and
+The candidate includes the sealed HCT3 Q12 NPZ resource used at runtime.
+Raw campaign arrays, full campaign output, caches, debug artifacts and
 temporary files are intentionally excluded from package data. They remain
 repository evidence and are not required for importing or using the base
 package. Exact source selection, contents and artifact hashes are controlled
