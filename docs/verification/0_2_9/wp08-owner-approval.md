@@ -32,8 +32,8 @@ run, a modification of gates, or a replacement of evidence.
 
 The corresponding direct-inspection and closure records are
 [`wp08_owner_review_inspection.json`](../../../qualification/0_2_9/wp08_closure/wp08_owner_review_inspection.json),
-[`wp08abcd_closure_final.json`](../../../qualification/0_2_9/wp08_closure/wp08abcd_closure_final.json),
-and [`wp08e_closure_final.json`](../../../qualification/0_2_9/wp08e_closure/wp08e_closure_final.json).
+the WP08-A through WP08-D closure summary,
+and [`wp08e_closure_final.json`](../../../qualification/0_2_9/wp08e_closure/wp08e_closure_final.json). The historical failure remains in the record.
 The old failure remains historical engineering evidence and is not relabelled
 as a pass. No M1/M2/M3 raw evidence is regenerated or overwritten.
 
@@ -58,3 +58,8 @@ qualification.
   the M1/M2/M3 references do not import production contact routines.
 - The official machine-readable decision is
   [`wp08_owner_approval.json`](../../../qualification/0_2_9/wp08_closure/wp08_owner_approval.json).
+
+> The original execution record is withheld. The public extract below preserves selected information only.
+
+
+The [public extract of the WP08 closure decision](../../evidence/g03_public_projection/bdcb2d96a9c0874f6b63.json) records the available details. It is a derived summary with a separate digest. The original file and its execution context cannot be reconstructed from this extract.

@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Frozen C48×4×4 global observations in 0.3.0
 
 **Owner decision pending.** The registry proposes `QUALIFIED_BOUNDED` for the
@@ -72,7 +74,7 @@ counts are 0, 0, 570352, 578368, 579919 and **580271** out of 580608, in level
 order. The terminal maximum is **935.612 Pa**. This **FAIL** is outside the
 proposed scope. The zero-exceedance QF terminal export check at its own
 displacement is separate evidence. The historical DOLFINx Cauchy comparison
-still has 768 exceedances. [C48-R1-fixed-H](../../../research/c48_cauchy/REFERENCE_R1.md)
+still has 768 exceedances. C48-R1-fixed-H (full cross-trajectory reference retained privately; the six-state global scope and Cauchy FAIL remain unchanged; [limites de la projection](../../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md))
 and the [imposed-displacement Aster cross-check](../../../research/c48_aster/CONTRE_EPREUVE.md)
 retain their distinct identities.
 
@@ -90,10 +92,10 @@ python -I -B qualification/studies/c48_frozen_global_030/verify.py
 
 This command checks the checked-in evidence extracts and the proposed scope.
 The full mechanical replay uses external sealed primaries on the Owner's host.
-The QF archive is `E:/qf_c48_confirm_471`. See
+The QF archive is `[LOCAL_PATH_WITHHELD_001]`. See
 `RESULTAT_CONFIRMATION.md` there for the two-anchor offline replay with
 `analysis/replay.py` and the independent `analysis/replay_terra.py`.
-The archived Aster trajectory is in `E:/qf_c48_qualification_v2/aster`.
+The archived Aster trajectory is in `[LOCAL_PATH_WITHHELD_002]`.
 The QF and Aster primary inventories give the expected SHA-256 for each
 file under each trajectory's `run` directory. Access to those external files
 is required for recomputing the original observations from primaries.

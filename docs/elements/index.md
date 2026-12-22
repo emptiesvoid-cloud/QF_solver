@@ -9,6 +9,10 @@ approver: ""
 
 # Elements
 
+See the [0.3.0 element matrix](../capabilities/0.3.0.md) for HEX8-L1,
+EAS6, HEX20 traction and recovery, MITC variants and beam limits.
+The table below preserves earlier version-specific evidence.
+
 Element support and maturity are separate. The published 0.2.8 consolidated
 registry remains authoritative for its 46 recorded element-analysis
 combinations; 0.2.10 nonlinear evidence and its limitations are reported
@@ -37,7 +41,7 @@ These are distinct from the historical MITC3 and MITC4 formulations, with no
 automatic substitution. [HCT3 evidence and limits](../capabilities/index.md#hct3-bounded-evidence)
 retain the exact historical witness scopes and do not claim a general safe size.
 
-HEX8-SRI is a separate experimental capability; it is not a blanket claim for
+HEX8-SRI is an internal kernel with separate experimental J7 tools and no general JSON selector. In particular, it is not a blanket claim for
 HEX8R, B-bar, or hourglass-control formulations. Higher-order families may
 have narrower nonlinear evidence than their linear registry coverage.
 

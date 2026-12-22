@@ -180,14 +180,14 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
     assert 'version = "0.3.0"' in project
     assert '"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"' in project
     assert '"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"' in project
-    assert "Publication status at the 0.3.0 candidate freeze on 2026-12-21" in readme
+    assert "QF Solver 0.3.0 is a bounded release" in readme
     assert citation["version"] == "0.3.0"
     assert "10.5281/zenodo.22697897" in citation["message"]
-    assert "2026-12-21 candidate freeze" in citation["message"]
+    assert "without asserting a release date or version DOI" in citation["message"]
     assert "doi" not in citation
     assert "date-released" not in citation
     assert "## 0.2.12 - Released (2026-11-08)" in changelog
-    assert "This source describes the unpublished QF Solver 0.3.0 technical candidate." in readme
+    assert "The selected distributions are the" in readme
     assert "qf-solver==0.2.12" in readme
     assert "when that version is available" not in readme
 
@@ -199,15 +199,15 @@ def test_unpublished_030_names_the_actual_published_version(tmp_path: Path) -> N
         target.write_bytes((ROOT / relative).read_bytes())
     assert check_publication_metadata(tmp_path, "v0.3.0", "PRE_PUBLICATION") == []
     for relative, old, new, diagnostic in (
-        ("README.md", "unpublished QF Solver", "published QF Solver", "unpublished source"),
-        ("README.md", "current QF Solver release is `0.2.12`", "current QF Solver release is `0.3.0`", "as current"),
+        ("README.md", "QF Solver 0.3.0 is a bounded release", "QF Solver 0.3.0 has an unspecified scope", "bounded release scope"),
+        ("README.md", "**QF Solver 0.3.0", "The current QF Solver release is `0.3.0`.\n\n**QF Solver 0.3.0", "current release claim"),
         ("docs/index.md", "Current published release:** `0.2.12`", "Current published release:** `0.3.0`", "distinguish"),
         ("docs/index.md", "Candidate documentation", "Current release documentation", "distinguish"),
         ("docs/getting-started/installation.md", "0.3.0-candidate", "0.2.12", "front matter"),
         ("docs/getting-started/installation.md", "install /path/", "install qf-solver==0.3.0 # /path/", "PyPI install"),
         ("docs/reference/feuille_de_route.md", "0.2.12 is the current published", "0.3.0 is the current published",
          "claim publication"),
-        ("CHANGELOG.md", "## 0.3.0 - ", "## 0.3.0 - Released ", "as current"),
+        ("CHANGELOG.md", "## 0.3.0 - Bounded release", "## 0.3.0 - Released", "bounded release"),
     ):
         target = tmp_path / relative
         original = target.read_text(encoding="utf-8")

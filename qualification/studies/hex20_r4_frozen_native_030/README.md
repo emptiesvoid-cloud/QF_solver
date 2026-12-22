@@ -18,13 +18,9 @@ The element matrix has 3,600 binary64 coefficients and is bitwise identical to t
 
 ## Provenance and replay
 
-[native-evidence.zip](native-evidence.zip) contains the original sealed 18-file payload, the final receipt, the ledger at 1/1, the manifest, preflight, double receipts and the independent post-processing reports. Paths within the historical JSON are provenance strings. The replay uses the ZIP members directly and needs no access to the original Windows evidence directory. The scope query reports a repository-relative evidence path. A wheel-only installation does not include that study. The approved [decision record](../../../src/solveur/compatibility/hex20_r4_030_owner_promotion.json) pins its SHA-256, the contract, input, wheel and capture. It also pins the five earlier ledgers in the archive. R2 and the unrefined full-matrix experiment retain their moment FAILs. R1 and the first generated attempt retain their infrastructure incidents. The first generated attempt stopped during rank validation before loaded assembly.
+The sealed native evidence and its full receipts are not redistributed here. The historical replay depends on that archive and cannot be reproduced from the public model alone. The [decision record](../../../src/solveur/compatibility/hex20_r4_030_owner_promotion.json) identifies the archived contract, input, wheel and capture. The archived moment ratios are shown above. R2 and the unrefined full-matrix experiment retain their moment FAILs. R1 and the first generated attempt retain their infrastructure incidents.
 
-Run from the checkout with Python and NumPy installed.
+The approval covers the archived Windows NumPy and SciPy configuration and the stated two-word observable. Changes to the numerical members, runtime, route or representation require evidence for any expanded scope. The [SciPy sparse LU documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.splu.html) describes the factorization interface used in the historical implementation.
 
-```text
-python -I -B qualification/studies/hex20_r4_frozen_native_030/replay.py
-qf-solver qualification-scope --input qualification/studies/hex20_r4_frozen_native_030/model.json
-```
 
-The replay is read-only and performs no native resolution. Terra's independent archived analysis covers the same signed moments, the generated element block and all 13 criteria. Evidence transfer for the candidate requires the numerical package members, including assembly, constraints, experimental kernel and result serialization, to match the executed wheel. The acceptance applies to the archived Windows SciPy and NumPy configuration. Any material change in those members, runtime, route, or representation requires equivalent evidence before widening the decision.
+La [notice sur les archives de rejeu](../../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.

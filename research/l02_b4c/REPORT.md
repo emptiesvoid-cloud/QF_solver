@@ -6,7 +6,7 @@ La modification de l’opérateur de membrane explique **99,9928 % sous FY et 99
 
 Le perçage absorbe plus de la moitié de l’énergie finale. Sa modification directe explique moins de 0,008 % de la hausse de compliance. La forte énergie observée accompagne le changement de champ. Les traces nodales restent compatibles, et le spectre global reste **NOT_CERTIFIED**.
 
-[Rapport HTML autonome](REPORT.html) · [Dérivation](DERIVATION.md) · [Protocole prospectif](PROTOCOL.md) · [Méthodes](METHODS.md) · [Preuves et reproduction](EVIDENCE.md) · [Limites](LIMITATIONS.md)
+[Rapport HTML autonome](REPORT.html) · [Dérivation](DERIVATION.md) · [Protocole prospectif](PROTOCOL.md) · [Méthodes](METHODS.md) · [Provenance historique](EVIDENCE.md) · [Limites](LIMITATIONS.md). La reproduction intégrale exige les objets historiques non redistribués.
 
 ## 1. Deux opérateurs, quatre champs et aucune nouvelle résolution
 
@@ -136,3 +136,6 @@ Les [diagnostics spectraux](SPECTRAL_DIAGNOSTICS.md) trouvent deux directions d�
 | Qualification MITC4 | UNCHANGED |
 
 **Proposition B4d, sans lancement.** Examiner d’abord le sous-espace faible commun sur les mêmes archives. Encadrer ses valeurs et sa projection sur les champs FY et FZ avant d’y voir un mécanisme parasite. Si ce signal ne rend pas compte de l’écart, utiliser un témoin déformant manufacturé sur l’hélicoïde, avec métrique exacte, gradients de rotation et superposition rigide contrôlée. La [proposition détaillée](LIMITATIONS.md) sépare les deux décisions. Maintenir le candidat expérimental et la PR #200 ouverte sans fusion. Aucun réglage du perçage, aucune modification produit ou de qualification.
+
+
+**Portée des documents publics.** Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

@@ -85,7 +85,7 @@ def test_candidate_version_registry_and_public_docs_are_aligned() -> None:
     assert "10.5281/zenodo.22697897" in citation
     assert project["urls"]["DOI"] == "https://doi.org/10.5281/zenodo.22697897"
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "This source describes the unpublished QF Solver 0.3.0 technical candidate." in readme
+    assert "QF Solver 0.3.0 is a bounded release" in readme
     assert "qf-solver==0.2.12" in readme
     assert "10.5281/zenodo.23214487" in readme
     assert "0.2.11 is a **candidate, not yet published**" not in readme

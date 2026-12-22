@@ -11,7 +11,7 @@ Le mandat E3 autorise un appel statique public par cellule, soit deux au total. 
 | [Q1 #194](https://github.com/emptiesvoid-cloud/QF_solver/pull/194) | `07d4d347631010cc302c08d81335ade096c1c4b9` |
 | [Q2 #196](https://github.com/emptiesvoid-cloud/QF_solver/pull/196) | `286526958edfe000cb1ce1ee0954b845c069ebe8` |
 | [B4 #193](https://github.com/emptiesvoid-cloud/QF_solver/pull/193) | `9b42c0659ed2922c2ce07d22b9ddc0316b67cffd` |
-| [B2a · ZIP source](https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/L02-B2a-public.zip) | `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` |
+| [B2a · PR #190](https://github.com/emptiesvoid-cloud/QF_solver/pull/190) | `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` |
 | Révision de construction | `0bf5612c2a99108897b9654d5383bd568d784457` |
 | Wheel 0.3.0 B2a | `ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39` |
 
@@ -51,11 +51,20 @@ La seconde implémentation lit les opérandes CSR sans importer le solveur. Elle
 
 La politique engineering est active. Chaque état enregistre une réduction et un audit. Le solveur direct SciPy a terminé sans repli. Aucun descendant actif en fin de Job, plafonds 180 s et 4 Gio. La décision conditionnelle positive après N1 est conservée dans ses métriques. Les travaux manuels et les workflows hébergés sont comptés séparément. [Reçus](jobs.json) · [Reçu du rejeu](replay-receipt.json)
 
-1. Vérifier [SHA256SUMS](SHA256SUMS) et l'[archive publique](L02-B5-public.zip) avant extraction. SHA-256 du ZIP `7393733714c97be0c6ee9a5cccc3e041643b42e3218895bf3dbddc8445317dc6`. Le fichier INDEX.json couvre 104 membres. REDACTIONS.json relie les originaux et les copies où seuls les chemins machine ou l'hôte ont été retirés. Les états, exports natifs, modèles et opérateurs restent intacts.
-2. Dans un nouvel environnement Windows CPython 3.13.1, installer les dépendances épinglées et la wheel contenue sous setup/dist après contrôle de son SHA-256. Utiliser un fil BLAS. La copie de replay.py à côté de l'archive fonctionne sans le checkout.
-3. Exécuter `python -I -B replay.py L02-B5-public.zip dossier-neuf`. Les programmes de lecture n'appellent aucune résolution. Le rejeu public a reproduit les huit fichiers de métriques et tableaux des deux niveaux octet pour octet et le JSON de contre-lecture valeur pour valeur. [Reçu](replay.json)
-4. Pour reconstruire les figures et le tableau comparatif, exécuter `python -I -B publish.py dossier-neuf/campaign nouvelle-sortie`. Le format et les arrondis graphiques peuvent dépendre de la plateforme.
+Le rejeu historique B5 a comparé huit fichiers de métriques et tableaux des deux niveaux et un bilan JSON. Les différences de rendu dépendent de la plateforme. L’identité de l’archive historique est SHA-256 `7393733714c97be0c6ee9a5cccc3e041643b42e3218895bf3dbddc8445317dc6`. Les instructions d’extraction et de rejeu ont été retirées. Voir [PR #199](https://github.com/emptiesvoid-cloud/QF_solver/pull/199). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
+Les lectures historiques comparaient les métriques et les rendus des niveaux N1 et N2. Les données retirées ne permettent plus de reproduire publiquement le rejeu strict. Les résultats restent attachés aux identités de campagne.
 
 ## CI
 
 La [base au gel](https://github.com/emptiesvoid-cloud/QF_solver/commit/0ba501209eae907586f7a1db06766318930f2d9f) dispose de résultats pour [logiciel](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522008207) et [distribution](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522008487), tous deux SUCCESS. [Quality](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522008419) est SKIPPED. Le [workflow L01 de base](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49522008237) est distinct de la campagne manuelle. Les résultats des workflows déclenchés par la publication du brouillon sont consignés dans la description de la PR avec leurs identifiants GitHub.
+
+
+**Portée des documents publics.** Consulter [`l02_b5-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_b5-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`SHA256SUMS`](SHA256SUMS)
+- [`replay.json`](replay.json)

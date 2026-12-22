@@ -9,16 +9,16 @@ La campagne utilise uniquement la wheel 0.3.0 issue de [0bf5612c2a99108897b9654d
 | Objet | Identité |
 |---|---|
 | Baseline historique B1 | `9221c810d1b25f668c22eb4ef34606a7672dfaad` |
-| [Archive B2a](https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/L02-B2a-public.zip), 116 membres vérifiés | `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` |
-| [Archive B2b](https://github.com/emptiesvoid-cloud/QF_solver/blob/95c5274b51b579d5ccc98b8ace8ee7a93c9feb4e/research/l02_b2b/L02-B2b-public.zip), 227 membres vérifiés | `fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a` |
+| Archive B2a historique, non redistribuée | 116 membres vérifiés, `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` |
+| Archive B2b historique, non redistribuée | 227 membres vérifiés, `fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a` |
 | [Wheel B2a et contrôle de 658 blobs Git](wheel.json) | `ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39` |
 | [Commit du gel](https://github.com/emptiesvoid-cloud/QF_solver/commit/a730982383691767bc59dea40eea221db767bde2) | `a730982383691767bc59dea40eea221db767bde2` |
 | [Scellé initial des sources](source-seal.json) | `a613ab6d283c93c140e0b3fd2194d97cb38874742530831f2683a7848ba114d3` |
 | [Scellé du manifeste d’entrée](model-seal.json) | `40cc9cc410b7ad5310f9c60a2d3165064e5ac1d251d95d30c9a0cf71ed79a18e` |
-| [Archive B4 publique](L02-B4-public.zip) | `971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7` |
+| Archive B4 historique, non redistribuée | `971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7` |
 | B4 complète, conservée localement | `cd4b14413bec16d2e08a1bbf16b58c68db20389da037649af45711093533e352` |
 
-Le [registre des sources](sources.json) conserve les empreintes des fichiers formatés avant calcul. Le gel des modèles suit le prévol à 09:45:47 UTC le 15 décembre 2026. La première réservation native suit ce scellement. Le contrat enregistre l’identifiant de routage `gpt-6.3-astra`. Aucun niveau d’effort attesté. Même agent pour les deux implémentations arithmétiques. Auteur et committer Git de cette branche expérimentale, QF Solver Governance. L’acteur effectif du push et la fusion synthétique de CI sont relevés sur la PR puisque leur identité n’est disponible qu’après le push.
+Le registre des sources (pièce historique non diffusée) conserve les empreintes des fichiers formatés avant calcul. Le gel des modèles a suivi le prévol du 15 décembre 2026 à 09:45:47 UTC et précédé la première réservation native. La provenance du gel ne constitue pas une qualification.
 
 ## 1. Références admissibles
 
@@ -86,37 +86,25 @@ Les matrices, vecteurs et résultats proviennent de ces appels. Les fichiers `K.
 
 Sous Windows 10, CPython 3.13.1 64 bits, NumPy 2.2.6, SciPy 1.15.2, bibliothèques OpenBLAS à un fil. Installation neuve hors checkout, origines dans le seul environnement B4. Les inventaires Git, wheel, installation et chemins d’import sont dans `campaign/inventory.json`, `setup/` et `campaign/<cas>/imports.json`. Les [dépendances](requirements-windows.txt) sont épinglées.
 
-Le [lanceur enregistré](../../scripts/development_autonomous_l02_b4.py) conserve verrou, identité du worktree, nœuds pytest exacts, scellés et réservation créée avant l’appel. Le [superviseur](../../scripts/l02_b4_job.py) utilise l’adaptateur Windows de SHA-256 `b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1`. Quatre Gio de commit Job Object, 256 processus, exécution séquentielle, 900 s par cellule et 7 200 s cumulées. Observations de RSS et de disque distinctes des plafonds Windows. Plancher disque 2 Gio, limites observées de 2 Gio pour temporaires et archives, 8 Mio par flux et 16 Mio au total. Dix tests synthétiques réussis, suivi du dépassement volontaire de 2 s avec sortie 124, sans descendant. Les données de temps incluent l’attente depuis le démarrage scientifique et les travaux supervisés de préparation. La CI est distincte.
+Le [lanceur historique](../../scripts/development_autonomous_l02_b4.py) conservait le verrou, l’identité du worktree, les nœuds exacts, les scellés et la réservation préalable. Le superviseur (pièce historique non diffusée) surveillait les ressources. Les limites enregistrées étaient de 4 Gio engagés et 256 processus, 900 s par cellule et 7 200 s cumulées. Dix tests synthétiques et un dépassement volontaire ont été consignés. Les réservations sont closes et ne permettent pas une nouvelle résolution.
 
 ### Traçabilité de la lecture des refus
 
 1. Le [bilan initial](finished.json) ne post-traite que les états retournés. Les quatre autres reçus portent `REFUSED_OR_ERROR`. La classe, la trace et les contrôles d’audit permettent de les classer précisément `REFUSED`.
 2. La [révision 507c1b3aa](https://github.com/emptiesvoid-cloud/QF_solver/commit/507c1b3aa05e7e0b41fdc32bb1abe5085b57e265) lit aussi les données jointes à ces exceptions, en réemployant [post.py](post.py) et [crosscheck.py](crosscheck.py) gelés. L’un utilise l’action creuse SciPy et les repères de prévol. L’autre additionne les produits sur une grille dyadique entière, rétablit les dimensions en fractions rationnelles, les torseurs et les contributions locales depuis les repères exportés. Les normes et les rapports restent arrondis. Processus et implémentations distincts, mêmes données natives et même agent. Aucun second solveur.
 3. Le premier contrôle de présentation a comparé `DIAGNOSTIC` et `NOT_VERIFIED` dans deux copies temporaires de MITC4 M1 FY. L’échec reste dans `campaign/jobs/supplement-verify/`. La [révision a6472e0f8](https://github.com/emptiesvoid-cloud/QF_solver/commit/a6472e0f850b7ffe76fa418038c1529cd827b7e0) aligne uniquement ces copies sur `distance_only` après contrôle des statuts publics. Les empreintes des tableaux et figures publiés sont identiques avant et après. [Vérification](readback/validation.json) de 8 lignes, 16 marqueurs et 1 440 polygones. Aucun nouvel appel.
-4. Le ZIP public contient les deux lectures, leurs scripts et les révisions. [SHA256.json](SHA256.json) vérifie 418 membres. Le ZIP local en contient 419 avec la wheel. La [correspondance des empreintes](redactions.json) décrit 54 occultations de chemins de profil ou noms d’hôtes JUnit, et l’omission de la wheel déjà disponible dans B2a. Les scellés originaux restent ceux d’avant occultation. [Les 31 fichiers de la synthèse](replay-eight.json) ont été reproduits exactement depuis le ZIP public. Les reçus postérieurs à l’empaquetage sont dans [delivery](delivery/).
+4. L’édition historique comptait 418 membres inventoriés, contre 419 pour la copie locale avec la wheel. Les [empreintes d’inventaire](SHA256.json) et les [correspondances d’édition](redactions.json) distinguent les fichiers occultés des originaux. Les octets des archives retirées ne sont pas redistribués.
 
 ## 6. Relecture hors ligne, zéro résolution
 
-Depuis ce dossier, avec un Python isolé disposant des versions NumPy et SciPy ci-dessus, utiliser deux destinations neuves. Ces commandes décrivent le rejeu arithmétique. Le script historique `run_matrix.ps1` et les tests natifs ne font pas partie du rejeu. Les réservations sont épuisées.
+La relecture historique contrôlait les quatre retours et les quatre refus, puis reconstruisait huit lignes de synthèse sans nouvelle résolution. Le contrôle à l’octet dépendait de l’environnement Windows utilisé. L’archive requise par les anciennes commandes n’est plus distribuée. Les rapports et empreintes conservés ne permettent pas de reproduire intégralement ces lectures.
 
-```powershell
-$ErrorActionPreference = 'Stop'
-foreach ($name in 'OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','BLIS_NUM_THREADS','NUMEXPR_NUM_THREADS','OMP_NUM_THREADS','VECLIB_MAXIMUM_THREADS','GOTO_NUM_THREADS') {
-    [Environment]::SetEnvironmentVariable($name, '1', 'Process')
-}
-if ((Get-FileHash -Algorithm SHA256 .\L02-B4-public.zip).Hash -ne '971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7') { throw 'SHA-256' }
-python -I -B .\replay.py --archive .\L02-B4-public.zip --extract .\unpacked
-if ($LASTEXITCODE -ne 0) { throw 'archive' }
-New-Item -ItemType Directory -Path .\review | Out-Null
-foreach ($stage in 'audit','tables','verify') {
-    python -I -B .\read_refusals.py $stage .\unpacked\campaign .\review
-    if ($LASTEXITCODE -ne 0) { throw $stage }
-}
-$expected = Get-Content -Raw .\replay-eight.json | ConvertFrom-Json
-foreach ($file in $expected.files.PSObject.Properties) {
-    $path = Join-Path .\review $file.Name
-    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash -ne $file.Value) { throw $file.Name }
-}
-```
 
-Le premier lecteur reproduit les quatre retours et contrôle l’intégrité de tous les membres. Le second rétablit les huit lignes, dont les quatre refus. Le contrôle à l’octet décrit l’environnement Windows utilisé. Des bibliothèques différentes peuvent donner des différences d’arrondi à examiner. Aucun appel de résolution n’est nécessaire pour les deux lectures.
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`replay-eight.json`](replay-eight.json)

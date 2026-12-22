@@ -8,7 +8,7 @@ La tête de `0.3.0` au démarrage était `6aef7a4064f8898ac47af9afa8ebb260a65f90
 
 La façade publique a accepté le prévol du témoin avec `modal_superposition`, trois modes et les quatre valeurs de `frequencies_hz`. La voie directe a été auditée par lecture des sources et prévol, avec calcul de sa référence dans les axes physiques. La voie réduite fournit au contrat public les coordonnées modales en plus des déplacements, ce qui a motivé son choix pour l’unique invocation. La géométrie, le matériau, la masse consistante et les appuis sont ceux de B1. Les charges UX, UY, UZ du nœud 1 valent (1, 2, −3) N, avec α=β=0.
 
-[PR B1](https://github.com/emptiesvoid-cloud/QF_solver/pull/211) · [Construction de la wheel](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49623519586) · [Audit des routes](METHODS.md) · [Protocole](PROTOCOL.md) · [Prévol et provenance](PREFLIGHT.json)
+Voir [PR #211](https://github.com/emptiesvoid-cloud/QF_solver/pull/211) pour le témoin modal B1 et [PR #212](https://github.com/emptiesvoid-cloud/QF_solver/pull/212) pour le témoin harmonique B2. Le prévol a accepté la route modale à trois modes. La restitution publique B2 est restée bloquée après le balayage. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Cause du blocage après le balayage
 
@@ -16,7 +16,7 @@ Dans `_execution_identity`, la source de `reduced_harmonic.py` calcule le chemin
 
 Le Job Object a exécuté un appel public harmonique, aucune invocation modale autonome, aucune résolution transitoire et aucune relance. Le traceur a identifié exactement six appels `toarray`, chacun en 3 × 3. La garde de rang en a réalisé deux, le contrôle de positivité de M et K deux, et la préparation de `eigh` deux. Le banc a relevé les coefficients des matrices natives dans leur stockage CSR. Les coefficients ainsi lus sont identiques aux matrices B1, et les opérateurs natifs n’ont fait l’objet d’aucune densification par le banc.
 
-[Source de l’identité de résultat](https://github.com/emptiesvoid-cloud/QF_solver/blob/6aef7a4064f8898ac47af9afa8ebb260a65f9050/src/solveur/core/analyses/reduced_harmonic.py#L1085-L1105) · [Trace native](evidence/NATIVE_TRACE.json) · [Reçus](RECEIPTS.json)
+Dans [la source historique de l’identité de résultat](https://github.com/emptiesvoid-cloud/QF_solver/blob/6aef7a4064f8898ac47af9afa8ebb260a65f9050/src/solveur/core/analyses/reduced_harmonic.py#L1085-L1105), l’étape de restitution a échoué après les quatre fréquences. La trace historique relève six conversions denses 3×3 dues aux contrôles et à la préparation modale. Aucun résultat public n’a été renvoyé. Voir [PR #212](https://github.com/emptiesvoid-cloud/QF_solver/pull/212). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Réponse de référence hors solveur
 
@@ -45,7 +45,7 @@ La base interne a les trois valeurs propres de B1 et un défaut de Gram en norme
 
 La relecture de B1 teste inversions, permutation et rotations de 37° et 113°. La reconstruction physique varie d’au plus **3,27 × 10⁻¹⁶** relativement, et son résidu normalisé reste inférieur à 7,60 × 10⁻¹⁶. Les coordonnées et charges se transforment par la transposée de la rotation. En ne gardant qu’un seul vecteur transverse et le mode X, la réponse transverse H1 est +1,523810 nm sur Y dans la première orientation et −2,285714 nm sur Z dans la seconde. Cette différence est produite par la troncature volontaire hors solveur.
 
-[Transformations du doublet](MODAL_INVARIANCE.csv) · [Détail des projections](HARMONIC_RESULTS.json)
+La relecture historique du doublet a testé inversions, permutation et rotations de 37° et 113°. La reconstruction physique variait au plus de 3,27×10⁻¹⁶ relativement. La troncature volontaire à un seul vecteur transverse dépend de l’orientation. Ces valeurs sont des références hors solveur. Voir [PR #212](https://github.com/emptiesvoid-cloud/QF_solver/pull/212). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Verdicts par contrôle
 
@@ -66,3 +66,16 @@ La relecture de B1 teste inversions, permutation et rotations de 37° et 113°. 
 La double implémentation est indépendante en code et en processus, sur le même modèle discret. Le verdict `PASS_DISCRETE_HARMONIC_BENCHMARK` requiert une restitution native exploitable. Les WARNING Newmark L01 et L03-A demeurent. La convergence spatiale et la dynamique HEX8-L1 demeurent hors qualification de cette campagne. La feuille de route L03-B3 précise un futur essai de convergence temporelle Newmark.
 
 [Verdicts structurés](VERDICTS.json) · [Rejeu, archives et manifestes](EVIDENCE.md) · [Feuille de route L03-B3](ROADMAP_L03_B3.md)
+
+
+**Portée des documents publics.** Consulter [`PREFLIGHT.json`](PREFLIGHT.json), [`NATIVE_TRACE.json`](evidence/NATIVE_TRACE.json), [`HARMONIC_RESULTS.json`](HARMONIC_RESULTS.json). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`METHODS.md`](METHODS.md)
+- [`PROTOCOL.md`](PROTOCOL.md)
+- [`RECEIPTS.json`](RECEIPTS.json)
+- [`MODAL_INVARIANCE.csv`](MODAL_INVARIANCE.csv)

@@ -10,6 +10,10 @@ approver: ""
 
 # Nonlinear mechanics overview
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 This page explains the nonlinear architecture retained in QF Solver 0.2.11. It is a mechanics
 guide, not a verification report or a qualification decision. The
 [0.2.10 V&V summary](../verification/0_2_10/README.md) explains what evidence

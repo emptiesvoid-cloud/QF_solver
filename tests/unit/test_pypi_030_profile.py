@@ -1,4 +1,7 @@
+import os
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -66,3 +69,14 @@ def test_rehearsal_rejects_wrong_identity_publication_and_tag_aliases(monkeypatc
     answers[("cat-file", "-t", ref)] = "commit"
     with pytest.raises(ValueError, match="tag"):
         profile.validate_contract(root, dict(contract, tag_object_sha=tag_object), tagged=True)
+
+
+def test_rehearsal_cli_supports_module_and_script_entrypoints():
+    root = Path(__file__).resolve().parents[2]
+    env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+    for entrypoint in (("-m", "scripts.check_pypi_030_profile"), ("scripts/check_pypi_030_profile.py",)):
+        result = subprocess.run(
+            [sys.executable, *entrypoint, "--help"], cwd=root, env=env, capture_output=True, text=True, check=False
+        )
+        assert result.returncode == 0, result.stderr
+        assert all(option in result.stdout for option in ("--root", "--contract", "--dist", "--matrix"))

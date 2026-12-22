@@ -68,7 +68,11 @@ L'ecart maximal de fleche sur les six maillages vaut `1,86e-7` relatif; il vaut
 
 ![QF_solver et CalculiX](../assets/reviews/tet4_tl_calculix_convergence.png)
 
+Sur les six maillages TET4-TL comparés à CalculiX C3D4, l’écart maximal relatif de flèche vaut 1,86e−7. Au maillage fin il vaut 5,39e−8, avec une limite liée à la précision d’écriture FRD.
+
 ![Deformee CalculiX](../assets/reviews/tet4_tl_calculix_deformation.png)
+
+La déformée CalculiX sert de comparaison pour le porte-à-faux TET4 en formulation total lagrangienne. L’accord en flèche est borné aux six maillages et aux charges de cette étude.
 
 ## Performance observee
 

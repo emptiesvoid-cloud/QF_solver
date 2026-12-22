@@ -1,5 +1,7 @@
 # G08 : comparaison contrôlée des maillages transverses
 
+> Les fichiers de résultats cités restent dans l’arbre Git complet de la même révision et sont omis des exports allégés. La lecture d’un export allégé ne permet pas de vérifier ces données ou de rejouer les contrôles correspondants.
+
 Le lot décrit trois tentatives de développement : l’essai avant initial
 a échoué dans le harnais avant précharge et reste archivé tel quel ;
 l’essai après a abouti ; un unique essai avant a ensuite été exécuté
@@ -9,7 +11,7 @@ A/B pour les cas enregistrés. Ce n’est pas une qualification.
 
 Le résumé avec les identités, les verdicts, les empreintes et les
 mesures est dans
-[controlled-ab-retry-2026-11-22.json](results/controlled-ab-retry-2026-11-22.json).
+controlled-ab-retry-2026-11-22.json (`results/controlled-ab-retry-2026-11-22.json`, arbre complet).
 Les archives numériques, journaux et ledgers restent dans le store local
 et ne sont pas versionnés dans ce port.
 
@@ -66,7 +68,7 @@ Les archives brutes restent dans le dépôt local de preuves et ne sont
 pas versionnées ici.
 
 Le résumé reproductible
-[`first-mode-matrix-screen-2026-11-22.json`](results/first-mode-matrix-screen-2026-11-22.json)
+`first-mode-matrix-screen-2026-11-22.json` (`results/first-mode-matrix-screen-2026-11-22.json`, arbre complet)
 lie les résultats aux empreintes des sources, entrées, vecteurs et
 matrices, et aux verdicts A/B. Les deux runners ont réussi, les deux
 précharges ont convergé et les deux archives de capture sont valides.
@@ -105,9 +107,9 @@ inchangés.
 ## Inertie vérifiée des matrices stockées
 
 Le calcul reproductible et ses empreintes sont dans
-[`verified-first-root-2026-11-22.json`](results/verified-first-root-2026-11-22.json).
+`verified-first-root-2026-11-22.json` (`results/verified-first-root-2026-11-22.json`, arbre complet).
 L’empreinte SHA-256 du rapport est conservée dans
-[`verified-first-root-2026-11-22.sha256`](results/verified-first-root-2026-11-22.sha256).
+`verified-first-root-2026-11-22.sha256` (`results/verified-first-root-2026-11-22.sha256`, arbre complet).
 Les archives ont d’abord repassé le validateur contrôlé ; les empreintes
 des fichiers bruts, matrices CSR canoniques, `u_pre`, mode et carte des
 DDL y sont consignées. Les matrices binary64 stockées sont exactement

@@ -15,7 +15,7 @@ the unrelated 0.2.7 WP16 million-DOF qualification. No solver run, gate
 threshold, historical verdict, ledger entry, or package version was changed.
 
 The only remote destination used was the
-[Owner-designated Google Drive folder](https://drive.google.com/drive/folders/1Aye0b1kcfK4Vm2gc01OaiIbZL9XdgHel).
+Owner-designated Google Drive folder.
 The machine-readable catalog at
 `qualification/0_2_9/wp16_external_archive/drive_catalog_2026_09_29.json`
 contains exact file IDs, SHA-256 digests, byte counts, source/contract lineage,
@@ -49,8 +49,8 @@ path and absent from this designated Drive folder. Its ten named directories
 still contain **32 Git-tracked files, 51,308,333 source bytes**, and no
 additional ignored raw files in this checkout. A new, explicitly labelled
 **surviving-files reconstruction** was created from those directories:
-[ZIP](https://drive.google.com/file/d/1aiMbw08Ys2EWE2NJ_a8DqVCStLT3kZ95/view)
-and [manifest](https://drive.google.com/file/d/1RJX2y0FCq4wu9Oyot2QaG0U5JvsgRGgm/view).
+ZIP
+and manifest.
 The ZIP is 3,926,535 bytes with SHA-256
 `6796c3283d3fc058b64089c0e992721988361d7004716c3fe133ce086bb6198a`;
 the manifest is 6,768 bytes with SHA-256
@@ -62,7 +62,7 @@ prove whether that tarball contained additional untracked raw files. Its
 historical record remains unchanged. The reconstruction is supplementary to,
 not a thirteenth member of, the twelve raw-evidence bundles above.
 
-The previously uploaded [WP14 recovered source archive](https://drive.google.com/file/d/1ly_pVCeeyW7MfsHxgBKjL3DM0UeHawv9/view)
+The previously uploaded WP14 recovered source archive
 was also downloaded, matched its frozen SHA-256 and restored seven files with
 the existing hash-pinned preparation script. An older CI copy from run
 `36480728483` was separately hash-checked; it is not the current CI run.
@@ -81,6 +81,12 @@ from the older one. This is not a claim that every CI log or every future
 WP14 artifact is preserved.
 
 ## Storage and restoration boundary
+
+> Historical storage record. Direct storage links are omitted from this
+> public copy. Access to the original material is restricted. A recorded
+> checksum supports identity checking only. It grants no right to download
+> or redistribute the evidence. The recovery steps below describe the
+> original process and depend on access outside the public distribution.
 
 The raw ZIPs and their parts are not in Git, the wheel, or the sdist. Git holds
 only this record, the source-level integrity manifests, and the operator-only
@@ -200,8 +206,7 @@ independent backup of irreplaceable qualification bytes.
 
 ## Links, CI retrieval, and private-fetch migration
 
-The [Drive folder](https://drive.google.com/drive/folders/1Aye0b1kcfK4Vm2gc01OaiIbZL9XdgHel)
-is the browsing entry point; the catalog's file IDs and SHA-256 values are the
+The private archive folder was the browsing entry point. The catalog's file IDs and SHA-256 values are the
 machine identity. A browser `.../file/d/<id>/view` link is not a stable
 anonymous download contract: access depends on each file's permissions.
 The existing 68-KB WP14 source ZIP is the sole known `anyone-with-link`
@@ -229,7 +234,7 @@ so the command above is an Owner-side option rather than a locally executed
 check. See [GitHub's download instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
 and the [GitHub CLI command reference](https://cli.github.com/manual/gh_run_download).
 The WP14 recovered-evidence GitHub artifact is scheduled to expire on
-2026-10-02; the copied [Drive ZIP](https://drive.google.com/file/d/1zrJYA1c8NDUpYEAuZz7SAy_iYw3CnCU6/view)
+2026-10-02; the copied Drive ZIP
 is the recoverable copy after that date, subject to Owner account access.
 The run is bound to SHA `d4decf99ab5bfe96a54f17835b35e6eb8c5c49cc`;
 it is not evidence for an arbitrary later branch state.

@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Port du garde exact pour le témoin MITC3-FRF-030-24x6
 
 ## Décision Owner sur la confirmation publique
@@ -46,16 +48,16 @@ La preuve mécanique est transférable comme preuve du chemin numérique porté,
 Construire avec `python -m build --wheel --outdir <dist>`, puis installer la wheel dans un environnement isolé hors checkout. Utiliser Python 3.13.1, NumPy 2.2.6, SciPy 1.15.2, Matplotlib 3.10.3 et un thread numérique pour comparer au banc. Les variables de ce bloc sont des chemins absolus sur le poste du lot. Exécuter depuis le dossier des preuves hors checkout.
 
 ~~~powershell
-$port = 'C:/qf_mitc030_port'
-$proof = 'C:/qf_mitc030_evidence/exact-wheel'
+$port = '[LOCAL_PATH_WITHHELD_001]'
+$proof = '[LOCAL_PATH_WITHHELD_002]'
 $python = "$proof/venv/Scripts/python.exe"
 $wheel = "$proof/dist-final/qf_solver-0.3.0-py3-none-any.whl"
 $zip = "$port/research/mitc3_frf_030_owner/MITC3-FRF-030-EXACT-R2-native.zip"
-$r1 = 'C:/qf_mitc030_evidence/qf-capture-r1/bundle-readcheck/attempt/capture/rejection/system.npz'
+$r1 = '[LOCAL_PATH_WITHHELD_003]'
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
 & $python -I -B "$port/research/mitc3_frf_030_port/installed_probe.py" $zip $r1
-& $python -I -B "$port/research/mitc3_frf_030_port/compare_sources.py" $wheel $port C:/qf_mitc030_exact
+& $python -I -B "$port/research/mitc3_frf_030_port/compare_sources.py" $wheel $port [LOCAL_PATH_WITHHELD_004]
 & $python -B "$port/research/mitc3_frf_030_owner/replay.py"
 & $python -B "$port/research/mitc3_frf_030_owner/test_scope.py" -v
 & $python -B "$port/research/mitc3_frf_030_owner/check_decision.py"

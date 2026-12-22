@@ -4,7 +4,7 @@
 
 La résistance de K₁ se situe dans l’enveloppe des reconstructions. Le plus grand déficit observé de K₁ vaut 0,5206 N/m sur les 50,6174 N/m supprimés. Le couplage de D₂ avec sa bissectrice reste sensible au choix de l’interpolation. Cette incertitude et les erreurs de flèche de B4b interdisent de conclure à la justesse globale du candidat.
 
-[Rapport HTML autonome](REPORT.html) · [Protocole prospectif](PROTOCOL.md) · [Dérivation](DERIVATION.md) · [Géométrie](REFERENCE_GEOMETRY.md) · [Preuves et reproduction](EVIDENCE.md) · [Hypothèses](HYPOTHESES.json)
+Le [dossier B4e, PR #208](https://github.com/emptiesvoid-cloud/QF_solver/pull/208) situe les comparaisons de rigidité sur D₂. Les sept références sont proches de K₁ selon le critère signé retenu. Cette lecture à état fixé ne démontre pas la précision globale en flèche. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## 1. Deux champs archivés, sans nouvelle recherche propre
 
@@ -127,3 +127,17 @@ H1 et H4 sont confirmées dans le périmètre défini. H2, H3 et H5 ne sont pas 
 La précision de la poutre chargée demeure ouverte. B4b conserve des erreurs de 105,18 % sous FY et de 126,61 % sous FZ. Ni les autres directions de déplacement, ni le cisaillement, ni la flexion, ni la stabilisation ne sont validés par cet examen. La positivité établie par B4d reste limitée aux deux réductions encastrées M2. Aucune convergence au raffinement n’est déduite.
 
 **KEEP_EXPERIMENTAL_CANDIDATE pour B4b.** Conserver #200 en brouillon. Aucune restauration arbitraire de K₀, aucun étalonnage du perçage, aucune modification produit ou de qualification. Aucune résolution globale, recherche spectrale, factorisation globale, conversion dense des systèmes, invocation publique ou création de maillage. Aucun jalon suivant engagé.
+
+
+**Portée des documents publics.** Consulter [`EVIDENCE.md`](EVIDENCE.md). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`REPORT.html`](REPORT.html)
+- [`PROTOCOL.md`](PROTOCOL.md)
+- [`DERIVATION.md`](DERIVATION.md)
+- [`REFERENCE_GEOMETRY.md`](REFERENCE_GEOMETRY.md)
+- [`HYPOTHESES.json`](HYPOTHESES.json)

@@ -8,7 +8,7 @@ La baseline scientifique est `77a92c88f8a85e94fdbf8f13ea2013d9db99a36a`. Le mod�
 
 Le pas historique de 20 µs provient du run L01 sur `5300c848`. Le résultat, le reçu, le manifeste lié, le blob et les imports installés ont été vérifiés. Les 657 fichiers utiles des wheels Windows/Python 3.13 des deux baselines ont des octets identiques. Les trois raffinements ont chacun fait l’objet d’un seul appel public, sous Job Object et avec la wheel de `77a92c88` installée hors checkout. Son SHA-256 est `6cfc60c9a27a4ee3914bc86cff5c7c1813b30dc91aef50b438ece08da7fb0eb5`. Les exécutables natives ont conservé leurs gardes et leurs options de résolution. La trace enregistre les conversions natives 1 × 1 et 12 × 12 provenant du contrôle de rang, du contrôle de positivité et des audits de matrices. Les comparaisons n’ont ajouté aucune résolution globale.
 
-[Run L01 du cas transféré](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49638318702) · [Run de la wheel de référence](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49645279782) · [Protocole prospectif](PROTOCOL.md) · [Provenance](PROVENANCE.json)
+Voir le [run L01 du cas transféré](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49638318702), le [run de référence](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49645279782) et [PR #216](https://github.com/emptiesvoid-cloud/QF_solver/pull/216). Le témoin TET4 libre à un DDL couvre quatre pas sur 0,8 ms. Les trois raffinements dépassent le seuil absolu de résidu terminal et gardent WARNING. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Discrétisation et phase
 
@@ -61,3 +61,13 @@ Les WARNING Newmark L01 et L03-A restent conservés. En particulier, les deux é
 Proposer la **clôture bornée de L03 pour la release 0.3.0**. Cette décision porte sur le témoin Newmark linéaire libre, les quatre pas étudiés et l’horizon de 0,8 ms. La convergence spatiale générale, les résonances mal conditionnées, la dynamique HEX8-L1 et la validation expérimentale demeurent hors de cette conclusion. Le rejeu des données, des bilans et des ordres n’appelle aucun solveur.
 
 [Archives, reçus et manifestes](EVIDENCE.md)
+
+
+**Portée des documents publics.** Consulter [`PROVENANCE.json`](PROVENANCE.json). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`PROTOCOL.md`](PROTOCOL.md)

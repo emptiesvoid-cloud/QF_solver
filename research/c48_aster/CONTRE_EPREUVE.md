@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # C48 — Contre-épreuve Code_Aster à déplacement imposé
 
 **Verdict.** La récupération locale des contraintes de Cauchy par Code_Aster 18.1.0 concorde avec QF v8, le calcul rationnel et R1 au seuil ponctuel sur les **64 512 positions Basix**, avec zéro dépassement. Face à l’archive DOLFINx, elle donne **772 dépassements sur 427 sites**, dont 764 entrées communes aux 768 historiques. La comparaison historique QF v8 / DOLFINx reste **FAIL, 768 sur 424 sites**.
@@ -6,7 +8,7 @@ Deux contrôles fondent cette conclusion. Le maillage C48 complet a été évalu
 
 ## État et traçabilité
 
-Base `51404377`, worktree `C:/qf_c48_cauchy_diag`. Données de cette contre-épreuve dans `E:/qf_c48_aster_51404377`. Le rejeu des scripts de `research/c48_cauchy` retrouve les 49 pièces du manifeste, dont les trois sources reconstituées, et les quatre empreintes de `R1-sealed`. État accepté 471, p = 1,5, facteur 1. Les 23 571 composantes du déplacement nodal lu par Aster sont celles de l’état scellé, au pas 471. Les 7 857 nœuds sont entièrement prescrits et aucune charge n’est appliquée dans cette évaluation. L’inventaire des archives et les commandes depuis un checkout propre figurent dans [REJEU.md](REJEU.md).
+Base `51404377`, worktree `[LOCAL_PATH_WITHHELD_001]`. Données de cette contre-épreuve dans `[LOCAL_PATH_WITHHELD_002]`. Le rejeu des scripts de `research/c48_cauchy` retrouve les 49 pièces du manifeste, dont les trois sources reconstituées, et les quatre empreintes de `R1-sealed`. État accepté 471, p = 1,5, facteur 1. Les 23 571 composantes du déplacement nodal lu par Aster sont celles de l’état scellé, au pas 471. Les 7 857 nœuds sont entièrement prescrits et aucune charge n’est appliquée dans cette évaluation. L’inventaire des archives et la procédure détaillée de rejeu sont conservés en privé ; ils ne sont pas fournis dans cette projection ([limites de la projection](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md)).
 
 Le seuil reste `|Δσᵢⱼ| ≤ 10⁻⁴ Pa + 10⁻¹⁰ |σ_archive,ij|` aux positions Basix, y compris entre deux autres champs. Les neuf entrées du tenseur sont comptées, cisaillements symétriques inclus. La norme L² relative porte sur les entrées non pondérées, divisées par la norme du second champ. C’est un indicateur séparé du critère ponctuel.
 
@@ -98,9 +100,9 @@ Le pire rapport Aster / archive reste à 4582/11/ZZ. Les 772 entrées regroupent
 Les versions originales des lanceurs sont conservées sous `source/`. Le rejeu de lecture vérifie les manifestes, les champs et les agrégats sans Docker. La première commande recalcule les références dans un répertoire neuf. Les deux suivantes contrôlent le contraste et les captures Aster scellées.
 
 ```powershell
-Set-Location -LiteralPath 'C:/qf_c48_cauchy_diag'
-$py = 'E:/QF-Solids-030-runtime-a8eb5616-c48-center/Scripts/python.exe'
-$root = 'E:/qf_c48_aster_51404377'
+Set-Location -LiteralPath '[LOCAL_PATH_WITHHELD_001]'
+$py = '[LOCAL_PATH_WITHHELD_003]'
+$root = '[LOCAL_PATH_WITHHELD_002]'
 $fresh = Join-Path $root ([guid]::NewGuid().ToString('N'))
 & $py -I -B research/c48_cauchy/reference_r1.py --out $fresh
 & $py -I -B research/c48_cauchy/check_r1.py $fresh

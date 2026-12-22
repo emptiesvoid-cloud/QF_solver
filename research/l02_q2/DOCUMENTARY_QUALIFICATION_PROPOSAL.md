@@ -29,10 +29,22 @@ Les identités et empreintes des modèles, opérandes et pièces disponibles fig
 
 Le champ d’erreur M et Q résulte des opérations de reconstruction B1 aux points d’intégration de contrôle. Les résultats d’éléments et de faces natifs sont relus séparément aux centres. La lecture B2a compatible est une opération à état fixé, pas un champ public de la wheel B1.
 
-Cette fiche ne couvre que le fichier [model.json](model.json), avec SHA-256 `06c85a645c048a431b68afcb83a38addcb404d31c1a88db86d444bb0773896f4` et empreinte chargée `5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99`. Les matrices et l’état natif sont dans l’[archive](E1-public.zip). Le [gel](FREEZE.json) et le [contrat](contract.json) lient la géométrie aux sources et normalisations. Une autre phase de distorsion, un autre maillage, une autre épaisseur, d’autres bords, un autre chargement ou un transfert vers une autre wheel constituent des périmètres différents.
+La fiche E1 couvre uniquement le modèle identifié par SHA-256 `06c85a645c048a431b68afcb83a38addcb404d31c1a88db86d444bb0773896f4` et empreinte chargée `5ceb2574c3c3e5d58318d07e8f9c8dd1bff37b115ae0b49e791ab578ce3c8e99`. Une autre distorsion, un autre maillage, une autre épaisseur, d’autres bords, chargements ou wheels changent la portée. Voir [PR #196](https://github.com/emptiesvoid-cloud/QF_solver/pull/196). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## C · Domaines expérimentaux et exclusions
 
 - Les familles générales de distorsion et de maillages, les épaisseurs intermédiaires, les quadrilatères gauchis, la stabilité uniforme et le spectre global n’ont pas de preuve générale dans ce dossier. Le prévol valide la géométrie E1 exacte. Il ne valide pas toutes les géométries que le produit peut lire.
 - Les champs natifs distribués demeurent `NOT_VERIFIED_NATIVE_POST`. Les contributions nodales incompatibles restent indéfinies selon le contrat B2a. La récupération complexe, les constitutions stratifiées, leurs axes et leur couplage, ainsi que l’équivalence d’une plaque épaisse à un continuum 3D, sont hors portée.
 - La validation industrielle en exploitation, les transferts de route et la promotion des gardes restent hors de cette fiche. Préserver les quatre refus B4, les deux échecs MITC3 en cisaillement et les résultats B3b dans leurs dossiers propres. Les CI logiciels et les bilans ne remplacent pas les seuils de précision.
+
+
+**Portée des documents publics.** Consulter [`l02_q2-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_q2-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`model.json`](model.json)
+- [`FREEZE.json`](FREEZE.json)
+- [`contract.json`](contract.json)

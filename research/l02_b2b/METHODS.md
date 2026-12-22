@@ -1,6 +1,6 @@
 # L02-B2b · Protocole, filiation et relecture
 
-[Résultats et décision](REPORT.md) · [Critères prospectifs](contract.json) · [Manifeste des cas](manifest.json) · [Preuves publiques](L02-B2b-public.zip)
+[Résultats et décision](REPORT.md) · [Critères prospectifs](contract.json) · [Manifeste des cas](manifest.json). L’archive B2b historique a été retirée de la distribution publique.
 
 ## Identités immuables
 
@@ -10,13 +10,13 @@ Le worktree B2b a été créé sur `38f11b67e2c545748c978869f082a86fb2a1f490`, t
 |---|---|
 | Tête [B2a](https://github.com/emptiesvoid-cloud/QF_solver/tree/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a) | `a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9` |
 | Construction de la wheel | `0bf5612c2a99108897b9654d5383bd568d784457` |
-| [Archive B2a](https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/L02-B2a-public.zip) | SHA-256 `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab` |
+| Archive B2a historique, non redistribuée | SHA-256 `70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab`, 116 membres vérifiés à l’époque |
 | Wheel `qf_solver-0.3.0-py3-none-any.whl` | SHA-256 `ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39` |
 | [Gel B2b](https://github.com/emptiesvoid-cloud/QF_solver/commit/7a5eff03ce3f7ae2c73c5f57fb9959ff61eaac24) | `7a5eff03ce3f7ae2c73c5f57fb9959ff61eaac24` |
 | [Scellé des sources originales](source-seal.json) | SHA-256 `446fa59dad363a78a9af7d116dd745655ef4be85a102971ebd35bd6c76efbb74` |
 | [Scellé des modèles et du prévol](model-seal.json) | SHA-256 `97827f8d9401b85d87b5fa6d7b8c2c14947b27a6dec8713298fc3feff6e04684` |
 
-L’adaptateur [Windows](../../scripts/development_autonomous_l01_windows.py) a l’empreinte B1 `b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1`. La base d’exécution antérieure est décrite dans le [rapport B1](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/REPORT.md), ses [méthodes](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/METHODS.md) et ses [preuves](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/EVIDENCE.md). Le [contrat des repères](https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/REPERE.md) et son [implémentation](https://github.com/emptiesvoid-cloud/QF_solver/blob/0bf5612c2a99108897b9654d5383bd568d784457/src/solveur/post/shell_nodal_frames.py) fournissent les conventions de récupération. Face à la référence historique, les seules différences produit de la wheel concernent `stress.py`, `shell_nodal_frames.py` et `vtu_writer.py`. Aucun changement de produit entre sa construction et la tête B2a.
+L’adaptateur [Windows](../../scripts/development_autonomous_l01_windows.py) a l’empreinte B1 `b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1`. La base d’exécution antérieure est décrite dans le [rapport B1](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/REPORT.md), ses [méthodes](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/METHODS.md) et ses [preuves · version publique](../l02_b1/EVIDENCE.md). Le [contrat des repères](https://github.com/emptiesvoid-cloud/QF_solver/blob/a07bbdba93d70a5eb1c6ca6f3752d13eef785eb9/research/l02_b2a/REPERE.md) et son [implémentation](https://github.com/emptiesvoid-cloud/QF_solver/blob/0bf5612c2a99108897b9654d5383bd568d784457/src/solveur/post/shell_nodal_frames.py) fournissent les conventions de récupération. Face à la référence historique, les seules différences produit de la wheel concernent `stress.py`, `shell_nodal_frames.py` et `vtu_writer.py`. Aucun changement de produit entre sa construction et la tête B2a.
 
 L’archive B2a a été extraite depuis le blob Git indiqué. Les 116 entrées inventoriées, 658 identités de blobs source et la wheel concordent. L’interpréteur neuf Windows x64 CPython 3.13.1 a installé cette wheel avec les [versions épinglées](requirements-windows.txt), dont NumPy 2.2.6 et SciPy 1.15.2. `pip check` a réussi. Le contrôle dans l’enfant compare les fichiers source, wheel et installation, dont 570 membres sous les deux paquets et aucun module Python source manquant. Les origines des imports et les pools BLAS sont enregistrés pour chaque appel. Aucun build local de substitution.
 
@@ -65,27 +65,31 @@ Pour les nœuds compatibles, la base indépendante est (X, normale × X, normale
 
 L’installation vient de `scripts/development_autonomous.py l02-b2b --worktree-id l02-b2b provision`, lancée par `py -3.13 -B`. Après formatage et commit, le même lanceur a exécuté séparément `freeze`, `synthetic`, `preflight`, les quatre phases `case` avec leur nodeid et motif, puis `close`. Le [script de séquencement](run_matrix.ps1) décrit ces commandes. Les quatre réservations ont été consommées. **La relecture seule suffit pour vérifier les chiffres.** Aucun appel natif supplémentaire n’est autorisé par cette campagne.
 
-Le [contrôleur](../../scripts/development_autonomous_l02_b2b.py) vérifie branche, worktree, ascendance, empreintes, identité des enfants et gardes, sous verrou Windows de campagne. Dix tests synthétiques ont réussi. L’expiration volontaire d’un processus avec descendant a donné `WALL_TIMEOUT_EXCEEDED` et zéro survivant. Le prévol réalise zéro résolution. La [supervision](../../scripts/l02_b2b_job.py) utilise un Job Object de 4 Gio engagés et 256 processus, un fil BLAS, 1 200 s par cas incluant sa relecture, 7 200 s cumulées. Limites de 8 Mio par flux, 16 Mio au total, 2 Gio de réserve disque, seuils surveillés de 2 Gio pour temporaires et archives, RSS observée avec seuil souple de 4 Gio. Le pic d’effectif échantillonné sur les 30 reçus est de six processus. Le [chronomètre](clock.json) agrège les quatre tâches d’installation et le temps mural depuis les synthétiques, attentes comprises. Les CI sur la fusion synthétique sont distinctes de ces calculs.
+Le [contrôleur historique](../../scripts/development_autonomous_l02_b2b.py) vérifiait l’identité du worktree, l’ascendance, les empreintes et les gardes. La supervision enregistrait 1 200 s par cas, 7 200 s cumulées et des observations de ressources. Dix tests synthétiques avaient réussi, puis le dépassement volontaire avait laissé zéro survivant. Le superviseur (pièce historique non diffusée) est une référence de mise en œuvre. Les autorisations d’exécution historiques sont closes.
 
 `solve_model(model, enforce_policy=True)` est appelé en statique linéaire, profil `engineering`, paramètres vides, méthode demandée et effective `direct`, backend `auto` résolu à SciPy sans repli. Aucun raffinement direct, correction de plaque lot07 ou voie factorisée expérimentale MITC3. L’éligibilité lot07 est négative dès le prévol. Les avertissements portent sur l’état de préparation du périmètre générique de chaque famille, avec en plus la maturité expérimentale de MITC3. Les bilans externes n’effacent aucun avertissement.
 
 ## Rejeu sans analyse mécanique
 
-Depuis ce dossier, avec Python 3.13 et les dépendances épinglées disponibles, choisir un dossier d’extraction neuf. L’archive utilise ZIP/LZMA. Le module Python `zipfile` le prend en charge.
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\L02-B2b-public.zip
-$env:OPENBLAS_NUM_THREADS = '1'
-$env:MKL_NUM_THREADS = '1'
-$env:OMP_NUM_THREADS = '1'
-python -I -B replay.py --archive .\L02-B2b-public.zip --extract .\relecture
-```
-
-Le [rejeu](replay.py) vérifie les 227 membres puis recalcule les métriques et les tableaux sans importer QF. Le contrôle de reproduction des sorties numériques admet un écart absolu de 10⁻¹⁴ ou relatif de 10⁻¹¹ pour les flottants. Les booléens et statuts doivent concorder. Ce contrôle de portabilité n’intervient pas dans les seuils scientifiques. Les [journaux de rejeu](delivery/public-replay/stdout.log) documentent la vérification effective. Les données détaillées sont sous `campaign/<cas>/`, les modèles sous `campaign/models/<cas>/` et les commandes, sorties et reçus sous `campaign/jobs/`. L’archive contient les scripts gelés et les sources de supervision. La [mise en page des déformées](illustrate.py) relit les mêmes états pour dégager les légendes. Le tracé d’origine est conservé dans le ZIP.
+La relecture arithmétique historique contrôlait les métriques et tableaux des quatre cas de Scordelis–Lo sans importer QF. Le contrôle de portabilité admettait un écart absolu de 10⁻¹⁴ ou relatif de 10⁻¹¹ pour les flottants. Les booléens et statuts devaient concorder. L’archive retirée était nécessaire au rejeu intégral. Les seuils scientifiques restent ceux du contrat.
 
 | Archive | Fichiers inventoriés | Octets | SHA-256 |
 |---|---:|---:|---|
-| [Publique](L02-B2b-public.zip) | 227 | 33 000 544 | `fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a` |
+| B2b historique, non redistribuée | 227 | 33 000 544 | `fc590c0d01ff3a7c0a76aa795a49dba7bb20096bbe8dbf2bdb1eace953f7461a` |
 | Complète locale | 228 | 77 460 619 | `97aa3719413ee2b0c7fa98c9d7d39b085fdb182750593d724973258ba2c91a2e` |
 
-Le [conditionnement](deliver.py) préserve localement les originaux. Les chemins de profil et les noms d’hôtes JUnit de 41 pièces sont occultés dans le ZIP public. La wheel reste accessible dans B2a. [La correspondance](redactions.json) donne les empreintes des fichiers originaux et publics, dont `sources.json`. Les scellés internes pointent sur les octets originaux. [L’inventaire public](SHA256.json) vérifie les octets diffusés. Les quatre commandes postérieures d’emballage, revue publique, vérification privée et illustration conservent leur double empreinte dans [jobs.json](jobs.json). La [preuve d’emballage](delivery.json) et le [reçu de l’illustration](illustration.json) sont extérieurs au ZIP.
+Le conditionnement historique préservait les originaux et distinguait les empreintes des éditions avec chemins de profil et noms d’hôtes occultés. Les [correspondances](redactions.json) identifient ces éditions. La redistribution de l’archive intégrale et la reproduction complète à partir de cette page ne sont pas proposées.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`clock.json`](clock.json)
+- [`SHA256.json`](SHA256.json)
+- [`jobs.json`](jobs.json)
+- [`delivery.json`](delivery.json)
+- [`illustration.json`](illustration.json)

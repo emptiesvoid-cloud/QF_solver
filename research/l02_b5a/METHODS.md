@@ -55,14 +55,16 @@ Le [second calcul](INDEPENDENT.json) retrouve les 1 060 lignes de torseurs à 6,
 
 ## Rejeu public isolé sous Windows
 
-Utiliser une extraction neuve de [L02-B5a-public.zip](L02-B5a-public.zip) après comparaison à [SHA256SUMS](SHA256SUMS). Le paquet contient B5 à l'identité épinglée, la distribution binaire utilisée, les sources B5a, les deux modules historiques de supervision et les valeurs attendues. Depuis la racine extraite, avec Python 3.13.1 x64 et un venv dédié hors dépôt, les commandes PowerShell sont les suivantes.
+Le rejeu historique B5a contrôlait l’index et comparait les tableaux, JSON et CSV sous supervision Windows. Les derniers bits peuvent dépendre de l’environnement numérique. La procédure exécutable et les entrées retirées ne sont plus distribuées. Voir [PR #202](https://github.com/emptiesvoid-cloud/QF_solver/pull/202). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
-```powershell
-py -3.13 -m venv .\venv
-.\venv\Scripts\python.exe -I -B study\reproduce.py
-.\venv\Scripts\python.exe -m pip install -r B5\requirements-windows.txt
-.\venv\Scripts\python.exe -m pip install --no-deps B5\qf_solver-0.3.0-py3-none-any.whl
-.\venv\Scripts\python.exe -I -B study\reproduce.py --replay
-```
+Le contrôleur historique comparait les tableaux NPZ par valeur et les JSON et CSV à l’octet, avec un plafond de 2 Gio de commit et une limite cumulée de 300 s. Les rendus et derniers bits peuvent varier selon les bibliothèques. Les anciens points d’entrée de calcul B5 ne sont pas distribués pour un rejeu public.
 
-Le contrôle sans argument valide l'index. Le mode de lecture sous Job Object refuse d'écraser une extraction de résultats. Il garde un fil BLAS, 2 Gio de commit et une limite cumulée de 300 s dédiée au rejeu. Il compare les données NPZ tableau par tableau, les JSON et CSV à l'octet et signale les différences de rendu. Les versions, les bibliothèques et le matériel peuvent influencer les derniers bits. Le script de campagne original [supervise.py](supervise.py) conserve son horloge et son scellement historiques. Le lanceur de reproduction [reproduce.py](reproduce.py) lit exclusivement les instantanés. Ne pas exécuter les anciens points d'entrée FEM de B5.
+
+**Portée des documents publics.** Consulter [`l02_b5a-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_b5a-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`SHA256SUMS`](SHA256SUMS)

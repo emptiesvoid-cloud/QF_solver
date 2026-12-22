@@ -31,7 +31,11 @@ strictement identiques. L’observable est la moyenne de `UZ` sur la face libre.
 | Historique Newmark | `3,43e-10 %` RMS normalise | 5 % | PASS |
 | Reponse harmonique complexe | `3,72e-10 %` RMS normalise | 5 % | PASS |
 
-![Correlation dynamique TET10 et Code_Aster](../assets/generated/content_closure/tet10_dynamic_code_aster.png){ .result-figure }
+![Premier mode TET10, illustration modale uniquement](../assets/generated/content_closure/tet10_dynamic_code_aster.png){ .result-figure }
+
+Cette vue illustre uniquement le premier mode propre du TET10. Les écarts temporels et fréquentiels sont consignés dans les tableaux de comparaison.
+
+Pour le témoin dynamique TET10, les écarts sont de 7,60e−10 % sur six fréquences, 3,43e−10 % RMS normalisé sur Newmark et 3,72e−10 % RMS normalisé sur la réponse harmonique complexe.
 
 ## Raffinement
 

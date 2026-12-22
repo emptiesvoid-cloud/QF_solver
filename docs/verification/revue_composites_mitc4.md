@@ -78,9 +78,10 @@ Validateur : **Quentin Farinazzo**, auteur et validateur mecanique.
 Date : **2026-07-26**. Mode : `self_review`, non independant.
 
 La signature est enregistree dans
-`qualification/reviews/mitc4_laminate_static_pending.json`. Le
-[PDF autonome de revue](../assets/reviews/revue_mitc4_multicouche.pdf) contient
-la synthese et les figures sans dependance au rendu Markdown local.
+`qualification/reviews/mitc4_laminate_static_pending.json`.
+La synthèse couvre les matrices A/B/D, les contraintes planes par pli hors singularités et les cas courbes étudiés. Les écarts externes restent propres aux observables et maillages indiqués dans les tableaux.
 
 Le suivi technique posterieur a la signature est enregistre dans
 `qualification/reviews/mitc4_laminate_static_followup_2026-07-26.json`.
+
+> La ressource détaillée d’origine n’est pas redistribuable avec cette documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

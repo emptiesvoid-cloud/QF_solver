@@ -5,7 +5,7 @@
   "threads": [
     {
       "architecture": "Haswell",
-      "filepath": "E:\\qf_l04_a_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_001]",
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",

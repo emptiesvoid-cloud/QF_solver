@@ -40,7 +40,7 @@ Quatre réservations, quatre entrées `started.json` et quatre retours, sans rep
 
 ## Archive publique autonome
 
-[Archive](evidence.tar.xz) de 39 869 360 octets, 439 fichiers indexés et un inventaire interne. SHA-256 `af8166aa31fefacaca7453c7233c34da3f06506a5bc493adfc77bf4e8149617d`. [Descripteur](archive.json) et [empreintes du répertoire](SHA256SUMS). Le lecteur vérifie l’empreinte, la taille, les chemins, l’unicité, l’inventaire et les reçus. Les noms d’hôtes et chemins privés sont neutralisés dans 39 fichiers de transport. Les deux empreintes, originale et diffusée, sont conservées. Les grands exports JSONL, les informations locales d’installation et les sorties redondantes restent dans le dossier Owner. Les NPZ natifs, modèles et opérandes arithmétiques sont conservés sans transformation.
+La [projection publique partielle](../../docs/evidence/g03_public_archives/l02_b3e-projection.tar.xz) conserve les seuls membres retenus après revue. Les journaux, commandes et reçus retirés empêchent de reconstituer l’archive historique. Les anciens SHA-256 et manifestes ne valident pas cette projection. Le rejeu complet exige les originaux authentifiés.
 
 | Chemin dans l’archive | Contenu |
 |---|---|
@@ -54,13 +54,10 @@ Quatre réservations, quatre entrées `started.json` et quatre retours, sans rep
 
 ## Relecture sans autorisation de résolution
 
-Avec Python 3.13.1 et les [versions épinglées](requirements.txt), depuis le présent dossier, choisir un dossier de sortie neuf. Les deux commandes suivantes n’importent aucun produit et n’ouvrent aucun appel mécanique. Pour la campagne Windows ces deux actions sont passées par `job.py`.
+La relecture historique utilisait Python 3.13.1 et les [versions épinglées](requirements.txt). Elle exige les membres d’origine. Pour la campagne Windows ces deux actions sont passées par `job.py`.
 
-```text
-python -I -B archive.py unpack evidence.tar.xz B3e-check
-python -I -B archive.py replay B3e-check
-```
+La procédure de relecture historique dépend de l’archive complète et de ses reçus. Elle n’est pas autonome dans cet arbre.
 
-Le contrôle numérique prend les opérandes directement dans l’extraction. Il vérifie les quatre états, les deux routes de résidu, les énergies, les erreurs, les profils et les produits croisés. La comparaison finale des quatre JSON à l’octet est spécifique à l’environnement épinglé. Les tolérances scientifiques sont contrôlées au préalable. [Journal de relecture](receipts/public-replay.log). Les chemins relatifs aux entrées Owner dans `bootstrap.py` décrivent la provenance initiale. La collecte publique des quatre appels est close.
+Le contrôle numérique prend les opérandes directement dans l’extraction. Il vérifie les quatre états, les deux routes de résidu, les énergies, les erreurs, les profils et les produits croisés. La comparaison finale des quatre JSON à l’octet est spécifique à l’environnement épinglé. Les tolérances scientifiques sont contrôlées au préalable. Le journal de relecture est conservé en privé. Les chemins relatifs aux entrées Owner dans `bootstrap.py` décrivent la provenance initiale. La collecte publique des quatre appels est close.
 
 Le [relevé de la tête scientifique](INTEGRATION.md) conserve les trois contrôles et le refus pour évolution de la cible. Les résultats réels des trois contrôles finaux GOV-030-C de la tête documentaire sont consignés dans la description de la PR et le reçu Owner après observation de la tête publiée. Ce procédé évite de changer le commit testé en lui ajoutant son propre résultat de CI.

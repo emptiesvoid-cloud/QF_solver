@@ -158,7 +158,7 @@ specific implementations or settings. The cited manuals span versions 14–17,
 whereas R2 used 18.1.0; exact command/behavior availability must be checked in
 the pinned 18.1.0 runtime before freezing any future comparison:
 
-- [Code_Aster U4.51.11 — nonlinear behaviors](https://code-aster.org/V2/doc/default/en/man_u/u4/u4.51.11.pdf)
+- [Code_Aster U4.51.11 — nonlinear behavior, v17 manual](https://code-aster.org/doc/v17/manuals/man_u/u4/u4.51.11/index.html)
 - [Code_Aster R5.03.21 — large-deformation elastoplasticity](https://code-aster.org/doc/v14/man_r/r5/r5.03.21.pdf)
 - [Code_Aster R5.03.22 — large rotations and small strains](https://code-aster.org/doc/v14/man_r/r5/r5.03.22.pdf)
 - [Code_Aster U2.04.04 — contact-friction use](https://code-aster.org/doc/v17/manuals/man_u/u2/u2.04.04/index.html)

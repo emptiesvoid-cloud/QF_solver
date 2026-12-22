@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # L02-B4c · Dossier de preuve
 
 ## Chaîne de conservation
@@ -21,12 +23,12 @@ Les CSV utilisent le point décimal et les unités SI sauf indication. Les indic
 
 ## Archives et reproduction
 
-Le [ZIP public](L02-B4c-public.zip) contient les entrées M2, les modules élémentaires extraits comme pièces historiques, les données calculées, les reçus de mesure, les scripts, les figures, le rapport autonome et son propre SHA256.json. Les NPZ de study contiennent notamment les cartes géométriques, les actions de perçage et les valeurs par charge. Les vecteurs d’essai sont dans spectral/trials.npz. Le ZIP local Owner L02-B4c-full.zip ajoute les quatre archives sources, les deux wheels historiques et les répertoires partiels des incidents. Les deux livraisons sont dans E:/qf_l02_b4c_20261215/delivery/. Aucune wheel reconstruite ou publiée.
+Le ZIP historique, non redistribué dans cette version ([limites de la projection](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md)), contenait les entrées M2, les modules élémentaires extraits comme pièces historiques, les données calculées, les reçus de mesure, les scripts, les figures, le rapport autonome et son propre SHA256.json. Les NPZ de study contiennent notamment les cartes géométriques, les actions de perçage et les valeurs par charge. Les vecteurs d’essai sont dans spectral/trials.npz. Le ZIP local Owner L02-B4c-full.zip ajoute les quatre archives sources, les deux wheels historiques et les répertoires partiels des incidents. Les deux livraisons sont dans [LOCAL_PATH_WITHHELD_001] Aucune wheel reconstruite ou publiée.
 
 Le contrôle indépendant peut se faire hors connexion depuis un environnement isolé disposant des versions de [requirements-windows.txt](requirements-windows.txt). Vérifier d’abord le ZIP contre DELIVERY.json ou SHA256SUMS de la tête publiée. Depuis le répertoire scientifique, la commande suivante décrit la relecture dans un répertoire neuf sous la même supervision Windows.
 
 ```powershell
-python -I -B replay.py L02-B4c-public.zip E:/qf_b4c_independent_read
+python -I -B replay.py L02-B4c-public.zip [LOCAL_PATH_WITHHELD_002]
 ```
 
 [replay.py](replay.py) vérifie chaque membre et le gel, extrait les pièces utiles puis appelle le lecteur indépendant en processus isolé avec un fil BLAS. Aucune importation des modules produit, résolution, recherche spectrale supplémentaire ou installation de wheel. La campagne utilise la même fonction via [supervise.py](supervise.py) et son étape replay. Le résultat attendu est passed égal à true dans rechecked/review.json. L’identité binaire de cette relecture sur le poste d’origine est consignée dans DELIVERY.json.

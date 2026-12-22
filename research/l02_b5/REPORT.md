@@ -2,7 +2,7 @@
 
 **Échec de précision et de raffinement.** Le MITC4 retourne une flèche trop grande. Sur N2, UZ(A) atteint **179,705 mm** pour une estimation 3D de **127,559 mm**. L'écart augmente de 30,515 mm entre les niveaux. Les deux appels publics aboutissent avec les bilans requis et un transfert de moment équilibré. Le domaine de qualification reste celui des décisions antérieures. Conserver la route générique expérimentale et exclure ce témoin de toute proposition de précision.
 
-[Contrat gelé](contract.json) · [Sources](REFERENCES.md) · [Méthodes et rejeu](METHODS.md) · [Résultats CSV](results.csv) · [JSON](results.json) · [Contre-lecture](independent.json) · [Archive](L02-B5-public.zip) · [SHA-256](SHA256SUMS)
+Le [dossier B5, PR #199](https://github.com/emptiesvoid-cloud/QF_solver/pull/199) décrit le contrat de Raasch, les deux niveaux et leurs bilans. Les deux appels ont abouti. La flèche N2 de 179,705 mm dépasse l’estimation 3D de 127,559 mm, et le raffinement échoue au critère de 2 %. La route MITC4 reste expérimentale. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique. Documents conservés. [Méthodes et rejeu](METHODS.md).
 
 ## Décision par observable
 
@@ -84,3 +84,17 @@ Les deux sorties contiennent 900 centres et 3 600 contributions élémentaires a
 **Expérience minimale proposée sous mandat distinct.** Réutiliser les deux états archivés, sans résolution. Sur les nœuds communs, exprimer les rotations dans un repère de section continu. Sur chaque paire de bandes N2, décomposer les déformations de perçage et de cisaillement en moyenne et fluctuation, puis calculer séparément leurs travaux sur un champ virtuel de torsion unitaire des sections. Comparer les parts alternées dans les mêmes intervalles du raccord et du grand arc, avec fermeture préalable des quatre énergies à 10⁻⁸. Une fluctuation croissante et localisée désignerait le terme et la zone à isoler dans un futur essai. Une évolution dominée par les moyennes orienterait l'analyse vers le transfert entre sections. Toute conclusion causale ou validation de champ demanderait un autre témoin. Aucune suite engagée.
 
 Les deux niveaux utilisent des rectangles intrinsèquement plans. Les refus B4 sur éléments gauchis restent applicables à leurs propres modèles. Les limites de Q2, des campagnes MITC3 et des qualifications historiques restent indépendantes de ce dossier. [Provenance, CI et budget](METHODS.md)
+
+
+**Portée des documents publics.** Consulter [`l02_b5-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_b5-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`contract.json`](contract.json)
+- [`results.csv`](results.csv)
+- [`results.json`](results.json)
+- [`independent.json`](independent.json)
+- [`SHA256SUMS`](SHA256SUMS)

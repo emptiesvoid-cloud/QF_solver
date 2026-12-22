@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Contrôle résiduel expérimental du MITC4 modal 16×4
 
 Ce port est issu de `037491c3ad66174302d5ea4e41fa87cf72815800`. Il prend comme fixture les sorties scellées de `dev-9df432b20fda`, liées au reçu `OFFLINE_VALIDATED` produit avec le contrôleur `2c2ede26`. Aucun assemblage, calcul modal ni raffinement physique n’a été exécuté pour ce port.
@@ -40,9 +42,9 @@ Pour la décision de qualification bornée, il reste une exécution surveillée 
 Depuis un dossier hors checkout, avec la wheel locale installée et une copie de `probe.py` et `wheel_replay.py` :
 
 ```powershell
-$python = 'C:/qf_shell030_bound_evidence/venv/Scripts/python.exe'
-$zip = 'C:/qf_shell030_evidence/MITC4-MODAL-030-16x4-REFINE1.zip'
-$receipt = 'C:/qf_shell030_evidence/MITC4-MODAL-030-16x4-closure/validation-receipt.json'
+$python = '[LOCAL_PATH_WITHHELD_001]'
+$zip = '[LOCAL_PATH_WITHHELD_002]'
+$receipt = '[LOCAL_PATH_WITHHELD_003]'
 & $python -B probe.py --archive $zip --receipt $receipt --output numerical-results.json
 & $python -B wheel_replay.py --arm api --archive $zip --receipt $receipt --output api-wheel.json
 & $python -B wheel_replay.py --arm cli --archive $zip --receipt $receipt --output cli-wheel.json
@@ -61,11 +63,11 @@ un environnement Python 3.13.1 (NumPy 2.2.6, SciPy 1.15.2) et les pièces
 scellées à leurs chemins gelés, lancer le contrôle hors FEM :
 
 ~~~powershell
-$python = 'C:/qf_shell030_modal_owner_evidence/venv/Scripts/python.exe'
-& $python -B C:/qf_shell030_modal_owner/research/shell_modal_030/bounded_modal/verify_owner_promotion.py `
-  --evidence C:/qf_shell030_wheel_evidence `
-  --controller C:/qf_shell030_wheel_ctl/scripts/development_autonomous_mitc4_wheel.py `
-  --original C:/qf_shell030_bound_evidence/wheels/qf_solver-0.3.0-py3-none-any.whl `
-  --wheel C:/qf_shell030_modal_owner_evidence/wheels/qf_solver-0.3.0-py3-none-any.whl `
+$python = '[LOCAL_PATH_WITHHELD_004]'
+& $python -B [LOCAL_PATH_WITHHELD_005] `
+  --evidence [LOCAL_PATH_WITHHELD_006] `
+  --controller [LOCAL_PATH_WITHHELD_007] `
+  --original [LOCAL_PATH_WITHHELD_008] `
+  --wheel [LOCAL_PATH_WITHHELD_009] `
   --output MITC4-MODAL-030-16x4-qualification-verification.json
 ~~~

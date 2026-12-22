@@ -130,7 +130,7 @@ du seuil de `5 %`; le verdict CalculiX reste donc `WARNING`. La contrainte est
 extrapolee de facon trilineaire des huit points de Gauss de la coque expansee
 vers `z=+1`, puis moyennee en complexe sur les quatre elements centraux.
 
-![Courbe harmonique QF_solver et references utilisee avec la comparaison CalculiX S8R](../assets/generated/mitc4_calculix_nafems13h.png){ .result-figure }
+Pour le témoin harmonique 8 × 8, CalculiX S8R et QF_solver diffèrent de 2,014 % en fréquence de pic, 2,559 % en déplacement et 2,477 % en S11. L’écart S8R/NAFEMS en contrainte atteint 5,168 % et conserve le statut WARNING.
 
 La comparaison scalaire CalculiX S8R reste tracee dans le tableau ci-dessus et
 dans la baseline harmonique. La figure publiee ici est la courbe QF_solver et
@@ -167,9 +167,13 @@ de preuve correspondante.
 
 ![Deformees des quatre resonances](../assets/generated/mitc4_harmonic_broadband_peak_shapes.png){ .result-figure }
 
-![Correlation NAFEMS/Abaqus](../assets/generated/mitc4_nafems13h_response.png){ .result-figure }
+Pour NAFEMS 13H, QF_solver donne un pic à 2,42583 Hz et un déplacement central de 44,2719 mm. Les écarts aux références de la revue sont de 0,866 % et 2,442 % respectivement.
 
-![Contrainte S11 harmonique, theorie et references](../assets/generated/mitc4_nafems13h_stress-response.png){ .result-figure }
+La figure de contrainte comparant des références externes est retirée en
+attente de clarification des droits. La [notice 13H](../evidence/g03_public_projection/EXTERNAL_REFERENCE_13H.md)
+décrit les sources, et la [projection partielle des seuls résultats QF](../evidence/g03_public_projection/nafems13h_qf_only.json)
+préserve les valeurs qui restent publiables. Elle ne permet pas de vérifier
+la comparaison externe ni de reconstituer la courbe.
 
 ![Geometrie, maillage, blocages et pression](../assets/generated/mitc4_nafems13h_model-setup.png){ .result-figure }
 
@@ -199,3 +203,5 @@ python .\qf_solver.py qualification-readiness --scope mitc4-harmonic-response
 ```
 
 La derniere commande doit retourner le code `0` pour le scope `candidate`.
+
+> La ressource détaillée d’origine n’est pas redistribuable avec cette documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

@@ -34,8 +34,9 @@ Nombre de scopes : **3**.
 
 ![Figure de preuve](../assets/reviews/orthotropic_solid_convergence.png)
 *docs/assets/reviews/orthotropic_solid_convergence.png*
-![Figure de preuve](../assets/reviews/orthotropic_lbracket_code_aster.png)
-*docs/assets/reviews/orthotropic_lbracket_code_aster.png*
+![Statique orthotrope](../assets/reviews/orthotropic_lbracket_code_aster.png)
+
+La revue statique orthotrope TET4/TET10 retient le patch affine, l’invariance par rotation et la comparaison du modèle en L à Code_Aster. Le dossier reste soumis à la décision propre à ce périmètre.
 
 ### Criteres
 
@@ -121,8 +122,9 @@ Fiche controlee : `qualification/reviews/orthotropic_modal_owner_review_pending.
 
 ![Figure de preuve](../assets/reviews/orthotropic_newmark_convergence.png)
 *docs/assets/reviews/orthotropic_newmark_convergence.png*
-![Figure de preuve](../assets/reviews/orthotropic_code_aster_newmark.png)
-*docs/assets/reviews/orthotropic_code_aster_newmark.png*
+![Newmark orthotrope](../assets/reviews/orthotropic_code_aster_newmark.png)
+
+Le contrôle transitoire orthotrope compare le raffinement Newmark et les observables à Code_Aster. Les critères techniques cités passent dans ce dossier de revue. La portée de la décision reste bornée aux cas étudiés.
 
 ### Criteres
 

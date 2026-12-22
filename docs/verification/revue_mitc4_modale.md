@@ -191,6 +191,8 @@ Les conditions physiques de flexion sont identiques:
 
 ![Geometrie et blocages](../assets/reviews/mitc4_modal_review_setup.png)
 
+La plaque de Navier impose UX=UY=RZ=0 à tous les nœuds pour isoler le sous-espace transverse. Les rotations tangentielles sont libres et le problème propre est sans charge.
+
 | Mode | Navier [Hz] | QF_solver [Hz] | Code_Aster [Hz] | Ecart QF/Aster |
 | --- | ---: | ---: | ---: | ---: |
 | `(1,1)` | `48,406724` | `48,370391` | `48,371263` | `0,002 %` |
@@ -221,7 +223,11 @@ QF_solver/Code_Aster maximal a `1,609 %`, sous le seuil de `3 %`.
 
 ![Frequences comparees](../assets/reviews/mitc4_modal_code_aster_frequencies.png)
 
+Le premier mode donne 48,370391 Hz avec QF_solver et 48,371263 Hz avec Code_Aster. La revue compare aussi les modes suivants et conserve leurs écarts dans le tableau.
+
 ![Formes propres comparees](../assets/reviews/mitc4_modal_code_aster_modes.png)
+
+Les formes propres sont comparées par MAC et par sous-espaces pour les paires dégénérées. Le minimum des groupes présentés vaut 0,999998493, au-dessus du seuil 0,99.
 
 QF_solver est presque confondu avec Code_Aster sur le premier mode et
 legerement plus haut sur les modes suivants. Les tendances sont compatibles avec les

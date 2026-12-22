@@ -1,0 +1,62 @@
+[
+  {
+    "page": "composites/mitc3_multicouche_dynamique.md",
+    "markdown": "![Reponse Newmark MITC3 multicouche](../assets/generated/VNV-MITC3-LAMINATE-DYNAMIC-001-newmark.png)",
+    "target": "../assets/generated/VNV-MITC3-LAMINATE-DYNAMIC-001-newmark.png",
+    "fallback": "*La réponse Newmark du stratifié se lit avec la masse cohérente, l’amortissement et le pas documentés. La figure « Reponse Newmark MITC3 multicouche » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "composites/mitc3_multicouche_dynamique.md",
+    "markdown": "![Balayage harmonique MITC3 multicouche](../assets/generated/VNV-MITC3-LAMINATE-DYNAMIC-001-harmonic.png)",
+    "target": "../assets/generated/VNV-MITC3-LAMINATE-DYNAMIC-001-harmonic.png",
+    "fallback": "*La comparaison fréquentielle du stratifié porte sur les fréquences et les sorties par pli spécifiées. La figure « Balayage harmonique MITC3 multicouche » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "composites/mitc4_multicouche_dynamique.md",
+    "markdown": "![Reponse Newmark multicouche](../assets/generated/VNV-MITC4-LAMINATE-DYNAMIC-001-newmark.png)",
+    "target": "../assets/generated/VNV-MITC4-LAMINATE-DYNAMIC-001-newmark.png",
+    "fallback": "*La réponse Newmark du stratifié se lit avec la masse cohérente, l’amortissement et le pas documentés. La figure « Reponse Newmark multicouche » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "composites/mitc4_multicouche_dynamique.md",
+    "markdown": "![Balayage harmonique multicouche](../assets/generated/VNV-MITC4-LAMINATE-DYNAMIC-001-harmonic.png)",
+    "target": "../assets/generated/VNV-MITC4-LAMINATE-DYNAMIC-001-harmonic.png",
+    "fallback": "*La comparaison fréquentielle du stratifié porte sur les fréquences et les sorties par pli spécifiées. La figure « Balayage harmonique multicouche » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "generated/mitc3_dynamic_extended/report.md",
+    "markdown": "![Libre-libre](VNV-MITC3-MODAL-FREEFREE-013.png)",
+    "target": "VNV-MITC3-MODAL-FREEFREE-013.png",
+    "fallback": "*Le cas libre-libre sépare les six mouvements rigides du premier mode élastique. Les résidus indiqués ci-dessus restent les témoins numériques. La figure « Libre-libre » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "generated/mitc3_dynamic_extended/report.md",
+    "markdown": "![Coque courbe](VNV-MITC3-MODAL-CURVED-014.png)",
+    "target": "VNV-MITC3-MODAL-CURVED-014.png",
+    "fallback": "*La comparaison sur coque courbe porte sur la première fréquence des maillages indiqués. Elle ne démontre pas à elle seule une convergence générale. La figure « Coque courbe » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "generated/mitc3_dynamic_extended/report.md",
+    "markdown": "![Dynamique](VNV-MITC3-NEWMARK-HARMONIC-CURVED-016.png)",
+    "target": "VNV-MITC3-NEWMARK-HARMONIC-CURVED-016.png",
+    "fallback": "*Les erreurs temporelles de Newmark et les écarts de réponse harmonique ont des références distinctes. Les indicateurs chiffrés restent ceux du texte. La figure « Dynamique » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "verification/mitc3_dynamic_extended.md",
+    "markdown": "![Modes rigides MITC3+](../assets/generated/VNV-MITC3-MODAL-FREEFREE-013.png)",
+    "target": "../assets/generated/VNV-MITC3-MODAL-FREEFREE-013.png",
+    "fallback": "*Le cas libre-libre sépare les six mouvements rigides du premier mode élastique. Les résidus indiqués ci-dessus restent les témoins numériques. La figure « Modes rigides MITC3+ » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "verification/mitc3_dynamic_extended.md",
+    "markdown": "![Convergence MITC3+ et eigsh](../assets/generated/VNV-MITC3-MODAL-CURVED-014.png)",
+    "target": "../assets/generated/VNV-MITC3-MODAL-CURVED-014.png",
+    "fallback": "*La comparaison sur coque courbe porte sur la première fréquence des maillages indiqués. Elle ne démontre pas à elle seule une convergence générale. La figure « Convergence MITC3+ et eigsh » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  },
+  {
+    "page": "verification/mitc3_dynamic_extended.md",
+    "markdown": "![Newmark et harmonique MITC3+ courbe](../assets/generated/VNV-MITC3-NEWMARK-HARMONIC-CURVED-016.png)",
+    "target": "../assets/generated/VNV-MITC3-NEWMARK-HARMONIC-CURVED-016.png",
+    "fallback": "*Les erreurs temporelles de Newmark et les écarts de réponse harmonique ont des références distinctes. Les indicateurs chiffrés restent ceux du texte. La figure « Newmark et harmonique MITC3+ courbe » est disponible dans l’arbre Git complet et absente de cet export allégé.*"
+  }
+]

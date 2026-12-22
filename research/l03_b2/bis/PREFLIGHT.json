@@ -3,8 +3,8 @@
   "product_tree": "0710e94c7ae336da3043558b5f5d65fba134b326",
   "source_tree": "bdd286b4605c9b3da5d98847a239b94dda364063",
   "import_origins": {
-    "qf_solver": "E:\\qf_l03_b2_bis_20261215\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-    "solveur": "E:\\qf_l03_b2_bis_20261215\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+    "qf_solver": "[LOCAL_PATH_WITHHELD_001]",
+    "solveur": "[LOCAL_PATH_WITHHELD_002]"
   },
   "wheel_sha256": "68462c3cd8fcf4a89f00b2fd8bcd697b265acc4ae6d8c825014f34544db4b301",
   "dependencies": {
@@ -27,13 +27,13 @@
     "tzdata": "2026.6"
   },
   "b1_owner": {
-    "path": "E:\\qf_l03_b1_20261215\\owner\\L03-B1-Owner.zip",
+    "path": "[LOCAL_PATH_WITHHELD_003]",
     "status": "VERIFIED",
     "sha256": "7ad9cfb8251bc4cfce7cd5b2cc42cae68d60a5d771d513e57579991dd1160a2c",
     "members": 127
   },
   "public_calls_during_preflight": 0,
-  "outside_checkout": "E:\\qf_l03_b2_bis_20261215",
+  "outside_checkout": "[LOCAL_PATH_WITHHELD_004]",
   "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
   "blas_threadpools": [
     {
@@ -41,7 +41,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l03_b2_bis_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_005]",
       "version": "0.3.29",
       "threading_layer": "pthreads",
       "architecture": "Haswell"
@@ -51,7 +51,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l03_b2_bis_20261215\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_006]",
       "version": "0.3.28",
       "threading_layer": "pthreads",
       "architecture": "Haswell"
@@ -69,8 +69,8 @@
       "registry_maturity": "EXPERIMENTAL"
     }
   ],
-  "preflight_import": "E:\\qf_l03_b2_bis_20261215\\venv\\Lib\\site-packages\\solveur\\compatibility\\preflight.py",
-  "previously_assumed_path": "E:\\qf_l03_b2_bis_20261215\\venv\\Lib\\src\\solveur\\compatibility\\preflight.py",
+  "preflight_import": "[LOCAL_PATH_WITHHELD_007]",
+  "previously_assumed_path": "[LOCAL_PATH_WITHHELD_008]",
   "identity_probe": {
     "schema_version": 1,
     "case_contract_version": "qf-reduced-harmonic/v1",

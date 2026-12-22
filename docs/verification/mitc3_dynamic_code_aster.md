@@ -35,6 +35,8 @@ pas d'un choix de noeud particulier.
 
 ![Modes, Newmark et harmonique compares](../assets/generated/content_closure/mitc3_dynamic_code_aster.png){ .result-figure }
 
+Les écarts maximaux du témoin MITC3 sont de 1,7367 % sur six fréquences, 0,5496 % RMS sur Newmark et 0,2998 % RMS sur la réponse harmonique complexe. Ces comparaisons restent propres au modèle étudié.
+
 ## Modal, Newmark et harmonique
 
 Le modal calcule les six premieres frequences. Newmark utilise

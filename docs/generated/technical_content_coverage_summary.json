@@ -23,7 +23,7 @@
       "path": "mitc4_conical_qf_deformation.png",
       "sha256": "0a80a6ed13678f33811c20dc69514063212e78573a34ce43ec78855ffb7c5749",
       "size_bytes": 520621,
-      "caption": "Panneau conique ajoure QF_solver."
+      "caption": "G\u00e9om\u00e9trie du panneau conique ajour\u00e9 QF Solver."
     },
     {
       "path": "mitc4_conical_calculix_deformation.png",
@@ -83,31 +83,19 @@
       "path": "contact_code_aster_comparison.png",
       "sha256": "bfa3dd28ab41ab2e76b6083ed8fdd7078af12aa04ae9ec26cd50de442856c819",
       "size_bytes": 27577,
-      "caption": "Contact normal compare a Code_Aster."
+      "caption": "Comparaison de contact avec frottement et Code_Aster."
     },
     {
       "path": "mitc3_dynamic_code_aster.png",
       "sha256": "de92d228e8134e5e1ebc80800a83479bda94efd7fe2c9612db8ead0faa9778fa",
       "size_bytes": 155344,
-      "caption": "MITC3+ modal, Newmark et harmonique compares a Code_Aster DKT."
+      "caption": "Comparaison dynamique MITC3+ multicouche avec Code_Aster."
     },
     {
       "path": "tet10_dynamic_code_aster.png",
       "sha256": "d7a02003b8d23213b36c92c5808a88c86b0d343424cef66963ff41f74351a9f7",
       "size_bytes": 317431,
-      "caption": "TET10 modal, Newmark et harmonique compares a Code_Aster TETRA10."
-    },
-    {
-      "path": "beam2_transverse_dynamic_code_aster.png",
-      "sha256": "283c62ac36c44ecf7169eaf1c7ea5aea52b59287d015180e7c7c75fa2f454957",
-      "size_bytes": 78257,
-      "caption": "BEAM2 transverse modal, Newmark et harmonique compares a Code_Aster POU_D_E."
-    },
-    {
-      "path": "tet4_dynamic_code_aster.png",
-      "sha256": "701e36818b0ba8b12644f70464e7f387599efd5fe8ae6df78c315784c76814d9",
-      "size_bytes": 29714,
-      "caption": "TET4 modal, Newmark et harmonique compares a Code_Aster TETRA4."
+      "caption": "Premier mode TET10. Cette vue seule ne compare ni Newmark ni la r\u00e9ponse harmonique."
     },
     {
       "path": "beam2_code_aster_dynamic.png",
@@ -123,5 +111,5 @@
     }
   ],
   "markdown": "technical_content_coverage.md",
-  "markdown_sha256": "f53af219de72185b61896f3f23a4b3a03e8afe4ca76a8a23bc9d680913af302b"
+  "markdown_sha256": "61c4688abc87491da78d4bea22f7d295e5de6c13a7c13b078d6937dec1209291"
 }

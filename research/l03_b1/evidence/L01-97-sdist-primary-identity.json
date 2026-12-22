@@ -1,9 +1,0 @@
-{
-  "version": "0.3.0",
-  "prefix": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv",
-  "origins": {
-    "qf_solver": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-    "solveur": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\solveur\\__init__.py"
-  },
-  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]"
-}

@@ -2865,7 +2865,7 @@
     "pyparsing==3.3.3",
     "pytest==9.2.0",
     "python-dateutil==4.0.0",
-    "qf-solver @ file:///E:/qf_l02_a3_20261214/wheel/qf_solver-0.3.0-py3-none-any.whl#sha256=1345ad2eb9ec1ae5c7f722d7e55d5bfdceba0f7d3d21709fa40e5350d8a9fce8",
+    "qf-solver @ file:///[LOCAL_PATH_WITHHELD_001]",
     "scipy==1.15.2",
     "threadpoolctl==3.8.0",
     "tzdata==2026.6"

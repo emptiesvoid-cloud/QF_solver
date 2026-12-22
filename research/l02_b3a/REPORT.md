@@ -1,5 +1,7 @@
 # Pourquoi le cisaillement MITC3 perd en précision sur les plaques minces
 
+> Les fichiers de résultats cités restent dans l’arbre Git complet de la même révision et sont omis des exports allégés. La lecture d’un export allégé ne permet pas de vérifier ces données ou de rejouer les contrôles correspondants.
+
 **QF Solver 0.3.0 · L02-B3a · 15 décembre 2026 · Diagnostic hors ligne pour revue Owner**
 
 ## Verdict
@@ -10,7 +12,7 @@ Le mécanisme se lit dans l’opérateur mécanique. La diagonale introduit dans
 
 **Limite de l’attribution.** On sait comment les valeurs de coin produisent l’erreur. B1 n’isole pas la façon dont l’équilibre global choisit ces valeurs sur une autre triangulation. Rien ici ne prouve un défaut de programmation, un verrouillage global, une erreur dans la formule publiée ou l’efficacité d’une modification du produit. Aucun changement de formulation n’est recommandé.
 
-![Moyenne signée de la composante Y, produit par la parité et cisaillement exact selon X](results/parite.png)
+Figure « Moyenne signée de la composante Y, produit par la parité et cisaillement exact selon X » (`results/parite.png`, arbre complet)
 
 *La première colonne montre la moyenne de l’erreur selon Y. La deuxième multiplie cette moyenne par le signe de la diagonale pour rendre visible le motif. La troisième montre la moyenne exacte selon X. Les neuf cartes ont la même échelle. Pour MITC4, le signe sert uniquement à repérer les mêmes carrés. La quasi-absence de couleur concerne sa moyenne et laisse subsister une erreur à l’intérieur des facettes.*
 
@@ -27,9 +29,9 @@ Les valeurs sont les erreurs relatives L² de Q en pourcentage. N1, N2 et N3 dé
 | MITC4 | 20 | 10,5058 | 5,2544 | 2,6274 | Atteint |
 | MITC4 | 200 | 10,5049 | 5,2543 | 2,6274 | Atteint |
 
-La [table des états](results/states.csv) donne la précision complète, les erreurs absolues, les contrôles de w, rotations, M et les empreintes des déplacements. L’écart absolu maximal avec les erreurs relatives B1 vaut **3,52 × 10⁻¹⁴ pour Q** et 2,58 × 10⁻¹⁶ au plus pour les trois autres champs. Le critère de reproduction de 10⁻⁹ est distinct des 10 % mécaniques. La norme de Q exact vaut 0,08892690718 N pour toutes les plaques.
+La table des états (`results/states.csv`, arbre complet) donne la précision complète, les erreurs absolues, les contrôles de w, rotations, M et les empreintes des déplacements. L’écart absolu maximal avec les erreurs relatives B1 vaut **3,52 × 10⁻¹⁴ pour Q** et 2,58 × 10⁻¹⁶ au plus pour les trois autres champs. Le critère de reproduction de 10⁻⁹ est distinct des 10 % mécaniques. La norme de Q exact vaut 0,08892690718 N pour toutes les plaques.
 
-**Cartes élémentaires** · [N1](results/atlas-N1.png) · [N2](results/atlas-N2.png) · [N3](results/atlas-N3.png). Les deux premières colonnes utilisent une échelle logarithmique commune. Les deux composantes signées ont une échelle adaptée à chaque ligne, indiquée à gauche. Aucun lissage entre facettes.
+**Cartes élémentaires** · N1 (`results/atlas-N1.png`, arbre complet) · N2 (`results/atlas-N2.png`, arbre complet) · N3 (`results/atlas-N3.png`, arbre complet). Les deux premières colonnes utilisent une échelle logarithmique commune. Les deux composantes signées ont une échelle adaptée à chaque ligne, indiquée à gauche. Aucun lissage entre facettes.
 
 ## 2. Où se situe l’erreur ?
 
@@ -57,7 +59,7 @@ Les variances sont intégrées directement après centrage. Le contrôle par car
 | 200 | N2 | 1,805 | 47,337 | 50,858 | 55,77 | 0,042 | 99,958 | 47,86 |
 | 200 | N3 | **0,463** | 48,634 | 50,903 | 56,07 | 0,011 | 99,989 | 47,88 |
 
-La fraction ⟂ est ∫ det(e,Q)²/‖Q‖² divisée par ∫ ‖e‖². Les zéros isolés de Q sont de mesure nulle. L’[intégration Q24](results/quadrature.csv) change cette fraction Q12 d’au plus 2,24 × 10⁻⁵ sur les 18 cas, et de moins de 5 × 10⁻⁸ sur les deux échecs N3. Le biais signé global ⟨e,Q⟩/‖Q‖² n’est que de −0,122 % et −0,162 %. Une seule erreur multiplicative de matériau, de facteur de cisaillement ou de signe n’explique pas le champ.
+La fraction ⟂ est ∫ det(e,Q)²/‖Q‖² divisée par ∫ ‖e‖². Les zéros isolés de Q sont de mesure nulle. L’intégration Q24 (`results/quadrature.csv`, arbre complet) change cette fraction Q12 d’au plus 2,24 × 10⁻⁵ sur les 18 cas, et de moins de 5 × 10⁻⁸ sur les deux échecs N3. Le biais signé global ⟨e,Q⟩/‖Q‖² n’est que de −0,122 % et −0,162 %. Une seule erreur multiplicative de matériau, de facteur de cisaillement ou de signe n’explique pas le champ.
 
 ### Les compensations changent avec l’épaisseur
 
@@ -67,13 +69,13 @@ La fraction ⟂ est ∫ det(e,Q)²/‖Q‖² divisée par ∫ ‖e‖². Les zé
 | 20 mm | 2,19 % | 99,03 % | 99,36 % | +0,99124 |
 | 200 mm | 96,88 % | 51,61 % | 56,09 % | −0,99701 |
 
-Une paire est dite opposée si le produit scalaire des deux erreurs moyennes est négatif. Les [arêtes intérieures](results/adjacency.csv) sont comptées une seule fois par orientation, soit 1 280 diagonales, 1 240 horizontales et 1 248 verticales à N3. Un triangle intervient dans plusieurs classes. Ces résultats ne s’additionnent pas.
+Une paire est dite opposée si le produit scalaire des deux erreurs moyennes est négatif. Les arêtes intérieures (`results/adjacency.csv`, arbre complet) sont comptées une seule fois par orientation, soit 1 280 diagonales, 1 240 horizontales et 1 248 verticales à N3. Un triangle intervient dans plusieurs classes. Ces résultats ne s’additionnent pas.
 
-Pour 2 mm, regrouper les carrés deux à deux depuis l’origine selon X ou Y laisse respectivement 0,154 % et 0,240 % de l’erreur quadratique totale dans la moyenne du groupe. À 20 mm, ces parts valent 0,149 % et 0,231 %. Le reste se retrouve dans la variance. Ce [regroupement diagnostique](results/neighbors.csv) ne change ni Qₕ ni sa norme d’erreur.
+Pour 2 mm, regrouper les carrés deux à deux depuis l’origine selon X ou Y laisse respectivement 0,154 % et 0,240 % de l’erreur quadratique totale dans la moyenne du groupe. À 20 mm, ces parts valent 0,149 % et 0,231 %. Le reste se retrouve dans la variance. Ce regroupement diagnostique (`results/neighbors.csv`, arbre complet) ne change ni Qₕ ni sa norme d’erreur.
 
 ### Bords et intérieur
 
-La bande extérieure d’un carré représente 10,94 % de la surface N3. Elle porte 10,58 % de l’erreur quadratique à 2 mm et 10,77 % à 20 mm. Après retrait de la bande, les erreurs relatives MITC3 restent à **75,20 %** et **15,88 %**. Dans le rectangle central de demi-largeur et demi-hauteur, elles valent **75,06 %** et **16,13 %**. La référence est intégrée sur chaque zone. Une couche de bord dominante est exclue ici. À 200 mm, la bande porte 15,39 % de l’erreur et l’intérieur reste à 4,06 %. Voir les [zones et parités](results/zones.csv).
+La bande extérieure d’un carré représente 10,94 % de la surface N3. Elle porte 10,58 % de l’erreur quadratique à 2 mm et 10,77 % à 20 mm. Après retrait de la bande, les erreurs relatives MITC3 restent à **75,20 %** et **15,88 %**. Dans le rectangle central de demi-largeur et demi-hauteur, elles valent **75,06 %** et **16,13 %**. La référence est intégrée sur chaque zone. Une couche de bord dominante est exclue ici. À 200 mm, la bande porte 15,39 % de l’erreur et l’intérieur reste à 4,06 %. Voir les zones et parités (`results/zones.csv`, arbre complet).
 
 L’oscillation de Qₕ autour de sa propre moyenne élémentaire, en norme L² rapportée à ‖Q‖, vaut 0,8205 %, 0,0122 % et 0,000132 % pour MITC3 à N3. Cette mesure isole le terme variable de l’opérateur. La variance V inclut aussi la variation du champ exact. Sur le témoin MITC4, cette oscillation vaut environ 2,504 % et la moyenne d’erreur est très faible.
 
@@ -121,7 +123,7 @@ Le terme explicite en σ r est le plus grand dans les quatre colonnes. Les autre
 
 **Pourquoi le cas mince plafonne.** Pour le sinus, la différence mixte r de la partie analytique, multipliée par S et rapportée à la composante croisée de Q̄, croît comme S h²/D, donc comme (h/t)². Lorsque t/h est petit, f_d décroît comme D/(S h²). Leur produit peut rester d’ordre un. De N1 à N3 à 2 mm, la norme relative du terme S f_d σ r / 3 sur les valeurs natives passe par 1,381, 1,415 et 1,361. À 20 mm elle passe par 0,984, 0,543 et 0,192. À 200 mm elle tombe à 0,00223 à N3. Ces trajectoires expliquent le contraste observé. Elles ne fixent pas un ordre asymptotique de la solution globale.
 
-[Identité et prédiction sinus](results/mechanism.csv) · [Attribution terme par terme](results/terms.csv) · [Valeurs des facettes](results/elements.csv) · [Valeurs des carrés](results/macrocells.csv)
+Identité et prédiction sinus (`results/mechanism.csv`, arbre complet) · Attribution terme par terme (`results/terms.csv`, arbre complet) · Valeurs des facettes (`results/elements.csv`, arbre complet) · Valeurs des carrés (`results/macrocells.csv`, arbre complet)
 
 ## 4. Contrôles numériques et témoin MITC4
 
@@ -139,7 +141,7 @@ Pour toutes les facettes, le passage du cisaillement natif local en XY donne un 
 
 À 2 mm et N3, avec la même normalisation intégrale, l’erreur ponctuelle pondérée aux centres vaut 74,72 % pour MITC3 et 0,0717 % pour MITC4. L’écart considérable entre 0,0717 % et 2,6274 % chez MITC4 illustre le risque d’évaluer la précision à partir des seuls centres. La réserve B2a concerne une moyenne nodale tensorielle. Aucune valeur nodale moyennée de contrainte ou de déformation n’intervient ici.
 
-[Précision étendue](results/precision.csv) · [Lignes locales](results/operator.csv) · [Contrôles et maxima](results/audit.json)
+Précision étendue (`results/precision.csv`, arbre complet) · Lignes locales (`results/operator.csv`, arbre complet) · Contrôles et maxima (`results/audit.json`, arbre complet)
 
 ## 5. Hypothèses et portée
 

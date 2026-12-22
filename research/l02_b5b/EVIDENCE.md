@@ -1,6 +1,6 @@
 # Dossier de preuve et reproduction Windows
 
-[Rapport](REPORT.md) · [HTML illustré autonome](REPORT.html) · [ZIP public](L02-B5b-public.zip) · [Manifeste externe](SHA256SUMS) · [Reçu du rejeu](PUBLIC_REPLAY.json)
+Le [dossier B5b, PR #205](https://github.com/emptiesvoid-cloud/QF_solver/pull/205) étudie deux facettes à angle contrôlé. Il compare rotation de normale, cisaillement et perçage sur des champs imposés. Les contrôles portent sur ce microtémoin. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Identités
 
@@ -15,7 +15,7 @@
 | ZIP public B5a, SHA-256 | `c4511de906480e5e6e42078928725307cbe041d8dff379d2000dba359682c1c7` |
 | ZIP Owner B5a, SHA-256 | `037fdd94410bd9430241377f74ef5194b5175df6ef92c19fae7838bfbfdc25fe` |
 
-[prepare.py](prepare.py) a confronté les 56 et 64 blobs Git de B5 et B5a au contenu local et aux entrées correspondantes de l'archive Owner. Les deux manifestes couvrent 55 et 63 entrées. Les 104, 127 et 375 membres indexés des trois ZIP historiques ont été vérifiés. Les 570 fichiers des deux paquets produit concordent entre Git de construction, wheel et installation isolée. Les modèles et fichiers de transfert sont identifiés dans [PROVENANCE.json](PROVENANCE.json). Le produit candidat B4b n'est pas chargé.
+Le contrôle historique B5b a rapproché 56 et 64 objets Git de B5 et B5a et leurs manifestes. Il a vérifié 104, 127 et 375 entrées indexées et comparé 570 fichiers des paquets produit entre construction, wheel et installation. Les modèles et fichiers de transfert sont identifiés dans le dossier historique. Voir [PR #205](https://github.com/emptiesvoid-cloud/QF_solver/pull/205). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Chaîne de lecture
 
@@ -35,22 +35,25 @@ Les processus et codes de calcul sont distincts. La conception est commune. Les 
 
 ## Rejeu public
 
-Vérifier le ZIP avec le SHA-256 inscrit dans le manifeste du commit. Extraire vers un dossier neuf et court, hors checkout. Depuis sa racine, sous Windows 64 bits avec CPython 3.13.1 et accès aux dépendances épinglées, exécuter les commandes suivantes.
-
-```powershell
-py -3.13 -m venv .\venv
-.\venv\Scripts\python.exe -I -B study\supervise.py
-.\venv\Scripts\python.exe -I -B -m pip install -r inputs\requirements-windows.txt
-.\venv\Scripts\python.exe -I -B -m pip install --no-deps inputs\qf_solver-0.3.0-py3-none-any.whl
-.\venv\Scripts\python.exe -I -B study\supervise.py --replay
-```
-
-Le premier appel vérifie INDEX.json. La wheel incluse est la copie historique inchangée. Aucun paquet produit n'a été construit. Le rejeu commence aux entrées scellées. La vérification privée de l'archive Owner B5a dans prepare.py appartient à la provenance initiale et n'est pas nécessaire au rejeu public. Les modèles B5 et relevés B5a utilisés sont fournis pour inspection sous inputs. Les sources historiques complètes restent accessibles aux commits indiqués.
-
-Le résultat se trouve dans output et la comparaison dans comparison.json. Les CSV et JSON sont comparés octet par octet, les tableaux NPZ exactement par valeur et les rendus séparément. Un autre environnement numérique peut changer les derniers bits. Le comparateur de reproduction stricte signale une différence sans modifier l'objectif scientifique. Le HTML autonome s'ouvre localement après téléchargement. Le dépôt fournit à l'extérieur du ZIP son propre manifeste, l'archive et le reçu du rejeu pour éviter toute autoréférence.
+Le rejeu historique B5b utilisait un environnement Windows supervisé, avec un plafond de 2 Gio de commit et un fil BLAS. Il comparait les CSV et JSON à l’octet et les tableaux NPZ par valeur. Les différences de rendu et les écarts liés aux bibliothèques étaient distingués. Les commandes et entrées retirées ne sont pas redistribuées. Les contrôles portent sur le microtémoin enregistré.
 
 ## Supervision et contrôles
 
-[RECEIPTS.json](RECEIPTS.json) rassemble les commandes logiques, les empreintes des scripts et journaux, les temps, les pics de commit et les descendants. Le lanceur [supervise.py](supervise.py) contrôle les empreintes des deux sources Windows avant chaque étape. Un verrou exclusif protège le répertoire dédié. La limite du Job Object est de 2 Gio, BLAS est limité à un fil et la limite scientifique cumulée est de 1 800 s. L'archive Owner locale conserve les journaux complets, les copies historiques et les vérifications de publication.
+Les reçus historiques regroupaient les empreintes des scripts et journaux, les temps, les pics de commit et les descendants. Le superviseur imposait un verrou et vérifiait leur extinction. Les journaux complets et les sources privées restent hors distribution.
 
 Les contrôles hébergés GOV-030-C sont distincts de cette intervention scientifique. Les statuts et les liens de qf-030-software-complete, qf-030-distribution-complete et qf-030-l01-complete sont consignés sur le brouillon de PR lié à ce commit. Aucun statut de CI ne vaut qualification mécanique.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`REPORT.md`](REPORT.md)
+- [`REPORT.html`](REPORT.html)
+- [`SHA256SUMS`](SHA256SUMS)
+- [`PUBLIC_REPLAY.json`](PUBLIC_REPLAY.json)
+- [`PROVENANCE.json`](PROVENANCE.json)
+- [`RECEIPTS.json`](RECEIPTS.json)

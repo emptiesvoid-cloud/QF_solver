@@ -105,6 +105,9 @@ qualification/studies/mitc4_static_030_scordelis_lo_40x40/*.json whitespace=cr-a
 qualification/studies/j7_distorted_hex8_l1_16_native_030/data/public-result.json whitespace=cr-at-eol
 qualification/studies/j7_distorted_hex8_l1_16_native_030/data/weak-native.json whitespace=cr-at-eol
 qualification/studies/j7_distorted_hex8_l1_16_native_030/data/RECU-TERRA.md whitespace=cr-at-eol
+# Public G03 projections are hash-bound; preserve their recorded line endings.
+docs/evidence/g03_public_projection/*.json -text whitespace=cr-at-eol
+docs/evidence/g03_public_projection/*.csv -text whitespace=cr-at-eol
 # The portable replay compares this file to the wheel member byte for byte.
 src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json text eol=lf
 

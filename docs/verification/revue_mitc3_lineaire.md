@@ -38,18 +38,24 @@ campagne raffinee conclut `PASS`. Quentin Farinazzo a ferme la revue le
 
 ## Figures
 
-Documents PDF directement utilisables pour la revue:
+Synthèses publiques des éléments de la revue :
 
-- [Revue statique MITC3+](../assets/reviews/owner_review_mitc3_statique.pdf)
-- [Annexe Scordelis-Lo H20K](../assets/reviews/vnv_mitc3_scordelis_h20k.pdf)
-- [Annexe cylindre pince H20K](../assets/reviews/vnv_mitc3_cylindre_pince_h20k.pdf)
-- [Annexe hemisphere pince et Code_Aster](../assets/reviews/vnv_mitc3_hemisphere_code_aster.pdf)
+- La revue statique MITC3+ couvre les patches, les cas structuraux raffinés et les comparaisons externes décrits ci-dessous. Elle conserve les limites de l’usage statique étudié.
+- Scordelis–Lo sur 20 000 triangles présente une erreur de 0,4044 % contre la référence du cas. Cette mesure complète la valeur de 3,5392 % sur 2 048 triangles.
+- Le cylindre pincé atteint 2,0899 % d’erreur sur 19 600 triangles, contre 10,2320 % sur 4 096 triangles. Le raffinement est important pour cet observable.
+- Pour l’hémisphère pincé, le quart fin atteint 0,5912 % d’écart à la référence et 0,1536 % sur le champ complet face à Code_Aster. Les contraintes au point de charge restent informatives.
 
 ![Membrane Code_Aster](../assets/reviews/mitc3_code_aster_membrane.png)
 
+Le patch de membrane sur 512 triangles donne un écart relatif UX de 5,9607e−8 avec Code_Aster DKT. Cette comparaison porte sur la réponse membranaire.
+
 ![Flexion Code_Aster](../assets/reviews/mitc3_code_aster_bending.png)
 
+Le patch de flexion sur 512 triangles donne 0,007116 % d’écart UZ avec Code_Aster DKT. Les formulations de coque restent distinctes.
+
 ![Flexion CalculiX S3](../assets/reviews/mitc3_calculix_bending.png)
+
+CalculiX S3 donne un accord de 0,0086 % en membrane et un écart de 113,086 % en flexion. Le témoin de flexion reste un WARNING et ne sert pas de référence positive.
 
 ![Convergence raffinee](../assets/reviews/mitc3_refined_convergence.png)
 
@@ -63,7 +69,11 @@ Documents PDF directement utilisables pour la revue:
 
 ![Hemisphere : deformees comparees](../assets/reviews/mitc3_hemisphere_qf_aster.png)
 
+Les déformées de l’hémisphère pincé sont comparées sur le quart symétrique. Sur 2 048 triangles, le champ nodal complet diffère de 0,1536 % de Code_Aster DKT.
+
 ![Hemisphere : resultat Code_Aster](../assets/reviews/mitc3_hemisphere_code_aster.png)
+
+Le champ Code_Aster DKT sert de comparaison sur le quart d’hémisphère. L’écart au point suivi est de 0,0927 % sur le maillage fin. Les contraintes au point de charge restent informatives.
 
 ## Reponses de l'Owner
 
@@ -84,3 +94,5 @@ Farinazzo, en Owner review non independante et sans revendication de
 certification externe. Cette decision couvre uniquement la statique lineaire
 MITC3+ dans le domaine documente; modal, Newmark et harmonique conservent des
 scopes distincts en developpement.
+
+> Certaines pièces détaillées de cette série ne sont pas redistribuées avec la documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

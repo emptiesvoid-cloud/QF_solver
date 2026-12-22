@@ -57,7 +57,11 @@ normale locale.
 
 ![Convergence QF_solver Code_Aster](../assets/reviews/mitc3_curved_laminate_code_aster_convergence.png)
 
+Sur le maillage courbe 64 × 32, l’écart vectoriel UX/UZ avec Code_Aster DST est de 0,578 %. Le suivi 96 × 48 atteint 0,996 %, avec des incréments de 3,381 % et 3,818 % respectivement. L’asymptote reste à documenter.
+
 ![Deformees QF_solver Code_Aster](../assets/reviews/mitc3_curved_laminate_code_aster_deformation.png)
+
+Au niveau 64 × 32, le déplacement UZ vaut −1,867267e−4 m pour QF_solver et −1,878145e−4 m pour Code_Aster. La comparaison porte sur les déplacements du cas étudié, avec des formulations distinctes.
 
 Les checks automatiques sont :
 

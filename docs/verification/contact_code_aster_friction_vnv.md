@@ -47,6 +47,8 @@ penalisee Code_Aster, vaut `0.04995 %`, sous le seuil de `0.1 %`.
 
 ![Comparaison en glissement](../assets/generated/contact_friction_code_aster_comparison.png)
 
+En glissement, le déplacement UX comparé à Code_Aster est de 0,150916 m côté référence. L’écart relatif vaut 0,6070 % et la différence normale 0,04995 %. L’essai exploratoire d’adhésion reste exclu.
+
 ## Essai d'adhesion non retenu
 
 Un essai exploratoire execute le `2026-07-28` avec `FX=50 N` conserve la

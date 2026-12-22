@@ -48,6 +48,6 @@
       "Qualification scope 'mitc4-linear-static' is not readiness PASS."
     ]
   },
-  "traceback": "Traceback (most recent call last):\n  File \"E:\\qf_l02_b4_20261215\\campaign\\frozen\\research\\l02_b4\\test_native.py\", line 232, in test_state\n    out = solve_model(model, enforce_policy=True)\n  File \"E:\\qf_l02_b4_20261215\\venv\\Lib\\site-packages\\solveur\\api\\public.py\", line 177, in solve_model\n    return enforce_qualification_policy(result, model) if enforce_policy else result\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"E:\\qf_l02_b4_20261215\\venv\\Lib\\site-packages\\solveur\\core\\qualification.py\", line 286, in enforce_qualification_policy\n    raise QualificationGateError(details, result=result, summary=summary)\nsolveur.core.errors.QualificationGateError: 1 audit check(s) failed.\n",
+  "traceback": "Traceback (most recent call last):\n  File \"[LOCAL_PATH_WITHHELD_001]\", line 232, in test_state\n    out = solve_model(model, enforce_policy=True)\n  File \"[LOCAL_PATH_WITHHELD_002]\", line 177, in solve_model\n    return enforce_qualification_policy(result, model) if enforce_policy else result\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH_WITHHELD_003]\", line 286, in enforce_qualification_policy\n    raise QualificationGateError(details, result=result, summary=summary)\nsolveur.core.errors.QualificationGateError: 1 audit check(s) failed.\n",
   "utc": "2026-12-15T09:46:52.071262+00:00"
 }

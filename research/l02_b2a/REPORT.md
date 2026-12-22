@@ -2,7 +2,7 @@
 
 **Décision proposée pour 0.3.0.** Intégrer la correction de repère pour les coques planes compatibles. Les 24 états B1 ont été relus à déplacement fixé. Les trois champs nodaux sont désormais exprimés dans un repère tangent commun explicite. Les résultats des 16 176 éléments, leurs centres et leurs faces sont identiques aux exports B1. Les cas incompatibles portent un statut d’indisponibilité.
 
-[Contrat de repère](REPERE.md) · [Critères gelés](contract.json) · [Métriques des 24 états](replay-results.json) · [Reproduction avant correction](before-baseline.json) · [Archive](L02-B2a-public.zip) · [Empreintes et rejeu](EVIDENCE.md)
+[Contrat de repère](REPERE.md) · [Critères gelés](contract.json) · [Métriques des 24 états](replay-results.json) · [Reproduction avant correction](before-baseline.json) · [Provenance et limites de reproduction](EVIDENCE.md). L’archive intégrale historique n’est pas redistribuée.
 
 ## Cause et preuve
 
@@ -48,3 +48,9 @@ Prendre le toit Scordelis–Lo comme candidat et relire le [contrat 40×40 exist
 Employer deux tailles communes prédéfinies, avec la même géométrie cylindrique paramétrique et les mêmes sommets. Documenter les tailles, les diagonales MITC3, la géométrie bilinéaire MITC4, la facettisation, les normales locales orientées et l’écart au cylindre théorique. Dériver les appuis par les composantes physiques du contrat souple aux diaphragmes et aux éventuels plans de symétrie, puis vérifier leur équivalence en base globale et locale. Reprendre le chargement du témoin et contrôler forces et moments sur les deux familles avant résolution. Le témoin MITC4 reconnu par empreinte peut bénéficier d’un statut borné propre à son identité. Une entrée équivalente remeshed garde une identité distincte.
 
 Le mandat B2b pourra borner la comparaison à quatre appels publics. Les champs entre facettes seront comparés en des points et axes documentés. Le transport des composantes sur la surface courbe fera l’objet d’un contrat propre. Aucun calcul B2b n’a été lancé.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+**Portée des documents publics.** Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

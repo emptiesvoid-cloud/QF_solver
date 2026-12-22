@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Contre-vérification du modal MITC4 WP13-08
 
 ## Verdict sur le 16×4
@@ -50,15 +52,15 @@ La référence analytique gelée est le premier mode de flexion Euler–Bernoull
 
 Au 16×4, les quatre valeurs propres sont positives et strictement ordonnées, avec un écart adjacent relatif minimal de `1,477`. Le Gram masse recalculé pour la production donne `1,0152e−15` de défaut relatif hors diagonale et `2,22e−16` de défaut maximal de normalisation. L’appariement de masse associe `1↔1`, `2↔2`, `3↔3`, `4↔4`. Les MAC diagonaux s’arrondissent à un et le hors-diagonale maximal est `1,81e−21`. Les distances en norme de masse entre paires unitaires appariées après mise en phase vont de `1,72e−11` à `6,04e−11`. Les quatre angles principaux sous métrique de masse, calculés par projection transverse et SVD pour garder la résolution près de zéro, valent `5,62e−11`, `1,23e−11`, `2,28e−12` et `1,55e−12 rad`. La forme du premier vecteur de comparaison donne un MAC UZ de `0,999979256` face à Euler–Bernoulli. Les deux ensembles de paires utilisent les mêmes opérateurs MITC4.
 
-Sur la séquence complète, l’incrément relatif maximal de première fréquence est `0,36875 %` et chaque MAC dépasse `0,999`. Le sous-critère gelé de `2 %` sur la fréquence échoue au 4×1, ce qui explique le résultat `frequency_and_mode_gate=false` de la campagne étendue. La comparaison analytique gelée porte sur le premier mode. Les formes supérieures ont comme contrôle le couple de comparaison dense archivé. Le dossier [revue modale MITC4](../../../docs/verification/revue_mitc4_modale.md) documente aussi Navier et Code_Aster DKQ sur la plaque simplement appuyée. Les traces J5A/J5B dans `C:/Users/fari/Documents/qf_solver_030_j5a/research/j5a` et `C:/Users/fari/Documents/qf_solver_030_j5b/research/j5b` se rapportent à cette autre géométrie et à cette autre famille de modes.
+Sur la séquence complète, l’incrément relatif maximal de première fréquence est `0,36875 %` et chaque MAC dépasse `0,999`. Le sous-critère gelé de `2 %` sur la fréquence échoue au 4×1, ce qui explique le résultat `frequency_and_mode_gate=false` de la campagne étendue. La comparaison analytique gelée porte sur le premier mode. Les formes supérieures ont comme contrôle le couple de comparaison dense archivé. Le dossier [revue modale MITC4](../../../docs/verification/revue_mitc4_modale.md) documente aussi Navier et Code_Aster DKQ sur la plaque simplement appuyée. Les traces J5A/J5B dans `[LOCAL_PATH_WITHHELD_001]` et `[LOCAL_PATH_WITHHELD_002]` se rapportent à cette autre géométrie et à cette autre famille de modes.
 
 ## Reproduction
 
-Depuis `C:/qf_shell030_modal`, l’option `--archive-only` vérifie les archives, le rapport de normes déjà sérialisées, les fréquences, les formes et le Gram enregistré. Le NPZ primaire ne contient ni opérateurs ni actions `Kφ` et `Mφ`. La commande de reconstruction fait un contrôle de provenance du module importé, reconstitue le cas unique 16×4 et compare les quatre empreintes avant d’appliquer les matrices aux paires archivées. Le résultat JSON est écrit sur la sortie standard. Exécution vérifiée avec Python `3.13.1`, NumPy `2.2.6` et SciPy `1.15.2` sous Windows.
+Depuis `[LOCAL_PATH_WITHHELD_003]`, l’option `--archive-only` vérifie les archives, le rapport de normes déjà sérialisées, les fréquences, les formes et le Gram enregistré. Le NPZ primaire ne contient ni opérateurs ni actions `Kφ` et `Mφ`. La commande de reconstruction fait un contrôle de provenance du module importé, reconstitue le cas unique 16×4 et compare les quatre empreintes avant d’appliquer les matrices aux paires archivées. Le résultat JSON est écrit sur la sortie standard. Exécution vérifiée avec Python `3.13.1`, NumPy `2.2.6` et SciPy `1.15.2` sous Windows.
 
 ```powershell
 python -B research/shell_modal_030/mitc4/replay_wp13_08.py --archive-only
 python -B research/shell_modal_030/mitc4/replay_wp13_08.py
 ```
 
-Le contrôle complémentaire a reçu l’export hors dépôt `C:/qf_shell030_modal_evidence/operators16.npz`, SHA-256 `705667db49e6c6d7bc1fdf71415564152b116ddd37236eb21a07e6db2bd969d1`. Cet export de diagnostic contient les opérateurs vérifiés, les indices globaux, les nœuds et les deux ensembles de paires. Le script peut produire un nouvel export avec `--export-operators` vers un chemin libre.
+Le contrôle complémentaire a reçu l’export hors dépôt `[LOCAL_PATH_WITHHELD_004]`, SHA-256 `705667db49e6c6d7bc1fdf71415564152b116ddd37236eb21a07e6db2bd969d1`. Cet export de diagnostic contient les opérateurs vérifiés, les indices globaux, les nœuds et les deux ensembles de paires. Le script peut produire un nouvel export avec `--export-operators` vers un chemin libre.

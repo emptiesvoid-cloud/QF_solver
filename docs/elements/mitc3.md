@@ -9,6 +9,10 @@ approver: ""
 
 # MITC3+ - Synthese
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 `MITC3` designe dans QF_solver le triangle de coque MITC3+ lineaire de Lee,
 Lee et Bathe. Il possede trois noeuds et six DDL nodaux, soit 18 DDL
 assembles. Deux rotations internes de bulle enrichissent l'element avant
@@ -57,7 +61,11 @@ global puis projete dans le repere local de chaque facette. Les conditions
 limites bloquent les DDL prescrits avant la condensation des deux rotations
 internes de bulle.
 
+
 ![Deformee MITC3 comparee a Code_Aster](../assets/reviews/mitc3_code_aster_bending.png)
+
+Le témoin de flexion MITC3+ comparé à Code_Aster DKT présente un écart de déplacement UZ de 0,007116 %. Les deux formulations diffèrent et cet accord reste propre au cas étudié.
+
 
 ## Contrat documentaire et demonstration
 

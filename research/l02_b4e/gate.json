@@ -264,7 +264,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l02_b4e_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_001]",
       "version": "0.3.29",
       "threading_layer": "pthreads",
       "architecture": "Haswell"
@@ -274,7 +274,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l02_b4e_20261215\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_002]",
       "version": "0.3.28",
       "threading_layer": "pthreads",
       "architecture": "Haswell"

@@ -176,8 +176,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.10/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.10/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_001]",
+          "solveur": "[LOCAL_PATH_WITHHELD_002]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -358,8 +358,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.10/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.10/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_003]",
+          "solveur": "[LOCAL_PATH_WITHHELD_004]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -540,8 +540,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.11/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.11/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_005]",
+          "solveur": "[LOCAL_PATH_WITHHELD_006]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -722,8 +722,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.11/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.11/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_007]",
+          "solveur": "[LOCAL_PATH_WITHHELD_008]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -904,8 +904,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.12/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.12/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_009]",
+          "solveur": "[LOCAL_PATH_WITHHELD_010]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -1086,8 +1086,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.12/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.12/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_011]",
+          "solveur": "[LOCAL_PATH_WITHHELD_012]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -1268,8 +1268,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.13/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/direct/venv/lib/python3.13/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_013]",
+          "solveur": "[LOCAL_PATH_WITHHELD_014]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -1450,8 +1450,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.13/site-packages/qf_solver/__init__.py",
-          "solveur": "/home/runner/work/_temp/l01-preflight/from-sdist/venv/lib/python3.13/site-packages/solveur/__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_015]",
+          "solveur": "[LOCAL_PATH_WITHHELD_016]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -1632,8 +1632,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -1814,8 +1814,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -1996,8 +1996,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -2178,8 +2178,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -2360,8 +2360,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -2542,8 +2542,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -2724,8 +2724,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\direct\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"
@@ -2906,8 +2906,8 @@
         "exception": "InputValidationError",
         "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
         "origins": {
-          "qf_solver": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-          "solveur": "D:\\a\\_temp\\l01-preflight\\from-sdist\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
         },
         "solve_called": false,
         "state": "EXPECTED_REJECTION"

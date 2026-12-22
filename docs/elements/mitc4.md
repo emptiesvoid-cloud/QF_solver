@@ -9,6 +9,10 @@ approver: ""
 
 # Element de coque MITC4
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 ## Chapitres detailles
 
 - [Geometrie, ddl et repere local](mitc4/geometrie_ddl.md)

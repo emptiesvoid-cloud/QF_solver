@@ -27,9 +27,19 @@ Premiers écarts conservés dans les reçus. Une fixture intermédiaire nommait 
 
 ## Rejeu
 
-1. Vérifier la somme de l’[archive publique B2a](L02-B2a-public.zip) et celles de ses entrées en lisant `SHA256.json`. Le conteneur conserve la wheel neuve, le gel, les reçus, JUnit, les logs et les résultats des six témoins. `public-mapping.json` donne les SHA d’origine et publics des fichiers dont le profil Windows ou le nom du poste est masqué.
-2. Pour l’archive locale B1, employer [b1_input.py](b1_input.py) avec l’environnement B1 et un dossier d’extraction neuf. Les arguments sont le ZIP B1, la destination et le chemin neuf du JSON de reproduction. Pour le conteneur de secours, suivre [la vérification publique B1](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/EVIDENCE.md) avant d’utiliser l’extraction.
-3. Installer la wheel candidate dans un environnement Windows neuf avec les versions de `requirements-windows.txt`. Utiliser Python isolé `-I -B`. Le [pilote Job](job.py) prend `--root`, `--supervisor`, `--name`, puis `--` suivi du chemin de Python et de sa commande. Le superviseur et `ci_windows_job_synthetic.py` proviennent de la [tête B1](https://github.com/emptiesvoid-cloud/QF_solver/tree/aa3edf541a14dc27da97c71a10d585f68bc20402/scripts). Pour rejouer, passer `replay.py`, l’extraction B1 et un nouveau dossier de sortie dans `out`.
-4. Comparer le `replay.json` aux [métriques publiées](replay-results.json) et les JUnit aux preuves. Les hashes d’exports peuvent dépendre de l’écriture de l’environnement. Les comparaisons sémantiques de JSON, CSV et VTU sont intégrées. Les commandes de test pytest utilisent un fichier isolé et les fichiers de test du gel. Les seize échecs de référence concernent la wheel B1 et le nouveau contrat de repère.
+1. L’archive B2a historique regroupait la wheel, les reçus et les résultats des six témoins. Elle n’est pas redistribuée dans cet arbre public. Son empreinte est consignée dans le tableau de provenance.
+2. Les 24 états B1 ont servi à relire les champs à déplacement fixé. La comparaison avant correction est décrite dans le [relevé de référence](before-baseline.json).
+3. Les contrôles historiques distinguent les données de calcul, les métadonnées d’installation et les sorties JSON, CSV et VTU. Les comparaisons de champs portent sur les axes et le contrat de moyenne.
+4. La reproduction intégrale exige les pièces historiques originales et leurs dépendances. Les seuls résumés publics ne permettent pas de la réaliser. Le [rapport](REPORT.md) décrit les résultats et leurs limites.
 
-L’archive complète B2a locale conserve les originaux des logs, les tests, le gel et les exports complets des six témoins. Elle ne contient pas une deuxième copie des états B1. Le dossier de travail Windows conserve séparément la copie vérifiée de B1 et la source de construction. L’archive publique contient des extraits nodaux JSON identifiés par la somme du JSON source et les fichiers CSV nodaux et VTU complets. Les corrections après gel restent reliées aux identités ci-dessus. La revue d’oracle est indépendante du transformateur sur le plan de l’implémentation. Elle n’est pas attribuée à un autre modèle.
+Le dossier complet historique conservait les logs, tests, gels et exports intégraux des six témoins. Les extraits et empreintes des éditions distinguaient les octets originaux des versions préparées pour diffusion. Les corrections après gel restent reliées aux identités ci-dessus. La revue d’oracle était indépendante du transformateur sur le plan de l’implémentation, avec le même agent.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`replay-results.json`](replay-results.json)

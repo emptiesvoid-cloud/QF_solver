@@ -9,6 +9,10 @@ approver: ""
 
 # Solvers and backends
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 The route, element, formulation and evidence boundary determine which solver
 path is supported. Method names are not convergence guarantees; inspect the
 residual, conditioning, warnings and final diagnostics for every calculation.

@@ -77,7 +77,7 @@ def test_public_release_status_copy_distinguishes_release_and_tagged_source() ->
         comparison_snapshot.replace(">", "").split()
     )
 
-    assert "This source describes the unpublished QF Solver 0.3.0 technical candidate." in normalized_readme
+    assert "QF Solver 0.3.0 is a bounded release for engineering-method development" in normalized_readme
     assert 'qf-solver==0.2.12' in readme
     assert "git+https://github.com/emptiesvoid-cloud/QF_solver.git@v0.2.12" in readme
     assert "https://qfsolver.org/" in readme

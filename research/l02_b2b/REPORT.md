@@ -4,7 +4,7 @@
 
 **Seul MITC4 à 40×40 respecte la limite de 1 % sur les deux rives.** MITC3 se rapproche de la bande avec le raffinement, mais sa flèche reste trop faible en module de 4,290 mm à 40×40. La tolérance de distance vaut 3,0202 mm. Les quatre systèmes satisfont les contrôles d’équilibre et d’énergie. La récupération nodale B2a signale correctement chaque jonction non coplanaire.
 
-[Protocole et vérification](METHODS.md) · [Contrat gelé](contract.json) · [Tableau CSV](results.csv) · [Résultats JSON](results.json) · [Contre-calcul](crosscheck.json) · [Archive publique](L02-B2b-public.zip) · [Inventaire](SHA256.json)
+[Protocole et vérification](METHODS.md) · [Contrat gelé](contract.json) · [Tableau CSV](results.csv) · [Résultats JSON](results.json) · [Contre-calcul](crosscheck.json) · [Inventaire historique](SHA256.json). L’archive complète n’est pas redistribuée.
 
 ## Décision pour les deux rives
 
@@ -90,3 +90,6 @@ Les temps natifs incluent l’observation passive pendant la récupération. Le 
 - **Suite proposée.** La poutre vrillée de [Krysl et Chen, §6.2](https://link.springer.com/article/10.1007/s11831-022-09798-5) introduit un gauchissement que les facettes planes du cylindre évitent. Avant tout calcul, vérifier la recevabilité du voilement par la route publique, les normales, l’encastrement, l’intégration de la force répartie en rive et la référence associée à la direction choisie. Limiter une éventuelle étude distincte à une direction, deux maillages et deux familles. Conserver un refus si le gauchissement est hors domaine.
 
 Aucune modification de formulation, de seuil ou de registre de qualification. L02-B3a reste une mission indépendante.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.

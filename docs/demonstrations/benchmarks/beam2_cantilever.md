@@ -105,4 +105,4 @@ toute utilisation dynamique de poutre epaisse ou d'assemblage.
 
 Reference principale : S. P. Timoshenko, *On the correction for shear of the
 differential equation for transverse vibrations of prismatic bars*, 1921,
-[DOI](https://doi.org/10.1080/00423114.1921.10731255).
+[DOI](https://doi.org/10.1080/14786442108636264).

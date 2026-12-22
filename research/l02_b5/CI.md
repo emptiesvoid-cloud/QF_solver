@@ -12,8 +12,11 @@ Dépôt `emptiesvoid-cloud/QF_solver`. La [tête scientifique](https://github.co
 | [Documentation](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49524992814) | SKIPPED |
 | [Quality](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49524992765) | SKIPPED |
 
-La matrice L01 téléchargée et relue donne 128 enregistrements. Les 112 verdicts mécaniques sont WARNING. Les 16 autres entrées sont les rejets attendus de connectivité invalide sans verdict mécanique. [Copie du rapport indépendant](l01-matrix-opening.json), SHA-256 `424699ed6405fe14b6bf38e9fb265ef29ae170431a1388f33470a1fdb9ab5f1c`. L'[échec historique L01](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49389136044) reste attaché à son exécution.
+La matrice L01 historique comporte 128 entrées, dont 112 verdicts mécaniques WARNING et 16 rejets attendus de connectivité sans verdict mécanique. Le rapport indépendant était identifié par SHA-256 `424699ed6405fe14b6bf38e9fb265ef29ae170431a1388f33470a1fdb9ab5f1c`. L’[échec L01 historique](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49389136044) reste attaché à son exécution. Voir [PR #199](https://github.com/emptiesvoid-cloud/QF_solver/pull/199). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Évolution de la base
 
 La [PR de gouvernance #195](https://github.com/emptiesvoid-cloud/QF_solver/pull/195) a avancé la cible à `69841812d1f9c9f76eec5a017dff1a72c1cbe530` pendant cette exécution. La différence se limite à sept fichiers de gouvernance et de workflows. Les trois contrôles terminaux de cette révision sont absents de la première tentative. Les résultats après ajout du présent reçu sont consignés dans la [description de la PR #199](https://github.com/emptiesvoid-cloud/QF_solver/pull/199) par identité de tentative. Le gel et les deux états E3 restent rattachés à la base scientifique initiale.
+
+
+**Portée des documents publics.** Consulter [`l01-matrix-opening.json`](l01-matrix-opening.json). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

@@ -74,7 +74,11 @@ Cette comparaison est donc independante mais reste inter-formulation.
 | Residu modal QF_solver | `3,61e-09` | `1e-07` | PASS |
 | Residu dynamique QF_solver | `1,49e-11` | `1e-07` | PASS |
 
+
 ![Correlation dynamique MITC4 multicouche / Code_Aster](../assets/reviews/mitc4_laminate_code_aster_comparison.png)
+
+Sur le maillage commun de cette plaque MITC4 multicouche, les écarts portent sur les quatre fréquences, le déplacement moyen en pointe sous Newmark et la réponse harmonique complexe. Les résidus sont contrôlés séparément.
+
 
 ```powershell
 python .\scripts\run_code_aster_mitc4_laminate_dynamic_vnv.py `

@@ -4,7 +4,7 @@
 
 Deux lectures d'états archivés, zéro nouvel appel public, zéro résolution ou factorisation globale. Les échecs de précision B5 sont conservés. **MITC4 reste EXPERIMENTAL_ROUTE.**
 
-[Protocole](PROTOCOL.md) · [Hypothèses chiffrées](HYPOTHESES.json) · [Dérivations](DERIVATION.md) · [Repères](GEOMETRY_FRAMES.md) · [Méthodes](METHODS.md) · [Preuves](EVIDENCE.md) · [Archive](L02-B5a-public.zip) · [SHA-256](SHA256SUMS)
+Voir [PR #202](https://github.com/emptiesvoid-cloud/QF_solver/pull/202) pour l’analyse de rotation de section, de cisaillement lié et de courbure de torsion, et [PR #199](https://github.com/emptiesvoid-cloud/QF_solver/pull/199) pour les états B5. L’origine de l’excès reste partiellement identifiée. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique. Documents conservés. [Méthodes](METHODS.md) · [Preuves](EVIDENCE.md).
 
 ## Décision
 
@@ -125,3 +125,16 @@ L'indice par bande additionne les valeurs absolues des variations des travaux si
 ## Suite proposée
 
 **B5b, sous décision Owner.** Isoler sur deux rectangles à angle contrôlé l'effet d'une rotation autour de la normale de leur génératrice commune. Un témoin plat, deux angles à dimensions fixes et une lecture analytique des termes liés permettraient de séparer la projection géométrique, l'attache MITC et le coût de perçage. [Plan minimal et limites](LIMITATIONS.md). B5b n'a pas été lancé. Aucune proposition de recalibrage ou de promotion.
+
+
+**Portée des documents publics.** Consulter [`l02_b5a-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_b5a-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`PROTOCOL.md`](PROTOCOL.md)
+- [`HYPOTHESES.json`](HYPOTHESES.json)
+- [`GEOMETRY_FRAMES.md`](GEOMETRY_FRAMES.md)
+- [`SHA256SUMS`](SHA256SUMS)

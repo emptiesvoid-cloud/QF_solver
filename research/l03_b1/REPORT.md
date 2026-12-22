@@ -15,7 +15,7 @@ L'audit a examiné les résultats associés aux PR #183 et #184, dont le run ini
 
 Les artefacts GitHub, les manifestes, les résultats primaires, les reçus et le blob exact `cefe3e5a590e871434deb9ff6610b6bc3dc71503` sont reliés par leurs empreintes. Le hachage du modèle dans les jobs Windows tient compte des fins de ligne du checkout. La version installée est 0.3.0. Les origines de `qf_solver` et de `solveur` se trouvent dans le venv hors dépôt. La séquence publique archivée utilise `qf_solver.load_model`, `qf_solver.solve_model` et `qf_solver.save_result`. Les rapports de construction, les dépendances, les chemins d'import et la comparaison de la charge utile sont archivés. Le résultat public L01 est **PASS**, son audit reste **WARNING** sur la disponibilité de la qualification TET4 modale. Le contrôle natif des résidus s'intitule `PASS_CERTIFIED` dans le produit et porte sur les opérandes algébriques représentés.
 
-[PR #183](https://github.com/emptiesvoid-cloud/QF_solver/pull/183) · [PR #184](https://github.com/emptiesvoid-cloud/QF_solver/pull/184) · [Run initial](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49284142140) · [Run L01 relu](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49609538043) · [Run de la baseline](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49616468985) · [Rapport L03-A](https://github.com/emptiesvoid-cloud/QF_solver/blob/ee8ad7c07f040a5619ca3fae3fcfcafe2ad86b99/research/l03_a/REPORT.md) · [Provenance](PROVENANCE.json)
+Voir [PR #183](https://github.com/emptiesvoid-cloud/QF_solver/pull/183), [PR #184](https://github.com/emptiesvoid-cloud/QF_solver/pull/184) et [PR #210](https://github.com/emptiesvoid-cloud/QF_solver/pull/210) pour le transfert des preuves L01 et l’étude J23 TET10. Le résultat L03-A garde son avertissement de résidu terminal. Le [rapport L03-A](https://github.com/emptiesvoid-cloud/QF_solver/blob/ee8ad7c07f040a5619ca3fae3fcfcafe2ad86b99/research/l03_a/REPORT.md) décrit les limites du témoin. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## 2. Assemblage et stabilité
 
@@ -77,3 +77,6 @@ La relecture est supervisée sous Job Object Windows. Les reçus conservent les 
 Les **WARNING Newmark** de L01 et L03-A restent applicables, y compris les résidus terminaux déjà relevés. Un TET4 et trois DDL caractérisent ce système discret. La convergence modale spatiale et la convergence temporelle demeurent à établir. La dynamique HEX8-L1 reste hors qualification. Ce transfert ne promeut aucune qualification.
 
 [Protocole prospectif](PROTOCOL.md) · [Rejeu, archives et reçus](EVIDENCE.md) · [Sommes SHA-256](SHA256SUMS)
+
+
+**Portée des documents publics.** Consulter [`PROVENANCE.json`](PROVENANCE.json). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.

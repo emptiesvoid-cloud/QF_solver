@@ -45,24 +45,15 @@ La première voie emploie les circulations, le changement de repère explicite, 
 
 ## Archive publique et contrôle de reproduction
 
-[evidence.tar.xz](evidence.tar.xz) contient 287 entrées, inventaire compris, et pèse 37 790 252 octets. SHA-256 `07db91a83250e36bbfb2b9a85a033bc0232b48dfd13fabec8963ef37de1cb70c`. [ARCHIVE.json](ARCHIVE.json) lie son inventaire à l’archive. [SHA256SUMS](SHA256SUMS) couvre tous les fichiers livrés sauf le manifeste lui-même.
+La [projection publique partielle](../../docs/evidence/g03_public_archives/l02_b3f-projection.tar.xz) conserve les seuls membres retenus après revue. Les journaux, commandes et reçus retirés empêchent de reconstituer l’archive historique. Les anciens SHA-256 et manifestes ne valident pas cette projection. Le rejeu complet exige les originaux authentifiés.
 
 - `source` contient les tranches archivées, `native` les seize captures et `scripts` les sources du calcul.
 - `expected` contient les tables, les NPZ de points et les actions de travail. `incidents` conserve les comparaisons antérieures. `receipts` contient les reçus et journaux dont les chemins privés ont été remplacés. Les empreintes de journaux et commandes dans les reçus originaux désignent les originaux locaux. INDEX.json authentifie les copies publiques.
 - [replay.py](replay.py) extrait dans un dossier neuf après contrôle du SHA-256, de l’inventaire et des chemins. Il compare les scripts exécutés, vérifie les entrées, recalcule les tables et contrôle toutes les sorties. Le seul mode employé pour capture est `audit`, qui lit les tableaux existants. Ne pas exécuter capture sans cet argument.
 - [REPLAY.json](REPLAY.json) atteste 32 fichiers CSV/JSON identiques octet par octet et 167 tableaux identiques dans 17 NPZ. Le rejeu n’a pas besoin de la wheel. Aucune commande ne demande l’API du produit.
 
-Pour reproduire dans un espace Windows de revue vide, utiliser un dépôt isolé dans `repo`, une venv Python 3.13.1 dans `venv` à côté du dépôt, avec [requirements.txt](requirements.txt) et les scripts de supervision historiques. Le lanceur refuse une identité de superviseur différente, une horloge expirée ou l’occupation des verrous contrôlés. Les commandes suivantes partent du répertoire de revue neuf et créent sa propre horloge. Ne jamais réinitialiser celle d’une campagne en cours.
+La relecture historique utilisait un dépôt isolé, Python 3.13.1, [requirements.txt](requirements.txt) et les scripts de supervision. Elle exige les membres d’origine et ne peut pas être exécutée à l’identique depuis la projection publique.
 
-```powershell
-$study = 'repo/research/l02_b3f'
-$adapter = 'd4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584'
-if ((Test-Path clock.json) -or (Test-Path campaign.lock) -or (Test-Path jobs)) { throw 'Espace déjà utilisé' }
-New-Item -ItemType File -Path campaign.lock
-@{adapter=$adapter; epoch=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()} | ConvertTo-Json | Set-Content -Encoding utf8NoBOM clock.json
-& ./venv/Scripts/python.exe -B "$study/job.py" review replay.py verification
-if ($LASTEXITCODE) { throw 'Échec de la vérification' }
-Get-Content verification/REPLAY.json
-```
+La procédure de relecture historique dépend de l’archive complète et de ses reçus. Elle n’est pas autonome dans cet arbre.
 
 Le superviseur [job.py](job.py) contrôle un Job Windows à la fois, le commit à 2 Gio, la durée cumulée de 3 600 s et un fil BLAS. Les reçus du paquet jusqu’au premier rejeu représentent 80,12 s supervisées. Le [conditionnement final](PACK_RECEIPT.json) et le [rejeu final](REPLAY_RECEIPT.json) ajoutent 14,95 et 11,09 s. À ce stade le pic de commit vaut 173 371 392 octets, le pic RSS observé 147 898 368 octets et le nombre de descendants en sortie vaut zéro. Les opérations de publication et les journaux complets sont conservés côté Owner. La tête Git publiée, l’état de la PR et les contrôles CI réels sont enregistrés après création de la PR pour éviter une référence au propre commit d’un fichier.

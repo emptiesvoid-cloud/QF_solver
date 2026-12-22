@@ -10,6 +10,10 @@ approver: ""
 
 # Nonlinear example
 
+The historical example below retains its original evidence version.
+For 0.3.0, use the matching fixture, keep the maturity warning and see
+the [current method limits](../capabilities/0.3.0.md).
+
 This short example runs a repository fixture for the bounded
 Total-Lagrangian TET4 static route. It demonstrates that the CLI route can run;
 it is not a qualification claim. The solver intentionally reports a
@@ -18,7 +22,7 @@ it is not a qualification claim. The solver intentionally reports a
 ## 1. Input
 
 Use the checked-in fixture
-[`examples/tet4_geometric_nonlinear_static.json`](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/examples/tet4_geometric_nonlinear_static.json).
+[`examples/tet4_geometric_nonlinear_static.json`](https://github.com/emptiesvoid-cloud/QF_solver/blob/59bd232785db66a56594c45f797d4dc4a1b99833/examples/tet4_geometric_nonlinear_static.json).
 It defines a small static TET4 problem using the geometric-nonlinear analysis
 route.
 
@@ -66,7 +70,7 @@ another mesh, element family, constitutive model, or load path.
 
 ## 4. Applicable limitation
 
-The current geometric campaign covers selected Total-Lagrangian St.
+The cited historical geometric campaign covers selected Total-Lagrangian St.
 Venant–Kirchhoff static serial TET4/HEX8 cases with explicit deformation and
 formulation bounds. The final audit recorded `GO_WITH_LIMITATIONS` without a
 maturity promotion. This example is a convenient smoke test, not a replacement

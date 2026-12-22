@@ -512,9 +512,9 @@ La promotion exige simultanement :
 3. MIT, copies auteurs des publications MITC,
    <https://web.mit.edu/kjb/www/Principal_Publications/>.
 4. Code_Aster, formulation DKT/DST,
-   <https://www.code-aster.org/V2/doc/v12/en/man_r/r3/r3.07.03.pdf>.
+   <https://code-aster.org/doc/v17/manuals/man_r/r3/r3.07.03/index.html> (notice v17, référence historique v12).
 5. Code_Aster, commande `DYNA_VIBRA`,
-   <https://www.code-aster.org/V2/doc/v14/en/man_u/u4/u4.53.03.pdf>.
+   <https://code-aster.org/doc/v17/manuals/man_u/u4/u4.53.03/index.html> (notice v17, référence historique v14).
 6. Newmark, *A Method of Computation for Structural Dynamics*, 1959,
    <https://doi.org/10.1061/JMCEA3.0000098>.
 

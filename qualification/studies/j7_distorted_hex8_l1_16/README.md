@@ -8,7 +8,7 @@ Le résultat porte sur le prototype L1, le 16×2×2, la traction répartie gelé
 
 Le domaine est \(0\le x\le20\) m et \(0\le y,w\le1\), avec \(z=0,04w+0,0003x(y-0,5)\) en mètres. Les 27 translations des neuf points de \(x=0\) sont fixées à zéro. Le matériau isotrope a \(E=1\) MPa et \(\nu=0,495\), stocké en binary64. La traction en bout vaut \(-400|y-0,5||w-0,5|e_z\) en N/m². Son intégration sur la trace Q1 donne neuf forces de \(-1/9\) N verticales et neuf poids de lecture \(+1/9\). Le torseur nominal en O est \((0,0,-1)\) N et \((-0,5\,;\,20\,;\,0)\) N·m. La flèche est la moyenne pondérée de \(u_z\) conjuguée à cette traction. Le signe négatif correspond au sens de la charge. [Modèle chargé](data/loaded.json)
 
-Le code produit de référence est `1401d8e786b6ffeaff36ba82372f0201fff1a76e`. La wheel a fourni le modèle, les appuis et les forces. Le calcul sous charge a utilisé l’assemblage L1 externe, une factorisation LU en binary64 et une accumulation à 70 chiffres. Le journal de capture identifie une résolution L1 initialisée à zéro, suivie d’une relecture dans un autre processus. Le [reçu READY](data/READY.json) précède la [réservation](data/reservation.json). Le [ledger](data/ledger-final.json) est **COMPLETE**, 1/1, zéro retry. La [validation](data/validation.json) conclut **ARCHIVE_VALID** après 27,31 s et un pic RSS arbre de 427,93 Mio. [Capture](data/capture.json) · [État scellé](data/state.npz) · [Provenance](provenance.json)
+Le témoin de recherche conserve un calcul sous charge suivi d’une relecture indépendante. Le ledger indique COMPLETE, 1/1 sans reprise. La validation historique indique ARCHIVE_VALID. Les pièces non redistribuées ne permettent pas de répéter la capture à partir de cette page. La qualification de l’observable natif est décrite séparément.
 
 ### Flèche, équilibre et stabilité
 
@@ -32,14 +32,23 @@ Terra a recalculé les actions des 32 paires à partir de la géométrie stocké
 
 ## Rejeu et provenance
 
-Depuis la racine du dépôt, avec Python standard 3.11 ou supérieur.
+Les pièces de recherche non publiées restent hors redistribution. Les anciens scripts de vérification dépendaient de pièces scellées, dont le certificat continu et les opérateurs. Un rejeu intégral exige ces entrées et les droits correspondants. Les résultats décrivent le témoin figé, ses bilans et ses contre-exemples. Aucun calcul sous charge ne peut être reproduit à partir de cette seule page.
 
-~~~text
-python -I -S -B qualification/studies/j7_distorted_hex8_l1_16/verify.py
-python -I -S -B qualification/studies/j7_distorted_hex8_l1_16/verify_limits.py
-python -I -B qualification/studies/j7_distorted_sri_mean_030/verify.py
-~~~
 
-Les deux premiers scripts lisent uniquement des chemins relatifs à leur fichier. Ils vérifient les empreintes des pièces publiées, les liens scellés entre l’état et le ledger, la lecture exacte des deux mots, les bilans par intervalles et les références analytiques des deux contre-exemples. Ils terminent avec zéro réservation et zéro résolution sous charge. Le troisième script relit le témoin HEX8-SRI déjà présent.
+## Extraits publics de la préparation
 
-Le dossier contient toutes les pièces nécessaires à ce rejeu. Pour consulter les journaux complets, le banc d’origine et son manifeste d’exécution, demander au dépositaire de la campagne la copie de `J7-L1-16.zip` conservée au dossier `QF-J7-HEX8-EAS-L1-16`. Vérifier son SHA-256 `7e01315ee1b632ff2fb46d99fc96efc1ed9d6da9a4d5855182bb0e36c27bbde0`, puis les empreintes de `manifeste-preuves.json` à l’intérieur. La sélection publiée conserve les octets d’origine. Pour le certificat, la relecture, les reçus Terra et les preuves locales emballés en gzip, les octets JSON d’origine se retrouvent par décompression. [Empreintes et sélection](provenance.json)
+- [Préparation du prototype](../../../docs/evidence/g03_public_projection/7d31a06affa48b00411e.json)
+
+Ces extraits JSON ont leurs propres empreintes. Ils décrivent les contrôles historiques sans restituer les fichiers d’origine, les journaux ou le contexte d’exécution. Ils ne permettent aucun rejeu à l’identique.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`data/reservation.json`](data/reservation.json)
+- [`data/ledger-final.json`](data/ledger-final.json)
+- [`data/validation.json`](data/validation.json)
+- [`data/capture.json`](data/capture.json)
+- [`data/state.npz`](data/state.npz)
+- [`provenance.json`](provenance.json)

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "At the 2026-12-21 candidate freeze, QF Solver 0.3.0 is an unreleased candidate. Use concept DOI 10.5281/zenodo.22697897 to cite the project across versions."
+message: "Cite this software as QF Solver 0.3.0 within its documented scope. Use concept DOI 10.5281/zenodo.22697897 to cite the project across versions without asserting a release date or version DOI."
 type: software
 title: "QF Solver"
 version: "0.3.0"

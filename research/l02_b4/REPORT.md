@@ -2,7 +2,7 @@
 
 **Décision pour 0.3.0.** Conserver les restrictions des deux familles. MITC3 retourne les quatre états mais échoue aux deux objectifs de déplacement fin. MITC4 est refusé quatre fois par le contrôle natif de moment. Les huit chargements et les huit contrôles de présence des champs sont conformes. Aucun changement de formulation ou de qualification.
 
-[Protocole et rejeu](METHODS.md) · [Contrat gelé](contract.json) · [Références](references.json) · [CSV](results.csv) · [Données et couplages](results.json) · [Archive publique](L02-B4-public.zip) · [Empreintes](archives.json)
+[Protocole et vérification](METHODS.md) · [Contrat gelé](contract.json) · [Références](references.json) · [CSV](results.csv) · [Données et couplages](results.json) · [Empreintes historiques](archives.json). L’archive intégrale a été retirée de la distribution publique.
 
 ## 1. Huit tentatives, sans relance
 
@@ -135,3 +135,6 @@ Le temps du job inclut Python, les observateurs et l’écriture des preuves. Le
 **Suite minimale proposée, non exécutée.** Isoler le premier quadrilatère M1 et ses quatre coordonnées projetées comme témoin. Imposer les six mouvements rigides, puis comparer travail virtuel et moment aux deux jeux de bras, sans résolution globale. Ce test local séparerait l’effet cinématique de projection de la récupération de champs. Conserver MITC3 dans l’étude séparée du cisaillement et du perçage. Ne pas étendre le domaine d’emploi depuis deux seuls raffinements.
 
 Les limites antérieures persistent. [B1](https://github.com/emptiesvoid-cloud/QF_solver/blob/aa3edf541a14dc27da97c71a10d585f68bc20402/research/l02_b1/REPORT.md) conserve les écarts de cisaillement MITC3 de 74,8049 % et 15,8114 % au seuil de 10 %. [B2b](https://github.com/emptiesvoid-cloud/QF_solver/blob/95c5274b51b579d5ccc98b8ace8ee7a93c9feb4e/research/l02_b2b/REPORT.md) conserve les distances de 7,7895 % puis 1,4204 % pour MITC3, 1,4445 % puis 0,1883 % pour MITC4 sur facettes planes. Les réserves de quadrature, TET4 N3 et L01 historique restent inchangés. Aucun calcul B3, aucune variante très mince, aucun changement de seuil.
+
+
+La [notice sur les archives de rejeu](../../docs/evidence/g03_public_projection/ARCHIVE_LIMITATIONS.md) précise les limites de diffusion et de vérification des pièces natives. Les résultats décrits ici conservent leur statut historique.

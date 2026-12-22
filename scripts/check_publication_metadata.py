@@ -138,10 +138,11 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
     if candidate:
         published = _released_versions(changelog)
         current = re.findall(r"(?i)current QF Solver release is\s+`([^`]+)`", readme)
-        _require(f"This source describes the unpublished QF Solver {version} technical candidate." in readme,
-                 "README.md must identify the unpublished source candidate", failures)
-        _require(bool(published) and version not in published and current == published[:1],
-                 "README.md must identify only the latest published release as current", failures)
+        normalized_readme = " ".join(readme.split())
+        _require(f"QF Solver {version} is a bounded release" in normalized_readme,
+                 "README.md must identify the bounded release scope", failures)
+        _require(bool(published) and version not in published and not current,
+                 "README.md must avoid an unverified current release claim and retain the released history", failures)
         for path, page in (("docs/index.md", index), ("capability index", capabilities)):
             claims = re.findall(r"(?mi)^\*\*Current published release:\*\*\s*`([^`]+)`", page)
             _require(bool(published) and claims == published[:1] and "**Current release documentation:" not in page,
@@ -216,11 +217,16 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
         heading = re.search(rf"(?mi)^##\s+{re.escape(version)}\s+-\s+([^\n]+)", changelog)
         _require(heading is not None, "CHANGELOG.md must contain this version's entry", failures)
         if heading is not None:
-            _require(
-                "candidate" in heading.group(1).lower() and "not published" in heading.group(1).lower(),
-                "PRE_PUBLICATION changelog entry must remain explicitly unpublished",
-                failures,
-            )
+            if candidate:
+                _require(heading.group(1).strip().lower() == "bounded release",
+                         "PRE_PUBLICATION changelog must describe the bounded release without asserting publication",
+                         failures)
+            else:
+                _require(
+                    "candidate" in heading.group(1).lower() and "not published" in heading.group(1).lower(),
+                    "PRE_PUBLICATION changelog entry must remain explicitly unpublished",
+                    failures,
+                )
         released = _released_versions(changelog)
         _require(bool(released), "CHANGELOG.md must retain an explicit latest published entry", failures)
         latest_published = released[0] if released else None

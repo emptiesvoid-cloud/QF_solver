@@ -4,7 +4,7 @@
 
 **Verdict B · PASS pour le modèle E1 exact.** Une seule invocation publique et une seule résolution globale ont été effectuées. Le modèle MITC4 40×32, 20 mm, coplanaire et distordu selon B1 passe les cinq critères de précision et les bilans. L’API a retourné `PASS` sur `EXPERIMENTAL_ROUTE` avec politique `WARNING`. La proposition E1 porte sur les observables et le modèle scellé, y compris le chargement, l’appui, la famille de distorsion utilisée à ce niveau et la route direct/SciPy. Le statut générique reste expérimental.
 
-[Proposition](DOCUMENTARY_QUALIFICATION_PROPOSAL.md) · [Décision Owner](OWNER_DECISION_DRAFT.md) · [Méthodes et rejeu](METHODS.md) · [Matrice CSV](EVIDENCE_MATRIX.csv) · [Matrice JSON](EVIDENCE_MATRIX.json) · [Comparaison](COMPARISON.json) · [Archive](E1-public.zip) · [Manifeste](SHA256SUMS)
+Le [dossier Q2, PR #196](https://github.com/emptiesvoid-cloud/QF_solver/pull/196) présente la proposition documentaire, la portée E1 et les comparaisons bornées. Le modèle MITC4 40×32, 20 mm, coplanaire et distordu a satisfait les critères étudiés avec un statut de route expérimentale. Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique. Documents conservés. [Proposition](DOCUMENTARY_QUALIFICATION_PROPOSAL.md) · [Méthodes et rejeu](METHODS.md).
 
 ## Précision E1 et comparateurs
 
@@ -44,7 +44,7 @@ La Jacobienne E1 est positive aux coins naturels, aux points opérateur, aux poi
 
 Les déplacements des DDL imposés et les réactions libres valent exactement zéro. Les réactions d’appui de la lecture primaire sont égales aux lignes bloquées de Ku−f et opposées aux charges à l’échelle des bilans. Le résidu L² natif rapporté vaut 8,4516×10⁻¹¹ pour le garde distinct 10⁻⁷. La reconstruction des énergies élémentaires avec la quadrature native satisfait l’identité d’énergie avec un écart relatif 6,6508×10⁻¹³. L’écart maximal Q8/Q12 aux échelles physiques vaut 5,5511×10⁻¹⁶ et celui des rapports bruts définis 6,3897×10⁻¹⁴. Les dénominateurs nuls restent indéfinis dans le tableau brut. L’écart de l’énergie Q12 à l’énergie opérateur vaut 2,1124×10⁻⁶ relativement à l’énergie opérateur. Ces comparaisons répondent à trois contrôles distincts. [Métriques](METRICS.json) · [Contre-lecture](COUNTERCHECK.json)
 
-Les 1 280 centres et faces sont disponibles dans l’export natif. L’accord relatif aux centres avec la reconstruction vaut 1,2043×10⁻¹⁵ pour M et 3,3431×10⁻¹³ pour Q. N est nul par les deux voies. Les moyennes brutes B1 ont été relues. La reconstruction à état fixé du contrat B2a marque **1 353 nœuds compatibles**, et la rotation indépendante donne un écart absolu maximal de 1,034×10⁻²⁵. Cette dernière lecture ne devient pas un champ natif de la wheel B1. Les intégrales Q12 des champs restent reconstruites, et les champs **natifs distribués** restent `NOT_VERIFIED_NATIVE_POST`. [Décision E1](E1_DECISION.json) · [Résultat public natif dans l’archive](E1-public.zip)
+Les 1 280 centres et faces E1 étaient disponibles dans l’export natif. L’accord relatif aux centres avec la reconstruction valait 1,2043×10⁻¹⁵ pour M et 3,3431×10⁻¹³ pour Q. La lecture B2a à état fixé marquait 1 353 nœuds compatibles. Les intégrales Q12 sont reconstruites et les champs natifs distribués restent `NOT_VERIFIED_NATIVE_POST`. Voir [PR #196](https://github.com/emptiesvoid-cloud/QF_solver/pull/196). Les archives retirées et les données tierces ne sont pas redistribuées ici. Ce résumé ne permet pas un rejeu à l’identique.
 
 ## Provenance et intégrité
 
@@ -59,3 +59,18 @@ La première lecture postérieure au solve a écrit les métriques et les bilans
 Sur `cf06504f`, les résultats réels sont `SUCCESS` pour [logiciel, 175 tests et 1 ignoré](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49509778977), [distribution, 8 cellules](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49509778940) et [L01, 26 jobs](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49509778970). [Quality](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49509778942) est `SKIPPED` sur ce push. Les CI exactes de Q1 et leurs `SKIPPED` restent tracés, avec [L01 historique FAIL](https://github.com/emptiesvoid-cloud/QF_solver/actions/runs/49389136044). La PR Q2 documentaire est publiée avec `[skip ci]` pour respecter la limite d’une nouvelle résolution globale. Ce marqueur ne vaut ni contrôle exécuté ni succès de CI sur la PR. L01 s’abonne à l’ouverture des PR, y compris en brouillon. [Règle GitHub](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
 
 **Suite proposée, B5.** Le crochet de Raasch sous charge répartie répond à la torsion transmise et au cisaillement parasite sur une géométrie différente de la poutre vrillée. Préparer les deux arcs, la section 20×2 in, E=3 300 psi, ν=0,35, la charge de 0,05 lbf/in sur toute la rive et le déplacement signé suivant Z. La référence 5,022 in est une estimation extrapolée en 3D. Geler appui, orientation de la charge, critères de moment et de travail, et arrêter au prévol si les facettes ou la route ne permettent pas cette comparaison. Aucun B5 n’est lancé. Une décision Owner et une discussion disponible précèdent la nouvelle campagne. [Krysl et Chen §6.6](https://doi.org/10.1007/s11831-022-09798-5)
+
+
+**Portée des documents publics.** Consulter [`l02_q2-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_q2-projection.tar.xz), [`l02_q2-projection.tar.xz`](../../docs/evidence/g03_public_archives/l02_q2-projection.tar.xz). Les pièces expurgées conservent les informations publiables de cette étape. Les empreintes historiques se rapportent aux originaux. Elles ne permettent pas d’authentifier les copies publiques ni de reconstituer les contextes retirés.
+
+
+### Repères pour la lecture des résultats
+
+Ces pièces documentent l’étude initiale. Elles se consultent séparément des archives retirées. Les empreintes et reçus identifient les opérations historiques et ne démontrent pas un nouveau rejeu.
+
+- [`OWNER_DECISION_DRAFT.md`](OWNER_DECISION_DRAFT.md)
+- [`EVIDENCE_MATRIX.csv`](EVIDENCE_MATRIX.csv)
+- [`EVIDENCE_MATRIX.json`](EVIDENCE_MATRIX.json)
+- [`COMPARISON.json`](COMPARISON.json)
+- [`SHA256SUMS`](SHA256SUMS)
+- [`E1_DECISION.json`](E1_DECISION.json)

@@ -1,3 +1,5 @@
+> **Projection publique expurgée.** Les chemins locaux ont été masqués. Les résultats, statuts et seuils historiques sont inchangés ; ce document n’est pas l’original scellé. Voir la [notice de provenance](../../../docs/evidence/g03_public_projection/NOTICE.md).
+
 # Témoin expérimental MITC3 modal 24×6
 
 Sur la console isotrope plane de R2 `dev-e96b4a59bec7`, le modèle chargé doit
@@ -56,16 +58,16 @@ Depuis un dossier hors checkout et vide pour les nouveaux résultats,
 avec la wheel candidate installée dans le venv utilisé par la commande :
 
 ```powershell
-$python = 'C:/qf_m3_modal_bound_evidence/venv/Scripts/python.exe'
-$replay = 'C:/qf_m3_modal_bound/research/shell_modal_030/mitc3_bounded/replay.py'
-$zip = 'C:/qf_m3_modal_r2_evidence/MITC3-MODAL-030-24x6-R2-physical-evidence.zip'
-$oracle = 'C:/qf_m3_modal_r2_evidence/offline/dev-e96b4a59bec7/exact-residuals.json'
+$python = '[LOCAL_PATH_WITHHELD_001]'
+$replay = '[LOCAL_PATH_WITHHELD_002]'
+$zip = '[LOCAL_PATH_WITHHELD_003]'
+$oracle = '[LOCAL_PATH_WITHHELD_004]'
 & $python -B -P $replay --arm numerical --archive $zip --oracle $oracle --output numeric.json
 & $python -B -P $replay --arm api --archive $zip --output api-final.json
 & $python -B -P $replay --arm cli --archive $zip --output cli-final.json
 ```
 
-Le rejeu a chargé Python 3.13.1 depuis le venv (base `C:/Python313/python.exe`)
+Le rejeu a chargé Python 3.13.1 depuis le venv (base `[LOCAL_PATH_WITHHELD_005]`)
 et NumPy 2.2.6 et SciPy 1.15.2 depuis le user-site Python, comme R2.
 Les chemins d’importation et les empreintes des modules du garde sont
 consignés dans les sorties. La wheel et ses 534 fichiers de paquet ont

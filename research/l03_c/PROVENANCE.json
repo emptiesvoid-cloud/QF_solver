@@ -7,8 +7,8 @@
   "model_sha256": "bcbaac278293528336588ceb06f0a6745f11de265b5936a7749e2a8f0817efe9",
   "installed_wheel_sha256": "6cfc60c9a27a4ee3914bc86cff5c7c1813b30dc91aef50b438ece08da7fb0eb5",
   "imports": {
-    "qf_solver": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\qf_solver\\__init__.py",
-    "solveur": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\solveur\\__init__.py"
+    "qf_solver": "[LOCAL_PATH_WITHHELD_001]",
+    "solveur": "[LOCAL_PATH_WITHHELD_002]"
   },
   "equal_archive_and_baseline_wheel_members": 657,
   "archive_commit": "5300c848c3908b248cdc355327105fc070441b3e",
@@ -99,7 +99,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_003]",
       "version": "0.3.29",
       "threading_layer": "pthreads",
       "architecture": "Haswell"
@@ -109,7 +109,7 @@
       "internal_api": "openblas",
       "num_threads": 1,
       "prefix": "libscipy_openblas",
-      "filepath": "E:\\qf_l03_c_20261215\\venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "filepath": "[LOCAL_PATH_WITHHELD_004]",
       "version": "0.3.28",
       "threading_layer": "pthreads",
       "architecture": "Haswell"

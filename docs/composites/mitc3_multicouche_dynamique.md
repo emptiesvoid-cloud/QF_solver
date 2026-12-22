@@ -81,7 +81,11 @@ dans son image Docker epinglee avec `DST / DEFI_COMPOSITE`.
 | Residu modal QF_solver | `3,86e-09` | `1e-07` | PASS |
 | Residu dynamique QF_solver | `1,09e-11` | `1e-07` | PASS |
 
+
 ![Correlation dynamique MITC3+ multicouche / Code_Aster](../assets/reviews/mitc3_laminate_code_aster_comparison.png)
+
+Sur cette plaque MITC3+ multicouche, la comparaison Code_Aster porte sur les quatre premières fréquences, l’historique de déplacement en pointe et la réponse harmonique sous résonance. Les écarts consignés restent dans les seuils de cette campagne.
+
 
 ```powershell
 python .\scripts\run_code_aster_mitc3_laminate_dynamic_vnv.py `
@@ -112,7 +116,11 @@ sous le seuil de stabilisation de `0,2 %`. Cette preuve ferme la contrainte
 par pli pour un champ membranaire affine plan, mais ne demontre ni contrainte
 interlaminaire, ni bord libre, ni comportement sur coque courbe.
 
+
 ![Contraintes par pli MITC3+ / CalculiX S6](../assets/reviews/mitc3_laminate_ply_stress_calculix.png)
+
+Le contrôle par pli compare les contraintes planes du patch membranaire affine aux résultats CalculiX S6. Le raffinement et le seuil externe sont documentés dans le tableau. La comparaison exclut les contraintes interlaminaires et les bords libres.
+
 
 ```powershell
 python .\scripts\run_calculix_mitc3_laminate_ply_stress_vnv.py `

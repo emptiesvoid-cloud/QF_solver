@@ -9,6 +9,10 @@ approver: ""
 
 # Known limitations
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 These limitations apply to the cumulative QF Solver 0.2.11 surface.
 Every result is bounded by its element family,
 formulation, mesh, loads, boundary conditions, constitutive model, solver, and

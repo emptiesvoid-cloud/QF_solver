@@ -77,24 +77,11 @@ sample only and do not qualify TET10 or establish formulation equivalence.
 
 The detailed paired report is
 [`public_volumetric_tet10_results.md`](public_volumetric_tet10_results.md),
-with machine-readable results in
-[`public_volumetric_tet10_results.json`](public_volumetric_tet10_results.json).
+which describes the sampled cases. The original machine-readable record is separate. The archived sample contains 17 PASS and 7 audit FAIL results. The [source library](https://github.com/FreeCAD/FreeCAD-library) provides geometry, subject to its attribution terms. Individual provenance is recorded in the manifest.
 
 ## Reproduction
 
-With the optional pinned Gmsh dependency installed:
-
-```text
-python scripts/public_volumetric_dataset.py --limit 100
-python scripts/run_public_volumetric_cases.py --timeout 120
-python scripts/run_public_volumetric_tet10.py --count 24 --timeout 120 --max-nodes 10000
-```
-
-The second command writes the compact report
-`public_volumetric_qf_results.json` and removes per-case runtime results to
-avoid turning a large displacement field into versioned evidence.
-The case-by-case failure classification is recorded in
-[`public_volumetric_triage.md`](public_volumetric_triage.md).
+The counts above describe the archived 0.2.6 campaign. Raw STEP files and generated meshes were held in a local cache. They are not redistributed as part of this document. The historical commands depended on those inputs and the optional Gmsh environment. Recreating the complete campaign requires separately available, appropriately licensed inputs. The public reports allow inspection of the recorded outcomes.
 
 ## Provenance and limitations
 
@@ -116,3 +103,13 @@ The case-by-case failure classification is recorded in
   is not available in this corpus snapshot.
 - The corpus does not qualify stresses, convergence, element formulations or
   material behavior, and it is not a replacement for element-level V&V.
+
+
+The [public extract of the TET10 geometry sample](../../docs/evidence/g03_public_projection/7155eb4eafcbaacb868b.json) records the available details. It is a derived summary with a separate digest. The original file and its execution context cannot be reconstructed from this extract.
+
+
+### Supporting records
+
+These sources document the original study. Reading them does not require the withheld replay package. The recorded hashes retain the identities of the historical files.
+
+- [`public_volumetric_triage.md`](public_volumetric_triage.md)
