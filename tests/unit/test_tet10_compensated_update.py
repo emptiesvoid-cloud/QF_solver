@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 from scipy.sparse import eye
 
+from solveur.core.errors import NumericalConvergenceError
 from solveur.core.nonlinear.iteration import solve_full_newton
 from solveur.core.nonlinear.linear_solver import NonlinearLinearSolverAdapter
 from solveur.core.nonlinear.state import NonlinearState
@@ -42,7 +43,7 @@ def test_newton_promotion_next_correction_and_guard_failure(monkeypatch):
     def reject(*args):
         raise ValueError("synthetic guard rejected")
     monkeypatch.setattr(NonlinearLinearSolverAdapter,"solve",reject)
-    with pytest.raises(Exception,match="synthetic guard rejected"):
+    with pytest.raises(NumericalConvergenceError,match="synthetic guard rejected"):
         solve_full_newton(AlgebraicDouble(),np.array([0.,1.,1.]),np.array([0]),**kwargs)
     assert state.digest==initial_digest and len(accepted)==2
     def interrupt(*args):

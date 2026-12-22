@@ -41,11 +41,10 @@ def sheet(variant="N", *, pair=False):
     }
 
 
-def closed(doc, *, thin):
+def closed(doc, *, thin, causes=("MITC4D_PUBLIC_EXCLUDED",)):
     model = qf.experimental_model_from_dict(doc)
     report = qf.inspect_experimental_model(model)
     assert not report.available and not report.domain_verified and report.qualification == "NONE"
-    causes = ("MITC4D_PUBLIC_EXCLUDED",)
     if thin:
         causes = ("THIN_ROUTE_NOT_ADMITTED", "INDEPENDENT_ATTESTATION_REQUIRED")
     assert tuple(c.value for c in report.causes) == causes
@@ -133,7 +132,7 @@ def plate(origin):
 def test_rotated_rounding_cell_has_an_actual_plane_witness(origin):
     doc = plate(origin)
     source = deepcopy(doc)
-    model = closed(doc, thin=False)
+    model = closed(doc, thin=False, causes=("HCT_DOMAIN_NOT_ADMITTED",))
     assert model.to_dict() == source == doc
     doc["nodes"][1][0] = math.nextafter(doc["nodes"][1][0], math.inf)
     doc["nodes"][1][0] = math.nextafter(doc["nodes"][1][0], math.inf)

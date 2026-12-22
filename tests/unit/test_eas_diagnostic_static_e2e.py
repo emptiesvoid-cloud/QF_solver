@@ -25,8 +25,10 @@ def route(monkeypatch):
     monkeypatch.setattr(static.LinearSolverPolicy, "assess", lambda *a: SimpleNamespace(recommended_method="direct"))
     monkeypatch.setattr(static.LinearSolverPolicy, "enforce_method_contract", lambda *a: None)
     monkeypatch.setattr(static, "select_backend", lambda *a, **k: SimpleNamespace(selected="scipy"))
-    model = SimpleNamespace(contacts=[], elements=[SimpleNamespace(type="HEX8_EAS_EXPERIMENTAL")],
-                            analysis=SimpleNamespace(method="direct", parameters={"experimental_eas_exact_residual_diagnostic": True}),
+    model = SimpleNamespace(contacts=[], distributed_loads=[], concentrated_masses=[], loads=[],
+                            elements=[SimpleNamespace(type="HEX8_EAS_EXPERIMENTAL")],
+                            analysis=SimpleNamespace(type="linear_static", method="direct",
+                                                     parameters={"experimental_eas_exact_residual_diagnostic": True}),
                             dof_manager=lambda: SimpleNamespace(ndof=2), linear_constraints=lambda: [], node_count=2)
 
     def execute(matrix, rhs, candidate, *, enabled=True, family="HEX8_EAS_EXPERIMENTAL"):

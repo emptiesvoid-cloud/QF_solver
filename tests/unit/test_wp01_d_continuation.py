@@ -30,6 +30,12 @@ from solveur.io.nonlinear_checkpoint import NpzNonlinearCheckpointStore
 from tests.unit.test_analysis_features import elastoplastic_tet4_model, nonlinear_tet4_model
 
 
+# G03 rights catalogue maps the historical baseline to this public projection.
+WP01_D_PUBLIC_BASELINE = (
+    Path(__file__).resolve().parents[2] / "docs/evidence/g03_public_projection/79ff4bfaa18c5c22ae85.json"
+)
+
+
 def _state() -> NonlinearState:
     return NonlinearState(
         displacement=np.zeros(2),
@@ -276,7 +282,7 @@ def test_t46_arc_length_radius_shrink_is_next_trial_policy_only(monkeypatch: pyt
 
 
 def test_t47_turning_point_matches_wp01d_baseline() -> None:
-    baseline = json.loads(Path("qualification/0_2_9/wp01_d_baseline.json").read_text(encoding="utf-8"))
+    baseline = json.loads(WP01_D_PUBLIC_BASELINE.read_text(encoding="utf-8"))
     expected = next(item for item in baseline["cases"] if item["name"] == "arc_length_turning_point")
     model = nonlinear_tet4_model(method="arc_length")
     model.analysis.parameters.update(
@@ -300,7 +306,7 @@ def test_t47_turning_point_matches_wp01d_baseline() -> None:
 
 
 def test_t48_adaptive_radius_matches_wp01d_baseline() -> None:
-    baseline = json.loads(Path("qualification/0_2_9/wp01_d_baseline.json").read_text(encoding="utf-8"))
+    baseline = json.loads(WP01_D_PUBLIC_BASELINE.read_text(encoding="utf-8"))
     expected = next(item for item in baseline["cases"] if item["name"] == "arc_length_adaptive_radius")
     model = nonlinear_tet4_model(method="arc_length")
     model.analysis.parameters.update(

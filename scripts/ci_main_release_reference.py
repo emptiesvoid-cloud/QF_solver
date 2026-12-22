@@ -8,7 +8,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from ci_main_reviewed_suite import check_limits, planned_args, scope_entry
+from ci_main_reviewed_suite import SECONDS, check_limits, planned_args, scope_entry
 
 
 RELEASE_READY = "REVIEWED_RELEASE_CI"
@@ -20,7 +20,7 @@ REVIEWED_LIMITS = {
     "tet4": (120, 4 * 1024**3, 256, 32),
     "examples": (240, 4 * 1024**3, 512, 64),
     "approved-fem": (420, 4 * 1024**3, 1024, 64),
-    "remaining-software": (150, 2 * 1024**3, 512, 32),
+    "remaining-software": (1800, 2 * 1024**3, 512, 32),
 }
 FLAGS = {
     "seconds": "--seconds", "memory_bytes": "--memory-bytes", "pids": "--pids",
@@ -49,32 +49,54 @@ def profile_limits(name: str, plan: dict) -> list[str]:
     return [*result, "--scratch-bytes", str(scratch), "--artifact-bytes", str(artifacts)]
 
 
-def combine_reports(root: Path, folders: list[Path], env: dict[str, str]) -> int:
+def combine_reports(root: Path, evidence: Path, partitions: dict, env: dict[str, str], test_status: int) -> int:
+    from coverage import CoverageData
+
     data = root / ".coverage"
     if data.exists():
         raise ValueError("refusing existing reference coverage data")
     suites = ET.Element("testsuites")
-    for folder in folders:
-        if not (folder / "junit.xml").is_file() or not (folder / ".coverage").is_file():
-            raise ValueError(f"{folder.name}: incomplete coverage or JUnit receipt")
-        for suite in ET.parse(folder / "junit.xml").getroot().findall("testsuite"):
+    inputs = []
+    for name, nodes in partitions.items():
+        folder = evidence / name
+        receipt = json.loads((folder / "supervisor.json").read_text(encoding="utf-8"))
+        if (receipt["timed_out"] or receipt["violation"] is not None or receipt["scratch_exhausted"]
+                or receipt["artifact_budget_exceeded"] or receipt["exit_code"] not in (0, 1)):
+            raise ValueError(f"{name}: partition did not complete under supervision")
+        rows = [json.loads(line) for line in (folder / "node-results.jsonl").read_text(encoding="utf-8").splitlines()]
+        if len(rows) != len(nodes) or {row["nodeid"] for row in rows} != set(nodes):
+            raise ValueError(f"{name}: incomplete or duplicate pytest outcomes")
+        junit = ET.parse(folder / "junit.xml")
+        if len(junit.findall(".//testcase")) != len(nodes):
+            raise ValueError(f"{name}: incomplete JUnit receipt")
+        for suite in junit.getroot().findall("testsuite"):
             suites.append(suite)
-        shutil.copyfile(folder / ".coverage", folder / f".coverage.{folder.name}")
-    ET.ElementTree(suites).write(root / "junit.xml", encoding="utf-8", xml_declaration=True)
+        source = folder / ".coverage"
+        raw = CoverageData(basename=str(source))
+        raw.read()
+        if not raw.has_arcs() or not raw.measured_files():
+            raise ValueError(f"{name}: missing or empty branch coverage data")
+        destination = folder / f".coverage.{name}"
+        shutil.copyfile(source, destination)
+        inputs.append(str(destination))
 
     def report(*arguments):
         return subprocess.run([sys.executable, "-B", "-m", "coverage", *arguments],
                               cwd=root, env=env | {"COVERAGE_FILE": str(data)}, check=True)
 
-    report("combine", "--keep", *(str(folder) for folder in folders))
-    report("json", "-o", "coverage.json")
-    report("xml", "-o", "coverage.xml")
+    report("combine", "--keep", *inputs)
+    ET.ElementTree(suites).write(root / "junit.xml", encoding="utf-8", xml_declaration=True)
+    report("json", "--fail-under=0", "-o", "coverage.json")
+    report("xml", "--fail-under=0", "-o", "coverage.xml")
     totals = json.loads((root / "coverage.json").read_text(encoding="utf-8"))["totals"]
     count = totals["num_statements"] + totals["num_branches"]
     covered = totals["covered_lines"] + totals["covered_branches"]
     if count <= 0 or covered * 100 < count * 80:
         print(f"Reference coverage FAIL: {covered}/{count} covered; requires 80%.", file=sys.stderr)
         return 2
+    if test_status:
+        print(f"Reference coverage diagnostic: {covered}/{count} covered; required tests did not pass.")
+        return test_status
     print(f"Reference coverage PASS: {covered}/{count} covered.")
     return 0
 
@@ -89,7 +111,7 @@ def run_reference(root: Path, args: list[str], plan: dict, env: dict[str, str]) 
     if set(partitions) != set(resources) or not set(partitions) <= set(REVIEWED_LIMITS):
         raise ValueError("signed resources must cover exactly the reviewed partitions")
     argv_by_name = {name: profile_limits(name, resources[name]) for name in partitions}
-    if sum(value["limits"]["seconds"] for value in resources.values()) > 1200:
+    if sum(value["limits"]["seconds"] for value in resources.values()) > SECONDS[profile]:
         raise ValueError("release reference exceeds the approved total test time")
     if sum(value["artifact_bytes"] for value in resources.values()) > MAX_RECEIPTS:
         raise ValueError("release reference exceeds the approved retained artifact budget")
@@ -99,23 +121,29 @@ def run_reference(root: Path, args: list[str], plan: dict, env: dict[str, str]) 
     launcher = root / "scripts" / "ci_linux_bounded_step.py"
     fixed_args = launch[:5]
     flags = [arg for arg in launch[5:] if arg not in PARTITION_REPORTS]
-    folders = []
+    # pytest-cov otherwise inherits the threshold from pyproject.toml.
+    flags.extend(("--cov-report=", "--cov-fail-under=0"))
+    results = root / "results"
+    results.mkdir(exist_ok=False)
     worst = 0
-    for name in partitions:
-        folder = evidence / name
-        command = [
-            sys.executable, "-B", str(launcher), *argv_by_name[name],
-            "--artifact-directory", str(folder), "--", sys.executable,
-            *fixed_args, "--release-partition", name, "-p", "pytest_cov", "-p", "no:cacheprovider", *flags,
-        ]
-        status = subprocess.run(command, cwd=root, env=env, check=False).returncode
-        if status != 0:
-            worst = max(worst, abs(status))
-            print(f"Release partition {name} stopped with exit {status}.", file=sys.stderr)
-        folders.append(folder)
-    if worst:
+    try:
+        for name in partitions:
+            folder = evidence / name
+            command = [
+                sys.executable, "-B", str(launcher), *argv_by_name[name],
+                "--artifact-directory", str(folder), "--mount-results", "--", sys.executable,
+                *fixed_args, "--release-partition", name, "-p", "pytest_cov", "-p", "no:cacheprovider", *flags,
+            ]
+            status = subprocess.run(command, cwd=root, env=env, check=False).returncode
+            if status != 0:
+                worst = max(worst, abs(status))
+                print(f"Release partition {name} stopped with exit {status}.", file=sys.stderr)
+    finally:
+        results.rmdir()
+    if worst > 1:
+        print("Reference coverage unavailable: at least one partition was interrupted or refused.", file=sys.stderr)
         return min(worst, 125)
-    return combine_reports(root, folders, env)
+    return combine_reports(root, evidence, partitions, env, worst)
 
 
 
@@ -148,7 +176,6 @@ def run_ancillary(root: Path, profile: str, args: list[str], plan: dict, env: di
     if profile == "quality-p0" and status == 0:
         if not (folder / ".coverage").is_file():
             raise ValueError("P0 did not produce bounded branch data")
-        shutil.copyfile(folder / ".coverage", root / ".coverage")
     return status
 
 

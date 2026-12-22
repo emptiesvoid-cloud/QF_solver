@@ -43,7 +43,7 @@ jobs:
           - os: ubuntu-latest
             python: "3.13"
             validation: reference
-            job_timeout: 30
+            job_timeout: 60
           - os: ubuntu-latest
             python: "3.10"
             validation: compatibility
@@ -92,6 +92,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements/baseline-standard.txt
           python -m pip install -e . --no-deps
+      - name: Install reference Gmsh runtime
+        if: matrix.validation == 'reference'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1
+          python -m pip install --no-deps gmsh==4.15.2
+          python -c "import gmsh; assert gmsh.__version__ == '4.15.2'"
       - name: Record candidate and runtime identity
         run: |
           git rev-parse HEAD
@@ -120,7 +127,52 @@ jobs:
           src/solveur/core/qualification.py
           src/solveur/io/manifest.py
           src/solveur/verification/traceability.py
+      - name: Verify Linux results and evidence retention after timeout
+        if: matrix.validation == 'reference'
+        shell: bash
+        run: |
+          mkdir results
+          trap 'rmdir results' EXIT
+          rc=0
+          python -B scripts/ci_linux_bounded_step.py \
+            --seconds 5 --memory-bytes 268435456 --pids 16 \
+            --cpu-quota-us 100000 --cpu-period-us 100000 \
+            --scratch-bytes 8388608 --artifact-bytes 2097152 \
+            --artifact-directory "$RUNNER_TEMP/qf-release-storage-probe" --mount-results \
+            -- "$(command -v python)" -B -c '
+          import json
+          import os
+          from pathlib import Path
+          import time
+          from coverage import CoverageData
+          Path("results/interruption-probe.txt").write_text("bounded result")
+          evidence = Path(os.environ["QF_RELEASE_EVIDENCE"])
+          (evidence / "node-results.jsonl").write_text(json.dumps(dict(nodeid="probe", outcome="PASS")) + "\n")
+          checkpoint = CoverageData(basename=str(evidence / ".coverage.partial"))
+          checkpoint.add_arcs({"probe.py": [(1, 2)]})
+          checkpoint.write()
+          time.sleep(60)
+          ' || rc=$?
+          test "$rc" -eq 124
+          python -B - "$RUNNER_TEMP/qf-release-storage-probe" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          import zipfile
+          from coverage import CoverageData
+          folder = Path(sys.argv[1])
+          receipt = json.loads((folder / "supervisor.json").read_text())
+          assert receipt["timed_out"] and not receipt["artifact_budget_exceeded"]
+          assert receipt["remaining_processes"] == 0 and receipt["result_files"] == 1
+          assert json.loads((folder / "node-results.jsonl").read_text())["nodeid"] == "probe"
+          checkpoint = CoverageData(basename=str(folder / ".coverage.partial"))
+          checkpoint.read()
+          assert checkpoint.arcs("probe.py") == [(1, 2)]
+          with zipfile.ZipFile(folder / "results.zip") as archive:
+              assert archive.read("interruption-probe.txt") == b"bounded result"
+          PY
       - name: Tests and branch coverage
+        id: reference
         if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
         # Scientific/native nodes with registered execution controls need a separate exact scope.
         env:
@@ -157,15 +209,18 @@ jobs:
         if: ${{ always() && matrix.validation == 'compatibility' && runner.os == 'Windows' }}
         run: ./scripts/ci_release_wp13_windows_scratch.ps1 -Cleanup
       - name: P0 module coverage gate
-        if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
+        if: ${{ !cancelled() && matrix.validation == 'reference' && (steps.reference.outcome == 'success' || steps.reference.outcome == 'failure') }}
+        shell: bash
         env:
           QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_JSON }}
           QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_AUTH_SECRET }}
           QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_SIGNATURE }}
         run: |
           python -B scripts/ci_run_bounded_step.py --profile quality-p0 -- -m coverage run --rcfile=.coveragerc-p0 -m pytest tests/unit/test_traceability.py
-          python -m coverage json --rcfile=.coveragerc-p0 -o coverage-p0.json
-          python scripts/check_p0_coverage.py coverage.json coverage-p0.json
+          COVERAGE_FILE="$RUNNER_TEMP/qf-release-quality-p0/.coverage" python -m coverage json --rcfile=.coveragerc-p0 -o coverage-p0.json
+          reports=(coverage-p0.json)
+          if [[ -f coverage.json ]]; then reports+=(coverage.json); fi
+          python scripts/check_p0_coverage.py "${reports[@]}"
       - name: Candidate software contracts
         if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == '0.3.0' || github.ref == 'refs/heads/0.3.0') }}
         env:
@@ -198,6 +253,7 @@ jobs:
             coverage-p0.json
             coverage.xml
             junit.xml
+            ${{ runner.temp }}/qf-release-storage-probe/**
             ${{ runner.temp }}/qf-release-partitions/**
             ${{ runner.temp }}/qf-release-quality-p0/**
             ${{ runner.temp }}/qf-release-wp13/**

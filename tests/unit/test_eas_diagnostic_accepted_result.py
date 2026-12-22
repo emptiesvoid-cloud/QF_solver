@@ -49,7 +49,8 @@ def test_static_accepted_path_returns_result_and_calls_postprocessor(monkeypatch
     params = {"experimental_eas_exact_residual_diagnostic": enabled}
     if exact_option:
         params[OPTION] = True
-    model = SimpleNamespace(contacts=[], elements=[SimpleNamespace(type=family, material="test")],
+    model = SimpleNamespace(contacts=[], distributed_loads=[], concentrated_masses=[], loads=[],
+                            elements=[SimpleNamespace(type=family, material="test")],
                             materials={"test": {"type": "isotropic_3d"}},
                             analysis=SimpleNamespace(type="linear_static", method="direct", parameters=params),
                             dof_manager=lambda: SimpleNamespace(ndof=2), linear_constraints=lambda: [], node_count=2)

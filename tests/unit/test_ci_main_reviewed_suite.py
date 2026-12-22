@@ -97,7 +97,10 @@ def test_exact_suite_preserves_coverage_failure(tmp_path):
     result = subprocess.run(
         [sys.executable, "-B", RUNNER, "quality-reference", digest,
          "-p", "pytest_cov", "--cov=covered_dummy", "--cov-branch", "--cov-fail-under=80"],
-        cwd=tmp_path, env=os.environ | {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTHONPATH": str(tmp_path)},
+        cwd=tmp_path, env=os.environ | {
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTHONPATH": str(tmp_path),
+            "COVERAGE_FILE": str(tmp_path / ".coverage"),
+        },
         capture_output=True, text=True, timeout=30, check=False,
     )
     assert result.returncode == 1

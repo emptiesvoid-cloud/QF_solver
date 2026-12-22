@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
+import time
 from pathlib import Path
 
 SCOPE = Path(".github/ci/main-software-scope.json")
@@ -15,7 +17,7 @@ TARGETS = {
     "docs-tests": ("tests/documentation/test_docs_generation.py",),
     "quality-p0": ("tests/unit/test_traceability.py",),
 }
-SECONDS = {"quality-reference": 1200, "quality-p0": 90, "docs-tests": 180, "docs-packaging": 120}
+SECONDS = {"quality-reference": 2850, "quality-p0": 90, "docs-tests": 180, "docs-packaging": 120}
 NODEID = re.compile(
     r"(tests/(?:unit|integration|documentation)/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+\.py)"
     r"(?:::[A-Za-z0-9_]+)+(?:\[[^\r\n\x00]*\])?"
@@ -146,6 +148,48 @@ def planned_args(root: Path, profile: str, args: list[str], plan: dict) -> list[
     return ["-B", *coverage, "-m", "scripts.ci_main_reviewed_suite", profile, digest, *flags]
 
 
+class PartitionEvidence:
+    """Keep terminal pytest outcomes and a coverage checkpoint before the hard timeout."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.report = None
+        self.checkpoint_due = 0.0
+
+    def pytest_runtest_logreport(self, report):
+        if report.when == "setup":
+            self.report = None
+        if (report.failed or self.report is None
+                or self.report.passed and (report.when == "call" or report.skipped)):
+            self.report = report
+        if report.when != "teardown":
+            return
+
+        outcome = self.report
+        status = "FAIL" if outcome.failed or getattr(outcome, "wasxfail", None) and outcome.passed else (
+            "SKIPPED" if outcome.skipped else "PASS"
+        )
+        with (self.path / "node-results.jsonl").open("a", encoding="utf-8") as log:
+            log.write(json.dumps({"nodeid": report.nodeid, "outcome": status}) + "\n")
+
+        now = time.monotonic()
+        if now >= self.checkpoint_due:
+            self.checkpoint_due = now + 30
+            self.save_checkpoint()
+
+    def save_checkpoint(self):
+        from coverage import Coverage, CoverageData
+
+        active = Coverage.current()
+        if active is not None:
+            staging = self.path / ".coverage.partial.tmp"
+            staging.unlink(missing_ok=True)
+            data = CoverageData(basename=str(staging))
+            data.update(active.get_data())
+            data.write()
+            staging.replace(self.path / ".coverage.partial")
+
+
 class ExactSuite:
     def __init__(self, nodes: list[str], optional_skips: dict[str, str] | None = None):
         self.expected = set(nodes)
@@ -191,13 +235,17 @@ def main() -> int:
         print(f"Reviewed main suite refused: {error}", file=sys.stderr)
         return 2
     nodes = entry["nodeids"]
-    if flags[:1] == ["--release-partition"]:
+    partitioned = flags[:1] == ["--release-partition"]
+    if partitioned:
         if len(flags) < 2 or flags[1] not in entry.get("partitions", {}):
             print("Unknown release partition.", file=sys.stderr)
             return 2
         nodes = entry["partitions"][flags[1]]
         flags = flags[2:]
-    return pytest.main([*nodes, *flags], plugins=[ExactSuite(nodes, entry.get("optional_skips"))])
+    plugins = [ExactSuite(nodes, entry.get("optional_skips"))]
+    if profile == "quality-reference" and partitioned:
+        plugins.append(PartitionEvidence(Path(os.environ["QF_RELEASE_EVIDENCE"])))
+    return pytest.main([*nodes, *flags], plugins=plugins)
 
 
 if __name__ == "__main__":

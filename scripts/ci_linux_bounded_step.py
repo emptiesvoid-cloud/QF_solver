@@ -27,6 +27,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--pids", type=int, required=True)
     parser.add_argument("--cpu-quota-us", type=int, required=True)
     parser.add_argument("--cpu-period-us", type=int, required=True)
+    parser.add_argument("--mount-results", action="store_true")
     parser.add_argument("--scratch-bytes", type=int)
     parser.add_argument("--artifact-bytes", type=int)
     parser.add_argument("--artifact-directory", type=Path)
@@ -48,6 +49,9 @@ def main(argv: list[str] | None = None) -> int:
     if scratch and (min(args.scratch_bytes, args.artifact_bytes) <= 0
                     or args.artifact_directory.exists() or not args.artifact_directory.parent.is_dir()):
         print("ci_linux_bounded_step: invalid scratch or artifact destination", file=sys.stderr)
+        return 2
+    if args.mount_results and (not scratch or not Path("results").is_dir() or Path("results").is_symlink()):
+        print("ci_linux_bounded_step: a pre-created results mount point is required", file=sys.stderr)
         return 2
     if not command:
         print("ci_linux_bounded_step: a command after -- is required", file=sys.stderr)
@@ -90,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     # HMAC variables, or other runner environment. Only ordinary execution context
     # is supplied. systemd-run itself does not copy the caller's environment into
     # the service; env -i also clears manager-provided service variables.
+    scratch_mount = Path(working_directory) / "results" if args.mount_results else Path("/mnt/qf-release-scratch")
     if scratch:
         supervisor = [
             python, str(helper.with_name("ci_release_linux_scratch.py")),
@@ -97,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
             "--pids", str(args.pids), "--cpu-quota-us", str(args.cpu_quota_us),
             "--cpu-period-us", str(args.cpu_period_us), "--expected-cgroup", expected_cgroup,
             "--scratch-bytes", str(args.scratch_bytes), "--artifact-bytes", str(args.artifact_bytes),
-            "--", *command,
+            "--scratch-mount", str(scratch_mount), "--", *command,
         ]
     clean_exec = [env_bin, "-i", f"PATH={os.environ.get('PATH', os.defpath)}",
                   f"HOME={runner.pw_dir}", "LANG=C.UTF-8", *supervisor]
@@ -114,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     ]
     if scratch:
         cmd.extend([
-            f"--property=TemporaryFileSystem=/mnt/qf-release-scratch:size={args.scratch_bytes},mode=1777,nodev,nosuid",
+            f"--property=TemporaryFileSystem={scratch_mount}:size={args.scratch_bytes},mode=1777,nodev,nosuid",
             "--property=ProtectSystem=strict",
             "--property=ProtectHome=read-only",
             "--property=PrivateTmp=no",
