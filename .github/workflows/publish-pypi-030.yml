@@ -22,7 +22,7 @@ on:
         type: boolean
         default: false
       engineering_run_id:
-        description: Reviewed quality workflow run including successful tagged-source engineering jobs
+        description: Approved release-engineering workflow run on the exact tagged source
         required: false
         type: string
 
@@ -71,16 +71,16 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
           test "$(git cat-file -t refs/tags/v0.3.0)" = 'tag'
           test "$(git rev-parse refs/tags/v0.3.0)" = "$EXPECTED_TAG_OBJECT_SHA"
-          test "$(git rev-parse 'refs/tags/v0.3.0^{commit}')" = 'bb0c93f0f8ba02aa2c92a756b57afb13b644912f'
-          test "$(git rev-parse 'refs/tags/v0.3.0^{tree}')" = 'a5dd08c33084dcfe68e8407e32f97fcc91b29177'
+          test "$(git rev-parse 'refs/tags/v0.3.0^{commit}')" = '593e6f339d1cc9b389c53a0d55e723ba4cd156b7'
+          test "$(git rev-parse 'refs/tags/v0.3.0^{tree}')" = '5c20d0556afb12e6458367ebaca2a6067fab78aa'
           test "$(git for-each-ref --format='%(taggername)' refs/tags/v0.3.0)" = 'Quentin Farinazzo'
           test "$(git for-each-ref --format='%(taggeremail)' refs/tags/v0.3.0)" = '<284553195+emptiesvoid-cloud@users.noreply.github.com>'
-          git merge-base --is-ancestor 'bb0c93f0f8ba02aa2c92a756b57afb13b644912f' "$GITHUB_SHA"
+          git merge-base --is-ancestor '593e6f339d1cc9b389c53a0d55e723ba4cd156b7' "$GITHUB_SHA"
 
       - name: Check out the exact tagged candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: bb0c93f0f8ba02aa2c92a756b57afb13b644912f
+          ref: 593e6f339d1cc9b389c53a0d55e723ba4cd156b7
           path: tagged-source
           fetch-depth: 0
           fetch-tags: true
@@ -121,8 +121,12 @@ jobs:
         run: |
           set -euo pipefail
           matrix='.github/release-data/0.3.0/installation_matrix.csv'
-          echo '359531a1822c69a5e2ee145ac7776abf5bf675fa8eebf01ab6f1b71315bda0fc  '"$matrix" | sha256sum --check --strict
-          echo '1215c1c76620d238988a2116049b83ce987538ef576e333fd9d33151f176eb38  .github/release-data/0.3.0/staging_contract.json' | sha256sum --check --strict
+          echo '8917708ea306269d5b5b914af3404fe98628aaa55f22a796fe35f5625bd55dd4  '"$matrix" | sha256sum --check --strict
+          echo '1e52c8df0b4c9ccfbe56b2814d05cd70b56a0a061f66068966b9d98ba03e09fa  .github/release-data/0.3.0/staging_contract.json' | sha256sum --check --strict
+          echo '9b7a1de87537bc7713584248ca63e35af9cd0665c6c13a18d2801d420389b0b5  .github/release-data/0.3.0/installation_receipts_index.json' | sha256sum --check --strict
+          python -B scripts/check_pypi_030_receipt_index.py \
+            --contract .github/release-data/0.3.0/staging_contract.json \
+            --matrix "$matrix" --index .github/release-data/0.3.0/installation_receipts_index.json
           python - "$RUNNER_TEMP/qf030-staging-contract.json" <<'PY'
           import json, os, sys
           with open('.github/release-data/0.3.0/staging_contract.json', encoding='utf-8-sig') as stream:
@@ -142,7 +146,9 @@ jobs:
         env:
           ENGINEERING_RUN_ID: ${{ inputs.engineering_run_id }}
           GH_TOKEN: ${{ github.token }}
-        run: python -B scripts/ci_verify_pypi_030.py --engineering-run "$ENGINEERING_RUN_ID"
+        run: >-
+          python -B scripts/ci_verify_pypi_030.py --engineering-run "$ENGINEERING_RUN_ID"
+          --engineering-workflow-sha "$GITHUB_SHA"
 
       - name: Save exactly the verified packages
         id: upload

@@ -4,17 +4,25 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
+import re
 import subprocess
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 REPOSITORY = "emptiesvoid-cloud/QF_solver"
-SOURCE = "bb0c93f0f8ba02aa2c92a756b57afb13b644912f"
+SOURCE = "593e6f339d1cc9b389c53a0d55e723ba4cd156b7"
+SOURCE_TREE = "5c20d0556afb12e6458367ebaca2a6067fab78aa"
+ENGINEERING_WORKFLOW = ".github/workflows/release-engineering-030.yml"
+ENGINEERING_SCOPE = Path(__file__).resolve().parents[1] / ".github/release-data/0.3.0/engineering_scope.json"
+RECEIPT_NAME = "engineering-030-receipt.json"
+MAX_RECEIPT_BYTES = 65536
 PACKAGES = {
-    "qf_solver-0.3.0-py3-none-any.whl": (2218976, "bb8252db17b391ab690f6eacf19fd9a34b9ef1991ae63f755a47955048a9407f"),
-    "qf_solver-0.3.0.tar.gz": (1777124, "df9d678d0cf6a3b8df8ae1c95d7bde067ef472c4fd3c31d856db728e6bf1d45d"),
+    "qf_solver-0.3.0-py3-none-any.whl": (2219195, "5c388de1b5b6bd64c88d81d039f3ded4fe942b204b373e472ad240b4b659d5e4"),
+    "qf_solver-0.3.0.tar.gz": (1775767, "94296d929b38c3de974e9ba6e3b58d34a7db142e8ce4fc6b6fdf2382c76c7f4c"),
 }
 REQUIRED_STEPS = {
     "Full engineering campaign": {"Full MITC4 benchmarks", "Engineering profile"},
@@ -25,15 +33,31 @@ REQUIRED_STEPS = {
 }
 
 
-def verify_engineering(run_id: int, run: dict, job_listing: dict) -> None:
+def verify_engineering(
+    run_id: int, run: dict, job_listing: dict, *, workflow_sha: str, scope_sha256: str, receipt: dict,
+) -> None:
     if (
-        run_id <= 0 or run.get("id") != run_id or run.get("head_sha") != SOURCE
-        or run.get("head_branch") != "main" or run.get("path", "").split("@", 1)[0] != ".github/workflows/quality.yml"
+        not re.fullmatch(r"[a-f0-9]{40}", workflow_sha) or workflow_sha == SOURCE
+        or not re.fullmatch(r"[a-f0-9]{64}", scope_sha256)
+        or run_id <= 0 or run.get("id") != run_id or run.get("head_sha") != workflow_sha
+        or run.get("head_branch") != "main" or run.get("path") != ENGINEERING_WORKFLOW
         or run.get("repository", {}).get("full_name") != REPOSITORY
+        or run.get("head_repository", {}).get("full_name") != REPOSITORY
         or run.get("event") != "workflow_dispatch" or run.get("run_attempt") != 1
         or run.get("status") != "completed" or run.get("conclusion") != "success"
     ):
-        raise ValueError("engineering run must succeed on the exact accepted source")
+        raise ValueError("engineering must succeed on the exact reviewed workflow commit")
+    identity = {
+        "kind": "bounded_engineering_execution", "schema_version": 1, "repository": REPOSITORY,
+        "workflow_path": ENGINEERING_WORKFLOW, "workflow_sha": workflow_sha, "run_id": run_id,
+        "run_attempt": 1, "event": "workflow_dispatch", "ref": "refs/heads/main",
+        "source_sha": SOURCE, "source_tree": SOURCE_TREE, "scope_sha256": scope_sha256,
+    }
+    if set(receipt) != {*identity, "jobs"} or any(receipt[key] != value for key, value in identity.items()):
+        raise ValueError("engineering receipt identity or exact release checkout differs")
+    job_receipts = receipt["jobs"]
+    if not isinstance(job_receipts, dict) or set(job_receipts) != set(REQUIRED_STEPS):
+        raise ValueError("engineering receipt must bind exactly the required jobs")
     jobs = job_listing["jobs"]
     if job_listing["total_count"] != len(jobs):
         raise ValueError("engineering job listing is incomplete")
@@ -43,13 +67,92 @@ def verify_engineering(run_id: int, run: dict, job_listing: dict) -> None:
             raise ValueError(f"expected exactly one engineering job: {name}")
         job = matches[0]
         if (
-            job.get("run_id") != run_id or job.get("run_attempt") != 1 or job.get("head_sha") != SOURCE
+            job.get("run_id") != run_id or job.get("run_attempt") != 1 or job.get("head_sha") != workflow_sha
             or job.get("status") != "completed" or job.get("conclusion") != "success"
         ):
             raise ValueError(f"engineering job did not succeed on the tagged source: {name}")
         executed = {step["name"] for step in job["steps"] if step.get("conclusion") == "success"}
-        if not required <= executed:
+        expected_steps = required | {"Verify exact release source", "Verify bounded engineering receipt"}
+        if not expected_steps <= executed:
             raise ValueError(f"engineering job has missing or unexecuted required steps: {name}")
+        proof = job_receipts[name]
+        if (type(job.get("id")) is not int or job["id"] <= 0 or not isinstance(proof, dict)
+                or set(proof) != {"job_id", "source_sha", "source_tree", "scope_sha256", "supervisors"}
+                or proof["job_id"] != job["id"] or proof["source_sha"] != SOURCE
+                or proof["source_tree"] != SOURCE_TREE or proof["scope_sha256"] != scope_sha256):
+            raise ValueError(f"engineering receipt does not describe the exact job checkout: {name}")
+        supervisors = proof["supervisors"]
+        if (not isinstance(supervisors, dict) or set(supervisors) != required
+                or any(result != {"exit_code": 0, "timed_out": False, "violation": None,
+                                  "scratch_exhausted": False, "artifact_budget_exceeded": False,
+                                  "remaining_processes": 0} for result in supervisors.values())):
+            raise ValueError(f"engineering job lacks successful bounded supervisor records: {name}")
+
+
+def unique_keys(pairs: list[tuple]) -> dict:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate receipt or scope field")
+    return result
+
+
+def read_receipt(run_id: int) -> dict:
+    name = f"qf030-engineering-receipt-{run_id}-attempt-1"
+    records = api(f"actions/runs/{run_id}/artifacts?per_page=100")
+    if records["total_count"] != len(records["artifacts"]):
+        raise ValueError("engineering artifact listing is incomplete")
+    matches = [record for record in records["artifacts"] if record["name"] == name]
+    if len(matches) != 1:
+        raise ValueError("expected exactly one engineering receipt artifact")
+    record = matches[0]
+    size = record["size_in_bytes"]
+    if record.get("expired") is not False or type(size) is not int or not 0 < size <= MAX_RECEIPT_BYTES:
+        raise ValueError("engineering receipt artifact is expired or oversized")
+    artifact_id = record["id"]
+    if type(artifact_id) is not int or artifact_id <= 0:
+        raise ValueError("invalid engineering artifact identity")
+    raw = subprocess.check_output(["gh", "api", f"repos/{REPOSITORY}/actions/artifacts/{artifact_id}/zip"])
+    if len(raw) != size or record.get("digest") != "sha256:" + hashlib.sha256(raw).hexdigest():
+        raise ValueError("engineering receipt artifact bytes differ from GitHub")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        if (len(entries) != 1 or entries[0].filename != RECEIPT_NAME
+                or entries[0].file_size > MAX_RECEIPT_BYTES
+                or (entries[0].external_attr >> 16 & 0o170000) == 0o120000):
+            raise ValueError("engineering artifact must contain only the metadata receipt")
+        receipt = json.loads(archive.read(entries[0]), object_pairs_hook=unique_keys)
+    if not isinstance(receipt, dict):
+        raise ValueError("engineering receipt must be a JSON object")
+    return receipt
+
+
+def reviewed_scope_digest() -> str:
+    raw = ENGINEERING_SCOPE.read_bytes()
+    scope = json.loads(raw, object_pairs_hook=unique_keys)
+    if (scope.get("state") != "OWNER_APPROVED" or scope.get("source_sha") != SOURCE
+            or scope.get("source_tree") != SOURCE_TREE or type(scope.get("m2_j_operations")) is not int
+            or scope["m2_j_operations"] != 0):
+        raise ValueError("engineering limits and scope are awaiting an exact Owner-approved contract")
+    if scope.get("runs") != 1 or scope.get("run_attempt") != 1 or set(scope["jobs"]) != set(REQUIRED_STEPS):
+        raise ValueError("engineering scope must bind the three required jobs and exactly one first attempt")
+    total = 0
+    for job, expected_steps in REQUIRED_STEPS.items():
+        steps = scope["jobs"][job]
+        if set(steps) != expected_steps:
+            raise ValueError(f"{job} is missing the exact step scope")
+        for step in steps.values():
+            if (not isinstance(step.get("command"), list) or not step["command"]
+                    or not all(isinstance(arg, str) and arg for arg in step["command"])
+                    or not isinstance(step.get("operations"), list) or not step["operations"]
+                    or not all(isinstance(node, str) and node for node in step["operations"])
+                    or len(step["operations"]) != len(set(step["operations"]))
+                    or type(step.get("seconds")) is not int or step["seconds"] <= 0
+                    or type(step.get("scratch_bytes")) is not int or step["scratch_bytes"] <= 0):
+                raise ValueError(f"{job} requires exact commands, operation identifiers, and bounded scratch and time")
+            total += step["seconds"]
+    if total != scope["total_workload_seconds"] or total <= 0:
+        raise ValueError("engineering total time must equal the exact per-step ceilings")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def verify_packages(dist: Path) -> None:
@@ -84,17 +187,24 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--engineering-run", type=int)
     mode.add_argument("--publish-directory", type=Path)
+    parser.add_argument("--engineering-workflow-sha")
     args = parser.parse_args()
     try:
         if args.engineering_run is not None:
             run = args.engineering_run
             if run <= 0:
                 raise ValueError("a positive engineering run ID is required")
-            verify_engineering(run, api(f"actions/runs/{run}"), api(f"actions/runs/{run}/jobs?per_page=100"))
+            if args.engineering_workflow_sha is None:
+                raise ValueError("engineering requires the exact reviewed workflow SHA")
+            scope_sha256 = reviewed_scope_digest()
+            verify_engineering(
+                run, api(f"actions/runs/{run}"), api(f"actions/runs/{run}/attempts/1/jobs?per_page=100"),
+                workflow_sha=args.engineering_workflow_sha, scope_sha256=scope_sha256, receipt=read_receipt(run),
+            )
         else:
             verify_packages(args.publish_directory)
             require_version_absent()
-    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as error:
+    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
         parser.exit(1, f"PyPI 0.3.0 precondition failed: {error}\n")
     print("Selected PyPI 0.3.0 precondition verified.")
 

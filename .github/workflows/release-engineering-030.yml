@@ -1,0 +1,50 @@
+name: QF Solver 0.3.0 engineering admission preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_engineering:
+        description: Confirm the exact approved engineering scope for identity preflight
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-engineering-030
+  cancel-in-progress: false
+
+jobs:
+  identity-preflight:
+    if: github.repository == 'emptiesvoid-cloud/QF_solver' && github.ref == 'refs/heads/main'
+    name: Verify engineering admission only
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out governance commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: governance
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out exact release source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 593e6f339d1cc9b389c53a0d55e723ba4cd156b7
+          path: release-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify engineering admission only
+        working-directory: governance
+        env:
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_ENGINEERING_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_ENGINEERING_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_ENGINEERING_MANIFEST_SIGNATURE }}
+        shell: bash
+        run: python -B -m scripts.ci_release_engineering_030 --source-dir "$GITHUB_WORKSPACE/release-source"

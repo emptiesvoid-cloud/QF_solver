@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "state": "PROPOSED_NOT_AUTHORIZED",
+  "source_sha": "593e6f339d1cc9b389c53a0d55e723ba4cd156b7",
+  "source_tree": "5c20d0556afb12e6458367ebaca2a6067fab78aa",
+  "m2_j_operations": 0,
+  "runs": 1,
+  "run_attempt": 1,
+  "proposed_shared_limits": {
+    "memory_bytes": 4294967296,
+    "pids": 64,
+    "cpu_quota_us": 200000,
+    "cpu_period_us": 100000,
+    "artifact_bytes": 16777216
+  },
+  "jobs": {
+    "Full engineering campaign": {
+      "Full MITC4 benchmarks": {"seconds": 900, "scratch_bytes": 1073741824},
+      "Engineering profile": {"seconds": 1800, "scratch_bytes": 2147483648}
+    },
+    "Documentation evidence / ubuntu-latest": {
+      "Controlled meshed benchmarks": {"seconds": 900, "scratch_bytes": 1073741824},
+      "Regenerate controlled documentation evidence": {"seconds": 1500, "scratch_bytes": 2147483648},
+      "Documentation Markdown and PDF checks": {"seconds": 600, "scratch_bytes": 1073741824}
+    },
+    "WP14 recovered evidence / targeted checks": {
+      "Run the nine previously failing evidence checks": {"seconds": 300, "scratch_bytes": 536870912}
+    }
+  },
+  "total_proposed_workload_seconds": 6000,
+  "total_proposed_cpu_seconds": 12000,
+  "recovered_evidence": {
+    "archive_sha256": "0393475ea1e78dcae2725b4dfcd649a6353c7094a6735efbfe16033a5df58a42",
+    "manifest_sha256": "c1f6136f031288438d94fd00fa9a4c8a8d4a429d11aee9c576e0c85ec8ce8836",
+    "manifest_members": 7,
+    "manifest_extracted_bytes": 687288
+  },
+  "limitations": [
+    "Planning ceilings only. No scientific execution or retry is approved by this file.",
+    "Required step labels are retained. The final signed execution inventory must enumerate exact operations and replace the broad historical selections.",
+    "Documentation regeneration requires bounded writable generated directories and a disposition of nested campaign operations.",
+    "The limits are stop ceilings and do not predict completion."
+  ]
+}
