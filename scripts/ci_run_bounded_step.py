@@ -1,4 +1,4 @@
-"""Start one approved PR test command under the Linux hard-limit supervisor."""
+"""Start one approved CI test command under the Linux hard-limit supervisor."""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from ci_main_reviewed_suite import TARGETS, automatic_main_profile, check_limits, planned_args
+from ci_main_reviewed_suite import TARGETS, automatic_main_profile, check_limits, planned_args, scope_entry
 from ci_verify_pr_identity import load_approved_manifest
 
 
@@ -48,37 +48,31 @@ def main() -> int:
     parsed = parser.parse_args()
     try:
         if sys.platform != "linux" or os.environ.get("GITHUB_ACTIONS") != "true":
-            raise ValueError("bounded PR test steps require a Linux GitHub runner")
-        args = parsed.python_args
-        if args[:1] != ["--"]:
+            raise ValueError("bounded CI test steps require a Linux GitHub runner")
+        if parsed.python_args[:1] != ["--"]:
             raise ValueError("separate the approved Python arguments with --")
+        args = parsed.python_args[1:]
+        profile = parsed.profile
         root = Path.cwd()
-        manifest = load_approved_manifest(root, allowed_untracked=GENERATED.get(parsed.profile, ()))
+        manifest = load_approved_manifest(root, allowed_untracked=GENERATED.get(profile, ()))
+        command = launcher_args(profile, args, manifest)
         env = {key: value for key, value in os.environ.items() if not key.startswith(("QF_MANIFEST_", "QF_APPROVED_"))}
-        if automatic_main_profile(parsed.profile, manifest):
-            approved = manifest["profiles"][parsed.profile]
-            if parsed.profile == "quality-reference" and "release_partitions" in approved:
-                if manifest["run_attempt"] != 1 or args[1:] != approved.get("python_args"):
-                    raise ValueError("release reference requires the signed command and a first attempt")
-                from ci_main_release_reference import run_reference
+        if profile in TARGETS:
+            if not automatic_main_profile(profile, manifest):
+                raise ValueError(f"{profile} requires an approved main pull request or push")
+            plan = manifest["profiles"][profile]
+            check_limits(profile, plan["limits"])
+            entry = scope_entry(root, profile, plan["reviewed_software_scope_sha256"])
+            # The signed run identity binds its attempt. The sealed scope selects
+            # the supervisor, even if a manifest omits required release limits.
+            if entry["state"] == "REVIEWED_RELEASE_CI":
+                from ci_main_release_reference import run_ancillary, run_reference
 
-                return run_reference(root, args[1:], approved, env)
-            if "release_scratch_bytes" in approved or (
-                parsed.profile == "docs-packaging" and "release_partitions" in approved
-            ):
-                if manifest["run_attempt"] != 1 or args[1:] != approved.get("python_args"):
-                    raise ValueError("release CI requires the signed command and a first attempt")
-                from ci_main_release_reference import run_ancillary
-
-                return run_ancillary(root, parsed.profile, args[1:], approved, env)
-        command = launcher_args(parsed.profile, args[1:], manifest)
-        if automatic_main_profile(parsed.profile, manifest):
-            plan = manifest["profiles"][parsed.profile]
-            check_limits(parsed.profile, plan["limits"])
-            if parsed.profile in TARGETS:
-                guarded = planned_args(root, parsed.profile, args[1:], plan)
-                command = command[:command.index("--") + 2] + guarded
-        env = {key: value for key, value in os.environ.items() if not key.startswith(("QF_MANIFEST_", "QF_APPROVED_"))}
+                if profile == "quality-reference":
+                    return run_reference(root, args, plan, env)
+                return run_ancillary(root, profile, args, plan, env)
+            guarded = planned_args(root, profile, args, plan)
+            command = command[:command.index("--") + 2] + guarded
         launcher = root / "scripts/ci_linux_bounded_step.py"
         return subprocess.run([sys.executable, "-B", str(launcher), *command], env=env, check=False).returncode
     except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as exc:
