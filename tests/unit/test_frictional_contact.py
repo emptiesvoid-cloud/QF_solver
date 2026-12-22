@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import json
+
+import numpy as np
 import pytest
 
 from solveur.core.errors import InputValidationError, MeshValidationError
 from solveur.core.solver import LinearStaticSolver
+from solveur.contact.solver import FrictionlessActiveSetSolver
 from solveur.io.json_reader import JsonModelReader
 
 
@@ -53,6 +57,39 @@ def test_frictional_contact_stays_open_under_separation() -> None:
     assert row["pressure"] == pytest.approx(0.0)
     assert row["tangential_force_norm"] == pytest.approx(0.0)
     assert row["gap"] == pytest.approx(0.12)
+
+
+@pytest.mark.parametrize(
+    "normal_increment,tangential_load,expected",
+    [(-5e-8, 1e-6, "open"), (5e-8, 1e-8, "stick"), (5e-8, 1e-6, "slip")],
+)
+def test_spring_contact_switches_near_analytical_closure(
+    normal_increment: float, tangential_load: float, expected: str
+) -> None:
+    # Free axial closure occurs at 100 N for a 0.1 m gap and a 1000 N/m spring.
+    normal_load = -(100.0 + normal_increment)
+    data = _model(horizontal_load=tangential_load, vertical_load=normal_load)
+    data["contacts"][0]["gap_tolerance"] = 1e-12
+    model = JsonModelReader().from_dict(data)
+    result = LinearStaticSolver().solve(model)
+    row = result.solver["contact"]["contacts"][0]
+    pressure = max(normal_increment, 0.0)
+    gap = max(-normal_increment / 1000.0, 0.0)
+    force = {
+        "open": 0.0, "stick": tangential_load * (10.0 / 11.0), "slip": 0.5 * pressure
+    }[expected]
+
+    assert row["tangential_state"] == expected
+    assert row["pressure"] == pytest.approx(pressure, abs=3e-14)
+    assert row["gap"] == pytest.approx(gap, abs=3e-17)
+    assert row["tangential_force_norm"] == pytest.approx(force, abs=3e-14)
+    assert row["pressure"] * row["gap"] == pytest.approx(0.0, abs=1e-20)
+    assert result.displacements[result.dofs.index(3, "UX")] * 1000.0 + force == pytest.approx(
+        tangential_load, abs=3e-14
+    )
+    assert result.displacements[result.dofs.index(3, "UZ")] * 1000.0 - pressure == pytest.approx(
+        normal_load, rel=0.0, abs=3e-14
+    )
 
 
 def test_frictional_contact_sticks_below_the_coulomb_limit() -> None:
@@ -107,6 +144,89 @@ def test_contact_load_history_preserves_slip_memory_and_positive_dissipation() -
     assert any(value < 0.0 for value in forces)
     assert any(abs(step["slip_references"][0][0]) > 0.0 for step in steps)
     assert all(step["iteration_count"] <= 20 for step in steps)
+
+
+@pytest.mark.parametrize("scale", [1.0e-3, 1.0, 1.0e3])
+@pytest.mark.parametrize(
+    "open_history",
+    [
+        [[1.0, -1.0], [0.0, -1.0]],
+        [[1.0, -1.0], [0.5, -1.0], [0.0, -1.0]],
+    ],
+    ids=["single-open-displacement", "intermediate-open-motion"],
+)
+def test_open_slip_pair_recloses_without_replaying_open_motion(
+    monkeypatch, scale: float, open_history: list[list[float]]
+) -> None:
+    """Only post-reclosure tangential loading can restore friction force."""
+    data = _model(horizontal_load=200.0 * scale, vertical_load=-200.0 * scale)
+    data["springs"] = [{"node_a": 3, "dofs": ["UX", "UZ"], "stiffness": [1000.0 * scale, 1000.0 * scale]}]
+    data["contacts"][0]["tangential_stiffness"] = 10000.0 * scale
+    history = [
+        [0.0, 1.0],  # Close in compression without tangential loading.
+        [1.0, 1.0],  # Slide at the Coulomb cap.
+        *open_history,
+        [0.0, 1.0],  # Reclose with no tangential load.
+        [0.025, 1.0],  # Apply new tangential loading after closure.
+    ]
+    data["analysis"]["contact_load_history"] = history
+    accepted_states = []
+    original_solve_increment = FrictionlessActiveSetSolver._solve_friction_increment
+
+    def observe_increment(*args, **kwargs):
+        state = original_solve_increment(*args, **kwargs)
+        accepted_states.append(state)
+        return state
+
+    monkeypatch.setattr(
+        FrictionlessActiveSetSolver,
+        "_solve_friction_increment",
+        staticmethod(observe_increment),
+    )
+
+    result = LinearStaticSolver().solve(JsonModelReader().from_dict(data))
+    steps = result.solver["contact"]["load_steps"]
+    close_index = 2 + len(open_history)
+    close = steps[close_index]
+    reload = steps[close_index + 1]
+    force_tolerance = max(scale, 1.0) * 2.0e-12
+
+    assert len(accepted_states) == len(history)
+    assert steps[0]["states"] == ["stick"]
+    assert steps[1]["states"] == ["slip"]
+    assert all(step["states"] == ["open"] for step in steps[2:close_index])
+    assert all(step["tangential_forces"] == [[0.0, 0.0]] for step in steps[2:close_index])
+    assert close["states"] == ["stick"]
+    assert close["tangential_forces"] == [[0.0, 0.0]]
+    assert close["slip_references"][0] == pytest.approx([0.0, 0.0], abs=1.0e-14)
+    assert reload["states"] == ["stick"]
+    assert reload["tangential_forces"][0][0] == pytest.approx((50.0 / 11.0) * scale, abs=force_tolerance)
+    assert reload["tangential_forces"][0][1] == pytest.approx(0.0, abs=force_tolerance)
+    assert result.displacements[result.dofs.index(3, "UX")] == pytest.approx(
+        5.0 / 11000.0, rel=1.0e-11, abs=1.0e-14
+    )
+
+    for state, (tangential_factor, normal_factor) in zip(accepted_states, history, strict=True):
+        tangential_displacement = state.displacement[result.dofs.index(3, "UX")]
+        normal_displacement = state.displacement[result.dofs.index(3, "UZ")]
+        tangential_force = state.tangential_forces[0, 0]
+        pressure = state.pressures[0]
+        gap = state.gaps[0]
+        assert 1000.0 * scale * tangential_displacement + tangential_force == pytest.approx(
+            200.0 * scale * tangential_factor, rel=2.0e-11, abs=1.0e-13
+        )
+        assert 1000.0 * scale * normal_displacement - pressure == pytest.approx(
+            -200.0 * scale * normal_factor, rel=2.0e-11, abs=1.0e-13
+        )
+        if state.states == ("open",):
+            assert gap > 0.0
+            assert pressure == 0.0
+            assert tangential_force == 0.0
+            np.testing.assert_array_equal(state.slip_references[0], state.tangential_displacements[0])
+        else:
+            assert gap == pytest.approx(0.0, abs=1.0e-12)
+            assert pressure >= 0.0
+            assert abs(gap * pressure) / max(abs(pressure), 1.0) <= 1.0e-10
 
 
 def test_constant_normal_pressure_ramp_is_independent_of_the_contact_step_count() -> None:
@@ -168,6 +288,51 @@ def test_frictional_contact_accepted_state_restart_matches_uninterrupted_path(tm
     assert resumed.solver["contact"]["cumulative_local_dissipation"] == pytest.approx(
         uninterrupted.solver["contact"]["cumulative_local_dissipation"], abs=1.0e-12
     )
+
+
+@pytest.mark.parametrize("open_tangent", [0.0, 1.0])
+def test_open_contact_checkpoint_restart_and_failed_increment_are_transactional(tmp_path, monkeypatch, open_tangent):
+    from solveur.core.errors import NumericalConvergenceError, NonlinearFailureReason
+
+    data = _model(horizontal_load=200.0, vertical_load=-200.0)
+    data["analysis"]["contact_load_history"] = [
+        [0.0, 1.0], [1.0, 1.0], [open_tangent, -1.0], [0.0, 1.0], [0.025, 1.0],
+    ]
+    uninterrupted = LinearStaticSolver().solve(JsonModelReader().from_dict(data))
+    checkpoint = tmp_path / "open.json"
+    interrupted = {**data, "analysis": {**data["analysis"], "contact_checkpoint_path": str(checkpoint)}}
+    original = FrictionlessActiveSetSolver._solve_friction_increment
+
+    def fail_after_mutating_trial(*args, **kwargs):
+        if kwargs.get("step") == 4:
+            args[5][:] = 12345.0
+            raise NumericalConvergenceError("injected rejected increment", reason=NonlinearFailureReason.CONTACT_UPDATE_FAILURE)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(FrictionlessActiveSetSolver, "_solve_friction_increment", staticmethod(fail_after_mutating_trial))
+    with pytest.raises(NumericalConvergenceError, match="injected rejected increment"):
+        LinearStaticSolver().solve(JsonModelReader().from_dict(interrupted))
+    saved = json.loads(checkpoint.read_text(encoding="utf-8"))
+    assert saved["completed_step"] == 3
+    assert saved["tangential_states"] == ["open"]
+    assert 12345.0 not in saved["slip_references"][0]
+    monkeypatch.undo()
+
+    resumed_data = {**data, "analysis": {**data["analysis"], "contact_restart_from": str(checkpoint)}}
+    resumed = LinearStaticSolver().solve(JsonModelReader().from_dict(resumed_data))
+    assert resumed.displacements == pytest.approx(uninterrupted.displacements, abs=1.0e-12)
+    np.testing.assert_allclose(resumed.solver["contact"]["slip_references"], uninterrupted.solver["contact"]["slip_references"], atol=1.0e-12)
+    assert resumed.solver["contact"]["cumulative_local_dissipation"] == pytest.approx(uninterrupted.solver["contact"]["cumulative_local_dissipation"])
+
+    zero_capacity = {**saved, "active_contacts": [0], "pressures": [0.0], "gaps": [0.0], "multipliers": [0.0]}
+    checkpoint.write_text(json.dumps(zero_capacity), encoding="utf-8")
+    at_zero = LinearStaticSolver().solve(JsonModelReader().from_dict(resumed_data))
+    np.testing.assert_allclose(at_zero.displacements, resumed.displacements, atol=1.0e-12)
+
+    saved["schema_version"] = 1
+    checkpoint.write_text(json.dumps(saved), encoding="utf-8")
+    with pytest.raises(InputValidationError, match="previous open-contact memory"):
+        LinearStaticSolver().solve(JsonModelReader().from_dict(resumed_data))
 
 
 def test_frictional_contact_restart_rejects_tampered_checkpoint(tmp_path, monkeypatch) -> None:

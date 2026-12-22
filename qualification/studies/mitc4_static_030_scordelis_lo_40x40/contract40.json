@@ -1,0 +1,316 @@
+{
+  "id": "MITC4-SCORD-SOFT-030-A-40x40-PROPOSED",
+  "status": "PROPOSED_SEPARATE_OWNER_CONTRACT",
+  "runtime_promotion": false,
+  "historical_selection_known_before_draft": true,
+  "eligible_for_model_wide_qualification": false,
+  "translation_to_public_status": {
+    "current": "EXPERIMENTAL_ROUTE",
+    "risk": "The simulated canonical model lookup marks the whole model ready. It cannot distinguish an output query and cannot enforce byte identity on its own.",
+    "prerequisite": "Expose the two signed UZ observations and explicit exclusions to API and CLI consumers. Do not mark the entire result or unlisted observables qualified. Keep the route experimental until a separate Owner decision, implementation and negative tests.",
+    "evidence_policy": "Require an explicit Owner choice to reuse archived point evidence with visible prior selection, or a separately authorized prospective native run. Do not relabel the full historical contract.",
+    "input_identity": "Bind archived JSON by bytes, loaded model by canonical SHA and the actual direct SciPy path by run receipt."
+  },
+  "owner_approval": null,
+  "historical_decision": "FAIL_SERIES_RETAINED",
+  "new_decision": "NO_CHANGE_PENDING_OWNER",
+  "scope_fr": "Pour ce seul toit entier Scordelis–Lo soft 40×40 en MITC4 facetté, la précision évaluée porte exclusivement sur UZ global signé aux deux milieux des rives libres.",
+  "restriction": "Frozen input only. Deflection accuracy against the shear-flexible band. No claim for series, other points, other inputs, profiles, N/M/Q or asymptotic convergence.",
+  "input": "roof40.json",
+  "input_json_sha256": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+  "loaded_model_sha256": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc",
+  "route": {
+    "element": "MITC4",
+    "surface": "QUAD4 faceted",
+    "analysis": "linear_static",
+    "method": "direct",
+    "parameters": {},
+    "backend": "auto resolved to scipy",
+    "profile": "engineering",
+    "API": "qf_solver.solve_model(model)",
+    "correction": false,
+    "drilling_scale": 0.0001,
+    "shear_factor": 0.8333333333333334
+  },
+  "geometry": {
+    "unit": "m",
+    "radius": 25,
+    "length": 50,
+    "angle_range_deg": [
+      -40,
+      40
+    ],
+    "thickness": 0.25,
+    "E_Pa": 432000000.0,
+    "nu": 0.0,
+    "rho": 1.0,
+    "mesh": [
+      40,
+      40
+    ],
+    "nodes": 1681,
+    "cells": 1600,
+    "free_dofs": 9921
+  },
+  "conditions": {
+    "traction_global_N_m2": [
+      0,
+      0,
+      -90
+    ],
+    "nonfollower": true,
+    "facet_integration": true,
+    "diaphragms": "UY=UZ=0 at x=0,50",
+    "gauge": "UX=0 at node 0 only",
+    "fixed_rotation_count": 0
+  },
+  "probes": {
+    "nodes_zero_based": [
+      820,
+      860
+    ],
+    "components": "global signed UZ in mm",
+    "x_m": 25.0,
+    "theta_deg": [
+      -40,
+      40
+    ],
+    "aggregation": "max of two distances, never average"
+  },
+  "proposed_gates": {
+    "band_mm": [
+      -302.04,
+      -302.0
+    ],
+    "normalizer_mm": 302.02,
+    "distance_tolerance": 0.01,
+    "full_algebraic_four_max": 1e-08,
+    "independent_full_exact_max": 1e-08,
+    "reference_interlevel_max": 0.0025,
+    "reference_distance_max": 0.005,
+    "reference_wrench_max": 1e-06,
+    "reference_algebraic_max": 1e-08,
+    "identical_discretization_rule": "not applicable"
+  },
+  "excluded_historical_failures": {
+    "roof20_band": 0.014445474504820649,
+    "roof40_60_growth_pp": 0.47151212759827243,
+    "roof80_free_residual": {
+      "value": 1.1549880765806821e-08,
+      "threshold": 1e-08,
+      "units": "relative",
+      "status": "FAIL"
+    }
+  },
+  "historical": {
+    "native_status": "PASS",
+    "run_verdict": "WARNING",
+    "native_reason": "Qualification scope 'mitc4-linear-static' is not readiness PASS.",
+    "route": "EXPERIMENTAL_ROUTE",
+    "qualification_warning_acceptance": "OWNER_DECISION_REQUIRED",
+    "source": "351c33af08610772c60c47d35d8ad8ad9dde134d",
+    "wheel_sha256": "c0f8cfdefed430a7bb3f38c5826b3f3c6b033a03a05f482d147a09d1821edb3a",
+    "native_inputs_outputs": {
+      "contract": "7790483a6e2f5817ef86c1d4d4c56c4f409cb14bdb71d17e9309147675534672",
+      "receipt": "b3ca9b6d3d8695fa55be5862cda36859a6cd79147da80ad703518c45e3bf9459",
+      "input_count": 11,
+      "outputs": {
+        "ledger-reserved.json": "9b57faa1c49719773eb696b92c3f4636d1e03ac549d05ce99245e9a5eda5e2c1",
+        "linear-intermediate.npz": "3b13e2fb1dcac862eb0be92399a8ac5e21eebfb9ea432bb6ca9a3c02ac3f0bce",
+        "native-displacements.npz": "478d5472e68cd1456d3c0fd141a60f240b5e9a87f0670a7133096787fecd6cb2",
+        "native-input.npz": "b86d8ac9ccb96a52d8c910b659a656cc8f1fec7177b04e0339078a4e8ffb845f",
+        "native-phases.jsonl": "e9c2e02170d4af34c5365182ee2c08d6db995ef3288e350d675db4faeec24a0c",
+        "native-preflight.json": "381861d24f28833fe019fb983785d911b5051f551a4f1de55670a563a88d8292",
+        "native.log": "5fd0d41ef4ba27ef97eb53178b676b03e071c0bffdf7158ccbe002708758ca3a",
+        "operator-before-solve.json": "d28f05dfa8cce8d9ddfcc9c61a38e7a3607c91fe1141200e913b9770098910e9",
+        "qf-verdict.json": "3428fce0c87bf7b5f7a0d857adf6b19b1550019778d87e8efe4a118c596655fb",
+        "reduced-stiffness.npz": "0530a115c7d822164f1583faefbe2bcfb432f67035125f885c0937ec15728f12",
+        "stiffness.npz": "ee44b262838638e0ec0ef12f012b4a6de5a1eaa5cb078d06c466bcc6193308f0"
+      },
+      "kind": "native",
+      "wall_s": 10.170849102000005,
+      "RSS_MiB": 421.08203125,
+      "attempt": 1,
+      "capacity": 1,
+      "ledger_kind": "historical reservation + separate EXECUTED receipt",
+      "input": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+      "route": "EXPERIMENTAL_ROUTE",
+      "solve": "PASS",
+      "verdict": "WARNING",
+      "warnings": [
+        "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+      ],
+      "phases": [
+        "public_api_started",
+        "native_sparse_solver_entered",
+        "native_sparse_solver_returned",
+        "public_result_written"
+      ]
+    },
+    "zip07": "8afdfeee93e97d22daea92ae0a51b20190932af777c6991479edc9141c3778e6",
+    "zip06": "1b5085847554157281a10b5f07dc1a49f4e2cc1e17bcd04cf7122c5118b8a367",
+    "contract_sha256": "e2fd5dd2d0410fa6abf4998ccbdf976d001d12dbe00d5b1e3aa2b283bc20f2e7",
+    "roof_contract": "ae07878b15ddd41387d9d90050dc7d4e13a8d2c7f9712b2b402275850c88d9cd",
+    "reservation_and_receipt": "1/1 historical. No use of former mandate for a new run."
+  },
+  "reference": {
+    "type": "shear-flexible numerical limit band, corroboration by archived Code_Aster 18.1.17 COQUE_3D",
+    "certified_interval": false,
+    "same_discrete_model": false,
+    "reference_as_witnesses": {
+      "20": {
+        "freeze": "c9a9fe1538b238f8264816c1da493b4c28b6cd12c1c75aa1e95a61602b8f6bce",
+        "receipt": "9c1b804bfd363e5679729b14aff399612e837a23eddbc50f321b5ac500bdb987",
+        "ledger": "425ceb96377e04f229e18a9e1541e6d37ecb148271a7ba0ef2446e692f7fed33",
+        "inputs": {
+          "launch.py": "ec66c669743b691acba0905f248313600690b9679770621484199c0a20b7ca28",
+          "prepare.py": "28b46c9f334a7e9b1a53894c15cfb5ed9bc0cfacdd961e373e403628526e2b44",
+          "mechanics.py": "e5e2a07e9f0680b77828fa054a6d50d2c48994c9a2733df3e781c2556d6565cb",
+          "roof.comm": "716691d1528ab285d5f0fc32a480918aad766309c1c89082e3a0398d56d52d6b",
+          "inputs/aster20/expected.npz": "1ec7c19e5ebf3c0180aa3bf8693d2bd3eb5b3b749c64bd2690cb29c4c712ce72",
+          "inputs/aster20/preflight.json": "7109b9e36c895a012fbdc147ac4f86cd0f3a22d8808249cf399d3b134db3430a",
+          "inputs/aster20/roof.mail": "0dd2c0d15c50360e0e1ad125829ec7a7304fb3283d3d690e08f228e9673767e9"
+        },
+        "outputs": {
+          "aster-resultants.npz": "65a519312f4313412a5fae588d3f6d1be9e7e2f97ebdab168db74b0cf7ca760c",
+          "reconstructed-reactions.npy": "e05a5c929c82b697f375bf1129a995dae06bd2da261ed3cda8ea1f635f9a9c6f",
+          "native-checks.json": "91c268331c1dbdcd5af971f0da64cb14cd39d8caec6ebc04441fcccf2e05fab6",
+          "operator-before-solve.json": "a60e29e0f70dd91c10337c93aed46003d7e5ed05c1500cb041c35bbe5f7e68ae",
+          "case.export": "e815db3e0993756412b191801d6f0a6dc46ef57fc65b1cc4eb53ca30fa8c8c0a",
+          "stiffness.npz": "43661d7821f7413b94ecb07d9c0f6cee9d4cb30414bc50de7148a6a26e84e79a",
+          "aster.mess": "02a63201047c5e58fb2eba578abefb2fad2c102f0161f7aa2ac281eae7d77489",
+          "native-displacements.npz": "8560ce2115b8f2eb9e57a9aef73c3d9be379d0cf013c08a6fec9113ae7ec7c0b",
+          "load-readback.json": "8234915fbdde865e29052d1000568c168def6b445aceaabfb65fed6752458c14",
+          "native-energy-elements.npy": "ff7318b8fb4ad274bf69d4531caf6ece2e23501dd45f2b3ef4e627f026bdc860",
+          "native.log": "448a6e4970003ab0ed9703e8508ac9ca6dd054114a35f0639a4c308a206ed46d",
+          "native-input.npz": "21d79fe8eee744a19aa37ae3dd2acdfe369ad3fd78493f85581bb7575542185f",
+          "prepost-numerical.json": "01a51f856374055a0bb29994471befca2ee59d8e629634631c0d43fcb747e81e",
+          "ledger-reserved.json": "425ceb96377e04f229e18a9e1541e6d37ecb148271a7ba0ef2446e692f7fed33"
+        },
+        "exit": 0,
+        "attempt": 1,
+        "runtime": {
+          "version": "18.1.17",
+          "library": "c383a18145a5314f6879837db816669fc5cc7b4bffeb15f4be316c00d4844a97",
+          "runner": "25a069c0ccae1864aabd21f8ea1581335c6e3f93377f8b33ecea7c3b24c05313"
+        },
+        "operator": {
+          "capture": "same native library / separately assembled unrestrained system",
+          "canonical": {
+            "K_csr_sha256": "bdf2449cc8320c5b3b55e0337881179ab404e6abe2f6d89d811358259f606472",
+            "f_sha256": "6405ea9e69cdbc6b763906c31724a8bad38235dcec846d3c95f28d20d331d4ad",
+            "dof_mapping_sha256": "a0805267e48d12bb206168dadb5406c0654286199d623c005b792b6c0fa6b137",
+            "fixed_pair_zero_based_rows_sha256": "93f0238a1863df46e02a9fe4ad38dba0acf54bb7dbaf85f4328015ffc7880916"
+          },
+          "stability": {
+            "method": "Symmetric scaling/permutation, no-pivot sparse LU and U=D L^T check",
+            "symmetric_defect": 0.0,
+            "scaled_LDL_relation_defect": 3.7201958093951984e-15,
+            "min_positive_pivot": 2.765533458933706e-06,
+            "size": 8721
+          }
+        }
+      },
+      "40": {
+        "freeze": "f1225848647d3db192c7fd102009dc48dddb08ca603671184b570b76e1fdc07b",
+        "receipt": "367c68a0a260c47dcacedf3628804ac7ba2c0a9e57496141cb2c7bd34bdcbcf5",
+        "ledger": "90e3f36aa29b1631d1c032acbfa5069873acbd66d9c7f611a1402eb4eb58be5c",
+        "inputs": {
+          "launch.py": "ec66c669743b691acba0905f248313600690b9679770621484199c0a20b7ca28",
+          "prepare.py": "28b46c9f334a7e9b1a53894c15cfb5ed9bc0cfacdd961e373e403628526e2b44",
+          "mechanics.py": "e5e2a07e9f0680b77828fa054a6d50d2c48994c9a2733df3e781c2556d6565cb",
+          "roof.comm": "716691d1528ab285d5f0fc32a480918aad766309c1c89082e3a0398d56d52d6b",
+          "inputs/aster40/expected.npz": "be1db2bb195ab844fa5b24cae5d492a214e9bbec3b1dd7117405ac4721ebc7dc",
+          "inputs/aster40/preflight.json": "7d6707a73dfa2e45b68e3ecc1bf9df7723ebf38f8943fcc79050fd63e0ebfb4e",
+          "inputs/aster40/roof.mail": "8bf80bcb041349f7ef0b4254b54a465f7eb45ccea1de5e32ec3d1d849e92cb99"
+        },
+        "outputs": {
+          "aster-resultants.npz": "3ba1a7b1e6a93997957a908da575e58920b4b873756509d17d85e244231f2099",
+          "reconstructed-reactions.npy": "403682b018b048255b0a5e1bcfe5bf5317d13944d71a9c4acf93c5450606f84c",
+          "native-checks.json": "ace50a1af6ddee6920d094e1ebd30a5d4dd318037969d7188bf0f8e5875ebb91",
+          "operator-before-solve.json": "65aab7df9eb0dc7980de5823e4a3f4573432fb8e76eb10d5be6301c2c88344b1",
+          "case.export": "2fa39f451fa3a8951c704033b5bee453fe83466c65578d316202f0e968dd4856",
+          "stiffness.npz": "69d8ea2099a28c11f521abb875ce0bd87aad26a876ad31752c7f463c93263636",
+          "aster.mess": "d8853e7a3706ab8ee74d96b758370331eb74176720d0a2d048eebc7f632f8d08",
+          "native-displacements.npz": "3ca76b70cb47757356c7ce0f1ebadf28231de578f163ad1f47ad7bade4b70756",
+          "load-readback.json": "b6fe701810db03b8ae7b4b4e73d09beaa4dd08288f40e962a5ed0d479dd56859",
+          "native-energy-elements.npy": "60ad6b23ca01b8caa4d7d4b7768be14d66079743171550e8a627f594e6fd53e0",
+          "native.log": "dcb2514b251e36623dbbdbacfb2d0a45bda594dbfcaddaa39c82f549e94f302a",
+          "native-input.npz": "52596e9ec6305ff9c6122069be80dab5fea6999883ad90cf7482f3b3b3be94f7",
+          "prepost-numerical.json": "b3c82972d6f7ccb28f8f611d1fd7794d804328b39ef483b2a637f969694dc5ef",
+          "ledger-reserved.json": "90e3f36aa29b1631d1c032acbfa5069873acbd66d9c7f611a1402eb4eb58be5c"
+        },
+        "exit": 0,
+        "attempt": 1,
+        "runtime": {
+          "version": "18.1.17",
+          "library": "c383a18145a5314f6879837db816669fc5cc7b4bffeb15f4be316c00d4844a97",
+          "runner": "25a069c0ccae1864aabd21f8ea1581335c6e3f93377f8b33ecea7c3b24c05313"
+        },
+        "operator": {
+          "capture": "same native library / separately assembled unrestrained system",
+          "canonical": {
+            "K_csr_sha256": "56d115bcade3bae818483f626ec4cb3a883144e3cfb8c7a646963ecbe3225e0b",
+            "f_sha256": "fc442cba2746116d7f179751c6438cfe77df9de32d616c0c062df1209493ec35",
+            "dof_mapping_sha256": "7a37dd7cba31eab77e7505ac00f83d8251c2c8f8ac187d4e5ec68d3b78d28749",
+            "fixed_pair_zero_based_rows_sha256": "b59ed9019124fb8c1147a538ce812d1542eb136c368e486c1079957064790cd9"
+          },
+          "stability": {
+            "method": "Symmetric scaling/permutation, no-pivot sparse LU and U=D L^T check",
+            "symmetric_defect": 0.0,
+            "scaled_LDL_relation_defect": 1.0758321317139159e-14,
+            "min_positive_pivot": 2.9838574295280602e-06,
+            "size": 34241
+          }
+        }
+      }
+    }
+  },
+  "target": {
+    "sha": "d32cdbe2775e5930e4b54451b6da9df157b1936c",
+    "tree": "0645d248d769959d3fd8e3789bf58561eb351888",
+    "wheel": "1668fe76ac3dd89bfdc7a56f1bae7ad58c013d6bc132b5ed620df8f26d7628aa",
+    "observed_runtime": "no new target solve",
+    "actual_scope": {
+      "raw": "effc99b2357b40b97fab58770d2c3d9ce9357471b17c7153e4d69b4b80dbe85e",
+      "loaded": "760cd5acd7945da23d111439d77336c04b6fad7c71dcd1064192cf65c3c4facc",
+      "api": "EXPERIMENTAL_ROUTE",
+      "scope": null,
+      "api_reasons": [
+        "EXPERIMENTAL_ROUTE"
+      ],
+      "readiness": {
+        "status": "FAIL",
+        "scope": "mitc4-linear-static",
+        "scope_status": "qualified",
+        "requirement_count": 12,
+        "covered_requirement_count": 12,
+        "formula_count": 9,
+        "covered_formula_count": 0,
+        "orphan_requirements": [],
+        "orphan_formulas": []
+      },
+      "cli": {
+        "route_status": "EXPERIMENTAL_ROUTE",
+        "qualified_scope": null,
+        "verdict": "NOT_QUALIFIED_BY_SCOPE"
+      },
+      "scope_cli_exit": 1,
+      "plate_correction": false
+    }
+  },
+  "evidence": {
+    "source-receipt.json": "35d96b46352ec8108814e98095185d5a2b29460232ddab28aa24a50b5a2e9da7",
+    "provenance.json": "83e9420466443a876ab19b5f4ef0fb26029c958275f9c7d0ad0e71ab336e9c84",
+    "mechanics.json": "42380e41d5572eb0d0772f081ecc7be4aaaf17b9debd82f44b66faf6309a9c4b",
+    "diagnostics.json": "645d297036bdebbf385803fdcf37c3b3b7c9e154ead5f028d1ce809290f7231c",
+    "recovery.json": "eea27b084f94119424552769f1e08fab852be1d722f928509d751c70579d661f",
+    "transfer.json": "ae1d3e2ff228cc656026ef0adba9c1d175ef9749414c71849bd8b725fcb3a48e",
+    "owner/scope-check.json": "3e6255ad6e3333388f05ad85affe7acb48a97b6e047a2cbd3f32052f41dc97be",
+    "profiles/replay-summary.json": "a165936f491a93ad92eb09b3a5ad5053e1ac1887bfc8a5e84a806f66f1f91f3f",
+    "residual/replay-results.json": "37d0fc68575d2b679f0abda8c28961e81b37416e6f0976fa35bbae0aad627b0d",
+    "fields/summary.json": "61e9cd877b4001491762dbebaec4dc5dbecbd66c9a662abb767bbdbd23892068",
+    "integrals.json": "ea31a990cecc74e6dea57e49522bab24dc700ebbe7ab7c56e8ce50084a184ce3",
+    "terra/receipt.json": "d4adcf680c9c75a9ee8d898db8a057b5b84eba790de3d843dfc76ce21190d8af"
+  }
+}

@@ -639,6 +639,10 @@ class LinearSystemSolver:
         rhs: np.ndarray,
         *,
         parameters: dict[str, Any] | None = None,
+        experimental_exact_residual: bool = False,
+        guard_observer=None,
+        exact_residual_check=None,
+        rejected_operands_observer=None,
     ) -> tuple[np.ndarray, LinearSolveInfo]:
         """Solve one complex sparse system used by harmonic response."""
 
@@ -655,7 +659,19 @@ class LinearSystemSolver:
             raise NumericalConvergenceError("Complex sparse solve failed because the matrix is singular.") from exc
         except (FloatingPointError, RuntimeError, ValueError) as exc:
             raise NumericalConvergenceError(f"Complex sparse solve failed: {exc}") from exc
-        residual, relative = self._validated_residual_metrics(matrix, rhs, solution, "direct_frequency", params)
+        options = {}
+        if experimental_exact_residual or guard_observer is not None:
+            options.update(experimental_exact_residual=experimental_exact_residual, guard_observer=guard_observer)
+        if exact_residual_check is not None:
+            options["exact_residual_check"] = exact_residual_check
+        try:
+            residual, relative = self._validated_residual_metrics(
+                matrix, rhs, solution, "direct_frequency", params, **options,
+            )
+        except NumericalConvergenceError as exc:
+            if rejected_operands_observer is not None:
+                rejected_operands_observer(matrix, rhs, solution, exc)
+            raise
         return solution, LinearSolveInfo(
             "direct_frequency",
             1,
@@ -894,6 +910,10 @@ class LinearSystemSolver:
         solution: np.ndarray,
         method: str,
         parameters: dict[str, Any],
+        *,
+        experimental_exact_residual: bool = False,
+        guard_observer=None,
+        exact_residual_check=None,
     ) -> tuple[float, float]:
         solution_array = np.asarray(solution)
         if not np.all(np.isfinite(solution_array)):
@@ -911,6 +931,8 @@ class LinearSystemSolver:
         if not np.isfinite(residual) or not np.isfinite(relative):
             raise NumericalConvergenceError(f"{method} produced a non-finite residual.")
         if relative > limit:
+            if guard_observer is not None:
+                guard_observer(dict(decision="REJECT_RAW", relative=relative, limit=limit))
             rhs_inf = float(np.max(np.abs(rhs), initial=0.0))
             solution_inf = float(np.max(np.abs(solution), initial=0.0))
             product_inf = float(np.max(np.abs(product), initial=0.0))
@@ -972,7 +994,40 @@ class LinearSystemSolver:
             relative_upper_bound = _round_up_nonnegative(
                 relative_residual_ratio(residual_upper_bound, reference_lower_bound)
             )
-        if norm_factor >= 1.0 or not np.isfinite(relative_upper_bound) or relative_upper_bound > limit:
+        rejected_by_bound = norm_factor >= 1.0 or not np.isfinite(relative_upper_bound) or relative_upper_bound > limit
+        if not rejected_by_bound:
+            if guard_observer is not None:
+                guard_observer(dict(decision="ACCEPT_FAST", relative=relative, limit=limit,
+                                    upper_bound=relative_upper_bound))
+            return residual, relative
+        precise = None
+        decision = "REJECT_BOUND"
+        retry_seconds = None
+        exact_unavailable = None
+        if experimental_exact_residual and exact_residual_check is None:
+            from solveur.core.solvers.exact_residual import exact_complex_residual
+
+            exact_residual_check = exact_complex_residual
+        if (exact_residual_check is not None and method == "direct_frequency" and limit == 1e-7
+                and relative_upper_bound > limit):
+            started = perf_counter()
+            try:
+                accepted, precise = exact_residual_check(matrix, rhs, solution, limit)
+            except (ArithmeticError, ValueError, MemoryError, TimeoutError) as exc:
+                decision = "REJECT_EXACT_UNAVAILABLE"
+                if not experimental_exact_residual:
+                    exact_unavailable = str(exc)
+            else:
+                decision = "ACCEPT_EXACT" if accepted else "REJECT_EXACT"
+            retry_seconds = perf_counter() - started
+        if guard_observer is not None:
+            record = dict(decision=decision, relative=relative, limit=limit,
+                          upper_bound=relative_upper_bound, precise_relative=precise,
+                          exact_evaluation_seconds=retry_seconds)
+            if exact_unavailable is not None:
+                record["exact_unavailable_reason"] = exact_unavailable
+            guard_observer(record)
+        if decision != "ACCEPT_EXACT":
             raise NumericalConvergenceError(
                 f"{method} cannot demonstrate residual convergence within floating-point roundoff "
                 f"(relative upper bound={relative_upper_bound:.6e}, allowed={limit:.6e}).",

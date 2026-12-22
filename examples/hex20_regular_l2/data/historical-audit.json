@@ -1,0 +1,341 @@
+{
+  "distorted-l1": {
+    "manifest_sha256": "fd1d541761ed9a824b9db583ab855c568f706fd187fd4289445605576eed9e89",
+    "solver_status": "PASS",
+    "public_verdict": "WARNING",
+    "checks": [
+      {
+        "name": "mesh_validation",
+        "status": "WARNING",
+        "value": "WARNING",
+        "limit": "PASS",
+        "message": "Mesh is usable with warnings."
+      },
+      {
+        "name": "equilibrium:global_force_balance",
+        "status": "WARNING",
+        "value": 9.312575935102354e-10,
+        "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+        "message": "Applied forces and support reactions should have a zero global resultant."
+      },
+      {
+        "name": "equilibrium:constraint_global_force_closure",
+        "status": "WARNING",
+        "value": 7.463033145555632e-10,
+        "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+        "message": "Constraint generalized forces must close the global force balance of the residual."
+      }
+    ],
+    "equilibrium": {
+      "external_resultant": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reaction_resultant": [
+        3.80168785341084e-10,
+        -3.6439473660720983e-10,
+        -7.680682756472381e-10
+      ],
+      "force_imbalance": [
+        3.80168785341084e-10,
+        -3.6439473660720983e-10,
+        -7.680682756472381e-10
+      ],
+      "external_moment_about_origin": [
+        0.0,
+        0.0,
+        1612.8
+      ],
+      "reaction_moment_about_origin": [
+        1.3511453289538625e-10,
+        8.86259954313573e-10,
+        -1612.8000000000272
+      ],
+      "moment_imbalance_about_origin": [
+        1.3511453289538625e-10,
+        8.86259954313573e-10,
+        -2.7284841053187847e-11
+      ]
+    }
+  },
+  "distorted-l2": {
+    "manifest_sha256": "ec8d31e3110eb9d8e69d243caef8e6c6d1d55a669d3ec6602d540cb0a0070622",
+    "solver_status": "PASS",
+    "public_verdict": "FAIL",
+    "checks": [
+      {
+        "name": "mesh_validation",
+        "status": "WARNING",
+        "value": "WARNING",
+        "limit": "PASS",
+        "message": "Mesh is usable with warnings."
+      },
+      {
+        "name": "equilibrium:global_force_balance",
+        "status": "FAIL",
+        "value": 1.4540587841185493e-08,
+        "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+        "message": "Applied forces and support reactions should have a zero global resultant."
+      },
+      {
+        "name": "equilibrium:constraint_global_force_closure",
+        "status": "WARNING",
+        "value": 1.4276140930512176e-09,
+        "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+        "message": "Constraint generalized forces must close the global force balance of the residual."
+      }
+    ],
+    "equilibrium": {
+      "external_resultant": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reaction_resultant": [
+        8.589609024056699e-10,
+        1.451285314146844e-08,
+        2.6071944603245346e-10
+      ],
+      "force_imbalance": [
+        8.589609024056699e-10,
+        1.451285314146844e-08,
+        2.6071944603245346e-10
+      ],
+      "external_moment_about_origin": [
+        0.0,
+        0.0,
+        1612.8000000000002
+      ],
+      "reaction_moment_about_origin": [
+        -1.0455551091581584e-10,
+        -1.0717826626205351e-10,
+        -1612.7999999868975
+      ],
+      "moment_imbalance_about_origin": [
+        -1.0455551091581584e-10,
+        -1.0717826626205351e-10,
+        1.310263542109169e-08
+      ]
+    }
+  },
+  "distorted-l3": {
+    "manifest_sha256": "30ccde53097a88c8f25f064a2018560a44a6130f3ff589e6905c09f2a77ce789",
+    "solver_status": "PASS",
+    "public_verdict": "WARNING",
+    "checks": [
+      {
+        "name": "mesh_validation",
+        "status": "WARNING",
+        "value": "WARNING",
+        "limit": "PASS",
+        "message": "Mesh is usable with warnings."
+      },
+      {
+        "name": "equilibrium:global_force_balance",
+        "status": "WARNING",
+        "value": 3.188279739822916e-09,
+        "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+        "message": "Applied forces and support reactions should have a zero global resultant."
+      },
+      {
+        "name": "equilibrium:constraint_global_force_closure",
+        "status": "WARNING",
+        "value": 3.353756158194007e-09,
+        "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+        "message": "Constraint generalized forces must close the global force balance of the residual."
+      }
+    ],
+    "equilibrium": {
+      "external_resultant": [
+        8.952838470577262e-13,
+        0.0,
+        0.0
+      ],
+      "reaction_resultant": [
+        -5.829292604175862e-11,
+        -3.031961348654022e-09,
+        -9.84400116976758e-10
+      ],
+      "force_imbalance": [
+        -5.739764219470089e-11,
+        -3.031961348654022e-09,
+        -9.84400116976758e-10
+      ],
+      "external_moment_about_origin": [
+        0.0,
+        -1.0658141036401503e-14,
+        1612.8
+      ],
+      "reaction_moment_about_origin": [
+        4.862977220909669e-10,
+        1.0211991252617736e-09,
+        -1612.800000004072
+      ],
+      "moment_imbalance_about_origin": [
+        4.862977220909669e-10,
+        1.0211884671207372e-09,
+        -4.072035153512843e-09
+      ]
+    }
+  },
+  "regular-l1": {
+    "manifest_sha256": "6bf217b7beee8723bd420abdb2ead0d6a725de4570a12d3f2459deabefaba549",
+    "solver_status": "PASS",
+    "public_verdict": "WARNING",
+    "checks": [
+      {
+        "name": "equilibrium:global_force_balance",
+        "status": "WARNING",
+        "value": 4.643517136722215e-09,
+        "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+        "message": "Applied forces and support reactions should have a zero global resultant."
+      },
+      {
+        "name": "equilibrium:constraint_global_force_closure",
+        "status": "WARNING",
+        "value": 5.07526781750536e-10,
+        "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+        "message": "Constraint generalized forces must close the global force balance of the residual."
+      }
+    ],
+    "equilibrium": {
+      "external_resultant": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reaction_resultant": [
+        6.644427230639849e-10,
+        4.595733571477468e-09,
+        -4.547473508866709e-13
+      ],
+      "force_imbalance": [
+        6.644427230639849e-10,
+        4.595733571477468e-09,
+        -4.547473508866709e-13
+      ],
+      "external_moment_about_origin": [
+        0.0,
+        0.0,
+        1612.8
+      ],
+      "reaction_moment_about_origin": [
+        1.5657406038371851e-10,
+        -1.617195266589988e-10,
+        -1612.799999996978
+      ],
+      "moment_imbalance_about_origin": [
+        1.5657406038371851e-10,
+        -1.617195266589988e-10,
+        3.0220235203159973e-09
+      ]
+    }
+  },
+  "regular-l2": {
+    "manifest_sha256": "48a8d0a61c2f6040c8f9ac9226e5308a3b049475e11caf2695afb6648c7a1fc3",
+    "solver_status": "PASS",
+    "public_verdict": "FAIL",
+    "checks": [
+      {
+        "name": "equilibrium:global_force_balance",
+        "status": "FAIL",
+        "value": 1.7401593700304955e-08,
+        "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+        "message": "Applied forces and support reactions should have a zero global resultant."
+      },
+      {
+        "name": "equilibrium:constraint_global_force_closure",
+        "status": "WARNING",
+        "value": 4.124284211785084e-09,
+        "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+        "message": "Constraint generalized forces must close the global force balance of the residual."
+      }
+    ],
+    "equilibrium": {
+      "external_resultant": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reaction_resultant": [
+        4.6415493670792785e-10,
+        1.7153510611933598e-08,
+        2.8908644367220404e-09
+      ],
+      "force_imbalance": [
+        4.6415493670792785e-10,
+        1.7153510611933598e-08,
+        2.8908644367220404e-09
+      ],
+      "external_moment_about_origin": [
+        0.0,
+        0.0,
+        1612.8000000000002
+      ],
+      "reaction_moment_about_origin": [
+        2.8737417778756935e-10,
+        -2.96867241900145e-09,
+        -1612.7999999842414
+      ],
+      "moment_imbalance_about_origin": [
+        2.8737417778756935e-10,
+        -2.96867241900145e-09,
+        1.5758814697619528e-08
+      ]
+    }
+  },
+  "regular-l3": {
+    "manifest_sha256": "7d454b6e5b7bcb88f719870a9720936542b5f0d164a0cfc44cebf7dac911792f",
+    "solver_status": "PASS",
+    "public_verdict": "FAIL",
+    "checks": [
+      {
+        "name": "equilibrium:global_force_balance",
+        "status": "FAIL",
+        "value": 1.5815270118184776e-08,
+        "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+        "message": "Applied forces and support reactions should have a zero global resultant."
+      },
+      {
+        "name": "equilibrium:constraint_global_force_closure",
+        "status": "WARNING",
+        "value": 8.757823661527866e-09,
+        "limit": "<= 1e-10 PASS, <= 1e-7 WARNING",
+        "message": "Constraint generalized forces must close the global force balance of the residual."
+      }
+    ],
+    "equilibrium": {
+      "external_resultant": [
+        8.952838470577262e-13,
+        0.0,
+        0.0
+      ],
+      "reaction_resultant": [
+        -2.0529569155769423e-09,
+        1.543320848895746e-08,
+        2.7799078594625826e-09
+      ],
+      "force_imbalance": [
+        -2.0520616317298845e-09,
+        1.543320848895746e-08,
+        2.7799078594625826e-09
+      ],
+      "external_moment_about_origin": [
+        0.0,
+        -1.0658141036401503e-14,
+        1612.8
+      ],
+      "reaction_moment_about_origin": [
+        -1.9677656837302493e-10,
+        -2.7893083398566887e-09,
+        -1612.7999999912947
+      ],
+      "moment_imbalance_about_origin": [
+        -1.9677656837302493e-10,
+        -2.789318997997725e-09,
+        8.705228538019583e-09
+      ]
+    }
+  }
+}

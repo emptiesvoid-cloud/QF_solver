@@ -1,0 +1,10 @@
+{
+  "timeout_seconds": 240,
+  "rss_soft_limit_mib": 1024,
+  "process_tree_limit": 7,
+  "output_total_limit_mib": 8,
+  "output_stream_limit_mib": 4,
+  "temporary_limit_mib": 128,
+  "archive_size_limit_mib": 64,
+  "minimum_free_disk_mib": 1024
+}

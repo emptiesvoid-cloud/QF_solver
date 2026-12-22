@@ -1,0 +1,4 @@
+fixtures/** -text
+*.md text eol=lf
+*.py text eol=lf
+*.csv text eol=lf

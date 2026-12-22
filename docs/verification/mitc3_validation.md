@@ -64,7 +64,11 @@ Reissner-Mindlin; l'accord est observable, pas une identite de formulation.
 
 ![Membrane MITC3+ et DKT](../assets/reviews/mitc3_code_aster_membrane.png)
 
+Pour le patch de membrane sur 512 triangles, l’écart UX entre MITC3+ et Code_Aster DKT vaut 5,9607e−8 en relatif. La comparaison porte sur cet observable malgré les différences de formulation.
+
 ![Flexion MITC3+ et DKT](../assets/reviews/mitc3_code_aster_bending.png)
+
+Pour le patch de flexion sur le même maillage, l’écart UZ avec DKT est de 0,007116 %. Ce contrôle complète le patch de courbure explicite.
 
 ## Hemisphere pince a quatre quadrants
 
@@ -94,7 +98,11 @@ est **PASS_EXTERNAL_CORRELATION**.
 
 ![Deformees QF_solver et Code_Aster](../assets/reviews/mitc3_hemisphere_qf_aster.png)
 
+Sur l’hémisphère pincé, le déplacement suivi à 2 048 triangles est de 0,092946225, contre 0,092860185 pour Code_Aster DKT. L’écart de champ nodal complet est de 0,1536 %.
+
 ![Champ de deplacement Code_Aster](../assets/reviews/mitc3_hemisphere_code_aster.png)
+
+Pour le même hémisphère, Code_Aster DKT fournit 0,092860185 au point suivi sur le maillage fin. L’écart QF_solver/Code_Aster sur ce déplacement est de 0,0927 %.
 
 ## Temoin CalculiX S3
 
@@ -104,6 +112,8 @@ conserve et trace comme **WARNING**. Il illustre la faiblesse du triangle S3
 sur ce cas et ne doit pas etre utilise comme oracle positif de flexion.
 
 ![Temoin CalculiX S3](../assets/reviews/mitc3_calculix_bending.png)
+
+CalculiX S3 fournit un témoin négatif en flexion sur ce cas. L’accord de membrane est de 0,0086 %, tandis que l’écart de flexion atteint 113,086 %. Le résultat reste WARNING.
 
 ## Reproduction
 

@@ -1,0 +1,200 @@
+{
+  "baseline": "64f1cc522de6887f7ce7bdb4d064f69148f76040",
+  "product_tree": "0710e94c7ae336da3043558b5f5d65fba134b326",
+  "source_tree": "bdd286b4605c9b3da5d98847a239b94dda364063",
+  "import_origins": {
+    "qf_solver": "[LOCAL_PATH_WITHHELD_001]",
+    "solveur": "[LOCAL_PATH_WITHHELD_002]"
+  },
+  "wheel_sha256": "68462c3cd8fcf4a89f00b2fd8bcd697b265acc4ae6d8c825014f34544db4b301",
+  "dependencies": {
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.69.1",
+    "kiwisolver": "1.5.1",
+    "Markdown": "3.8.2",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "packaging": "26.4",
+    "pillow": "13.0.0",
+    "pip": "24.3.1",
+    "psutil": "7.0.0",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "qf-solver": "0.3.0",
+    "scipy": "1.15.2",
+    "threadpoolctl": "3.6.0",
+    "tzdata": "2026.6"
+  },
+  "b1_owner": {
+    "path": "[LOCAL_PATH_WITHHELD_003]",
+    "status": "VERIFIED",
+    "sha256": "7ad9cfb8251bc4cfce7cd5b2cc42cae68d60a5d771d513e57579991dd1160a2c",
+    "members": 127
+  },
+  "public_calls_during_preflight": 0,
+  "outside_checkout": "[LOCAL_PATH_WITHHELD_004]",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "blas_threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "[LOCAL_PATH_WITHHELD_005]",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "[LOCAL_PATH_WITHHELD_006]",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "compatibility": [
+    {
+      "status": "EXPERIMENTAL_ROUTE",
+      "reason": "EXPERIMENTAL_METHOD",
+      "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+      "element_family": "TET4",
+      "analysis": "harmonic_response",
+      "material_model": "isotropic_3d",
+      "formulation_or_route": "modal_superposition",
+      "registry_maturity": "EXPERIMENTAL"
+    }
+  ],
+  "preflight_import": "[LOCAL_PATH_WITHHELD_007]",
+  "previously_assumed_path": "[LOCAL_PATH_WITHHELD_008]",
+  "identity_probe": {
+    "schema_version": 1,
+    "case_contract_version": "qf-reduced-harmonic/v1",
+    "case_definition": {
+      "analysis": "harmonic_response",
+      "method": "modal_superposition",
+      "physical_identity": "preflight",
+      "operator_identity": "preflight",
+      "basis_identity": "preflight",
+      "dof_signature": [
+        [
+          0,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ],
+        [
+          1,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ],
+        [
+          2,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ],
+        [
+          3,
+          [
+            "UX",
+            "UY",
+            "UZ"
+          ]
+        ]
+      ],
+      "frequencies_hz": [
+        1538.577613001549,
+        1700.5331512122384,
+        2878.4151454061325,
+        3181.40621334362
+      ],
+      "excitation_identity_by_frequency": [],
+      "damping_identity": "preflight",
+      "damping_source": "preflight",
+      "response_probes": null,
+      "frequency_convention": "Hz input; omega=2*pi*f rad/s",
+      "phase_convention": "u(t) = Re[U(omega) exp(+i*omega*t)]"
+    },
+    "tolerance_policy": {
+      "policy_id": "qf-reduced-harmonic-numerics/v1",
+      "scaled_impedance_conditioning_warning_max": 1e-08,
+      "scaled_impedance_conditioning_failure_max": 1e-12,
+      "reduced_backward_error_max": 1e-08,
+      "full_basis_physical_free_backward_error_max": 1e-08
+    },
+    "source_sha": "64f1cc522de6887f7ce7bdb4d064f69148f76040",
+    "software_versions": {
+      "qf_solver": "0.3.0",
+      "python": "3.13.1",
+      "numpy": "2.2.6",
+      "scipy": "1.15.2",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "execution": "serial"
+    },
+    "contract_sha256": null,
+    "implementation_sha256": {
+      "reduced_harmonic.py": "6a4639f4fc0172f3fd6c99fc2e88a3c976a40f10969c907eca797b84b7772b2f",
+      "prepared_dynamic_system.py": "b0589dbf124d4702535907d3db9342eaee07771d82292afa9bdac191c0bea9a4",
+      "modal_basis.py": "00700e42cdd86bd4d5dfa7b4245e30b039e84369ab0fe0aaf83f4591572125c9",
+      "excitation_channels.py": "b25aabf1b5be5189875efefa0a1059f701726975241b12a766a10d342dcfd640",
+      "results.py": "34f3c319671051e057d237f81b567aabd6d465dd8953a01721f0354e642dfac0",
+      "router.py": "12dc521f10e0dba3cb120973248ca639742704090f08a089a5db1c7b10c3c0bd",
+      "qualification.py": "95612300f1c797df7ecd475334373c948ac38ee0ce1cd5c23c04ec618c63401d",
+      "linear.py": "c35925c47e0c5329e8a2f9aaa62a47d6d3a0beed5112e9bef29231da52bb3fc3",
+      "preflight.py": "d4e525dc89d94699ee811a80c11b72f919e059d3fd7cf0239fe087f3056dc182"
+    }
+  },
+  "provenance_probe": {
+    "schema_version": 1,
+    "source_sha": "64f1cc522de6887f7ce7bdb4d064f69148f76040",
+    "source_sha_availability": "DECLARED_BY_CALLER_UNVERIFIED",
+    "source_sha_origin": "CALLER_DECLARED",
+    "source_sha_artifact_binding": "NOT_VERIFIED",
+    "physical_identity": "preflight",
+    "operator_identity": "preflight",
+    "basis_identity": "preflight",
+    "excitation_identity_by_frequency": [],
+    "damping_identity": "preflight",
+    "contract_sha256": null,
+    "implementation_sha256": {
+      "reduced_harmonic.py": "6a4639f4fc0172f3fd6c99fc2e88a3c976a40f10969c907eca797b84b7772b2f",
+      "prepared_dynamic_system.py": "b0589dbf124d4702535907d3db9342eaee07771d82292afa9bdac191c0bea9a4",
+      "modal_basis.py": "00700e42cdd86bd4d5dfa7b4245e30b039e84369ab0fe0aaf83f4591572125c9",
+      "excitation_channels.py": "b25aabf1b5be5189875efefa0a1059f701726975241b12a766a10d342dcfd640",
+      "results.py": "34f3c319671051e057d237f81b567aabd6d465dd8953a01721f0354e642dfac0",
+      "router.py": "12dc521f10e0dba3cb120973248ca639742704090f08a089a5db1c7b10c3c0bd",
+      "qualification.py": "95612300f1c797df7ecd475334373c948ac38ee0ce1cd5c23c04ec618c63401d",
+      "linear.py": "c35925c47e0c5329e8a2f9aaa62a47d6d3a0beed5112e9bef29231da52bb3fc3",
+      "preflight.py": "d4e525dc89d94699ee811a80c11b72f919e059d3fd7cf0239fe087f3056dc182"
+    },
+    "environment": {
+      "python": "3.13.1",
+      "numpy": "2.2.6",
+      "scipy": "1.15.2",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "execution": "serial"
+    },
+    "evidence_availability": "AVAILABLE_LOCAL_ONLY",
+    "preparation_time_is_scientific_identity": false,
+    "basis_extraction_time_is_scientific_identity": false,
+    "timestamp_excluded_from_execution_identity": true,
+    "output_paths_excluded_from_execution_identity": true,
+    "timing_seconds_for_record": {
+      "preparation": 0.0,
+      "basis_extraction": 0.0
+    }
+  },
+  "number_of_verified_wheel_members": 657
+}

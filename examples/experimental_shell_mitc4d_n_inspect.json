@@ -1,0 +1,11 @@
+{
+  "format": "qf.experimental.shell/1", "formulation": "QF-MITC4D", "stabilization": "N",
+  "units": {"system": "SI"},
+  "analysis": {"type": "linear_static", "method": "direct", "parameters": {}},
+  "nodes": [[0, 0, 0], [1, 0, 0], [1, 0.8, 0], [0, 0.8, 0]],
+  "elements": [{"type": "QF-MITC4D", "nodes": [0, 1, 2, 3], "material": "skin", "sector": "sheet"}],
+  "materials": {"skin": {"type": "shell_isotropic", "E": 70000000000, "nu": 0.3, "t": 0.02}},
+  "geometry": {"surface": "plane", "positive_face": "+d", "seams": [], "sectors": [
+    {"id": "sheet", "source": "table:patch/v1", "directors": [[0, 0, 0, 1], [1, 0, 0, 1], [2, 0, 0, 1], [3, 0, 0, 1]]}]},
+  "fixed_dofs": [], "loads": [], "distributed_loads": []
+}

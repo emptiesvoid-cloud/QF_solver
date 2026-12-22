@@ -17,6 +17,10 @@ from solveur.elements.solid.hex8 import Hex8Element
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.wedge6 import Wedge6Element
 from solveur.elements.solid.pyramid5 import Pyramid5Element
+from solveur.elements.solid.hex8_eas_experimental import (
+    HEX8_EAS_EXPERIMENTAL,
+    Hex8EASExperimentalElement,
+)
 
 
 class ElementProtocol(Protocol):
@@ -31,6 +35,11 @@ class ElementSpec:
     dofs: tuple[str, ...]
     material_types: tuple[str, ...]
     factory: Callable[[object], ElementProtocol]
+
+
+def _paired_l1_only(material: object) -> ElementProtocol:
+    # A single 24-dof brick has no independent L1 stiffness.
+    raise ValueError("HEX8_L1_EXPERIMENTAL requires the paired J7 static assembler.")
 
 
 class ElementRegistry:
@@ -78,6 +87,16 @@ class ElementRegistry:
                 "von_mises_elastoplastic_3d",
             ),
             Hex8Element,
+        ),
+        "HEX8_L1_EXPERIMENTAL": ElementSpec(
+            "HEX8_L1_EXPERIMENTAL", 8, SOLID_DOFS, ("isotropic_3d",), _paired_l1_only,
+        ),
+        HEX8_EAS_EXPERIMENTAL: ElementSpec(
+            HEX8_EAS_EXPERIMENTAL,
+            8,
+            SOLID_DOFS,
+            ("isotropic_3d",),
+            Hex8EASExperimentalElement,
         ),
         "HEX20": ElementSpec(
             "HEX20",

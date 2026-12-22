@@ -1,0 +1,342 @@
+{
+  "public_sha256": "14044479dd55eb2e14c26518f2ee58f0353a88ad5259924b89d8b8726bca4792",
+  "verified_members": 80,
+  "replay_utc": "2026-12-15T15:11:30.747009+00:00",
+  "reproducibility": "Fresh extraction, same isolated 3.13.1 venv, five supervised stages from frozen inputs",
+  "comparison": {
+    "ANGLE_SCALING.csv": "identical bytes",
+    "CHECKS.json": "identical bytes",
+    "CROSS_TERMS.csv": "identical bytes",
+    "DIRECTORS.csv": "identical bytes",
+    "DRILLING_FIELDS.csv": "identical bytes",
+    "ENERGY_BREAKDOWN.csv": "identical bytes",
+    "ERRORS.csv": "identical bytes",
+    "FRAMES.csv": "identical bytes",
+    "HYPOTHESES.json": "identical bytes",
+    "INDEPENDENT.npz": "identical arrays",
+    "LINEARITY.csv": "identical bytes",
+    "NATIVE.npz": "identical arrays",
+    "NODAL_ACTIONS.csv": "identical bytes",
+    "ORACLE.json": "identical bytes",
+    "PROJECTION_CHECKS.csv": "identical bytes",
+    "RATIOS.csv": "identical bytes",
+    "REPORT.html": "identical bytes",
+    "RESULTANTS.csv": "identical bytes",
+    "TIED_SHEAR.csv": "identical bytes",
+    "TRACE.csv": "identical bytes",
+    "TWIST_CURVATURE.csv": "identical bytes",
+    "VERDICTS.csv": "identical bytes",
+    "VIRTUAL_WORK.csv": "identical bytes",
+    "figures/01-geometry.png": "identical bytes",
+    "figures/02-frames.png": "identical bytes",
+    "figures/03-fields.png": "identical bytes",
+    "figures/04-projection.png": "identical bytes",
+    "figures/05-shear.png": "identical bytes",
+    "figures/06-twist.png": "identical bytes",
+    "figures/07-energy.png": "identical bytes",
+    "figures/08-directors.png": "identical bytes"
+  },
+  "receipt": {
+    "records": [
+      {
+        "command": {
+          "blas_threads": 1,
+          "elapsed_s": 0.08308792114257812,
+          "job_commit_limit": 2147483648,
+          "name": "oracle",
+          "previous_seconds": 0,
+          "seal": "c1916dd1c6dd0840617dc737d85e1bfe8af7c6a940170c5cc6e479665a561690",
+          "source": {
+            "html_report.py": "489c368842c187650bb8935a3a465f446dadcbd47910857e359670907415fe02",
+            "illustrate.py": "ecd1e0f7305ca90efa23090b9613af968e5f9d2d512ca3b1472fbe6d8d3c69ed",
+            "independent.py": "c8b2fc4287e0d0bd87d496e5c1cc0cf742b70ac79523228702995826be274065",
+            "native.py": "46128ebd57c45d655a38807e791aea47fbcd161ff2ebfcf42ab6d16039f4045e",
+            "oracle.py": "d9c6dea8cebf4e8ac9edbc3ff3015d2bc7823fad216c6c97694bb0ea2bde78ac",
+            "prepare.py": "46eac032cd9b3df75a3600bfab48cb8f4adcc5167835013b6e1e1ea53e0f6a77",
+            "review.py": "283de3e986a7f0aaa8a01c17d2578653922620a4d4f44386ddaba90ba3c04757",
+            "supervise.py": "9c3f4c696b123fc732209a0a7e865d46e789fba58fb6cee07244dec9083666c4"
+          },
+          "stage": "oracle",
+          "supervisor": {
+            "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+            "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+          },
+          "time_limit": 120,
+          "utc": "2026-12-15T15:11:25.626048+00:00"
+        },
+        "receipt": {
+          "active_process_limit": 8,
+          "active_processes_after": 0,
+          "archive_soft_limit_bytes": 1073741824,
+          "captured_bytes": {
+            "stderr": 0,
+            "stdout": 424,
+            "total": 424
+          },
+          "command": "b3135bf91556f33f151f9446ed77d55049e1d6401a859afede77dea73601dd5d",
+          "cpu_kernel_seconds": 0.03125,
+          "cpu_user_seconds": 0.046875,
+          "elapsed_seconds": 0.10959699998784345,
+          "exit_code": 0,
+          "job_commit_limit_bytes": 2147483648,
+          "logs": {
+            "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.log": "f4c29125f5fd7c15def858539a33d89bb3e697c7f8188934b157f675a0072772"
+          },
+          "peak_job_commit_bytes": 17485824,
+          "peak_sampled_archive_bytes": 0,
+          "peak_sampled_process_count": 3,
+          "peak_sampled_rss_bytes": 26615808,
+          "peak_sampled_temporary_bytes": 0,
+          "rss_soft_limit_bytes": 2147483648,
+          "stop_reason": null,
+          "temporary_soft_limit_bytes": 536870912,
+          "utc": "2026-12-15T15:11:25.737569+00:00",
+          "wall_s": 0.19464993476867676
+        }
+      },
+      {
+        "command": {
+          "blas_threads": 1,
+          "elapsed_s": 0.22022128105163574,
+          "job_commit_limit": 2147483648,
+          "name": "native",
+          "previous_seconds": 0.10959699998784345,
+          "seal": "c1916dd1c6dd0840617dc737d85e1bfe8af7c6a940170c5cc6e479665a561690",
+          "source": {
+            "html_report.py": "489c368842c187650bb8935a3a465f446dadcbd47910857e359670907415fe02",
+            "illustrate.py": "ecd1e0f7305ca90efa23090b9613af968e5f9d2d512ca3b1472fbe6d8d3c69ed",
+            "independent.py": "c8b2fc4287e0d0bd87d496e5c1cc0cf742b70ac79523228702995826be274065",
+            "native.py": "46128ebd57c45d655a38807e791aea47fbcd161ff2ebfcf42ab6d16039f4045e",
+            "oracle.py": "d9c6dea8cebf4e8ac9edbc3ff3015d2bc7823fad216c6c97694bb0ea2bde78ac",
+            "prepare.py": "46eac032cd9b3df75a3600bfab48cb8f4adcc5167835013b6e1e1ea53e0f6a77",
+            "review.py": "283de3e986a7f0aaa8a01c17d2578653922620a4d4f44386ddaba90ba3c04757",
+            "supervise.py": "9c3f4c696b123fc732209a0a7e865d46e789fba58fb6cee07244dec9083666c4"
+          },
+          "stage": "native",
+          "supervisor": {
+            "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+            "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+          },
+          "time_limit": 120,
+          "utc": "2026-12-15T15:11:25.763191+00:00"
+        },
+        "receipt": {
+          "active_process_limit": 8,
+          "active_processes_after": 0,
+          "archive_soft_limit_bytes": 1073741824,
+          "captured_bytes": {
+            "stderr": 0,
+            "stdout": 81,
+            "total": 81
+          },
+          "command": "fba0224529b13d2351969444110ccb47804f24f5b4c97c55d7c45dc3d8b52ee3",
+          "cpu_kernel_seconds": 0.203125,
+          "cpu_user_seconds": 0.421875,
+          "elapsed_seconds": 0.8309408999921288,
+          "exit_code": 0,
+          "job_commit_limit_bytes": 2147483648,
+          "logs": {
+            "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.log": "05fb33b3c9614187398fe4f5b379f5d356f958b173aa74fdc149086cd959c9dd"
+          },
+          "peak_job_commit_bytes": 82923520,
+          "peak_sampled_archive_bytes": 335559,
+          "peak_sampled_process_count": 3,
+          "peak_sampled_rss_bytes": 72310784,
+          "peak_sampled_temporary_bytes": 0,
+          "rss_soft_limit_bytes": 2147483648,
+          "stop_reason": null,
+          "temporary_soft_limit_bytes": 536870912,
+          "utc": "2026-12-15T15:11:26.595947+00:00",
+          "wall_s": 1.0530281066894531
+        }
+      },
+      {
+        "command": {
+          "blas_threads": 1,
+          "elapsed_s": 1.0691416263580322,
+          "job_commit_limit": 2147483648,
+          "name": "independent",
+          "previous_seconds": 0.9405378999799723,
+          "seal": "c1916dd1c6dd0840617dc737d85e1bfe8af7c6a940170c5cc6e479665a561690",
+          "source": {
+            "html_report.py": "489c368842c187650bb8935a3a465f446dadcbd47910857e359670907415fe02",
+            "illustrate.py": "ecd1e0f7305ca90efa23090b9613af968e5f9d2d512ca3b1472fbe6d8d3c69ed",
+            "independent.py": "c8b2fc4287e0d0bd87d496e5c1cc0cf742b70ac79523228702995826be274065",
+            "native.py": "46128ebd57c45d655a38807e791aea47fbcd161ff2ebfcf42ab6d16039f4045e",
+            "oracle.py": "d9c6dea8cebf4e8ac9edbc3ff3015d2bc7823fad216c6c97694bb0ea2bde78ac",
+            "prepare.py": "46eac032cd9b3df75a3600bfab48cb8f4adcc5167835013b6e1e1ea53e0f6a77",
+            "review.py": "283de3e986a7f0aaa8a01c17d2578653922620a4d4f44386ddaba90ba3c04757",
+            "supervise.py": "9c3f4c696b123fc732209a0a7e865d46e789fba58fb6cee07244dec9083666c4"
+          },
+          "stage": "independent",
+          "supervisor": {
+            "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+            "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+          },
+          "time_limit": 120,
+          "utc": "2026-12-15T15:11:26.612110+00:00"
+        },
+        "receipt": {
+          "active_process_limit": 8,
+          "active_processes_after": 0,
+          "archive_soft_limit_bytes": 1073741824,
+          "captured_bytes": {
+            "stderr": 0,
+            "stdout": 67,
+            "total": 67
+          },
+          "command": "8196bda620130425b932a405013faabd0cfcc74ed223f4a5ba23fd0db2b0e141",
+          "cpu_kernel_seconds": 0.09375,
+          "cpu_user_seconds": 0.125,
+          "elapsed_seconds": 0.26171799999428913,
+          "exit_code": 0,
+          "job_commit_limit_bytes": 2147483648,
+          "logs": {
+            "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.log": "5ff8a0da36a85836d98139cdf7ae117d00a0708bf1498abecea3c9274532e2b4"
+          },
+          "peak_job_commit_bytes": 61743104,
+          "peak_sampled_archive_bytes": 335559,
+          "peak_sampled_process_count": 3,
+          "peak_sampled_rss_bytes": 42811392,
+          "peak_sampled_temporary_bytes": 0,
+          "rss_soft_limit_bytes": 2147483648,
+          "stop_reason": null,
+          "temporary_soft_limit_bytes": 536870912,
+          "utc": "2026-12-15T15:11:26.875839+00:00",
+          "wall_s": 1.3329217433929443
+        }
+      },
+      {
+        "command": {
+          "blas_threads": 1,
+          "elapsed_s": 1.3500840663909912,
+          "job_commit_limit": 2147483648,
+          "name": "review",
+          "previous_seconds": 1.2022558999742614,
+          "seal": "c1916dd1c6dd0840617dc737d85e1bfe8af7c6a940170c5cc6e479665a561690",
+          "source": {
+            "html_report.py": "489c368842c187650bb8935a3a465f446dadcbd47910857e359670907415fe02",
+            "illustrate.py": "ecd1e0f7305ca90efa23090b9613af968e5f9d2d512ca3b1472fbe6d8d3c69ed",
+            "independent.py": "c8b2fc4287e0d0bd87d496e5c1cc0cf742b70ac79523228702995826be274065",
+            "native.py": "46128ebd57c45d655a38807e791aea47fbcd161ff2ebfcf42ab6d16039f4045e",
+            "oracle.py": "d9c6dea8cebf4e8ac9edbc3ff3015d2bc7823fad216c6c97694bb0ea2bde78ac",
+            "prepare.py": "46eac032cd9b3df75a3600bfab48cb8f4adcc5167835013b6e1e1ea53e0f6a77",
+            "review.py": "283de3e986a7f0aaa8a01c17d2578653922620a4d4f44386ddaba90ba3c04757",
+            "supervise.py": "9c3f4c696b123fc732209a0a7e865d46e789fba58fb6cee07244dec9083666c4"
+          },
+          "stage": "review",
+          "supervisor": {
+            "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+            "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+          },
+          "time_limit": 120,
+          "utc": "2026-12-15T15:11:26.893048+00:00"
+        },
+        "receipt": {
+          "active_process_limit": 8,
+          "active_processes_after": 0,
+          "archive_soft_limit_bytes": 1073741824,
+          "captured_bytes": {
+            "stderr": 0,
+            "stdout": 553,
+            "total": 553
+          },
+          "command": "2a621790a2e767afa7e0aca0fa3a5fd0544de72acdd84d14bf4a83b2b3ebb3ba",
+          "cpu_kernel_seconds": 0.125,
+          "cpu_user_seconds": 0.921875,
+          "elapsed_seconds": 1.1819672999990871,
+          "exit_code": 0,
+          "job_commit_limit_bytes": 2147483648,
+          "logs": {
+            "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.log": "30a263111a6b195ddf629d3cf6f4be89339520e8968c222bf71341f251224d3f"
+          },
+          "peak_job_commit_bytes": 59256832,
+          "peak_sampled_archive_bytes": 5606189,
+          "peak_sampled_process_count": 3,
+          "peak_sampled_rss_bytes": 75485184,
+          "peak_sampled_temporary_bytes": 0,
+          "rss_soft_limit_bytes": 2147483648,
+          "stop_reason": null,
+          "temporary_soft_limit_bytes": 536870912,
+          "utc": "2026-12-15T15:11:28.076679+00:00",
+          "wall_s": 2.5337600708007812
+        }
+      },
+      {
+        "command": {
+          "blas_threads": 1,
+          "elapsed_s": 2.5506136417388916,
+          "job_commit_limit": 2147483648,
+          "name": "illustrate",
+          "previous_seconds": 2.3842231999733485,
+          "seal": "c1916dd1c6dd0840617dc737d85e1bfe8af7c6a940170c5cc6e479665a561690",
+          "source": {
+            "html_report.py": "489c368842c187650bb8935a3a465f446dadcbd47910857e359670907415fe02",
+            "illustrate.py": "ecd1e0f7305ca90efa23090b9613af968e5f9d2d512ca3b1472fbe6d8d3c69ed",
+            "independent.py": "c8b2fc4287e0d0bd87d496e5c1cc0cf742b70ac79523228702995826be274065",
+            "native.py": "46128ebd57c45d655a38807e791aea47fbcd161ff2ebfcf42ab6d16039f4045e",
+            "oracle.py": "d9c6dea8cebf4e8ac9edbc3ff3015d2bc7823fad216c6c97694bb0ea2bde78ac",
+            "prepare.py": "46eac032cd9b3df75a3600bfab48cb8f4adcc5167835013b6e1e1ea53e0f6a77",
+            "review.py": "283de3e986a7f0aaa8a01c17d2578653922620a4d4f44386ddaba90ba3c04757",
+            "supervise.py": "9c3f4c696b123fc732209a0a7e865d46e789fba58fb6cee07244dec9083666c4"
+          },
+          "stage": "illustrate",
+          "supervisor": {
+            "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+            "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+          },
+          "time_limit": 120,
+          "utc": "2026-12-15T15:11:28.093578+00:00"
+        },
+        "receipt": {
+          "active_process_limit": 8,
+          "active_processes_after": 0,
+          "archive_soft_limit_bytes": 1073741824,
+          "captured_bytes": {
+            "stderr": 0,
+            "stdout": 85,
+            "total": 85
+          },
+          "command": "33ee2804fa0f2abccc22101486a32ddee37fa59209eb0eb3a6ef48b5ff61620f",
+          "cpu_kernel_seconds": 0.3125,
+          "cpu_user_seconds": 1.625,
+          "elapsed_seconds": 2.159088200001861,
+          "exit_code": 0,
+          "job_commit_limit_bytes": 2147483648,
+          "logs": {
+            "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.log": "0b0459aabc066d9fc3bb547a3862bfddc361405b36eefdfb6a63f7e2ac1265f0"
+          },
+          "peak_job_commit_bytes": 129499136,
+          "peak_sampled_archive_bytes": 7351117,
+          "peak_sampled_process_count": 3,
+          "peak_sampled_rss_bytes": 117862400,
+          "peak_sampled_temporary_bytes": 63634,
+          "rss_soft_limit_bytes": 2147483648,
+          "stop_reason": null,
+          "temporary_soft_limit_bytes": 536870912,
+          "utc": "2026-12-15T15:11:30.254294+00:00",
+          "wall_s": 4.711379289627075
+        }
+      }
+    ],
+    "job_seconds": 4.5433113999752095,
+    "max_commit_bytes": 129499136,
+    "active_after": 0,
+    "incidents": []
+  },
+  "peak_commit_bytes": 129589248,
+  "combined_job_seconds": 17.757568499990157,
+  "wall_since_initial_start_s": 1375.725547,
+  "scientific_cap_s": 1800,
+  "active_processes_after": 0,
+  "global_solves": 0,
+  "public_calls": 0,
+  "factorizations": 0,
+  "product_changes": 0,
+  "fields_added_on_replay": 0
+}

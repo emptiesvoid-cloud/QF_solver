@@ -1,15 +1,15 @@
 ---
 doc_id: DOC-REF-API-003
-revision: 1.3
+revision: 1.5
 status: controlled_candidate
-applicable_version: 0.2.12
+applicable_version: 0.3.0
 reviewer: "GPT-6 Luna — WP11 contract review (2026-10-25)"
 approver: "Owner — WP11 policy decision (2026-10-25; not release approval)"
 ---
 
 # `qf_solver` public API contract
 
-This page documents the public `qf_solver` API for release 0.2.12.
+This page documents the public `qf_solver` API for the 0.3.0 candidate.
 
 This page is the concise contract for the Python surface exported by
 `qf_solver`. New integrations should use this namespace. Implementation
@@ -171,7 +171,7 @@ separate checkpoint contract.
 
 ## Stability categories
 
-- `STABLE`: intended for new integrations in the 0.2.x compatibility line.
+- `STABLE` symbols retain the documented Python interface in the 0.3.0 candidate.
 - `PROVISIONAL`: public and tested, but tied to benchmark, V&V, large-model,
   or campaign workflows whose result schemas may evolve.
 - `DEPRECATED`: retained for compatibility and not recommended for new code.
@@ -193,13 +193,11 @@ general qualification claim are outside that scope. The relevant API symbol
 list and signatures appear in the provisional inventory below; the D02
 qualification report records the exact fixtures and evidence.
 
-The `Version 0.2.11` notes below describe routes introduced in that historical
-release and remain part of this current 0.2.12 reference.
+The `Version 0.2.11` notes below identify when each route was introduced.
 
-The legacy `solveur` top-level namespace, the `solveur-ef` console entry point,
-and the `main_solveur.py` launcher are compatibility paths. They are marked for
-removal in 0.3.0 by the existing version contract. They are not re-exported as
-deprecated symbols from `qf_solver`; use `qf_solver` and `qf-solver` instead.
+In 0.3.0 the top-level compatibility exports from `solveur` are removed.
+Import public symbols from `qf_solver`. The internal `solveur` package remains
+installed for the engine and its submodules.
 
 ## Export inventory
 
@@ -237,6 +235,26 @@ return annotation is the documented return type where one is available.
 - `save_result(result: object, path: str | Path, *, overwrite: bool = False) -> None` — write result JSON; `STABLE`.
 - `save_result_csv(result: object, directory: str | Path, model: FiniteElementModel | None = None) -> dict[str, Path]` — write result tables; `STABLE`.
 - `save_result_vtu(result: object, model: FiniteElementModel, path: str | Path) -> None` — write an ASCII VTU result; `STABLE`.
+
+For real MITC3 and MITC4 results, JSON and CSV keep the nodal
+`membrane_strain`, `curvature`, and `shear_strain` names. Their components
+refer to the common tangent frame in `shell_recovery.axes` when
+`shell_recovery.status` is `defined`. The rows of the frame give the axes
+in global coordinates. The first two fields use engineering shear or
+twist. The transverse shear components form a tangent vector. Each value
+is an arithmetic mean of element center or centroid values transformed
+before averaging. Element fields and ply results retain their local axes.
+
+At folds, incompatible families or sections, incompatible laminate axes,
+missing or invalid frames, or mixed shell and non-shell contributions,
+the shell nodal fields and mean face scalars are unavailable. Read the
+status and the corresponding element contributions. CSV uses the
+`shell_recovery_` column prefix. VTU exports the face von Mises scalars
+with point masks `HasShellTopNodalVonMises` and
+`HasShellBottomNodalVonMises` and cell masks `HasShellTopVonMises` and
+`HasShellBottomVonMises`. A mask of zero indicates missing data. Valid
+nodal von Mises values are means of the face scalars. The shell nodal
+strain and curvature components are available in JSON and CSV.
 - `solve_model(model: FiniteElementModel, *, enforce_policy: bool = True, telemetry: TelemetryEmitter | None = None, source_sha: str | None = None) -> object` — solve through the public router; the `source_sha` extension is experimental and limited to reduced routes.
 - `verify_evidence(path: str | Path) -> EvidenceVerificationReport` — verify evidence fingerprints; `STABLE`.
 
@@ -272,6 +290,8 @@ stability guarantee. They may raise the stable typed errors above, plus
 workflow-specific `OSError`, `ValueError`, or backend errors when an external
 tool or artifact is unavailable.
 
+- `preflight_model(model: Any) -> ModelCompatibilityReport` — inspect model compatibility before assembly. This does not run an analysis or qualify a result. `PROVISIONAL`.
+- `qualification_scope(path: str | Path) -> dict[str, Any]` — inspect the registered scope of a JSON input and any bounded archived observations. This does not qualify a new solution. `PROVISIONAL`.
 - `analyze_large_scaling(benchmark_paths: tuple[str | Path, ...], output_dir: str | Path, *, mode: str, weak_work_tolerance: float = 0.1, efficiency_warning_threshold: float = 0.6) -> dict[str, object]` — large scaling analysis; `PROVISIONAL`.
 - `analyze_petsc_tuning(benchmark_paths: tuple[str | Path, ...], output_dir: str | Path, *, topologies: tuple[str, ...], presets: tuple[str, ...], displacement_tolerance: float = 1e-08) -> dict[str, object]` — PETSc tuning comparison; `PROVISIONAL`.
 - `StructuredTet4ConvergencePlan(base_nx: int = 20, base_ny: int = 4, base_nz: int = 4, refinement_factors: tuple[int, ...] = (1, 2, 4, 8), decomposition: str = 'six', load_distribution: str = 'tributary') -> None` — structured TET4 study plan; `PROVISIONAL`.
@@ -320,14 +340,31 @@ tool or artifact is unavailable.
 - `verify_large_qualification(path: str | Path, *, target_dofs: int = 1000000, max_solver_residual: float = 1e-06) -> LargeQualificationVerification` — verify large qualification evidence; `PROVISIONAL`.
 - `write_petsc_profile_report(profile_paths: tuple[str | Path, ...], output_dir: str | Path, *, labels: tuple[str, ...] | None = None) -> dict[str, object]` — write PETSc profile reports; `PROVISIONAL`.
 
+## Explicit experimental shell imports
+
+The 0.3.0 facade adds twelve explicit names outside `__all__`.
+Use `experimental_model_from_dict` or `load_experimental_model` for the
+separate `qf.experimental.shell/1` envelope. Use `inspect_experimental_model`
+and `save_experimental_model` for inspection and input serialization.
+`ExperimentalShellModel`, `ShellIdentity`, `ShellAvailability`,
+`ShellInspection` and `ExperimentalShellError` identify the model, its
+selection, status, report and errors.
+
+`solve_experimental_model` refuses all three public solves before assembly.
+`recover_experimental_shell` and `save_experimental_result` retain separate
+provenance and verdict checks for eligible HCT3 archives. Validated MITC4D
+recovery and export remain closed. The [inspection example](../getting-started/0.3.0.md)
+uses this separate interface. The normal `preflight_model` and
+`qualification_scope` contracts are described in the [scope tables](../verification/0.3.0.md).
+
 ## Public CLI boundary
 
 The supported console command is `qf-solver`. It exposes the documented model,
 mesh, result, evidence, import, benchmark, V&V, and large-model commands. The
-legacy `solveur-ef` entry point and `main_solveur.py` launcher remain available
-for 0.2.x compatibility and emit the existing deprecation warning. No CLI
-path is promoted to a certification or universal-validation claim by this
-contract.
+`solveur-ef` entry point and `main_solveur.py` source launcher were removed
+from this candidate. Use `qf-solver` or, in a source checkout,
+`python qf_solver.py`. The separate MITC4 compatibility command remains
+available during migration of its scripts and evidence tools.
 
 For the overview and compatibility boundary, see
 [`api_stability.md`](api_stability.md). The active capability limits remain in

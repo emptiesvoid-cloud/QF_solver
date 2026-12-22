@@ -242,6 +242,7 @@ Types disponibles:
 | `body_force` | TET4, TET10, MITC4 | vecteur a 3 composantes | N/m3 | `elements` ou tous |
 | `pressure` | faces TET4/TET10, surface MITC4 | scalaire | Pa | `element`, `face` |
 | `surface_traction` | faces TET4/TET10, surface MITC4 | vecteur a 3 composantes | Pa | `element`, `face` |
+| `surface_traction_nodal` | faces QUAD8 de HEX20 en `linear_static` | `nodal_values` contient 8 vecteurs à 3 composantes | Pa | `element`, `face` |
 | `edge_traction` | aretes MITC4 | vecteur a 3 composantes | N/m | `element`, `edge` |
 | `line_load` | BEAM2 | vecteur a 3 composantes | N/m | `element` |
 
@@ -287,7 +288,7 @@ solides, zero-based, sont:
 Pour MITC4, `face` est omis ou vaut `0`. Les aretes sont `[0,1]`, `[1,2]`,
 `[2,3]`, `[3,0]` pour `edge=0..3`.
 
-Les tractions vectorielles acceptent `coordinate_system: "global"` ou
+Les tractions constantes `surface_traction` acceptent `coordinate_system: "global"` ou
 `"local"`. Sur une face solide, la base locale est construite avec
 $\mathbf e_1$ tangent au premier axe parametrique, $\mathbf e_3$ normale
 exterieure et $\mathbf e_2=\mathbf e_3\times\mathbf e_1$. Sur MITC4, elle est
@@ -298,6 +299,50 @@ La v1 ne traite que des charges mortes en petits deplacements.
 `follower: true` est reconnu mais refuse avec une erreur explicite; il faudra
 une formulation grandes transformations et une tangente de charge avant de
 l'autoriser.
+
+### Traction nodale sur une face HEX20
+
+`surface_traction_nodal` prescrit une traction par unité d’aire de référence.
+Chaque triplet donne les composantes globales X, Y, Z en Pa. Les seuls champs
+acceptés sont `type`, `element`, `face` et `nodal_values`. Les huit triplets
+doivent contenir des nombres réels finis. Les booléens et les chaînes sont
+refusés. Le champ `element` est un indice à partir de zéro, et `face` choisit
+une ligne de la table suivante. Les indices du tableau sont les positions
+locales dans la connectivité HEX20 de QF, avec les quatre sommets suivis des
+quatre milieux des arêtes parcourues dans le même ordre.
+
+| `face` | Positions locales des huit valeurs |
+| ---: | --- |
+| 0 | `[0, 3, 2, 1, 9, 13, 11, 8]` |
+| 1 | `[4, 5, 6, 7, 16, 18, 19, 17]` |
+| 2 | `[0, 1, 5, 4, 8, 12, 16, 10]` |
+| 3 | `[1, 2, 6, 5, 11, 14, 18, 12]` |
+| 4 | `[2, 3, 7, 6, 13, 15, 19, 14]` |
+| 5 | `[3, 0, 4, 7, 9, 10, 17, 15]` |
+
+```json
+{
+  "type": "surface_traction_nodal", "element": 0, "face": 1,
+  "nodal_values": [
+    [0, 0, 1000], [0, 0, 2000], [0, 0, 2000], [0, 0, 1000],
+    [0, 0, 1500], [0, 0, 2000], [0, 0, 1500], [0, 0, 1000]
+  ]
+}
+```
+
+En Python, le dictionnaire ci-dessus peut être passé dans
+`FiniteElementModel.from_raw(distributed_loads=[...], ...)`. Le type public
+`solveur.loads.Quad8NodalTraction(element, face, nodal_values)` peut aussi être
+ajouté à `model.distributed_loads` d’un modèle existant.
+
+Le calcul interpole la traction avec les fonctions de forme QUAD8 et intègre
+les forces nodales sur la géométrie initiale avec une quadrature de Gauss
+3 × 3. L’erreur de quadrature dépend de la géométrie, notamment pour une
+face courbe. Cette route est limitée à l’analyse linéaire statique et aux
+faces HEX20. Elle applique le vecteur prescrit sans projection sur la normale.
+Les champs `value`, `coordinate_system` et `follower` sont refusés.
+Les actions de groupes physiques de l’importeur Gmsh gardent leur propre
+schéma et n’acceptent pas ce type.
 
 ## Sortie `results.json`
 

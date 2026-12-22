@@ -279,7 +279,11 @@ pour `S11`; les ecarts de pic sont `5,20 %` et `10,51 %`. L'ecart RMS proche
 de `15,8 %` reste publie: les frequences des formulations MITC4 Reissner-Mindlin
 et DKQ Kirchhoff ne sont pas identiques et leur phase derive sur quatre periodes.
 
+
 ![Correlation Newmark Code_Aster](../assets/reviews/mitc4_code_aster_newmark.png){ .result-figure }
+
+Pour le chirp sur le maillage 8×8, les corrélations signées sont de 0,9543 pour UZ et 0,9560 pour S11. Les écarts de pic sont de 5,20 % et 10,51 %. L’écart RMS proche de 15,8 % reste une limite liée à la dérive de phase entre formulations.
+
 
 ## Decision de revue mecanique
 

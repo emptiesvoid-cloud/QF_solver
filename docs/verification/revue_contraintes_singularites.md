@@ -92,7 +92,7 @@ Les deux cas satisfont le seuil de `5 %`. Les cartes affichent explicitement
 `S11` dans les axes materiau pour QF_solver et Code_Aster.
 
 PDF Owner review :
-[Owner review des contraintes singulieres](../assets/reviews/owner_review_contraintes_singulieres.pdf).
+Les contraintes orthotropes sont évaluées sur des chemins à distance physique fixe et en moyenne sur des bandes. Le chemin fin présente un écart de 0,306 %. Les pics au point singulier restent hors du domaine accepté.
 
 ## Fichiers de preuve
 
@@ -102,3 +102,5 @@ PDF Owner review :
 - `qualification/reviews/orthotropic_singular_stress_2026-07-29.json`
 - `docs/verification/contraintes_singularites.md`
 - `results/VNV-ORTHOTROPIC-SINGULAR-STRESS-005-REFINED-H8-LARGE/report.md`
+
+> La ressource détaillée d’origine n’est pas redistribuable avec cette documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

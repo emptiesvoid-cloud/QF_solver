@@ -80,6 +80,8 @@ demande du proprietaire :
 
 ![Courbes QF_solver et Code_Aster](../assets/reviews/contact_code_aster_additional_curves.png)
 
+Sur les trois modèles complémentaires, l’écart maximal QF_solver/Code_Aster descend à 4,3400 % après raffinement contre 5,2565 % au niveau précédent. Le premier niveau reste sensible à la discrétisation.
+
 Le verdict automatique final est `PASS_EXTERNAL_CORRELATION`. La difference de
 branche au premier palier reste visible comme observation de sensibilite au
 maillage, mais elle satisfait le seuil d'acceptation explicite.
@@ -99,6 +101,8 @@ charge; la comparaison porte donc sur toute la courbe QF_solver/Code_Aster.
 | Elements | `9 984` TET4 | confirmation demandee | PASS |
 
 ![Confirmation contact sur 9984 TET4](../assets/reviews/contact_code_aster_additional_h10k_curves.png)
+
+La confirmation sur 9 984 TET4 donne un écart relatif maximal de déplacement de 3,3029e−12 % et un écart maximal de jeu actif de 3,3029e−15 m. Ce contrôle concerne le modèle de contact étudié.
 
 Cette confirmation montre que l'ecart de `4,3400 %` observe sur `768` TET4
 etait lie a la discretisation de la transition de contact. Elle ne constitue
@@ -146,8 +150,8 @@ La decision `accepted_for_bounded_engineering_use` est enregistree. Elle
 n'inclut ni
 frottement general, ni grand glissement, ni contact surface-surface general.
 
-PDF Owner review :
-[Owner review Contact V1](../assets/reviews/owner_review_contact_v1.pdf).
+Synthèse de la décision de revue :
+La revue Contact V1 accepte un usage engineering interne borné. Elle conserve les recommandations de raffinement local et exclut le frottement général, le grand glissement et le contact surface-surface général.
 
 ## Commandes de controle
 
@@ -166,3 +170,5 @@ python -m pytest tests\unit\test_frictionless_contact.py `
   tests\verification\test_contact_master_surface_vnv.py
 python .\scripts\build_docs.py --profile engineering
 ```
+
+> Certaines pièces détaillées de cette série ne sont pas redistribuées avec la documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

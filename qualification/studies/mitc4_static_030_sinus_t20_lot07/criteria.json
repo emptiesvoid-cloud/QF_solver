@@ -1,0 +1,37 @@
+{
+  "historical_roof_criteria_path": "lot-06-execution/criteres-prospectifs.json within baseline",
+  "roof": {
+    "residual_force_moment_energy_max": 1e-08,
+    "char_length_m": 50,
+    "F0_N": 157079.63267948964,
+    "A_reference_mm": 302.02,
+    "A_band_mm": [
+      -302.04,
+      -302.0
+    ],
+    "A_band_dist_max_relative": 0.01,
+    "A_40_to_60_max_growth_percentage_points": 0.25,
+    "local_field_acceptance": null
+  },
+  "plate": {
+    "Lc_m": 1,
+    "F0_N_expression": "abs(4*q0*a*b/pi^2)",
+    "engineering_algebraic_max": 1e-08,
+    "coherent_load_5_vs_7_max_relative": 1e-12,
+    "reference_error_at_40x32_only": {
+      "center_UZ": 0.01,
+      "UZ_L2": 0.01,
+      "work": 0.02,
+      "M_L2": 0.05,
+      "Q_L2": 0.1
+    },
+    "N_relative_to_zero": null,
+    "rotation_acceptance": null
+  },
+  "element_patch": {
+    "identities_relative": 1e-10
+  },
+  "rule": "Do not reassign roof criteria on a curved/faceted cross-discretization; failed allowed runs remain; no retry or promotion.",
+  "source_criteria_sha256": "e2fd5dd2d0410fa6abf4998ccbdf976d001d12dbe00d5b1e3aa2b283bc20f2e7",
+  "selection_note": "All numerical thresholds retained; internal authorization identifier omitted from this public copy."
+}

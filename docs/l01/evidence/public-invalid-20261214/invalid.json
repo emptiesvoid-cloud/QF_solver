@@ -1,0 +1,77 @@
+{
+  "analysis": "linear_static",
+  "nodes": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "elements": [
+    {
+      "type": "TET4",
+      "nodes": [
+        0,
+        1,
+        2,
+        99
+      ],
+      "material": "solid"
+    }
+  ],
+  "materials": {
+    "solid": {
+      "type": "isotropic_3d",
+      "E": 210000000000.0,
+      "nu": 0.3
+    }
+  },
+  "fixed_dofs": [
+    {
+      "node": 0,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 2,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 3,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    }
+  ],
+  "loads": [
+    {
+      "node": 1,
+      "dof": "UX",
+      "value": 1000.0
+    }
+  ]
+}

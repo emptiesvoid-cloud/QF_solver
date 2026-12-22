@@ -1,0 +1,138 @@
+{
+  "scope_id": "MITC3-NEWMARK-030-24x6",
+  "status": "QUALIFIED_BOUNDED",
+  "owner_decision": "ACCEPT_INSTALLED_PUBLIC_WITNESS",
+  "decision_source": "Explicit Owner approval for the frozen Newmark model of dev-9461b9e6d4f3",
+  "loaded_model_sha256": "2a40f9943b3a1d1413afffcfb880609e682fb7bd5b175b96458d91ff5e636842",
+  "input_json_sha256": "318842ac28b1e95c9646b182b19bb42e7bc12e7dd7e5a1cb925dc7e2ebee9f7d",
+  "analysis": "transient_dynamic",
+  "method": "newmark",
+  "model": {
+    "element": "MITC3 (MITC3+)",
+    "geometry": "planar 1.0 m x 0.20 m cantilever",
+    "mesh": [
+      24,
+      6
+    ],
+    "nodes": 175,
+    "triangles": 288,
+    "material": {
+      "type": "shell_isotropic",
+      "E": 70000000000.0,
+      "nu": 0.3,
+      "t": 0.01,
+      "density": 2700.0,
+      "drilling_scale": 0.0001
+    },
+    "fixed_nodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fixed_dofs": [
+      "UX",
+      "UY",
+      "UZ",
+      "RX",
+      "RY",
+      "RZ"
+    ],
+    "tip_nodes": [
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174
+    ],
+    "tip_load": "Signed UZ -1/7 N per tip node times the frozen tabulated half sine, zero from 0.06 s",
+    "initial_displacement_and_velocity": "zero",
+    "rayleigh_alpha": 0.0,
+    "rayleigh_beta": 0.0,
+    "newmark_beta": 0.25,
+    "newmark_gamma": 0.5,
+    "positive_steps": 160,
+    "time_step_s": 0.0015
+  },
+  "reference": {
+    "solver": "Code_Aster 18.1.0 DKT/TRIA3",
+    "image": "simvia/code_aster@sha256:4629a21a109309bb97fbdc27d750445cc869e151e2e2ed6290f69539614e4435",
+    "same_mesh": true,
+    "capture_sha256": "dda6934bdeda72d988a7a320e0390a276d17791fc4652464b720df90e070216e",
+    "input_digests": {
+      "protocol.json": "b9b072c36e598f8e091639989284d5c772cee710f4b32fb45cc38c71c78c5e5a",
+      "qf-newmark.json": "318842ac28b1e95c9646b182b19bb42e7bc12e7dd7e5a1cb925dc7e2ebee9f7d",
+      "cantilever.mail": "842f5bae800a8137237c8ed527afa81e84f3b49aa1fc1b9810d34548540fc675",
+      "aster-newmark.comm": "e977544498f7f9ff4a5ee616c6036afdd44bc4272064cc66103913d5c4322618",
+      "aster-newmark.export": "011231178624adfeaa567d3c0364d292c10fca740e72a8b1849f27d0ed9d2cb9"
+    }
+  },
+  "public_execution": {
+    "lot": "dev-9461b9e6d4f3",
+    "controller": "62e6a8ac80ea0465cb2804184fd06318d1aed7e0",
+    "candidate": "d6a4b5f761648866991fe3360224ae74fe63592a",
+    "wheel_sha256": "669fc0ce850255b5aa4d02a75eb48af080ee217ef9ffb975cd9f41b8aebb755b",
+    "manifest_sha256": "bd1031127e8a12ad8a743c3bedac6bc030c9aa911bbc036ef0275dbc299753a9",
+    "archive_sha256": "063c3f41cc922db13c67af783ee0f9abb7559ab19ec7f016124193b35f795b9b",
+    "receipt_sha256": "d57df9597af6fbb68a1a4b5b67b2968fa4ffa5d66b5a01608fd9af4142001cb2",
+    "ledger_sha256": "8b97a1777ed530017431abb43ff5f4cb0e6e2e2d1745f6ea160cce61611c8308",
+    "exit_codes": {
+      "qf": 0,
+      "aster": 0,
+      "docker": 0
+    },
+    "attempts": 1,
+    "attempt_limit": 1,
+    "retries": 0,
+    "native_result_sha256": "0fe487b565d63466699b79dc271ac8978668b037530f7df55df73f82bc91dc68",
+    "public_route": "EXPERIMENTAL_ROUTE",
+    "public_result": "PASS",
+    "run_verdict": "WARNING",
+    "warnings": [
+      "Maturity 'experimental' is used under profile 'quick'.",
+      "Qualification scope 'mitc3-transient-dynamic' is not readiness PASS."
+    ],
+    "mechanical_verdict": "PASS",
+    "criteria": {
+      "signed_uz_nodes": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174
+      ],
+      "positive_times": 160,
+      "step_s": 0.0015,
+      "time_absolute_tolerance_s": 1e-12,
+      "metric": "RMS of the difference of the signed seven-probe mean UZ divided by peak absolute Code_Aster mean UZ within each window",
+      "limit_inclusive": 0.01,
+      "window_counts": {
+        "full": 160,
+        "forced": 40,
+        "free": 120
+      }
+    },
+    "mean_displacement_normalized_rms": {
+      "full": 0.0018278870159864843,
+      "forced": 0.00017885178511835832,
+      "free": 0.002108165498891481
+    },
+    "maximum_time_difference_s": 0.0
+  },
+  "transfer": {
+    "target_base": "ab2be2ff5dccac63d804e7421b28d9234bcb7d76",
+    "target_base_wheel_sha256": "14062a851b07008b683668d0cfe6f904cc1ec22abc145b4a8b6ee68c0025eecb",
+    "review_sha256": "48ef0cded0b3e449267427e93f05e6e59194d2e4ba60843cf1f808d40d507993",
+    "wheel_comparison_sha256": "f3a2622348c7333a5f771372461435e49f16978228fb3e7421605e246470c2a1",
+    "component_inventory_sha256": "4402b28b4b2cd76f66cd2db0083eb21e6030c94a3e01694e650107640d8b997a",
+    "identical_solver_package_entries": 527,
+    "scope": "Assembly, direct Newmark integration, and signed UZ histories are byte identical. Modal-only route and metadata changes were checked via the public Newmark entry points."
+  }
+}

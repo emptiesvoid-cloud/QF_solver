@@ -9,7 +9,9 @@ approver: ""
 
 # Analyses
 
-This page maps the cumulative QF Solver 0.2.11 analysis surface. The
+For 0.3.0 see the [analysis methods](../capabilities/0.3.0.md#analysis-methods-and-materials)
+and [65 dynamic combinations](../verification/0.3.0.md#dynamic-route-inventory).
+The following table records the historical QF Solver 0.2.11 analysis surface. The
 experimental rotating routes have their own evidence and are not part of
 the immutable 0.2.10 tag or distribution. The
 [consolidated 0.2.8 registry](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/consolidated_registry.json)
@@ -36,7 +38,7 @@ evidence is linked separately and does not rewrite that registry.
 
 For element-family boundaries use the [elements map](../elements/index.md).
 For nonlinear mechanics see the [mechanics overview](../mechanics/nonlinear-overview.md)
-and [capability matrix](../capabilities/index.md). The current
+and [capability matrix](../capabilities/index.md). The historical
 [0.2.11 V&V summary](../verification/0_2_11/README.md) and separate
 [0.2.10 evidence](../verification/0_2_10/README.md) distinguish implementation,
 verification, bounded acceptance, and physical validation.

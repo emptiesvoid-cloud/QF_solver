@@ -1,0 +1,11 @@
+{
+  "restart_step": 7,
+  "compared_steps": 993,
+  "normalized_errors": {
+    "displacement": 0.0,
+    "velocity": 0.0,
+    "total_energy": 0.0
+  },
+  "continuous_run_verdict": "WARNING",
+  "resumed_run_verdict": "WARNING"
+}

@@ -6,6 +6,8 @@ from collections.abc import Mapping, Sequence
 from math import isfinite
 from typing import Any
 
+from solveur.loads.entities import quad8_nodal_vectors
+
 
 class DistributedLoadSchemaValidator:
     """Validate load-specific fields against target element topology."""
@@ -38,6 +40,19 @@ class DistributedLoadSchemaValidator:
                 self._coordinate_system(path, item.get("coordinate_system", "global"), errors)
             elif load_type in {"pressure", "surface_traction"}:
                 self._surface(path, item, load_type, definitions, errors)
+            elif load_type == "surface_traction_nodal":
+                fields = {"type", "element", "face", "nodal_values"}
+                self._fields(path, item, fields, fields, errors)
+                element_type = self._element(path, item.get("element"), definitions, errors)
+                if element_type is not None and element_type != "HEX20":
+                    errors.append(f"{path} requires a HEX20 QUAD8 face.")
+                face = item.get("face")
+                if not _is_int(face) or not 0 <= face <= 5:
+                    errors.append(f"{path}.face must be an integer from 0 to 5.")
+                try:
+                    quad8_nodal_vectors(item.get("nodal_values"))
+                except ValueError as exc:
+                    errors.append(f"{path}: {exc}.")
             elif load_type == "edge_traction":
                 self._edge(path, item, definitions, errors)
             elif load_type == "line_load":
@@ -59,7 +74,9 @@ class DistributedLoadSchemaValidator:
         face = item.get("face")
         if element_type in {"TET4", "TET10"} and (not _is_int(face) or not 0 <= int(face) <= 3):
             errors.append(f"{path}.face must be an integer from 0 to 3 for {element_type}.")
-        if element_type in {"HEX8", "HEX20"} and (not _is_int(face) or not 0 <= int(face) <= 5):
+        if element_type in {"HEX8", "HEX8_EAS_EXPERIMENTAL", "HEX20"} and (
+            not _is_int(face) or not 0 <= int(face) <= 5
+        ):
             errors.append(f"{path}.face must be an integer from 0 to 5 for {element_type}.")
         if element_type == "WEDGE6" and (not _is_int(face) or not 0 <= int(face) <= 4):
             errors.append(f"{path}.face must be an integer from 0 to 4 for WEDGE6.")

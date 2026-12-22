@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -7,7 +9,47 @@ from scripts import run_wp08_area_supported_m4_diagnostic_r1_10 as runner
 from scripts.prepare_wp08_area_supported_benchmark import generate_preflight
 
 
-def test_r1_10_parent_evidence_fails_closed_when_raw_cases_are_absent() -> None:
+def test_r1_10_parent_evidence_fails_closed_when_raw_cases_are_absent(tmp_path, monkeypatch) -> None:
+    # Construct only the metadata required to reach the missing-case check.
+    # No historical file, raw case, or qualification output is created.
+    monkeypatch.setattr(runner, "ROOT", tmp_path)
+    # Keep the temporary parent tree below the Windows path limit.
+    original = runner.M1_ROOT_REL
+    parent = Path("parent")
+    for key in ("PARENT_CONTRACT_REL", "PARENT_BINDING_REL", "PARENT_EXECUTION_BINDING_REL", "PARENT_M2M3_FINAL_REL"):
+        monkeypatch.setattr(runner, key, parent / getattr(runner, key).relative_to(original))
+    monkeypatch.setattr(runner, "M1_ROOT_REL", parent)
+    root = tmp_path / parent
+    manifest = {"synthetic": "unit test only"}
+    digest = runner._canonical_sha(manifest)
+
+    def write(relative, data):
+        path = root / relative
+        runner._write_json(path, {"synthetic": True, **data})
+        return runner._sha(path)
+
+    for name in ("source_file_manifest.json", "execution_source_manifest.json"):
+        runner._write_json(root / name, manifest)
+    contract = write("contract.json", {"artifact_id": runner.PARENT_ARTIFACT_ID})
+    parent = write("freeze_binding.json", {"contract_sha256": contract, "source_bundle_sha256": digest})
+    amendment = write(runner.PARENT_CONTRACT_REL.name, {
+        "parent_freeze_binding_sha256": parent,
+        "status": "FROZEN_R1_10_PROSPECTIVE_CONTACT_DIAGNOSTIC",
+    })
+    m1 = {"synthetic": True, "contract_sha256": amendment, "freeze_binding_sha256": None}
+    m1["freeze_binding_sha256"] = runner._canonical_sha(m1)
+    write(runner.PARENT_BINDING_REL.name, m1)
+    m2 = {"synthetic": True, "contract_sha256": amendment, "source_bundle_sha256": digest}
+    m2["execution_binding_sha256"] = runner._binding_sha(m2)
+    write(runner.PARENT_EXECUTION_BINDING_REL.name, m2)
+    write("final.json", {
+        "contract_sha256": contract, "source_bundle_sha256": digest,
+        "status": "M1_DIAGNOSTIC_PASS_M2_M3_READY",
+    })
+    write("M2_M3/final.json", {
+        "artifact_id": runner.PARENT_ARTIFACT_ID, "contract_sha256": amendment, "source_bundle_sha256": digest,
+        "status": "M2_M3_DIAGNOSTIC_CASES_PASS_REFINEMENT_UNCLASSIFIED",
+    })
     with pytest.raises(FileNotFoundError, match="Incomplete R1.10 parent evidence"):
         runner._parent_evidence()
 

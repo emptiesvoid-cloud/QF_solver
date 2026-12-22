@@ -21,6 +21,31 @@ REGISTRY = Path("qualification/technical_content_coverage.json")
 MATRIX = Path("qualification/element_analysis_matrix.json")
 
 
+# Historical registry entries are preserved for provenance. A checked picture
+# of a modal plate or a static stress field cannot illustrate another test.
+_WITHHELD_TARGETS = frozenset({
+    "beam2_transverse_dynamic_code_aster.png",
+    "tet4_dynamic_code_aster.png",
+})
+_FIGURE_CAPTIONS = {
+    "tet10_dynamic_code_aster.png": (
+        "Premier mode TET10. Cette vue seule ne compare ni Newmark ni la réponse harmonique."
+    ),
+    "mitc3_dynamic_code_aster.png": "Comparaison dynamique MITC3+ multicouche avec Code_Aster.",
+    "contact_code_aster_comparison.png": "Comparaison de contact avec frottement et Code_Aster.",
+    "mitc4_conical_qf_deformation.png": "Géométrie du panneau conique ajouré QF Solver.",
+}
+
+
+def _public_figure_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Select public views without editing the sealed descriptions."""
+    return [
+        {**row, "caption": _FIGURE_CAPTIONS.get(row["target"], row["caption"])}
+        for row in payload["published_assets"]
+        if row["target"] not in _WITHHELD_TARGETS
+    ]
+
+
 def load_and_validate_coverage(project_root: str | Path) -> dict[str, Any]:
     """Load the controlled registry and reject incomplete or misleading coverage."""
     root = Path(project_root).resolve()
@@ -85,7 +110,10 @@ def publish_technical_content_closure(
     assets.mkdir(parents=True, exist_ok=True)
     payload = load_and_validate_coverage(root)
     artifacts: list[dict[str, Any]] = []
-    for row in payload["published_assets"]:
+    for name in sorted(_WITHHELD_TARGETS):
+        if (assets / name).exists():
+            raise RuntimeError(f"Stale mismatched figure {name}. Generate in a clean output directory.")
+    for row in _public_figure_rows(payload):
         source = root / row["source"]
         target = assets / row["target"]
         shutil.copy2(source, target)
@@ -256,6 +284,18 @@ def _markdown(payload: dict[str, Any], artifacts: list[dict[str, Any]]) -> str:
     for row in payload["method_correlations"]:
         lines.append(f"| `{row['method']}` | {row['oracle']} | `{row['evidence']}` |")
     lines.extend(["", "### Vues comparees et convergences", ""])
+    lines.extend(
+        [
+            "Deux anciennes légendes ont été écartées. Le maillage modal MITC4 ne décrit pas la "
+            "dynamique transverse BEAM2. Les contraintes statiques TET4 ne décrivent pas une "
+            "réponse dynamique. Les comparaisons chiffrées conservent leurs limites initiales.",
+            "",
+            "Voir la [note sur les deux légendes](../evidence/g03_public_projection/MISLABELLED_FIGURES.md), "
+            "la [comparaison transverse BEAM2](../verification/beam2_transverse_dynamic_code_aster.md) "
+            "et la [comparaison dynamique TET4](../verification/tet4_dynamic_code_aster.md).",
+            "",
+        ]
+    )
     for artifact in artifacts:
         lines.extend(
             [

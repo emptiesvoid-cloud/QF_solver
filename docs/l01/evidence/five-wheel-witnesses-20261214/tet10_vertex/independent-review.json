@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "run_verdict": "WARNING",
+  "displacement_error": 0.0,
+  "stress_error": 1.8189894035458566e-16,
+  "reconstructed_energy_error": 0.0,
+  "force_error": 8.563548978601147e-17,
+  "moment_error": 0.0,
+  "free_residual_error": 0.0
+}

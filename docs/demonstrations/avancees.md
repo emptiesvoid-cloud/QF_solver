@@ -90,9 +90,17 @@ pression, les memes coefficients de Rayleigh et le meme balayage de `200`
 frequences. Les marqueurs Abaqus S4R et NAFEMS sont issus de la table
 officielle.
 
-![Courbe QF_solver et pics externes](../assets/generated/mitc4_nafems13h_response.png){ .result-figure }
 
-![Contrainte S11 par frequence, Navier, Abaqus et NAFEMS](../assets/generated/mitc4_nafems13h_stress-response.png){ .result-figure }
+Le balayage harmonique NAFEMS 13H utilise 200 fréquences sur le maillage 8×8. La comparaison présente les marqueurs Abaqus S4R et NAFEMS du cas publié, avec les blocages, la pression et l’amortissement de Rayleigh consignés.
+
+*Les figures retirées ne sont pas redistribuables dans cette documentation. Les résumés décrivent les résultats consignés et ne permettent pas de reproduire les tracés.*
+
+
+La figure de contrainte comparant des références externes est retirée en
+attente de clarification des droits. La [notice 13H](../evidence/g03_public_projection/EXTERNAL_REFERENCE_13H.md)
+décrit les sources, et la [projection partielle des seuls résultats QF](../evidence/g03_public_projection/nafems13h_qf_only.json)
+préserve les valeurs qui restent publiables. Elle ne permet pas de vérifier
+la comparaison externe ni de reconstituer la courbe.
 
 ![Modele initial, maillage, blocages et pression](../assets/generated/mitc4_nafems13h_model-setup.png){ .result-figure }
 

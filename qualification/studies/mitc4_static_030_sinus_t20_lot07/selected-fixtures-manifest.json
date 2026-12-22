@@ -1,0 +1,332 @@
+{
+  "schema": "qfsolver-selected-evidence-manifest-v1",
+  "source_archive": "QF-Solver-MITC4-etude-calculs-lot07.zip",
+  "source_archive_sha256": "8afdfeee93e97d22daea92ae0a51b20190932af777c6991479edc9141c3778e6",
+  "selection": "Six archived plate states, numerical arrays and model definitions, byte-identical to source members; no original environment logs or operating instructions",
+  "files": [
+    {
+      "path": "fixtures/inputs/plate20mm_10x8/model.json",
+      "source_member": "lot-07-mitc4-etude/inputs/plate20mm_10x8/model.json",
+      "sha256": "6a4a8aad486edf674a3df5f1c07f875036f821009498d5ecfe271df3871d297f",
+      "size_bytes": 28485
+    },
+    {
+      "path": "fixtures/inputs/plate20mm_10x8/loads.npz",
+      "source_member": "lot-07-mitc4-etude/inputs/plate20mm_10x8/loads.npz",
+      "sha256": "0e9e605188914cd62f3fb3c9bbe6ce89aa3baa3ddda51967cf304e59f45e1b6a",
+      "size_bytes": 10587
+    },
+    {
+      "path": "fixtures/runs/plate20mm_10x8/native-input.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_10x8/native-input.npz",
+      "sha256": "7b58c580a8034d12cced6b59e495dbab7e0e40b79547316796ff301ff68845f2",
+      "size_bytes": 35946
+    },
+    {
+      "path": "fixtures/runs/plate20mm_10x8/native-displacements.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_10x8/native-displacements.npz",
+      "sha256": "b59c60893ee25438ca3bab153e29feb972e75b6d21a575d3fb067a4ce0690e12",
+      "size_bytes": 10006
+    },
+    {
+      "path": "fixtures/runs/plate20mm_10x8/stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_10x8/stiffness.npz",
+      "sha256": "383eeee77c632e345c2391bb24b793d2ac26ec1fbf7658bf2da9192825800ebb",
+      "size_bytes": 164977
+    },
+    {
+      "path": "fixtures/runs/plate20mm_10x8/reduced-stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_10x8/reduced-stiffness.npz",
+      "sha256": "41710e85434a8a28397bdbaa90ccc56cabcad9dbcf3bb0a471c0d52666703de9",
+      "size_bytes": 139869
+    },
+    {
+      "path": "fixtures/runs/plate20mm_10x8/linear-intermediate.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_10x8/linear-intermediate.npz",
+      "sha256": "2757dac5a010157f581bebce6c9c477d16b2b9c5ab243615c1a13e3143fc0246",
+      "size_bytes": 4378
+    },
+    {
+      "path": "fixtures/details/plate20mm_10x8/element-fields.npz",
+      "source_member": "lot-07-mitc4-etude/details/plate20mm_10x8/element-fields.npz",
+      "sha256": "89f2e7535f7f148e39661c28f356d8816b7e695b333de74456d6596c85f3c736",
+      "size_bytes": 58635
+    },
+    {
+      "path": "fixtures/details/plate20mm_10x8/field-summary.json",
+      "source_member": "lot-07-mitc4-etude/details/plate20mm_10x8/field-summary.json",
+      "sha256": "49e4455399835895c02a5fa841104380e4de641d284737ef8f85eb06a3c45189",
+      "size_bytes": 9339
+    },
+    {
+      "path": "fixtures/inputs/plate20mm_20x16/model.json",
+      "source_member": "lot-07-mitc4-etude/inputs/plate20mm_20x16/model.json",
+      "sha256": "5c59cc0c570f26e9627399388d365a412067ff8672820d0f9dd77f811852a513",
+      "size_bytes": 102207
+    },
+    {
+      "path": "fixtures/inputs/plate20mm_20x16/loads.npz",
+      "source_member": "lot-07-mitc4-etude/inputs/plate20mm_20x16/loads.npz",
+      "sha256": "68ab057bbd8fbd31c799807dabee8fdc294bfd7b4714a5b674f92498587af395",
+      "size_bytes": 32628
+    },
+    {
+      "path": "fixtures/runs/plate20mm_20x16/native-input.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_20x16/native-input.npz",
+      "sha256": "a52e65aacdfcef05741bdb74d60db42d70c83969c19346cb8d13ce4ccf74f82d",
+      "size_bytes": 124122
+    },
+    {
+      "path": "fixtures/runs/plate20mm_20x16/native-displacements.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_20x16/native-displacements.npz",
+      "sha256": "8b3ad3ad51c179665efd17d60e441eed0cdc4d7fab8f67f0d811e2495a92036d",
+      "size_bytes": 34774
+    },
+    {
+      "path": "fixtures/runs/plate20mm_20x16/stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_20x16/stiffness.npz",
+      "sha256": "8ff0f06cb1b52f1e90b518296d34283c109d537f9e25ce496664cb225df5ca65",
+      "size_bytes": 625573
+    },
+    {
+      "path": "fixtures/runs/plate20mm_20x16/reduced-stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_20x16/reduced-stiffness.npz",
+      "sha256": "046e4d705f0c3e6ff8a927a7532695d4964d66a2ce5bb214ee92af0af3fc705a",
+      "size_bytes": 575973
+    },
+    {
+      "path": "fixtures/runs/plate20mm_20x16/linear-intermediate.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_20x16/linear-intermediate.npz",
+      "sha256": "44ea1ebfad4823097e6d49d86f87f14984ed0c1252d9991f0e13b511b8413b35",
+      "size_bytes": 16186
+    },
+    {
+      "path": "fixtures/details/plate20mm_20x16/element-fields.npz",
+      "source_member": "lot-07-mitc4-etude/details/plate20mm_20x16/element-fields.npz",
+      "sha256": "117b80924dc5f0d08359b1856b9ac50e7894f534a41195aa0f6cc95669f69400",
+      "size_bytes": 232025
+    },
+    {
+      "path": "fixtures/details/plate20mm_20x16/field-summary.json",
+      "source_member": "lot-07-mitc4-etude/details/plate20mm_20x16/field-summary.json",
+      "sha256": "207ae3dd97acb6c8c9c1f6f9862db98a57e36b5e8ecf77a1ad117fd618988577",
+      "size_bytes": 9341
+    },
+    {
+      "path": "fixtures/inputs/plate20mm_40x32/model.json",
+      "source_member": "lot-07-mitc4-etude/inputs/plate20mm_40x32/model.json",
+      "sha256": "94701babc23b3b51c15e8d034610d3daefb960f1af0467848d1c5dbe41805a46",
+      "size_bytes": 390329
+    },
+    {
+      "path": "fixtures/inputs/plate20mm_40x32/loads.npz",
+      "source_member": "lot-07-mitc4-etude/inputs/plate20mm_40x32/loads.npz",
+      "sha256": "eeb4bb9a5951e3980fadc9018ed89cfc43f614d27700c90d9fbe9ac1a464ff2d",
+      "size_bytes": 128645
+    },
+    {
+      "path": "fixtures/runs/plate20mm_40x32/native-input.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_40x32/native-input.npz",
+      "sha256": "9a9395c16f7570a794a39e1438158bc079b664b77015908119f0d6c5de95df96",
+      "size_bytes": 465594
+    },
+    {
+      "path": "fixtures/runs/plate20mm_40x32/native-displacements.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_40x32/native-displacements.npz",
+      "sha256": "a8bae74246aa98986d3343ed0a031e7350708b678e2bcfb5398f2cfa8d7ed8d6",
+      "size_bytes": 130390
+    },
+    {
+      "path": "fixtures/runs/plate20mm_40x32/stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_40x32/stiffness.npz",
+      "sha256": "03f1920f41511a4b9ea8146524bd05bede3342205d5c24d624e4e265a661ce6b",
+      "size_bytes": 2457553
+    },
+    {
+      "path": "fixtures/runs/plate20mm_40x32/reduced-stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_40x32/reduced-stiffness.npz",
+      "sha256": "8b24d62e663e37b1a216b47ebe92b0c9052ce0473dbe6b8bb2d9d4e3a3391305",
+      "size_bytes": 2361213
+    },
+    {
+      "path": "fixtures/runs/plate20mm_40x32/linear-intermediate.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate20mm_40x32/linear-intermediate.npz",
+      "sha256": "67a57977c53ab363fedf9f058ec6fe97c9431656f7dddc24bb4d3570e2751a03",
+      "size_bytes": 62842
+    },
+    {
+      "path": "fixtures/details/plate20mm_40x32/element-fields.npz",
+      "source_member": "lot-07-mitc4-etude/details/plate20mm_40x32/element-fields.npz",
+      "sha256": "88df9158c1d0e5ec8107dbdfe6d5c368645289e5cf43a5a8b6541bcf2d7719e9",
+      "size_bytes": 960184
+    },
+    {
+      "path": "fixtures/details/plate20mm_40x32/field-summary.json",
+      "source_member": "lot-07-mitc4-etude/details/plate20mm_40x32/field-summary.json",
+      "sha256": "e0a460ca4984444a55e51b5a04df8f0ff28a75d6d5c9dcb25a41848a3ad9a531",
+      "size_bytes": 9211
+    },
+    {
+      "path": "fixtures/inputs/plate2mm_10x8/model.json",
+      "source_member": "lot-07-mitc4-etude/inputs/plate2mm_10x8/model.json",
+      "sha256": "0f8df9092835c173e2511dd7ace7120c92c154bb1d5031549b85776d504e862d",
+      "size_bytes": 28486
+    },
+    {
+      "path": "fixtures/inputs/plate2mm_10x8/loads.npz",
+      "source_member": "lot-07-mitc4-etude/inputs/plate2mm_10x8/loads.npz",
+      "sha256": "0e9e605188914cd62f3fb3c9bbe6ce89aa3baa3ddda51967cf304e59f45e1b6a",
+      "size_bytes": 10587
+    },
+    {
+      "path": "fixtures/runs/plate2mm_10x8/native-input.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_10x8/native-input.npz",
+      "sha256": "7b58c580a8034d12cced6b59e495dbab7e0e40b79547316796ff301ff68845f2",
+      "size_bytes": 35946
+    },
+    {
+      "path": "fixtures/runs/plate2mm_10x8/native-displacements.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_10x8/native-displacements.npz",
+      "sha256": "5034fca668c3ed0e0d5b03eff7b086955bd5b4cc53ee4a8a14d016c69a0005b7",
+      "size_bytes": 10006
+    },
+    {
+      "path": "fixtures/runs/plate2mm_10x8/stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_10x8/stiffness.npz",
+      "sha256": "8790277f260582fde35a998b715ef7a30744beede33cb3c26cc2306af16679b2",
+      "size_bytes": 164917
+    },
+    {
+      "path": "fixtures/runs/plate2mm_10x8/reduced-stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_10x8/reduced-stiffness.npz",
+      "sha256": "84f4e3dfcd4368d9720d3dacc20b363c38980a424fd51b95796ce519a7e4bbff",
+      "size_bytes": 139533
+    },
+    {
+      "path": "fixtures/runs/plate2mm_10x8/linear-intermediate.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_10x8/linear-intermediate.npz",
+      "sha256": "67f7b19e8e487e646ac953becda44d54791b9f07d2aa0ab7d8faf4fac6f6ab8d",
+      "size_bytes": 4378
+    },
+    {
+      "path": "fixtures/details/plate2mm_10x8/element-fields.npz",
+      "source_member": "lot-07-mitc4-etude/details/plate2mm_10x8/element-fields.npz",
+      "sha256": "e5112a368a457b0878dd8879d27916f726a577802606e9b6e34d135d13b981c6",
+      "size_bytes": 64053
+    },
+    {
+      "path": "fixtures/details/plate2mm_10x8/field-summary.json",
+      "source_member": "lot-07-mitc4-etude/details/plate2mm_10x8/field-summary.json",
+      "sha256": "c6cce65b238fca9f94785f3f1761ebc7330d492f38082f48ca096732f7fe57c7",
+      "size_bytes": 9322
+    },
+    {
+      "path": "fixtures/inputs/plate2mm_20x16/model.json",
+      "source_member": "lot-07-mitc4-etude/inputs/plate2mm_20x16/model.json",
+      "sha256": "9241a32b2391bc13bce423ef97b2ee0c4b24112e83ea4c692ebaae60d23facec",
+      "size_bytes": 102208
+    },
+    {
+      "path": "fixtures/inputs/plate2mm_20x16/loads.npz",
+      "source_member": "lot-07-mitc4-etude/inputs/plate2mm_20x16/loads.npz",
+      "sha256": "68ab057bbd8fbd31c799807dabee8fdc294bfd7b4714a5b674f92498587af395",
+      "size_bytes": 32628
+    },
+    {
+      "path": "fixtures/runs/plate2mm_20x16/native-input.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_20x16/native-input.npz",
+      "sha256": "a52e65aacdfcef05741bdb74d60db42d70c83969c19346cb8d13ce4ccf74f82d",
+      "size_bytes": 124122
+    },
+    {
+      "path": "fixtures/runs/plate2mm_20x16/native-displacements.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_20x16/native-displacements.npz",
+      "sha256": "c0dac8d4ac0080aa89d6b05b1a363c46b28751b7a25f6f024b532aaad63c95c4",
+      "size_bytes": 34774
+    },
+    {
+      "path": "fixtures/runs/plate2mm_20x16/stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_20x16/stiffness.npz",
+      "sha256": "006041897a73327debeee9d6eb10c1759a7cf0c31703b63309b35caeb905dd76",
+      "size_bytes": 624709
+    },
+    {
+      "path": "fixtures/runs/plate2mm_20x16/reduced-stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_20x16/reduced-stiffness.npz",
+      "sha256": "3c48734ecc6b6dd769bcc1c4fbe99cb7c0c555259690f771d6d95905c9a133e3",
+      "size_bytes": 575301
+    },
+    {
+      "path": "fixtures/runs/plate2mm_20x16/linear-intermediate.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_20x16/linear-intermediate.npz",
+      "sha256": "7b0733588521a63ed1a89d84a2c7e2af2e1a62abf746d61e961b25f7b609f03d",
+      "size_bytes": 16186
+    },
+    {
+      "path": "fixtures/details/plate2mm_20x16/element-fields.npz",
+      "source_member": "lot-07-mitc4-etude/details/plate2mm_20x16/element-fields.npz",
+      "sha256": "a515cab1ede59f6521932f2e60caf098495e0a06c4a727c6cea8222b6d630786",
+      "size_bytes": 245733
+    },
+    {
+      "path": "fixtures/details/plate2mm_20x16/field-summary.json",
+      "source_member": "lot-07-mitc4-etude/details/plate2mm_20x16/field-summary.json",
+      "sha256": "31efe52de32253b5e3d73b5fadcb27069458455ebbb9e131c47f33ab4cfc9bb5",
+      "size_bytes": 9346
+    },
+    {
+      "path": "fixtures/inputs/plate2mm_40x32/model.json",
+      "source_member": "lot-07-mitc4-etude/inputs/plate2mm_40x32/model.json",
+      "sha256": "a20a5140cd2ec133d37efeb0a576c1af620ddd88a3e43ca2edb4c8c4c28db7e8",
+      "size_bytes": 390330
+    },
+    {
+      "path": "fixtures/inputs/plate2mm_40x32/loads.npz",
+      "source_member": "lot-07-mitc4-etude/inputs/plate2mm_40x32/loads.npz",
+      "sha256": "eeb4bb9a5951e3980fadc9018ed89cfc43f614d27700c90d9fbe9ac1a464ff2d",
+      "size_bytes": 128645
+    },
+    {
+      "path": "fixtures/runs/plate2mm_40x32/native-input.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_40x32/native-input.npz",
+      "sha256": "9a9395c16f7570a794a39e1438158bc079b664b77015908119f0d6c5de95df96",
+      "size_bytes": 465594
+    },
+    {
+      "path": "fixtures/runs/plate2mm_40x32/native-displacements.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_40x32/native-displacements.npz",
+      "sha256": "4a31a07bdd0b75cb20cf629b2026ae5a4e81045ccc6c65fdeb557c1755fdbe6c",
+      "size_bytes": 130390
+    },
+    {
+      "path": "fixtures/runs/plate2mm_40x32/stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_40x32/stiffness.npz",
+      "sha256": "e266a00d88d9d5587b534362a45d31ec439d9b388545b4011e2fee0d233f054c",
+      "size_bytes": 2480137
+    },
+    {
+      "path": "fixtures/runs/plate2mm_40x32/reduced-stiffness.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_40x32/reduced-stiffness.npz",
+      "sha256": "9cbcc847d8e23e2f37166410ce66b8dbda5f7b4ac1c0afb075c03ec46668998a",
+      "size_bytes": 2382885
+    },
+    {
+      "path": "fixtures/runs/plate2mm_40x32/linear-intermediate.npz",
+      "source_member": "lot-07-mitc4-etude/runs/plate2mm_40x32/linear-intermediate.npz",
+      "sha256": "4d45cef63179c61cc716f89bd49373fc39925bd7163cd813a1c2c193f8076b95",
+      "size_bytes": 62842
+    },
+    {
+      "path": "fixtures/details/plate2mm_40x32/element-fields.npz",
+      "source_member": "lot-07-mitc4-etude/details/plate2mm_40x32/element-fields.npz",
+      "sha256": "0ee90330b000cc3df3acb1c1d6155b1fb85883bc87850c0be1318d24ba1f9cee",
+      "size_bytes": 1002493
+    },
+    {
+      "path": "fixtures/details/plate2mm_40x32/field-summary.json",
+      "source_member": "lot-07-mitc4-etude/details/plate2mm_40x32/field-summary.json",
+      "sha256": "87259939959606067a16929c49378899199000dd279da05b3fc3deb797e5cb72",
+      "size_bytes": 9215
+    }
+  ]
+}

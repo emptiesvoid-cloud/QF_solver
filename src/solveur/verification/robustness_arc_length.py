@@ -159,7 +159,10 @@ def run_finite_kinematic_arc_length_benchmark(
             {
                 "kinematics": "total_lagrangian_j2",
                 "target_load_factor": 0.5,
-                "max_arc_steps": 256,
+                # BM-025-17 uses 512 accepted steps across the four families
+                # (scripts/benchmark_nonlinear_025.py). Target clipping can
+                # take more than 256 steps even without rejected increments.
+                "max_arc_steps": 512,
                 "arc_length_stop_mode": "target_load",
                 "adaptive_arc_length": True,
                 "arc_length_growth_factor": 1.5,

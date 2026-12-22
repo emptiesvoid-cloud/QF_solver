@@ -1,0 +1,212 @@
+{
+  "target_at_start": "82933d3906d670647dacb82406e70c2cf8af81a6",
+  "B5": "bee544960da6120c5d5ff09725b0224d2820f641",
+  "B5a": "54d844d3654759026ace03508d5db586992af06e",
+  "build": "0bf5612c2a99108897b9654d5383bd568d784457",
+  "archives": {
+    "B5": {
+      "sha256": "7393733714c97be0c6ee9a5cccc3e041643b42e3218895bf3dbddc8445317dc6",
+      "verified_members": 104
+    },
+    "B5a": {
+      "sha256": "c4511de906480e5e6e42078928725307cbe041d8dff379d2000dba359682c1c7",
+      "verified_members": 127
+    },
+    "B5a_Owner": {
+      "sha256": "037fdd94410bd9430241377f74ef5194b5175df6ef92c19fae7838bfbfdc25fe",
+      "verified_members": 375
+    }
+  },
+  "B5_counts": {
+    "git": 56,
+    "manifest": 55,
+    "manifest_sha256": "8c830e287a7608d17af9045131e51fc1faaa6b80d22f5e9268ac8a081b742db3"
+  },
+  "B5a_counts": {
+    "git": 64,
+    "manifest": 63,
+    "manifest_sha256": "3aa40147bf9c95ad67e2e954386bf7dc5a4e04211540d65de64ff8e357c64e03"
+  },
+  "wheel": {
+    "sha256": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39",
+    "files": 570,
+    "mitc4": {
+      "src/solveur/elements/shell/mitc4/__init__.py": "42386bdd699210242e3a1f4771b4f046f5ebef86",
+      "src/solveur/elements/shell/mitc4/adapter.py": "ec4d6b02258b07fe9463df3a83cc5aa8cc817499",
+      "src/solveur/elements/shell/mitc4/constants.py": "7edb7e8e8d593cc77a84c63e9e294f79099f55d2",
+      "src/solveur/elements/shell/mitc4/element.py": "7c9f7364ceb361c6072b182465ea28b9571a94bd",
+      "src/solveur/elements/shell/mitc4/geometry.py": "a360310fe8c2aaad781d7686bf39da574b478f74",
+      "src/solveur/elements/shell/mitc4/material.py": "ced167c831517220e516903bdf0a84b541d350c8",
+      "src/solveur/elements/shell/mitc4/mesh.py": "e5c8b226ef5ac138e2fcb7be35761c85668c5477",
+      "src/solveur/elements/shell/mitc4/model.py": "887a4d24e6aea8589c8de180718b26286b71b2f0"
+    }
+  },
+  "B5a_read": {
+    "REPORT.md": {
+      "sha256": "df3f8e5681cd5c9fa8ea6f2d2ebdbb4ca7db81b88d92088ec6f7526613081e42",
+      "characters": 12980
+    },
+    "DERIVATION.md": {
+      "sha256": "c75347ef0ade675df2c554300d986be3b7c72bb94de0fc01bb586d8ea3f79c75",
+      "characters": 10316
+    },
+    "PROTOCOL.md": {
+      "sha256": "9001baebfa695b1daf31216e38a74f0afda6575706087d24173d1f95e62ffa74",
+      "characters": 7952
+    },
+    "GEOMETRY_FRAMES.md": {
+      "sha256": "d7983aab4d5ad0d9ee1b34270c921b6890233b302bd78f736d0b3126b890dffd",
+      "characters": 4618
+    },
+    "LIMITATIONS.md": {
+      "sha256": "6b4a8d563ff2fcd6236f017630ab7b118b4f94c4225b7ea24196b35f1fa0c615",
+      "characters": 4428
+    },
+    "METHODS.md": {
+      "sha256": "aca4b9a982f902f0425b8b3435f827e51da9423a1d8f6cb4d5568382d9f2c18c",
+      "characters": 9601
+    },
+    "COMPLIANCE_SENSITIVITY.md": {
+      "sha256": "56d197c379dffcddb44ba34d2622bbff5f9ee5c10e64e35b372f698e84aace0e",
+      "characters": 2567
+    },
+    "EDGE_TRANSFER.csv": {
+      "sha256": "e235c2881b26903bd45da214e736b153301ed0b963b13387c741c92bcc381101",
+      "rows": 106
+    },
+    "STRIP_TRANSFER.csv": {
+      "sha256": "6be36264bc63a3f38949cdc6a6739f9b4436b5f7d3a7650e02895c345a41e637",
+      "rows": 108
+    },
+    "REGION_TRANSFER.csv": {
+      "sha256": "3da82338c78fb36a2b030fcbbfbc4cd60207f49a2885c5d877acb82b3ed59615",
+      "rows": 10
+    },
+    "KINEMATIC_DIAGNOSTICS.csv": {
+      "sha256": "b4701ebc4cc4525001e6122e3bb7024813530dbd69a867f7b8cd342557e0e657",
+      "rows": 104
+    },
+    "ENERGY_CLOSURE.csv": {
+      "sha256": "6da381bbbf837a74dd5fb562c3e6326d4ce1c167faa57c5a3f34d57e6766e182",
+      "rows": 8
+    },
+    "HYPOTHESES.json": {
+      "sha256": "0e5f9362d879908ec759be408f25e45075054e30d86aaee0a394ee79a08c15e0",
+      "H2": {
+        "mean_fraction": 0.9332841810836231,
+        "fluct_over_mean": 0.07148499917668387,
+        "fit_t_rms_change": 0.21053707875058347,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "verdict": "CONFIRMED_IN_SCOPE"
+      }
+    }
+  },
+  "prior_FAIL": [
+    {
+      "case": "B5-N2",
+      "block": "membrane",
+      "B5_native_J": "0.0029905748234815227",
+      "native_J": "0.0029905748234815227",
+      "native_rel": "0.0",
+      "B5_Simpson_J": "0.00299057463078776",
+      "Gauss_J": "0.0029905746307876914",
+      "strain_rel": "2.2912512062283603e-14",
+      "mixed_rel": "6.443369139561861e-08",
+      "mixed_test": "FAIL",
+      "sym": "3.256125287370857e-17",
+      "min_eig_over_max": "-4.533712563465231e-16"
+    }
+  ],
+  "history": [
+    {
+      "id": "B5-N1",
+      "model_sha256": "f4960651c6c8b58b066eeaa8c9bdc8d6d12cbf58e02d004382548d89171c48be",
+      "element": 20,
+      "nodes": [
+        24,
+        30,
+        31,
+        25
+      ],
+      "xyz_m": [
+        [
+          0.3079586335857464,
+          0.17779999999999996,
+          0.0
+        ],
+        [
+          0.3590845282998312,
+          0.25853661044490467,
+          0.0
+        ],
+        [
+          0.3590845282998312,
+          0.25853661044490467,
+          0.1016
+        ],
+        [
+          0.3079586335857464,
+          0.17779999999999996,
+          0.1016
+        ]
+      ],
+      "chord_m": 0.09556284516718817,
+      "width_m": 0.1016,
+      "h_signed_rad": -0.0409061543436171,
+      "h_signed_deg": -2.34375,
+      "max_fold_error_rad": 6.675215935558754e-15,
+      "max_radius_turn_error_rad": 4.3021142204224816e-16,
+      "B5a_34_regular_b_rms": 0.013496946633417342,
+      "B5a_34_regular_jump_rms": 0.001202254688483031,
+      "B5a_edge_law_abs": 1.734723475976807e-18,
+      "B5a_h_error_rad": 1.1796119636642288e-16
+    },
+    {
+      "id": "B5-N2",
+      "model_sha256": "e937bd89538f1bd461d901efcd67bb5a36fc504539ce2dc8003a87bf1fbcb063",
+      "element": 80,
+      "nodes": [
+        88,
+        99,
+        100,
+        89
+      ],
+      "xyz_m": [
+        [
+          0.3079586335857464,
+          0.17779999999999996,
+          0.0
+        ],
+        [
+          0.33269580972972657,
+          0.21869121907608433,
+          0.0
+        ],
+        [
+          0.33269580972972657,
+          0.21869121907608433,
+          0.0508
+        ],
+        [
+          0.3079586335857464,
+          0.17779999999999996,
+          0.0508
+        ]
+      ],
+      "chord_m": 0.04779141848812011,
+      "width_m": 0.0508,
+      "h_signed_rad": -0.02045307717180855,
+      "h_signed_deg": -1.171875,
+      "max_fold_error_rad": 1.2219392164780629e-14,
+      "max_radius_turn_error_rad": 4.371503159461554e-16,
+      "B5a_34_regular_b_rms": 0.025925280165898432,
+      "B5a_34_regular_jump_rms": 0.00127462746835894,
+      "B5a_edge_law_abs": 2.6020852139652106e-18,
+      "B5a_h_error_rad": 1.1449174941446927e-16
+    }
+  ]
+}

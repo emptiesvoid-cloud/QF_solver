@@ -1,0 +1,12 @@
+{
+  "attempts": 0,
+  "commit": "507c1b3aa05e7e0b41fdc32bb1abe5085b57e265",
+  "motive": "The frozen summary covers only returned states. Also tabulate the four exception payloads, retaining refusals. Read-only, no native call.",
+  "original_ledger": "624cd22d252fff7dae3e3f106bcd5d453cbc734dc635b540d4de786ec294429d",
+  "previous": "a730982383691767bc59dea40eea221db767bde2",
+  "scripts": {
+    "read_refusals.py": "2db9b1c3187816406175e7cbbdb6d67303bfe4fdf9f1b81e53d277c152f0c83b",
+    "supplement_jobs.py": "52377ffcd6b9eb3f42b9eeddf6e2415dae55527425afc58d7e865025d0f41819"
+  },
+  "utc": "2026-12-15T09:49:36.150313+00:00"
+}

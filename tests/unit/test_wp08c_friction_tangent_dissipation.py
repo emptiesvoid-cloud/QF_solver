@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -11,13 +13,15 @@ from scipy.sparse import csr_matrix
 from solveur.contact.entities import FrictionlessContact
 from solveur.contact.support import (
     _ContactOperator,
+    _coulomb_is_stick,
     _dissipation_increment,
     _friction_system,
     _friction_update,
     _operator,
 )
+from solveur.contact.slip_root import _post_root_tangential_modes
 from solveur.core.dofs import DofManager
-from solveur.core.errors import NumericalConvergenceError
+from solveur.core.errors import InputValidationError, NumericalConvergenceError
 from solveur.core.model import FiniteElementModel
 from solveur.core.nonlinear.contracts import NonlinearFailureReason
 from solveur.core.solver import LinearStaticSolver
@@ -108,6 +112,21 @@ def _local_update(
         references,
         (state,),
     )
+
+
+def _displacement_for_local_tangent(
+    operator: _ContactOperator,
+    dofs: DofManager,
+    target: np.ndarray,
+) -> np.ndarray:
+    """Build slave-node translations that produce the requested local slip."""
+    indices = [dofs.index(3, name) for name in ("UX", "UY", "UZ")]
+    basis = np.asarray([vector[indices] for vector in operator.tangential_vectors], dtype=float)
+    local_translation, *_ = np.linalg.lstsq(basis, np.asarray(target, dtype=float), rcond=None)
+    displacement = np.zeros(operator.vector.size, dtype=float)
+    displacement[indices] = local_translation
+    np.testing.assert_allclose(operator.tangential_displacement(displacement), target, rtol=1e-12, atol=1e-14)
+    return displacement
 
 
 def _solve(
@@ -221,9 +240,160 @@ def test_open_branch_has_zero_force_and_zero_tangent() -> None:
 
     assert states == ("open",)
     np.testing.assert_array_equal(forces[0], np.zeros(2))
-    np.testing.assert_array_equal(next_references, references)
+    # With no tangential contact force, the spring origin follows the current
+    # relative displacement so motion during the open interval is not replayed
+    # as elastic shear after reclosure.
+    np.testing.assert_array_equal(next_references, np.zeros_like(references))
     assert tangent.nnz == 0
     assert dofs.ndof == operator.vector.size
+
+
+def test_open_update_is_repeatable_and_does_not_mutate_committed_reference() -> None:
+    _, dofs, operator = _operator_fixture()
+    references = np.array([[0.2, -0.1]], dtype=float)
+    original = references.copy()
+    displacement = _global_displacement(dofs, operator.vector.size, np.array([0.05, -0.03]))
+    first = _friction_update([operator], (), displacement, np.array([0.0]), references, ("slip",))
+    second = _friction_update([operator], (), displacement, np.array([0.0]), references, ("slip",))
+    np.testing.assert_array_equal(references, original)
+    for left, right in zip(first[1:], second[1:], strict=True):
+        np.testing.assert_array_equal(left, right)
+    assert first[0] == second[0] == ("open",)
+
+
+def test_coulomb_classification_uses_force_tolerance_not_gap_tolerance() -> None:
+    _, dofs, operator = _operator_fixture()
+    trial_norm = COULOMB_LIMIT + 0.02
+    displacement = _displacement_for_local_tangent(
+        operator, dofs, np.asarray([trial_norm / KT, 0.0])
+    )
+    references = np.zeros((1, 2), dtype=float)
+
+    classifications = []
+    for gap_tolerance in (1.0e-12, 1.0):
+        state, force, _, _ = _friction_update(
+            [replace(operator, tolerance=gap_tolerance)],
+            (0,),
+            displacement,
+            np.asarray([PRESSURE]),
+            references,
+            ("stick",),
+            friction_tolerance=1.0e-3,
+        )
+        classifications.append(state[0])
+        assert np.linalg.norm(force[0]) == pytest.approx(trial_norm)
+
+    assert classifications == ["stick", "stick"]
+
+
+def test_coulomb_force_tolerance_is_relative_and_preserves_slip_hysteresis() -> None:
+    _, dofs, operator = _operator_fixture()
+    references = np.zeros((1, 2), dtype=float)
+
+    def classify(trial_norm: float, *, tolerance: float, prior: str = "stick") -> str:
+        displacement = _displacement_for_local_tangent(
+            operator, dofs, np.asarray([trial_norm / KT, 0.0])
+        )
+        state, _, _, _ = _friction_update(
+            [operator],
+            (0,),
+            displacement,
+            np.asarray([PRESSURE]),
+            references,
+            (prior,),
+            friction_tolerance=tolerance,
+        )
+        return state[0]
+
+    assert classify(COULOMB_LIMIT + 0.02, tolerance=1.0e-3) == "stick"
+    assert classify(COULOMB_LIMIT + 0.02, tolerance=1.0e-4) == "slip"
+    assert classify(COULOMB_LIMIT - 0.02, tolerance=1.0e-3, prior="slip") == "slip"
+    assert classify(COULOMB_LIMIT - 0.10, tolerance=1.0e-3, prior="slip") == "stick"
+
+
+def test_post_root_coulomb_classification_uses_the_same_force_band() -> None:
+    _, _, operator = _operator_fixture()
+    trial_norm = COULOMB_LIMIT + 0.02
+    solution = SimpleNamespace(
+        active=(0,),
+        pressures=np.asarray([PRESSURE]),
+        tangential_displacements=np.asarray([[trial_norm / KT, 0.0]]),
+        states=("stick",),
+    )
+    references = np.zeros((1, 2), dtype=float)
+
+    modes = [
+        _post_root_tangential_modes(
+            solution,
+            [replace(operator, tolerance=gap_tolerance)],
+            references,
+            friction_tolerance=1.0e-3,
+        )
+        for gap_tolerance in (1.0e-12, 1.0)
+    ]
+
+    assert modes == [("stick",), ("stick",)]
+
+
+@pytest.mark.parametrize("limit", [1e-12, 0.2, 1.0 - 1e-6, 1.0, 1.0 + 1e-6, 50.0, 1e6])
+def test_coulomb_band_matches_projection_residual_across_force_scales(limit: float) -> None:
+    tolerance = 1e-9
+    scale = max(limit, 1.0)
+    for multiplier, expected in ((0.5, True), (2.0, False)):
+        trial = limit + multiplier * tolerance * scale
+        assert _coulomb_is_stick(trial, limit, tolerance, was_sliding=False) == expected
+        assert ((trial - limit) / scale <= tolerance) == expected
+
+
+def test_numeric_force_floor_explains_unit_dependence_below_one() -> None:
+    tolerance = 1e-9
+    # Both pairs represent the same forces. Only the second uses mN.
+    assert _coulomb_is_stick(0.1 + 0.5e-9, 0.1, tolerance, was_sliding=False)
+    assert not _coulomb_is_stick(100.0 + 0.5e-6, 100.0, tolerance, was_sliding=False)
+    # Above the floor in both force units, the relative classification agrees.
+    assert _coulomb_is_stick(10.0 + 5e-9, 10.0, tolerance, was_sliding=False)
+    assert _coulomb_is_stick(10000.0 + 5e-6, 10000.0, tolerance, was_sliding=False)
+
+
+def test_zero_capacity_returns_zero_force_for_a_sub_tolerance_trial() -> None:
+    _, dofs, operator = _operator_fixture()
+    displacement = _displacement_for_local_tangent(operator, dofs, np.array([1e-14, 0.0]))
+    arguments = (displacement, np.zeros(1), np.zeros((1, 2)), ("stick",))
+    state, forces, _, _ = _friction_update([operator], (0,), *arguments)
+    assert state == ("slip",)
+    np.testing.assert_array_equal(forces, np.zeros((1, 2)))
+    state, forces, _, _ = _friction_update([replace(operator, friction_coefficient=0.0)], (0,), *arguments)
+    assert state == ("frictionless",)
+    np.testing.assert_array_equal(forces, np.zeros((1, 2)))
+
+
+@pytest.mark.parametrize("tolerance", [0.0, -1e-9, np.nan, np.inf, -np.inf, "invalid", True, False])
+def test_friction_solver_rejects_invalid_tolerance(tolerance: object) -> None:
+    data = _model(horizontal_load=2.0, vertical_load=-200.0)
+    data["analysis"]["contact_friction_tolerance"] = tolerance
+
+    with pytest.raises(InputValidationError, match="contact_friction_tolerance"):
+        LinearStaticSolver().solve(JsonModelReader().from_dict(data))
+
+
+@pytest.mark.parametrize("margin_multiplier, expected", [(0.5, "stick"), (2.0, "slip")])
+def test_coulomb_boundary_is_invariant_under_length_conversion_with_fixed_force_unit(
+    margin_multiplier: float, expected: str
+) -> None:
+    _, dofs, operator = _operator_fixture()
+    tolerance = 1e-9
+    trial = COULOMB_LIMIT * (1 + margin_multiplier * tolerance)
+    displacement = _displacement_for_local_tangent(operator, dofs, np.array([trial / KT, 0.0]))
+    references = np.zeros((1, 2))
+    for length_factor in (1.0, 1000.0):
+        scaled = replace(
+            operator, tangential_stiffness=KT / length_factor, tolerance=operator.tolerance * length_factor,
+        )
+        states, _, _, _ = _friction_update(
+            [scaled], (0,), displacement * length_factor,
+            np.array([PRESSURE]), references, ("stick",), friction_tolerance=tolerance,
+        )
+        assert states == (expected,)
 
 
 def test_slip_local_jacobian_matches_analytical_fixed_pressure_map() -> None:
@@ -318,6 +488,27 @@ def test_zero_pressure_slip_has_no_tangent_contribution() -> None:
     assert tangent.nnz == 0
 
 
+@pytest.mark.parametrize("pressure", [0.0, 1.0e-12, 1.0e-8, 1.0e-6])
+def test_sliding_reference_and_force_are_continuous_as_capacity_vanishes(pressure: float) -> None:
+    _, dofs, operator = _operator_fixture()
+    relative = np.array([0.1, 0.0], dtype=float)
+    state, forces, measured, references = _local_update(
+        operator,
+        dofs,
+        relative,
+        pressure=pressure,
+        state="slip",
+        references=np.zeros((1, 2), dtype=float),
+    )
+
+    expected_limit = FRICTION * pressure
+    assert state == ("slip",)
+    np.testing.assert_allclose(measured[0], relative, rtol=0.0, atol=ABSOLUTE_FLOOR)
+    assert forces[0, 0] == pytest.approx(expected_limit, rel=1.0e-12, abs=0.0)
+    assert forces[0, 1] == 0.0
+    assert references[0, 0] == pytest.approx(relative[0] - expected_limit / KT, abs=ABSOLUTE_FLOOR)
+
+
 def test_stick_energy_gradient_matches_tangential_force_for_three_steps() -> None:
     _, dofs, operator = _operator_fixture()
     local = np.array([0.001, 0.0005])
@@ -386,13 +577,29 @@ def test_stick_open_and_zero_pressure_paths_have_zero_irreversible_work() -> Non
     assert _dissipation_increment(references[0], free_references[0], forces[0]) == 0.0
 
     open_references = np.array([[0.2, -0.1]], dtype=float)
-    _, open_forces, _, retained = _friction_update(
+    _, open_forces, open_relative, retained = _friction_update(
         [operator], (), np.zeros(operator.vector.size), np.array([0.0]), open_references, ("slip",)
     )
+    np.testing.assert_array_equal(retained, open_relative)
     assert _dissipation_increment(open_references[0], retained[0], open_forces[0]) == 0.0
 
 
-@pytest.mark.parametrize("pressure", [np.nan, np.inf])
+def test_frictionless_open_path_does_not_mutate_friction_reference() -> None:
+    _, dofs, operator = _operator_fixture()
+    frictionless = replace(operator, friction_coefficient=0.0)
+    references = np.array([[0.2, -0.1]], dtype=float)
+    displacement = _global_displacement(dofs, operator.vector.size, np.array([0.0, 0.0]))
+
+    states, forces, _, next_references = _friction_update(
+        [frictionless], (), displacement, np.array([0.0]), references, ("slip",)
+    )
+
+    assert states == ("open",)
+    np.testing.assert_array_equal(forces, np.zeros((1, 2)))
+    np.testing.assert_array_equal(next_references, references)
+
+
+@pytest.mark.parametrize("pressure", [np.nan, np.inf, -np.inf])
 def test_nonfinite_pressure_fails_closed_with_typed_reason(pressure: float) -> None:
     _, dofs, operator = _operator_fixture()
     with pytest.raises(NumericalConvergenceError) as captured:

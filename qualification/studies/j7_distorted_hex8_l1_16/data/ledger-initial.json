@@ -1,0 +1,9 @@
+{
+  "manifest": "9228929db09181fce52a3f325d5430f09605598aba9b75309472b314091654d4",
+  "nodeid": "test_case.py::test_j7_l1_16",
+  "series": "owner-j7-l1-l1-16",
+  "attempts": 0,
+  "maximum": 1,
+  "retries": 0,
+  "state": "NOT_RUN"
+}

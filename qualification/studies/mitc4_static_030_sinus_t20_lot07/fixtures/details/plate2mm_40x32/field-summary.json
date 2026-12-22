@@ -1,0 +1,300 @@
+{
+  "method": "offline QF MITC4 pure-isotropic element recovery; no factorization, no global solve",
+  "source_files_sha256": {
+    "input": "a20a5140cd2ec133d37efeb0a576c1af620ddd88a3e43ca2edb4c8c4c28db7e8",
+    "native-input.npz": "9a9395c16f7570a794a39e1438158bc079b664b77015908119f0d6c5de95df96",
+    "native-displacements.npz": "4a31a07bdd0b75cb20cf629b2026ae5a4e81045ccc6c65fdeb557c1755fdbe6c",
+    "stiffness.npz": "e266a00d88d9d5587b534362a45d31ec439d9b388545b4011e2fee0d233f054c"
+  },
+  "element_count": 1280,
+  "gauss": "product 2x2 weights 1 plus center sample weight 0",
+  "axes": {
+    "local_frame": "axis rows local 1,2,normal expressed in global XYZ; local=R@global",
+    "nodal_dofs": [
+      "UX",
+      "UY",
+      "UZ",
+      "RX",
+      "RY",
+      "RZ"
+    ],
+    "integration_samples": "element, sample, component",
+    "nodal_force_components_global": "element,Component,corner_node,global_DOF",
+    "nodal_force_global": "element,corner_node,global_DOF",
+    "element_energy": "element,Component; density/weighted element by sample add a sample axis",
+    "Component": [
+      "membrane",
+      "bending",
+      "shear",
+      "drilling"
+    ],
+    "N": [
+      "NXX",
+      "NYY",
+      "NXY"
+    ],
+    "M": [
+      "MXX",
+      "MYY",
+      "MXY"
+    ],
+    "Q": [
+      "QX",
+      "QY"
+    ],
+    "strain": [
+      "eps_xx",
+      "eps_yy",
+      "gamma_xy",
+      "kappa_xx",
+      "kappa_yy",
+      "kappa_xy_engineering",
+      "gamma_xz_MITC",
+      "gamma_yz_MITC",
+      "gamma_drill"
+    ]
+  },
+  "sign": {
+    "beta": [
+      "RY",
+      "-RX"
+    ],
+    "curvature": [
+      "dRY/dx",
+      "-dRX/dy",
+      "dRY/dy-dRX/dx"
+    ],
+    "N_M_Q": "positive per constitutive conjugate to respective local strain",
+    "shear": "covariant tying at four edge midpoints; interpolate xi from A/C, eta from D/B, then invJ map",
+    "element_recovery_frame": "projected element midplane, no cross-element smoothing",
+    "drilling": "numerical penalty, not a physical shell resultant",
+    "global_internal_nodal_actions": "forces in N, actions conjugate to global rotations in N*m"
+  },
+  "units": {
+    "coordinates": "m",
+    "UZ": "m",
+    "rotations": "rad",
+    "N": "N/m",
+    "M": "N*m/m",
+    "Q": "N/m",
+    "drilling_conjugate": "N/m",
+    "area": "m^2",
+    "detJ": "m^2 per dxi deta",
+    "integration_weights": "natural quadrature times detJ in m^2",
+    "energy_density": "J/m^2",
+    "energy_integrated": "J"
+  },
+  "material": {
+    "E_Pa": 70000000000.0,
+    "nu": 0.3,
+    "t_m": 0.002,
+    "shear_factor": 0.8333333333333334,
+    "drilling_scale": 0.0001,
+    "drilling_coefficient_N_per_m": 14000.0
+  },
+  "support_arrays": {
+    "global_assembly_source": "saved native K and native u",
+    "element_force_recovery": "QF local constituent stiffness times local u, transformed to global axes"
+  },
+  "area_m2": 0.8,
+  "minimum_detJ_m2": 0.00015624999999999903,
+  "global_Ku_vs_sum_element_action": {
+    "abs_inf_combined_N_Nm": 1.0533796057643485e-12,
+    "normalizer_combined_N_Nm": 0.003870494130252311,
+    "relative_inf_combined_N_Nm": 2.721563630676997e-10,
+    "abs_inf_by_DOF_combined_N_Nm": [
+      0.0,
+      0.0,
+      1.0533796057643485e-12,
+      4.708093723909679e-15,
+      8.313987519270594e-15,
+      0.0
+    ],
+    "scope": "readback on archived native u; no acceptance threshold; combines numeric N and N*m magnitudes"
+  },
+  "work_fTu_J": 6.0860939497302974e-06,
+  "energy_gauss_components_J": {
+    "membrane": 0.0,
+    "bending": 3.0429589185188773e-06,
+    "shear": 8.805683462252172e-11,
+    "drilling": 0.0
+  },
+  "energy_element_action_components_J": {
+    "membrane": 0.0,
+    "bending": 3.0429589185188883e-06,
+    "shear": 8.805643190523169e-11,
+    "drilling": 0.0
+  },
+  "energy_gauss_J": 3.0430469753534996e-06,
+  "energy_global_uKu_2_J": 3.0430469749649427e-06,
+  "energy_identity_numerator_J": 9.767018330176722e-16,
+  "energy_identity_denominator_J": 6.086093950706999e-06,
+  "energy_identity_relative": 1.604808997245618e-10,
+  "plate": {
+    "reference_file": "reference_plaque_sinus.py",
+    "reference_sha256": "ce2b78248ed8bdcfdaec94d63dea2b121f0990308a5983f211df141ac1e7bd4c",
+    "reference_exact": {
+      "thickness_m": 0.002,
+      "center_UZ_m": -3.048736744389723e-05,
+      "center_UZ_micrometre": -30.48736744389723,
+      "external_work_J": 6.0974734887794465e-06,
+      "strain_energy_J": 3.0487367443897233e-06,
+      "bending_energy_J": 3.048648626733148e-06,
+      "shear_energy_J": 8.811765657535719e-11,
+      "force_N": [
+        0.0,
+        0.0,
+        -0.3242277876554809
+      ],
+      "moment_about_origin_Nm": [
+        -0.12969111506219236,
+        0.16211389382774044,
+        0.0
+      ],
+      "D_Nm": 51.282051282051285,
+      "S_N_per_m": 44871794.87179487
+    },
+    "observed": {
+      "node_center": 676,
+      "coord_center_m": [
+        0.5,
+        0.4,
+        0.0
+      ],
+      "UZ_center_m": -3.047058293055128e-05,
+      "nodal_load_work_J": 6.0860939497302974e-06,
+      "quadrature_load_work_relative_minus_fTu": 1.1134010802338485e-15
+    },
+    "plate_grid": [
+      40,
+      32
+    ],
+    "L2_quadrature_orders": [
+      7,
+      9
+    ],
+    "Q7": {
+      "error_squared": {
+        "UZ": 6.812217733723522e-16,
+        "M": 1.5261266758847066e-07,
+        "Q": 5.459013667968768e-06,
+        "rotation_RX": 3.7656015401771435e-15,
+        "rotation_RY": 3.691411570999244e-15,
+        "rotation_RX_RY": 7.457013111176388e-15
+      },
+      "exact_squared": {
+        "UZ": 1.8589591473184115e-10,
+        "M": 0.00034082328237324433,
+        "Q": 0.007907994820865391,
+        "rotation_RX": 2.8665829404967084e-09,
+        "rotation_RY": 1.8346130819178931e-09,
+        "rotation_RX_RY": 4.701196022414599e-09
+      },
+      "relative_l2": {
+        "UZ": 0.001914297082181052,
+        "M": 0.021160730907403325,
+        "Q": 0.026273861287424587,
+        "rotation_RX": 0.0011461327581348741,
+        "rotation_RY": 0.0014184825307144804,
+        "rotation_RX_RY": 0.00125944229353779
+      },
+      "N_abs_l2_N": 0.0,
+      "N_abs_rms_N_per_m": 0.0,
+      "N_max_pointwise_frobenius_N_per_m": 0.0,
+      "RZ_abs_l2_rad_m": 0.0,
+      "area_m2": 0.8,
+      "load_work_quadrature_J": 6.086093949730302e-06
+    },
+    "Q9": {
+      "error_squared": {
+        "UZ": 6.812217733722528e-16,
+        "M": 1.5261266758847058e-07,
+        "Q": 5.459013667968762e-06,
+        "rotation_RX": 3.7656015401764485e-15,
+        "rotation_RY": 3.691411570998906e-15,
+        "rotation_RX_RY": 7.457013111175356e-15
+      },
+      "exact_squared": {
+        "UZ": 1.8589591473184097e-10,
+        "M": 0.00034082328237324444,
+        "Q": 0.007907994820865395,
+        "rotation_RX": 2.8665829404967084e-09,
+        "rotation_RY": 1.8346130819178937e-09,
+        "rotation_RX_RY": 4.701196022414605e-09
+      },
+      "relative_l2": {
+        "UZ": 0.0019142970821809133,
+        "M": 0.02116073090740332,
+        "Q": 0.02627386128742457,
+        "rotation_RX": 0.0011461327581347683,
+        "rotation_RY": 0.0014184825307144151,
+        "rotation_RX_RY": 0.0012594422935377021
+      },
+      "N_abs_l2_N": 0.0,
+      "N_abs_rms_N_per_m": 0.0,
+      "N_max_pointwise_frobenius_N_per_m": 0.0,
+      "RZ_abs_l2_rad_m": 0.0,
+      "area_m2": 0.8000000000000005,
+      "load_work_quadrature_J": 6.086093949730304e-06
+    },
+    "quadrature_relative_defect_limit": 1e-10,
+    "quadrature_L2_values_relative_change": {
+      "UZ": 7.249547594777621e-14,
+      "M": 3.2791371594256124e-16,
+      "Q": 6.602468731183779e-16,
+      "rotation_RX": 9.232624343343529e-14,
+      "rotation_RY": 4.6013235531885485e-14,
+      "rotation_RX_RY": 6.972957508409805e-14
+    },
+    "quadrature_denominators_relative_change": {
+      "UZ": 9.733713581441158e-16,
+      "M": 3.1811270783378185e-16,
+      "Q": 4.387265078625763e-16,
+      "rotation_RX": 0.0,
+      "rotation_RY": 3.381560207595508e-16,
+      "rotation_RX_RY": 1.231657701628282e-15
+    },
+    "quadrature_verified": true,
+    "QF_point_kernel_crosscheck_rel": {
+      "x_global_m": 1.122982918031287e-16,
+      "u_global": 1.7726056015917728e-18,
+      "N": 0.0,
+      "M": 2.7233351931107795e-16,
+      "Q": 6.776701604534156e-12
+    },
+    "QF_point_kernel_crosscheck_limit": 1e-11,
+    "QF_point_kernel_verified": true,
+    "N_exact": "zero; no relative error vs exact or acceptance threshold",
+    "N_characteristic_N_per_m": 1.0,
+    "N_rms_normalized_by_abs_q0_Lc": 0.0,
+    "objectives": {
+      "UZ_center": {
+        "value": 0.0005505399368062047,
+        "threshold": 0.01,
+        "outcome": "PASS"
+      },
+      "UZ_L2": {
+        "value": 0.0019142970821809133,
+        "threshold": 0.01,
+        "outcome": "PASS"
+      },
+      "work": {
+        "value": 0.0018662711810211174,
+        "threshold": 0.02,
+        "outcome": "PASS"
+      },
+      "M_L2": {
+        "value": 0.02116073090740332,
+        "threshold": 0.05,
+        "outcome": "PASS"
+      },
+      "Q_L2": {
+        "value": 0.02627386128742457,
+        "threshold": 0.1,
+        "outcome": "PASS"
+      }
+    }
+  },
+  "element_fields_sha256": "0ee90330b000cc3df3acb1c1d6155b1fb85883bc87850c0be1318d24ba1f9cee",
+  "elapsed_postprocessing_s": 1.8214637240000116
+}

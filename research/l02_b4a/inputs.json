@@ -1,0 +1,66 @@
+{
+  "archives": {
+    "B2a.zip": {
+      "members": 116,
+      "sha256": "70085225b084ed6bc5b1795013cb2a3af987d911232c39a411f79980fa7cdaab"
+    },
+    "L02-B4-full.zip": {
+      "members": 419,
+      "sha256": "cd4b14413bec16d2e08a1bbf16b58c68db20389da037649af45711093533e352"
+    },
+    "L02-B4-public.zip": {
+      "members": 418,
+      "sha256": "971b3a51755549f5e7f00e851f081e5902dad22daf2b6e8269872d64ddeea7f7"
+    }
+  },
+  "documents": {
+    "METHODS.md": "81cd632f2e54b37c0ec9a9717de71c6966881b41b2508ea8de49c675bc3d83c4",
+    "REPORT.md": "ec7488d71fb5a88b8f06d0d2988de91a31c16e7014a101ee424cdc497386748b",
+    "contract.json": "be940ca18cbb5b2fffa0f51d888bbd8712b34bcaa0461176d56c29aab3953f97",
+    "post.py": "2adcc2e8e74b809db686a55ab536d59367fe64095d9f5df515d15b7266a9445f",
+    "read_refusals.py": "f338fd5a27ca849b2f5faaba857d20f53eb7182d2a8f16f5ed61ae5478f24d69",
+    "readback/torque.json": "8bcb58974619a9a72464a33126d0bcf34e9456fc8fdc1e42edecc2ebf06aed99",
+    "results.json": "a59feeb7ddfaf64f00f8257bd3307d10f71f3128fdee096814cc5b270a59144c"
+  },
+  "git_blobs": 658,
+  "git_sha_parents_tree": {
+    "b2a": [
+      "0bf5612c2a99108897b9654d5383bd568d784457",
+      "9221c810d1b25f668c22eb4ef34606a7672dfaad",
+      "860d11a404e6f99ea0dce7ca2765a7d256b79fdb"
+    ],
+    "b4": [
+      "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd",
+      "a6472e0f850b7ffe76fa418038c1529cd827b7e0",
+      "b56a51d05bbc32dfa99f7b38ea7fd3b32b122ad3"
+    ],
+    "b4_freeze": [
+      "a730982383691767bc59dea40eea221db767bde2",
+      "0d8da2f6069dbcd718cc209435b0a96d61ecd2be",
+      "866194f1717ceb641f462730121ecf5e2c84626d"
+    ],
+    "b4_merge": [
+      "015fe5663773632ae886748151991b42eb954930",
+      "cf06504fc3f75ce771b2a365560e60e4cb986da1",
+      "9b42c0659ed2922c2ce07d22b9ddc0316b67cffd",
+      "fa5ce3fea809b1200e43e955981482c8d684bcf7"
+    ],
+    "base": [
+      "cf06504fc3f75ce771b2a365560e60e4cb986da1",
+      "0d8da2f6069dbcd718cc209435b0a96d61ecd2be",
+      "bf8338d33c00e203c12133e9612f199c44d616d8",
+      "5c7f8d79173c5ff930931a8a748d864d097902b6"
+    ]
+  },
+  "product_files": 570,
+  "source": {
+    "core/audit.py": "d7988122b4dee354a0b100cf6e80b680d36ed0067d0525adc7fcf2189927d4ad",
+    "elements/shell/mitc4/constants.py": "040748472d0b85d2000a8eb4e77d6018b7f63f3e0f839c16af6c1803f2b22d9c",
+    "elements/shell/mitc4/element.py": "82e08fe9bfb199951de3b404a27fb476ab0b78f4078278c9d4b10948112e57de",
+    "elements/shell/mitc4/material.py": "d33f34f4ff313a016b3650eaade408152fa8ccab82ed1b71b6e1fb23e355987d",
+    "post/audit.py": "7f6b20af0fddf81e5caca176611648a69b6595df4015aa407459624431eee4c5",
+    "post/shell_nodal_frames.py": "7bcb16c5a1b9228488f9fc8559271e4bd353155cffbff790ba00bea5615de9a4",
+    "post/stress.py": "bbf7ae99213a74888881169175053d61921a4b1d3420f4afc02edbc5292848b6"
+  },
+  "wheel": "ee0564ed12181b5af989197f8a1e78e65be6eca7f3857d6647b9c4e810cabe39"
+}

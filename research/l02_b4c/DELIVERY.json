@@ -1,0 +1,203 @@
+{
+  "active_after": 0,
+  "archives": {
+    "full": {
+      "bytes": 338352939,
+      "name": "L02-B4c-full.zip",
+      "sha256": "b63a7bd9d9e81821b0949ef023b685740a65a31340cd6c1572def330159eda3f"
+    },
+    "public": {
+      "bytes": 21020312,
+      "name": "L02-B4c-public.zip",
+      "sha256": "5a0cfc20eeed2b219138405e9c1b7709d4472a23f192968d584c06f57dcffa35"
+    }
+  },
+  "global_dense": 0,
+  "global_factors": 0,
+  "global_solves": 0,
+  "jobs": [
+    {
+      "command": {
+        "adapter": {
+          "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+          "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+        },
+        "branch": "work/0.3.0-l02-b4c-mitc4-compatibility-diagnostic",
+        "command": [
+          "[LOCAL_PATH_WITHHELD_001]",
+          "-I",
+          "-B",
+          "[LOCAL_PATH_WITHHELD_002]",
+          "[LOCAL_PATH_WITHHELD_003]",
+          "[LOCAL_PATH_WITHHELD_004]"
+        ],
+        "controlled": {
+          "BLIS_NUM_THREADS": "1",
+          "GOTO_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg",
+          "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_005]",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TEMP": "[LOCAL_PATH_WITHHELD_006]",
+          "TMP": "[LOCAL_PATH_WITHHELD_006]",
+          "TMPDIR": "[LOCAL_PATH_WITHHELD_006]",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "head": "f5acd9f49d0a7e2d7e81112afea586fdee6cfdfa",
+        "label": "package",
+        "limits": {
+          "archive_limit": 1073741824,
+          "disk_floor": 2147483648,
+          "memory": 2147483648,
+          "processes": 32,
+          "rss_soft_limit": 2147483648,
+          "stream_limit": 8388608,
+          "temporary_limit": 1073741824,
+          "total_limit": 16777216
+        },
+        "prior_s": 97.40330210000684,
+        "seal": "32464652e99c6693845da6c5f9b38a89381785a70ab0ce50565db20e9095f35a",
+        "seconds": 900,
+        "source_sha256": "1eed243589bfcc94160fbc54ac580cead466b8a62d89af2db8a5a121cb3b00a4",
+        "stage": "package",
+        "utc": "2026-12-15T13:58:28.707605+00:00"
+      },
+      "log_text": {
+        "stderr.log": "",
+        "stdout.log": "L02-B4c-public.zip 211 21020312 5a0cfc20eeed2b219138405e9c1b7709d4472a23f192968d584c06f57dcffa35\r\nL02-B4c-full.zip 237 338352939 b63a7bd9d9e81821b0949ef023b685740a65a31340cd6c1572def330159eda3f\r\n"
+      },
+      "receipt": {
+        "active_process_limit": 32,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 195,
+          "total": 195
+        },
+        "charged_s": 6.695255800004816,
+        "command_sha256": "2d1ff13fa8f744717f8e665d0aca57263122037ef91d5a65808245a5ec014d56",
+        "cpu_kernel_seconds": 0.796875,
+        "cpu_user_seconds": 5.71875,
+        "cumulative_s": 104.09855790001166,
+        "elapsed_seconds": 6.69504049999523,
+        "exit_code": 0,
+        "finished": "2026-12-15T13:58:35.460044+00:00",
+        "job_commit_limit_bytes": 2147483648,
+        "label": "package",
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "8bbce4df51b7bc163f8326d487ea4093af4e31020cc2ca3e848b567bdcbf8075"
+        },
+        "peak_job_commit_bytes": 22540288,
+        "peak_sampled_archive_bytes": 359373251,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 34996224,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stage": "package",
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 1073741824
+      }
+    },
+    {
+      "command": {
+        "adapter": {
+          "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+          "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+        },
+        "branch": "work/0.3.0-l02-b4c-mitc4-compatibility-diagnostic",
+        "command": [
+          "[LOCAL_PATH_WITHHELD_001]",
+          "-I",
+          "-B",
+          "[LOCAL_PATH_WITHHELD_007]",
+          "[LOCAL_PATH_WITHHELD_003]",
+          "[LOCAL_PATH_WITHHELD_008]"
+        ],
+        "controlled": {
+          "BLIS_NUM_THREADS": "1",
+          "GOTO_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg",
+          "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_009]",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TEMP": "[LOCAL_PATH_WITHHELD_010]",
+          "TMP": "[LOCAL_PATH_WITHHELD_010]",
+          "TMPDIR": "[LOCAL_PATH_WITHHELD_010]",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "head": "f5acd9f49d0a7e2d7e81112afea586fdee6cfdfa",
+        "label": "replay",
+        "limits": {
+          "archive_limit": 1073741824,
+          "disk_floor": 2147483648,
+          "memory": 2147483648,
+          "processes": 32,
+          "rss_soft_limit": 2147483648,
+          "stream_limit": 8388608,
+          "temporary_limit": 1073741824,
+          "total_limit": 16777216
+        },
+        "prior_s": 104.09855790001166,
+        "seal": "32464652e99c6693845da6c5f9b38a89381785a70ab0ce50565db20e9095f35a",
+        "seconds": 900,
+        "source_sha256": "1eed243589bfcc94160fbc54ac580cead466b8a62d89af2db8a5a121cb3b00a4",
+        "stage": "replay",
+        "utc": "2026-12-15T13:58:36.569608+00:00"
+      },
+      "log_text": {
+        "stderr.log": "",
+        "stdout.log": "Reconstruction, sparse matrices, energies and compliance independently verified\r\nIndependent edge, neighbourhood and drilling checks complete\r\nIndependent read passed {'count': 52, 'max_rayleigh_gap': 2.4882487142760027e-10, 'max_residual_gap': np.float64(2.5889802434760523e-10), 'negative': []}\r\nZIP verified 211 members. Independent decision PASS. Byte-identical readback True\r\n"
+      },
+      "receipt": {
+        "active_process_limit": 32,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 381,
+          "total": 381
+        },
+        "charged_s": 4.945045700005721,
+        "command_sha256": "86f36ecbfaf730ef605a9fedd15c646fe3c8e11ff59f75e7cd2c388d85e3d7e7",
+        "cpu_kernel_seconds": 0.375,
+        "cpu_user_seconds": 4.234375,
+        "cumulative_s": 109.04360360001738,
+        "elapsed_seconds": 4.944857999988017,
+        "exit_code": 0,
+        "finished": "2026-12-15T13:58:41.569679+00:00",
+        "job_commit_limit_bytes": 2147483648,
+        "label": "replay",
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "5fabcc41654906ad44e63914889e896a5f6547a0c6fd005d69cbc8ddc588df67"
+        },
+        "peak_job_commit_bytes": 118677504,
+        "peak_sampled_archive_bytes": 27798259,
+        "peak_sampled_process_count": 5,
+        "peak_sampled_rss_bytes": 115306496,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 2147483648,
+        "stage": "replay",
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 1073741824
+      }
+    }
+  ],
+  "peak_bytes": 186216448,
+  "public_calls": 0,
+  "public_replay_identical": true,
+  "receipts_before_packaging": 12,
+  "remaining_s": 3490.9563963999826,
+  "seconds": 109.04360360001738,
+  "spectral_products_per_reduced_operator": 906
+}

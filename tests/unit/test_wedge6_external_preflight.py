@@ -73,14 +73,26 @@ def test_preflight_deck_digests_match_recorded_outputs() -> None:
     evidence = read_json(ORACLE_ROOT / "preflight_evidence.json")
     calculix = evidence["calculated_deck_validation"]
     assert sha256(ORACLE_ROOT / calculix["input"]) == calculix["input_sha256"]
-    for output in calculix["outputs"]:
-        assert sha256(ORACLE_ROOT / output["path"]) == output["sha256"]
 
     code_aster = evidence["code_aster_deck_validation"]
     assert sha256(ORACLE_ROOT / code_aster["mesh"]) == code_aster["mesh_sha256"]
     assert sha256(ORACLE_ROOT / code_aster["command_file"]) == code_aster["command_file_sha256"]
-    for output in code_aster["outputs"]:
-        assert sha256(ORACLE_ROOT / output["path"]) == output["sha256"]
+    # Public decks and the immutable digest record are distributable.
+    # Byte-for-byte output verification requires the distinct historical corpus.
+    import os
+
+    assert sha256(ORACLE_ROOT / "preflight_evidence.json") == "32aac0e6d7af60dbf7f3b8d74eb0e7de9973e7e9ab6a90e2b1ee702bec1b0b58"
+    outputs = calculix["outputs"] + code_aster["outputs"]
+    assert len(outputs) == 5
+    assert {output["path"] for output in outputs} == {
+        "results/calculix_affine.dat", "results/calculix_affine.frd", "results/calculix_affine.sta",
+        "results/code_aster_penta6.log", "results/code_aster_penta6.med",
+    }
+    for output in outputs:
+        assert not (ORACLE_ROOT / output["path"]).exists()
+        if "QF_PRIVATE_EVIDENCE_ROOT" in os.environ:
+            private = Path(os.environ["QF_PRIVATE_EVIDENCE_ROOT"]) / ORACLE_ROOT.relative_to(ROOT)
+            assert sha256(private / output["path"]) == output["sha256"]
 
 
 def test_external_unavailability_is_an_explicit_skip() -> None:

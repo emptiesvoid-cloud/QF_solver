@@ -1,0 +1,13 @@
+# Référence affine et discrétisation du chargement
+
+Avec ν = 0, l'énergie par volume initial vaut W = Y E:E/2. Pour u = ((λ − 1)X, 0, 0), F = diag(λ, 1, 1), J = λ et la seule composante de Green–Lagrange est Eₓₓ = (λ² − 1)/2. S = Y E, P = F S et σ = P Fᵀ/J. On obtient Pₓₓ = σₓₓ = T = Y λ(λ² − 1)/2. La dérivée de T est Y(3λ² − 1)/2, strictement positive sur λ ≥ 1. La bissection travaille en décimal à 85 chiffres sur [1, 1,1] avec 250 divisions.
+
+La réaction axiale est −T a² et la flèche a(λ − 1). Les trois plans d'appui éliminent les modes rigides. Sur X = 0, UX nul pour tout Y,Z élimine la translation X et les rotations autour de Y et Z. Le plan Y = 0 élimine la translation Y et la rotation autour de X. Le plan Z = 0 élimine la translation Z.
+
+Chaque triangle de face a une aire Aₜ = 0,005 m². L'intégrale des fonctions P2 de sommet Lᵢ(2Lᵢ − 1) vaut zéro. Celle de chaque fonction de milieu 4LᵢLⱼ vaut Aₜ/3. Le calcul à trois points barycentriques (2/3, 1/6, 1/6) et permutations est exact au degré deux. Après assemblage, les quatre milieux extérieurs portent chacun T/600 et le milieu de la diagonale T/300. Les sommets portent zéro. Ces forces donnent la même puissance virtuelle que la traction de Piola sur le bord de référence pour tout déplacement virtuel TRI6. Les cinq forces de réaction affines de X = 0 ont les mêmes amplitudes et le signe opposé. Leur résultante et les deux premiers moments surfaciques sont vérifiés en fractions exactes.
+
+Pour la cellule volumique, les six permutations des axes construisent six chemins de (0,0,0) à (a,a,a). Chaque arête porte son milieu et le gradient de la transformation isoparamétrique est affine en coordonnées de référence. L'égalité exacte du Jacobien aux quatre sommets prouve sa constance dans chaque cellule. Le déterminant signé est 0,001 m³. Les six interfaces ont des sommets et des milieux partagés. Les 12 TRI6 du bord se répartissent par paires sur chaque face du cube.
+
+Pour chaque état lu, les gradients P2 physiques donnent F = I + ∂u/∂X et chaque force interne fᵢ = ∫P ∇Nᵢ dV. Les bilans utilisent r = f_int − f_ext, R = r aux DDL bloqués et la somme de f_ext + R. Le moment est la somme de xᵢ × (f_ext,ᵢ + Rᵢ), avec xᵢ pris partout dans la même configuration. Le bilan interne est également calculé avec f_int.
+
+Le travail continu est a³ ∫₁^λ T(s) ds = a³ Y(λ² − 1)²/8 = U_int. Le trapèze cumulé vaut Σ (Fₖ₋₁ + Fₖ)·(uₖ − uₖ₋₁)/2. Il est comparé au trapèze de la trajectoire scalaire aux mêmes quatre facteurs. Le produit terminal F·u et la quantité sécante native F_int·u/2 sont des diagnostics distincts du travail de trajet et de l'énergie constitutive.

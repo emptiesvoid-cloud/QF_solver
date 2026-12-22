@@ -3,7 +3,7 @@
 These maintained inputs illustrate solver routes and mechanical problems.
 They are organized by capability rather than release number. An executable
 input is not, by itself, a qualification or a physical-validation claim; check
-the [capability index](https://emptiesvoid-cloud.github.io/QF_solver/capabilities/)
+the [capability index](../docs/capabilities/0.3.0.md)
 and the applicable evidence before generalizing a result.
 
 ## Start with a linear static case
@@ -16,9 +16,9 @@ qf-solver solve --input examples/tet4_static.json --output results/tet4.json
 qf-solver inspect --input examples/tet4_static.json --markdown results/tet4_audit.md
 ```
 
-The [first-calculation guide](https://emptiesvoid-cloud.github.io/QF_solver/getting-started/quickstart/)
+The [first-calculation guide](../docs/getting-started/0.3.0.md)
 covers the CLI and public Python API. For a small nonlinear illustration,
-follow the separate [Total-Lagrangian TET4 example](https://emptiesvoid-cloud.github.io/QF_solver/getting-started/nonlinear-example/);
+follow the separate [Total-Lagrangian TET4 example](../docs/getting-started/nonlinear-example.md);
 its engineering-profile `WARNING` is part of the documented outcome.
 
 ## Find an example by problem
@@ -31,17 +31,33 @@ its engineering-profile `WARNING` is part of the documented outcome.
 | Beams, shells and laminates | `beam2_cantilever.json`, `mitc3_shell_static.json`, `mitc3_laminate_harmonic.json`, `mitc4_shell_static.json`, `mitc4_laminate_static.json`, `mitc4_dynamic_multicomponent.json` | Element routes do not have identical analysis maturity. |
 | Material and geometric nonlinearity | `tet4_elastoplastic_static.json`, `tet4_nonlinear_static.json`, `tet4_geometric_nonlinear_static.json`, `hex8_g06_j2.json`, `hex20_g06_j2.json` | These cases do not establish arbitrary J2, coupled, finite-strain or high-order nonlinear behavior. |
 | Constraints and contact | `rbe2_rigid_arm.json`, `frictionless_contact_plane.json`, `frictionless_contact_surface.json`, `frictional_contact_plane.json` | Contact is bounded; frictional current-source formal requalification and general finite sliding are not claimed. |
-| Experimental frictional contact | [`B* small-rotation example`](contact/frictional_bstar_small_rotation/README.md) | 0.2.12; `EXPERIMENTAL_BOUNDED`, explicit `--run`, one frozen pair/triangle, small rotations; no finite-sliding qualification. |
+| Experimental frictional contact | [`B* small-rotation example`](contact/frictional_bstar_small_rotation/README.md) | Introduced in 0.2.12, `EXPERIMENTAL_BOUNDED`, explicit `--run`, one frozen pair/triangle, small rotations; no finite-sliding qualification. |
 | Linear buckling | `tet4_linear_buckling.json` | Linearized buckling is not postbuckling analysis. |
-| Rotating modal and Campbell | See the [rotating-modal guide](https://emptiesvoid-cloud.github.io/QF_solver/mechanics/rotating-modal/), [Campbell guide](https://emptiesvoid-cloud.github.io/QF_solver/mechanics/campbell/) and [0.2.11 verification summary](https://emptiesvoid-cloud.github.io/QF_solver/verification/0_2_11/). | Experimental bounded BEAM2/disk route. The repository currently has no curated standalone JSON input for this API workflow. |
+| Rotating modal and Campbell | See the [rotating-modal guide](../docs/mechanics/rotating-modal.md), [Campbell guide](../docs/mechanics/campbell.md) and [0.2.11 verification summary](../docs/verification/0_2_11/README.md). | Experimental bounded BEAM2/disk route. The repository currently has no curated standalone JSON input for this API workflow. |
 | Controlled verification fixtures | `tet4_g06_analytic.json`, `tet10_g06_analytic.json`, `hex8_g06_analytic.json`, `hex20_g06_analytic.json` | Read the associated contract and provenance; a fixture is not a general user benchmark. |
 | Input rejection | `invalid_inverted_tet4.json` | Intentionally invalid; use it to inspect mesh-validation diagnostics, not to solve. |
 
 Other inputs cover orthotropy, laminate response, springs, tabulated loads and
-additional controlled cases. The [elements map](https://emptiesvoid-cloud.github.io/QF_solver/elements/),
-[analysis index](https://emptiesvoid-cloud.github.io/QF_solver/analyses/) and
-[technical limitations](https://emptiesvoid-cloud.github.io/QF_solver/etat/limites/)
+additional controlled cases. The [elements map](../docs/elements/index.md),
+[analysis index](../docs/analyses/index.md) and
+[technical limitations](../docs/etat/limites.md)
 explain how to select and interpret a route.
+
+## Technical examples for 0.3.0
+
+See the [wheel example guide](../docs/getting-started/0.3.0.md).
+The installed paths differ from source paths for five frozen models.
+Use the separate shell inspection interface for QF-HCT3 (`EXPERIMENTAL`)
+and QF-MITC4D-N/D (`RESEARCH`). All three refuse public solves before assembly.
+
+The regular-L2 pure-bending input has a separate bounded record.
+The [reproduction guide](../docs/verification/reproduction-0.3.0.md)
+distinguishes self-contained checks from historical comparisons.
+J23, MITC3-FRF and F36 exact replays require archived data that cannot
+accompany the public examples.
+Their redistribution and replay availability remain separate from
+the installed solver. Read the [evidence summary](../docs/verification/0.3.0.md)
+for the scope of those observations.
 
 ## Inspect a result
 
@@ -59,14 +75,5 @@ print(result.to_dict()["status"])
 ```
 
 Inspect residuals, reactions and route-specific diagnostics in addition to
-the solve status. The integration suite exercises a maintained subset of
-these inputs; it does not qualify every example or every possible model:
-
-```bash
-python -m pytest tests/integration/test_examples.py
-```
-
-Larger documentation models are generated by the controlled documentation
-workflow rather than maintained as a second hand-edited example collection.
-Their manifests and applicable evidence are linked from the
-[documentation site](https://emptiesvoid-cloud.github.io/QF_solver/).
+the solve status. The repository test `tests/integration/test_examples.py`
+covers a subset of inputs. Its scope is separate from scientific qualification.

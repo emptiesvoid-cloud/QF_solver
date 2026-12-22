@@ -16,7 +16,7 @@ QF_solver. Il rassemble la definition mecanique, la formulation temporelle,
 les resultats de convergence, les contraintes de face, les bilans d'energie
 et la correlation externe Code_Aster.
 
-[Telecharger la version PDF de la revue](../assets/reviews/revue_mitc4_transitoire.pdf)
+La revue transitoire décrit Newmark, les contraintes de face et les bilans d’énergie. L’acceptation enregistrée reste limitée à l’usage engineering interne avec recommandations.
 
 La campagne automatique est **PASS**. Quentin Farinazzo valide l'etude le
 16 juillet 2026 avec la decision `accepted_with_recommendations` pour un usage
@@ -237,6 +237,8 @@ maillage `8x8`, les blocages, la force, le chirp, le coefficient `alpha` et les
 
 ![Correlation QF_solver / Code_Aster](../assets/reviews/mitc4_code_aster_newmark.png)
 
+La comparaison Newmark avec Code_Aster donne des écarts de pic de 5,205 % pour UZ et 10,509 % pour S11. Les corrélations sont 0,95430 et 0,95602. Les écarts RMS de 15,783 % et 15,759 % restent informatifs, avec une dérive de phase.
+
 Les ecarts RMS sont superieurs aux ecarts de pic parce que MITC4
 Reissner-Mindlin et DKQ Kirchhoff n'ont pas exactement les memes frequences;
 une derive de phase s'accumule sur quatre periodes. Le signe de `S11` n'a pas
@@ -331,3 +333,5 @@ python .\scripts\run_mitc4_newmark_broadband_vnv.py --output .\results\VNV-MITC4
 python .\scripts\run_code_aster_newmark_vnv.py --output .\results\VNV-MITC4-NEWMARK-CODEASTER-DKQ-005
 python .\qf_solver.py qualification-readiness --scope mitc4-transient-dynamic
 ```
+
+> Certaines pièces détaillées de cette série ne sont pas redistribuées avec la documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

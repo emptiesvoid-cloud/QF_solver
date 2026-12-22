@@ -17,7 +17,7 @@ from solveur.cli import verification as verification_cli
 from solveur.core.errors import ExitCode, NumericalConvergenceError, SolverError
 from solveur.core.qualification import PROFILES
 from solveur.verification.traceability import QUALIFICATION_SCOPES
-from solveur.version import DISPLAY_NAME, LEGACY_CLI, __version__, legacy_entrypoint_warning
+from solveur.version import DISPLAY_NAME, __version__
 
 
 class SolverCli:
@@ -64,6 +64,10 @@ class SolverCli:
         check.add_argument("--verification-profile", choices=PROFILES, default=None)
         check.add_argument("--strict-schema", action="store_true", help="accepted for explicit v1 strict JSON validation")
         check.set_defaults(func=standard_cli.command_check_mesh)
+
+        scope = sub.add_parser("qualification-scope", help="check model and observation scopes against registered bounded Owner decisions")
+        scope.add_argument("--input", required=True, type=Path)
+        scope.set_defaults(func=standard_cli.command_qualification_scope)
 
         inspect = sub.add_parser("inspect", help="write a white-box audit for a JSON model")
         inspect.add_argument("--input", required=True, type=Path)
@@ -452,12 +456,6 @@ class SolverCli:
 
 def main(argv: Sequence[str] | None = None) -> int:
     return SolverCli().run(argv)
-
-
-def legacy_main(argv: Sequence[str] | None = None) -> int:
-    """Compatibility entry point retained until QF_solver 0.3.0."""
-    print(legacy_entrypoint_warning(LEGACY_CLI), file=sys.stderr)
-    return main(argv)
 
 
 if __name__ == "__main__":

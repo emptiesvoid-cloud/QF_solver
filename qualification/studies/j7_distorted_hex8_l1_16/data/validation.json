@@ -1,0 +1,35 @@
+{
+  "status": "ARCHIVE_VALID",
+  "ledger": {
+    "manifest": "9228929db09181fce52a3f325d5430f09605598aba9b75309472b314091654d4",
+    "nodeid": "test_case.py::test_j7_l1_16",
+    "series": "owner-j7-l1-l1-16",
+    "attempts": 1,
+    "maximum": 1,
+    "retries": 0,
+    "state": "COMPLETE",
+    "reservation": "ef797ed16a8702848175da075d6b5e6adb7cdff10eaa910b18b7cdc341efbb6d",
+    "archive": "3eea7dfc0bc319c2fcef5aff065a9372f0637c43bac1158d7befd5e67ce20222",
+    "time": "2026-12-12T14:42:30.576299+00:00",
+    "error": null,
+    "decision": "CERTIFIED"
+  },
+  "capture_sha256": "4d93e6421e34d09efc0a2bfe8f9b28d669da162e8ccd43609a189baefeef99ee",
+  "state_sha256": "757b0744308f805fce8aa5ab5394cb84341f387e0257bc8afb4f27660d21fa35",
+  "readback_sha256": "6f054db0e5b73fef31dd6706c9e4cdb116d00d28e0f860165e2dfc7d9b77a184",
+  "process": {
+    "status": "PASS",
+    "return_code": 0,
+    "elapsed_seconds": 27.31398880004417,
+    "peak_rss_bytes": 448716800,
+    "peak_process_count": 4,
+    "stdout_bytes": 101,
+    "stderr_bytes": 0,
+    "archive_bytes": 7629865,
+    "temporary_bytes": 0,
+    "stop_reason": null
+  },
+  "J7": 4,
+  "d_m": -493.33639546238555,
+  "decision": "CERTIFIED"
+}

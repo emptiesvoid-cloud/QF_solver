@@ -4,23 +4,34 @@ on:
   push:
     branches:
       - main
+      - '0.3.0'
     paths:
       - "docs/**"
       - "tests/documentation/**"
       - "scripts/docs_publication.py"
+      - "scripts/ci_verify_pr_identity.py"
+      - "scripts/ci_run_bounded_step.py"
+      - "scripts/ci_main_reviewed_suite.py"
+      - ".github/ci/main-software-scope.json"
+      - "pyproject.toml"
+      - "MANIFEST.in"
+      - "tests/integration/test_packaging.py"
       - ".github/workflows/docs-tests.yml"
 
   pull_request:
     branches:
       - main
+      - '0.3.0'
 
 permissions:
   contents: read
 
 jobs:
   docs-tests:
+    if: ${{ github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main' }}
     environment: qf-fem-ci-approval
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       # Reject unsupported events before checking out code.
@@ -30,12 +41,12 @@ jobs:
           github.repository != 'emptiesvoid-cloud/QF_solver' ||
           (github.event_name == 'pull_request' && (
             github.event.pull_request.head.repo.full_name != github.repository ||
-            github.event.pull_request.base.ref != 'main'
+            !contains(fromJSON('["main","0.3.0"]'), github.event.pull_request.base.ref)
           )) ||
-          (github.event_name == 'push' && github.ref != 'refs/heads/main')
+          (github.event_name == 'push' && !contains(fromJSON('["refs/heads/main","refs/heads/0.3.0"]'), github.ref))
         shell: bash
         run: |
-          echo "::error::CI is limited to same-repository PRs targeting main and pushes to main."
+          echo "::error::CI is limited to same-repository PRs targeting main or 0.3.0 and pushes to those branches."
           exit 1
       - name: Checkout
         uses: actions/checkout@v4
@@ -50,9 +61,9 @@ jobs:
 
       - name: Verify approved pull request identity
         env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_CI_DOCS_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_CI_DOCS_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_DOCS_MANIFEST_SIGNATURE }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_SIGNATURE }}
         run: python -B scripts/ci_verify_pr_identity.py
 
       - name: Install test dependencies
@@ -60,21 +71,45 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[test,dev,docs]"
 
-      - name: Run documentation tests
+      - name: Run documentation tests (main)
+        if: ${{ (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
         env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_CI_DOCS_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_CI_DOCS_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_DOCS_MANIFEST_SIGNATURE }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_SIGNATURE }}
         run: |
           python -B scripts/ci_run_bounded_step.py --profile docs-tests -- -m pytest tests/documentation/test_docs_generation.py -q
+
+      - name: Documentation and package declarations (0.3.0)
+        if: ${{ (github.event.pull_request.base.ref == '0.3.0' || github.ref == 'refs/heads/0.3.0') }}
+        env:
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_SIGNATURE }}
+        run: >-
+          python -B scripts/ci_run_bounded_step.py --profile docs-030-contracts -- -m pytest -q
+          tests/documentation/test_docs_generation.py
+          tests/documentation/test_engineering_page_contracts.py
+          tests/integration/test_packaging.py::test_pyproject_declares_installable_solver_package
+          tests/integration/test_packaging.py::test_runtime_distribution_excludes_repository_only_trees
 
       - name: MkDocs strict build
         run: mkdocs build --strict -f .github/pages/mkdocs.yml
 
-      - name: Run packaging tests
+      - name: Run packaging tests (main)
+        if: ${{ (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
         env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_CI_DOCS_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_CI_DOCS_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_CI_DOCS_MANIFEST_SIGNATURE }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_DOCS_MANIFEST_SIGNATURE }}
         run: |
           python -B scripts/ci_run_bounded_step.py --profile docs-packaging -- -m pytest tests/integration/test_packaging.py -q
+
+      - name: Upload bounded documentation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-release-validation
+          path: |
+            ${{ runner.temp }}/qf-release-docs-tests/**
+            ${{ runner.temp }}/qf-release-packaging-*/**

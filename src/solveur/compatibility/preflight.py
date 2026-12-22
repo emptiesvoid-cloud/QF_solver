@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from typing import Any
 
@@ -12,6 +12,15 @@ from solveur.compatibility.descriptors import (
     get_element_descriptor,
     normalize_element_name,
 )
+from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
+from solveur.compatibility.mitc3_modal_public_scope import mitc3_modal_public_scope
+from solveur.compatibility.mitc3_newmark_public_scope import mitc3_newmark_public_scope
+from solveur.compatibility.mitc3_static_wp04_public_scope import mitc3_static_wp04_public_scope
+from solveur.compatibility.mitc3_public_scope import mitc3_public_scope
+from solveur.compatibility.mitc4_public_scope import mitc4_public_scope
+from solveur.compatibility.mitc4_static_wp04_public_scope import mitc4_static_wp04_public_scope
+from solveur.compatibility.shell_dynamic_public_scope import shell_dynamic_public_scope
+from solveur.loads.entities import Quad8NodalTraction
 from solveur.mesh.quality_contract import INVALID, MeshQualityAssessment, assess_model
 from solveur.paths import project_path
 
@@ -83,6 +92,7 @@ class ModelCompatibilityReport:
 
     results: tuple[CompatibilityResult, ...]
     mesh_quality: MeshQualityAssessment | None = None
+    qualified_scope: str | None = None
 
     @property
     def status(self) -> str:
@@ -303,6 +313,17 @@ def check_compatibility(
             formulation_or_route,
             result.registry_maturity,
         )
+    if "surface_traction_nodal" in load_categories and normalized_analysis != "linear_static":
+        return _result(
+            "UNSUPPORTED_ROUTE",
+            "LOAD_NOT_SUPPORTED",
+            "surface_traction_nodal requires linear_static analysis.",
+            descriptor.canonical_name,
+            normalized_analysis,
+            normalized_material,
+            formulation_or_route,
+            result.registry_maturity,
+        )
     return result
 
 
@@ -320,6 +341,8 @@ def explain_compatibility(**kwargs: Any) -> dict[str, str | None]:
 def _load_categories(model: Any) -> tuple[str, ...]:
     categories: list[str] = ["nodal"] if getattr(model, "loads", []) else []
     for load in getattr(model, "distributed_loads", []):
+        if isinstance(load, Quad8NodalTraction):
+            continue  # Checked only against its target element.
         load_type = str(getattr(load, "type", "")).lower()
         categories.append("surface_traction" if load_type == "surface_traction" else load_type)
     if getattr(model, "contacts", []):
@@ -329,6 +352,9 @@ def _load_categories(model: Any) -> tuple[str, ...]:
 
 def preflight_model(model: Any) -> ModelCompatibilityReport:
     """Build a model report before any assembly or solver is entered."""
+    from solveur.experimental.shells.model import reject_experimental_model
+
+    reject_experimental_model(model)
 
     analysis_settings = getattr(model, "analysis", None)
     analysis = str(getattr(analysis_settings, "type", "linear_static"))
@@ -342,10 +368,42 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
         if analysis == "transient_dynamic" and method == "modal_newmark"
         else analysis
     )
+    from solveur.core.analyses.mitc4_harmonic_exact import OPTION, witness_requested
+    from solveur.core.errors import InputValidationError
+
+    if OPTION in getattr(analysis_settings, "parameters", {}):
+        try:
+            witness_requested(model)
+        except InputValidationError as exc:
+            failure = _result("UNSUPPORTED_ROUTE", "MITC4_HARMONIC_EXACT_SCOPE", str(exc),
+                              None, _normalize_analysis(analysis), None, route)
+            return ModelCompatibilityReport((failure,))
+    from solveur.core.analyses.navier_modal_exact import (
+        OPTION as NAVIER_MODAL_OPTION,
+        witness_requested as navier_modal_witness_requested,
+    )
+
+    if NAVIER_MODAL_OPTION in getattr(analysis_settings, "parameters", {}):
+        try:
+            navier_modal_witness_requested(model)
+        except InputValidationError as exc:
+            failure = _result(
+                "UNSUPPORTED_ROUTE",
+                "NAVIER_MODAL_EXACT_SCOPE",
+                str(exc),
+                None,
+                _normalize_analysis(analysis),
+                None,
+                route,
+            )
+            return ModelCompatibilityReport((failure,))
     loads = _load_categories(model)
+    nodal_traction_targets = {
+        load.element for load in getattr(model, "distributed_loads", []) if isinstance(load, Quad8NodalTraction)
+    }
     results: list[CompatibilityResult] = []
     quality_report = assess_model(model)
-    for element in getattr(model, "elements", []):
+    for index, element in enumerate(getattr(model, "elements", [])):
         material_data = getattr(model, "materials", {}).get(element.material)
         if not isinstance(material_data, dict):
             results.append(
@@ -365,9 +423,39 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             analysis,
             str(material_data.get("type", "")),
             formulation_or_route=route,
-            load_categories=loads,
+            load_categories=(*loads, "surface_traction_nodal") if index in nodal_traction_targets else loads,
         )
         results.append(result)
+    if any(e.type == "HEX8_L1_EXPERIMENTAL" for e in getattr(model, "elements", [])):
+        from solveur.experimental.j7_l1.scope import matches_witness
+
+        if not matches_witness(model):
+            results.append(
+                _result(
+                    "UNSUPPORTED_ROUTE",
+                    "EXPERIMENTAL_SCOPE_UNSUPPORTED",
+                    "HEX8_L1_EXPERIMENTAL requires the frozen J7 16x2x2 model, loads and direct options.",
+                    "HEX8_L1_EXPERIMENTAL",
+                    _normalize_analysis(analysis),
+                    "isotropic_3d",
+                    route,
+                    "EXPERIMENTAL_NOT_QUALIFIED",
+                )
+            )
+    eas_scope_errors = hex8_eas_scope_errors(model)
+    if eas_scope_errors:
+        results.append(
+            _result(
+                "UNSUPPORTED_ROUTE",
+                "EXPERIMENTAL_SCOPE_UNSUPPORTED",
+                " ".join(eas_scope_errors),
+                "HEX8_EAS_EXPERIMENTAL",
+                _normalize_analysis(analysis),
+                "isotropic_3d",
+                route,
+                "EXPERIMENTAL_NOT_QUALIFIED",
+            )
+        )
     if not results and (getattr(model, "springs", []) or getattr(model, "concentrated_masses", [])):
         results.append(check_compatibility("DISCRETE", analysis, "discrete_linear", load_categories=loads))
     if not results:
@@ -398,4 +486,22 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
                     route,
                 )
             )
-    return ModelCompatibilityReport(tuple(results), quality_report)
+    scope = None
+    if all(result.status == "EXPERIMENTAL_ROUTE" for result in results):
+        scope = (
+            mitc3_public_scope(model)
+            or mitc4_public_scope(model)
+            or mitc3_modal_public_scope(model)
+            or mitc3_newmark_public_scope(model)
+            or mitc3_static_wp04_public_scope(model)
+            or mitc4_static_wp04_public_scope(model)
+            or shell_dynamic_public_scope(model)
+        )
+        if scope is not None:
+            results = [
+                replace(result, status="SUPPORTED_ROUTE", reason="OWNER_QUALIFIED_BOUNDED",
+                        message=f"Owner accepted the frozen public witness {scope}.",
+                        registry_maturity="QUALIFIED_BOUNDED")
+                for result in results
+            ]
+    return ModelCompatibilityReport(tuple(results), quality_report, scope)

@@ -145,6 +145,8 @@ est `2,278e-13`.
 
 ![Correlation de contraintes par pli MITC3+](../assets/reviews/mitc3_laminate_ply_stress_calculix.png)
 
+Sur le patch affine [0/90/90/0] en 16 × 4, l’écart L² combiné de S11, S22 et S12 par pli face à CalculiX S6 est de 0,09625 %. Les bords libres, S13, S23, la flexion et l’extrapolation nodale sont exclus.
+
 La comparaison exclut volontairement les bords libres, `S13`, `S23`, la
 flexion, les contraintes interlaminaires et toute extrapolation nodale. Les
 artefacts sont archives dans
@@ -159,5 +161,6 @@ restent hors scope Owner accepte tant que ne sont pas disponibles :
 1. au moins un stratifie courbe/facettise avec axe materiau projete ;
 2. une Owner review dediee fixant domaine d'emploi et tolerances.
 
-Les chiffres, images et manifestes sont generes par le solveur. Aucun resultat
-numerique n'est recopie manuellement dans cette page.
+Les chiffres, images et manifestes proviennent de la campagne historique.
+Les commentaires de lecture décrivent les observables publiées et leurs
+limites. Aucun calcul supplémentaire n’a été réalisé pour cette édition.

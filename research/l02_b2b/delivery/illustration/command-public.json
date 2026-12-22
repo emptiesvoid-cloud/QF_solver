@@ -1,0 +1,48 @@
+{
+  "adapter_sha256": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1",
+  "argv": [
+    "[LOCAL_PATH_WITHHELD_001]",
+    "-I",
+    "-B",
+    "[LOCAL_PATH_WITHHELD_002]",
+    "[LOCAL_PATH_WITHHELD_003]",
+    "[LOCAL_PATH_WITHHELD_004]"
+  ],
+  "cwd": "[LOCAL_PATH_WITHHELD_005]",
+  "disk_paths": [
+    "[LOCAL_PATH_WITHHELD_006]",
+    "[LOCAL_PATH_WITHHELD_005]"
+  ],
+  "environment": {
+    "BLIS_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "MPLBACKEND": "Agg",
+    "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_007]",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PIP_RETRIES": "0",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TEMP": "[LOCAL_PATH_WITHHELD_008]",
+    "TMP": "[LOCAL_PATH_WITHHELD_008]",
+    "TMPDIR": "[LOCAL_PATH_WITHHELD_008]",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "limits": {
+    "archive_limit": 2147483648,
+    "disk_floor": 2147483648,
+    "memory": 4294967296,
+    "processes": 256,
+    "rss_soft_limit": 4294967296,
+    "seconds": 1200,
+    "stream_limit": 8388608,
+    "temporary_limit": 2147483648,
+    "total_limit": 16777216
+  },
+  "name": "illustration",
+  "science_clock_s": 434.4752676486969,
+  "utc": "2026-12-15T08:59:04.545533+00:00"
+}

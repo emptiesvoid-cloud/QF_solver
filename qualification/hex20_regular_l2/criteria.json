@@ -1,0 +1,32 @@
+{
+  "schema": "qf-hex20-bending-criteria-v1",
+  "policy": "Default solve_model policy. Record numerical criteria and the public verdict separately.",
+  "limits": {
+    "regular": {
+      "tip_relative_error": 2e-8,
+      "energy_relative_error": 2e-8,
+      "stress_l2_relative_error": 2e-8,
+      "reaction_l2_relative_error": 2e-8
+    },
+    "distorted": {
+      "energy_eta_squared_factor": 2.0,
+      "stress_eta_factor": 2.5,
+      "error_floor": 2e-8
+    }
+  },
+  "all_cases": {
+    "support_displacement_max_m": 0.0,
+    "support_force_relative_error": 1e-8,
+    "support_moment_relative_error": 1e-8,
+    "free_independent_residual_relative": 1e-8,
+    "free_public_residual_relative": 1e-8,
+    "independent_reaction_agreement_relative": 1e-8,
+    "gauss_coordinate_max_m": 2e-14,
+    "gauss_weight_relative_max": 1e-11
+  },
+  "diagnostics": [
+    "Distorted tip displacement and nodal reaction distribution (no exact pointwise error bound).",
+    "Pointwise stress component maxima, q8 independently integrated residual, error ratios across mesh levels and paired distortion deltas.",
+    "Wall time and RSS as observations from the registered controller."
+  ]
+}

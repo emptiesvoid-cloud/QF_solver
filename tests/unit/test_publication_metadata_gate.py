@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from scripts.check_publication_metadata import check_publication_metadata
+from scripts.check_publication_metadata import PUBLIC_PAGES, check_publication_metadata
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -171,21 +171,51 @@ def _write_postpublication_evidence(root: Path, *, doi: str = VERSION_DOI) -> tu
     return contract_path, record_path
 
 
-def test_published_metadata_names_version_and_preserves_citation_identity() -> None:
+def test_candidate_metadata_names_version_and_preserves_published_release() -> None:
     project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     citation = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert 'version = "0.2.12"' in project
-    assert citation["version"] == "0.2.12"
+    assert 'version = "0.3.0"' in project
+    assert '"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"' in project
+    assert '"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"' in project
+    assert "QF Solver 0.3.0 is a bounded release" in readme
+    assert citation["version"] == "0.3.0"
     assert "10.5281/zenodo.22697897" in citation["message"]
-    assert citation["doi"] == "10.5281/zenodo.24053923"
-    assert str(citation["date-released"]) == "2026-11-08"
+    assert "without asserting a release date or version DOI" in citation["message"]
+    assert "doi" not in citation
+    assert "date-released" not in citation
     assert "## 0.2.12 - Released (2026-11-08)" in changelog
-    assert "This source describes QF Solver 0.2.12." in readme
+    assert "The selected distributions are the" in readme
     assert "qf-solver==0.2.12" in readme
     assert "when that version is available" not in readme
+
+
+def test_unpublished_030_names_the_actual_published_version(tmp_path: Path) -> None:
+    for relative in (*PUBLIC_PAGES, "CITATION.cff", "pyproject.toml"):
+        target = tmp_path / relative
+        target.parent.mkdir(exist_ok=True, parents=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+    assert check_publication_metadata(tmp_path, "v0.3.0", "PRE_PUBLICATION") == []
+    for relative, old, new, diagnostic in (
+        ("README.md", "QF Solver 0.3.0 is a bounded release", "QF Solver 0.3.0 has an unspecified scope", "bounded release scope"),
+        ("README.md", "**QF Solver 0.3.0", "The current QF Solver release is `0.3.0`.\n\n**QF Solver 0.3.0", "current release claim"),
+        ("docs/index.md", "Current published release:** `0.2.12`", "Current published release:** `0.3.0`", "distinguish"),
+        ("docs/index.md", "Candidate documentation", "Current release documentation", "distinguish"),
+        ("docs/getting-started/installation.md", "0.3.0-candidate", "0.2.12", "front matter"),
+        ("docs/getting-started/installation.md", "install /path/", "install qf-solver==0.3.0 # /path/", "PyPI install"),
+        ("docs/reference/feuille_de_route.md", "0.2.12 is the current published", "0.3.0 is the current published",
+         "claim publication"),
+        ("CHANGELOG.md", "## 0.3.0 - Bounded release", "## 0.3.0 - Released", "bounded release"),
+    ):
+        target = tmp_path / relative
+        original = target.read_text(encoding="utf-8")
+        assert old in original, (relative, old)
+        target.write_text(original.replace(old, new, 1), encoding="utf-8")
+        failures = check_publication_metadata(tmp_path, "v0.3.0", "PRE_PUBLICATION")
+        assert any(diagnostic in failure for failure in failures), (relative, failures)
+        target.write_text(original, encoding="utf-8")
 
 
 def test_prepublication_rejects_a_doi_or_date_claim(tmp_path: Path) -> None:
@@ -267,8 +297,9 @@ def test_postpublication_requires_all_channels_and_exact_public_hashes(tmp_path:
     assert "Zenodo record, DOI, selected files or archive boundary do not match the contract" in failures
 
 
-def test_current_published_012_metadata_is_rejected_as_prepublication() -> None:
-    failures = check_publication_metadata(ROOT, "v0.2.12", "PRE_PUBLICATION")
+def test_published_citation_is_rejected_as_prepublication(tmp_path: Path) -> None:
+    _write_release_copy(tmp_path, "POST_PUBLICATION", doi=VERSION_DOI, released=True)
+    failures = check_publication_metadata(tmp_path, TAG, "PRE_PUBLICATION")
     assert "PRE_PUBLICATION CITATION.cff must not assert a version DOI" in failures
     assert "PRE_PUBLICATION CITATION.cff must not assert a release date" in failures
 

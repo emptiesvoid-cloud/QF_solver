@@ -1,0 +1,1963 @@
+{
+  "rows": [
+    {
+      "case": "MITC3-P-R",
+      "kind": "patch",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 1.2804878048780493e-06,
+            "relative": 1.2804878048780453,
+            "scale": 1.0000000000000031e-06,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.117582368135751e-22,
+            "relative": 2.1175823681357442e-16,
+            "scale": 1.0000000000000031e-06,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        }
+      },
+      "patch": {
+        "raw": {
+          "absolute": 1.2804878048780486e-06,
+          "relative": 1.2804878048780486,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": false
+        },
+        "corrected": {
+          "absolute": 8.364450354136216e-21,
+          "relative": 8.364450354136216e-15,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": true
+        }
+      },
+      "elements": 32,
+      "nodes": 25,
+      "element_digest": "26e9cdc63847f0e37fe6839290f5a4f2ac5b1dd7f4e44bdeb4239f98a99e507f",
+      "exact_element_match": true,
+      "model": "c6bcc2ee80c277dc3018769a8c587468077b21a2673906325183f99f7633cea8",
+      "loaded_model": "15ec5128edf37b96fe5eef720f054dd159bee07ab546e8de932f00d227b43460",
+      "inputs": {
+        "primary.npz": "d61711b13e30b9deb4f4772677272ff48b2db81ea623dfc793cb2d282eb967b2",
+        "native-fields.npz": "14dc61a60bb6a026a1a8c4b59956ac5fcc05c820e09499f6babe6006149619a2",
+        "native.json": "bb2d19c47645480659bc336ebd99de029fc809e54d32c3c1810e68f6f7e41fdf",
+        "metrics.json": "b2042158ee8fcbe1290c14d6d38d5224b5dd930939a0d88f7d81d8b434ff8850",
+        "recovered.npz": "5624a68220e4c07b7013f3c821048d3680139a73db7b4be309a318f58b79a95e",
+        "receipt.json": "59fb06b981965f5e8d33c07e0fe5ce0f8058b7b9be3e0ced333475ec00f6fc24"
+      },
+      "export_hashes": {
+        "result.json": "4fcb6c1d4a39aad735e013519e0bae28d825c38158313771a87f6bf458924880",
+        "result.vtu": "5258c83cf7f96123e0c1021a8d7bf667524afd3c919c7fe03e7c9519df9d0683",
+        "csv/element_results.csv": "81cefed46deece0d6f9fe289d36c8caa25f811e5a5736af6544d78d8bb0ae593",
+        "csv/nodal_displacements.csv": "cfb89b9f8dc7edfa0cd9f81eef9e65bf4a76c4cb534830f08fc25cc496af7cd4",
+        "csv/nodal_results.csv": "f625a8710afbc96e33efaa971addee4ad178c1f7324b0d42e08c43a429f4a75c"
+      },
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-P-R",
+      "kind": "patch",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 1.0000000000000038e-06,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 1.0000000000000038e-06,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        }
+      },
+      "patch": {
+        "raw": {
+          "absolute": 8.152692117322641e-21,
+          "relative": 8.15269211732264e-15,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": true
+        },
+        "corrected": {
+          "absolute": 8.152692117322641e-21,
+          "relative": 8.15269211732264e-15,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": true
+        }
+      },
+      "elements": 16,
+      "nodes": 25,
+      "element_digest": "131eb72de6deed2da15079026f0ca43e38c3eb4cc88c6de3977fe05d46f53748",
+      "exact_element_match": true,
+      "model": "f9445572240eb85cf0f4a52e993042d75a9daf2204e68aa4d097e1fb04068544",
+      "loaded_model": "02f7a5e2f2f472faee41f8070e3263188a0cf4a3f445d21e6874dd4f09cc3555",
+      "inputs": {
+        "primary.npz": "41239a8f36b75590e7815372fabfc400ae44ad7cc932b6f4fed925d650bfc911",
+        "native-fields.npz": "283d64bb0443338832117552b2871981b70bb50be6a8e40fbae5401d39c896c4",
+        "native.json": "1c96bbe648830392a04da67e5afd348a9cce7a574a9b9aa759b8b099dfb654ff",
+        "metrics.json": "3fe76472869dbb102364f301856fd0ea2b2fa064d3bba819bf1539d1d24b6733",
+        "recovered.npz": "84550c38e3f12f7023bbd58cd7c5ed5e0795c11374dab039ebdea207526d0748",
+        "receipt.json": "36ccce9a697229aaeecfab5e356c854cbf201b3f46440523761443de31e0dfd1"
+      },
+      "export_hashes": {
+        "result.json": "e64f6de953e2ac2cfdde43a0cd7bda0878b6a944e6308a2764322131595cf623",
+        "result.vtu": "ef21f72fddab1145b1744dc6819b402aa807902099c3bebb992fbf1bc9c539dc",
+        "csv/element_results.csv": "43041dc642e5946cf34e3532d2eee51685cdd2ef579c1595efd1dd4fad4766ee",
+        "csv/nodal_displacements.csv": "f64585db6bbbf55e9b33069542a673723f6566efbba60494b42c720bd4ba1d44",
+        "csv/nodal_results.csv": "814eb9fbebd01283f5e2fa3249945ac6cf3b775f2272f48ba64b7a8224bb4635"
+      },
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-P-D",
+      "kind": "patch",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 1.2032317646775541e-06,
+            "relative": 1.20323176467754,
+            "scale": 1.0000000000000118e-06,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.117582368135751e-22,
+            "relative": 2.117582368135726e-16,
+            "scale": 1.0000000000000118e-06,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        }
+      },
+      "patch": {
+        "raw": {
+          "absolute": 1.2032317646775563e-06,
+          "relative": 1.2032317646775563,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": false
+        },
+        "corrected": {
+          "absolute": 1.0587911840678754e-20,
+          "relative": 1.0587911840678754e-14,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": true
+        }
+      },
+      "elements": 32,
+      "nodes": 25,
+      "element_digest": "7f8fd43b8b83e0352f7c8c1cf208b7112f7f3dabd5af5bce3d6d395d3e3fafb3",
+      "exact_element_match": true,
+      "model": "275b65f05007d0b12db2c6e01b822a90b9eeb6e5e1637d2806a9152aa05fdd8a",
+      "loaded_model": "8ebd9767cb6e142c1e0aad7b8f6333609af11166ace6d546bc00e4025e1c413d",
+      "inputs": {
+        "primary.npz": "44ddb38a82ff0c7359040fa6fb8ff9dc0b8bffeff1e1603ff4e325239e14f464",
+        "native-fields.npz": "3206ffd516d03fd01ba7e952f635f5c9b4fa3bb20ba43b5539141ee6c0f14706",
+        "native.json": "bec9e0f8ca7f37adba75d2f704a07bf14a88c15fa52dbb9d33ee46f80bae4ade",
+        "metrics.json": "0b39c4cf39a507d4bc9d92c62d26239c1e983115e2c6e8adf54a046e26b6e165",
+        "recovered.npz": "ac3d296e50859ac9aeef7be880aa8005784c6062f3fd5d5df2cb334b050a9531",
+        "receipt.json": "942e8331af27fed3033410ff151833e9bba3755c7d6f35b64a41e23618e0f908"
+      },
+      "export_hashes": {
+        "result.json": "58796d68411a8aa4cd7edccd0e322e1dcaaeb7c1004e8b17f8828491cbd44504",
+        "result.vtu": "19695519acb2cba2da046ebbc62e3103745a487ace63f9f74032e8f994031c5a",
+        "csv/element_results.csv": "4f89951922af485f7bc68e55d5e32e305752d66b418126cbc89d56299b7550bb",
+        "csv/nodal_displacements.csv": "ed07443b3ea1296fd43c83a3a0a3db319db04c7d6c723bbcedd98d73a15aeaf4",
+        "csv/nodal_results.csv": "921953cdbc0a2d8084c7d04ed7881ef3d39ce6622d517614fc6a882511879d0e"
+      },
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-P-D",
+      "kind": "patch",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 2.1950024497795196e-07,
+            "relative": 0.2195002449779511,
+            "scale": 1.000000000000004e-06,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.117582368135751e-22,
+            "relative": 2.1175823681357425e-16,
+            "scale": 1.000000000000004e-06,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        }
+      },
+      "patch": {
+        "raw": {
+          "absolute": 2.195002449779545e-07,
+          "relative": 0.2195002449779545,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": false
+        },
+        "corrected": {
+          "absolute": 3.5998900258307764e-21,
+          "relative": 3.5998900258307764e-15,
+          "scale": 1e-06,
+          "zero_scale": false,
+          "passed": true
+        }
+      },
+      "elements": 16,
+      "nodes": 25,
+      "element_digest": "558b91f3725d4b677ebe51137be4713416913fb94eff3f74bb7bc3b688f28e12",
+      "exact_element_match": true,
+      "model": "c20a0574183b89e7602b2f476a986a5a8e4337e4dd536d1e7ae71e68565bcea0",
+      "loaded_model": "8a00f8ff37abf2eac82c161cc8dc961fd99a7c703963ff7bf813f3b2f4ff3c8e",
+      "inputs": {
+        "primary.npz": "4dac77adbf8a4f2d2f19405f053f2045702b0997182d842cac388f9e68c61128",
+        "native-fields.npz": "30034c494b8e6da809e30641e3c880cd0b2b794fc3e1b42fd4c33e6c27f81f71",
+        "native.json": "d59b48120eb7d5288874cacb410c46f01bdd4ec002af89488e9f4c78089021c8",
+        "metrics.json": "9d16d85b07dbe6a2f4006e99344c45a0de50e0d8bd8efd957547dda79b6a7e69",
+        "recovered.npz": "2fff71b18843d6d22b0f16a04346a18e43b0923288110f235f5398aed50725ee",
+        "receipt.json": "a1cd7489415bea66a71f6379466d13baf5d79feab95b483b5679f97495d1121f"
+      },
+      "export_hashes": {
+        "result.json": "98ce37d24beeda59781c79a682305c70805c459a7d161ed852950b9058705ee9",
+        "result.vtu": "a0e5821f2f6ad5bf66e433cba345b2db4701316cb950dea880504a7c446ebf18",
+        "csv/element_results.csv": "20d8740f27865dd4d9de9d907244769d95c56b2f1a57cc63b7bc092c329fe1f2",
+        "csv/nodal_displacements.csv": "4efa50b7a97535a19a37a45bad48d8c710553dc0d8ac6c84de1c67341eece511",
+        "csv/nodal_results.csv": "5e6afaebd7acc6db8ef6bc1518a05b327b14025326e7e53a26ab425e4be6e6e1"
+      },
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T2-N1",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0010336255735973862,
+            "relative": 1.4857879403186949,
+            "scale": 0.0006956750324515881,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 1.0842021724855044e-19,
+            "relative": 1.5584894123118525e-16,
+            "scale": 0.0006956750324515881,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 3.5035004261420054e-09,
+            "relative": 1.0213890564029737,
+            "scale": 3.4301331154656034e-09,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 4.1359030627651384e-25,
+            "relative": 1.205755847817508e-16,
+            "scale": 3.4301331154656034e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 160,
+      "nodes": 99,
+      "element_digest": "85c68025b0ff3cf996aa79dd130517a00aa64124bf308250cebed1b9c874bd2f",
+      "exact_element_match": true,
+      "model": "eaeda7b38ac52500e5c3a5558a20a2c83d46c6869cdc0cd592d27ec3b8ab3c05",
+      "loaded_model": "37c4c9ee6ca156cb713d919fd16db61113ad198078213b79ebc6e519059aa0d0",
+      "inputs": {
+        "primary.npz": "be0b798ea95deac494ebc6b7f2a233b9d54abdb29d760b6c41b610bc8d1130fc",
+        "native-fields.npz": "872657ed9f74b0112a8ec553bfae91eb1879e3d28381004ddef8af357fe592db",
+        "native.json": "893edf685b250029f6051d525260eb5b483df11a78c260c9b2d3c88bcfe17ab0",
+        "metrics.json": "7925bfc1f5b3face62afe1611365adfba6fba02eaf82d8526f467303189f2fa7",
+        "recovered.npz": "a44d716c7abbb79a314428e3d664f9aad938c13b784bcb3d82320cb5cd8cdaf7",
+        "receipt.json": "9f62e9a9728f8b2ea746e07a891087e8a6674513f4bed6da7ea6fee66346291e"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T2-N1",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 0.0007146033059027796,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 0.0007146033059027796,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.328881722033418e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.328881722033418e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 80,
+      "nodes": 99,
+      "element_digest": "f74b4e060cf222ec71f35f902db0f82c23b2995af597f80821ba72613559f0df",
+      "exact_element_match": true,
+      "model": "0f8df9092835c173e2511dd7ace7120c92c154bb1d5031549b85776d504e862d",
+      "loaded_model": "a8a736f7c8ed9e20952a21a67c3278441ea9666a63d75fce8a6cd0552a98b35c",
+      "inputs": {
+        "primary.npz": "957da026bfe19e20cacdd86884ce8d94dcc933d33c706d7f42666322d229f4f3",
+        "native-fields.npz": "f928e3fdab66352549796d76de39168b6a5de67be47eae977703b09bccc13bd6",
+        "native.json": "042c870995edc7b4fdc7db1f6e0ee44e98dcc0232d4bb5508adda5d7d8b4c2ea",
+        "metrics.json": "9efa20f36aa9f0b4539817265d177cfc1188b1a1a801f910f59426cb46e3e691",
+        "recovered.npz": "18f63e7d07ac76d2e8762825e6f9a377858afe60b5c3803aff9dc5bc60cfcaad",
+        "receipt.json": "43d4bb866a160448ee62c9a79e8ffea46d534804187dff0a06adc2171fe9c06d"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T20-N1",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 1.0336038175951744e-06,
+            "relative": 1.4834357249823524,
+            "scale": 6.967634661808287e-07,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 1.0587911840678754e-22,
+            "relative": 1.5195848167405076e-16,
+            "scale": 6.967634661808287e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 3.379422153815115e-10,
+            "relative": 0.9924655036142961,
+            "scale": 3.4050776994345454e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.5849394142282115e-26,
+            "relative": 7.591425636652792e-17,
+            "scale": 3.4050776994345454e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 160,
+      "nodes": 99,
+      "element_digest": "1289f36898fa36d410b85d633a3d81534bd7b803069c07cbafc78f2defea636d",
+      "exact_element_match": true,
+      "model": "21b23fcd1f7e323baacbd77ffc42df511c0ad1c2e4e364d76e51a17fda6c9e76",
+      "loaded_model": "16d2c0fe0626d4ef18da4e86049c24122fe7b99b5cbbe7e2701515144a1c4f45",
+      "inputs": {
+        "primary.npz": "a3c227a73d3007b13efc312ef8ca178400bef2693a9fed4de80889df3b1713fc",
+        "native-fields.npz": "eca999e208e15c18d6f23d486450de9491cf02b07cd881a8b8ddf00757c6bdcc",
+        "native.json": "71354543a88ec49479d96d7be6f96894cee4e33f42c77b3d0af649863acf6c0e",
+        "metrics.json": "d3b911e26fb0d31f7b523cffb67c6b38f703f733406d686df61533feed71e36e",
+        "recovered.npz": "df1e2d02e15f6aee0cb47a13864b62dc7767dd495035b2ebed3a86e23780d5c7",
+        "receipt.json": "c7779171fde769d86a2b123f47e28efc49f9868650774e8ddc002f9492806bb6"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T20-N1",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.14604418637408e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.14604418637408e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.328875355927704e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.328875355927704e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 80,
+      "nodes": 99,
+      "element_digest": "546b330eaae61bd6458a8c99831ad854c8ad0e7d6b53e2f91d47dc5ea980d1b9",
+      "exact_element_match": true,
+      "model": "6a4a8aad486edf674a3df5f1c07f875036f821009498d5ecfe271df3871d297f",
+      "loaded_model": "db7b1a61966bd82716b6df16a3f52c298f3dd2a19980cf29d77d517ba6b065fe",
+      "inputs": {
+        "primary.npz": "382a2f5065428b5d2df381001e3dba6457a91fd9a5a80078740428bb5ede3310",
+        "native-fields.npz": "e9cdb769b35ea58220a8ca9235c149604e396ba51e38fc9d9244b514b1617daa",
+        "native.json": "c9e47e884bf387af0bf43062a48898f7a567b72e0e334cd7ad9025808eb13903",
+        "metrics.json": "2f21148ed1e929b088fa13d40d61969d9b17f68ae76f9b6e2f95f858789649bf",
+        "recovered.npz": "6bf2a10244afe31477cfdb77a181f49eb34b7802149e469b69dd94ac95db7f7d",
+        "receipt.json": "b6cb3a4c5c2c07f55ebcb8da40c8862c4b57651c4038b5a7ce372688d79f6009"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T200-N1",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 1.0336639083543523e-09,
+            "relative": 1.4748069672750215,
+            "scale": 7.008808144324389e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 1.0339757656912846e-25,
+            "relative": 1.4752519178721995e-16,
+            "scale": 7.008808144324389e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 2.907734767558831e-11,
+            "relative": 0.8601004046003156,
+            "scale": 3.380692244773494e-11,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 3.2311742677852644e-27,
+            "relative": 9.557729701012027e-17,
+            "scale": 3.380692244773494e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 160,
+      "nodes": 99,
+      "element_digest": "684785ec5c764959480444069177ed8d4de1c5525f59cc9c0f6095c32a23d4c6",
+      "exact_element_match": true,
+      "model": "42b281feeb5379a04047952999affb1d503207cdf72799f914e66ca80b9934e9",
+      "loaded_model": "513a4a1c1983a0dbcd969ca030444bf1424f144b8a28d78a894961d8da623ec7",
+      "inputs": {
+        "primary.npz": "eb2f5728615c24d07b984387b2cbbc2fbb07abe35368ef5c367a90371b4cca63",
+        "native-fields.npz": "c5ea8d74e69041df51712f92a51ad2551f1557e04d2550f6659b41ec213ce0b5",
+        "native.json": "be780cbd4ed0adc39a612c30a137d3c6d2ca4236f388d04a135c2fc3c720173a",
+        "metrics.json": "2d74aff385bb153963a82974a3020a1feeaaba3ceae0b0bbb33bf18303768e01",
+        "recovered.npz": "9bdec9080efc0d53a042a1af18450717ef1c9da41f2fb7ddb59ea0e2a254be2e",
+        "receipt.json": "99ed1a95092ac19f9c04961b85789d18e9b81758a2ac5fd1da55323eca3339de"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T200-N1",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.147051835720204e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.147051835720204e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.328298880061217e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.328298880061217e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 80,
+      "nodes": 99,
+      "element_digest": "7249fb6afe31b5873417f26776ecc65ad585941431adf59769cb3fd77ec68723",
+      "exact_element_match": true,
+      "model": "b342d72a87f29f6469fd809393d6547879ed0825b1ce09f07ce85a95ee2997a4",
+      "loaded_model": "7963d8cda6af684383e872bd510b8d80dab715d531e129bad32284f986b6ccd5",
+      "inputs": {
+        "primary.npz": "9cec6a9171639b7f3102db6c7f61e6107f4c4def5e72e0273459915c5a73329c",
+        "native-fields.npz": "6079ec91d39717d741d3a91fa3c82c8d0d0c2358c8078720dd27d0d3b2a50abc",
+        "native.json": "6f73bd303bba2d2f0d6ae1aff057a52c629173a81f8e9548d8951fb854d99021",
+        "metrics.json": "72068964ed552dbcd4ecbb212632e168a5627ef0c9798b374757528dedc17cb2",
+        "recovered.npz": "a6b33b3da2d44d997188a4348de816fa397c2d423936172afa82b635530f9ed9",
+        "receipt.json": "15a1fc36e333acb35172c351335913ca2463e2a2383e4d54349c1858884bf657"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T2-N2",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.001104125893853808,
+            "relative": 1.4966275202545352,
+            "scale": 0.0007377426105768967,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.168404344971009e-19,
+            "relative": 2.9392423778739985e-16,
+            "scale": 0.0007377426105768967,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 3.4995359548234023e-09,
+            "relative": 1.0230843652524813,
+            "scale": 3.420574171280363e-09,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 4.1359030627651384e-25,
+            "relative": 1.209125385290803e-16,
+            "scale": 3.420574171280363e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 640,
+      "nodes": 357,
+      "element_digest": "2500505c8c2e3e45250eb0fd32dd4f7618b7a8cb7ddb54562879c6c6a5f1c89a",
+      "exact_element_match": true,
+      "model": "f0e768b5d3f3b04d1fcac86299ac87982d8fd6a458b35b064d287dce316b2eb7",
+      "loaded_model": "19b0369e92e6b212c4b357dfe416b6b81ee82eca626a7c7c1b51103a29e3be28",
+      "inputs": {
+        "primary.npz": "36623eebdb629a0057d0038ae524bb5472e69df9834fe845a7dbab40722b31f0",
+        "native-fields.npz": "fa5d7fddfbc885dff519adc8863bd6877eb0f2e2e3e2c15f011a9a03c1fbfe9e",
+        "native.json": "0849959ab5fdae9d3f6198e65557fabc87f8d530b899f69d78e551ec476e7a4a",
+        "metrics.json": "206799d21ecffd84713e9dca8e31a084837a050de7b725655ede51e5836732cc",
+        "recovered.npz": "ec977870611f459998bcf6f0a1f416dfa5eaf530d28d6e051a3dc04288b1404b",
+        "receipt.json": "37fab9aea0a4c25865bd91f228bf053db75ec2e1cb2867231862d36732798766"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T2-N2",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 0.0007426864160472643,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 0.0007426864160472643,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4271488121094106e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4271488121094106e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 320,
+      "nodes": 357,
+      "element_digest": "2aa52aec0a35e0e26335a0303868bd98ec8e53716fc2c3b7b90eeeefd95c7f30",
+      "exact_element_match": true,
+      "model": "9241a32b2391bc13bce423ef97b2ee0c4b24112e83ea4c692ebaae60d23facec",
+      "loaded_model": "832bfc4a32351684fc7c8da249c3c98af34286749db38136bec1bf1484d22691",
+      "inputs": {
+        "primary.npz": "5fd4cf73500f9cddada1ec78012bf7807360f18e08d994aa6d46dcc9b052a305",
+        "native-fields.npz": "a1481c32bad6bc66b5bc070c9d650b79fa022707a0e89db43c8e0df7462b20a8",
+        "native.json": "1d96b038b004dc8129104996b4f43909fed415149221e4e2ac432ce1c55c3aee",
+        "metrics.json": "e4a1a129ce3d11fd45f5ec7110b61c5169c9ef4473d8f06e5ad0d4d3274c7072",
+        "recovered.npz": "46a2cecaba02531d735c2af7122ba202ede531f87eafbc6cad3748c43973a9e2",
+        "receipt.json": "a098074494212db93e38402d5ebdda35400abb5b0842c643f254eee6c4328f6d"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T20-N2",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 1.104107339788501e-06,
+            "relative": 1.4952147423783788,
+            "scale": 7.384272696724761e-07,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.117582368135751e-22,
+            "relative": 2.8676925339918563e-16,
+            "scale": 7.384272696724761e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 3.2003238096770193e-10,
+            "relative": 0.935573615964519,
+            "scale": 3.420707633335386e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 5.169878828456423e-26,
+            "relative": 1.511347762689527e-16,
+            "scale": 3.420707633335386e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 640,
+      "nodes": 357,
+      "element_digest": "f200619929ff0b30b07dae29dc780774839f90457299071a7d4deea15bea6311",
+      "exact_element_match": true,
+      "model": "ef5b9da6686da25ad46a2e0f1469b8305e16a3839b87b26f075ea8ea159fd1e3",
+      "loaded_model": "566a52c5b839e904f956267b684feba6346179b192a25cc7582d16cd4bf493aa",
+      "inputs": {
+        "primary.npz": "271f44c2f33e772203bb8b73024a6c17003bb6c1faf192a75eeafa70776bd9ee",
+        "native-fields.npz": "0b59209e9601804816592481562dc722d796c7ba9ad38a292e8785d5bc2187d1",
+        "native.json": "c1449631eb793b4b67d273757ca7a4eddc65cc4761626fa5ddd60ef853cdf0da",
+        "metrics.json": "3e7d15d41011eed296ddb927b44a5acf401e08c9568b833540701f0454210f2e",
+        "recovered.npz": "01add034067b76da50f1fdc45ba169977b3631a5674e66437e8a604dc2759de0",
+        "receipt.json": "1ef5d1018456b1baec542d159ecd463720dd36695a272dec1f99c87abb1dc10d"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T20-N2",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.426866903069504e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.426866903069504e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4271472423091787e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4271472423091787e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 320,
+      "nodes": 357,
+      "element_digest": "66b8bff2cc6db3dcfaf796695b74b36e9946d8924a16d1878f6404287b16deaa",
+      "exact_element_match": true,
+      "model": "5c59cc0c570f26e9627399388d365a412067ff8672820d0f9dd77f811852a513",
+      "loaded_model": "eaeaf136b6c8cce4153ffaaeb8b5557e49960e5fea84148bead53989ff8d01ae",
+      "inputs": {
+        "primary.npz": "1a280fd876062d3b2c673a09fab2a37479b6891675ca9b19bda1939e66bd3046",
+        "native-fields.npz": "7dd5cda15bb4e492f7fc8adbd6c3688b42bc60db20a96facfa21f55d468ee762",
+        "native.json": "0965cf1bfad02b53bf19c65ccc518c7387b3df5a348e2c2446a45ec434a817cc",
+        "metrics.json": "efc123a47e6bced6b334d9dbbadbd4d1e730b6fb75ff1aeebdaf6333caa3a346",
+        "recovered.npz": "0e0ddaf5c3a2e9168db727c4c059bc108dcac556f84e6eb1f2ba4185c4c622b7",
+        "receipt.json": "a1224b2e9c214f75e54fe2277d7eba095d989f0e1dfc38da521890332c4dca07"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T200-N2",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 1.1041255636844987e-09,
+            "relative": 1.4938391628787555,
+            "scale": 7.391194387732843e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.0679515313825692e-25,
+            "relative": 2.797858401363041e-16,
+            "scale": 7.391194387732843e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 2.9059656212141425e-11,
+            "relative": 0.8492246791932997,
+            "scale": 3.421904346885672e-11,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 6.462348535570529e-27,
+            "relative": 1.888524014837531e-16,
+            "scale": 3.421904346885672e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 640,
+      "nodes": 357,
+      "element_digest": "be2a996056874e938a3f422b15c94ca8c638383c2850cf041fcd7409ff2e820d",
+      "exact_element_match": true,
+      "model": "f7637d0ba03d06ebb3d2e54bf27f99722225bbbc0225e111e78247dc05c6323e",
+      "loaded_model": "d34adfec177cb09a0af7c07184e45a221dbaf983239f4a8352e00486191bd515",
+      "inputs": {
+        "primary.npz": "69f612456cbc7fa807fcd089492c96aba32f5759c2a575c9b2a99abc885b099e",
+        "native-fields.npz": "67a6dc96a28f8e11c46172435de18a9bb51b6c7562931cfc67d9d194ad63bc40",
+        "native.json": "0346ff28343ed11f140ed26881f1a0984cc7500f5b285f817ee7aeea2bd9b60e",
+        "metrics.json": "b90dd51e9b633c35e8c127c2d688d0c8968cb642cb20f3b8680edf04e0dc20b9",
+        "recovered.npz": "9d88b22137db4f533fac9bffdcc31c8b34d653a0b775116114038bd9c04d9137",
+        "receipt.json": "b6ddd0694851e15a7c4593ee9a832f925c046fb99ba24d2201eab18f1f52c8e8"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T200-N2",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.427115797248308e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.427115797248308e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4270047832211353e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4270047832211353e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 320,
+      "nodes": 357,
+      "element_digest": "ec010eb13521c30bde302ca8a2e69c0afa5980461366353fbf45350c70a68bf9",
+      "exact_element_match": true,
+      "model": "fb36741173def4417d83a65cb023ac0e2cb155a5a26b1a3b524494aa96942333",
+      "loaded_model": "bfa433e7772ba149a18fdcef24810c3a2b1b54bbfce06a34919efbd9e19ce84c",
+      "inputs": {
+        "primary.npz": "1710c90f7230affc3b0f2a1631281c7e618adec59b131a02f71c503ae0c3b3f8",
+        "native-fields.npz": "029148754f21485da7b38188871efdd4158d278d0ea14b7b9662ab9d821d52b5",
+        "native.json": "7c2716f32a630bc5df4d13bc6b85e69e2c80d3c9d2b19fee06abbbcbc13c4e8e",
+        "metrics.json": "ccae640649ceeea94be20a464882a7015d70860d1c76c7fbae04b116264c7a64",
+        "recovered.npz": "5e2ba60f84467aa12f7e2551d6e8c5186868f23ad8caede76f1e1380bfd117fe",
+        "receipt.json": "7772e8198a6f2e593f1b15c292438af5cf56b86b0ffaa3d44b8c990bec98f82a"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T2-N3",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.001122249404318328,
+            "relative": 1.499148559696883,
+            "scale": 0.0007485911900187122,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.168404344971009e-19,
+            "relative": 2.896646893368871e-16,
+            "scale": 0.0007485911900187122,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 3.5135083424433574e-09,
+            "relative": 1.0183151625219968,
+            "scale": 3.4503152577456207e-09,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 8.271806125530277e-25,
+            "relative": 2.3974058912329477e-16,
+            "scale": 3.4503152577456207e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 2560,
+      "nodes": 1353,
+      "element_digest": "8aa4c8bb630bd6824ee7416bc2467ceb61213598e64a13cae84dd9a144a0ca8b",
+      "exact_element_match": true,
+      "model": "1c519f155155bc6f20c60179dc1fd1d6ec0d1dfbba0243451e7b4decc8fdd9fb",
+      "loaded_model": "221e98c7c035c0490c5fc0926f3852765a0f6ea87bd7f956fa605acd3f0d9dbc",
+      "inputs": {
+        "primary.npz": "24feb874e7ed4b31b5c583194d9c1089483f7bb494e7b174b91cc01d81c10607",
+        "native-fields.npz": "9436a27f87827b4bcacc26ed6d3b43742c6397fe89e14249752bd8acd4090541",
+        "native.json": "8086d536654c08abee452985fbbc338d344867a53a48a67d5a8195c9039a03b1",
+        "metrics.json": "df401a172aceb6adea8eac086e2fd0513688257cdaf28f94cdb2245878fe1701",
+        "recovered.npz": "ecc044537af5cb343b1d2ccec9cd0f9b93f296d988f9f5fb98ff9a4b1c34c3f8",
+        "receipt.json": "e96c3ac8cf6da0ab61889f312a10561bb0215db5d65d92e7ccd7e9d7b6c090be"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T2-N3",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 0.0007498311880170189,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 0.0007498311880170189,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4520443453219364e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4520443453219364e-09,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 1280,
+      "nodes": 1353,
+      "element_digest": "5f0df6a14a0a6d7457a132f28a834b57b898d4241821fa8d7906c2c7161a7e25",
+      "exact_element_match": true,
+      "model": "a20a5140cd2ec133d37efeb0a576c1af620ddd88a3e43ca2edb4c8c4c28db7e8",
+      "loaded_model": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992",
+      "inputs": {
+        "primary.npz": "c56e2ce71fbd07933bdd466536c297958878ae99933f24915fd4a6de19bba774",
+        "native-fields.npz": "210a3de3ccbf1029bbbe5387a1da1d8a08b9b8abf677e390b9b283ac2854a1ab",
+        "native.json": "8874081aba4d943c939b76f531f2df6aeec29a8f779f92dcfd767ae42e676366",
+        "metrics.json": "deb114174c25a29ed12d02e8fc203ed0ef15c9b25aeae1258eabd1703aa44dd2",
+        "recovered.npz": "bad90ddb86bfe9281d298e30901d6d98c6fca6c58614898822ec2ef89a87063b",
+        "receipt.json": "07cee3e4bcfd9d821935e6f973bde16a635f17ecc26806a5ed7b828702b8e897"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T20-N3",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 1.1222416706953738e-06,
+            "relative": 1.4986057191584659,
+            "scale": 7.48857191954107e-07,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.117582368135751e-22,
+            "relative": 2.827751927720719e-16,
+            "scale": 7.48857191954107e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 3.0577374652694243e-10,
+            "relative": 0.8861411098163198,
+            "scale": 3.4506213868164126e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 5.169878828456423e-26,
+            "relative": 1.498245750231734e-16,
+            "scale": 3.4506213868164126e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 2560,
+      "nodes": 1353,
+      "element_digest": "64995db117d3900c4a60c601e3f08a22d27b8bfbe5bb4ee935a2b77a3405d12c",
+      "exact_element_match": true,
+      "model": "ea85eeeed8a67a7eafc692fcc21eaad20019be103e6fdc88529d2f17043f91ea",
+      "loaded_model": "5d54c0268f35eb80aca3da529ac264a65055e450b4991c6789368eb91311a578",
+      "inputs": {
+        "primary.npz": "fdca522cb12c7cb4fc85f3ba5fbae886e8d751e8e4f17b75a8656b1e7bfa2e48",
+        "native-fields.npz": "7b81287520c08a0a05889c65cb0a33b64cd2ad0ef25bf4c3ba33be74ee1c499d",
+        "native.json": "b40a33bb0ef99c721964e75d2440bd0778d655ebfb498584ad970e40fbdaa561",
+        "metrics.json": "dbac63577fe4b8ffb0ba612c1a8e61d2e35b897bbad71da24e4c44c9d125ef18",
+        "recovered.npz": "7f177d6ae643c898485b45e0e8475f5d7f8e19affd346f354a3acdc3b0c15dca",
+        "receipt.json": "c0787073325995df6aaf3605db11c398d12f0786b8a2f9634d1bf453264892a5"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T20-N3",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.49831256208814e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.49831256208814e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4520439536320905e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.4520439536320905e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 1280,
+      "nodes": 1353,
+      "element_digest": "c7733b1b744edb439e0fc21766adbb3b090fdeda7218d78762c88807f93e7a5e",
+      "exact_element_match": true,
+      "model": "94701babc23b3b51c15e8d034610d3daefb960f1af0467848d1c5dbe41805a46",
+      "loaded_model": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388",
+      "inputs": {
+        "primary.npz": "e2cc2e0f001a0756fb5ba0ee9f41616515bd4027ea388c12fd4f4e825a3eb70b",
+        "native-fields.npz": "d67026f414348591fdf85261919a70854e1f51519527783d34188186599d6802",
+        "native.json": "82bd6eed825363b55260ef82faeeee0c5ed82842d906d59f45cd82eb40cbc098",
+        "metrics.json": "162781acb02de4f9632887030718052b4fdaf9a56c4aa619f9cae7939c5557ff",
+        "recovered.npz": "cdb28e9d0b13f5b225da84b5d27c1c51cf3b1c4bfd6d2fb8b4409fe655e407e1",
+        "receipt.json": "26a7d96dc3354bb2f758a92f439a9997c100f6e366bc8549cf1fe96d806f9fb8"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T200-N3",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 1.1222489275834935e-09,
+            "relative": 1.4984677651081764,
+            "scale": 7.489309771721895e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.0679515313825692e-25,
+            "relative": 2.7612044292662747e-16,
+            "scale": 7.489309771721895e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 2.941633178564976e-11,
+            "relative": 0.8524672303276574,
+            "scale": 3.450728748170554e-11,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 6.462348535570529e-27,
+            "relative": 1.8727489197743005e-16,
+            "scale": 3.450728748170554e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 2560,
+      "nodes": 1353,
+      "element_digest": "1188d70fd947b5929571127883d10243e93c34bc10ec80ce7f8eafc243ec8f95",
+      "exact_element_match": true,
+      "model": "05ee2e44f68dbbcd0632bfb7bfeadea767916e258c3bb1918d62838a739e405f",
+      "loaded_model": "5ce21ae02ac3e72e4bc735cf87fb21a70e949381549fc6d488729e3fc43e9115",
+      "inputs": {
+        "primary.npz": "90a12df679f200cdf3cbcfe43730f63f7d6cddd5f9522f2d9f565004c7d8485c",
+        "native-fields.npz": "8a53d18260d00f66741be4bb541a2a8166df627a108fc69d06f98a44cb055638",
+        "native.json": "eff7c44a7874095c7b0f3c4d7f60183fac268705f9635de4da8357db42a943ea",
+        "metrics.json": "39a80e7118619812c72eafcc9cb4a7e35ee306144d6d1f8354d73993973f5e9d",
+        "recovered.npz": "cb47ad4065ee87e5beffff7f61c2fcb99a2c5ffcdc07fab2c86ec2eb521c087f",
+        "receipt.json": "63a52863ed3dec8c378331be1c3ad0870637c5ed6e1d33e0a480639065eab068"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T200-N3",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.498374597076829e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 7.498374597076829e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.45200844215636e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": 0.0,
+            "scale": 3.45200844215636e-11,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 1280,
+      "nodes": 1353,
+      "element_digest": "9ab0a6039a24e9622a94de7b651742834db4599ab98197818a7a1f8e720b9acc",
+      "exact_element_match": true,
+      "model": "a3b197fe13e0716de6e5616f1df78f53c2f862ec05c9b88e0a3e5d8b7f9e8a79",
+      "loaded_model": "4b6e5b37200c5739074332daf94ab8777fc4dc53fb6364e8cec075926e0b053f",
+      "inputs": {
+        "primary.npz": "2c3b12ab76880bdc9903a4e8d71c6296286b904dba34ac1ee9c9ca178626ddca",
+        "native-fields.npz": "20469aeb8861d52693198ae4b60c7c6020e89269833a06415b262cd27d5c6b91",
+        "native.json": "b9c89c66ada260200cb18eca25bfb4d1c253126192ab9e64d2aa5766e812f1c3",
+        "metrics.json": "82eb3c8a61d3f6f511ac8fead66228b30d17ce5746a49deed5018db07e4d270b",
+        "recovered.npz": "04e4c50fce30dd73b14cf33670114b22be994a9cdaeabe5c6485d6eeff770481",
+        "receipt.json": "ede7b43fc46939a26a120ccb5a39364590b55603559c822f5c94b19ad72f8355"
+      },
+      "export_hashes": null,
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC3-T20-D",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 1.169387718033925e-06,
+            "relative": 1.5801172607802074,
+            "scale": 7.400638845350766e-07,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 2.117582368135751e-22,
+            "relative": 2.861350773070165e-16,
+            "scale": 7.400638845350766e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 3.512417567233416e-10,
+            "relative": 0.9308394640710115,
+            "scale": 3.773387036978336e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 5.169878828456423e-26,
+            "relative": 1.3700897304710025e-16,
+            "scale": 3.773387036978336e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 640,
+      "nodes": 357,
+      "element_digest": "af3c20568986d96dc998bea838f0b911ac3813a8adc04914a8e99bbbcfe029db",
+      "exact_element_match": true,
+      "model": "f6f35ef9bffe6759bfcd3446c25c81c43c932c01d1501ade854898c7a37228df",
+      "loaded_model": "cd533836de221671568973d81e24f9099c78aa0b0ff765d7cf939847e25a0573",
+      "inputs": {
+        "primary.npz": "5fc8c5dc07638d7d568d699fcaa32aa1c7e563311d50d557ef3df8a9398218f3",
+        "native-fields.npz": "4b761bda4bf55df10aeeae25a6305b37d9c203ebe698f919e8ea40bd86c6d3a5",
+        "native.json": "6a11f346924e53c862e124c3e6e39c7680c73afd9fb77157b84d221e565b98bb",
+        "metrics.json": "07cac9a9d9b99633cc2a791a089b7422f0f21ba778159629f03afc24ad095858",
+        "recovered.npz": "9eb64c55812b05320367d93515c4333eec005fe19be59d82898ff850dd53231a",
+        "receipt.json": "ea205057856434a136eb9e69aec5266bfc52c82b5934fe872861189f58869be4"
+      },
+      "export_hashes": {
+        "result.json": "5c82a33f5631c9f690707ce841b8e0bc845c4df4a462e0a13fe8b1f97edd5155",
+        "result.vtu": "549d13d1a86d364e24bd96544fb20f65802867a19dd81290c37cf9c83aa252c6",
+        "csv/element_results.csv": "db3d3334b5e4dbfa57d49d61b84336895d29b879c3449da7c57c84e5354e4dbb",
+        "csv/nodal_displacements.csv": "30dfde3362283b5d2591ca61a673cc825e2577f5a86ff4f11bb32e3e2c6935d1",
+        "csv/nodal_results.csv": "e4639b54b375f262b2299aba5e7ccbc2e61879a10e1201459f0c444831522078"
+      },
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    },
+    {
+      "case": "MITC4-T20-D",
+      "kind": "plate",
+      "fields": {
+        "membrane_strain": {
+          "before": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "after": {
+            "absolute": 0.0,
+            "relative": null,
+            "scale": 0.0,
+            "zero_scale": true,
+            "passed": true
+          },
+          "reference_array_identically_zero": true
+        },
+        "curvature": {
+          "before": {
+            "absolute": 8.150483958544205e-08,
+            "relative": 0.10953057305402748,
+            "scale": 7.441286694011785e-07,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 1.0587911840678754e-22,
+            "relative": 1.4228603568250028e-16,
+            "scale": 7.441286694011785e-07,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        },
+        "shear_strain": {
+          "before": {
+            "absolute": 2.7610733907832466e-11,
+            "relative": 0.08075915517723047,
+            "scale": 3.418898309082007e-10,
+            "zero_scale": false,
+            "passed": false
+          },
+          "after": {
+            "absolute": 5.169878828456423e-26,
+            "relative": 1.5121475870525566e-16,
+            "scale": 3.418898309082007e-10,
+            "zero_scale": false,
+            "passed": true
+          },
+          "reference_array_identically_zero": false
+        }
+      },
+      "patch": null,
+      "elements": 320,
+      "nodes": 357,
+      "element_digest": "21021adde6dbfe9b5fcfe38a08a80df85e2bbafe29aa695cc36719c61a05bce2",
+      "exact_element_match": true,
+      "model": "324199718f336dd3da7c406def0da7aef6508748282d69545263f8133e0ed8b4",
+      "loaded_model": "1646d5b239dcb2f0686435cd0feb584b5b6535d7eac1b90c143b6672342c5017",
+      "inputs": {
+        "primary.npz": "1abcbd8eb08c5bf453ef63e11128eeaf1cc771ea6dc760c5f06ce5b20a08a01f",
+        "native-fields.npz": "0ede327cb80f3652064c71130bbc9d52711be86282d09583a63cfb06e6de4fd5",
+        "native.json": "eba5a15f6579259b8648d2642e3ad3277cce1650ec78ad51933cb4830dceaa72",
+        "metrics.json": "a005e5fabc12ff949b96c62661674df267405ff0fe0e23bcdb468ed2da2e2205",
+        "recovered.npz": "454f6831f0e8df87085824d95f3c197fb2d8357826d148e5f8bb7de37eae6db3",
+        "receipt.json": "402da3ae5dd8dcf8bc2c37d92b51cd8220ab63c20c6a797998e4e4f471fc1c88"
+      },
+      "export_hashes": {
+        "result.json": "2add005c3752793b285796a3df331b02c10f62a559bdf185ee57c27f184f6f79",
+        "result.vtu": "e38fc75c2883bd7653571de4fb5d3d116d82517754bf6b62581fe966e94d718f",
+        "csv/element_results.csv": "e303ea3810594f0b53c48d78339712e198437c4d136019b546cb7400c50b72df",
+        "csv/nodal_displacements.csv": "394328f8de747b5052987db4bccbef6013fd9203aca583ce9455fb1a61b87986",
+        "csv/nodal_results.csv": "f04e0348ac1bee0d92b196564b5e0abeae9f2afaee8bebd3b6ad47e3305232b3"
+      },
+      "face_scalars_exact": true,
+      "global_calls": 0,
+      "distributed_native": "NOT_VERIFIED_NATIVE_POST"
+    }
+  ],
+  "counts": {
+    "patch": 4,
+    "plate": 20
+  },
+  "exports": 6,
+  "globals_invoked": 0,
+  "origins": {
+    "solveur": "Lib\\site-packages\\solveur\\__init__.py",
+    "solveur.api.public": "Lib\\site-packages\\solveur\\api\\public.py",
+    "solveur.post.stress": "Lib\\site-packages\\solveur\\post\\stress.py",
+    "solveur.post.shell_nodal_frames": "Lib\\site-packages\\solveur\\post\\shell_nodal_frames.py",
+    "solveur.io.vtu_writer": "Lib\\site-packages\\solveur\\io\\vtu_writer.py"
+  },
+  "libraries": {
+    "libscipy_openblas": 1
+  },
+  "environment": {
+    "colorama": "0.4.6",
+    "contourpy": "1.3.2",
+    "cycler": "0.12.1",
+    "fonttools": "4.58.0",
+    "iniconfig": "2.1.0",
+    "kiwisolver": "1.4.8",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "packaging": "24.2",
+    "pillow": "11.2.1",
+    "pip": "24.3.1",
+    "pluggy": "1.6.0",
+    "psutil": "7.0.0",
+    "Pygments": "2.19.2",
+    "pyparsing": "3.2.3",
+    "pytest": "8.4.1",
+    "python-dateutil": "2.9.0.post0",
+    "qf-solver": "0.3.0",
+    "scipy": "1.15.2",
+    "six": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  }
+}

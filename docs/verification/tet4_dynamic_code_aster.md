@@ -29,7 +29,7 @@ deux solveurs. L'observable est la moyenne de `UZ` sur la face chargee.
 | Increment modal du maillage final | `3,417 %` | 10 % | PASS |
 | Raffinement Newmark `T1/40 -> T1/160` | `1,281 %` RMS | `5,115 %` RMS | PASS |
 
-![Correlation dynamique TET4 et Code_Aster](../assets/generated/content_closure/tet4_dynamic_code_aster.png){ .result-figure }
+Pour le témoin dynamique TET4, les écarts sont de 1,34e−10 % sur six fréquences, 3,38e−10 % RMS normalisé sur Newmark et 1,02e−10 % sur la réponse harmonique complexe. Le raffinement temporel reste documenté séparément.
 
 ## Diagnostic de fleche statique
 
@@ -62,3 +62,6 @@ Les scopes `tet4-modal`, `tet4-transient-dynamic` et
 `tet4-harmonic-response` ont ete acceptes par l'Owner le `2026-08-02` pour
 le domaine borne de cette page. Cette decision ne couvre pas les exclusions
 enumerees ci-dessus.
+
+
+La carte de contraintes en statique TET4 ne représente pas ce témoin dynamique. La [note sur les légendes écartées](../evidence/g03_public_projection/MISLABELLED_FIGURES.md) explique pourquoi la copie historique est absente. La lecture des mesures reste limitée à la comparaison décrite ici.

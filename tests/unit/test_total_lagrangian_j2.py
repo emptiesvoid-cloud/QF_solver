@@ -16,7 +16,7 @@ from solveur.elements.solid.total_lagrangian_j2 import (
     TotalLagrangianJ2Tet10Element,
     TotalLagrangianJ2Tet4Element,
 )
-from solveur.materials.solid import VonMisesElastoplasticMaterial
+from solveur.materials.solid import SolidMaterial, VonMisesElastoplasticMaterial
 from solveur.verification.robustness_nonlinear_solids import (
     _refinement_model,
     run_finite_kinematic_j2_benchmark,
@@ -144,6 +144,81 @@ def test_total_lagrangian_j2_high_order_tangent_matches_finite_difference(family
         columns.append((force_plus - force_minus) / (2.0 * step))
 
     np.testing.assert_allclose(tangent, np.column_stack(columns), rtol=8.0e-6, atol=2.0e-6)
+
+
+def test_tet10_tl_retains_strain_and_force_below_identity_resolution() -> None:
+    corners = _tet4_coords()
+    edges = ((0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3))
+    coords = np.vstack([corners, [(corners[i] + corners[j]) / 2 for i, j in edges]])
+    element = TotalLagrangianJ2Tet10Element(SolidMaterial(E=210e9, nu=0.3))
+    epsilon = 2.0**-56
+    displacement = np.zeros_like(coords)
+    displacement[:, 0] = epsilon * coords[:, 0]
+    u = displacement.ravel()
+    # A uniform axial stretch has exactly E_xx = epsilon + epsilon²/2.
+    expected_strain = np.diag([epsilon + 0.5 * epsilon**2, 0.0, 0.0])
+    for result in element.integration_point_results(coords, u):
+        np.testing.assert_allclose(
+            result["green_lagrange_strain"], expected_strain, rtol=1e-14, atol=1e-30,
+        )
+    _, zero_tangent = element.internal_force_and_tangent(coords, np.zeros_like(u))
+    force, _ = element.internal_force_and_tangent(coords, u)
+    # Terms beyond the zero-state linear response are O(epsilon²).
+    expected_force = zero_tangent @ u
+    assert np.linalg.norm(expected_force) > 0
+    np.testing.assert_allclose(force, expected_force, rtol=1e-13, atol=1e-20)
+
+
+def test_tet10_tl_rigid_translation_preserves_local_strain_force_and_tangent() -> None:
+    coords = np.asarray(_high_order_model("TET10").nodes)
+    element = TotalLagrangianJ2Tet10Element(SolidMaterial(E=210e9, nu=0.3))
+    for axial_gradient, translation in (
+        (0.0, [0.25, -0.125, 0.5]),
+        (2.0**-56, [0.0, -0.125, 0.5]),
+    ):
+        local = np.zeros_like(coords)
+        local[:, 0] = axial_gradient * coords[:, 0]
+        translated = (local + translation).ravel()
+        reference = local.ravel()
+        force, tangent = element.internal_force_and_tangent(coords, reference)
+        moved_force, moved_tangent = element.internal_force_and_tangent(coords, translated)
+        np.testing.assert_array_equal(moved_force, force)
+        np.testing.assert_array_equal(moved_tangent, tangent)
+        for original, moved in zip(
+            element.integration_point_results(coords, reference),
+            element.integration_point_results(coords, translated),
+            strict=True,
+        ):
+            np.testing.assert_array_equal(moved["green_lagrange_strain"], original["green_lagrange_strain"])
+
+
+@pytest.mark.parametrize("family", ["TET4", "TET10", "HEX8", "HEX20"])
+def test_tl_affine_stretch_and_shear_are_invariant_under_translation(family: str) -> None:
+    element_type, coords = {
+        "TET4": (TotalLagrangianJ2Tet4Element, _tet4_coords()),
+        "TET10": (TotalLagrangianJ2Tet10Element, np.asarray(_high_order_model("TET10").nodes)),
+        "HEX8": (TotalLagrangianJ2Hex8Element, _hex20_coords()[:8]),
+        "HEX20": (TotalLagrangianJ2Hex20Element, _hex20_coords()),
+    }[family]
+    element = element_type(SolidMaterial(E=1_000.0, nu=0.3))
+    stretch, shear = 1 / 16, 1 / 8
+    local = np.zeros_like(coords)
+    local[:, 0] = stretch * coords[:, 0] + shear * coords[:, 1]
+    moved = (local + [0.5, -0.25, 1.0]).ravel()
+    shear_strain = (1 + stretch) * shear / 2
+    expected_strain = [
+        [stretch + stretch**2 / 2, shear_strain, 0.0],
+        [shear_strain, shear**2 / 2, 0.0],
+        [0.0, 0.0, 0.0],
+    ]
+    force, tangent = element.internal_force_and_tangent(coords, local.ravel())
+    moved_force, moved_tangent = element.internal_force_and_tangent(coords, moved)
+    assert np.linalg.norm(force) > 0.0
+    np.testing.assert_array_equal(moved_force, force)
+    np.testing.assert_array_equal(moved_tangent, tangent)
+    for result in element.integration_point_results(coords, moved):
+        np.testing.assert_allclose(result["green_lagrange_strain"], expected_strain, atol=1e-14, rtol=0)
+        assert result["det_f"] == pytest.approx(1 + stretch, abs=1e-14, rel=0)
 
 
 def test_total_lagrangian_j2_reuses_reference_geometry_data() -> None:

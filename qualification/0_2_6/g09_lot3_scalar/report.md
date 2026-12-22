@@ -11,7 +11,10 @@ QF_solver utilise son contact normal noeud-triangle a normale initiale figee. Co
 | compression | -200 | -0.1 | -0.1 | 0.000e+00 % | 0.000e+00 |
 | separation | 20 | 0.02 | 0.02 | 0.000e+00 % | 1.200e-01 |
 
-![Comparaison QF_solver et Code_Aster](code_aster_contact_comparison.png)
+Le graphique de comparaison n’accompagne pas cette archive. Le tableau
+précédent donne les grandeurs des essais scalaires, y compris le cas de
+séparation. Il conserve les écarts enregistrés, sans étendre leur portée
+au contact sur maillage.
 
 ## Limites
 

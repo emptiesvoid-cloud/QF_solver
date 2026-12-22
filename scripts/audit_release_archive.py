@@ -9,6 +9,8 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from dataclasses import asdict
 from pathlib import Path
 from typing import Sequence, cast
@@ -58,51 +60,55 @@ def audit_release_archive(
         if use_worktree_attributes:
             command.append("--worktree-attributes")
         command.append(ref)
-        with tempfile.TemporaryFile(mode="w+b") as archive_file:
-            environment = os.environ.copy()
-            for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
-                environment.pop(name, None)
-            process = subprocess.Popen(
-                command,
-                cwd=base,
-                env=environment,
-                stdout=archive_file,
-                stderr=subprocess.PIPE,
-            )
-            try:
-                _, stderr = process.communicate(timeout=30)
-            except subprocess.TimeoutExpired as exc:
-                process.kill()
-                process.communicate()
-                return {
-                    "status": "FAIL",
-                    "ref": ref,
-                    "attribute_source": "worktree" if use_worktree_attributes else "commit",
-                    "paths": [],
-                    "findings": [f"git archive unavailable: {exc}"],
-                }
-            if process.returncode != 0:
-                message = stderr.decode("utf-8", errors="replace").strip() or "git archive failed"
-                return {
-                    "status": "FAIL",
-                    "ref": ref,
-                    "attribute_source": "worktree" if use_worktree_attributes else "commit",
-                    "paths": [],
-                    "findings": [message],
-                }
-            archive_file.seek(0)
-            with tarfile.open(fileobj=archive_file, mode="r:") as archive:
-                members = [member for member in archive.getmembers() if member.isfile()]
-                paths = sorted(member.name.rstrip("/") for member in members)
-                content_findings: list[dict[str, object]] = []
-                patterns = _patterns()
-                for member in members:
-                    suffix = Path(member.name).suffix.lower()
-                    if member.name == _SOURCE_SCANNER or suffix not in TEXT_SUFFIXES | PDF_SUFFIXES:
-                        continue
-                    stream = archive.extractfile(member)
-                    if stream is not None:
-                        content_findings.extend(_scan_member(member.name, stream.read(), patterns))
+        environment = os.environ.copy()
+        for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+            environment.pop(name, None)
+        # Read the complete tar stream once. Its size exceeds the CI scratch
+        # volume. Keep the Git I/O budget separate from content inspection.
+        paths: list[str] = []
+        content_findings: list[dict[str, object]] = []
+        patterns = _patterns()
+        with tempfile.TemporaryFile() as errors, ThreadPoolExecutor(max_workers=1) as reader:
+            with subprocess.Popen(command, cwd=base, env=environment, stdout=subprocess.PIPE, stderr=errors) as process:
+                assert process.stdout is not None
+                stream = process.stdout
+
+                class GitStream:
+                    remaining = 30.0
+
+                    def read(self, size: int) -> bytes:
+                        start = time.monotonic()
+                        try:
+                            return reader.submit(stream.read, size).result(timeout=self.remaining)
+                        finally:
+                            self.remaining -= time.monotonic() - start
+
+                source = GitStream()
+                try:
+                    with tarfile.open(fileobj=source, mode="r|", bufsize=1024 * 1024) as archive:
+                        for member in archive:
+                            if not member.isfile():
+                                continue
+                            name = member.name.rstrip("/")
+                            paths.append(name)
+                            if name == _SOURCE_SCANNER or Path(name).suffix.lower() not in TEXT_SUFFIXES | PDF_SUFFIXES:
+                                continue
+                            payload = archive.extractfile(member)
+                            if payload is None:
+                                raise tarfile.ReadError(f"unreadable member: {name}")
+                            with payload:
+                                content_findings.extend(_scan_member(name, payload.read(), patterns))
+                    while source.read(1024 * 1024):
+                        pass
+                    if process.wait(timeout=source.remaining):
+                        errors.seek(0)
+                        raise OSError(errors.read().decode("utf-8", errors="replace") or "git archive failed")
+                except (FutureTimeout, subprocess.TimeoutExpired) as exc:
+                    raise OSError("git archive exceeded its 30 s I/O budget") from exc
+                finally:
+                    if process.poll() is None:
+                        process.kill()
+        paths.sort()
     except (FileNotFoundError, OSError, tarfile.TarError) as exc:
         return {
             "status": "FAIL",
@@ -145,6 +151,10 @@ def _scan_member(
     for line_number, line in enumerate(lines, start=1):
         scan_line = _mask_controlled_public_ref(line)
         for identifier, pattern in compiled_patterns.items():
+            # The address pattern requires a literal @. Its negative lookahead
+            # otherwise rescans long inline images at every word boundary.
+            if identifier == "private_email" and "@" not in scan_line:
+                continue
             if pattern.search(scan_line):
                 findings.append(
                     {

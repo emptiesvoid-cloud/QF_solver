@@ -1,0 +1,414 @@
+{
+  "schema": "qf-l02-a1-table-v1",
+  "baseline_commit": "7414c468825078ca72c53fbd93d98589c7af1df2",
+  "baseline_tree": "ebe19c6a0802b9865b3dc417a39b2829f3581943",
+  "wheel_sha256": "c9d77d5826e0b99c4572634b68bde8b6eb8f52e98f5cde736fd55175c7650b94",
+  "reference": {
+    "binary64_load_scale": "18014398509481983/18014398509481984",
+    "id": "J7-DX-TRACTION-REPARTIE-FLECHE-V1",
+    "lower_m_exact": "39668036121770942941526160240439197/81129638414606681695789005144064",
+    "mapping": "z=w/25+3*x*(y-1/2)/10000",
+    "point_load_continuum_is_not_reference": true,
+    "reading": "traction-weighted signed UZ, not uniform average",
+    "traction": "-400*abs(y-1/2)*abs(w-1/2)*e_z Pa on x=20; dS=0.04 dy dw",
+    "upper_m_exact": "331275693871094010811811673401478299863850100656179516490567/670840697640778999272055336284979200000000000000000000000"
+  },
+  "threshold_j7": 1e-10,
+  "qualification": "NO_PROMOTION",
+  "cases": {
+    "A": {
+      "route": "qf_solver.solve_model -> paired HEX8_L1_EXPERIMENTAL",
+      "mesh": [
+        16,
+        2,
+        2
+      ],
+      "model_sha256": "827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a",
+      "data_validity": "PREFLIGHT_PASS",
+      "process_state": "COMPLETED",
+      "qualification": "NOT_PROMOTED",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 101,
+          "total": 101
+        },
+        "cpu_kernel_seconds": 1.0625,
+        "cpu_user_seconds": 29.03125,
+        "elapsed_seconds": 30.684851999976672,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 513671168,
+        "peak_sampled_archive_bytes": 152336,
+        "peak_sampled_process_count": 5,
+        "peak_sampled_rss_bytes": 438996992,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "primary_available": true,
+      "numeric_status": "PASS",
+      "solve_and_save_seconds": 13.15197490004357,
+      "primary_sha256": "4f4ccf148497a5f91b5728a9e9bbe4a02cbba734a5aa5e4e9ee68beb2a929c3b",
+      "accuracy": {
+        "decision": "WITHIN_2_PERCENT_FOR_ENTIRE_INTERVAL",
+        "signed_m_fraction": "-5628403600400917593648650025939893/11408855402054064613470328848384",
+        "signed_m": -493.33639546238555,
+        "reference_m_fraction": [
+          "39668036121770942941526160240439197/81129638414606681695789005144064",
+          "331275693871094010811811673401478299863850100656179516490567/670840697640778999272055336284979200000000000000000000000"
+        ],
+        "relative_error_min_fraction": "0",
+        "relative_error_max_fraction": "3205505329720239519778159496200379/357012325095938486473735442163952773",
+        "relative_error_min": 0.0,
+        "relative_error_max": 0.008978696544604831,
+        "relative_error_limit": 0.02,
+        "inclusive": true
+      },
+      "qualification_details": {
+        "status": "NOT_PROMOTED",
+        "run_verdict": "WARNING",
+        "qualification_summary": {
+          "status": "WARNING",
+          "run_verdict": "WARNING",
+          "blocking_errors": [],
+          "warnings": [
+            "Maturity 'experimental' is used under profile 'engineering'.",
+            "Qualification scope 'unscoped' is not readiness PASS."
+          ],
+          "trust_score": 0.75,
+          "trust_score_non_certifying": true,
+          "evidence_level": "engineering_review",
+          "verification_profile": "engineering",
+          "maturity": {
+            "overall": "experimental",
+            "analysis": "stable",
+            "method": "stable",
+            "elements": {
+              "HEX8_L1_EXPERIMENTAL": "experimental"
+            },
+            "discrete_entities": {}
+          },
+          "qualification_domain": {
+            "name": "tet4-linear-static-v1",
+            "status": "NOT_APPLICABLE",
+            "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+            "limits": {
+              "material_type": "isotropic_3d",
+              "young_modulus": {
+                "minimum_exclusive": 0.0,
+                "unit": "Pa"
+              },
+              "poisson_ratio": {
+                "minimum": 0.0,
+                "maximum": 0.45
+              },
+              "tet_min_quality": 0.05,
+              "tet_min_radius_ratio": 0.05,
+              "tet_max_aspect_ratio": 20.0,
+              "reduced_stiffness_condition_estimate_max": 1000000000000.0
+            }
+          }
+        }
+      },
+      "balance": {
+        "energy_identity": {
+          "numerator": "1.201934224191065896251156435722821717923453156E-22",
+          "denominator": "246.6681977311927561441963924544660300538173278550425042466772718786818",
+          "ratio": "4.872676069498332819924899410100347121513618100961781834921066608966597E-25",
+          "unit": "J",
+          "limit": 1e-10,
+          "status": "PASS"
+        },
+        "free_residual": {
+          "numerator": "2.427193578912844014174973971449570338977838146078998938240444202898707E-21",
+          "denominator": "1",
+          "ratio": "2.427193578912844014174973971449570338977838146078998938240444202898707E-21",
+          "unit": "N",
+          "limit": 1e-10,
+          "status": "PASS"
+        },
+        "force_closure": {
+          "numerator": "6.057577633226457241956957989825179071649950749250254138072180478713161E-25",
+          "denominator": "1",
+          "ratio": "6.057577633226457241956957989825179071649950749250254138072180478713161E-25",
+          "unit": "N",
+          "limit": 1e-10,
+          "status": "PASS"
+        },
+        "moment_closure": {
+          "numerator": "1.054205235855391052020216180170087125113249394885791019914376206594009E-23",
+          "denominator": "6.666666666666666296592325124947819858789443969726562500000000000000000",
+          "ratio": "1.581307853783086665810543684783793956970457851642000853077479525011382E-24",
+          "unit": "N m",
+          "limit": 1e-10,
+          "status": "PASS"
+        }
+      },
+      "work": {
+        "u_dot_f_J": "493.3363954623855122883927849089320601076346557100850084933545437573637",
+        "u_dot_Ku_J": "493.3363954623855122883925445220872218944554054787978639290109590667325",
+        "note": "full works; identity compares half works"
+      },
+      "recovered_and_condensed_pass": true,
+      "local_recovery_pass": true
+    },
+    "B": {
+      "route": "qf_solver.solve_model -> HEX8 full 2x2x2",
+      "mesh": [
+        16,
+        2,
+        2
+      ],
+      "model_sha256": "fb9ca6808ec32bfb6729aad42db7a7dd49f0501509ab3d6e38164daeac4c5277",
+      "data_validity": "PREFLIGHT_PASS",
+      "process_state": "FAILED",
+      "qualification": "NOT_PROMOTED",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 5775,
+          "total": 5775
+        },
+        "cpu_kernel_seconds": 0.71875,
+        "cpu_user_seconds": 2.1875,
+        "elapsed_seconds": 3.185264200088568,
+        "exit_code": 1,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 187535360,
+        "peak_sampled_archive_bytes": 1771,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 141447168,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "primary_available": false,
+      "numeric_status": "REJECTED_BY_PUBLIC_SOLVER",
+      "exception": {
+        "public_exception": "NumericalConvergenceError",
+        "solver_relative_residual": 5.126351e-06,
+        "solver_limit": 1e-07,
+        "returned_physical_state": false,
+        "note": "native solver ratio, not the J7 1e-10 ratio"
+      },
+      "accuracy": {
+        "status": "NOT_AVAILABLE",
+        "reason": "solver raised before returning a physical state"
+      },
+      "balance": {
+        "status": "NOT_AVAILABLE",
+        "reason": "no returned physical state"
+      }
+    },
+    "C": {
+      "route": "qf_solver.experimental.j7_distorted.solve_distorted_j7(formulation=mean)",
+      "mesh": [
+        4,
+        2,
+        2
+      ],
+      "model_sha256": "c3356558b6f3594679490dab647c589a7b1ff33f48fef66d4ccaf9a830630c58",
+      "data_validity": "PREFLIGHT_PASS",
+      "process_state": "COMPLETED",
+      "qualification": "NOT_PROMOTED",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 100,
+          "total": 100
+        },
+        "cpu_kernel_seconds": 0.796875,
+        "cpu_user_seconds": 3.25,
+        "elapsed_seconds": 4.838278700015508,
+        "exit_code": 0,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 232361984,
+        "peak_sampled_archive_bytes": 70070,
+        "peak_sampled_process_count": 5,
+        "peak_sampled_rss_bytes": 253972480,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "primary_available": true,
+      "numeric_status": "RETURNED",
+      "solve_and_save_seconds": 0.04174699995201081,
+      "primary_sha256": "dce363b67b921d61515adb078090aaa13109439319e4a599453be445fd45bea9",
+      "accuracy": {
+        "decision": "EXCLUDED_2_PERCENT",
+        "signed_m_fraction": "-8940169865073478755689510585075203/93461343453626897313548933925961728",
+        "signed_m": -0.09565633806140782,
+        "reference_m_fraction": [
+          "39668036121770942941526160240439197/81129638414606681695789005144064",
+          "331275693871094010811811673401478299863850100656179516490567/670840697640778999272055336284979200000000000000000000000"
+        ],
+        "relative_error_min_fraction": "45688637442415052789882447086400879741/45697577612280126268638136596985954944",
+        "relative_error_max_fraction": "331211523706535133791446128574524879217316897531179516490567/331275693871094010811811673401478299863850100656179516490567",
+        "relative_error_min": 0.999804362280624,
+        "relative_error_max": 0.9998062937735968,
+        "relative_error_limit": 0.02,
+        "inclusive": true
+      },
+      "qualification_details": {
+        "status": "NOT_PROMOTED",
+        "route": "experimental mean; no scope promotion"
+      },
+      "balance": {
+        "energy_identity_relative": {
+          "numerator": 1.168989717917009e-25,
+          "denominator": 1.0,
+          "ratio": 1.168989717917009e-25,
+          "status": "PASS",
+          "unit": "J",
+          "limit": 1e-10
+        },
+        "dof_equilibrium_residual_relative": {
+          "numerator": 4.8877122882598374e-24,
+          "denominator": 1.0,
+          "ratio": 4.8877122882598374e-24,
+          "status": "PASS",
+          "unit": "N",
+          "limit": 1e-10
+        },
+        "force_resultant_closure_relative": {
+          "numerator": 8.008280810276468e-25,
+          "denominator": 1.0,
+          "ratio": 8.008280810276468e-25,
+          "status": "PASS",
+          "unit": "N",
+          "limit": 1e-10
+        },
+        "moment_balance_force_length_relative": {
+          "numerator": 4.812567528156014e-24,
+          "denominator": 6.666666666666666,
+          "ratio": 7.218851292234021e-25,
+          "status": "PASS",
+          "unit": "N m",
+          "limit": 1e-10
+        }
+      },
+      "work": {
+        "u_dot_f_J_words": [
+          0.09565633806140782,
+          -6.562942701728103e-18
+        ],
+        "u_dot_Ku_J_words": [
+          0.09565633806140782,
+          -6.562942935526047e-18
+        ],
+        "half_external_J_words": [
+          0.04782816903070391,
+          -3.2814713508640516e-18
+        ],
+        "half_internal_J_words": [
+          0.04782816903070391,
+          -3.2814714677630233e-18
+        ]
+      }
+    },
+    "D": {
+      "route": "qf_solver.solve_model -> HEX8 full 2x2x2",
+      "mesh": [
+        4,
+        2,
+        2
+      ],
+      "model_sha256": "c3356558b6f3594679490dab647c589a7b1ff33f48fef66d4ccaf9a830630c58",
+      "data_validity": "PREFLIGHT_PASS",
+      "process_state": "FAILED",
+      "qualification": "NOT_PROMOTED",
+      "supervisor": {
+        "active_process_limit": 256,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 67108864,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 5754,
+          "total": 5754
+        },
+        "cpu_kernel_seconds": 0.578125,
+        "cpu_user_seconds": 1.96875,
+        "elapsed_seconds": 3.017240999964997,
+        "exit_code": 1,
+        "job_commit_limit_bytes": 4294967296,
+        "peak_job_commit_bytes": 179359744,
+        "peak_sampled_archive_bytes": 1774,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 141303808,
+        "peak_sampled_temporary_bytes": 93657,
+        "rss_soft_limit_bytes": 4294967296,
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 268435456
+      },
+      "primary_available": false,
+      "numeric_status": "REJECTED_BY_PUBLIC_SOLVER",
+      "exception": {
+        "public_exception": "NumericalConvergenceError",
+        "solver_relative_residual": 6.17746e-07,
+        "solver_limit": 1e-07,
+        "returned_physical_state": false,
+        "note": "native solver ratio, not the J7 1e-10 ratio"
+      },
+      "accuracy": {
+        "status": "NOT_AVAILABLE",
+        "reason": "solver raised before returning a physical state"
+      },
+      "balance": {
+        "status": "NOT_AVAILABLE",
+        "reason": "no returned physical state"
+      }
+    }
+  },
+  "series_seconds": 81.35585809999611,
+  "audit_independence": "separate process, separate Fraction arithmetic, no product imports and no global solve; same archived primary operators; no human or separate model reviewer",
+  "microchecks": {
+    "scope": "two local imposed fields, no global solve",
+    "operator_origin": "[LOCAL_PATH_WITHHELD_001]",
+    "straight_opposite_shear": {
+      "nodal_trace_equal": true,
+      "nodes": 12,
+      "formulation_L1": {
+        "uTKu_J": "0.000001486436269044964697138610182088442958008175399479747305834262981000875",
+        "half_work_J": "7.432181345224823485693050910442214790040876997398736529171314905004375E-7",
+        "reconstructed_integral_uTKu_J": "0.000001486436269044964697138610182088442958008175399479747305834262356001488",
+        "recovered_action_work_J": "0.000001486436269044964697138610182088442958008175399479747305834262356001652",
+        "xz_uTKu_J": "2.424749163879598662207357859531772575250836120401337792642140468227425E-141",
+        "stationarity_max_N": "2.896448186200046881724608533637338868976393520159363218529533508503023E-67"
+      },
+      "independent_exact_physical_xz_uTKu_J": "125/28704",
+      "independent_physical_xz_mJ": 4.35479375696767,
+      "independent_physical_half_energy_mJ": 2.177396878483835
+    },
+    "warped_bending": {
+      "formulation_L1": {
+        "uTKu_J": "0.0000015234850013205811718776030270129781954403321516869647105873901041333",
+        "half_work_J": "7.6174250066029058593880151350648909772016607584348235529369505206665E-7",
+        "reconstructed_integral_uTKu_J": "0.000001523485001320581171877603027012978195440332151686964710587390260399306",
+        "recovered_action_work_J": "0.0000015234850013205811718776030270129781954403321516869647105873902604001",
+        "xz_uTKu_J": "2.257525083612040133779264214046822742474916387959866220735785953177259E-141",
+        "stationarity_max_N": "2.067613671464749155693237370223980339102294773896552065805441518140473E-67"
+      },
+      "independent_full_law_uTKu_J_fraction": "10548137/91852800000",
+      "independent_mean_law_uTKu_J_fraction": "335813/220446720000",
+      "full_law_microJ": 114.83740288809922,
+      "mean_law_microJ": 1.5233295374047753,
+      "L1_microJ": 1.5234850013205812,
+      "deficit_percent": 98.67335470586607
+    },
+    "independence": "analytical rational physical references; L1 action and integral use the same installed operator and are not independent proofs",
+    "global_solves": 0
+  }
+}

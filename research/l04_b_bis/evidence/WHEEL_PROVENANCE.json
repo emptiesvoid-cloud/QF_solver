@@ -1,0 +1,9 @@
+{
+  "builder": "setuptools 84.1.0, pip wheel --no-build-isolation --no-deps, SOURCE_DATE_EPOCH=1797292800",
+  "frozen_source_commit": "f9cc5ad84019eba552a9e91580a28075636bc5f0",
+  "frozen_source_tree": "7599f5dee4e0985f3bed4b4b4502ee508d0e4cf5",
+  "pip_check": "PASS",
+  "python_files_equal_in_git_archive_and_wheel": 557,
+  "source_zip_sha256": "d2509b41c17bc70ed14e437862bea032e5940f78211b26a50fa2d853d2f96fc9",
+  "wheel_sha256": "d1407d6cd4de5bcb8a2e6886fb7e68b0d7730be59e15b4f70cbae07afbcb8c4c"
+}

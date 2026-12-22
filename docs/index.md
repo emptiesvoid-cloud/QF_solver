@@ -2,16 +2,35 @@
 doc_id: DOC-STATE-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.2.12
+applicable_version: 0.3.0-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver
 
-**Current release documentation:** `0.2.12` (2026-11-08)<br>
+**Publication status at the 2026-12-21 candidate freeze:**<br>
+**Candidate documentation:** `0.3.0` (unpublished)<br>
+**Current published release:** `0.2.12` (2026-11-08)<br>
+**Published 0.2.12 DOI:** [`10.5281/zenodo.24053923`](https://doi.org/10.5281/zenodo.24053923)<br>
 **Published 0.2.11 DOI:** [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487)<br>
 **Project concept DOI:** [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897)
+
+The maintained project overview and release archive are available at
+[qfsolver.org](https://qfsolver.org/) and its
+[published versions](https://qfsolver.org/versions). This source branch
+contains the 0.3.0 development candidate. Check each technical page's
+version and scope when using historical evidence.
+
+Start with the [0.3.0 inspection guide](getting-started/0.3.0.md),
+[capability matrix](capabilities/0.3.0.md), [scope tables](verification/0.3.0.md)
+[reproduction guide](verification/reproduction-0.3.0.md)
+and [changes since 0.2.12](whats-new/0.3.0.md). QF-HCT3 is `EXPERIMENTAL`.
+QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`. Their public input interfaces support
+inspection only. All three refuse public solves before assembly. Existing HCT3 archive recovery
+retains its verification requirements. Specific HCT3 large
+states have demonstrated numerical failures, while other cases remain
+incompletely validated. Historical MITC3 and MITC4 keep their existing routes.
 
 QF Solver is an inspectable Python finite-element solver for structural
 mechanics and dynamics, intended for engineering-method development,
@@ -30,7 +49,7 @@ See the [0.2.11 V&V summary](verification/0_2_11/README.md) and the separate
 
 1. [Install QF Solver](getting-started/installation.md).
 2. [Check whether QF Solver fits your problem](getting-started/when-to-use-qf-solver.md).
-3. Run the [linear first calculation](getting-started/quickstart.md).
+3. [Inspect or run a tetrahedral model](getting-started/0.3.0.md).
 4. Try the separate [bounded nonlinear example](getting-started/nonlinear-example.md).
 5. Check the [capability index](capabilities/index.md), [elements](elements/index.md)
    and [analysis routes](analyses/index.md).
@@ -61,7 +80,7 @@ The [capability index](capabilities/index.md) provides route-specific status
 and evidence links. The [V&V and maturity model](verification/evidence-and-maturity.md)
 explains the distinction between testing, verification, external correlation,
 qualification and physical validation. The [0.2.11 verification summary](verification/0_2_11/README.md)
-states the current evidence provenance and limitations. The separate
+states the historical evidence provenance and limitations. The separate
 [0.2.10 summary](verification/0_2_10/README.md),
 [0.2.8 verification summary](verification/0_2_8/README.md) and [0.2.7
 summary](verification/0_2_7/README.md) remain historical evidence.
@@ -78,13 +97,13 @@ be represented as audited Python distribution artifacts.
 The full-repository G03 archive gate remains failed; automatic GitHub source
 archives and a complete repository archive are not represented as cleared.
 
-For exact-version reproducibility, cite the published 0.2.11 version DOI
+For work using 0.2.11, cite its version DOI
 [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487). The
 preceding 0.2.10 release has version DOI
 [`10.5281/zenodo.23106744`](https://doi.org/10.5281/zenodo.23106744). Use the
 project concept DOI [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897)
 to cite QF Solver across versions. QF Solver 0.2.12 was published on 2026-11-08;
-its [citation metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CITATION.cff)
+its [citation metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.12/CITATION.cff)
 identifies the release. The [0.2.12 version DOI](https://doi.org/10.5281/zenodo.24053923)
 is recorded by Zenodo. WP12 is closed only under the
 bounded Owner disposition `WP12_CLOSED_BOUNDED_FOR_0_2_12_ALPHA`; this is not

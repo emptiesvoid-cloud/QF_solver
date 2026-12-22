@@ -1,0 +1,176 @@
+{
+  "review_id": "hex20-regular-l2-0.3.0-v2-promotion",
+  "status": "owner_approved",
+  "scope": "hex20-regular-l2",
+  "decision": "accepted_with_recommendations",
+  "signature": {
+    "name": "Owner",
+    "date": "2026-12-06",
+    "source": "Explicit Owner decision in the current conversation, transcribed as a role attestation"
+  },
+  "certification_claim": "none",
+  "promotion_target": "owner_accepted",
+  "registry_proposal": {
+    "file": "qualification/requirements.json",
+    "scope": "hex20-regular-l2",
+    "requirements": [
+      "REQ-SOL-HEX20-L2",
+      "REQ-CMP-HEX20-L2",
+      "REQ-EVD-HEX20-L2"
+    ],
+    "observed_scope_status": "candidate",
+    "proposed_scope_status_after_approval": "qualified",
+    "condition": "signed Owner review and separate explicit release action for this exact witness",
+    "witness": "regular-l2",
+    "identity": {
+      "model_sha256": "97b589bd793697c5d6513cf390bb250459f66b0d4fa3f5fc8491ba436ba3eb78",
+      "normalized_model_sha256_without_verification_profile": "c3a8b0ee8a20db6e7ac1f05692fdb79047315189706f03729cc05ac800b35301",
+      "fixed_dofs": 68,
+      "free_dofs": 2287,
+      "nodes": 785,
+      "elements": 128,
+      "analysis": "linear_static",
+      "linear_method": "direct",
+      "selected_backend": "scipy"
+    },
+    "exclusions": [
+      "Other mesh levels or shapes",
+      "Distributed loading including QUAD8",
+      "Other analyses, materials, supports or solver settings"
+    ]
+  },
+  "technical_recommendation": {
+    "evidence_admissibility": "admissible_for_review",
+    "basis": [
+      "The case-specific frozen v2 controller provides separate validation and accepts either closed ledger state for archive inspection.",
+      "The single Owner-authorized child executed the frozen wheel and returned code 0. No second solve supplied any evidence.",
+      "The sealed API result and all 12 frozen criteria were independently rechecked from the capture.",
+      "The failed automatic parent validation and both ledgers remain part of the evidence."
+    ]
+  },
+  "wheel": {
+    "filename": "qf_solver-0.3.0-py3-none-any.whl",
+    "candidate_commit": "92ede5a60dcf26c651c79558ee1afdbe30926ab6",
+    "sha256": "266c641d4457e7a9732739026ef74c081759cd577037ab73e1724d5e9553f310",
+    "runtime": {
+      "packages": {
+        "numpy": "2.2.6",
+        "qf-solver": "0.3.0",
+        "scipy": "1.15.2"
+      },
+      "python": "3.13.1"
+    }
+  },
+  "result": {
+    "preflight_id": "pf-5a2290c63384",
+    "readiness": "PASS",
+    "readiness_requirements": "3/3",
+    "verification_profile": "qualification",
+    "public_gate": "ACCEPTED",
+    "public_verdict": "PASS",
+    "solver_converged": true,
+    "solver_backend": "scipy",
+    "refinement_corrections": 1,
+    "child_return_code": 0,
+    "initial_parent_validation": "FAILED at independent_comparator (ModuleNotFoundError: No module named 'solveur')",
+    "archive_state": "COMPLETE",
+    "archive_valid": true,
+    "ledger_state": "CONSUMED_FAILED",
+    "attempts_used": 1,
+    "retry": false,
+    "audit_counts": {
+      "PASS": 28687,
+      "WARNING": 0,
+      "FAIL": 0
+    },
+    "criteria": {
+      "support_displacement_max_m": {
+        "observed": 0.0,
+        "limit": 0.0,
+        "status": "PASS"
+      },
+      "support_force_relative_error": {
+        "observed": 2.702703568377068e-17,
+        "limit": 1e-08,
+        "status": "PASS"
+      },
+      "support_moment_relative_error": {
+        "observed": 2.8226032472560846e-16,
+        "limit": 1e-08,
+        "status": "PASS"
+      },
+      "free_independent_residual_relative": {
+        "observed": 2.9928970511016305e-13,
+        "limit": 1e-08,
+        "status": "PASS"
+      },
+      "free_public_residual_relative": {
+        "observed": 1.9958777632386962e-13,
+        "limit": 1e-08,
+        "status": "PASS"
+      },
+      "independent_reaction_agreement_relative": {
+        "observed": 9.75788699029622e-17,
+        "limit": 1e-08,
+        "status": "PASS"
+      },
+      "gauss_coordinate_max_m": {
+        "observed": 4.440892098500626e-16,
+        "limit": 2e-14,
+        "status": "PASS"
+      },
+      "gauss_weight_relative_max": {
+        "observed": 3.864096542738333e-15,
+        "limit": 1e-11,
+        "status": "PASS"
+      },
+      "tip_relative_error": {
+        "observed": 2.220446049250313e-16,
+        "limit": 2e-08,
+        "status": "PASS"
+      },
+      "energy_relative_error": {
+        "observed": 0.0,
+        "limit": 2e-08,
+        "status": "PASS"
+      },
+      "stress_l2_relative_error": {
+        "observed": 9.033016034146486e-14,
+        "limit": 2e-08,
+        "status": "PASS"
+      },
+      "reaction_l2_relative_error": {
+        "observed": 6.35625250686906e-16,
+        "limit": 2e-08,
+        "status": "PASS"
+      }
+    }
+  },
+  "hashes_sha256": {
+    "scope": "9fd715517837ff44c777180ef25e83ad53b4ff5cfbf07f73c1515b888ad245fc",
+    "model": "97b589bd793697c5d6513cf390bb250459f66b0d4fa3f5fc8491ba436ba3eb78",
+    "criteria": "23a130311e3ed2102843a293485a0959316320051a889452889dddcec76c0b97",
+    "historical_engineering_capture_manifest": "40da975185224fb23c6c0156301f95080186b84d21c9704c33ed4e130753f358",
+    "v1_ledger": "7fd621928928441f1c2886d5683e003a4ddd73849cdfc80f0980a50afc8de44c",
+    "v2_execution_manifest": "cedf3be8e1b801ed67435bf43682e24cb860c4fac1aed6cfb292a0707c2e783e",
+    "v2_preflight_receipt": "ee3707f4ee1ec5aead4a82ba7cba0d555e2064b36b38116d9f0c4c5797b20e50",
+    "v2_archive_index": "3d6844578346a6bd234b1db70b19944e28e5243ccf27b51218294521c077e10e",
+    "v2_owner_authorization": "8ba96a17e6b210a044ee7bef2c52ed386138ad408b979ed277101db791815f2b",
+    "v2_ledger": "50e8e92dffc90f0a882c9cdde32e7cf9addce27b723680d1b2639b095ba7eb3e",
+    "v2_run_record": "981eddc4db33b693288f9413a3db3e5968491de410cb229d095e2efe6413b87a",
+    "v2_reservation": "f2bd003c2a9480fef109619f4225ceda04c7faeb1c164404b54c99826cff44dd",
+    "v2_capture_manifest": "c30cff5d85786d837245dab548f1b81846e5894dfa37c6146d983d99ce5a8060",
+    "v2_public_result": "61a4b47ee6b25874c41c2c7d8b1eee7e9c717ec4e7bd5b030dba1e7c2680bd79",
+    "v2_assessment": "0b454d09634ec9427f6d8f28a0b20f09e825ef43a91a749126febdef99050a8c",
+    "v2_audit_lines": "7dc680e40e646eaf1feed47c91dea11c10ec8a5676d5a166a34c16243ba1ef2b",
+    "v2_validation": "f706d40d674e07e21777c5499821273e2d3f54e7325e44f9c2c5a3df6380db78",
+    "corrected_validator_preflight": "3987ab21666ea76e233f4f433931057bc92293ae89085ecc6ac10a21ace97918"
+  },
+  "historical_results": {
+    "original_bending_campaign_public_verdict": "FAIL",
+    "fresh_engineering_confirmation_public_verdict": "WARNING",
+    "formal_v1_startup_ledger": "CONSUMED_FAILED"
+  },
+  "owner_decision_text": "J’approuve la promotion du seul témoin gelé hex20-regular-l2, selon l’identité de la wheel, du modèle et des preuves consignées dans owner-promotion-review.json.\n\nLa décision s’appuie sur le calcul neuf terminé avec le code 0, le verdict public PASS sous le profil qualification, la readiness 3/3, les 12 critères gelés satisfaits et les 28 687 audits PASS. La validation séparée a confirmé l’intégrité de l’archive COMPLETE et reproduit les mesures.\n\nLe registre doit conserver le ledger CONSUMED_FAILED de la clôture initiale et le verdict historique WARNING. La promotion couvre le modèle gelé, avec son maillage, son matériau, ses charges et ses appuis.",
+  "reviewed_proposal_sha256": "c8c4288150c99fc169f38bca1a443ceab6d7f620629fcea52e19325d9f1290ab"
+}

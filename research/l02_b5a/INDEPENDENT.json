@@ -1,0 +1,54 @@
+[
+  {
+    "case": "B5-N1",
+    "checks": {
+      "width_kinematics": 5.551115123125783e-17,
+      "virtual": 3.3306690738754696e-16,
+      "all_strains": 5.051012861190773e-15,
+      "Simpson_relative": 8.43769498715119e-15,
+      "work_over_PL": 5.215503207274463e-11,
+      "cuts_scaled": 1.952537414225696e-11,
+      "projection_abs": 8.806670670491457e-14,
+      "projection_relative": 3.433624878005497e-14,
+      "rotation_projection": 8.131516293641283e-20,
+      "derivative_relative": 2.1094237467877974e-15
+    },
+    "compliance_J": 0.6636256684532401,
+    "derivative_J": -0.03540161625355533,
+    "derivative_over_C": -0.053345760925837024,
+    "energy_Simpson_J": [
+      0.0029428853199113614,
+      0.2637586165869292,
+      0.04741052410228453,
+      0.017700808126777635
+    ],
+    "cuts_table": 350,
+    "operating_point": 1
+  },
+  {
+    "case": "B5-N2",
+    "checks": {
+      "width_kinematics": 8.326672684688674e-17,
+      "virtual": 6.661338147750939e-16,
+      "all_strains": 1.149080830487037e-14,
+      "Simpson_relative": 2.220446049250313e-14,
+      "work_over_PL": 4.2512403542891296e-10,
+      "cuts_scaled": 6.874993095819007e-11,
+      "projection_abs": 1.5482060078397808e-13,
+      "projection_relative": 3.393372039604027e-14,
+      "rotation_projection": 1.2197274440461925e-19,
+      "derivative_relative": 2.4424906541753444e-15
+    },
+    "compliance_J": 0.799362365131584,
+    "derivative_J": -0.13808674817306674,
+    "derivative_over_C": -0.1727461214043222,
+    "energy_Simpson_J": [
+      0.0029905746307876935,
+      0.27082847039879065,
+      0.05681876325612205,
+      0.06904337408653356
+    ],
+    "cuts_table": 710,
+    "operating_point": 1
+  }
+]

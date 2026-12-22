@@ -1,0 +1,35 @@
+{
+  "source_commit": "d947ca7b9df825dad19284c7fa25ac38bc10021a",
+  "source_tree": "89cd1d5189b1f6ceedfd3d815caf1e0c4bdb8712",
+  "wheel_sha256": "0c2bb86391bd866ac1daba5ac6b64ec1dd0b69c3f219b0b2c9d2a9e5fe0777a9",
+  "manifest_sha256": "38802528d2e5e75f1ec5d947a5348958f4ec0398f4fce2a372dc91451898dc03",
+  "controller_commit": "cfd772285bc4a40dd71571eb01fad9ce58e6d560",
+  "preflight_sha256": "3ae893dc911801f124d412d4e3dfd6d44c10c763c6e3d058613df5454f880179",
+  "receipt_sha256": "8b09bebd090022134b2de9033e7471996da8f23967a0a33cf4a7307f56d26cfe",
+  "nodeid": "tests/l01/test_restart_wheel.py::test_newmark_interruption_resume",
+  "raw_sha256": {
+    "continuous-result.json": "4d5225e1a51b04c52d4ea7fd886994c1bd8f6847c0c838e496e6dc55108369a8",
+    "restart-comparison.json": "bffe2c2cb4cc5105d9b7471b5c285a6116c69fa6e67ca45ba304b23912b4941d",
+    "resumed-result.json": "4fda3ab74c6e6b5cd69c6e9e93f023906ce473c240bfe1838c49fe5dd0548202",
+    "state.npz": "052b1d45f1d889d09cdd6dcfce2594c58c16ef424966ebd1241ceff83edee96e"
+  },
+  "supervisor": {
+    "active_process_limit": 256,
+    "active_processes_after": 0,
+    "captured_bytes": {
+      "stderr": 0,
+      "stdout": 100,
+      "total": 100
+    },
+    "cpu_kernel_seconds": 1.546875,
+    "cpu_user_seconds": 4.765625,
+    "elapsed_seconds": 7.409453200059943,
+    "exit_code": 0,
+    "job_commit_limit_bytes": 4294967296,
+    "peak_job_commit_bytes": 171651072,
+    "peak_sampled_process_count": 5,
+    "peak_sampled_temporary_bytes": 0,
+    "stop_reason": null,
+    "temporary_soft_limit_bytes": 268435456
+  }
+}

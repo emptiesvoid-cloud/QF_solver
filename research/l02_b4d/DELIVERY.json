@@ -1,0 +1,238 @@
+{
+  "active_after": 0,
+  "archives": {
+    "full": {
+      "bytes": 688810799,
+      "name": "L02-B4d-full.zip",
+      "sha256": "3b21bf78400e279aa55b75027c63c148b25827c68cda501b0e8241b32325839b"
+    },
+    "public": {
+      "bytes": 16599384,
+      "name": "L02-B4d-public.zip",
+      "sha256": "2a9c6a968f01a6d61dd561ce1dc334eb55bed4d524c41bec65112d754d4dd176"
+    }
+  },
+  "counts": {
+    "0": {
+      "columns": 12,
+      "factorizations": 1,
+      "inverse": 115,
+      "ordinary": {
+        "analysis": 138,
+        "checkdata": 4,
+        "compensated": 12,
+        "figures-localize": 70,
+        "replay/rechecked": 98,
+        "review": 98,
+        "spectrum": 12
+      },
+      "total": 432,
+      "triangular": 230
+    },
+    "1": {
+      "columns": 12,
+      "factorizations": 1,
+      "inverse": 115,
+      "ordinary": {
+        "analysis": 138,
+        "checkdata": 4,
+        "compensated": 12,
+        "figures-localize": 70,
+        "replay/rechecked": 98,
+        "review": 98,
+        "spectrum": 12
+      },
+      "total": 432,
+      "triangular": 230
+    }
+  },
+  "global_dense": 0,
+  "global_factors": 2,
+  "global_solves": 0,
+  "jobs": [
+    {
+      "command": {
+        "adapter": {
+          "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+          "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+        },
+        "branch": "work/0.3.0-l02-b4d-mitc4-spectrum-helicoid",
+        "command": [
+          "[LOCAL_PATH_WITHHELD_001]",
+          "-I",
+          "-B",
+          "[LOCAL_PATH_WITHHELD_002]",
+          "[LOCAL_PATH_WITHHELD_003]",
+          "[LOCAL_PATH_WITHHELD_004]"
+        ],
+        "controlled": {
+          "BLIS_NUM_THREADS": "1",
+          "GOTO_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg",
+          "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_005]",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TEMP": "[LOCAL_PATH_WITHHELD_006]",
+          "TMP": "[LOCAL_PATH_WITHHELD_006]",
+          "TMPDIR": "[LOCAL_PATH_WITHHELD_006]",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "head": "128b4aada47edde2471ef35fa977e6a8c4fc77ce",
+        "label": "package",
+        "limits": {
+          "archive_limit": 1073741824,
+          "disk_floor": 2147483648,
+          "memory": 4294967296,
+          "processes": 32,
+          "rss_soft_limit": 4294967296,
+          "stream_limit": 8388608,
+          "temporary_limit": 1073741824,
+          "total_limit": 16777216
+        },
+        "prior_s": 89.43573960002686,
+        "seal": "10040d3d48ba6007f150b31193e0fff2a837ff61d4d6a979dea3043b78b17b38",
+        "seconds": 900,
+        "source_sha256": "3908113486fcff16d315cd790fa7bea804b0b4f5357592b18ac8d6b40a5f95c9",
+        "stage": "package",
+        "target_sha256": "721b2a28d124024154e6946b5b4e88efa261bffa636670d731efe27253b565f1",
+        "utc": "2026-12-15T15:18:36.779498+00:00"
+      },
+      "log_text": {
+        "stderr.log": "",
+        "stdout.log": "L02-B4d-public.zip 265 16599384 2a9c6a968f01a6d61dd561ce1dc334eb55bed4d524c41bec65112d754d4dd176\r\nL02-B4d-full.zip 273 688810799 3b21bf78400e279aa55b75027c63c148b25827c68cda501b0e8241b32325839b\r\n"
+      },
+      "receipt": {
+        "active_process_limit": 32,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 195,
+          "total": 195
+        },
+        "charged_s": 6.747235399991041,
+        "command_sha256": "68bb890284167fc23bfbc7658e3942a91b118bee3e50e0a66ace121189cee48d",
+        "cpu_kernel_seconds": 1.109375,
+        "cpu_user_seconds": 4.9375,
+        "cumulative_s": 96.1829750000179,
+        "elapsed_seconds": 6.746985999998287,
+        "exit_code": 0,
+        "finished": "2026-12-15T15:18:43.582880+00:00",
+        "job_commit_limit_bytes": 4294967296,
+        "label": "package",
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "7aef9118825fcc0124a370f38ca915a388f23f261fd1ebd4bf439c973117563b"
+        },
+        "peak_job_commit_bytes": 22450176,
+        "peak_sampled_archive_bytes": 705410183,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 35762176,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stage": "package",
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 1073741824
+      }
+    },
+    {
+      "command": {
+        "adapter": {
+          "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+          "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+        },
+        "branch": "work/0.3.0-l02-b4d-mitc4-spectrum-helicoid",
+        "command": [
+          "[LOCAL_PATH_WITHHELD_001]",
+          "-I",
+          "-B",
+          "[LOCAL_PATH_WITHHELD_007]",
+          "[LOCAL_PATH_WITHHELD_003]",
+          "[LOCAL_PATH_WITHHELD_008]"
+        ],
+        "controlled": {
+          "BLIS_NUM_THREADS": "1",
+          "GOTO_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg",
+          "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_009]",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TEMP": "[LOCAL_PATH_WITHHELD_010]",
+          "TMP": "[LOCAL_PATH_WITHHELD_010]",
+          "TMPDIR": "[LOCAL_PATH_WITHHELD_010]",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "head": "128b4aada47edde2471ef35fa977e6a8c4fc77ce",
+        "label": "replay",
+        "limits": {
+          "archive_limit": 1073741824,
+          "disk_floor": 2147483648,
+          "memory": 4294967296,
+          "processes": 32,
+          "rss_soft_limit": 4294967296,
+          "stream_limit": 8388608,
+          "temporary_limit": 1073741824,
+          "total_limit": 16777216
+        },
+        "prior_s": 96.1829750000179,
+        "seal": "10040d3d48ba6007f150b31193e0fff2a837ff61d4d6a979dea3043b78b17b38",
+        "seconds": 900,
+        "source_sha256": "3908113486fcff16d315cd790fa7bea804b0b4f5357592b18ac8d6b40a5f95c9",
+        "stage": "replay",
+        "target_sha256": "c68e16c093c8c504c707be062ecad102524ac784ab78607ba47dd1e2d9fdae8a",
+        "utc": "2026-12-15T15:18:45.153220+00:00"
+      },
+      "log_text": {
+        "stderr.log": "",
+        "stdout.log": "Checked 24 24 A1 5.921967798418781e-12\r\nZIP verified 265 members. Independent decision PASS. Byte-identical readback True\r\n"
+      },
+      "receipt": {
+        "active_process_limit": 32,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 1073741824,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 123,
+          "total": 123
+        },
+        "charged_s": 1.5408556000038516,
+        "command_sha256": "feab196c300988735c5afbde195f72ea3edf6e442cc11cbc114034b328d06768",
+        "cpu_kernel_seconds": 0.453125,
+        "cpu_user_seconds": 0.6875,
+        "cumulative_s": 97.72383060002176,
+        "elapsed_seconds": 1.5406711999967229,
+        "exit_code": 0,
+        "finished": "2026-12-15T15:18:46.748247+00:00",
+        "job_commit_limit_bytes": 4294967296,
+        "label": "replay",
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "b030b84475a9ad0dde73dfc36010ee4a1348bd9c2c1b963719c103ca120fcbce"
+        },
+        "peak_job_commit_bytes": 100982784,
+        "peak_sampled_archive_bytes": 29711953,
+        "peak_sampled_process_count": 5,
+        "peak_sampled_rss_bytes": 98033664,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stage": "replay",
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 1073741824
+      }
+    }
+  ],
+  "peak_bytes": 165912576,
+  "public_calls": 0,
+  "public_replay_identical": true,
+  "receipts_before_packaging": 13,
+  "remaining_s": 3502.2761693999782,
+  "seconds": 97.72383060002176
+}

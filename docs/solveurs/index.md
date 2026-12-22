@@ -9,6 +9,10 @@ approver: ""
 
 # Solvers and backends
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 The route, element, formulation and evidence boundary determine which solver
 path is supported. Method names are not convergence guarantees; inspect the
 residual, conditioning, warnings and final diagnostics for every calculation.
@@ -51,7 +55,7 @@ and [Campbell](../mechanics/campbell.md) for the full scope.
 ## Public API
 
 New applications should import from `qf_solver` and use the `qf-solver` CLI.
-The `solveur` compatibility namespace and legacy launchers remain during 0.2.x;
-the current compatibility plan targets removal of `solveur-ef` for 0.3.0.
+In the 0.3.0 candidate, `qf_solver` replaces the public compatibility exports
+from `solveur` and `qf-solver` replaces the `solveur-ef` launcher.
 See the [API stability contract](../reference/api_stability.md) and
 [capability index](../capabilities/index.md).

@@ -1,5 +1,7 @@
 # Support
 
+Release status below is a snapshot from the 2026-12-21 candidate freeze.
+
 Use GitHub issues for reproducible defects and feature proposals. Use the V&V
 issue form for a mechanical comparison, benchmark or acceptance question.
 

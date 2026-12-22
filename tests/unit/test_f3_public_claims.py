@@ -87,7 +87,10 @@ def test_active_boundaries_match_registry_and_release_truth() -> None:
     assert "qualification/0_2_8/consolidated_registry.json" in root_readme
     assert "no general HPC or nonlinear distributed claim" in root_readme
     assert "two complete 5M Silver replays" not in root_readme
-    assert "project is not certified" in root_readme
+    assert (
+        "A successful software check cannot establish physical validation, "
+        "certification or general equivalence to another solver."
+    ) in " ".join(root_readme.split())
 
     interfaces = (ROOT / "docs/reference/interfaces.md").read_text(encoding="utf-8")
     assert "PYTHONPATH=src" in interfaces
@@ -126,7 +129,13 @@ def test_active_lu2_views_do_not_present_old_accounting_as_current() -> None:
 
     for relative in ("docs/elements/tet4.md", "docs/elements/tet10.md", "docs/elements/mitc4.md"):
         text = (ROOT / relative).read_text(encoding="utf-8")
-        assert "registry v2" in text
+        if relative == "docs/elements/mitc4.md":
+            assert "document historique detaille" in text
+            assert "[current route matrix](../capabilities/0.3.0.md)" in text
+            assert "[index des capacités](../capabilities/index.md#capability-matrix)" in text
+            assert "qualification de la branche 0.3.0" in text
+        else:
+            assert "registry v2" in text
 
 
 def test_critical_markdown_links_resolve_locally() -> None:

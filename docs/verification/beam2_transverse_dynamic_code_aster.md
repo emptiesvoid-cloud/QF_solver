@@ -33,7 +33,7 @@ difference de modele.
 | Reponse harmonique complexe `UY` pointe | `0,119821 %` RMS normalise | 1 % | PASS |
 | Correction Timoshenko analytique | `0,002808 %` | 0,1 % | PASS |
 
-![Correlation transverse BEAM2 et Code_Aster](../assets/generated/content_closure/beam2_transverse_dynamic_code_aster.png){ .result-figure }
+Sur le témoin transverse BEAM2, les écarts atteignent 0,017945 % RMS normalisé pour Newmark et 0,119821 % pour la réponse harmonique complexe. Ces résultats concernent les paramètres communs indiqués ci-dessous.
 
 ## Parametres conserves
 
@@ -61,3 +61,6 @@ uniforme, ni assemblage multi-poutres, ni rotules, ni grandes rotations ou
 contact. Le scope `beam2-linear-dynamics` a ete accepte par l'Owner le
 `2026-08-02` pour ce domaine borne; cette decision ne couvre pas les
 exclusions enumerees.
+
+
+Le maillage modal MITC4 ne représente pas ce cas transverse BEAM2. La [note sur les légendes écartées](../evidence/g03_public_projection/MISLABELLED_FIGURES.md) explique pourquoi la copie historique est absente. La lecture des mesures reste limitée à la comparaison décrite ici.

@@ -131,13 +131,19 @@ def test_pressure_return_after_zero_pressure_free_slip_has_no_stored_force() -> 
 def test_open_contact_has_zero_tangential_force_and_retains_reference() -> None:
     _, _, operator = _operator_fixture()
     references = np.array([[0.2, -0.1]], dtype=float)
-    states, forces, _, next_references = _friction_update(
+    committed = references.copy()
+    states, forces, relative, next_references = _friction_update(
         [operator], (), np.zeros(operator.vector.size), np.array([0.0]), references, ("slip",)
     )
 
     assert states == ("open",)
     np.testing.assert_array_equal(forces[0], np.zeros(2))
-    np.testing.assert_array_equal(next_references, references)
+    # WP08-C distinguishes immutable committed history from the trial spring
+    # origin. An open gap cannot store elastic shear for the next closure.
+    np.testing.assert_array_equal(references, committed)
+    np.testing.assert_array_equal(relative, np.zeros_like(references))
+    np.testing.assert_array_equal(next_references, relative)
+    assert not np.shares_memory(next_references, references)
 
 
 def test_positive_pressure_stick_force_identity_and_reference() -> None:

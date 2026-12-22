@@ -1,0 +1,16 @@
+[
+  {
+    "operator": 0,
+    "gram_count": 192,
+    "min_dominance_Npm": 3.8146972637153236e-06,
+    "exact_row_gap": 7.693679435760714e-07,
+    "auxiliary_lower": 6.871305393142393e-05
+  },
+  {
+    "operator": 1,
+    "gram_count": 192,
+    "min_dominance_Npm": 3.8146972635993732e-06,
+    "exact_row_gap": 7.69390368304812e-07,
+    "auxiliary_lower": 6.871303150669519e-05
+  }
+]

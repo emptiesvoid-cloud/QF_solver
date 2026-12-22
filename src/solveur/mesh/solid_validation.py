@@ -8,6 +8,7 @@ import numpy as np
 
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.hex8 import Hex8Element
+from solveur.elements.solid.hex8_eas_experimental import Hex8EASExperimentalElement
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.mesh.quality import MeshQuality
 from solveur.mesh.quality_contract import assess_element, wedge6_jacobian_certificate
@@ -44,7 +45,10 @@ def quality_details(
             f"Element {index}: high HEX20 Jacobian variation; sampled ratio "
             f"{metrics['sampled_jacobian_ratio']:.3e}."
         )
-    return {"index": index, "type": element_type, **metrics}, warnings
+    # Keep rejection reports serializable when a quality metric is undefined.
+    # Preserve the measured non-finite value in the geometry error message.
+    reported_metrics = {key: value if np.isfinite(value) else None for key, value in metrics.items()}
+    return {"index": index, "type": element_type, **reported_metrics}, warnings
 
 
 def geometry_error(index: int, element_type: str, coords: np.ndarray) -> str | None:
@@ -61,7 +65,13 @@ def geometry_error(index: int, element_type: str, coords: np.ndarray) -> str | N
         except (TypeError, ValueError, np.linalg.LinAlgError) as exc:
             return f"Element {index}: invalid WEDGE6 geometry: {exc}"
         return None
-    element = {"HEX8": Hex8Element, "HEX20": Hex20Element, "PYRAMID5": Pyramid5Element}.get(element_type)
+    element = {
+        "HEX8": Hex8Element,
+        "HEX8_L1_EXPERIMENTAL": Hex8Element,
+        "HEX8_EAS_EXPERIMENTAL": Hex8EASExperimentalElement,
+        "HEX20": Hex20Element,
+        "PYRAMID5": Pyramid5Element,
+    }.get(element_type)
     if element is None:
         return None
     try:
@@ -73,7 +83,7 @@ def geometry_error(index: int, element_type: str, coords: np.ndarray) -> str | N
 
 def maximum_surface_face(element_type: str) -> int | None:
     """Return the last valid face index for a solid family."""
-    if element_type in {"HEX8", "HEX20"}:
+    if element_type in {"HEX8", "HEX8_EAS_EXPERIMENTAL", "HEX20"}:
         return 5
     if element_type in {"TET4", "TET10"}:
         return 3

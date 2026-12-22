@@ -9,6 +9,10 @@ approver: ""
 
 # BEAM2 - Poutre de Timoshenko 3D
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 ## Chapitres detailles
 
 - [Formulation forte et formulation faible](beam2/formulation_forte_faible.md)

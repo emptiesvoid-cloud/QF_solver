@@ -1,0 +1,9 @@
+{
+  "case": "A",
+  "native_returned": true,
+  "numeric_status": "PASS",
+  "solve_and_save_seconds": 13.15197490004357,
+  "primary": "result.json",
+  "primary_sha256": "4f4ccf148497a5f91b5728a9e9bbe4a02cbba734a5aa5e4e9ee68beb2a929c3b",
+  "producer_pid": 39444
+}

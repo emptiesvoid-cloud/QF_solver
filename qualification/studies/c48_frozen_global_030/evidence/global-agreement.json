@@ -1,0 +1,1821 @@
+{
+  "mechanical_checks": [
+    {
+      "step": 0,
+      "observable": "aster_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "aster_force_export_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "aster_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "aster_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "aster_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-07,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "clamp_force_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 0.0001,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 0.0001,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "cross_current_moment_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 0.0003,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 0.0003,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "cross_resultant_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "energy_common_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "energy_native_rules_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "left_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "left_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 1e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "left_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "left_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-07,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 0,
+      "observable": "tip_uz_m",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0,
+        "limit": 2e-06,
+        "passes": true,
+        "ratio": 0.0,
+        "reference": 0.0
+      },
+      "terra": {
+        "error": 0.0,
+        "limit": 2e-06,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "aster_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.1000537463463774e-13,
+        "limit": 2.0052160396261506e-05,
+        "passes": true,
+        "ratio": 2.044694270005333e-08,
+        "reference": 0.5216039626150508
+      },
+      "terra": {
+        "error": 4.100218542609244e-13,
+        "limit": 2.0052160396261506e-05,
+        "passes": true
+      },
+      "delta_error": 1.6479626286636763e-17
+    },
+    {
+      "step": 12,
+      "observable": "aster_force_export_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 6.969021197607847e-10,
+        "limit": 2.0074999198582078e-05,
+        "passes": true,
+        "ratio": 3.47149264050784e-05,
+        "reference": 7.499919858207507
+      },
+      "terra": {
+        "error": 6.969021197607847e-10,
+        "limit": 2.0074999198582078e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "aster_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 3.6393201647776234e-10,
+        "limit": 1.007207310923837e-07,
+        "passes": true,
+        "ratio": 0.0036132781457270634,
+        "reference": 0.07207310923837063
+      },
+      "terra": {
+        "error": 3.6393201647776234e-10,
+        "limit": 1.007207310923837e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "aster_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.998578042792991e-14,
+        "limit": 2.005215406417847e-05,
+        "passes": true,
+        "ratio": 9.966899498160584e-10,
+        "reference": 0.5215406417846683
+      },
+      "terra": {
+        "error": 1.998578042792991e-14,
+        "limit": 2.005215406417847e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "aster_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.0471098814412994e-12,
+        "limit": 1.5589555160466025e-06,
+        "passes": true,
+        "ratio": 6.716739962514734e-07,
+        "reference": 0.0002717911032093205
+      },
+      "terra": {
+        "error": 1.047109501970539e-12,
+        "limit": 1.5589555160466036e-06,
+        "passes": true
+      },
+      "delta_error": -3.7947076036992655e-19
+    },
+    {
+      "step": 12,
+      "observable": "clamp_force_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.0038636325016536e-09,
+        "limit": 0.037597867719509126,
+        "passes": true,
+        "ratio": 2.6700015011243832e-08,
+        "reference": 7.499573543901825
+      },
+      "terra": {
+        "error": 1.0038636325016536e-09,
+        "limit": 0.037597867719509126,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "cross_current_moment_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 3.473652083756706e-15,
+        "limit": 0.0004043207925230108,
+        "passes": true,
+        "ratio": 8.591326857272651e-12,
+        "reference": 0.5216039626150542
+      },
+      "terra": {
+        "error": 3.473652083756706e-15,
+        "limit": 0.0004043207925230108,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "cross_resultant_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.5862781491814794e-14,
+        "limit": 2.005215406417847e-05,
+        "passes": true,
+        "ratio": 7.910761826906344e-10,
+        "reference": 0.5215406417846683
+      },
+      "terra": {
+        "error": 1.5862781491814794e-14,
+        "limit": 2.005215406417847e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "energy_common_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.5525534377152104e-14,
+        "limit": 2.3589555159508863e-07,
+        "passes": true,
+        "ratio": 1.0820693397799346e-07,
+        "reference": 0.0002717911031901773
+      },
+      "terra": {
+        "error": 2.5525317536717607e-14,
+        "limit": 2.3589555159508882e-07,
+        "passes": true
+      },
+      "delta_error": -2.168404344971009e-19
+    },
+    {
+      "step": 12,
+      "observable": "energy_native_rules_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.914321565849031e-14,
+        "limit": 2.3589555159508863e-07,
+        "passes": true,
+        "ratio": 8.115123633763712e-08,
+        "reference": 0.0002717911031901773
+      },
+      "terra": {
+        "error": 1.9143053028164436e-14,
+        "limit": 2.3589555159508882e-07,
+        "passes": true
+      },
+      "delta_error": -1.6263032587282567e-19
+    },
+    {
+      "step": 12,
+      "observable": "left_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.134470791727332e-13,
+        "limit": 2.0052160396261506e-05,
+        "passes": true,
+        "ratio": 2.0618580292715773e-08,
+        "reference": 0.5216039626150542
+      },
+      "terra": {
+        "error": 4.132484533801359e-13,
+        "limit": 2.0052160396261506e-05,
+        "passes": true
+      },
+      "delta_error": -1.9862579259730698e-16
+    },
+    {
+      "step": 12,
+      "observable": "left_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.2512605688900068e-10,
+        "limit": 1.007207310923837e-07,
+        "passes": true,
+        "ratio": 0.002235151139664675,
+        "reference": 0.07207310923837063
+      },
+      "terra": {
+        "error": 2.2512605688900068e-10,
+        "limit": 1.007207310923837e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "left_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.195531383386249e-15,
+        "limit": 2.005215406417847e-05,
+        "passes": true,
+        "ratio": 2.09230956931516e-10,
+        "reference": 0.5215406417846683
+      },
+      "terra": {
+        "error": 4.195531383386249e-15,
+        "limit": 2.005215406417847e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 12,
+      "observable": "left_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.0471591042199302e-12,
+        "limit": 1.5589555159508865e-06,
+        "passes": true,
+        "ratio": 6.717055704961629e-07,
+        "reference": 0.0002717911031901773
+      },
+      "terra": {
+        "error": 1.047158562118844e-12,
+        "limit": 1.5589555159508884e-06,
+        "passes": true
+      },
+      "delta_error": -5.421010862427522e-19
+    },
+    {
+      "step": 12,
+      "observable": "tip_uz_m",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.894240394903715e-14,
+        "limit": 2.2084525977405944e-06,
+        "passes": true,
+        "ratio": 2.2161401154414064e-08,
+        "reference": 0.0010422629887029717
+      },
+      "terra": {
+        "error": 4.894240394903715e-14,
+        "limit": 2.2084525977405944e-06,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "aster_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.5976792108498652e-13,
+        "limit": 2.6134343035739497e-05,
+        "passes": true,
+        "ratio": 6.113332210666214e-09,
+        "reference": 61.34343035739496
+      },
+      "terra": {
+        "error": 1.4632096513610233e-13,
+        "limit": 2.6134343035739497e-05,
+        "passes": true
+      },
+      "delta_error": -1.3446955948884187e-14
+    },
+    {
+      "step": 437,
+      "observable": "aster_force_export_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.3471142809926565e-07,
+        "limit": 2.8819975827461536e-05,
+        "passes": true,
+        "ratio": 0.008144053607276708,
+        "reference": 881.9975827461534
+      },
+      "terra": {
+        "error": 2.3471142809926565e-07,
+        "limit": 2.8819975827461536e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "aster_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 3.153455733681958e-08,
+        "limit": 1.8552675629619983e-07,
+        "passes": true,
+        "ratio": 0.169973096961139,
+        "reference": 8.552675629619982
+      },
+      "terra": {
+        "error": 3.153455733681958e-08,
+        "limit": 1.8552675629619983e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "aster_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.8006822680861935e-12,
+        "limit": 2.6188948949178057e-05,
+        "passes": true,
+        "ratio": 6.875733239927172e-08,
+        "reference": 61.889489491780544
+      },
+      "terra": {
+        "error": 1.8006822680861935e-12,
+        "limit": 2.6188948949178057e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "aster_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.6161896452260294e-05,
+        "limit": 0.018700431553579134,
+        "passes": true,
+        "ratio": 0.0008642525925647432,
+        "reference": 3.7400463107158273
+      },
+      "terra": {
+        "error": 1.6161896450039848e-05,
+        "limit": 0.01870043155357914,
+        "passes": true
+      },
+      "delta_error": -2.220446049250313e-15
+    },
+    {
+      "step": 437,
+      "observable": "clamp_force_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0016287724573830944,
+        "limit": 4.409877330729619,
+        "passes": true,
+        "ratio": 0.00036934643193660275,
+        "reference": 881.9554661459238
+      },
+      "terra": {
+        "error": 0.0016287724573830944,
+        "limit": 4.409877330729619,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "cross_current_moment_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 6.971829800018256e-07,
+        "limit": 0.012568686204204151,
+        "passes": true,
+        "ratio": 5.546983739387352e-05,
+        "reference": 61.343431021020756
+      },
+      "terra": {
+        "error": 6.971829800018256e-07,
+        "limit": 0.012568686204204151,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "cross_resultant_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.3189244506497253e-12,
+        "limit": 2.6188948949178057e-05,
+        "passes": true,
+        "ratio": 5.03618703144297e-08,
+        "reference": 61.889489491780544
+      },
+      "terra": {
+        "error": 1.3189244506497253e-12,
+        "limit": 2.6188948949178057e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "energy_common_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.74918039028438e-06,
+        "limit": 0.0018701213870946519,
+        "passes": true,
+        "ratio": 0.002539503811387625,
+        "reference": 3.7400427741893036
+      },
+      "terra": {
+        "error": 4.749180389840291e-06,
+        "limit": 0.0018701213870946534,
+        "passes": true
+      },
+      "delta_error": -4.440892098500626e-16
+    },
+    {
+      "step": 437,
+      "observable": "energy_native_rules_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 3.5365265236286803e-06,
+        "limit": 0.0018701213870946519,
+        "passes": true,
+        "ratio": 0.0018910678996740906,
+        "reference": 3.7400427741893036
+      },
+      "terra": {
+        "error": 3.536526521408234e-06,
+        "limit": 0.0018701213870946534,
+        "passes": true
+      },
+      "delta_error": -2.220446049250313e-15
+    },
+    {
+      "step": 437,
+      "observable": "left_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.1381595543054674e-14,
+        "limit": 2.613434310210208e-05,
+        "passes": true,
+        "ratio": 8.181416865738965e-10,
+        "reference": 61.343431021020756
+      },
+      "terra": {
+        "error": 2.000751576485692e-14,
+        "limit": 2.613434310210208e-05,
+        "passes": true
+      },
+      "delta_error": -1.3740797781977546e-15
+    },
+    {
+      "step": 437,
+      "observable": "left_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 5.44188363572954e-10,
+        "limit": 1.8552675629619983e-07,
+        "passes": true,
+        "ratio": 0.0029332069100811457,
+        "reference": 8.552675629619982
+      },
+      "terra": {
+        "error": 5.44188363572954e-10,
+        "limit": 1.8552675629619983e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "left_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 5.160761523380139e-13,
+        "limit": 2.6188948949178057e-05,
+        "passes": true,
+        "ratio": 1.9705874922262242e-08,
+        "reference": 61.889489491780544
+      },
+      "terra": {
+        "error": 5.160761523380139e-13,
+        "limit": 2.6188948949178057e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 437,
+      "observable": "left_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.616254879222012e-05,
+        "limit": 0.01870041387094652,
+        "passes": true,
+        "ratio": 0.0008642882934976484,
+        "reference": 3.7400427741893036
+      },
+      "terra": {
+        "error": 1.6162548789999676e-05,
+        "limit": 0.018700413870946533,
+        "passes": true
+      },
+      "delta_error": -2.220446049250313e-15
+    },
+    {
+      "step": 437,
+      "observable": "tip_uz_m",
+      "same_verdict": true,
+      "sol": {
+        "error": 7.673638220684342e-08,
+        "limit": 2.635919881662734e-05,
+        "passes": true,
+        "ratio": 0.0029111803716294384,
+        "reference": 0.12179599408313668
+      },
+      "terra": {
+        "error": 7.673638220684342e-08,
+        "limit": 2.635919881662734e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "aster_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 5.0590810812812744e-12,
+        "limit": 3.1903906417840005e-05,
+        "passes": true,
+        "ratio": 1.5857246492085813e-07,
+        "reference": 119.03906417840007
+      },
+      "terra": {
+        "error": 5.054417468588701e-12,
+        "limit": 3.1903906417840005e-05,
+        "passes": true
+      },
+      "delta_error": -4.663612692573309e-15
+    },
+    {
+      "step": 453,
+      "observable": "aster_force_export_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 3.4928795194572457e-07,
+        "limit": 3.711424661661249e-05,
+        "passes": true,
+        "ratio": 0.009411155655504586,
+        "reference": 1711.4246616612488
+      },
+      "terra": {
+        "error": 3.4928795194572457e-07,
+        "limit": 3.711424661661249e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "aster_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 6.041772005556495e-08,
+        "limit": 2.700925378025547e-07,
+        "passes": true,
+        "ratio": 0.22369266676938704,
+        "reference": 17.00925378025547
+      },
+      "terra": {
+        "error": 6.041772005556495e-08,
+        "limit": 2.700925378025547e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "aster_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.8542278612326535e-12,
+        "limit": 3.230835914611816e-05,
+        "passes": true,
+        "ratio": 8.834332465861511e-08,
+        "reference": 123.0835914611816
+      },
+      "terra": {
+        "error": 2.8542278612326535e-12,
+        "limit": 3.230835914611816e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "aster_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0004163933242260498,
+        "limit": 0.06943341011621491,
+        "passes": true,
+        "ratio": 0.005997016760794364,
+        "reference": 13.886642023242981
+      },
+      "terra": {
+        "error": 0.00041639332425269515,
+        "limit": 0.06943341011621479,
+        "passes": true
+      },
+      "delta_error": 2.6645352591003757e-14
+    },
+    {
+      "step": 453,
+      "observable": "clamp_force_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.011830288256820748,
+        "limit": 8.55677788335003,
+        "passes": true,
+        "ratio": 0.001382563438959937,
+        "reference": 1711.335576670006
+      },
+      "terra": {
+        "error": 0.011830288256820748,
+        "limit": 8.55677788335003,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "cross_current_moment_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.7363928674359855e-05,
+        "limit": 0.02410781625249014,
+        "passes": true,
+        "ratio": 0.0007202613663759903,
+        "reference": 119.0390812624507
+      },
+      "terra": {
+        "error": 1.7363928674359855e-05,
+        "limit": 0.02410781625249014,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "cross_resultant_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.889254138304599e-12,
+        "limit": 3.230835914611816e-05,
+        "passes": true,
+        "ratio": 1.5133093315548464e-07,
+        "reference": 123.0835914611816
+      },
+      "terra": {
+        "error": 4.889254138304599e-12,
+        "limit": 3.230835914611816e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "energy_common_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 6.252502055303921e-05,
+        "limit": 0.0069433981889343395,
+        "passes": true,
+        "ratio": 0.00900495965400415,
+        "reference": 13.886596377868678
+      },
+      "terra": {
+        "error": 6.252502055126286e-05,
+        "limit": 0.006943398188934343,
+        "passes": true
+      },
+      "delta_error": -1.7763568394002505e-15
+    },
+    {
+      "step": 453,
+      "observable": "energy_native_rules_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.564537430340465e-05,
+        "limit": 0.0069433981889343395,
+        "passes": true,
+        "ratio": 0.006573924332346295,
+        "reference": 13.886596377868678
+      },
+      "terra": {
+        "error": 4.564537427143023e-05,
+        "limit": 0.006943398188934343,
+        "passes": true
+      },
+      "delta_error": -3.197442310920451e-14
+    },
+    {
+      "step": 453,
+      "observable": "left_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.41969648683087e-12,
+        "limit": 3.190390812624507e-05,
+        "passes": true,
+        "ratio": 1.3853150746742216e-07,
+        "reference": 119.0390812624507
+      },
+      "terra": {
+        "error": 4.3790635057777695e-12,
+        "limit": 3.190390812624507e-05,
+        "passes": true
+      },
+      "delta_error": -4.063298105310022e-14
+    },
+    {
+      "step": 453,
+      "observable": "left_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.0451320943605116e-09,
+        "limit": 2.700925378025547e-07,
+        "passes": true,
+        "ratio": 0.0038695333934939467,
+        "reference": 17.00925378025547
+      },
+      "terra": {
+        "error": 1.0451320943605116e-09,
+        "limit": 2.700925378025547e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "left_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.0875795218264226e-12,
+        "limit": 3.230835914611816e-05,
+        "passes": true,
+        "ratio": 6.461422297508552e-08,
+        "reference": 123.0835914611816
+      },
+      "terra": {
+        "error": 2.0875795218264226e-12,
+        "limit": 3.230835914611816e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 453,
+      "observable": "left_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0004164060359332922,
+        "limit": 0.0694331818893434,
+        "passes": true,
+        "ratio": 0.005997219551264755,
+        "reference": 13.886596377868678
+      },
+      "terra": {
+        "error": 0.00041640603592973946,
+        "limit": 0.06943318188934343,
+        "passes": true
+      },
+      "delta_error": -3.552713678800501e-15
+    },
+    {
+      "step": 453,
+      "observable": "tip_uz_m",
+      "same_verdict": true,
+      "sol": {
+        "error": 5.079862318013717e-07,
+        "limit": 4.84519826406786e-05,
+        "passes": true,
+        "ratio": 0.010484322913442229,
+        "reference": 0.23225991320339298
+      },
+      "terra": {
+        "error": 5.079862318013717e-07,
+        "limit": 4.84519826406786e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "aster_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.59957381081795e-10,
+        "limit": 3.748500023190916e-05,
+        "passes": true,
+        "ratio": 4.267237030603805e-06,
+        "reference": 174.85000231909157
+      },
+      "terra": {
+        "error": 1.6002288424768878e-10,
+        "limit": 3.748500023190916e-05,
+        "passes": true
+      },
+      "delta_error": 6.550316589378744e-14
+    },
+    {
+      "step": 463,
+      "observable": "aster_force_export_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 4.876811471528852e-07,
+        "limit": 4.5135594196207646e-05,
+        "passes": true,
+        "ratio": 0.010804801749876173,
+        "reference": 2513.5594196207644
+      },
+      "terra": {
+        "error": 4.876811471528852e-07,
+        "limit": 4.5135594196207646e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "aster_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 8.742691065160806e-08,
+        "limit": 3.5946319325813425e-07,
+        "passes": true,
+        "ratio": 0.24321519502227837,
+        "reference": 25.946319325813427
+      },
+      "terra": {
+        "error": 8.742691065160806e-08,
+        "limit": 3.5946319325813425e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "aster_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 6.285425276276219e-12,
+        "limit": 3.8775463104248045e-05,
+        "passes": true,
+        "ratio": 1.620980066537908e-07,
+        "reference": 187.75463104248047
+      },
+      "terra": {
+        "error": 6.285425276276219e-12,
+        "limit": 3.8775463104248045e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "aster_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0015095024567983728,
+        "limit": 0.14651278727031347,
+        "passes": true,
+        "ratio": 0.010302871748753013,
+        "reference": 29.30251745406269
+      },
+      "terra": {
+        "error": 0.0015095024567806092,
+        "limit": 0.14651278727031353,
+        "passes": true
+      },
+      "delta_error": -1.7763568394002505e-14
+    },
+    {
+      "step": 463,
+      "observable": "clamp_force_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.03720161772384125,
+        "limit": 12.567159024245809,
+        "passes": true,
+        "ratio": 0.0029602249523594157,
+        "reference": 2513.411804849162
+      },
+      "terra": {
+        "error": 0.03720161772384125,
+        "limit": 12.567159024245809,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "cross_current_moment_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.00010656950723235412,
+        "limit": 0.035270021577741215,
+        "passes": true,
+        "ratio": 0.003021532238007185,
+        "reference": 174.85010788870605
+      },
+      "terra": {
+        "error": 0.00010656950723235412,
+        "limit": 0.035270021577741215,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "cross_resultant_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 5.242925639364464e-12,
+        "limit": 3.8775463104248045e-05,
+        "passes": true,
+        "ratio": 1.3521245704451883e-07,
+        "reference": 187.75463104248047
+      },
+      "terra": {
+        "error": 5.242925639364464e-12,
+        "limit": 3.8775463104248045e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "energy_common_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.00026088370966093066,
+        "limit": 0.014651266449250782,
+        "passes": true,
+        "ratio": 0.01780622245623493,
+        "reference": 29.302332898501565
+      },
+      "terra": {
+        "error": 0.0002608837097000105,
+        "limit": 0.014651266449250787,
+        "passes": true
+      },
+      "delta_error": 3.907985046680551e-14
+    },
+    {
+      "step": 463,
+      "observable": "energy_native_rules_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.00018455556112684235,
+        "limit": 0.014651266449250782,
+        "passes": true,
+        "ratio": 0.012596560288225454,
+        "reference": 29.302332898501565
+      },
+      "terra": {
+        "error": 0.00018455556112684235,
+        "limit": 0.014651266449250787,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "left_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.5913315485299642e-10,
+        "limit": 3.748501078887061e-05,
+        "passes": true,
+        "ratio": 4.245247673778007e-06,
+        "reference": 174.85010788870605
+      },
+      "terra": {
+        "error": 1.591942171116353e-10,
+        "limit": 3.748501078887061e-05,
+        "passes": true
+      },
+      "delta_error": 6.10622586388823e-14
+    },
+    {
+      "step": 463,
+      "observable": "left_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.8571296452060291e-09,
+        "limit": 3.5946319325813425e-07,
+        "passes": true,
+        "ratio": 0.005166397227969888,
+        "reference": 25.946319325813427
+      },
+      "terra": {
+        "error": 1.8571296452060291e-09,
+        "limit": 3.5946319325813425e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "left_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.1023962714475144e-12,
+        "limit": 3.8775463104248045e-05,
+        "passes": true,
+        "ratio": 2.84302541657263e-08,
+        "reference": 187.75463104248047
+      },
+      "terra": {
+        "error": 1.1023962714475144e-12,
+        "limit": 3.8775463104248045e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 463,
+      "observable": "left_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.00150953470473425,
+        "limit": 0.14651186449250783,
+        "passes": true,
+        "ratio": 0.010303156744083638,
+        "reference": 29.302332898501565
+      },
+      "terra": {
+        "error": 0.0015095347047662244,
+        "limit": 0.1465118644925079,
+        "passes": true
+      },
+      "delta_error": 3.197442310920451e-14
+    },
+    {
+      "step": 463,
+      "observable": "tip_uz_m",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.3894800954816766e-06,
+        "limit": 6.841885690827689e-05,
+        "passes": true,
+        "ratio": 0.02030843773587784,
+        "reference": 0.33209428454138445
+      },
+      "terra": {
+        "error": 1.3894800954816766e-06,
+        "limit": 6.841885690827689e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "aster_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 3.649351498897032e-11,
+        "limit": 4.233102670111572e-05,
+        "passes": true,
+        "ratio": 8.620985086574443e-07,
+        "reference": 223.3102670111572
+      },
+      "terra": {
+        "error": 3.6509058127379867e-11,
+        "limit": 4.233102670111572e-05,
+        "passes": true
+      },
+      "delta_error": 1.5543138409549653e-14
+    },
+    {
+      "step": 471,
+      "observable": "aster_force_export_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 6.207881994337498e-07,
+        "limit": 5.2098242885870055e-05,
+        "passes": true,
+        "ratio": 0.011915722393818358,
+        "reference": 3209.824288587006
+      },
+      "terra": {
+        "error": 6.207881994337498e-07,
+        "limit": 5.2098242885870055e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "aster_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 1.0236167659672233e-07,
+        "limit": 4.45950924344179e-07,
+        "passes": true,
+        "ratio": 0.22953574263189766,
+        "reference": 34.5950924344179
+      },
+      "terra": {
+        "error": 1.0236167659672233e-07,
+        "limit": 4.45950924344179e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "aster_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 8.456778114010634e-12,
+        "limit": 4.503395080566406e-05,
+        "passes": true,
+        "ratio": 1.8778672452044776e-07,
+        "reference": 250.33950805664062
+      },
+      "terra": {
+        "error": 8.456778114010634e-12,
+        "limit": 4.503395080566406e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "aster_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0028445290612779672,
+        "limit": 0.23283536899656881,
+        "passes": true,
+        "ratio": 0.01221691134614469,
+        "reference": 46.56703379931376
+      },
+      "terra": {
+        "error": 0.0028445290612779672,
+        "limit": 0.23283536899656881,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "clamp_force_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.07695382834095464,
+        "limit": 16.04815401098509,
+        "passes": true,
+        "ratio": 0.004795182566685185,
+        "reference": 3209.610802197018
+      },
+      "terra": {
+        "error": 0.07695382834095464,
+        "limit": 16.04815401098509,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "cross_current_moment_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0003234590572715877,
+        "limit": 0.04496211763327558,
+        "passes": true,
+        "ratio": 0.00719403520781241,
+        "reference": 223.31058816637787
+      },
+      "terra": {
+        "error": 0.0003234590572715877,
+        "limit": 0.04496211763327558,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "cross_resultant_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 6.1912662374946076e-12,
+        "limit": 4.503395080566406e-05,
+        "passes": true,
+        "ratio": 1.3747997070503333e-07,
+        "reference": 250.33950805664062
+      },
+      "terra": {
+        "error": 6.1912662374946076e-12,
+        "limit": 4.503395080566406e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "energy_common_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0006167440164333016,
+        "limit": 0.023283406707633774,
+        "passes": true,
+        "ratio": 0.02648856433157154,
+        "reference": 46.56661341526755
+      },
+      "terra": {
+        "error": 0.0006167440164119853,
+        "limit": 0.023283406707633795,
+        "passes": true
+      },
+      "delta_error": -2.1316282072803006e-14
+    },
+    {
+      "step": 471,
+      "observable": "energy_native_rules_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.00042038404621536074,
+        "limit": 0.023283406707633774,
+        "passes": true,
+        "ratio": 0.0180550918297335,
+        "reference": 46.56661341526755
+      },
+      "terra": {
+        "error": 0.0004203840461727282,
+        "limit": 0.023283406707633795,
+        "passes": true
+      },
+      "delta_error": -4.263256414560601e-14
+    },
+    {
+      "step": 471,
+      "observable": "left_current_moment_balance_Nm",
+      "same_verdict": true,
+      "sol": {
+        "error": 3.586824591738089e-11,
+        "limit": 4.2331058816637784e-05,
+        "passes": true,
+        "ratio": 8.473269254319536e-07,
+        "reference": 223.31058816637787
+      },
+      "terra": {
+        "error": 3.579630398174329e-11,
+        "limit": 4.2331058816637784e-05,
+        "passes": true
+      },
+      "delta_error": -7.194193563759609e-14
+    },
+    {
+      "step": 471,
+      "observable": "left_free_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.016985237888172e-09,
+        "limit": 4.45950924344179e-07,
+        "passes": true,
+        "ratio": 0.0045228861019951366,
+        "reference": 34.5950924344179
+      },
+      "terra": {
+        "error": 2.016985237888172e-09,
+        "limit": 4.45950924344179e-07,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "left_resultant_balance_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.4302316670762636e-12,
+        "limit": 4.503395080566406e-05,
+        "passes": true,
+        "ratio": 5.396443402364346e-08,
+        "reference": 250.33950805664062
+      },
+      "terra": {
+        "error": 2.4302316670762636e-12,
+        "limit": 4.503395080566406e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "left_terminal_force_export_L2_N",
+      "same_verdict": true,
+      "sol": {
+        "error": 8.822092202009753e-15,
+        "limit": 5.209797240013819e-05,
+        "passes": true,
+        "ratio": 1.6933657483350258e-10,
+        "reference": 3209.797240013819
+      },
+      "terra": {
+        "error": 8.822092202009753e-15,
+        "limit": 5.209797240013819e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    },
+    {
+      "step": 471,
+      "observable": "left_work_balance_J",
+      "same_verdict": true,
+      "sol": {
+        "error": 0.0028445699802048807,
+        "limit": 0.23283326707633775,
+        "passes": true,
+        "ratio": 0.012217197378724438,
+        "reference": 46.56661341526755
+      },
+      "terra": {
+        "error": 0.0028445699801196156,
+        "limit": 0.23283326707633795,
+        "passes": true
+      },
+      "delta_error": -8.526512829121202e-14
+    },
+    {
+      "step": 471,
+      "observable": "tip_uz_m",
+      "same_verdict": true,
+      "sol": {
+        "error": 2.4635913182247116e-06,
+        "limit": 8.426006470457167e-05,
+        "passes": true,
+        "ratio": 0.029237947144503503,
+        "reference": 0.41130032352285834
+      },
+      "terra": {
+        "error": 2.4635913182247116e-06,
+        "limit": 8.426006470457167e-05,
+        "passes": true
+      },
+      "delta_error": 0.0
+    }
+  ],
+  "disagreements": [],
+  "qf_native_same": true,
+  "aster_native_same": true,
+  "sol_global": "PASS",
+  "terra_global": "PASS",
+  "sol_local": "FAIL",
+  "terra_local": false,
+  "sol_local_by_level": [
+    0,
+    0,
+    570352,
+    578368,
+    579919,
+    580271
+  ],
+  "terra_local_by_level": [
+    0,
+    0,
+    570352,
+    578368,
+    579919,
+    580271
+  ],
+  "local_counts_agree": true,
+  "guard_coverage": [
+    1063,
+    1063
+  ],
+  "guard_certified_same": true,
+  "guard_disagreements": [],
+  "terra_terminal_local": {
+    "count9": 580271,
+    "count6": 386747,
+    "per6": {
+      "xx": 64511,
+      "yy": 64204,
+      "zz": 64508,
+      "xy": 64510,
+      "yz": 64507,
+      "xz": 64507
+    },
+    "max_abs_Pa": 935.6121719926596,
+    "max_ratio": 4380677.827089423,
+    "within_1e_6": 0,
+    "within_1e_3": 3,
+    "nearest_threshold": [
+      {
+        "index": [
+          4563,
+          12,
+          1,
+          1
+        ],
+        "ratio": 0.9994245426403114,
+        "delta_Pa": 9.994955992453924e-05,
+        "limit_Pa": 0.00010000710975186713
+      },
+      {
+        "index": [
+          4461,
+          4,
+          0,
+          2
+        ],
+        "ratio": 0.999299012511447,
+        "delta_Pa": 0.00013188074808567762,
+        "limit_Pa": 0.00013197325968954354
+      },
+      {
+        "index": [
+          4461,
+          4,
+          2,
+          0
+        ],
+        "ratio": 0.999299012511447,
+        "delta_Pa": 0.00013188074808567762,
+        "limit_Pa": 0.00013197325968954354
+      },
+      {
+        "index": [
+          4545,
+          6,
+          1,
+          1
+        ],
+        "ratio": 1.001342380987006,
+        "delta_Pa": 0.00010018530724664743,
+        "limit_Pa": 0.00010005100068559616
+      },
+      {
+        "index": [
+          4580,
+          6,
+          2,
+          1
+        ],
+        "ratio": 1.0124548679951701,
+        "delta_Pa": 0.00010125405020744438,
+        "limit_Pa": 0.00010000845806385851
+      }
+    ],
+    "asymmetry_Pa": 0.0
+  },
+  "terra_terminal_export": {
+    "count9": 0,
+    "count6": 0,
+    "per6": {
+      "xx": 0,
+      "yy": 0,
+      "zz": 0,
+      "xy": 0,
+      "yz": 0,
+      "xz": 0
+    },
+    "max_abs_Pa": 0.0,
+    "max_ratio": 0.0,
+    "within_1e_6": 0,
+    "within_1e_3": 0,
+    "nearest_threshold": [
+      {
+        "index": [
+          4607,
+          13,
+          2,
+          2
+        ],
+        "ratio": 0.0,
+        "delta_Pa": 0.0,
+        "limit_Pa": 0.00011772087481113426
+      },
+      {
+        "index": [
+          4607,
+          13,
+          2,
+          1
+        ],
+        "ratio": 0.0,
+        "delta_Pa": 0.0,
+        "limit_Pa": 0.00010021358838430105
+      },
+      {
+        "index": [
+          4607,
+          13,
+          2,
+          0
+        ],
+        "ratio": 0.0,
+        "delta_Pa": 0.0,
+        "limit_Pa": 0.00010118942117004755
+      },
+      {
+        "index": [
+          4607,
+          13,
+          1,
+          2
+        ],
+        "ratio": 0.0,
+        "delta_Pa": 0.0,
+        "limit_Pa": 0.00010021358838430105
+      },
+      {
+        "index": [
+          4607,
+          13,
+          1,
+          1
+        ],
+        "ratio": 0.0,
+        "delta_Pa": 0.0,
+        "limit_Pa": 0.00010009381243461095
+      }
+    ],
+    "asymmetry_Pa": 0.0,
+    "max_coordinate_m": 2.220988084178258e-16
+  }
+}

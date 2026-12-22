@@ -1,0 +1,56 @@
+{
+  "scope_id": "MITC3-MODAL-030-24x6",
+  "status": "QUALIFIED_BOUNDED",
+  "owner_decision": "ACCEPT_INSTALLED_PUBLIC_WITNESS",
+  "decision_source": "Explicit Owner approval for the frozen model of dev-9ba18475a174",
+  "loaded_model_sha256": "72975a281f8fbbb8e84c96c5482db31f5f70ea1173490cdaab2289bb192ff074",
+  "input_json_sha256": "f09e6dbb0abe8c6d04e19352f5705d231cefa1233f68643357034432ab8004ca",
+  "analysis": "modal",
+  "method": "eigh",
+  "target_modes": 6,
+  "guard_modes": 1,
+  "modal_eigenpair_refinement_iterations": 0,
+  "experimental_exact_mitc3_modal_guard": true,
+  "exact_guard_tolerance": 1e-07,
+  "exact_guard_threshold_inclusive": true,
+  "reduced_operator_digests": {
+    "K": "cc8319c495a8e55b7e83c7b6f1473c311c93537278542824f3234fc4ca6102b0",
+    "M": "d39d296f8b825613f9c17909f2df4127991d86a560f53d7c33545a026a385dcd"
+  },
+  "reference": {
+    "lot": "dev-e96b4a59bec7",
+    "solver": "Code_Aster 18.1.0 DKT/TRIA3",
+    "archive_sha256": "2273a941e54875aa5b0b29dc118f5ec9ef38e127300014ce81008321908087aa",
+    "capture_sha256": "32c258296935275f843c2b7812882ec2e1dcc6ae7e0b2d59713ea77c7ead8c20"
+  },
+  "public_execution": {
+    "lot": "dev-9ba18475a174",
+    "candidate": "b997f07cc417be369c87f9cef06f87f7d5056cca",
+    "controller": "8bb6b9c352bbdf2a91325b6995156617f1d8a364",
+    "wheel_sha256": "f27cc849ada31b5f5abe393027d0ec3fab8d64e658591bf804018fd6db4655a0",
+    "manifest_sha256": "cc0e5c9851f28c124379fb83d916dcf20813cf2a60f6922c29ab5ec7da653b03",
+    "archive_sha256": "db4adbc7dceae264710251f4ce7e0e5a9330c2ed6e4fdd0a597269010c56f30d",
+    "receipt_sha256": "f9a3b49564ccf93d209b6653eddba68dffa4664cf9e042eacab45b1692284cee",
+    "ledger_sha256": "43fda1ea99e4c4e7811b5f21c53700a9ee238553ec1a99ec81eef50df36506bf",
+    "attempts": 1,
+    "attempt_limit": 1,
+    "retries": 0,
+    "replay_metrics_sha256": "3efde296465859ecf5496aab21b69a1c96613a0faea4492cc98c9e12c84c4dc3",
+    "native_result_sha256": "ba921aefe8cca8ecc5fbd54ed2ec758cf61c07bf0818b1b35b57bef29ddfb518",
+    "public_route": "EXPERIMENTAL_ROUTE",
+    "public_result": "PASS",
+    "run_verdict": "WARNING",
+    "warnings": [
+      "Maturity 'experimental' is used under profile 'quick'.",
+      "Qualification scope 'mitc3-modal' is not readiness PASS."
+    ],
+    "coverage": {
+      "aster_pairs": 7,
+      "guard": 1,
+      "qf_pairs": 7,
+      "target": 6
+    },
+    "exact_guard_result": "PASS_CERTIFIED",
+    "mechanical_verdict": "PASS"
+  }
+}

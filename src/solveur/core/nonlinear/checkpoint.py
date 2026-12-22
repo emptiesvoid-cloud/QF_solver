@@ -8,6 +8,8 @@ restart.
 
 from __future__ import annotations
 
+from solveur.experimental.tet10_update import validate_checkpoint_representation
+
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -418,6 +420,7 @@ class NonlinearCheckpointSession:
         prepared = accepted_state.detached_copy()
         validate_checkpoint_accepted_state(prepared, expected_step=step)
         prepared.validate()
+        validate_checkpoint_representation(self.model, prepared)
         topology = build_state_topology(self.model, prepared)
         signature = model_signature_v2(self.model, topology) if self.model is not None else self.signature
         formulation_metadata = _formulation_checkpoint_metadata(self.model)

@@ -1,0 +1,12 @@
+from code_aster.Commands import DEBUT, DYNA_VIBRA, FIN
+
+DEBUT()
+
+import sys
+sys.path.insert(0, "/case")
+from aster_model import build_model, result_frames, write_native
+
+case = build_model()
+response = DYNA_VIBRA(**case["keywords"])
+write_native(case, result_frames(response), "DYNA_VIBRA")
+FIN()

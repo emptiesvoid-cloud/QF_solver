@@ -91,8 +91,9 @@ Fiche controlee : `qualification/reviews/tet4_total_lagrangian_independent_revie
 
 ### Figures de preuve
 
-![Figure de preuve](../assets/reviews/mitc3_laminate_code_aster_comparison.png)
-*docs/assets/reviews/mitc3_laminate_code_aster_comparison.png*
+![Dynamique stratifiée mince](../assets/reviews/mitc3_laminate_code_aster_comparison.png)
+
+Pour le sous-périmètre mince plan, la référence DKT concerne la comparaison des réponses modales, Newmark et harmoniques. Le dossier présenté ici reste en attente de décision pour la cible stable.
 
 ### Criteres
 
@@ -139,10 +140,12 @@ Fiche controlee : `qualification/reviews/mitc3_laminate_dynamic_dkt_thin_owner_r
 
 ### Figures de preuve
 
-![Figure de preuve](../assets/reviews/mitc3_curved_laminate_code_aster_convergence.png)
-*docs/assets/reviews/mitc3_curved_laminate_code_aster_convergence.png*
-![Figure de preuve](../assets/reviews/mitc3_curved_laminate_code_aster_deformation.png)
-*docs/assets/reviews/mitc3_curved_laminate_code_aster_deformation.png*
+![Convergence MITC3 courbe](../assets/reviews/mitc3_curved_laminate_code_aster_convergence.png)
+
+Le suivi courbe mixte et transverse distingue la corrélation des observables du contrôle de convergence spatiale. Sur 64 × 32, l’écart vectoriel avec Code_Aster DST est de 0,578 %. La décision de ce dossier reste en attente.
+![Déformée MITC3 courbe](../assets/reviews/mitc3_curved_laminate_code_aster_deformation.png)
+
+Les champs de déplacement du stratifié courbe comparent UX/UZ sur les mêmes facettes. Le contrôle 96 × 48 porte sur les incréments de maillage et ne démontre pas à lui seul une identité de formulation.
 
 ### Criteres
 

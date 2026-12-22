@@ -2,7 +2,7 @@
 site_name: QF Solver
 site_description: Open-source Python FEM/FEA solver for structural mechanics and dynamics
 site_author: Quentin Farinazzo
-site_url: https://qfsolver.org/
+site_url: https://emptiesvoid-cloud.github.io/QF_solver/
 
 repo_name: emptiesvoid-cloud/QF_solver
 repo_url: https://github.com/emptiesvoid-cloud/QF_solver
@@ -22,6 +22,7 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   features:
     - navigation.tabs
@@ -37,11 +38,13 @@ nav:
       - Home: index.md
   - Getting Started:
       - Installation: getting-started/installation.md
-      - Quick Start: getting-started/quickstart.md
+      - First checks in 0.3.0: getting-started/0.3.0.md
+      - Classic TET4 example: getting-started/quickstart.md
       - Nonlinear Example: getting-started/nonlinear-example.md
       - When to Use QF Solver: getting-started/when-to-use-qf-solver.md
   - Capabilities:
       - Overview: capabilities/index.md
+      - 0.3.0 capability matrix: capabilities/0.3.0.md
       - Elements and Connections:
           - Element families: elements/index.md
           - TET4: elements/tet4.md
@@ -73,6 +76,8 @@ nav:
       - Runnable examples: examples/index.md
       - Demonstrations: demonstrations/index.md
   - Verification & Validation:
+      - 0.3.0 scope and evidence: verification/0.3.0.md
+      - What you can reproduce: verification/reproduction-0.3.0.md
       - V&V and Maturity: verification/evidence-and-maturity.md
       - 0.2.10 Verification Summary: verification/0_2_10/README.md
       - 0.2.11 Verification Summary: verification/0_2_11/README.md
@@ -96,12 +101,16 @@ nav:
       - QF Solver vs scikit-fem: comparisons/qf-vs-scikit-fem.md
       - QF Solver vs SfePy: comparisons/qf-vs-sfepy.md
   - Project:
+      - What's New 0.3.0: whats-new/0.3.0.md
       - What's New 0.2.12: whats-new/0.2.12.md
       - 0.2.12 Preparation (historical): whats-new/0.2.12-preparation.md
       - What's New 0.2.11: whats-new/0.2.11.md
       - What's New 0.2.10: whats-new/0.2.10.md
       - What's New 0.2.8: whats-new/0.2.8.md
       - Roadmap: reference/feuille_de_route.md
+
+hooks:
+  - export_media.py
 
 plugins:
   - search

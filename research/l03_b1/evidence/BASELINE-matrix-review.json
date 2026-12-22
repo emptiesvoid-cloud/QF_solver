@@ -1,0 +1,2921 @@
+{
+  "baseline": "ubuntu-latest__3.13/direct",
+  "cross_platform_limit": 1e-08,
+  "failure": null,
+  "results": [
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "fc6655f110209b0826d1f5a8f9037f252eaf2d3e07ef520e13a26b850892eb2e",
+        "compared_steps": 998,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 2
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.10",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_001]",
+          "solveur": "[LOCAL_PATH_WITHHELD_002]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "d9056d4274617fbfa6fcf5553a4468311a669043cd5685374e3c050ab061a055",
+        "compared_steps": 992,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 8
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.10",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_003]",
+          "solveur": "[LOCAL_PATH_WITHHELD_004]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "d4414eb733ae90657ac040d8ed27eb324907a0f9591c4a5d60e5ff661267c397",
+        "compared_steps": 989,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 11
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.11",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_005]",
+          "solveur": "[LOCAL_PATH_WITHHELD_006]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "fce87d875f92ef722d43bde2b33c56698d777f30b20b50d9e3423da83c2fc4ea",
+        "compared_steps": 995,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 5
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.11",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_007]",
+          "solveur": "[LOCAL_PATH_WITHHELD_008]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "32a68c2d0a9d5a3a21a783249fb4ee749598d834827287751934aea49ea0c06f",
+        "compared_steps": 987,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 13
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.12",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_009]",
+          "solveur": "[LOCAL_PATH_WITHHELD_010]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "fae104dd5cc54837e17a864c2123ad48a20ce5711c8543f7885dfdd29ce283b7",
+        "compared_steps": 988,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 12
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.12",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_011]",
+          "solveur": "[LOCAL_PATH_WITHHELD_012]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "110564f3b9c8c4366af41d8f94324a48ce9e9ea48fae8fe369a541cead6daced",
+        "compared_steps": 996,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 4
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.13",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_013]",
+          "solveur": "[LOCAL_PATH_WITHHELD_014]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "ubuntu-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "a461eca9a80c3774bf5e505b1243596d6b3f6a257bbd189ffcd0a4dfa5de88ed",
+        "compared_steps": 994,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 6
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "ubuntu-latest__3.13",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_015]",
+          "solveur": "[LOCAL_PATH_WITHHELD_016]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "1e8d378e3851ac56fc309dca72bec3f94dfd3b31dd1157440778efc94a3689c0",
+        "compared_steps": 985,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.10",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.10",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "be958468b78f680604926c4e87d0923b80605ff0692938cc0d636e39f77608f2",
+        "compared_steps": 990,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 10
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.10",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "2b61044547e5a4c0d8af2d5c0e1950d45aa2159dd1ace23ee27aaf3f9e6b743a",
+        "compared_steps": 991,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 9
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.11",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.11",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "039dd007949bd70fdaa7689c15f073f21ef59163bad38c64123098072fbe1337",
+        "compared_steps": 990,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 10
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.11",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "0f8655f41777b4ebe6c6bab1ce7a402cc37514c353cd9361fa4141ebca4a460a",
+        "compared_steps": 989,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 11
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.12",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.12",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "0f8655f41777b4ebe6c6bab1ce7a402cc37514c353cd9361fa4141ebca4a460a",
+        "compared_steps": 989,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 11
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.12",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "f31bf8d49cbfeee3a1cdddc888486fd099b598fb3daa8edf84506320b1803859",
+        "compared_steps": 988,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 12
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "direct"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.13",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_017]",
+          "solveur": "[LOCAL_PATH_WITHHELD_018]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "direct"
+    },
+    {
+      "case": "tet4_uniaxial",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "reaction": 0.0,
+        "strain": 0.0,
+        "stress": 0.0
+      },
+      "review": {
+        "external_work_half_j": 1.0612244897959184e-05,
+        "free_residual_n": 0.0,
+        "maximum_reaction_error_n": 5.684341886080801e-13,
+        "maximum_strain_compatibility_error": 0.0,
+        "maximum_stress_error_pa": 0.0,
+        "maximum_support_displacement_m": 0.0,
+        "moment_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reconstructed_energy_j": 1.0612244897959184e-05,
+        "reference_energy_j": 1.0612244897959184e-05,
+        "resultant_n": [
+          5.684341886080801e-13,
+          0.0,
+          0.0
+        ],
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "traceability": {
+          "covered_formula_count": 0,
+          "covered_requirement_count": 13,
+          "formula_count": 6,
+          "orphan_formulas": [],
+          "orphan_requirements": [],
+          "requirement_count": 13,
+          "scope": "tet4-linear-static",
+          "scope_status": "qualified",
+          "status": "FAIL"
+        },
+        "ux_m": 2.122448979591837e-08,
+        "ux_relative_error": 0.0
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet10_vertex",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "point": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 0.0,
+        "force_error": 8.563548978601147e-17,
+        "free_residual_error": 0.0,
+        "moment_error": 0.0,
+        "reconstructed_energy_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS",
+        "stress_error": 1.8189894035458566e-16
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "mitc4_membrane",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "displacement": 0.0,
+        "membrane_force": 0.0,
+        "membrane_strain": 0.0,
+        "reaction": 0.0
+      },
+      "review": {
+        "displacement_error": 1.734723475976807e-16,
+        "force_error": 1.1631705747361534e-16,
+        "free_residual_error": 1.1449174941446927e-16,
+        "moment_error": 1.1795865526758112e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "eigenvalue_error": 1.644601627272003e-16,
+        "frequency_error": 0.0,
+        "mass_normalization_error": 2.220446049250313e-16,
+        "residual_error": 0.0,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_modal_three",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "doublet_projector": 0.0,
+        "eigenvalue": 0.0,
+        "frequency": 0.0,
+        "mass_gram": 0.0
+      },
+      "review": {
+        "doublet_projector_error": 2.220446049250313e-16,
+        "frequency_and_eigenvalue_error": 1.4390264238630022e-16,
+        "mass_gram_error": 2.220446049250313e-16,
+        "modal_residual_error": 1.4168875558035715e-16,
+        "run_verdict": "WARNING",
+        "status": "PASS"
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_newmark",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "run_verdict": "WARNING",
+        "signed_displacement_error": 1.2332799712022613e-14,
+        "signed_velocity_error": 1.2130085737945508e-14,
+        "status": "PASS",
+        "total_energy_error": 6.032362817881666e-15
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "tet4_restart",
+      "cell": "windows-latest__3.13",
+      "cross_platform_normalized_errors": {
+        "history": 0.0
+      },
+      "review": {
+        "checkpoint_sha256": "039dd007949bd70fdaa7689c15f073f21ef59163bad38c64123098072fbe1337",
+        "compared_steps": 990,
+        "limit": 1e-08,
+        "normalized_errors": {
+          "checkpoint_acceleration": 0.0,
+          "checkpoint_displacement": 0.0,
+          "checkpoint_velocity": 0.0,
+          "displacement": 0.0,
+          "total_energy": 0.0,
+          "velocity": 0.0
+        },
+        "restart_step": 10
+      },
+      "run_verdict": "WARNING",
+      "wheel_path": "from-sdist"
+    },
+    {
+      "case": "invalid_connectivity",
+      "cell": "windows-latest__3.13",
+      "review": {
+        "exception": "InputValidationError",
+        "message": "Invalid model JSON:\n- elements[0].nodes[3] references node 99, outside 0..3.",
+        "origins": {
+          "qf_solver": "[LOCAL_PATH_WITHHELD_019]",
+          "solveur": "[LOCAL_PATH_WITHHELD_020]"
+        },
+        "solve_called": false,
+        "state": "EXPECTED_REJECTION"
+      },
+      "run_verdict": null,
+      "wheel_path": "from-sdist"
+    }
+  ],
+  "schema": "qf-l01-ci-matrix-review-v1",
+  "state": "PASS"
+}

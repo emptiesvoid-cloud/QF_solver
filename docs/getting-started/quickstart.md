@@ -9,8 +9,10 @@ approver: ""
 
 # First calculation
 
-These examples follow QF Solver 0.2.12 on `main`. Use the
-[installation guide](installation.md) to set up the matching source and examples.
+This historical TET4 example follows the 0.2.12 baseline on `main` at
+the candidate freeze. For the 0.3.0 wheel, use the [current first
+checks](0.3.0.md) and [installation guide](installation.md). The commands
+below assume a matching source checkout and an existing `results` directory.
 
 ## CLI
 
@@ -38,9 +40,9 @@ result = solve_model(model)
 save_result(result, "results/tet4.json")
 ```
 
-Use the public namespace for new integrations. The internal `solveur` package
-is retained as a compatibility facade and is not the recommended application
-surface.
+Use `qf_solver` for new integrations. The 0.3.0 implementation package
+`solveur` no longer exposes the old top-level compatibility imports.
+See the [migration guide](../reference/api_stability.md).
 
 ## Before a production decision
 

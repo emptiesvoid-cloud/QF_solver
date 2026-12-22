@@ -1,0 +1,385 @@
+{
+  "b1_public_sha256": "96ca25c6589b64950ae89ac43b581db03c9ad53510c1188172f0b141f160e8f7",
+  "b1_owner": {
+    "path": "[LOCAL_PATH_WITHHELD_001]",
+    "status": "VERIFIED",
+    "sha256": "7ad9cfb8251bc4cfce7cd5b2cc42cae68d60a5d771d513e57579991dd1160a2c",
+    "members": 127
+  },
+  "b1_public_members": 72,
+  "b1_commit": "602fc2e121ae290f62cc74f4eb636affd4cc13e2",
+  "baseline": "6aef7a4064f8898ac47af9afa8ebb260a65f9050",
+  "product_tree": "376a2088d5b4e30f89c6f377eb1b523199fa2772",
+  "source_tree": "b60d0c3b331f5e320a0bf038f2606135c1926e44",
+  "initial_remote_observed_utc": "2026-12-15T19:56:55Z",
+  "baseline_wheel_sha256": "a20ad14ee20b985e35874b1cda98fac16fa7d18531bccc7ee0a0ef7ba6d252d1",
+  "wheel_filename": "qf_solver-0.3.0-py3-none-any.whl",
+  "wheel_artifact_run": 49623519586,
+  "wheel_artifact_id": 16919213150,
+  "wheel_artifact_sha256": "44d12bd26ebc032d8a84ed4fe1bfada673a4be3316d1308072c102fcc49208da",
+  "wheel_authenticated_payload_members": 657,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "prefix": "[LOCAL_PATH_WITHHELD_002]",
+  "dependencies": {
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.69.1",
+    "kiwisolver": "1.5.1",
+    "Markdown": "3.8.2",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "packaging": "26.4",
+    "pillow": "13.0.0",
+    "pip": "24.3.1",
+    "psutil": "7.0.0",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "qf-solver": "0.3.0",
+    "scipy": "1.15.2",
+    "threadpoolctl": "3.6.0",
+    "tzdata": "2026.6"
+  },
+  "import_origins": {
+    "qf_solver": "[LOCAL_PATH_WITHHELD_003]",
+    "solveur": "[LOCAL_PATH_WITHHELD_004]"
+  },
+  "blas_threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "[LOCAL_PATH_WITHHELD_005]",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "[LOCAL_PATH_WITHHELD_006]",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "public_methods": {
+    "linear_static": [
+      "auto",
+      "direct",
+      "spsolve",
+      "cg",
+      "conjugate_gradient",
+      "gmres",
+      "bicgstab",
+      "minres"
+    ],
+    "modal": [
+      "eigh",
+      "eigsh",
+      "lanczos",
+      "lobpcg"
+    ],
+    "nonlinear_static": [
+      "newton_raphson",
+      "modified_newton",
+      "newton_line_search",
+      "arc_length"
+    ],
+    "geometric_nonlinear_static": [
+      "newton_raphson"
+    ],
+    "linear_buckling": [
+      "eigsh"
+    ],
+    "transient_dynamic": [
+      "newmark",
+      "newmark_average_acceleration",
+      "modal_newmark"
+    ],
+    "harmonic_response": [
+      "direct_frequency",
+      "harmonic_direct",
+      "modal_superposition"
+    ],
+    "rotating_modal": [
+      "dense_qep"
+    ],
+    "campbell": [
+      "complex_mac_hungarian"
+    ]
+  },
+  "selected_preflight": [
+    {
+      "status": "EXPERIMENTAL_ROUTE",
+      "reason": "EXPERIMENTAL_METHOD",
+      "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+      "element_family": "TET4",
+      "analysis": "harmonic_response",
+      "material_model": "isotropic_3d",
+      "formulation_or_route": "modal_superposition",
+      "registry_maturity": "EXPERIMENTAL"
+    }
+  ],
+  "direct_preflight": [
+    {
+      "status": "SUPPORTED_ROUTE",
+      "reason": "SUPPORTED_COMBINATION",
+      "message": "TET4 + harmonic_response is declared and has an active bounded registry record.",
+      "element_family": "TET4",
+      "analysis": "harmonic_response",
+      "material_model": "isotropic_3d",
+      "formulation_or_route": "harmonic_response",
+      "registry_maturity": "QUALIFIED_BOUNDED"
+    }
+  ],
+  "descriptor_inventory": {
+    "TET4": {
+      "harmonic_response": {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "TET4 + harmonic_response is declared and has an active bounded registry record.",
+        "element_family": "TET4",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "TET4",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "TET10": {
+      "harmonic_response": {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "TET10 + harmonic_response is declared and has an active bounded registry record.",
+        "element_family": "TET10",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "TET10",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "HEX8": {
+      "harmonic_response": {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "HEX8 + harmonic_response is declared and has an active bounded registry record.",
+        "element_family": "HEX8",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "HEX8",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "HEX8_L1_EXPERIMENTAL": {
+      "harmonic_response": {
+        "status": "UNSUPPORTED_ROUTE",
+        "reason": "ANALYSIS_NOT_SUPPORTED",
+        "message": "HEX8_L1_EXPERIMENTAL does not declare analysis 'harmonic_response'.",
+        "element_family": "HEX8_L1_EXPERIMENTAL",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": null
+      },
+      "modal_superposition": {
+        "status": "UNSUPPORTED_ROUTE",
+        "reason": "ANALYSIS_NOT_SUPPORTED",
+        "message": "HEX8_L1_EXPERIMENTAL does not declare analysis 'harmonic_response'.",
+        "element_family": "HEX8_L1_EXPERIMENTAL",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": null
+      }
+    },
+    "HEX20": {
+      "harmonic_response": {
+        "status": "SUPPORTED_ROUTE",
+        "reason": "SUPPORTED_COMBINATION",
+        "message": "HEX20 + harmonic_response is declared and has an active bounded registry record.",
+        "element_family": "HEX20",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": "QUALIFIED_BOUNDED"
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "HEX20",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "WEDGE6": {
+      "harmonic_response": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "NO_REGISTRY_COMBINATION",
+        "message": "WEDGE6 + harmonic_response is technically declared but remains experimental/bounded by its registry state.",
+        "element_family": "WEDGE6",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": null
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "WEDGE6",
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "BEAM2": {
+      "harmonic_response": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_ROUTE",
+        "message": "BEAM2 + harmonic_response is technically declared but remains experimental/bounded by its registry state.",
+        "element_family": "BEAM2",
+        "analysis": "harmonic_response",
+        "material_model": "beam_isotropic",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": "EXPERIMENTAL"
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "BEAM2",
+        "analysis": "harmonic_response",
+        "material_model": "beam_isotropic",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "MITC3": {
+      "harmonic_response": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_ROUTE",
+        "message": "MITC3 + harmonic_response is technically declared but remains experimental/bounded by its registry state.",
+        "element_family": "MITC3",
+        "analysis": "harmonic_response",
+        "material_model": "shell_isotropic",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": "EXPERIMENTAL"
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "MITC3",
+        "analysis": "harmonic_response",
+        "material_model": "shell_isotropic",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "MITC4": {
+      "harmonic_response": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_ROUTE",
+        "message": "MITC4 + harmonic_response is technically declared but remains experimental/bounded by its registry state.",
+        "element_family": "MITC4",
+        "analysis": "harmonic_response",
+        "material_model": "shell_isotropic",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": "EXPERIMENTAL"
+      },
+      "modal_superposition": {
+        "status": "EXPERIMENTAL_ROUTE",
+        "reason": "EXPERIMENTAL_METHOD",
+        "message": "harmonic_response/modal_superposition is a new method-specific experimental route.",
+        "element_family": "MITC4",
+        "analysis": "harmonic_response",
+        "material_model": "shell_isotropic",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": "EXPERIMENTAL"
+      }
+    },
+    "TRIA3": {
+      "harmonic_response": {
+        "status": "UNSUPPORTED_ROUTE",
+        "reason": "UNKNOWN_ELEMENT",
+        "message": "Unknown element family 'TRIA3'.",
+        "element_family": null,
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": null
+      },
+      "modal_superposition": {
+        "status": "UNSUPPORTED_ROUTE",
+        "reason": "UNKNOWN_ELEMENT",
+        "message": "Unknown element family 'TRIA3'.",
+        "element_family": null,
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": null
+      }
+    },
+    "QUAD4": {
+      "harmonic_response": {
+        "status": "UNSUPPORTED_ROUTE",
+        "reason": "UNKNOWN_ELEMENT",
+        "message": "Unknown element family 'QUAD4'.",
+        "element_family": null,
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "harmonic_response",
+        "registry_maturity": null
+      },
+      "modal_superposition": {
+        "status": "UNSUPPORTED_ROUTE",
+        "reason": "UNKNOWN_ELEMENT",
+        "message": "Unknown element family 'QUAD4'.",
+        "element_family": null,
+        "analysis": "harmonic_response",
+        "material_model": "isotropic_3d",
+        "formulation_or_route": "modal_superposition",
+        "registry_maturity": null
+      }
+    }
+  },
+  "model_sha256": "9fb45bb8d540e5cf61de7cea7aaa714f2c0b8c6dc7144c7cdfcc23ce60d123b9",
+  "public_calls_during_preflight": 0
+}

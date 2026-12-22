@@ -1,0 +1,31 @@
+{
+  "parent": "5300c848c3908b248cdc355327105fc070441b3e",
+  "baseline": "64f1cc522de6887f7ce7bdb4d064f69148f76040",
+  "source_tree": "bdd286b4605c9b3da5d98847a239b94dda364063",
+  "product_tree": "0710e94c7ae336da3043558b5f5d65fba134b326",
+  "wheel_filename": "qf_solver-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "68462c3cd8fcf4a89f00b2fd8bcd697b265acc4ae6d8c825014f34544db4b301",
+  "prior_b2": "a9c140760acd2b88cb843c450ccc9e1f5c5ad409",
+  "prior_b2_archive_sha256": "0c13a91d6f0f56727b9e16eaaebe1956ce5f27b0b6bc3c043f20ba30ffbacc6f",
+  "prior_b2_owner_sha256": "b73000a8647c255592dc41e4e748b3971b59f82c58af5bd0706a709c45dfceb0",
+  "original_sha256": {
+    "FREQUENCIES.json": "4fde3c2490bf722871c267f1ae89ca6460f221a13b2bb46765f840814cf87951",
+    "TET4_HARMONIC.json": "9fb45bb8d540e5cf61de7cea7aaa714f2c0b8c6dc7144c7cdfcc23ce60d123b9",
+    "CRITERIA.json": "49124118fd3b24563df272f9f526cb67af4e91a0ee48183bedd4b699cb5c1cdf",
+    "ANALYTICAL_SWEEP.json": "a59833fa28d4d383d21a5d12debc866785c372e0797e7d7aa105a91f67d85923",
+    "INDEPENDENT_SWEEP.json": "361db412414bdecb09921f7c2a9501dab5a1aa012cce9199b0972cabcfef111a",
+    "MODAL_INVARIANCE.csv": "25188b7b57fbf31fc72309d77d0c1ac2e28f4e5999e3fa9024799db39dd960a0",
+    "evidence/b1/MODAL_BASIS.json": "2297d5ab6d316d3dc9d8842c8f6fcf53d6b889ba418cee376d6e63da61c24dd1",
+    "evidence/b1/ANALYTICAL_REFERENCE.json": "5575a83e9442acec2b7685986d235483c2a10bfb115a8dc1284404499efb462d",
+    "evidence/b1/TET4_MODAL_THREE.json": "9cda154b9b78471b8a502b535cd01102539a0430291b9aecfa7289e1695b2e7c",
+    "evidence/b1/CHECKS.json": "e51d7519ccc04b4d6d6b03aef185f4793d014cb9641644d7c45ca772db03ad91",
+    "evidence/b1/PROVENANCE.json": "008a069e9269ed473a56bfdb7e0124b0e89281edc8d92d5da9a3720410784091",
+    "evidence/NATIVE_TRACE.json": "2e5bbfabbd2cf5e39355db6c23035b0d278d2c5b9697a25093401b076494a757",
+    "evidence/HARMONIC_STDERR.txt": "6d1e6756fec6de9557431193559b1ac05e93ba4cea0df068f50b039869b4615c",
+    "evidence/CALL_RESERVATION.json": "2b0d4778201ee5f6fc1bbc5ef2bd7db4e6e73897316495f2ae058137e79054cc",
+    "VERDICTS.json": "16862c30c7ccdabff1ab4dd8080dd1d3d56f8bb5f07381c368abfac5a19dfe9b",
+    "EXECUTION_MANIFEST.json": "a3d4451de651fb4c84c3f110eda69949a236369ca4ab31ef0f1f07152f1d127b",
+    "PREFLIGHT.json": "fb93f8bf7f20230a5769574d808126613ded289e54036e9a8fb6ee7981e86466",
+    "RECEIPTS.json": "adfca00fbfe5880d82ea2e63283d3b38a168eed3fa322cab92153bbb1713910b"
+  }
+}

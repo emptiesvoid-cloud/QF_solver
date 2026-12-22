@@ -1,0 +1,39 @@
+{
+  "schema": "qfsolver-readback-verification-receipt-v1",
+  "recorded_utc": "2026-12-09T19:53:13.852662+00:00",
+  "scope": "Selected frozen lot07 plate evidence and publication boundary; no FE solve, assembly, factorization or QF import",
+  "source_parent_commit": "351c33af08610772c60c47d35d8ad8ad9dde134d",
+  "pytest": {
+    "command": "python -B -m pytest -q tests/verification/test_mitc4_lot07_archived_evidence.py",
+    "version": "8.4.1",
+    "exit_code": 0,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "ruff": {
+    "version": "0.15.20",
+    "scope": [
+      "tests/verification/test_mitc4_lot07_archived_evidence.py",
+      "qualification/studies/mitc4_static_030_sinus_t20_lot07/scripts/recompute_plates.py"
+    ],
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "selected_fixtures": {
+    "hashes_checked": 54,
+    "unchanged": 54,
+    "npz_arrays_opened_without_pickle": 372,
+    "private_content_pattern_findings": 0
+  },
+  "full_engineering_baseline": "NOT_RUN; this is a selected evidence publication without a new FE campaign",
+  "automatic_GitHub_CI": "NOT_RUN; standard workflows target main, not this study branch",
+  "recorded_native_failures_remain_failures": true,
+  "files_sha256": {
+    "tests/verification/test_mitc4_lot07_archived_evidence.py": "a1ae120c18883e6fe781cf7384950a67cb03b364ae4f16645ad0477e7ec999dd",
+    "qualification/studies/mitc4_static_030_sinus_t20_lot07/scripts/recompute_plates.py": "0f4beb5336892f39ca3c09dfa5fbb2e47474a80b0a1f5ea76ce42cad4d065f06",
+    "qualification/studies/mitc4_static_030_sinus_t20_lot07/bounded-evidence.json": "12825f89db5f8a08feaa02ff3ed34445aaa7a4cd1429eae727ddd03c7e25a6e4",
+    "qualification/studies/mitc4_static_030_sinus_t20_lot07/criteria.json": "6d96ccdd855a2662a491b4df10f611c0081a0bb598d2bb62ae43e5e8f47ad4e2",
+    "qualification/studies/mitc4_static_030_sinus_t20_lot07/selected-fixtures-manifest.json": "a9ab79801c93a66495a29907b53f4a4d25a0253ad90f17f507de7cc96ea624cc"
+  }
+}

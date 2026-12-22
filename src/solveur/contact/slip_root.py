@@ -13,7 +13,12 @@ from solveur.core.constraints import ConstraintReduction
 from solveur.core.dofs import DofManager
 from solveur.core.errors import NumericalConvergenceError
 from solveur.core.nonlinear.contracts import NonlinearFailureReason
-from solveur.contact.support import _select_active_set_transition, _sparse_rank_one
+from solveur.contact.support import (
+    _coulomb_force_tolerance,
+    _coulomb_is_stick,
+    _select_active_set_transition,
+    _sparse_rank_one,
+)
 
 
 @dataclass(frozen=True)
@@ -117,6 +122,7 @@ def _post_root_tangential_modes(
     solution: ActiveSlipSolution,
     operators: list[Any],
     slip_references: np.ndarray,
+    friction_tolerance: float,
 ) -> tuple[str, ...]:
     """Classify the tangential modes implied by the converged normal state."""
     modes: list[str] = []
@@ -126,7 +132,7 @@ def _post_root_tangential_modes(
             modes.append("frictionless")
             continue
         pressure = float(solution.pressures[index])
-        if index not in active or pressure <= operator.tolerance:
+        if index not in active or pressure <= 0.0:
             modes.append("open")
             continue
         trial = operator.tangential_stiffness * (
@@ -134,14 +140,10 @@ def _post_root_tangential_modes(
         )
         trial_norm = float(np.linalg.norm(trial))
         friction_limit = operator.friction_coefficient * max(pressure, 0.0)
-        current = solution.states[index]
-        if current == "stick":
-            mode = "stick" if trial_norm <= friction_limit + operator.tolerance else "slip"
-        elif current == "slip":
-            mode = "stick" if trial_norm < friction_limit - operator.tolerance else "slip"
-        else:
-            mode = "stick" if trial_norm <= friction_limit + operator.tolerance else "slip"
-        modes.append(mode)
+        stick = _coulomb_is_stick(
+            trial_norm, friction_limit, friction_tolerance, was_sliding=solution.states[index] == "slip"
+        )
+        modes.append("stick" if stick else "slip")
     return tuple(modes)
 
 
@@ -252,12 +254,14 @@ def solve_active_slip_root(
                 index
                 for index in post_root_active
                 if operators[index].has_friction
-                and float(solution.pressures[index]) > operators[index].tolerance
+                and float(solution.pressures[index]) > 0.0
             }
             initial_solution = solution
             continue
 
-        post_root_modes = _post_root_tangential_modes(solution, operators, slip_references)
+        post_root_modes = _post_root_tangential_modes(
+            solution, operators, slip_references, tolerance
+        )
         if post_root_modes != solution.states:
             current_signature = (active, solution.states)
             next_signature = (active, post_root_modes)
@@ -308,7 +312,7 @@ def solve_active_slip_root(
                             index
                             for index in active
                             if operators[index].has_friction
-                            and float(solution.pressures[index]) > operators[index].tolerance
+                            and float(solution.pressures[index]) > 0.0
                         ],
                         "convergence_cause": "POST_ROOT_TANGENTIAL_STATE_CHANGED",
                     },
@@ -318,7 +322,7 @@ def solve_active_slip_root(
                 index
                 for index in active
                 if operators[index].has_friction
-                and float(solution.pressures[index]) > operators[index].tolerance
+                and float(solution.pressures[index]) > 0.0
             }
             initial_solution = solution
             continue
@@ -715,7 +719,9 @@ def _solve_coupled_projection_on_active_set(
                 tuple(direction @ displacement_sensitivity for direction in operator.tangential_vectors)
             )
             target_sensitivity: np.ndarray
-            if pressure <= operator.tolerance:
+            # Match max(p, 0) in projected_trial. At p == 0 use the
+            # derivative from the non-compressive side of the kink.
+            if pressure <= 0.0:
                 target_sensitivity = np.zeros((2, vector_size), dtype=float)
             elif trial_norm <= operator.friction_coefficient * pressure:
                 target_sensitivity = trial_sensitivity
@@ -840,17 +846,20 @@ def _solve_coupled_projection_on_active_set(
             states.append("open")
             if operator.has_friction:
                 opened.append(index)
+                # No tangential traction acts during an accepted open state.
+                # Rebase the predictor spring so free gap motion is not
+                # replayed as friction when this pair closes again.
+                references[index] = tangential_displacements[index]
             continue
         if not operator.has_friction:
             states.append("frictionless")
             continue
         pressure = float(pressures[index])
-        if pressure <= operator.tolerance:
-            # A normal constraint can remain weakly active with no compressive
-            # multiplier. Such a contact has no Coulomb capacity and must not
-            # inherit a stick/slip label from the active normal set.
+        if pressure <= 0.0:
+            # The geometric constraint can remain active when the Coulomb
+            # disk has collapsed to zero.
             force_norm = float(np.linalg.norm(forces[index]))
-            state_tolerance = max(operator.tolerance, tolerance)
+            state_tolerance = _coulomb_force_tolerance(tolerance, 0.0)
             if force_norm > state_tolerance:
                 raise NumericalConvergenceError(
                     "Coupled projection retained tangential force at zero pressure.",
@@ -865,12 +874,15 @@ def _solve_coupled_projection_on_active_set(
                 )
             states.append("open")
             opened.append(index)
+            # A zero-capacity contact cannot transmit tangential force. Use
+            # the current offset as the free spring origin for reclosure.
+            references[index] = tangential_displacements[index]
             continue
         closed.append(index)
         trial = operator.tangential_stiffness * (tangential_displacements[index] - slip_references[index])
         trial_norm = float(np.linalg.norm(trial))
         limit = operator.friction_coefficient * pressure
-        if trial_norm <= limit + operator.tolerance:
+        if _coulomb_is_stick(trial_norm, limit, tolerance, was_sliding=False):
             states.append("stick")
             stick.append(index)
         else:
@@ -990,7 +1002,7 @@ def _solve_active_slip_on_active_set(
         for index in active
         if operators[index].has_friction
         and (
-            float(probe_pressures[index]) > operators[index].tolerance
+            float(probe_pressures[index]) > 0.0
             or index in forced_closed_frictional
         )
     )
@@ -1076,7 +1088,7 @@ def _solve_active_slip_on_active_set(
                 "open_frictional_contacts": list(open_frictional),
                 "tangential_unknown_dimension": 2 * len(slip_frictional),
                 "compression_valid": {
-                    str(index): float(probe_pressures[index]) > operators[index].tolerance for index in active
+                    str(index): float(probe_pressures[index]) > 0.0 for index in active
                 },
                 "observed_tangential_states": (
                     list(observed_tangential_states) if observed_tangential_states is not None else None
@@ -1143,7 +1155,7 @@ def _solve_active_slip_on_active_set(
                 initial_solution.tangential_displacements[index] - slip_references[index]
             )
             previous_norm = float(np.linalg.norm(previous_trial))
-            if previous_norm > tolerance and previous_pressure > operator.tolerance:
+            if previous_norm > tolerance and previous_pressure > 0.0:
                 initial_force.extend(
                     (
                         operator.friction_coefficient
@@ -1157,7 +1169,7 @@ def _solve_active_slip_on_active_set(
             if np.all(np.isfinite(previous_force)) and float(np.linalg.norm(previous_force)) > tolerance:
                 initial_force.extend(previous_force.tolist())
                 continue
-        if norm <= tolerance or pressures[index] <= operator.tolerance:
+        if norm <= tolerance or pressures[index] <= 0.0:
             initial_force.extend((0.0, 0.0))
         else:
             initial_force.extend((operator.friction_coefficient * pressures[index] * trial / norm).tolist())
@@ -1173,7 +1185,7 @@ def _solve_active_slip_on_active_set(
                 operator.tangential_displacement(response) - slip_references[index]
             )
             norm = float(np.linalg.norm(trial))
-            if norm <= tolerance or response_pressures[index] <= operator.tolerance:
+            if norm <= tolerance or response_pressures[index] <= 0.0:
                 target: np.ndarray = np.zeros(2, dtype=float)
             else:
                 target = operator.friction_coefficient * response_pressures[index] * trial / norm
@@ -1247,7 +1259,7 @@ def _solve_active_slip_on_active_set(
                 operator.tangential_displacement(response) - slip_references[index]
             )
             norm = float(np.linalg.norm(trial))
-            if norm <= tolerance or pressure <= operator.tolerance:
+            if norm <= tolerance or pressure <= 0.0:
                 continue
             direction = trial / norm
             projector = (np.eye(2, dtype=float) - np.outer(direction, direction)) / norm
@@ -1374,6 +1386,8 @@ def _solve_active_slip_on_active_set(
         [operator.tangential_displacement(displacement) for operator in operators], dtype=float
     )
     references = np.asarray(slip_references, dtype=float).copy()
+    for index in open_frictional:
+        references[index] = tangential_displacements[index]
     for index in slip_frictional:
         references[index] = tangential_displacements[index] - forces[index] / operators[index].tangential_stiffness
     max_complementarity = float(np.max(np.abs(gaps * pressures), initial=0.0))
@@ -1463,7 +1477,11 @@ def _validate_post_root_state(
                         "pressure": pressure,
                     },
                 )
-        elif gap < -operator.tolerance or abs(float(np.linalg.norm(solution.forces[index]))) > operator.tolerance:
+        elif (
+            gap < -operator.tolerance
+            or pressure != 0.0
+            or np.any(solution.forces[index] != 0.0)
+        ):
             raise NumericalConvergenceError(
                 "Active-slip open-contact state is not admissible.",
                 reason=NonlinearFailureReason.CONTACT_UPDATE_FAILURE,
@@ -1475,13 +1493,14 @@ def _validate_post_root_state(
                     "tangential_force": solution.forces[index].tolist(),
                 },
             )
-        if operator.has_friction and (index not in active or pressure <= operator.tolerance):
+        if operator.has_friction and (index not in active or pressure <= 0.0):
             force_norm = float(np.linalg.norm(solution.forces[index]))
-            state_tolerance = max(operator.tolerance, tolerance)
+            state_tolerance = _coulomb_force_tolerance(tolerance, 0.0)
+            free_tangential_reference = operator.tangential_displacement(solution.displacement)
             if (
                 solution.states[index] != "open"
                 or force_norm > state_tolerance
-                or not np.array_equal(solution.references[index], slip_references[index])
+                or not np.array_equal(solution.references[index], free_tangential_reference)
             ):
                 raise NumericalConvergenceError(
                     "Tangentially open frictional contact changed state unexpectedly.",
@@ -1504,6 +1523,9 @@ def _validate_post_root_state(
             )
             trial_norm = float(np.linalg.norm(trial))
             force_norm = float(np.linalg.norm(tangential_force))
+            force_tolerance = _coulomb_force_tolerance(
+                tolerance, pressure_limit
+            )
             if expected_tangential_states is not None and state != expected_tangential_states[index]:
                 raise NumericalConvergenceError(
                     "Active-slip hybrid root changed the observed tangential state.",
@@ -1522,7 +1544,7 @@ def _validate_post_root_state(
                     },
                 )
             if state == "stick":
-                if force_norm > pressure_limit + max(operator.tolerance, tolerance):
+                if force_norm > pressure_limit + force_tolerance:
                     raise NumericalConvergenceError(
                         "Active-slip hybrid stick contact left the Coulomb cone.",
                         reason=NonlinearFailureReason.CONTACT_UPDATE_FAILURE,
@@ -1534,7 +1556,7 @@ def _validate_post_root_state(
                         },
                     )
             elif state == "slip":
-                if trial_norm <= max(operator.tolerance, tolerance):
+                if trial_norm <= _coulomb_force_tolerance(tolerance, 0.0):
                     raise NumericalConvergenceError(
                         "Active-slip hybrid slip direction is undefined.",
                         reason=NonlinearFailureReason.CONTACT_UPDATE_FAILURE,

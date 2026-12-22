@@ -1,0 +1,214 @@
+{
+  "active_after": 0,
+  "archives": {
+    "full": {
+      "bytes": 25697903186,
+      "name": "L04-A-full.zip",
+      "sha256": "7dc75c8734dc2fc8dc616b3dfc0e40217b715ac97d51782b31acc0e8a8ca78f4"
+    },
+    "public": {
+      "bytes": 57451240,
+      "name": "L04-A-public.zip",
+      "sha256": "7d6e4b7ed5de88a2445cb09d638a4c6845cf589087050ff8e0e6d5aa2d79aa3b"
+    }
+  },
+  "counts": {
+    "global_dense": 0,
+    "global_factorizations": 0,
+    "global_solves": 0,
+    "new_meshes": 0,
+    "public_calls": 0,
+    "spectral_searches": 0
+  },
+  "global_dense": 0,
+  "global_factors": 0,
+  "global_mechanical_meshes": 0,
+  "global_solves": 0,
+  "jobs": [
+    {
+      "command": {
+        "adapter": {
+          "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+          "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+        },
+        "branch": "work/0.3.0-l04-a-nonlinear-c48",
+        "command": [
+          "[LOCAL_PATH_WITHHELD_001]",
+          "-I",
+          "-B",
+          "[LOCAL_PATH_WITHHELD_002]",
+          "[LOCAL_PATH_WITHHELD_003]",
+          "[LOCAL_PATH_WITHHELD_004]"
+        ],
+        "controlled": {
+          "BLIS_NUM_THREADS": "1",
+          "GOTO_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg",
+          "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_005]",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TEMP": "[LOCAL_PATH_WITHHELD_006]",
+          "TMP": "[LOCAL_PATH_WITHHELD_006]",
+          "TMPDIR": "[LOCAL_PATH_WITHHELD_006]",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "head": "7f6377c6cd49d04fd7099c548371adcfa3db0bed",
+        "label": "package-final",
+        "limits": {
+          "archive_limit": 38654705664,
+          "disk_floor": 4294967296,
+          "memory": 4294967296,
+          "processes": 32,
+          "rss_soft_limit": 4294967296,
+          "stream_limit": 8388608,
+          "temporary_limit": 1073741824,
+          "total_limit": 16777216
+        },
+        "prior_s": 460.5098036000418,
+        "seal": "9d51d3a20c3315ddcf8372fc2f8dcf995ffc2095a96cae05663baa91fb5a8535",
+        "seconds": 1800,
+        "source_sha256": "a76f0d9c4f18591c87c2c4f36a9bea73e778ac0c0728868939fd14700d96ceca",
+        "stage": "package",
+        "target_sha256": "527b597289ae26dabaee743b798432d0c16e8d8c6e307cf74bf1a1d5a4ba036b",
+        "utc": "2026-12-15T20:24:39.029778+00:00"
+      },
+      "log_text": {
+        "stderr.log": "",
+        "stdout.log": "L04-A-public.zip 180 57451240 7d6e4b7ed5de88a2445cb09d638a4c6845cf589087050ff8e0e6d5aa2d79aa3b\r\nL04-A-full.zip 2705 25697903186 7dc75c8734dc2fc8dc616b3dfc0e40217b715ac97d51782b31acc0e8a8ca78f4\r\n"
+      },
+      "receipt": {
+        "active_process_limit": 32,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 38654705664,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 194,
+          "total": 194
+        },
+        "charged_s": 46.97501900000498,
+        "command_sha256": "5a3019611cc909825edb29b0329c70750dd164d8aefdd8718107df305a1478e1",
+        "cpu_kernel_seconds": 9.125,
+        "cpu_user_seconds": 35.9375,
+        "cumulative_s": 507.48482260004675,
+        "elapsed_seconds": 46.97480820000055,
+        "exit_code": 0,
+        "finished": "2026-12-15T20:25:26.060106+00:00",
+        "job_commit_limit_bytes": 4294967296,
+        "label": "package-final",
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "230e19032e411221ebcaed9ca5c18e52f29bdca1826b6d7c45e2c546d923f1ae"
+        },
+        "peak_job_commit_bytes": 25645056,
+        "peak_sampled_archive_bytes": 25755354554,
+        "peak_sampled_process_count": 3,
+        "peak_sampled_rss_bytes": 39161856,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stage": "package",
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 1073741824
+      }
+    },
+    {
+      "command": {
+        "adapter": {
+          "ci_windows_job_synthetic.py": "d4a4366efa60b711e80e58ee885ed5f73e3630325213bb9736e03ec398702584",
+          "development_autonomous_l01_windows.py": "b87e9acfdc96fe808cc0ed80214e64dc73db318afa1d3a064bfe688f4a3ec1f1"
+        },
+        "branch": "work/0.3.0-l04-a-nonlinear-c48",
+        "command": [
+          "[LOCAL_PATH_WITHHELD_001]",
+          "-I",
+          "-B",
+          "[LOCAL_PATH_WITHHELD_007]",
+          "[LOCAL_PATH_WITHHELD_008]",
+          "[LOCAL_PATH_WITHHELD_009]"
+        ],
+        "controlled": {
+          "BLIS_NUM_THREADS": "1",
+          "GOTO_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg",
+          "MPLCONFIGDIR": "[LOCAL_PATH_WITHHELD_010]",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TEMP": "[LOCAL_PATH_WITHHELD_011]",
+          "TMP": "[LOCAL_PATH_WITHHELD_011]",
+          "TMPDIR": "[LOCAL_PATH_WITHHELD_011]",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "head": "7f6377c6cd49d04fd7099c548371adcfa3db0bed",
+        "label": "replay",
+        "limits": {
+          "archive_limit": 38654705664,
+          "disk_floor": 4294967296,
+          "memory": 4294967296,
+          "processes": 32,
+          "rss_soft_limit": 4294967296,
+          "stream_limit": 8388608,
+          "temporary_limit": 1073741824,
+          "total_limit": 16777216
+        },
+        "prior_s": 507.48482260004675,
+        "seal": "9d51d3a20c3315ddcf8372fc2f8dcf995ffc2095a96cae05663baa91fb5a8535",
+        "seconds": 1800,
+        "source_sha256": "a76f0d9c4f18591c87c2c4f36a9bea73e778ac0c0728868939fd14700d96ceca",
+        "stage": "replay",
+        "target_sha256": "ebe50d931bca5fd34894d377c845ba80307a6b20987f5091f68390119c3cbc34",
+        "utc": "2026-12-15T20:26:01.909964+00:00"
+      },
+      "log_text": {
+        "stderr.log": "",
+        "stdout.log": "review count discrepancy reproduced (expected exit 1)\r\nZIP verified 180 members. Numerical readback identical 21 files. Only BLAS paths and metadata excluded from JSON comparisons.\r\n"
+      },
+      "receipt": {
+        "active_process_limit": 32,
+        "active_processes_after": 0,
+        "archive_soft_limit_bytes": 38654705664,
+        "captured_bytes": {
+          "stderr": 0,
+          "stdout": 182,
+          "total": 182
+        },
+        "charged_s": 33.3943702000106,
+        "command_sha256": "d632a468b7fac325e482b04009acab4d84f20ffddd0c3f3ce55c743318ff82dc",
+        "cpu_kernel_seconds": 1.6875,
+        "cpu_user_seconds": 11.484375,
+        "cumulative_s": 540.8791928000574,
+        "elapsed_seconds": 33.3940789999906,
+        "exit_code": 0,
+        "finished": "2026-12-15T20:26:35.377745+00:00",
+        "job_commit_limit_bytes": 4294967296,
+        "label": "replay",
+        "logs": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "7f67c43b4058962e8b7c9737ae7606a06eaf1cbde88e257858c7d8125c88e732"
+        },
+        "peak_job_commit_bytes": 275038208,
+        "peak_sampled_archive_bytes": 62931338,
+        "peak_sampled_process_count": 5,
+        "peak_sampled_rss_bytes": 259956736,
+        "peak_sampled_temporary_bytes": 0,
+        "rss_soft_limit_bytes": 4294967296,
+        "stage": "replay",
+        "stop_reason": null,
+        "temporary_soft_limit_bytes": 1073741824
+      }
+    }
+  ],
+  "peak_bytes": 275038208,
+  "public_calls": 0,
+  "public_replay_identical_except_thread_metadata": true,
+  "receipts_before_packaging": 16,
+  "remaining_s": 3059.1208071999426,
+  "seconds": 540.8791928000574,
+  "spectral_searches": 0
+}

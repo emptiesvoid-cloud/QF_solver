@@ -42,7 +42,25 @@ def test_step_up_roadmap_is_frozen_at_one_hundred_points() -> None:
 
 
 def test_step_up_owner_decision_for_j2_geometry_is_recorded() -> None:
-    decisions = _load("owner_decisions.json")
+    # The public WP09 implementation contract records the choice, not
+    # the subsequent private closure. Never infer approval from this snapshot.
+    import os
+
+    contract = _load("wp09_corotational_contract.json")
+    assert contract["owner_decision"] == "OD-029-01 option A selected for implementation; formal closure pending"
+    assert contract["package"] == "corotational_small_strain_j2"
+    assert contract["formal_requalification_authorized"] is False
+    assert not (QUALIFICATION / "owner_decisions.json").exists()
+    if "QF_PRIVATE_EVIDENCE_ROOT" in os.environ:
+        _check_private_j2_closure(Path(os.environ["QF_PRIVATE_EVIDENCE_ROOT"]))
+
+
+def _check_private_j2_closure(root: Path) -> None:
+    import hashlib
+
+    raw = (root / "qualification/0_2_9/owner_decisions.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == "e79f0ae78c118121a70d628f11613b6fd4e4b9dcb656ab5cc23625024ff89ac6"
+    decisions = json.loads(raw)
     decision = next(item for item in decisions["closed_decisions"] if item["id"] == "OD-029-01")
 
     assert decision["id"] == "OD-029-01"

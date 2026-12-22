@@ -243,6 +243,12 @@ def _relative_vector(
     return vector
 
 
+def _friction_normal_constraint_scale(matrix: csr_matrix) -> float:
+    """Balance KKT blocks for frictional contact without changing constraints."""
+    stiffness_scale = float(np.max(np.abs(matrix.diagonal()), initial=0.0))
+    return float(np.sqrt(max(stiffness_scale, 1.0))) if np.isfinite(stiffness_scale) else 1.0
+
+
 def _solve_active_set(
     reduction: ConstraintReduction,
     operators: list[_ContactOperator],
@@ -256,11 +262,28 @@ def _solve_active_set(
     constraint_rhs = np.array(
         [-operators[index].initial_gap - operators[index].vector @ reduction.offset for index in active], dtype=float
     )
+    # Apply the same scale to the constraint rows and right-hand side.
+    # Undo the unknown's reciprocal scaling before reporting the reaction.
+    scale = (
+        _friction_normal_constraint_scale(reduction.matrix)
+        if any(operators[index].has_friction for index in active)
+        else 1.0
+    )
+    if scale != 1.0:
+        constraint_matrix = constraint_matrix * scale
+        constraint_rhs *= scale
     zero = csr_matrix((len(active), len(active)), dtype=float)
     saddle = bmat(((reduction.matrix, constraint_matrix.T), (constraint_matrix, zero)), format="csr")
     rhs = np.concatenate((reduction.rhs, constraint_rhs))
     solution = _sparse_solve(saddle, rhs, "contact saddle system")
-    return reduction.expand(solution[: reduction.independent.size]), solution[reduction.independent.size :]
+    with np.errstate(over="ignore", invalid="ignore"):
+        multipliers = scale * solution[reduction.independent.size :]
+    if not np.all(np.isfinite(multipliers)):
+        raise NumericalConvergenceError(
+            "contact saddle system produced non-finite physical multipliers.",
+            reason=NonlinearFailureReason.NAN_DETECTED,
+        )
+    return reduction.expand(solution[: reduction.independent.size]), multipliers
 
 
 def _pressures(active: tuple[int, ...], multipliers: np.ndarray, count: int) -> np.ndarray:
@@ -344,6 +367,29 @@ def _friction_system(
     return effective_stiffness.tocsr(), effective_loads
 
 
+def _coulomb_force_tolerance(friction_tolerance: float, limit: float) -> float:
+    """Use the same numerical force scale as the per-contact projection residual."""
+    band = float(friction_tolerance) * max(limit, 1.0)
+    if not np.isfinite(band):
+        raise NumericalConvergenceError(
+            "Frictional contact force tolerance is non-finite.",
+            reason=NonlinearFailureReason.NAN_DETECTED,
+        )
+    return band
+
+
+def _coulomb_is_stick(trial_norm: float, limit: float, tolerance: float, *, was_sliding: bool) -> bool:
+    """Classify against the force band, with no positive excess at zero capacity."""
+    if not np.isfinite(trial_norm) or not np.isfinite(limit):
+        raise NumericalConvergenceError(
+            "Frictional contact update produced a non-finite trial state.",
+            reason=NonlinearFailureReason.NAN_DETECTED,
+        )
+    band = _coulomb_force_tolerance(tolerance, limit) if limit > 0.0 else 0.0
+    margin = trial_norm - limit
+    return margin < -band if was_sliding else margin <= band
+
+
 def _friction_update(
     operators: list[_ContactOperator],
     active: tuple[int, ...],
@@ -351,6 +397,8 @@ def _friction_update(
     pressures: np.ndarray,
     slip_references: np.ndarray,
     prior_states: tuple[str, ...],
+    *,
+    friction_tolerance: float = 1.0e-9,
 ) -> tuple[tuple[str, ...], np.ndarray, np.ndarray, np.ndarray]:
     """Classify tangential states and evaluate the regularized Coulomb force."""
     states: list[str] = []
@@ -362,20 +410,25 @@ def _friction_update(
         relative_displacements[index] = relative
         if index not in active:
             states.append("open")
+            if operator.has_friction:
+                # This is the spring origin used by the elastic predictor,
+                # not accumulated interface slip. Rebase an accepted open
+                # pair so free motion in the gap cannot create shear on close.
+                next_references[index] = relative
             continue
         if not operator.has_friction:
             states.append("frictionless")
             continue
         trial = operator.tangential_stiffness * (relative - slip_references[index])
         trial_norm = float(np.linalg.norm(trial))
-        limit = operator.friction_coefficient * max(float(pressures[index]), 0.0)
-        if not np.isfinite(trial_norm) or not np.isfinite(limit):
+        pressure = float(pressures[index])
+        if not np.isfinite(pressure):
             raise NumericalConvergenceError(
                 "Frictional contact update produced a non-finite trial state.",
                 reason=NonlinearFailureReason.NAN_DETECTED,
             )
-        remains_sliding = prior_states[index] == "slip" and trial_norm >= limit - operator.tolerance
-        if trial_norm <= limit + operator.tolerance and not remains_sliding:
+        limit = operator.friction_coefficient * max(pressure, 0.0)
+        if _coulomb_is_stick(trial_norm, limit, friction_tolerance, was_sliding=prior_states[index] == "slip"):
             states.append("stick")
             forces[index] = trial
         else:
@@ -622,6 +675,8 @@ def _positive_int(value: object, name: str) -> int:
 
 def _positive_float(value: object, name: str) -> float:
     """Read a finite, strictly positive numerical contact tolerance."""
+    if isinstance(value, (bool, np.bool_)):
+        raise InputValidationError(f"{name} must be a positive finite number.")
     try:
         result = float(value if isinstance(value, (str, bytes, bytearray, int, float)) else str(value))
     except (TypeError, ValueError) as exc:

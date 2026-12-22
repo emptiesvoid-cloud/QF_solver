@@ -196,7 +196,7 @@ def test_drive_catalog_is_bound_to_local_manifests_and_frozen_provenance() -> No
 
     by_id = {bundle["id"]: bundle for bundle in catalog["bundles"]}
     wp07 = json.loads(
-        (root / "qualification/0_2_9/wp07d_contact_requalification_r2/wp07_r2_5_integration_record.json").read_text(
+        (root / "docs/evidence/g03_public_projection/7bf7bb3bdbce8b1ab4c3.json").read_text(
             encoding="utf-8"
         )
     )

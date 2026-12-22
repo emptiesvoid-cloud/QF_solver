@@ -1,0 +1,49 @@
+{
+  "elapsed": 1391.5465252307768,
+  "execution_head": "0fd53d2635921648a043bf2c4b6254b67dc349a2",
+  "id": "AC80",
+  "manifest": "e73fb879cceb7e87a2d3ed60e5e1a9a889288dc0f3d099abe32bdcea265b5922",
+  "maximum": 1,
+  "model": "2e4dd843d978f34df554e1b061776441f1a91ecdd3fee03f8baf4f7183a92b5c",
+  "nodeid": "research/l02_b3c/native.py::test_state[AC80]",
+  "peer_lock": [
+    "b4",
+    "b4a"
+  ],
+  "reason": "B3c 2 mm AC80 boundary depth and comparison with archived N3 under refinement",
+  "resources": {
+    "assembly_s": 27.90165960000013,
+    "available_bytes": 81985236992,
+    "elapsed": 1391.5311092307747,
+    "est_direct_bytes_10x": 399371520,
+    "est_job_bytes": 3702554624,
+    "est_post_bytes": 739672064,
+    "free_disk_bytes": 325257269248,
+    "linear_s": 3.168730399978813,
+    "reserves_s": {
+      "archive": 300,
+      "assembly": 100,
+      "construction": 300,
+      "independent": 500,
+      "public_recovery": 300,
+      "sparse_direct": 120
+    },
+    "route_hashes": {
+      "core/assembly/assembler.py": "72101ceb20a522e381c3136e5029624a55c3ee1be7813ff3636fdfd8e6bc9e4e",
+      "core/audit.py": "d7988122b4dee354a0b100cf6e80b680d36ed0067d0525adc7fcf2189927d4ad",
+      "core/constraints.py": "86c2c061fc6c378bc321c8b752725bc44163010ded07c6aa9f8a1800fbe6fcd1",
+      "core/solvers/linear.py": "c35925c47e0c5329e8a2f9aaa62a47d6d3a0beed5112e9bef29231da52bb3fc3",
+      "core/solvers/policy.py": "ace2cd7c8abec15f1399817d7c5a14b91f2d296f2fb69596502530d6511fa7c4",
+      "mesh/validation_rank.py": "807cbe00be43573a8570e43c9d12e0d471eb46da8b51cd4395f1e12c6b24a854"
+    },
+    "serialized_job_s": 164.7522790000221,
+    "sparse": true,
+    "triplet_upper_bytes": 79626240,
+    "triplets": 3317760,
+    "utc": "2026-12-15T10:30:12.898191+00:00"
+  },
+  "sequence": 1,
+  "utc": "2026-12-15T10:30:12.913603+00:00",
+  "wheel": "0559e9c321dc8b21c8e7b94bf174a6a335a778d8759c7dcf305301ab243480f2",
+  "worktree_id": "l02-b3c"
+}

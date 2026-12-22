@@ -2,6 +2,8 @@
 
 ## Supported Versions
 
+Release status below is a snapshot from the 2026-12-21 candidate freeze.
+
 | Version or channel | Security support |
 | --- | --- |
 | Latest published release | Best-effort security support. |

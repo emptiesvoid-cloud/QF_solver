@@ -1,0 +1,1116 @@
+{
+  "method": "independent raw data arithmetic, no FE solve",
+  "cases": [
+    {
+      "case": "roof20",
+      "nodes": 441,
+      "elements": 400,
+      "ndof": 2646,
+      "fixed": 85,
+      "free": 2561,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 1.4901161193847656e-08,
+      "full_asymmetry_relative": 5.811510680281472e-17,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 392.61933794318975,
+      "raw_residual_numerator_N": 4.0053066641121404e-08,
+      "eta_raw": 1.0201501243149899e-10,
+      "eta_reduced": 1.04387087580661e-10,
+      "eta_raw_extended_arithmetic": 1.0767853594578042e-10,
+      "reduced_normwise_backward_error_descriptive": 3.6124954328782184e-17,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -157047.73516125433
+        ],
+        [
+          -3.4447111829649657e-10,
+          3926193.3790313588,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          7.839357607508646e-09,
+          9.886539498182856e-08,
+          157047.73516122898
+        ],
+        [
+          -3.844765219973567e-06,
+          -3926193.3790301094,
+          2.2861333192865054e-06
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          7.839357607508646e-09,
+          9.886539498182856e-08,
+          -2.5363334543726523e-08
+        ],
+        [
+          -3.84514231921429e-06,
+          1.2494228518838571e-06,
+          2.2861333192865054e-06
+        ]
+      ],
+      "eta_force": 6.293966524836273e-13,
+      "eta_moment": 4.89578725595831e-13,
+      "work_J": 9507.055612131033,
+      "U_K_J": 4753.527806075996,
+      "U_K_extended_J": 4753.527806073393,
+      "eta_energy_matrix": 2.2045096571083666e-12,
+      "F0_N": 157079.63267948964,
+      "L_m": 50.0,
+      "energy_components_as_archived_J": {
+        "membrane": 2303.532492450568,
+        "bending": 2430.476988722754,
+        "shear": 13.99421840673016,
+        "drilling": 5.524106493854424
+      },
+      "eta_energy_archived_field_U": 1.7650235711537597e-12,
+      "load_relative_vs_independent_facets": 1.013459841664303e-15,
+      "area_facets_m2": 1744.9748351250487,
+      "continuous_force_relative_deficit": 0.00020306590798058188,
+      "rigid_constraint_rank": 6,
+      "A_UZ_mm": [
+        -297.63717779180564,
+        -297.63717779005407
+      ],
+      "mean_A_UZ_mm": -297.63717779092985,
+      "band_distance_max_mm": 4.362822209945932,
+      "band_distance_pct": 1.444547450482065,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "roof40",
+      "nodes": 1681,
+      "elements": 1600,
+      "ndof": 10086,
+      "fixed": 165,
+      "free": 9921,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 2.2351741790771484e-08,
+      "full_asymmetry_relative": 8.714077717768837e-17,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 98.16978641612286,
+      "raw_residual_numerator_N": 3.8526809476024937e-07,
+      "eta_raw": 3.9245078228771115e-09,
+      "eta_reduced": 3.934588764870524e-09,
+      "eta_raw_extended_arithmetic": 3.937357359733701e-09,
+      "reduced_normwise_backward_error_descriptive": 3.361130619238042e-16,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -157071.65793555157
+        ],
+        [
+          -7.551648195658345e-11,
+          3926791.4483887893,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          -3.942997954808902e-07,
+          1.8212824537400252e-07,
+          157071.65793476338
+        ],
+        [
+          3.712738322558806e-06,
+          -3926791.448380641,
+          8.284367491860114e-06
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          -3.942997954808902e-07,
+          1.8212824537400252e-07,
+          -7.881992161173912e-07
+        ],
+        [
+          3.712660303190063e-06,
+          8.147834237754935e-06,
+          8.284367491860114e-06
+        ]
+      ],
+      "eta_force": 5.0178320554495965e-12,
+      "eta_moment": 1.0547984293754755e-12,
+      "work_J": 9680.496753210977,
+      "U_K_J": 4840.24837660008,
+      "U_K_extended_J": 4840.248376602463,
+      "eta_energy_matrix": 1.1174560829534996e-12,
+      "F0_N": 157079.63267948964,
+      "L_m": 50.0,
+      "energy_components_as_archived_J": {
+        "membrane": 2315.4677755542457,
+        "bending": 2487.2343764000716,
+        "shear": 15.236832182937132,
+        "drilling": 22.30939236576799
+      },
+      "eta_energy_archived_field_U": 2.116965775580799e-11,
+      "load_relative_vs_independent_facets": 2.3161268270208276e-15,
+      "area_facets_m2": 1745.2406437283512,
+      "continuous_force_relative_deficit": 5.076879670551371e-05,
+      "rigid_constraint_rank": 6,
+      "A_UZ_mm": [
+        -302.60873556480374,
+        -302.6087355722687
+      ],
+      "mean_A_UZ_mm": -302.6087355685362,
+      "band_distance_max_mm": 0.5687355722686789,
+      "band_distance_pct": 0.18831056627663031,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "roof60",
+      "nodes": 3721,
+      "elements": 3600,
+      "ndof": 22326,
+      "fixed": 245,
+      "free": 22081,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 2.2351741790771484e-08,
+      "full_asymmetry_relative": 8.713487368763126e-17,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 43.63224710285385,
+      "raw_residual_numerator_N": 4.191561799871124e-07,
+      "eta_raw": 9.606568715084506e-09,
+      "eta_reduced": 9.606568715084506e-09,
+      "eta_raw_extended_arithmetic": 9.85622278278352e-09,
+      "reduced_normwise_backward_error_descriptive": 3.632749962602494e-16,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -157076.08831885966
+        ],
+        [
+          -2.6189539426013653e-10,
+          3926902.207971491,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          -1.0506297343226834e-07,
+          -3.3000659274695643e-07,
+          157076.08831869523
+        ],
+        [
+          -1.4184799798921954e-06,
+          -3926902.207975492,
+          -4.281531854723213e-06
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          -1.0506297343226834e-07,
+          -3.3000659274695643e-07,
+          -1.6442062999999507e-07
+        ],
+        [
+          -1.4187295900025543e-06,
+          -4.00084524856327e-06,
+          -4.281531854723213e-06
+        ]
+      ],
+      "eta_force": 2.1008872195436856e-12,
+      "eta_moment": 5.451415669476881e-13,
+      "work_J": 9725.223825948733,
+      "U_K_J": 4862.61191293215,
+      "U_K_extended_J": 4862.611912928811,
+      "eta_energy_matrix": 8.681944153152148e-12,
+      "F0_N": 157079.63267948964,
+      "L_m": 50.0,
+      "energy_components_as_archived_J": {
+        "membrane": 2320.042807595642,
+        "bending": 2497.0213977787052,
+        "shear": 12.911911752642137,
+        "drilling": 32.635795784895436
+      },
+      "eta_energy_archived_field_U": 1.2849344680455844e-11,
+      "critical_exact_rows": [
+        {
+          "row": 10934,
+          "node": 1822,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -1.6838158602092022e-07,
+          "reduced_exact_binary64_operands_residual": -1.6850615004117258e-07,
+          "raw_exact_scaled_relative": -3.85910873726022e-09,
+          "reduced_exact_scaled_relative": -3.861963598710713e-09
+        },
+        {
+          "row": 10946,
+          "node": 1824,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -2.103893831739612e-07,
+          "reduced_exact_binary64_operands_residual": -2.1060615356703374e-07,
+          "raw_exact_scaled_relative": -4.821878247022493e-09,
+          "reduced_exact_scaled_relative": -4.826846370542732e-09
+        },
+        {
+          "row": 10964,
+          "node": 1827,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 2.418730029985248e-07,
+          "reduced_exact_binary64_operands_residual": 2.4201246820687084e-07,
+          "raw_exact_scaled_relative": 5.5434459386966715e-09,
+          "reduced_exact_scaled_relative": 5.546642317925485e-09
+        },
+        {
+          "row": 10970,
+          "node": 1828,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -1.9644425562580748e-07,
+          "reduced_exact_binary64_operands_residual": -1.9742588080165586e-07,
+          "raw_exact_scaled_relative": -4.502272256634673e-09,
+          "reduced_exact_scaled_relative": -4.524769955951749e-09
+        },
+        {
+          "row": 11666,
+          "node": 1944,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 1.7022096147715805e-07,
+          "reduced_exact_binary64_operands_residual": 1.707515577020681e-07,
+          "raw_exact_scaled_relative": 3.901265068377017e-09,
+          "reduced_exact_scaled_relative": 3.913425712399299e-09
+        },
+        {
+          "row": 11678,
+          "node": 1946,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 2.3791705863867007e-07,
+          "reduced_exact_binary64_operands_residual": 2.378228019571543e-07,
+          "raw_exact_scaled_relative": 5.452780327307704e-09,
+          "reduced_exact_scaled_relative": 5.450620074564049e-09
+        },
+        {
+          "row": 11690,
+          "node": 1948,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 2.560304288457315e-07,
+          "reduced_exact_binary64_operands_residual": 2.5621483022174114e-07,
+          "raw_exact_scaled_relative": 5.867917557447673e-09,
+          "reduced_exact_scaled_relative": 5.872143821008543e-09
+        },
+        {
+          "row": 11696,
+          "node": 1949,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -3.4654905348526443e-07,
+          "reduced_exact_binary64_operands_residual": -3.465084268218781e-07,
+          "raw_exact_scaled_relative": -7.942498415640795e-09,
+          "reduced_exact_scaled_relative": -7.941567300099335e-09
+        },
+        {
+          "row": 11701,
+          "node": 1950,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": -2.7553073105489063e-07,
+          "reduced_exact_binary64_operands_residual": -2.7305751298955255e-07,
+          "raw_exact_scaled_relative": -6.314841644652975e-09,
+          "reduced_exact_scaled_relative": -6.258158383313993e-09
+        },
+        {
+          "row": 11702,
+          "node": 1950,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 4.3005037261939707e-07,
+          "reduced_exact_binary64_operands_residual": 4.3003039121301845e-07,
+          "raw_exact_scaled_relative": 9.856250850561138e-09,
+          "reduced_exact_scaled_relative": 9.855792900129855e-09
+        },
+        {
+          "row": 11707,
+          "node": 1951,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": 2.0000445905270267e-07,
+          "reduced_exact_binary64_operands_residual": 2.0082556399713923e-07,
+          "raw_exact_scaled_relative": 4.58386794934568e-09,
+          "reduced_exact_scaled_relative": 4.602686712965646e-09
+        },
+        {
+          "row": 11708,
+          "node": 1951,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -2.1858994419623756e-07,
+          "reduced_exact_binary64_operands_residual": -2.1932503104178556e-07,
+          "raw_exact_scaled_relative": -5.009825500872272e-09,
+          "reduced_exact_scaled_relative": -5.026672830413086e-09
+        },
+        {
+          "row": 15752,
+          "node": 2625,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -1.7026175495993725e-07,
+          "reduced_exact_binary64_operands_residual": -1.697374049653498e-07,
+          "raw_exact_scaled_relative": -3.902200007223578e-09,
+          "reduced_exact_scaled_relative": -3.890182519484489e-09
+        }
+      ],
+      "exact_selected_max_relative": 9.856250850561138e-09,
+      "load_relative_vs_independent_facets": 6.0253787458164556e-15,
+      "area_facets_m2": 1745.289870209552,
+      "continuous_force_relative_deficit": 2.256410057444036e-05,
+      "rigid_constraint_rank": 6,
+      "A_UZ_mm": [
+        -304.032796500041,
+        -304.03279649034096
+      ],
+      "mean_A_UZ_mm": -304.03279649519095,
+      "band_distance_max_mm": 1.9927965000409813,
+      "band_distance_pct": 0.6598226938749028,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "roof80",
+      "nodes": 6561,
+      "elements": 6400,
+      "ndof": 39366,
+      "fixed": 325,
+      "free": 39041,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 2.2351741790771484e-08,
+      "full_asymmetry_relative": 8.713280752328922e-17,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 24.543381302879425,
+      "raw_residual_numerator_N": 2.834731276379898e-07,
+      "eta_raw": 1.1549880765806821e-08,
+      "eta_reduced": 1.1673131076787479e-08,
+      "eta_raw_extended_arithmetic": 1.1721907609987287e-08,
+      "reduced_normwise_backward_error_descriptive": 2.4783706564167493e-16,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -157077.63897073077
+        ],
+        [
+          7.346656616391556e-11,
+          3926940.9742682693,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          -5.244890388667045e-07,
+          -1.9117717132074996e-06,
+          157077.63897014983
+        ],
+        [
+          4.052585435775774e-05,
+          -3926940.974275854,
+          -4.237356569620114e-05
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          -5.244890388667045e-07,
+          -1.9117717132074996e-06,
+          -5.809560370551026e-07
+        ],
+        [
+          4.052592607283606e-05,
+          -7.585059869233214e-06,
+          -4.237356569620114e-05
+        ]
+      ],
+      "eta_force": 1.2170716728809396e-11,
+      "eta_moment": 5.3951699495836655e-12,
+      "work_J": 9744.084276609574,
+      "U_K_J": 4872.042138285317,
+      "U_K_extended_J": 4872.042138307264,
+      "eta_energy_matrix": 3.996179123283907e-12,
+      "F0_N": 157079.63267948964,
+      "L_m": 50.0,
+      "energy_components_as_archived_J": {
+        "membrane": 2322.361392714114,
+        "bending": 2500.252203241093,
+        "shear": 11.627421126059327,
+        "drilling": 37.80112115841066
+      },
+      "eta_energy_archived_field_U": 1.3363968199970646e-11,
+      "critical_exact_rows": [
+        {
+          "row": 7765,
+          "node": 1294,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": -1.9696247366532115e-07,
+          "reduced_exact_binary64_operands_residual": -1.9857996119431189e-07,
+          "raw_exact_scaled_relative": -8.02507491672362e-09,
+          "reduced_exact_scaled_relative": -8.090978123336842e-09
+        },
+        {
+          "row": 14083,
+          "node": 2347,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": 1.9705428320938303e-07,
+          "reduced_exact_binary64_operands_residual": 1.9456334063753916e-07,
+          "raw_exact_scaled_relative": 8.028815621516041e-09,
+          "reduced_exact_scaled_relative": 7.927324203479373e-09
+        },
+        {
+          "row": 24769,
+          "node": 4128,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": 2.144923068856386e-07,
+          "reduced_exact_binary64_operands_residual": 2.1646386366993342e-07,
+          "raw_exact_scaled_relative": 8.739313635667405e-09,
+          "reduced_exact_scaled_relative": 8.819643104535801e-09
+        },
+        {
+          "row": 25742,
+          "node": 4290,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 1.872254401780335e-07,
+          "reduced_exact_binary64_operands_residual": 1.8625513585972498e-07,
+          "raw_exact_scaled_relative": 7.628347450074788e-09,
+          "reduced_exact_scaled_relative": 7.588813194124706e-09
+        },
+        {
+          "row": 25747,
+          "node": 4291,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": 2.722609658003646e-07,
+          "reduced_exact_binary64_operands_residual": 2.6977002322851365e-07,
+          "raw_exact_scaled_relative": 1.1093050400859925e-08,
+          "reduced_exact_scaled_relative": 1.099155898282297e-08
+        },
+        {
+          "row": 27710,
+          "node": 4618,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 2.1504294874466364e-07,
+          "reduced_exact_binary64_operands_residual": 2.150618249947543e-07,
+          "raw_exact_scaled_relative": 8.76174908790725e-09,
+          "reduced_exact_scaled_relative": 8.762518185280497e-09
+        },
+        {
+          "row": 27722,
+          "node": 4620,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 2.1678569201782993e-07,
+          "reduced_exact_binary64_operands_residual": 2.165947259164587e-07,
+          "raw_exact_scaled_relative": 8.832755737384754e-09,
+          "reduced_exact_scaled_relative": 8.824974979753416e-09
+        },
+        {
+          "row": 27728,
+          "node": 4621,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -2.0846570259712155e-07,
+          "reduced_exact_binary64_operands_residual": -2.0867482251293237e-07,
+          "raw_exact_scaled_relative": -8.493764572392656e-09,
+          "reduced_exact_scaled_relative": -8.502284992347435e-09
+        },
+        {
+          "row": 28681,
+          "node": 4780,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": -2.876956365940115e-07,
+          "reduced_exact_binary64_operands_residual": -2.90136463318989e-07,
+          "raw_exact_scaled_relative": -1.1721923440119439e-08,
+          "reduced_exact_scaled_relative": -1.1821372928959478e-08
+        },
+        {
+          "row": 28700,
+          "node": 4783,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -1.9471780548591518e-07,
+          "reduced_exact_binary64_operands_residual": -1.9491553686519144e-07,
+          "raw_exact_scaled_relative": -7.933617747407565e-09,
+          "reduced_exact_scaled_relative": -7.941674150754606e-09
+        },
+        {
+          "row": 28712,
+          "node": 4785,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -1.9120022001812354e-07,
+          "reduced_exact_binary64_operands_residual": -1.9168870106397276e-07,
+          "raw_exact_scaled_relative": -7.790296604147691e-09,
+          "reduced_exact_scaled_relative": -7.81019936488881e-09
+        },
+        {
+          "row": 31597,
+          "node": 5266,
+          "component": 1,
+          "raw_exact_binary64_operands_residual": 2.651854408444903e-07,
+          "reduced_exact_binary64_operands_residual": 2.632974887803601e-07,
+          "raw_exact_scaled_relative": 1.0804763922784299e-08,
+          "reduced_exact_scaled_relative": 1.0727840859868404e-08
+        }
+      ],
+      "exact_selected_max_relative": 1.1721923440119439e-08,
+      "load_relative_vs_independent_facets": 4.342572442515492e-15,
+      "area_facets_m2": 1745.3070996747867,
+      "continuous_force_relative_deficit": 1.2692344162457125e-05,
+      "rigid_constraint_rank": 6,
+      "A_UZ_mm": [
+        -304.66048006956345,
+        -304.66048005805766
+      ],
+      "mean_A_UZ_mm": -304.66048006381055,
+      "band_distance_max_mm": 2.6204800695634276,
+      "band_distance_pct": 0.8676511719632567,
+      "algebraic_raw_residual_pass": false
+    },
+    {
+      "case": "plate20mm_10x8",
+      "nodes": 99,
+      "elements": 80,
+      "ndof": 594,
+      "fixed": 79,
+      "free": 515,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 9.313225746154785e-10,
+      "full_asymmetry_relative": 3.363052623557978e-19,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 0.009791219793467323,
+      "raw_residual_numerator_N": 6.025995674674434e-14,
+      "eta_raw": 6.15448922788452e-12,
+      "eta_reduced": 6.15448922788452e-12,
+      "eta_raw_extended_arithmetic": 5.908290280654442e-12,
+      "reduced_normwise_backward_error_descriptive": 7.007830115644024e-17,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -0.3242277876554808
+        ],
+        [
+          -0.12969111506219236,
+          0.16211389382774044,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          0.0,
+          0.0,
+          0.3242277876555058
+        ],
+        [
+          0.12969111506220543,
+          -0.16211389382775165,
+          0.0
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          0.0,
+          0.0,
+          2.4942287818463527e-14
+        ],
+        [
+          1.3055996442388335e-14,
+          -1.1218768427266601e-14,
+          0.0
+        ]
+      ],
+      "eta_force": 7.692828550823285e-14,
+      "eta_moment": 4.026797498387591e-14,
+      "work_J": 5.934132654652379e-09,
+      "U_K_J": 2.9670663273264192e-09,
+      "U_K_extended_J": 2.967066327326509e-09,
+      "eta_energy_matrix": 7.750288834862412e-14,
+      "F0_N": 0.3242277876554809,
+      "L_m": 1.0,
+      "energy_components_as_archived_J": {
+        "membrane": 0.0,
+        "bending": 2.958351633731079e-09,
+        "shear": 8.714693595328409e-12,
+        "drilling": 0.0
+      },
+      "eta_energy_archived_field_U": 7.359986519437715e-14,
+      "center_UZ_micrometre": -0.03030333696835546,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "plate20mm_20x16",
+      "nodes": 357,
+      "elements": 320,
+      "ndof": 2142,
+      "fixed": 151,
+      "free": 1991,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 4.656612873077393e-10,
+      "full_asymmetry_relative": 1.6815263117789879e-19,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 0.0024868586973018497,
+      "raw_residual_numerator_N": 9.516714673252213e-14,
+      "eta_raw": 3.826801532221151e-11,
+      "eta_reduced": 3.826801532221151e-11,
+      "eta_raw_extended_arithmetic": 3.796259473970765e-11,
+      "reduced_normwise_backward_error_descriptive": 1.110051262979931e-16,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -0.3242277876554808
+        ],
+        [
+          -0.12969111506219236,
+          0.16211389382774044,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          0.0,
+          0.0,
+          0.3242277876554451
+        ],
+        [
+          0.12969111506213774,
+          -0.16211389382777988,
+          0.0
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          0.0,
+          0.0,
+          -3.574473616402285e-14
+        ],
+        [
+          -5.462769798485396e-14,
+          -3.944462817015589e-14,
+          0.0
+        ]
+      ],
+      "eta_force": 1.1024575167506808e-13,
+      "eta_moment": 1.6848555264146717e-13,
+      "work_J": 6.06942861014876e-09,
+      "U_K_J": 3.0347143050743807e-09,
+      "U_K_extended_J": 3.03471430507435e-09,
+      "eta_energy_matrix": 2.7257281226436685e-16,
+      "F0_N": 0.3242277876554809,
+      "L_m": 1.0,
+      "energy_components_as_archived_J": {
+        "membrane": 0.0,
+        "bending": 3.025926855978541e-09,
+        "shear": 8.787449094356551e-12,
+        "drilling": 0.0
+      },
+      "eta_energy_archived_field_U": 4.884504795777455e-13,
+      "center_UZ_micrometre": -0.030507506401363717,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "plate20mm_40x32",
+      "nodes": 1353,
+      "elements": 1280,
+      "ndof": 8118,
+      "fixed": 295,
+      "free": 7823,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 2.3283064365386963e-10,
+      "full_asymmetry_relative": 8.407631558894936e-20,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 0.0006241772149896215,
+      "raw_residual_numerator_N": 1.5139772031533272e-13,
+      "eta_raw": 2.4255566637088804e-10,
+      "eta_reduced": 2.4255566637088804e-10,
+      "eta_raw_extended_arithmetic": 2.3816286157473796e-10,
+      "reduced_normwise_backward_error_descriptive": 1.7672764289613796e-16,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -0.32422778765548077
+        ],
+        [
+          -0.12969111506219233,
+          0.16211389382774039,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          0.0,
+          0.0,
+          0.3242277876558609
+        ],
+        [
+          0.12969111506234945,
+          -0.16211389382804398,
+          0.0
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          0.0,
+          0.0,
+          3.8016214338982635e-13
+        ],
+        [
+          1.5714565039942595e-13,
+          -3.0357025423858274e-13,
+          0.0
+        ]
+      ],
+      "eta_force": 1.1725156136024355e-12,
+      "eta_moment": 9.362869741477912e-13,
+      "work_J": 6.103529202011279e-09,
+      "U_K_J": 3.051764601006286e-09,
+      "U_K_extended_J": 3.0517646010060353e-09,
+      "eta_energy_matrix": 2.1182552825241963e-13,
+      "F0_N": 0.3242277876554809,
+      "L_m": 1.0,
+      "energy_components_as_archived_J": {
+        "membrane": 0.0,
+        "bending": 3.0429589175509988e-09,
+        "shear": 8.80568345896358e-12,
+        "drilling": 0.0
+      },
+      "eta_energy_archived_field_U": 1.4165069873906735e-12,
+      "center_UZ_micrometre": -0.03055787410727992,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "plate2mm_10x8",
+      "nodes": 99,
+      "elements": 80,
+      "ndof": 594,
+      "fixed": 79,
+      "free": 515,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 1.1641532182693481e-10,
+      "full_asymmetry_relative": 4.2038157794474717e-19,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 0.009791219793681805,
+      "raw_residual_numerator_N": 4.8850055944793525e-12,
+      "eta_raw": 4.989169579904239e-10,
+      "eta_reduced": 4.989169579904239e-10,
+      "eta_raw_extended_arithmetic": 5.27362081480861e-10,
+      "reduced_normwise_backward_error_descriptive": 5.680968320973429e-17,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -0.3242277876554808
+        ],
+        [
+          -0.12969111506219236,
+          0.16211389382774044,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          0.0,
+          0.0,
+          0.324227787657671
+        ],
+        [
+          0.12969111506213526,
+          -0.16211389382796768,
+          0.0
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          0.0,
+          0.0,
+          2.1901443332528192e-12
+        ],
+        [
+          -5.70867002757866e-14,
+          -2.2723043878371957e-13,
+          0.0
+        ]
+      ],
+      "eta_force": 6.754955672029045e-12,
+      "eta_moment": 7.008357933378952e-13,
+      "work_J": 5.916877561249809e-06,
+      "U_K_J": 2.958438780648705e-06,
+      "U_K_extended_J": 2.9584387806539556e-06,
+      "eta_energy_matrix": 8.044903759409951e-12,
+      "F0_N": 0.3242277876554809,
+      "L_m": 1.0,
+      "energy_components_as_archived_J": {
+        "membrane": 0.0,
+        "bending": 2.9583516336944274e-06,
+        "shear": 8.714693692672104e-11,
+        "drilling": 0.0
+      },
+      "eta_energy_archived_field_U": 2.1801135176748347e-12,
+      "center_UZ_micrometre": -30.215221831688687,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "plate2mm_20x16",
+      "nodes": 357,
+      "elements": 320,
+      "ndof": 2142,
+      "fixed": 151,
+      "free": 1991,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 5.820766091346741e-11,
+      "full_asymmetry_relative": 2.1019078897237349e-19,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 0.0024868586972898515,
+      "raw_residual_numerator_N": 4.3526111534464285e-12,
+      "eta_raw": 1.7502446593326156e-09,
+      "eta_reduced": 1.7502446593326156e-09,
+      "eta_raw_extended_arithmetic": 1.8045736860734762e-09,
+      "reduced_normwise_backward_error_descriptive": 5.076992686890824e-17,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -0.3242277876554808
+        ],
+        [
+          -0.12969111506219236,
+          0.16211389382774044,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          0.0,
+          0.0,
+          0.3242277876574569
+        ],
+        [
+          0.12969111506383715,
+          -0.1621138938259328,
+          0.0
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          0.0,
+          0.0,
+          1.9760869373122714e-12
+        ],
+        [
+          1.6448010331633568e-12,
+          1.8076203058286935e-12,
+          0.0
+        ]
+      ],
+      "eta_force": 6.09474885419762e-12,
+      "eta_moment": 5.575155414345427e-12,
+      "work_J": 6.052029460962221e-06,
+      "U_K_J": 3.026014730525813e-06,
+      "U_K_extended_J": 3.0260147305189324e-06,
+      "eta_energy_matrix": 1.47726193598463e-11,
+      "F0_N": 0.3242277876554809,
+      "L_m": 1.0,
+      "energy_components_as_archived_J": {
+        "membrane": 0.0,
+        "bending": 3.025926856001609e-06,
+        "shear": 8.787449100133933e-11,
+        "drilling": 0.0
+      },
+      "eta_energy_archived_field_U": 3.800293069467624e-12,
+      "center_UZ_micrometre": -30.420050943963286,
+      "algebraic_raw_residual_pass": true
+    },
+    {
+      "case": "plate2mm_40x32",
+      "nodes": 1353,
+      "elements": 1280,
+      "ndof": 8118,
+      "fixed": 295,
+      "free": 7823,
+      "free_order_and_reduction_verified": true,
+      "native_intermediate_matches_public_u_bitwise": true,
+      "full_asymmetry_max_abs": 2.9103830456733704e-11,
+      "full_asymmetry_relative": 1.0509539448618668e-19,
+      "fixed_u_max_abs": 0.0,
+      "residual_denominator_N": 0.0006241772149896215,
+      "raw_residual_numerator_N": 2.1660419985414237e-11,
+      "eta_raw": 3.470235610214383e-08,
+      "eta_reduced": 3.470235610214383e-08,
+      "eta_raw_extended_arithmetic": 3.4928628079793013e-08,
+      "reduced_normwise_backward_error_descriptive": 2.5284373388265224e-16,
+      "applied_wrench": [
+        [
+          0.0,
+          0.0,
+          -0.32422778765548077
+        ],
+        [
+          -0.12969111506219233,
+          0.16211389382774039,
+          0.0
+        ]
+      ],
+      "reaction_wrench": [
+        [
+          0.0,
+          0.0,
+          0.3242277877183639
+        ],
+        [
+          0.1296911150883948,
+          -0.16211389386269723,
+          0.0
+        ]
+      ],
+      "equilibrium_wrench": [
+        [
+          0.0,
+          0.0,
+          6.288316144738255e-11
+        ],
+        [
+          2.6202454224006616e-11,
+          -3.495682485906649e-11,
+          0.0
+        ]
+      ],
+      "eta_force": 1.939474771798436e-10,
+      "eta_moment": 1.0781563514911016e-10,
+      "work_J": 6.0860939497302974e-06,
+      "U_K_J": 3.0430469749649427e-06,
+      "U_K_extended_J": 3.043046974918393e-06,
+      "eta_energy_matrix": 3.279411541613232e-11,
+      "F0_N": 0.3242277876554809,
+      "L_m": 1.0,
+      "energy_components_as_archived_J": {
+        "membrane": 0.0,
+        "bending": 3.0429589185188773e-06,
+        "shear": 8.805683462252172e-11,
+        "drilling": 0.0
+      },
+      "eta_energy_archived_field_U": 1.604808997245618e-10,
+      "critical_exact_rows": [
+        {
+          "row": 1850,
+          "node": 308,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -1.1003756347708228e-11,
+          "reduced_exact_binary64_operands_residual": -1.100322285530315e-11,
+          "raw_exact_scaled_relative": -1.7629218246762166e-08,
+          "reduced_exact_scaled_relative": -1.762836353372192e-08
+        },
+        {
+          "row": 1856,
+          "node": 309,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 6.615356781465384e-12,
+          "reduced_exact_binary64_operands_residual": 6.615356781465384e-12,
+          "raw_exact_scaled_relative": 1.0598523340162906e-08,
+          "reduced_exact_scaled_relative": 1.0598523340162906e-08
+        },
+        {
+          "row": 2846,
+          "node": 474,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 6.036922807682336e-12,
+          "reduced_exact_binary64_operands_residual": 6.036922807682336e-12,
+          "raw_exact_scaled_relative": 9.671809003445784e-09,
+          "reduced_exact_scaled_relative": 9.671809003445784e-09
+        },
+        {
+          "row": 2906,
+          "node": 484,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -1.0055738139120504e-11,
+          "reduced_exact_binary64_operands_residual": -1.0056600754319131e-11,
+          "raw_exact_scaled_relative": -1.6110389641966835e-08,
+          "reduced_exact_scaled_relative": -1.6111771645631676e-08
+        },
+        {
+          "row": 3044,
+          "node": 507,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -6.468785143419169e-12,
+          "reduced_exact_binary64_operands_residual": -6.468785143419169e-12,
+          "raw_exact_scaled_relative": -1.0363699584142507e-08,
+          "reduced_exact_scaled_relative": -1.0363699584142507e-08
+        },
+        {
+          "row": 3104,
+          "node": 517,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 6.3306617567349456e-12,
+          "reduced_exact_binary64_operands_residual": 6.331556197465523e-12,
+          "raw_exact_scaled_relative": 1.0142410848560385e-08,
+          "reduced_exact_scaled_relative": 1.0143843840199775e-08
+        },
+        {
+          "row": 3248,
+          "node": 541,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 5.635629316221898e-12,
+          "reduced_exact_binary64_operands_residual": 5.635629316221898e-12,
+          "raw_exact_scaled_relative": 9.028893046529427e-09,
+          "reduced_exact_scaled_relative": 9.028893046529427e-09
+        },
+        {
+          "row": 4478,
+          "node": 746,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -5.9738817681982746e-12,
+          "reduced_exact_binary64_operands_residual": -5.9738817681982746e-12,
+          "raw_exact_scaled_relative": -9.570810380025814e-09,
+          "reduced_exact_scaled_relative": -9.570810380025814e-09
+        },
+        {
+          "row": 4664,
+          "node": 777,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -5.794128643560136e-12,
+          "reduced_exact_binary64_operands_residual": -5.794128643560136e-12,
+          "raw_exact_scaled_relative": -9.282826262180168e-09,
+          "reduced_exact_scaled_relative": -9.282826262180168e-09
+        },
+        {
+          "row": 4670,
+          "node": 778,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 6.656299366465982e-12,
+          "reduced_exact_binary64_operands_residual": 6.656299366465982e-12,
+          "raw_exact_scaled_relative": 1.0664117828422589e-08,
+          "reduced_exact_scaled_relative": 1.0664117828422589e-08
+        },
+        {
+          "row": 4832,
+          "node": 805,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -5.4791529350197e-12,
+          "reduced_exact_binary64_operands_residual": -5.4791529350197e-12,
+          "raw_exact_scaled_relative": -8.778200811304534e-09,
+          "reduced_exact_scaled_relative": -8.778200811304534e-09
+        },
+        {
+          "row": 4856,
+          "node": 809,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": -6.646099217402393e-12,
+          "reduced_exact_binary64_operands_residual": -6.646099217402393e-12,
+          "raw_exact_scaled_relative": -1.0647776076723498e-08,
+          "reduced_exact_scaled_relative": -1.0647776076723498e-08
+        },
+        {
+          "row": 4862,
+          "node": 810,
+          "component": 2,
+          "raw_exact_binary64_operands_residual": 2.1801421090679808e-11,
+          "reduced_exact_binary64_operands_residual": 2.1801421090679808e-11,
+          "raw_exact_scaled_relative": 3.492825525687013e-08,
+          "reduced_exact_scaled_relative": 3.492825525687013e-08
+        }
+      ],
+      "exact_selected_max_relative": 3.492825525687013e-08,
+      "center_UZ_micrometre": -30.47058293055128,
+      "algebraic_raw_residual_pass": false
+    }
+  ]
+}

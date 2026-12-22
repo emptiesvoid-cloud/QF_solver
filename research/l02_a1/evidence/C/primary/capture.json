@@ -1,0 +1,9 @@
+{
+  "case": "C",
+  "native_returned": true,
+  "numeric_status": "RETURNED",
+  "solve_and_save_seconds": 0.04174699995201081,
+  "primary": "result.npz",
+  "primary_sha256": "dce363b67b921d61515adb078090aaa13109439319e4a599453be445fd45bea9",
+  "producer_pid": 45408
+}

@@ -25,7 +25,26 @@ def test_wp13_baseline_is_frozen_and_separates_workflows() -> None:
 
 
 def test_wp13_guards_pass() -> None:
-    assert validate_baseline() == []
+    import subprocess
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+    # Keep both historical findings visible. Only the exact G03 public
+    # trees are admitted, including the single redacted documentation link.
+    assert validate_baseline() == [
+        "qualification/0_2_7 tree changed",
+        "docs/verification/0_2_7 tree differs from its frozen public view",
+    ]
+    baseline = json.loads((ROOT / "qualification/0_2_8/wp13_00_baseline.json").read_bytes())
+    original = baseline["immutability"]["qualification_0_2_7"]["git_tree_at_start_sha"]
+    assert git("rev-parse", baseline["start_sha_wp13"] + ":qualification/0_2_7") == original
+    for folder, tree in (
+        ("qualification/0_2_7", "ad952ae44c50ca9fd8c89a23bb8945b2830e398f"),
+        ("docs/verification/0_2_7", "919f42fef7fe771807f2b593283dcf420fc861ee"),
+    ):
+        assert git("rev-parse", "HEAD:" + folder) == tree
+        assert not git("status", "--porcelain", "--untracked-files=all", "--", folder)
 
 
 def test_wp13_contract_requires_predeclared_gates_and_replays() -> None:

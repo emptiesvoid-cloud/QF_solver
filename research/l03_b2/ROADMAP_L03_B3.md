@@ -1,0 +1,7 @@
+# L03-B3 · Convergence temporelle Newmark
+
+Proposer un oscillateur autonome non amorti dont la réponse temporelle semi-discrète est fermée. Le TET4 de B1 fournit un mode simple X séparé du doublet. Une condition initiale modale longitudinale, ou un témoin scalaire équivalent déjà accepté par l’API publique, convient à condition que l’initialisation de déplacement, de vitesse et d’accélération soit traçable. Une validation préalable de cette API fait partie du futur mandat.
+
+Pour le même système discret, la même durée et les mêmes instants de comparaison, prévoir trois pas successivement divisés par deux. Figer les paramètres Newmark avant toute exécution et documenter la convention d’accélération initiale. La solution analytique libre permet de comparer déplacement et vitesse, et l’énergie mécanique discrète permet de suivre la conservation en l’absence de dissipation. Les erreurs à comparer sont la fréquence numérique, le déphasage cumulé, l’erreur d’amplitude, l’évolution énergétique et l’ordre observé de l’erreur d’état. Un faible résidu d’équilibre ne mesure pas ces quantités.
+
+Une future comparaison avec une solution continue nécessiterait un mandat de convergence spatiale distinct. Les WARNING Newmark L01 et L03-A demeurent. La qualification dynamique HEX8-L1 reste hors portée. L’existence d’une vérification modale archivée B1 ne résout pas le défaut de restitution constaté sur la wheel réduite harmonique en B2. Le prochain jalon requiert un mandat séparé.

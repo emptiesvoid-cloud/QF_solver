@@ -1,0 +1,54 @@
+import numpy as np
+from code_aster.Commands import *
+from code_aster.Objects import PhysicalProblem,DiscreteComputation
+from code_aster.Solvers.Basics.physical_state import PhysicalState
+
+DEBUT()
+mesh=LIRE_MAILLAGE(FORMAT="ASTER",UNITE=20)
+model=AFFE_MODELE(MAILLAGE=mesh,AFFE=_F(TOUT="OUI",PHENOMENE="MECANIQUE",MODELISATION="3D"))
+mat=DEFI_MATERIAU(ELAS=_F(E=2.1e9,NU=0.0))
+field=AFFE_MATERIAU(MAILLAGE=mesh,AFFE=_F(TOUT="OUI",MATER=mat))
+pb=PhysicalProblem(model,field)
+pb.computeBehaviourProperty((_F(TOUT="OUI",RELATION="ELAS",DEFORMATION="GREEN_LAGRANGE"),),"NON",2)
+pb.computeListOfLoads()
+pb.computeDOFNumbering()
+u=np.load("/input/u.npy")
+def nodal(a):
+    f=PhysicalState.createPrimal(pb)
+    f.setValues(a.ravel().tolist())
+    for i,c in enumerate(["DX","DY","DZ"]):
+        val,(ids,_)=f.getValuesWithDescription(c)
+        assert np.array_equal(val,a[np.array(ids),i])
+    return f
+disp=nodal(u)
+zero=nodal(np.zeros_like(u))
+s0=PhysicalState.createDual(pb,0.)
+v0=PhysicalState.createInternalVariablesNext(pb,0.)
+dc=DiscreteComputation(pb)
+_,rc,_,stress,_=dc.getInternalMechanicalForces(zero,disp,s0,v0,v0.copy(),0.,1.,None,None)
+assert rc==0
+coord=CALC_CHAM_ELEM(MODELE=model,OPTION="COOR_ELGA")
+def collect(f,keys):
+    print("C48",f.getComponents(),flush=True)
+    data=[]
+    for c in keys:
+        v,description=f.getValuesWithDescription(c)
+        cells,cmp,points,sub=description
+        order=np.lexsort((points,cells))
+        assert np.array_equal(np.array(cells)[order],np.repeat(np.arange(mesh.getNumberOfCells()),5))
+        print("IDS", [a[:5] for a in description],flush=True)
+        assert np.array_equal(np.array(points)[order],np.tile(np.arange(5),mesh.getNumberOfCells()))
+        data.append(np.array(v)[order])
+    return np.array(data).T.reshape(-1,5,len(keys))
+def six(f,prefix):
+    return collect(f,[prefix+c for c in ("XX","YY","ZZ","XY","XZ","YZ")])
+def strain(d,name):
+    res=CREA_RESU(OPERATION="AFFE",TYPE_RESU="EVOL_ELAS",NOM_CHAM="DEPL",AFFE=_F(CHAM_GD=d,MODELE=model,CHAM_MATER=field,INST=1.))
+    res=CALC_CHAMP(reuse=res,RESULTAT=res,DEFORMATION=name)
+    return six(res.getField(name,res.getIndexes()[-1]),"EP")
+xyz=collect(coord,["X","Y","Z"])
+sig=six(stress,"SI")
+green=strain(disp,"EPSG_ELGA")
+parts=np.array([strain(nodal(u*np.eye(3)[i]),"EPSI_ELGA") for i in range(3)])
+np.savez("fields.npz",xyz=xyz,sig=sig,green=green,parts=parts,u=u)
+FIN()

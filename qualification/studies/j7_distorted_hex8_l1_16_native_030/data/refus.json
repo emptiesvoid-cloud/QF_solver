@@ -1,0 +1,16 @@
+{
+  "manifest": "4eeb620e94b43dfcb8fa2e6724166512c47b086d1eb50f2842b5ac61d16264f3",
+  "fixture": "in-memory variation of registration and isolated temporary ledger",
+  "fail_closed": {
+    "wrong_manifest": "manifest",
+    "missing_budget": "budget",
+    "divergent_id": "registration",
+    "consumed": "ATTEMPT_ALREADY_RESERVED"
+  },
+  "monitor_calls": 0,
+  "reservations": 0,
+  "ledger_unchanged": true,
+  "ledger_sha256": "129b31e8dcfe84469ea523fcb42072e9ecb2ec07c7cf15c524d4baee111e9b98",
+  "controller_sha256": "a37e00baeeb22b7bae708e6cb857296a168f2334ca7bdf9cb6f82adf0a620abc",
+  "source_sha256": "b955d70f752b6ae7e5c5c0b4832a3240ccede0f71f568f85610f91196323eab3"
+}

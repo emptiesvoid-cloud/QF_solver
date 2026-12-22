@@ -1,0 +1,106 @@
+{
+  "case": "C",
+  "reader_pid": 47352,
+  "producer_pid": 45408,
+  "primary_sha256": "dce363b67b921d61515adb078090aaa13109439319e4a599453be445fd45bea9",
+  "model_sha256": "c3356558b6f3594679490dab647c589a7b1ff33f48fef66d4ccaf9a830630c58",
+  "words": 2,
+  "tip_nodes": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39,
+    44
+  ],
+  "accuracy": {
+    "decision": "EXCLUDED_2_PERCENT",
+    "signed_m_fraction": "-8940169865073478755689510585075203/93461343453626897313548933925961728",
+    "signed_m": -0.09565633806140782,
+    "reference_m_fraction": [
+      "39668036121770942941526160240439197/81129638414606681695789005144064",
+      "331275693871094010811811673401478299863850100656179516490567/670840697640778999272055336284979200000000000000000000000"
+    ],
+    "relative_error_min_fraction": "45688637442415052789882447086400879741/45697577612280126268638136596985954944",
+    "relative_error_max_fraction": "331211523706535133791446128574524879217316897531179516490567/331275693871094010811811673401478299863850100656179516490567",
+    "relative_error_min": 0.999804362280624,
+    "relative_error_max": 0.9998062937735968,
+    "relative_error_limit": 0.02,
+    "inclusive": true
+  },
+  "mechanics": {
+    "method": "installed mean operator and two-word reconstruction",
+    "criteria": {
+      "energy_identity_relative": {
+        "numerator": 1.168989717917009e-25,
+        "denominator": 1.0,
+        "ratio": 1.168989717917009e-25,
+        "status": "PASS"
+      },
+      "dof_equilibrium_residual_relative": {
+        "numerator": 4.8877122882598374e-24,
+        "denominator": 1.0,
+        "ratio": 4.8877122882598374e-24,
+        "status": "PASS"
+      },
+      "force_resultant_closure_relative": {
+        "numerator": 8.008280810276468e-25,
+        "denominator": 1.0,
+        "ratio": 8.008280810276468e-25,
+        "status": "PASS"
+      },
+      "moment_balance_force_length_relative": {
+        "numerator": 4.812567528156014e-24,
+        "denominator": 6.666666666666666,
+        "ratio": 7.218851292234021e-25,
+        "status": "PASS"
+      }
+    },
+    "u_dot_f_J_words": [
+      0.09565633806140782,
+      -6.562942701728103e-18
+    ],
+    "u_dot_Ku_J_words": [
+      0.09565633806140782,
+      -6.562942935526047e-18
+    ],
+    "half_external_J_words": [
+      0.04782816903070391,
+      -3.2814713508640516e-18
+    ],
+    "half_internal_J_words": [
+      0.04782816903070391,
+      -3.2814714677630233e-18
+    ],
+    "force_closure_N": [
+      -1.1083495718355216e-26,
+      1.0620026377991063e-25,
+      -7.936776899082913e-25
+    ],
+    "moment_closure_origin_Nm": [
+      -5.769046296103464e-25,
+      -4.351280430906521e-24,
+      1.9734097073354518e-24
+    ],
+    "support_force_N": [
+      -1.1083495718355216e-26,
+      1.0620026377991063e-25,
+      0.9999999999999999
+    ],
+    "support_moment_origin_Nm": [
+      0.49999999999999994,
+      -20.0,
+      1.9734097073354518e-24
+    ]
+  },
+  "numeric_status": "RETURNED",
+  "data_validity": "PASS",
+  "qualification": {
+    "status": "NOT_PROMOTED",
+    "route": "experimental mean; no scope promotion"
+  },
+  "global_solves_in_reader": 0
+}

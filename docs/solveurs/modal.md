@@ -150,9 +150,16 @@ sous-espace minimal vaut `0,999998493` et le residu QF_solver maximal
 `7,99e-11`. Le point `16x16`, trop raide de `7,26 %` sur la derniere paire,
 a ete raffine plutot que masque par un assouplissement du critere.
 
+
 ![Frequences Navier, QF_solver et Code_Aster](../assets/reviews/mitc4_modal_code_aster_frequencies.png){ .result-figure }
 
+Sur la plaque MITC4 de Navier, les dix fréquences comparées à Code_Aster présentent un écart maximal de 1,609 %. Le premier maillage 16×16 avait donné 7,26 % sur la dernière paire, ce qui a motivé le raffinement.
+
+
 ![Formes propres comparees](../assets/reviews/mitc4_modal_code_aster_modes.png){ .result-figure }
+
+Les formes modales sont comparées par MAC, avec un traitement en sous-espace pour les valeurs propres proches. Le MAC minimal du sous-espace est de 0,999998493 dans cette comparaison.
+
 
 La correlation externe est `PASS`. Le scope `mitc4-modal` reste `candidate`
 avec une validation interne provisoire `accepted_with_recommendations` datee

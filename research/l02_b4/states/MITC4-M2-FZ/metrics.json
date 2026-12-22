@@ -1,0 +1,206 @@
+{
+  "audit_failures": [
+    {
+      "limit": "<= 1e-10 PASS, <= 1e-8 WARNING",
+      "message": "Applied loads and support reactions should have a zero global moment about the origin.",
+      "name": "equilibrium:global_moment_balance",
+      "status": "FAIL",
+      "value": 0.5252991096347044
+    }
+  ],
+  "balance_pass": false,
+  "balances": {
+    "force": 8.349817421170393e-10,
+    "moment": 0.5252991096347044,
+    "reaction": 0.0,
+    "residual": 1.337726535259646e-09,
+    "work": 4.055461006953227e-11
+  },
+  "energy": {
+    "assembly_gap": 6.625855924753812e-11,
+    "element_count": 192,
+    "fractions": {
+      "bending": 0.23805265949699955,
+      "drilling": 0.25088929670429116,
+      "membrane": 0.5017876727192275,
+      "shear": 0.009270371084889793
+    },
+    "internal_moment_Nm": [
+      4.3364504695442285e-12,
+      -0.49557704546397974,
+      -0.5115138517840281
+    ],
+    "local_stationarity": null,
+    "max_rigid_actual": 0.002900696370297223,
+    "max_rigid_projected": 1.067500076603771e-16,
+    "negative_count": 0,
+    "null_counts": [
+      6
+    ],
+    "offset_moment_Nm": [
+      3.2081206181172606e-12,
+      -0.4955770453088372,
+      -0.5115138517290403
+    ],
+    "partition": 2.829404612165613e-10,
+    "parts_J": {
+      "bending": 7.651155515652404e-05,
+      "drilling": 8.063732748683636e-05,
+      "membrane": 0.0001612775731186692,
+      "shear": 2.979552969841662e-06
+    },
+    "status": "PASS",
+    "transport_gap": 1.2140490032082324e-10
+  },
+  "extrema": {
+    "max_rotation_rad": 0.0009141019023736363,
+    "max_translation_m": 0.00015001251342337108,
+    "uz_range_m": [
+      -4.19699450707563e-08,
+      0.00014451139157170377
+    ]
+  },
+  "id": "MITC4-M2-FZ",
+  "load_gaps": {
+    "force": 0.0,
+    "moment": 0.0,
+    "nodal": 1.996704518167563e-16
+  },
+  "load_pass": true,
+  "native": {
+    "api": "REFUSED",
+    "assembly_s": 0.12432660000195028,
+    "assessment": "FAIL",
+    "backend": "scipy",
+    "direct_refinements": 0,
+    "factorized": false,
+    "fallback": false,
+    "guard": 1e-07,
+    "lot07": false,
+    "method": "direct",
+    "relative_l2": 4.332454443229816e-09,
+    "route": "EXPERIMENTAL_ROUTE",
+    "serialized_status": "PASS",
+    "solve_s": 0.10801440000068396,
+    "total_s": 0.8837637999968138,
+    "verdict": "FAIL"
+  },
+  "point": {
+    "accuracy": "NOT_VERIFIED",
+    "distance": 0.048305980419572965,
+    "distance_m": 6.658733571703778e-06,
+    "distance_only": "FAIL",
+    "index": 242,
+    "interval_m": [
+      0.000137837164,
+      0.000137852658
+    ],
+    "positive": true,
+    "tip_state": [
+      -1.3508481442811582e-17,
+      -3.9429564266750524e-05,
+      0.00014451139157170377,
+      2.651411185910709e-15,
+      -0.0005912775468551732,
+      -0.0001819616051398965
+    ],
+    "value_m": 0.00014451139157170377,
+    "vs": {
+      "MacNeal_Harder": {
+        "delta_m": 6.741791571703769e-06,
+        "relative": 0.04893526272634724
+      },
+      "S3": {
+        "delta_m": 6.674227571703775e-06,
+        "relative": 0.04842110340940978
+      },
+      "S4": {
+        "delta_m": 6.658733571703778e-06,
+        "relative": 0.04830326573538958
+      },
+      "S4R5": {
+        "delta_m": 6.938133571703781e-06,
+        "relative": 0.05043228366158037
+      },
+      "STRI3": {
+        "delta_m": 7.371203571703786e-06,
+        "relative": 0.05374940547481084
+      }
+    }
+  },
+  "public_disposition": "REFUSED",
+  "raw": {
+    "applied_wrench": [
+      0.0,
+      0.0,
+      4.4482216152605,
+      0.0,
+      -1.3558179483314003,
+      0.0
+    ],
+    "closure": [
+      2.661231235379091e-10,
+      -3.56588159000637e-09,
+      1.004404559523664e-09,
+      -1.0021428131778976e-11,
+      -0.49557704537155844,
+      -0.5115138519823584
+    ],
+    "energy_J": 0.0003214060087301331,
+    "force_scale_N": 4.4482216152605,
+    "free_peak_N": 1.1120554038188033,
+    "free_reaction": 0.0,
+    "free_residual_N": 1.4876260223672944e-09,
+    "internal_gap": 0.0,
+    "moment_scale_Nm": 1.3558179483314003,
+    "nodal_load_peak_N": 1.1120554038151247,
+    "prescribed": 0.0,
+    "quadratic_J": 0.0006428120174602662,
+    "reaction_peak_N": 21.326029978492752,
+    "reaction_wrench": [
+      2.661231235379091e-10,
+      -3.56588159000637e-09,
+      -4.448221614256095,
+      -1.0021428131778976e-11,
+      0.8602409029598419,
+      -0.5115138519823584
+    ],
+    "reduced_relative_l2": 4.332454443229816e-09,
+    "residual_gap": 0.0,
+    "symmetry_K": 7.199367782401809e-17,
+    "work_J": 0.0006428120174341972
+  },
+  "recovery": {
+    "absolute": {
+      "curvature": 0.0,
+      "membrane_strain": 0.0,
+      "shear_strain": 0.0,
+      "shell_bottom_von_mises": 0.0,
+      "shell_top_von_mises": 0.0
+    },
+    "counts": {
+      "non_coplanar": 245
+    },
+    "displacements_identical": true,
+    "distributed_Q12": "NOT_VERIFIED_NATIVE_POST",
+    "elements": 192,
+    "elements_unchanged": true,
+    "errors": [],
+    "local_contributions": 768,
+    "passed": true,
+    "relative": {
+      "curvature": null,
+      "membrane_strain": null,
+      "shear_strain": null,
+      "shell_bottom_von_mises": null,
+      "shell_top_von_mises": null
+    },
+    "scales": {
+      "curvature": 0.0,
+      "membrane_strain": 0.0,
+      "shear_strain": 0.0,
+      "shell_bottom_von_mises": 0.0,
+      "shell_top_von_mises": 0.0
+    }
+  }
+}

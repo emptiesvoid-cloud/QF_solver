@@ -1,0 +1,62 @@
+{
+  "CONSTITUTIVE_TESTS": {
+    "diagnostic_fail": 208,
+    "errors": {
+      "FD": 3.0715445750712376e-10,
+      "action": 3.46533328211727e-16,
+      "direct": 3.5725398707175346e-16,
+      "guard": 0,
+      "limit": 3.067609281738892e-09,
+      "objectivity": 3.5972231500593187e-16,
+      "virtual": 2.838316417875744e-17
+    },
+    "required": 505,
+    "required_fail": 0,
+    "total": 995
+  },
+  "ELEMENT_TESTS": {
+    "diagnostic_fail": 610,
+    "errors": {
+      "FD": 9.129966467997833e-10,
+      "action": 4.502746120869714e-15,
+      "direct": 1.9824594477631247e-14,
+      "guard": 0,
+      "integration": 0.30888586208879354,
+      "sites": 3.510177320257673e-15,
+      "virtual": 5.038102320836752e-16
+    },
+    "required": 1839,
+    "required_fail": 20,
+    "total": 2919
+  },
+  "highest_ratio": {
+    "agrees": "True",
+    "archived_error": "8.742691065160806e-08",
+    "archived_limit": "3.5946319325813425e-07",
+    "atol": "1e-07",
+    "delta_error": "0.0",
+    "delta_limit": "0.0",
+    "error": "8.742691065160806e-08",
+    "limit": "3.5946319325813425e-07",
+    "observable": "aster_free_L2_N",
+    "p": "1.125",
+    "ratio": "0.24321519502227837",
+    "reference": "25.946319325813427",
+    "rtol": "1e-08",
+    "status": "PASS",
+    "step": "463",
+    "unit": "N"
+  },
+  "threads": [
+    {
+      "architecture": "Haswell",
+      "filepath": "[LOCAL_PATH_WITHHELD_001]",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29"
+    }
+  ]
+}

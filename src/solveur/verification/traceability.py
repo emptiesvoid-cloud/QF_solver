@@ -5,11 +5,16 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 from solveur.core.errors import InputValidationError
-from solveur.paths import project_path, project_root
+from solveur.paths import PACKAGE_PARENT, project_path, project_root
+
+if TYPE_CHECKING:
+    from solveur.core.model import FiniteElementModel
+
 
 PROJECT_ROOT = project_root()
 DEFAULT_REGISTRY = project_path("qualification/requirements.json")
@@ -406,6 +411,8 @@ def scope_for_model(model: object) -> str | None:
         return "beam2-linear-static"
     if analysis == "linear_static" and element_types == {"TET10"}:
         return "tet10-linear-static"
+    if analysis == "linear_static" and element_types == {"HEX20"} and _is_hex20_regular_l2(model):
+        return "hex20-regular-l2"
     if analysis == "linear_static" and element_types == {"MITC4"} and isotropic_shell_scope:
         return "mitc4-linear-static"
     if analysis == "linear_static" and element_types == {"MITC3"}:
@@ -416,8 +423,40 @@ def scope_for_model(model: object) -> str | None:
     return None
 
 
+def _is_hex20_regular_l2(model: object) -> bool:
+    """Bind this candidate scope to the exact manufactured regular L2 model."""
+    if getattr(model, "node_count", None) != 785 or len(cast("FiniteElementModel", model).elements) != 128:
+        return False
+    from solveur.io.model_writer import model_to_dict
+
+    try:
+        payload = model_to_dict(model)
+        payload.pop("verification_profile")
+        serialized = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    except (AttributeError, TypeError, ValueError):
+        return False
+    return sha256(serialized.encode("utf-8")).hexdigest() == (
+        "c3a8b0ee8a20db6e7ac1f05692fdb79047315189706f03729cc05ac800b35301"
+    )
+
+
 def model_traceability_summary(model: object) -> dict[str, Any]:
     """Return compact evidence metadata for the model's declared scope."""
+    from solveur.compatibility.mitc3_modal_public_scope import mitc3_modal_public_scope
+    from solveur.compatibility.mitc3_newmark_public_scope import mitc3_newmark_public_scope
+    from solveur.compatibility.mitc3_static_wp04_public_scope import mitc3_static_wp04_public_scope
+    from solveur.compatibility.mitc4_static_wp04_public_scope import mitc4_static_wp04_public_scope
+    from solveur.compatibility.shell_dynamic_public_scope import shell_dynamic_public_scope
+
+    bounded_scope = (
+        mitc3_modal_public_scope(model)
+        or mitc3_newmark_public_scope(model)
+        or mitc3_static_wp04_public_scope(model)
+        or mitc4_static_wp04_public_scope(model)
+        or shell_dynamic_public_scope(model)
+    )
+    if bounded_scope is not None:
+        return {"status": "PASS", "scope": bounded_scope, "scope_status": "QUALIFIED_BOUNDED"}
     scope = scope_for_model(model)
     if scope is None:
         return {
@@ -440,7 +479,16 @@ def model_traceability_summary(model: object) -> dict[str, Any]:
 
 
 def _linked_path_exists(relative: str) -> bool:
-    return project_path(relative).exists()
+    return _linked_path(relative).exists()
+
+
+def _linked_path(relative: str) -> Path:
+    """Resolve source links to the corresponding module in an installed wheel."""
+    candidate = project_path(relative)
+    parts = Path(relative).parts
+    if not candidate.exists() and parts[:2] == ("src", "solveur") and ".." not in parts:
+        return PACKAGE_PARENT.joinpath(*parts[1:])
+    return candidate
 
 
 def _resolve_registry_path(relative: str, registry_path: Path) -> Path:
@@ -465,7 +513,7 @@ def _resolve_registry_path(relative: str, registry_path: Path) -> Path:
 
 
 def _resolve_link(relative: str) -> Path | None:
-    candidate = project_path(relative)
+    candidate = _linked_path(relative)
     return candidate if candidate.is_file() else None
 
 

@@ -85,11 +85,21 @@ resultante `2,26e-11 %`. Les contraintes de face et les energies restent un
 chantier distinct, car les formulations MITC4 et DKQ ne les reconstruisent pas
 aux memes points.
 
+
 ![Correlation conique MITC4 et Code_Aster](../assets/reviews/conical_cutout_code_aster_correlation.png){ .result-figure }
+
+Sur le panneau conique ajouré, Code_Aster DKQ reprend le maillage et le vecteur de charge du cas MITC4. Au niveau fin, les écarts sont de 0,3436 % à la sonde et de 1,7565 % sur le vecteur. Les contraintes de face ne sont pas comparées aux mêmes points.
+
 
 ![Correlation conique MITC4 et CalculiX](../assets/reviews/conical_cutout_calculix_correlation.png){ .result-figure }
 
+La comparaison CalculiX S4 utilise le vecteur de pression cohérent transféré en charges nodales. L’écart de sonde diminue de 4,16 % au maillage grossier à 0,0249 % au niveau fin. La sortie RF avec charges sur appuis reste diagnostique.
+
+
 ![Deformees coniques MITC4 et CalculiX](../assets/reviews/conical_cutout_calculix_deformation.png){ .result-figure }
+
+La comparaison des déformées du panneau conique porte sur une géométrie, une épaisseur et des appuis communs. Les écarts de déplacement ne démontrent pas l’identité des formulations S4 et MITC4.
+
 
 ## Panneau conique composite
 
@@ -127,9 +137,16 @@ etaient initialement hors acceptation. La campagne de contraintes par pli
 ci-dessous ferme cette comparaison loin du bord libre; les pics de bord libre
 et les composantes interlaminaires restent exclus.
 
+
 ![Correlation composite conique QF_solver et CalculiX](../assets/reviews/composite_conical_calculix_correlation.png){ .result-figure }
 
+Le panneau conique composite utilise les plis [0/+45/−45/90] et des axes projetés sur les facettes. La comparaison cinématique fine avec CalculiX S8R donne 0,728 % à la sonde et 1,608 % sur le vecteur. Les contraintes près de l’ouverture ont un contrôle distinct.
+
+
 ![Deformees composites coniques QF_solver et CalculiX](../assets/reviews/composite_conical_calculix_deformation.png){ .result-figure }
+
+La déformée composite compare les mêmes nœuds de coin et les mêmes appuis. Le chargement de pression est transféré depuis QF_solver en charges nodales dans CalculiX, ce qui ne vérifie pas la quadrature native de pression de CalculiX.
+
 
 ### Contraintes par pli sur chemin controle
 
@@ -149,4 +166,7 @@ puis moyennee par pli sur les memes elements.
 La correlation externe passe le seuil borne de `10 %`; elle ne constitue pas
 une acceptance de `S13`, de pics au bord libre, de delaminage ou de rupture.
 
+
 ![Convergence des contraintes par pli coniques](../assets/reviews/composite_conical_ply_stress_calculix_convergence.png){ .result-figure }
+
+La convergence des contraintes de pli est contrôlée sur une couronne éloignée de l’ouverture et de l’encastrement. Le dernier écart L2 vaut 0,298 % pour S11, S22 et S12 dans les axes des plis. S13, les pics de bord libre et la rupture restent exclus.

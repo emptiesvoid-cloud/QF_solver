@@ -104,6 +104,79 @@ def test_r2_preserves_r1_numerical_contract_and_verifies_failure_archive() -> No
         "code_aster.Commands",
     ]
 
+    import os
+
+    _check_public_r1(repo_root, r2)
+    if "QF_PRIVATE_EVIDENCE_ROOT" in os.environ:
+        _check_original_r1(Path(os.environ["QF_PRIVATE_EVIDENCE_ROOT"]), r2)
+
+
+def _check_public_r1(root, r2):
+    import csv
+    from hashlib import sha256
+
+    binding = r2["prior_attempt"]
+    base = root / binding["output_root"]
+    for field in ("record", "contract"):
+        assert sha256((root / binding[field + "_path"]).read_bytes()).hexdigest() == binding[field + "_sha256"]
+    manifest = (base / "manifest.json").read_bytes()
+    assert sha256(manifest).hexdigest() == binding["manifest_sha256"]
+    entries = json.loads(manifest)["files"]
+    assert len(entries) == 66
+    projections = {
+        "HEX20/comparison.json": "a43385382b7370d818d1f66d94aa97ae804f0a59ed679c44760a58fb4f5ffd47",
+        "HEX8/comparison.json": "367f9c792e8b6812f167349b3b37216df4ec8356b22246a9081a51fc13d515e2",
+        "TET10/comparison.json": "98f888b4516413a1fe2e821a4744e0f121ca53c5ed615408674b0bc1d4da6b36",
+        "TET4/comparison.json": "a4157c98ce53e57045b7d6c8ea047faef8e5a749614c0e3836444dd0c1b7d142",
+        "wp12_summary.json": "50779479940b4306e0ae676deeddcc4a20040d7d31651a4f61bb35f7f1650adc"
+    }
+    excluded = {f"{family}/{file}" for family in FAMILIES for file in ("process.json", "telemetry.jsonl")}
+    public = set(entries) - excluded - set(projections)
+    assert len(public) == 53
+    assert {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file()} == public | {"manifest.json"}
+    for name in public:
+        payload = (base / name).read_bytes()
+        assert len(payload) == entries[name]["size_bytes"]
+        assert sha256(payload).hexdigest() == entries[name]["sha256"]
+    folder = root / "docs/evidence/g03_public_projection"
+    with (folder / "CATALOGUE.csv").open(encoding="utf-8-sig") as handle:
+        rows = [r for r in csv.DictReader(handle) if r["original_path"].startswith(binding["output_root"] + "/")]
+    assert len(rows) == len(projections)
+    documents = {}
+    for row in rows:
+        name = row["original_path"].removeprefix(binding["output_root"] + "/")
+        assert row["disposition"] == "REPLACE_WITH_PUBLIC_SUMMARY"
+        assert row["original_sha256"] == entries[name]["sha256"]
+        path = root / row["public_path"]
+        assert path.resolve().parent == folder.resolve()
+        payload = path.read_bytes()
+        assert sha256(payload).hexdigest() == row["public_sha256"] == projections[name]
+        documents[name] = json.loads(payload)
+    summary = documents["wp12_summary.json"]
+    record = json.loads((root / binding["record_path"]).read_bytes())
+    assert record["classification"] == binding["classification"] == "FAIL_CLOSED_LAUNCHER_RUNTIME_IMPORT_FAILURE"
+    assert record["numerical_failure"] is record["correlation_claim"] is False
+    assert record["summary_sha256"] == binding["summary_sha256"] == entries["wp12_summary.json"]["sha256"]
+    assert record["raw_manifest_sha256"] == binding["manifest_sha256"]
+    assert summary["status"] == "FAIL_CLOSED" and summary["execution_sha"] == record["execution_sha"]
+    assert summary["candidate_points"] == summary["official_points"] == "0/4"
+    assert set(summary["families"]) == set(FAMILIES)
+    for family in FAMILIES:
+        assert documents[f"{family}/comparison.json"]["status"] == summary["families"][family]["status"] == "FAIL_CLOSED_EXECUTION"
+        assert record["families"][family]["aster_raw_json_present"] is False
+    # Neither verifier may mistake projections for the original failure archive.
+    with pytest.raises(wp12_runner.WP12PreflightError, match="R1 summary"):
+        wp12_runner._validate_prior_attempt(root, r2)
+    _, errors = wp12_auditor._audit_prior_attempt(r2, root)
+    assert "R1 summary missing or SHA-256 mismatch" in errors
+    assert "R1 manifest does not cover the exact archived file set" in errors
+    corrupted = json.loads(json.dumps(r2))
+    corrupted["prior_attempt"]["manifest_sha256"] = "0" * 64
+    _, errors = wp12_auditor._audit_prior_attempt(corrupted, root)
+    assert "R1 manifest missing or SHA-256 mismatch" in errors
+
+
+def _check_original_r1(repo_root, r2):
     prior_audit = wp12_runner._validate_prior_attempt(repo_root, r2)
 
     assert prior_audit is not None

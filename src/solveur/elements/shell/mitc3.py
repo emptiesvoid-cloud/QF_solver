@@ -272,6 +272,35 @@ class Mitc3ShellElement:
         result = transform.T @ local @ transform
         return 0.5 * (result + result.T)
 
+    def stiffness_factorized(self, coords_3d: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Return a rigid-complement stiffness and its unrounded action factors.
+
+        The first six local coordinates are the rigid motion at node zero. The
+        remaining twelve coordinates describe deformation relative to that
+        node. The condensed 12 by 12 block is the only stiffness factor stored;
+        callers can evaluate the action without multiplying the reconstructed
+        18 by 18 matrix and losing the exact rigid-coordinate cancellation.
+        """
+        coords = np.asarray(coords_3d, dtype=float)
+        if coords.shape != (3, 3):
+            raise ValueError("MITC3 factorized stiffness requires three 3D nodal coordinates.")
+        stiffness = self.stiffness(coords)
+        q_r = np.zeros((12, 6), dtype=float)
+        origin = coords[0]
+        for node in range(1, 3):
+            offset = coords[node] - origin
+            row = (node - 1) * 6
+            q_r[row : row + 3, :3] = np.eye(3)
+            for axis, omega in enumerate(np.eye(3)):
+                q_r[row : row + 3, 3 + axis] = np.cross(omega, offset)
+                q_r[row + 3 : row + 6, 3 + axis] = omega
+        complement_stiffness = np.asarray(stiffness[6:, 6:], dtype=float).copy()
+        complement_stiffness = 0.5 * (complement_stiffness + complement_stiffness.T)
+        transform = np.vstack((-q_r.T, np.eye(12, dtype=float)))
+        reconstructed = transform @ complement_stiffness @ transform.T
+        reconstructed = 0.5 * (reconstructed + reconstructed.T)
+        return reconstructed, q_r, complement_stiffness
+
     def stiffness_components(self, coords_3d: np.ndarray) -> dict[str, np.ndarray]:
         frame, coords_2d = self.project_to_local_midplane(coords_3d)
         transform = self.transform_dofs(frame)

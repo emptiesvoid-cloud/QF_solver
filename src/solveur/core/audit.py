@@ -295,6 +295,7 @@ class SolverAudit:
         load_assembly: dict[str, Any] | None = None,
         matrices: dict[str, Any] | None = None,
         equilibrium: dict[str, Any] | None = None,
+        factorized_operator: Any | None = None,
         post_results: list[dict[str, Any]] | None = None,
         solver_selection: dict[str, Any] | None = None,
         include_values: bool = False,
@@ -314,6 +315,22 @@ class SolverAudit:
         if values_warning_rows < 0:
             raise ValueError("values_warning_rows must be non-negative.")
         compact = compact_serialization or detail in {"summary", "diagnostic"}
+        vector_inputs = dict(vectors or {})
+        equilibrium_data = dict(equilibrium or {})
+        element_stiffness_overrides = None
+        if factorized_operator is not None:
+            if "displacements" not in vector_inputs or "internal_force" not in vector_inputs:
+                raise ValueError("Factorized audit requires displacement and internal-force vectors.")
+            audited_internal = factorized_operator.apply(
+                np.asarray(vector_inputs["displacements"], dtype=float),
+                reason="solver_audit",
+            )
+            supplied_internal = np.asarray(vector_inputs["internal_force"], dtype=float)
+            if not np.array_equal(audited_internal, supplied_internal):
+                raise ValueError("Solver and audit factorized actions do not agree exactly.")
+            vector_inputs["internal_force"] = audited_internal
+            equilibrium_data["internal_force_evaluation"] = factorized_operator.diagnostics()
+            element_stiffness_overrides = factorized_operator.element_stiffness_overrides
         boundary = _boundary_summary(fixed, free, include_indices=include_indices and not compact)
         matrix_audits = [MatrixAudit.from_sparse(name, matrix) for name, matrix in (matrices or {}).items()]
         element_diagnostic: dict[str, Any] = {}
@@ -324,17 +341,17 @@ class SolverAudit:
                 include_values=include_values,
                 detail=detail,
                 max_worst=max_worst,
+                stiffness_overrides=element_stiffness_overrides,
             )
         else:
             element_audits = []
-        equilibrium_data = dict(equilibrium or {})
         vector_data = [
             _vector_summary(
                 name,
                 vector,
                 include_values=(include_values or detail == "values") and not compact,
             )
-            for name, vector in (vectors or {}).items()
+            for name, vector in vector_inputs.items()
         ]
         load_data = (
             _load_assembly_summary(load_assembly or {})
@@ -697,6 +714,7 @@ def _build_element_audits(
     include_values: bool,
     detail: str,
     max_worst: int,
+    stiffness_overrides: dict[int, np.ndarray] | None = None,
 ) -> tuple[list[ElementAudit], dict[str, Any]]:
     """Build exhaustive values or compact issue/worst-element audit data."""
     if detail == "values":
@@ -709,6 +727,7 @@ def _build_element_audits(
                     definition,
                     include_values=True,
                     compact=False,
+                    stiffness_override=(stiffness_overrides or {}).get(index),
                 )
                 for index, definition in enumerate(model.elements)
             ],
@@ -731,6 +750,7 @@ def _build_element_audits(
             definition,
             include_values=False,
             compact=True,
+            stiffness_override=(stiffness_overrides or {}).get(index),
         )
         element_checks = _element_checks(audit)
         for check in element_checks:
@@ -757,6 +777,7 @@ def _make_element_audit(
     *,
     include_values: bool,
     compact: bool,
+    stiffness_override: np.ndarray | None = None,
 ) -> ElementAudit:
     spec = ElementRegistry.get(definition.type)
     material_data = model.materials[definition.material]
@@ -766,7 +787,7 @@ def _make_element_audit(
     global_dofs: list[int] = []
     for node in definition.nodes:
         global_dofs.extend(dofs.node_indices(node, spec.dofs))
-    local_stiffness = element.stiffness(coords)
+    local_stiffness = element.stiffness(coords) if stiffness_override is None else stiffness_override
     matrices = [MatrixAudit.from_array("local_stiffness", local_stiffness, include_values=include_values)]
     vectors: list[dict[str, Any]] = []
     if model.analysis.type == "modal" and hasattr(element, "mass"):

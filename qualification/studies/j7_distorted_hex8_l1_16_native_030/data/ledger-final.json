@@ -1,0 +1,14 @@
+{
+  "manifest": "4eeb620e94b43dfcb8fa2e6724166512c47b086d1eb50f2842b5ac61d16264f3",
+  "nodeid": "test_case.py::test_j7_l1_native_16",
+  "series": "owner-j7-l1-l1-native-16",
+  "attempts": 1,
+  "maximum": 1,
+  "retries": 0,
+  "state": "COMPLETE",
+  "reservation": "7e3565edb168038f378abf0233db165e9b57026fb6d570041056b23b142781aa",
+  "archive": "b10c3424cfcf09baa149bff8a93eadce4b90017bd942a2a000589149ea8bd345",
+  "time": "2026-12-12T19:05:53.584282+00:00",
+  "error": null,
+  "decision": "CERTIFIED"
+}

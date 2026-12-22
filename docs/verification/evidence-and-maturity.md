@@ -9,6 +9,11 @@ approver: ""
 
 # Verification, validation, evidence and maturity
 
+For the 0.3.0 candidate see the [scope and evidence tables](0.3.0.md)
+and [what you can reproduce](reproduction-0.3.0.md).
+The version history below records the publication state at the
+21 December 2026 freeze.
+
 **Latest published release:** QF Solver `0.2.12` (2026-11-08)<br>
 **0.2.12 version DOI:** [`10.5281/zenodo.24053923`](https://doi.org/10.5281/zenodo.24053923)<br>
 **0.2.11 version DOI:** [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487)<br>

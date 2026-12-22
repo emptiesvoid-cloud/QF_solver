@@ -69,3 +69,59 @@ qualification/0_2_9/wp14/g03_bounded_public_surfaces_r4_4/package_candidate/logs
 qualification/0_2_9/wp14/g03_bounded_public_surfaces_r4_5/** whitespace=cr-at-eol
 qualification/0_2_9/wp14/g03_bounded_public_surfaces_r4_5/*.log binary
 qualification/0_2_9/wp14/g03_bounded_public_surfaces_r4_5/package_candidate/logs/*.log binary
+
+# Preserve public replay source and mesh setup digests.
+research/j17/exact_residual.py text eol=lf
+research/j19/checkpoint.py text eol=crlf
+research/j21/exact_worker.py text eol=lf
+research/j21/supervised_exact.py text eol=lf
+research/j22/archive_provenance.py text eol=lf
+research/j24/tet10_torsion/results/preflight-003/torsion_tet10_h1.setup.json text eol=crlf
+research/j24/tet10_torsion/results/preflight-003/torsion_tet10_h2.setup.json text eol=crlf
+research/j24/tet10_torsion/results/preflight-003/torsion_tet10_h3.setup.json text eol=crlf
+research/j24/tet10_torsion/results/preflight-003/torsion_tet10_h4.setup.json text eol=crlf
+research/j23/transient_flexure_reference/data/j13_tet10_8x4x4_qf_equilibrium.json text eol=lf
+# Preserve byte-identical inputs and source tables for the 0.3.0 examples.
+examples/hex20_regular_l2/regular-l2.json -text
+examples/experimental_shell_hct3_b1.json -text
+examples/mitc3_membrane_frozen.json -text
+examples/hex20_regular_l2/reference.py -text
+examples/hex20_regular_l2/data/*-assessment.json -text whitespace=cr-at-eol
+examples/f36_tet10/data/common-loads.csv -text whitespace=cr-at-eol
+examples/f36_tet10/data/terminal-summary.json -text whitespace=cr-at-eol
+examples/f36_tet10/resume/accepted-inputs.zip binary
+research/j23/code_aster/launch.sh text eol=lf
+research/j23/transient_flexure_reference/compare_external_history.py text eol=lf
+research/j23/code_aster/validate.py text eol=lf
+examples/j23_tet10_transient/replay.py text eol=lf
+examples/j23_tet10_transient/data/*.csv text eol=lf
+examples/j23_tet10_transient/data/*.json text eol=lf
+examples/j23_tet10_transient/data/*.zip binary
+
+# Preserve the original Scordelis–Lo evidence bytes and accept CRLF for diff checks.
+qualification/studies/mitc4_static_030_scordelis_lo_40x40/*.json whitespace=cr-at-eol
+
+# Preserve original native J7 receipt and output bytes on Windows.
+qualification/studies/j7_distorted_hex8_l1_16_native_030/data/public-result.json whitespace=cr-at-eol
+qualification/studies/j7_distorted_hex8_l1_16_native_030/data/weak-native.json whitespace=cr-at-eol
+qualification/studies/j7_distorted_hex8_l1_16_native_030/data/RECU-TERRA.md whitespace=cr-at-eol
+# Public G03 projections are hash-bound; preserve their recorded line endings.
+docs/evidence/g03_public_projection/*.json -text whitespace=cr-at-eol
+docs/evidence/g03_public_projection/*.csv -text whitespace=cr-at-eol
+# The portable replay compares this file to the wheel member byte for byte.
+src/solveur/compatibility/j7_hex8_l1_16_030_owner_promotion.json text eol=lf
+
+# Preserve the exact R4 input and contract hashes on every checkout.
+qualification/studies/hex20_r4_frozen_native_030/model.json -text whitespace=cr-at-eol
+qualification/studies/hex20_r4_frozen_native_030/contract.json -text
+qualification/studies/hex20_r4_frozen_native_030/native-evidence.zip binary
+
+# Preserve the historical J5C contract Git blobs across platforms.
+research/j5c/contracts/** -text
+
+# Preserve the L02-B1 source and evidence digests on Windows.
+research/l02_b1/** -text
+scripts/development_autonomous_l02_b1.py text eol=lf
+scripts/l02_b1_job.py text eol=lf
+
+examples/mitc4_navier_modal_frozen.json -text

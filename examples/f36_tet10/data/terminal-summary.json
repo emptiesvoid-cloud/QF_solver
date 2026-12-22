@@ -1,0 +1,100 @@
+{
+  "final": {
+    "increment": 56,
+    "step": 3768,
+    "p": 1.5,
+    "qf_tip_mean_m": 0.41129265154193534,
+    "aster_tip_mean_m": 0.4112946956074119,
+    "qf_tip_surface_mean_m": 0.4112926179271117,
+    "aster_tip_surface_mean_m": 0.41129466199236175,
+    "energy_qf_hammer4_J": 46.56579168587377,
+    "energy_aster_hammer4_J": 46.56630673620976,
+    "energy_aster_fpg5_J": 46.566134913175866,
+    "u_l2_error_m": 7.886799444133368e-05,
+    "u_l2_relative": 6.295292557901142e-06,
+    "u_max_component_m": 2.070148260313598e-06,
+    "aster_detF_hammer4": 0.980850237756066,
+    "qf_detF_hammer4": 0.9808488001722866,
+    "aster_detF_fpg5": 0.9812461211196833,
+    "applied_force_N": [
+      0.0,
+      0.0,
+      250.3395080566404
+    ],
+    "reaction_qf_N": [
+      -5.684341886080801e-13,
+      -5.307976280732873e-13,
+      -250.33950805664225
+    ],
+    "reaction_aster_N": [
+      -1.5575096767861396e-11,
+      4.848343948538059e-13,
+      -250.33950805664202
+    ],
+    "reaction_aster_source": "CALC_CHAMP",
+    "reaction_difference_max_N": 0.745831623068038,
+    "aster_reaction_reconstruction_clamp_max_N": 2.9558577807620168e-12,
+    "qf_force_balance_N": [
+      -5.684341886080801e-13,
+      -5.307976280732873e-13,
+      -1.8403056856186595e-12
+    ],
+    "aster_force_balance_N": [
+      -1.5575096767861396e-11,
+      4.848343948538059e-13,
+      -1.5845103007450234e-12
+    ],
+    "qf_reference_moment_balance_Nm": [
+      0.0003432442347856418,
+      -27.062332120489238,
+      -4.973799150320701e-14
+    ],
+    "aster_reference_moment_balance_Nm": [
+      0.00019925848719896944,
+      -27.06259479259851,
+      4.973799150320701e-14
+    ],
+    "qf_current_moment_balance_Nm": [
+      4.6351811278100286e-15,
+      -3.0375701953744283e-13,
+      -4.973799150320701e-14
+    ],
+    "aster_current_moment_balance_Nm": [
+      3.480549182199866e-14,
+      1.1151080059335072e-11,
+      4.973799150320701e-14
+    ],
+    "PK2_relative_L2": 0.0002678104010539701,
+    "PK2_max_abs_difference": 17168.988415572603,
+    "Cauchy_relative_L2": 0.00026789918503252754,
+    "Cauchy_max_abs_difference": 16959.357212073694,
+    "E_GL_relative_L2": 0.0002678104010539698,
+    "E_GL_max_abs_difference": 8.175708769320289e-06,
+    "detF_relative_L2": 1.400487885170464e-06,
+    "detF_max_abs_difference": 9.857213359776296e-06
+  },
+  "native_med": {
+    "result__DEPL": {
+      "steps": 57,
+      "last_instant": 1.5,
+      "components": "b'DX              DY              DZ              '",
+      "data_groups": [
+        "NOE"
+      ]
+    },
+    "result__SIEF_ELGA": {
+      "steps": 57,
+      "last_instant": 1.5,
+      "components": "b'SIXX            SIYY            SIZZ            SIXY            SIXZ            SIYZ            '",
+      "data_groups": [
+        "MAI.T10"
+      ]
+    }
+  },
+  "states": 57,
+  "steps_logged": 56,
+  "native_max_memory_MB": 929.21,
+  "max_u_component_m": 2.070148260313598e-06,
+  "max_tip_delta_m": 2.044065476547452e-06,
+  "max_energy_delta_common_J": 0.0005150503359914183
+}

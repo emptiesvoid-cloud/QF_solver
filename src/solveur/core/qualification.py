@@ -39,6 +39,7 @@ MATURITY_BY_ELEMENT = {
     "MITC3": "experimental",
     "TET10": "stable_after_reinforced_tests",
     "HEX8": "stable_after_reinforced_tests",
+    "HEX8_L1_EXPERIMENTAL": "experimental",
     "HEX20": "stable_after_reinforced_tests",
 }
 

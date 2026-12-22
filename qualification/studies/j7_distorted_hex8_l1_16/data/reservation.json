@@ -1,0 +1,12 @@
+{
+  "manifest": "9228929db09181fce52a3f325d5430f09605598aba9b75309472b314091654d4",
+  "nodeid": "test_case.py::test_j7_l1_16",
+  "series": "owner-j7-l1-l1-16",
+  "attempts": 1,
+  "maximum": 1,
+  "retries": 0,
+  "state": "RESERVED",
+  "mode": "physical",
+  "ready": "9244e70ae8dab50af8df367a2b98d23388e7ad153c0b679a136cc062be57ab06",
+  "time": "2026-12-12T14:42:03.204853+00:00"
+}

@@ -1,0 +1,96 @@
+# coding=utf-8
+import json
+from pathlib import Path
+
+import numpy as np
+from code_aster import CA
+from code_aster.Commands import *
+
+work = Path('/work')
+analysis = '@ANALYSIS@'
+protocol = json.loads((work / 'protocol.json').read_text(encoding='ascii'))
+qf_model = json.loads((work / f'qf-{analysis}.json').read_text(encoding='ascii'))
+assert protocol['case'] == 'MITC3-PLAN-24X6-MODAL-NEWMARK-DIAGNOSTIC'
+
+DEBUT(CODE='OUI', ERREUR=_F(ALARME='EXCEPTION'))
+mesh = LIRE_MAILLAGE(FORMAT='ASTER', UNITE=20)
+xyz = np.asarray(mesh.getCoordinates().getValues()).reshape((-1, 3))
+connectivity = np.asarray(mesh.getConnectivity())
+coordinate_delta = float(np.max(np.abs(xyz - qf_model['nodes'])))
+np.testing.assert_allclose(xyz, qf_model['nodes'], atol=1e-14, rtol=0)
+np.testing.assert_array_equal(connectivity, [row['nodes'] for row in qf_model['elements']])
+assert list(mesh.getNodes('ROOT')) == protocol['root_nodes']
+assert list(mesh.getNodes('TIP')) == protocol['tip_nodes']
+
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=_F(GROUP_MA='SHELL', PHENOMENE='MECANIQUE', MODELISATION='DKT'))
+skin = qf_model['materials']['skin']
+material = DEFI_MATERIAU(ELAS=_F(E=skin['E'], NU=skin['nu'], RHO=skin['density']))
+field = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=_F(GROUP_MA='SHELL', MATER=material))
+shell = AFFE_CARA_ELEM(MODELE=model, COQUE=_F(GROUP_MA='SHELL', EPAIS=skin['t']))
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=_F(GROUP_NO='ROOT', DX=0., DY=0., DZ=0., DRX=0., DRY=0., DRZ=0.))
+common = dict(MODELE=model, CHAM_MATER=field, CARA_ELEM=shell, CHARGE=(bc,))
+ke = CALC_MATR_ELEM(OPTION='RIGI_MECA', **common)
+me = CALC_MATR_ELEM(OPTION='MASS_MECA', **common)
+numbering = NUME_DDL(MATR_RIGI=ke)
+k = ASSE_MATRICE(MATR_ELEM=ke, NUME_DDL=numbering)
+m = ASSE_MATRICE(MATR_ELEM=me, NUME_DDL=numbering)
+axes = ('DX', 'DY', 'DZ', 'DRX', 'DRY')
+
+
+def physical_field(result, order, quantity, nodes, components):
+    simple = result.getField(quantity, order).toSimpleFieldOnNodes()
+    values, available = simple.getValues()
+    columns = [list(simple.getComponents()).index(axis) for axis in components]
+    locations = np.ix_(nodes, columns)
+    if not available[locations].all():
+        raise ValueError(f'Incomplete {quantity} field at order {order}')
+    return values[locations].tolist()
+
+
+capture = {
+    'case': protocol['case'],
+    'analysis': analysis,
+    'coordinate_delta_m': coordinate_delta,
+    'connectivity_verified': True,
+}
+if analysis == 'modal':
+    modes = CALC_MODES(OPTION='PLUS_PETITE', MATR_RIGI=k, MATR_MASS=m,
+                       CALC_FREQ=_F(NMAX_FREQ=protocol['captured_modes']),
+                       VERI_MODE=_F(STOP_ERREUR='OUI', SEUIL=1e-7))
+    nodes = protocol['free_nodes']
+    access = modes.getAccessParameters()
+    capture.update(mode_nodes=nodes, components=list(axes), frequencies_hz=[float(value) for value in access['FREQ']],
+                   shapes=[physical_field(modes, order, 'DEPL', nodes, axes) for order in access['NUME_ORDRE']])
+elif analysis == 'newmark':
+    force = AFFE_CHAR_MECA(MODELE=model, FORCE_NODALE=_F(GROUP_NO='TIP', FZ=qf_model['loads'][0]['value']))
+    fe = CALC_VECT_ELEM(OPTION='CHAR_MECA', CHAM_MATER=field, CARA_ELEM=shell, CHARGE=(bc, force))
+    rhs = ASSE_VECTEUR(VECT_ELEM=fe, NUME_DDL=numbering)
+    slots = {tuple(key): i for i, key in enumerate(numbering.getNodeAndComponentFromDOF())}
+    expected_force = np.zeros(len(rhs.getValues()))
+    for row in qf_model['loads']:
+        expected_force[slots[row['node'], 'DZ']] = row['value']
+    np.testing.assert_allclose(rhs.getValues(), expected_force, atol=1e-14, rtol=0)
+
+    times = DEFI_LIST_REEL(VALE=tuple(protocol['time_s']))
+    knots = qf_model['analysis']['parameters']['load_table']
+    pulse = DEFI_FONCTION(NOM_PARA='INST', INTERPOL='LIN', PROL_GAUCHE='CONSTANT',
+                           PROL_DROITE='CONSTANT', VALE=tuple(value for row in knots for value in (row['time'], row['factor'])))
+    zero = CA.FieldOnNodesReal(numbering)
+    zero.setValues(0.)
+    transient = DYNA_VIBRA(TYPE_CALCUL='TRAN', BASE_CALCUL='PHYS', MATR_RIGI=k, MATR_MASS=m,
+                          EXCIT=_F(VECT_ASSE=rhs, FONC_MULT=pulse), INCREMENT=_F(LIST_INST=times),
+                          ETAT_INIT=_F(DEPL=zero, VITE=zero, ACCE=zero), ARCHIVAGE=_F(PAS_ARCH=1),
+                          SCHEMA_TEMPS=_F(SCHEMA='NEWMARK', BETA=0.25, GAMMA=0.5))
+    access = transient.getAccessParameters()
+    tip_nodes = protocol['tip_nodes']
+    history = {
+        channel: [[row[0] for row in physical_field(transient, order, field_name, tip_nodes, ('DZ',))]
+                  for order in access['NUME_ORDRE']]
+        for channel, field_name in (('displacement', 'DEPL'), ('velocity', 'VITE'), ('acceleration', 'ACCE'))
+    }
+    capture.update(tip_nodes=tip_nodes, time_s=[float(value) for value in access['INST']], history=history)
+else:
+    raise ValueError(f'Unsupported analysis {analysis}')
+with (work / f'aster-{analysis}-capture.json').open('x', encoding='ascii') as stream:
+    json.dump(capture, stream, indent=2, allow_nan=False)
+FIN()

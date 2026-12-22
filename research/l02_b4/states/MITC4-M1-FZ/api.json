@@ -1,0 +1,53 @@
+{
+  "diagnostics": {},
+  "elapsed_s": 0.35237770000094315,
+  "exception": "QualificationGateError",
+  "reason": "1 audit check(s) failed.",
+  "state": "REFUSED_OR_ERROR",
+  "summary": {
+    "blocking_errors": [
+      "1 audit check(s) failed."
+    ],
+    "evidence_level": "engineering_review",
+    "maturity": {
+      "analysis": "stable",
+      "discrete_entities": {},
+      "elements": {
+        "MITC4": "stable"
+      },
+      "method": "stable",
+      "overall": "stable"
+    },
+    "qualification_domain": {
+      "limits": {
+        "material_type": "isotropic_3d",
+        "poisson_ratio": {
+          "maximum": 0.45,
+          "minimum": 0.0
+        },
+        "reduced_stiffness_condition_estimate_max": 1000000000000.0,
+        "tet_max_aspect_ratio": 20.0,
+        "tet_min_quality": 0.05,
+        "tet_min_radius_ratio": 0.05,
+        "young_modulus": {
+          "minimum_exclusive": 0.0,
+          "unit": "Pa"
+        }
+      },
+      "name": "tet4-linear-static-v1",
+      "reason": "Domain applies only to linear_static models containing TET4 elements exclusively.",
+      "status": "NOT_APPLICABLE"
+    },
+    "run_verdict": "FAIL",
+    "status": "FAIL",
+    "trust_score": 0.33,
+    "trust_score_non_certifying": true,
+    "verification_profile": "engineering",
+    "warnings": [
+      "4 audit warning(s) present.",
+      "Qualification scope 'mitc4-linear-static' is not readiness PASS."
+    ]
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"[LOCAL_PATH_WITHHELD_001]\", line 232, in test_state\n    out = solve_model(model, enforce_policy=True)\n  File \"[LOCAL_PATH_WITHHELD_002]\", line 177, in solve_model\n    return enforce_qualification_policy(result, model) if enforce_policy else result\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH_WITHHELD_003]\", line 286, in enforce_qualification_policy\n    raise QualificationGateError(details, result=result, summary=summary)\nsolveur.core.errors.QualificationGateError: 1 audit check(s) failed.\n",
+  "utc": "2026-12-15T09:46:24.348548+00:00"
+}

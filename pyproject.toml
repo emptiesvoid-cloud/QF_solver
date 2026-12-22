@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qf-solver"
-version = "0.2.12"
+version = "0.3.0"
 description = "Python FEM/FEA solver for structural mechanics and dynamics with inspectable formulations, bounded nonlinear routes, and reproducible verification evidence."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -38,9 +38,13 @@ Issues = "https://github.com/emptiesvoid-cloud/QF_solver/issues"
 Documentation = "https://qfsolver.org/getting-started"
 DOI = "https://doi.org/10.5281/zenodo.22697897"
 Changelog = "https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CHANGELOG.md"
-"Release Notes" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"
+"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"
+"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"
 
 [project.optional-dependencies]
+eas-diagnostic = [
+  "psutil>=5.9"
+]
 hdf5 = [
   "h5py>=3.10"
 ]
@@ -100,15 +104,45 @@ mesh = [
 
 [project.scripts]
 qf-solver = "solveur.cli.main:main"
-solveur-ef = "solveur.cli.main:legacy_main"
 mitc4-solver = "solveur.compat.mitc4.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["qf_solver*", "solveur*"]
 
+[tool.setuptools.package-data]
+"qf_solver" = ["docs/*.md"]
+"qf_solver.archive_tools" = ["archive_cases.json"]
+"solveur.experimental.shells.hct3" = ["data/q12.npz"]
+"solveur.compatibility" = [
+  "mitc3_frf_030_owner_promotion.json",
+  "mitc4_modal_030_owner_promotion.json",
+  "mitc3_modal_030_owner_promotion.json",
+  "mitc3_newmark_030_owner_promotion.json",
+  "mitc3_static_wp04_030_owner_promotion.json",
+  "mitc3_static_membrane_030_owner_promotion.json",
+  "mitc4_static_wp04_030_owner_promotion.json",
+  "mitc4_static_lot07_030_owner_promotion.json",
+  "mitc4_static_lot07_t2_030_owner_promotion.json",
+  "mitc4_static_scordelis_lo_030_owner_promotion.json",
+  "j7_hex8_l1_16_030_owner_promotion.json",
+  "hex20_r4_030_owner_promotion.json",
+  "shell_dynamic_030_owner_promotions.json",
+]
+
 [tool.setuptools.data-files]
 examples = ["examples/*.json", "examples/wp_d02_dynamic_stress.py"]
+"examples/j7_hex8_l1_16" = ["qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json"]
+"examples/mitc4_static_frozen/plate20mm" = ["qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate20mm_40x32/model.json"]
+"examples/mitc4_static_frozen/plate2mm" = ["qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate2mm_40x32/model.json"]
+"examples/mitc4_static_frozen/scordelis_lo" = ["qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json"]
+"examples/mitc4_harmonic_frozen" = ["qualification/studies/mitc4_harmonic_030_8x2/model.json"]
+"examples/hex20_regular_l2" = [
+  "examples/hex20_regular_l2/regular-l2.json", "examples/hex20_regular_l2/README.md",
+  "examples/hex20_regular_l2/check.py", "examples/hex20_regular_l2/reference.py",
+  "examples/hex20_regular_l2/plot.py", "examples/hex20_regular_l2/rejections.md"
+]
+"examples/hex20_regular_l2/data" = ["examples/hex20_regular_l2/data/*.json", "examples/hex20_regular_l2/data/*.csv", "examples/hex20_regular_l2/data/*.png"]
 "examples/vnv_026_g06" = ["examples/vnv_026_g06/*.json"]
 "examples/contact/frictional_bstar_small_rotation" = [
   "examples/contact/frictional_bstar_small_rotation/model_r14_bstar_slip.json",
@@ -126,6 +160,12 @@ qualification = [
   "qualification/technical_content_coverage.json"
 ]
 "qualification/0_2_7" = ["qualification/0_2_7/capability_registry_v2.json"]
+"qualification/hex20_regular_l2" = [
+  "qualification/hex20_regular_l2/scope.json",
+  "qualification/hex20_regular_l2/owner_promotion.json",
+  "qualification/hex20_regular_l2/criteria.json",
+  "qualification/hex20_regular_l2/verify_archived.py"
+]
 "qualification/0_2_8" = [
   "qualification/0_2_8/consolidated_registry.json",
   "qualification/0_2_8/wp10_hex8_sri_owner_gate_final.json",

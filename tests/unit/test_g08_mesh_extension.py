@@ -27,7 +27,7 @@ def test_g08_mesh_extension_forces_local_source_imports() -> None:
 
 
 def test_g08_mesh_extension_evidence_is_supplemental_and_consistent() -> None:
-    data_path = ROOT / "qualification" / "0_2_6" / "g08_mesh_extension_evidence.json"
+    data_path = ROOT / "docs/evidence/g03_public_projection/a33f151232efcb26a999.json"
     report_path = ROOT / "qualification" / "0_2_6" / "g08_mesh_extension_evidence.md"
     data = json.loads(data_path.read_text(encoding="utf-8"))
     assert data["gate"] == "026-G08"

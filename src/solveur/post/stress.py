@@ -14,9 +14,12 @@ from solveur.core.model import FiniteElementModel
 from solveur.elements.registry import ElementRegistry
 from solveur.elements.beam.beam2 import Beam2Element
 from solveur.elements.shell.mitc3 import Mitc3ShellElement
+from solveur.elements.solid.hex8 import Hex8Element
+from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.tet10 import Tet10Element
 from solveur.elements.solid.tet4 import Tet4Element
 from solveur.elements.solid.total_lagrangian_j2 import (
+    TotalLagrangianJ2Element,
     TotalLagrangianJ2Hex8Element,
     TotalLagrangianJ2Hex20Element,
     TotalLagrangianJ2Tet10Element,
@@ -31,10 +34,12 @@ from solveur.elements.solid.corotational_j2 import (
     CorotationalJ2Tet10Element,
     CorotationalJ2Tet4Element,
 )
+from solveur.elements.solid.hex8_eas_experimental import require_hex8_eas_scope
 from solveur.materials.factory import MaterialFactory
 from solveur.materials.beam import BeamSectionMaterial
 from solveur.materials.laminate import LaminateShellMaterial
 from solveur.materials.solid import SolidConstitutiveMaterial
+from solveur.post.shell_nodal_frames import SHELL_TYPES, ShellRecoveryGeometry, average_shell_contributions
 from solveur.post.shell_results import (
     average_contributions as _average_contributions,
     laminate_failure_summary as _laminate_failure_summary,
@@ -45,6 +50,7 @@ from solveur.post.shell_results import (
     shell_nodal_results as _shell_nodal_results,
 )
 from solveur.post.solid_results import hex8_result as _hex8_result
+from solveur.post.solid_results import hex8_eas_experimental_result as _hex8_eas_experimental_result
 from solveur.post.solid_results import hex20_result as _hex20_result
 from solveur.post.solid_results import wedge6_result as _wedge6_result
 from solveur.post.solid_results import pyramid5_result as _pyramid5_result
@@ -75,6 +81,20 @@ def _stress_tensor_voigt(tensor: np.ndarray) -> np.ndarray:
     )
 
 
+def _finite_kinematic_reference_positions(
+    element: TotalLagrangianJ2Element, coords: np.ndarray
+) -> list[np.ndarray]:
+    """Map the kernel's quadrature sites in their original order onto the reference mesh."""
+    if isinstance(element, TotalLagrangianJ2Tet10Element):
+        return [Tet10Element.shape_functions(point) @ coords for point, _ in element._rule()]
+    if isinstance(element, TotalLagrangianJ2Hex8Element):
+        return [Hex8Element.shape_functions(point) @ coords for point in Hex8Element.integration_points]
+    if isinstance(element, TotalLagrangianJ2Hex20Element):
+        return [Hex20Element.shape_functions(point) @ coords for point in Hex20Element.integration_points]
+    # TET4 integrates at the barycentre of the linear reference tetrahedron.
+    return [np.mean(coords, axis=0)]
+
+
 class StressPostProcessor:
     """Recover element strains and stresses where implemented."""
 
@@ -86,6 +106,7 @@ class StressPostProcessor:
         material_states: MaterialStateTable | None = None,
     ) -> list[dict[str, object]]:
         results: list[dict[str, object]] = []
+        require_hex8_eas_scope(model)
         for index, definition in enumerate(model.elements):
             spec = ElementRegistry.get(definition.type)
             edofs = []
@@ -164,6 +185,12 @@ class StressPostProcessor:
                 results.append(
                     _hex8_result(index, definition.type, definition.nodes, material, coords, local_u, states)
                 )
+            elif definition.type == "HEX8_EAS_EXPERIMENTAL" and isinstance(material, SolidConstitutiveMaterial):
+                results.append(
+                    _hex8_eas_experimental_result(
+                        index, definition.type, definition.nodes, material, coords, local_u, states
+                    )
+                )
             elif definition.type == "HEX20" and isinstance(material, SolidConstitutiveMaterial):
                 results.append(
                     _hex20_result(index, definition.type, definition.nodes, material, coords, local_u, states)
@@ -190,19 +217,33 @@ class StressPostProcessor:
     def nodal_results(model: FiniteElementModel, element_results: list[dict[str, object]]) -> list[dict[str, object]]:
         """Average element-side recovered quantities onto connected nodes."""
         contributions: dict[int, list[dict[str, object]]] = {node: [] for node in range(model.node_count)}
+        shell_contributions: dict[int, list[tuple[ShellRecoveryGeometry, dict[str, object]]]] = {}
         for result in element_results:
             nodal_results = result.get("nodal_results", [])
             if not isinstance(nodal_results, list):
                 continue
+            geometry = (
+                ShellRecoveryGeometry.from_element(model, result)
+                if nodal_results and result.get("type") in SHELL_TYPES
+                else None
+            )
             for item in nodal_results:
                 if isinstance(item, dict) and "node" in item:
-                    contributions[int(item["node"])].append(item)
+                    node = int(item["node"])
+                    if geometry is None:
+                        contributions[node].append(item)
+                    else:
+                        shell_contributions.setdefault(node, []).append((geometry, item))
         rows: list[dict[str, object]] = []
         for node in range(model.node_count):
-            node_contributions = contributions[node]
-            if not node_contributions:
+            other = contributions[node]
+            shell = shell_contributions.get(node)
+            if shell:
+                row = average_shell_contributions(node, model.nodes[node], shell, other)
+            elif other:
+                row = _average_contributions(node, other)
+            else:
                 continue
-            row = _average_contributions(node, node_contributions)
             row["x"], row["y"], row["z"] = [float(value) for value in model.nodes[node]]
             rows.append(row)
         return rows
@@ -257,9 +298,10 @@ class StressPostProcessor:
             else:
                 element = element_class(material)
         raw_points = element.integration_point_results(coords, local_u, states)
+        reference_positions = _finite_kinematic_reference_positions(element, coords)
         corrected = result_label == "corotational_j2" and corotational_formulation_id == CORRECTED_COROTATIONAL_J2
         points: list[dict[str, object]] = []
-        for raw in raw_points:
+        for raw, reference_position in zip(raw_points, reference_positions, strict=True):
             if corrected:
                 cauchy = np.asarray(raw["cauchy_stress"], dtype=float)
                 stress = _stress_tensor_voigt(cauchy)
@@ -274,7 +316,7 @@ class StressPostProcessor:
                     index=int(raw["index"]),
                     location="gauss",
                     barycentric=[],
-                    coordinates=np.mean(coords, axis=0),
+                    coordinates=reference_position,
                     weight=float(raw["weight"]),
                     strain=strain,
                     stress=stress,

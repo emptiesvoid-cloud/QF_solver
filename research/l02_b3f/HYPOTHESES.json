@@ -1,0 +1,242 @@
+{
+  "H1": {
+    "interpretation": "Défaut initial P1 mesuré et dominant dans les échantillons liés de B1. La partie quadratique compatible disparaît sous la liaison et le défaut final dépend aussi de la stationnarité.",
+    "measures": {
+      "continuous_link_over_transmitted_P1": [
+        0.0004777152307730002,
+        0.005395083948623525
+      ],
+      "rotation_over_slope": [
+        6.517934572006253,
+        7.608863530438818
+      ]
+    },
+    "status": "PARTIALLY_SUPPORTED"
+  },
+  "H2": {
+    "interpretation": "La liaison annule les termes quadratiques de Kirchhoff mais conserve une signature des cubiques. Elle modifie les rotations affines non compatibles.",
+    "measures": {
+      "cubic": {
+        "D1_scaled": [
+          0.2886751345948119,
+          0.500000000000003
+        ],
+        "D2_scaled": [
+          0.23570228160871834,
+          0.5000000000000009
+        ],
+        "D3_scaled": [
+          0.013494379283157849,
+          0.12193114365524078
+        ],
+        "D4_scaled": [
+          0.27506100090282526,
+          0.30550207423311493
+        ]
+      },
+      "quadratic": {
+        "D1_scaled": [
+          0.5773502691896257,
+          0.5773502691896264
+        ],
+        "D2_scaled": [
+          3.6403560096877035e-17,
+          9.802535401750027e-17
+        ],
+        "D3_scaled": [
+          4.248882353888649e-17,
+          2.5106989184758775e-16
+        ],
+        "D4_scaled": [
+          0.5773502691896257,
+          0.5773502691896264
+        ]
+      }
+    },
+    "status": "CONFIRMED_IN_SCOPE"
+  },
+  "H3": {
+    "interpretation": "La condensation atténue les moyennes et préserve la torsion liée. L’erreur sur une cisaille physique constante augmente.",
+    "measures": {
+      "G_D3_error": [
+        0.7614992458262532,
+        1.0503921158634637
+      ],
+      "station": 2.02645672809874e-15
+    },
+    "status": "CONFIRMED_IN_SCOPE"
+  },
+  "H4": {
+    "interpretation": "Les termes impairs dépendent de la différence mixte et des valeurs propres de la réponse interne.",
+    "measures": {
+      "max_macro_closure": 2.847829591193626e-15,
+      "orientation": [
+        {
+          "amplitude_error": "0.00047897510064154325",
+          "amplitude_ratio": "1.0004789751006415",
+          "cosine": "0.9999999986315791",
+          "max_component_gap_Npm": "0.00016080002361607004",
+          "measured_rms_Npm": "0.18003308915668606",
+          "n": "638",
+          "predicted_rms_Npm": "0.18011932052368368",
+          "prediction": "pred",
+          "remainder_ratio": "0.00048182496816985977",
+          "significant": "1268",
+          "strong": "True",
+          "tag": "BD-AC40",
+          "wrong_sign": "0",
+          "zone": "orientation"
+        },
+        {
+          "amplitude_error": "0.00013671571020545947",
+          "amplitude_ratio": "1.0001367157102055",
+          "cosine": "0.9999999999811179",
+          "max_component_gap_Npm": "3.887019492726518e-05",
+          "measured_rms_Npm": "0.1601551620171987",
+          "n": "2558",
+          "predicted_rms_Npm": "0.16017705774391697",
+          "prediction": "pred",
+          "remainder_ratio": "0.00013685377065200793",
+          "significant": "5074",
+          "strong": "True",
+          "tag": "BD-AC80",
+          "wrong_sign": "0",
+          "zone": "orientation"
+        }
+      ]
+    },
+    "status": "CONFIRMED_IN_SCOPE"
+  },
+  "H5": {
+    "interpretation": "Prédiction du vecteur moyen de l’interpolant. Les termes cubiques seuls échouent au critère d’amplitude.",
+    "measures": {
+      "max_amplitude_error": 0.0011992211121880647,
+      "max_remainder": 0.0012415652154696155,
+      "min_cosine": 0.9999999483854431,
+      "n": 12792,
+      "significant": 25494,
+      "wrong_sign": 0
+    },
+    "status": "CONFIRMED_IN_SCOPE"
+  },
+  "H6": {
+    "interpretation": "La signature initiale est répartie. L’origine de la concentration après équilibre reste ouverte.",
+    "measures": {
+      "I": [
+        {
+          "cosine_to_prediction": "0.9999999484723268",
+          "mean_fraction": "0.9985428435146942",
+          "rim_E": "0.11453727708568937",
+          "rim_area": "0.109375",
+          "rim_density_ratio": "1.053303160827551",
+          "state": "I",
+          "tag": "AC40"
+        },
+        {
+          "cosine_to_prediction": "0.9999999484723268",
+          "mean_fraction": "0.9985428435146968",
+          "rim_E": "0.11451990584864621",
+          "rim_area": "0.109375",
+          "rim_density_ratio": "1.053122751712115",
+          "state": "I",
+          "tag": "DAM40"
+        },
+        {
+          "cosine_to_prediction": "0.999999997145636",
+          "mean_fraction": "0.9996027747376159",
+          "rim_E": "0.057146117298712225",
+          "rim_area": "0.05546875",
+          "rim_density_ratio": "1.032072690917117",
+          "state": "I",
+          "tag": "AC80"
+        },
+        {
+          "cosine_to_prediction": "0.9999999971456364",
+          "mean_fraction": "0.9996027747376162",
+          "rim_E": "0.05714497523414736",
+          "rim_area": "0.05546875",
+          "rim_density_ratio": "1.0320508148475813",
+          "state": "I",
+          "tag": "DAM80"
+        }
+      ],
+      "M": [
+        {
+          "cosine_to_prediction": "0.13222839318225818",
+          "mean_fraction": "0.42843607679066725",
+          "rim_E": "0.9287515110706109",
+          "rim_area": "0.109375",
+          "rim_density_ratio": "106.14528096667011",
+          "state": "M",
+          "tag": "AC40"
+        },
+        {
+          "cosine_to_prediction": "0.39933742672371675",
+          "mean_fraction": "0.996578146356162",
+          "rim_E": "0.10578204938810881",
+          "rim_area": "0.109375",
+          "rim_density_ratio": "0.9632641749772702",
+          "state": "M",
+          "tag": "DAM40"
+        },
+        {
+          "cosine_to_prediction": "0.09294476561588441",
+          "mean_fraction": "0.4571482469311565",
+          "rim_E": "0.9624120906648171",
+          "rim_area": "0.05546875",
+          "rim_density_ratio": "435.9943404912762",
+          "state": "M",
+          "tag": "AC80"
+        },
+        {
+          "cosine_to_prediction": "0.42158181163639447",
+          "mean_fraction": "0.9990725769853784",
+          "rim_E": "0.0529423948335397",
+          "rim_area": "0.05546875",
+          "rim_density_ratio": "0.9519083552234963",
+          "state": "M",
+          "tag": "DAM80"
+        }
+      ],
+      "T": [
+        {
+          "cosine_to_prediction": "0.13342903743394838",
+          "mean_fraction": "0.42923667221752904",
+          "rim_E": "0.9287566038174184",
+          "rim_area": "0.109375",
+          "rim_density_ratio": "106.15345071406688",
+          "state": "T",
+          "tag": "AC40"
+        },
+        {
+          "cosine_to_prediction": "0.3912434423771152",
+          "mean_fraction": "0.9665688562085111",
+          "rim_E": "0.2727251637077339",
+          "rim_area": "0.109375",
+          "rim_density_ratio": "3.0535389601214775",
+          "state": "T",
+          "tag": "DAM40"
+        },
+        {
+          "cosine_to_prediction": "0.09351603594697779",
+          "mean_fraction": "0.457347273782477",
+          "rim_E": "0.9624245770720714",
+          "rim_area": "0.05546875",
+          "rim_density_ratio": "436.14488100707683",
+          "state": "T",
+          "tag": "AC80"
+        },
+        {
+          "cosine_to_prediction": "0.4184280104227972",
+          "mean_fraction": "0.9864356989057564",
+          "rim_E": "0.1289844351562894",
+          "rim_area": "0.05546875",
+          "rim_density_ratio": "2.5216182703022327",
+          "state": "T",
+          "tag": "DAM80"
+        }
+      ]
+    },
+    "status": "INCONCLUSIVE"
+  }
+}

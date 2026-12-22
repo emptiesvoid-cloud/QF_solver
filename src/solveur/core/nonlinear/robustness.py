@@ -18,6 +18,13 @@ from solveur.core.nonlinear.contracts import NonlinearFailureReason
 from solveur.core.nonlinear.controls import AdaptiveLoadControls, ArcLengthControls
 
 
+NEWTON_EXACT_OPTION = "experimental_newton_exact_residual"
+NEWTON_EXACT_MAX_CHECKS_OPTION = "experimental_newton_exact_residual_max_checks"
+NEWTON_EXACT_PROFILE_OPTION = "experimental_newton_exact_residual_profile"
+NEWTON_EXACT_PROFILE_PRODUCT = "product"
+NEWTON_EXACT_PROFILE_F36 = "f36_hammer4"
+NEWTON_EXACT_MAX_CHECKS_LIMIT = 48
+
 _PARAMETER_KEYS = {
     "experimental_linear_solver",
     "experimental_linear_preconditioner",
@@ -42,6 +49,8 @@ _PARAMETER_KEYS = {
     "experimental_line_search_max_reductions",
     "experimental_line_search_c",
     "experimental_floor_aware_termination",
+    NEWTON_EXACT_MAX_CHECKS_OPTION,
+    NEWTON_EXACT_PROFILE_OPTION,
 }
 _PERMUTATIONS = {"NATURAL", "MMD_ATA", "MMD_AT_PLUS_A", "COLAMD"}
 
@@ -1384,13 +1393,35 @@ class NonlinearRobustnessOptions:
     line_search_max_reductions: int = 14
     line_search_c: float = 1.0e-4
     floor_aware_termination: bool = False
+    exact_residual: bool = False
+    exact_residual_max_checks: int = 8
+    exact_residual_profile: str = NEWTON_EXACT_PROFILE_PRODUCT
 
     @classmethod
     def from_parameters(cls, parameters: dict[str, object]) -> "NonlinearRobustnessOptions | None":
         """Return controls only when an explicit experimental parameter is present."""
-        if not _PARAMETER_KEYS.intersection(parameters):
+        exact_residual = parameters.get(NEWTON_EXACT_OPTION, False)
+        if type(exact_residual) is not bool:
+            raise ValueError(f"{NEWTON_EXACT_OPTION} must be boolean.")
+        exact_max_checks = parameters.get(NEWTON_EXACT_MAX_CHECKS_OPTION, 8)
+        if type(exact_max_checks) is not int or not 1 <= exact_max_checks <= NEWTON_EXACT_MAX_CHECKS_LIMIT:
+            raise ValueError(f"{NEWTON_EXACT_MAX_CHECKS_OPTION} must be an integer from 1 to 48.")
+        if NEWTON_EXACT_MAX_CHECKS_OPTION in parameters and not exact_residual:
+            raise ValueError(f"{NEWTON_EXACT_MAX_CHECKS_OPTION} requires {NEWTON_EXACT_OPTION}=true.")
+        exact_profile = parameters.get(NEWTON_EXACT_PROFILE_OPTION, NEWTON_EXACT_PROFILE_PRODUCT)
+        if type(exact_profile) is not str or exact_profile not in {
+            NEWTON_EXACT_PROFILE_PRODUCT,
+            NEWTON_EXACT_PROFILE_F36,
+        }:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} must be 'product' or 'f36_hammer4'.")
+        if NEWTON_EXACT_PROFILE_OPTION in parameters and not exact_residual:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} requires {NEWTON_EXACT_OPTION}=true.")
+        if not exact_residual and not _PARAMETER_KEYS.intersection(parameters):
             return None
         options = cls(
+            exact_residual=exact_residual,
+            exact_residual_max_checks=exact_max_checks,
+            exact_residual_profile=exact_profile,
             linear_solver=str(parameters.get("experimental_linear_solver", "spsolve")).lower(),
             linear_preconditioner=str(parameters.get("experimental_linear_preconditioner", "none")).lower(),
             linear_assume_spd=bool(parameters.get("experimental_linear_assume_spd", False)),
@@ -1425,8 +1456,26 @@ class NonlinearRobustnessOptions:
         return options
 
     def validate(self) -> None:
+        if type(self.exact_residual_max_checks) is not int or not 1 <= self.exact_residual_max_checks <= NEWTON_EXACT_MAX_CHECKS_LIMIT:
+            raise ValueError(f"{NEWTON_EXACT_MAX_CHECKS_OPTION} must be an integer from 1 to 48.")
+        if type(self.exact_residual_profile) is not str or self.exact_residual_profile not in {
+            NEWTON_EXACT_PROFILE_PRODUCT,
+            NEWTON_EXACT_PROFILE_F36,
+        }:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} must be 'product' or 'f36_hammer4'.")
+        if self.exact_residual_profile != NEWTON_EXACT_PROFILE_PRODUCT and not self.exact_residual:
+            raise ValueError(f"{NEWTON_EXACT_PROFILE_OPTION} requires {NEWTON_EXACT_OPTION}=true.")
         if self.linear_solver not in {"spsolve", "splu", "direct", "auto", "cg", "minres", "gmres"}:
             raise ValueError("experimental_linear_solver is not a supported nonlinear linear method.")
+        if self.exact_residual and (
+            self.linear_solver not in {"direct", "spsolve"}
+            or self.linear_preconditioner != "none"
+            or self.system_scaling != "none"
+            or self.residual_scaling != "none"
+            or self.linear_permutation != "COLAMD"
+            or self.linear_residual_tolerance > 1.0e-7
+        ):
+            raise ValueError(f"{NEWTON_EXACT_OPTION} requires the unscaled direct SciPy defaults at tolerance 1e-7.")
         if self.linear_preconditioner not in {"none", "jacobi", "ilu"}:
             raise ValueError("experimental_linear_preconditioner must be 'none', 'jacobi' or 'ilu'.")
         for name, value in (
@@ -1488,6 +1537,17 @@ class NonlinearRobustnessOptions:
             "line_search_max_reductions": self.line_search_max_reductions,
             "line_search_c": self.line_search_c,
             "floor_aware_termination": self.floor_aware_termination,
+            **({"exact_residual": True} if self.exact_residual else {}),
+            **(
+                {"exact_residual_max_checks": self.exact_residual_max_checks}
+                if self.exact_residual and self.exact_residual_max_checks != 8
+                else {}
+            ),
+            **(
+                {"exact_residual_profile": self.exact_residual_profile}
+                if self.exact_residual and self.exact_residual_profile != NEWTON_EXACT_PROFILE_PRODUCT
+                else {}
+            ),
         }
 
 

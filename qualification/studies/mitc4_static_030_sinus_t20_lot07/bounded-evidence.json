@@ -1,0 +1,307 @@
+{
+  "schema": "qfsolver-bounded-benchmark-evidence-v1",
+  "scope_id": "MITC4-STATIC-SINUS-030-T20-LOT07",
+  "evidence_status": "OWNER_ACCEPTED_BOUNDED_EVIDENCE",
+  "decision_date": "2026-12-09",
+  "decision": "Accept the successful frozen 20 mm plate benchmark and publish its evidence, following independent review. Other cases retain their recorded failures.",
+  "owner_request": "Publish the newly verified bounded scope and its checks.",
+  "runtime_promotion": false,
+  "native_route": "EXPERIMENTAL_ROUTE",
+  "native_public_verdict": "WARNING",
+  "product_source_commit": "351c33af08610772c60c47d35d8ad8ad9dde134d",
+  "executed_wheel_sha256": "c0f8cfdefed430a7bb3f38c5826b3f3c6b033a03a05f482d147a09d1821edb3a",
+  "source_archive_sha256": "8afdfeee93e97d22daea92ae0a51b20190932af777c6991479edc9141c3778e6",
+  "independent_audit_archive_sha256": "ac33e4f4ac6af2a9a0dc35d302b093fb1adc460e92f76196aae18f9aed783bbf",
+  "scope": {
+    "analysis": "linear_static",
+    "method": "direct",
+    "element": "MITC4",
+    "geometry": "planar rectangular XY plate, normal +Z",
+    "dimensions_m": [
+      1,
+      0.8
+    ],
+    "thickness_m": 0.02,
+    "young_modulus_Pa": 70000000000.0,
+    "poisson_ratio": 0.3,
+    "shear_correction": 0.8333333333333334,
+    "load": "qz=-sin(pi*x)*sin(pi*y/0.8) Pa; coherent nodal loads",
+    "essential_conditions": "UZ=0 on all edges; RX=0 at x=0,1; RY=0 at y=0,0.8; UX=UY=0 at (0,0); UY=0 at (1,0); no RZ fix",
+    "meshes": [
+      [
+        10,
+        8
+      ],
+      [
+        20,
+        16
+      ],
+      [
+        40,
+        32
+      ]
+    ],
+    "precision_objectives_mesh": [
+      40,
+      32
+    ]
+  },
+  "accepted_models": [
+    {
+      "case": "plate20mm_10x8",
+      "input_json_sha256": "6a4a8aad486edf674a3df5f1c07f875036f821009498d5ecfe271df3871d297f"
+    },
+    {
+      "case": "plate20mm_20x16",
+      "input_json_sha256": "5c59cc0c570f26e9627399388d365a412067ff8672820d0f9dd77f811852a513"
+    },
+    {
+      "case": "plate20mm_40x32",
+      "input_json_sha256": "94701babc23b3b51c15e8d034610d3daefb960f1af0467848d1c5dbe41805a46"
+    }
+  ],
+  "plate_metrics": [
+    {
+      "case": "plate20mm_10x8",
+      "center_UZ_um": -0.03030333696835546,
+      "precision_objectives": {
+        "center": {
+          "value": 0.008872296636335469,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "UZ_L2": {
+          "value": 0.030321621595781837,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "work": {
+          "value": 0.02956508129736155,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "M_L2": {
+          "value": 0.08522778987314801,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "Q_L2": {
+          "value": 0.10505821575362717,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        }
+      },
+      "fine_precision_objectives_applicable": false,
+      "joint_fine_acceptance": null
+    },
+    {
+      "case": "plate20mm_20x16",
+      "center_UZ_um": -0.030507506401363717,
+      "precision_objectives": {
+        "center": {
+          "value": 0.0021945508340877316,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "UZ_L2": {
+          "value": 0.007631325816680869,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "work": {
+          "value": 0.0074395362153873495,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "M_L2": {
+          "value": 0.04237994303251401,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "Q_L2": {
+          "value": 0.052543680592360205,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        }
+      },
+      "fine_precision_objectives_applicable": false,
+      "joint_fine_acceptance": null
+    },
+    {
+      "case": "plate20mm_40x32",
+      "center_UZ_um": -0.03055787410727992,
+      "precision_objectives": {
+        "center": {
+          "value": 0.0005471801586880418,
+          "threshold": 0.01,
+          "status": "PASS"
+        },
+        "UZ_L2": {
+          "value": 0.0019110263820896812,
+          "threshold": 0.01,
+          "status": "PASS"
+        },
+        "work": {
+          "value": 0.0018629158366920545,
+          "threshold": 0.02,
+          "status": "PASS"
+        },
+        "M_L2": {
+          "value": 0.021160728218798552,
+          "threshold": 0.05,
+          "status": "PASS"
+        },
+        "Q_L2": {
+          "value": 0.026273859766591568,
+          "threshold": 0.1,
+          "status": "PASS"
+        }
+      },
+      "fine_precision_objectives_applicable": true,
+      "joint_fine_acceptance": true
+    },
+    {
+      "case": "plate2mm_10x8",
+      "center_UZ_um": -30.215221831688687,
+      "precision_objectives": {
+        "center": {
+          "value": 0.008926504156494926,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "UZ_L2": {
+          "value": 0.030373293805975865,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "work": {
+          "value": 0.02961815707144415,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "M_L2": {
+          "value": 0.08522796840173076,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "Q_L2": {
+          "value": 0.10505831918690695,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        }
+      },
+      "fine_precision_objectives_applicable": false,
+      "joint_fine_acceptance": null
+    },
+    {
+      "case": "plate2mm_20x16",
+      "center_UZ_um": -30.420050943963286,
+      "precision_objectives": {
+        "center": {
+          "value": 0.002208012878049066,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "UZ_L2": {
+          "value": 0.007644376029446441,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "work": {
+          "value": 0.007452927495437173,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "M_L2": {
+          "value": 0.042379964734842485,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        },
+        "Q_L2": {
+          "value": 0.052543692907556575,
+          "threshold": null,
+          "status": "DESCRIPTIVE_NO_THRESHOLD"
+        }
+      },
+      "fine_precision_objectives_applicable": false,
+      "joint_fine_acceptance": null
+    },
+    {
+      "case": "plate2mm_40x32",
+      "center_UZ_um": -30.47058293055128,
+      "precision_objectives": {
+        "center": {
+          "value": 0.0005505399368059675,
+          "threshold": 0.01,
+          "status": "PASS"
+        },
+        "UZ_L2": {
+          "value": 0.0019142970821807417,
+          "threshold": 0.01,
+          "status": "PASS"
+        },
+        "work": {
+          "value": 0.001866271181020786,
+          "threshold": 0.02,
+          "status": "PASS"
+        },
+        "M_L2": {
+          "value": 0.02116073090740332,
+          "threshold": 0.05,
+          "status": "PASS"
+        },
+        "Q_L2": {
+          "value": 0.026273861287426314,
+          "threshold": 0.1,
+          "status": "PASS"
+        }
+      },
+      "fine_precision_objectives_applicable": true,
+      "joint_fine_acceptance": false
+    }
+  ],
+  "retained_failures": [
+    {
+      "case": "roof20",
+      "metric": "distance_to_reference_band_pct",
+      "value": 1.444547450482065,
+      "limit": 1.0
+    },
+    {
+      "case": "roof60",
+      "metric": "growth_40_to_60_percentage_points",
+      "value": 0.47151212759827243,
+      "limit": 0.25
+    },
+    {
+      "case": "roof80",
+      "metric": "free_residual_relative",
+      "value": 1.1549880765806821e-08,
+      "limit": 1e-08
+    },
+    {
+      "case": "plate2mm_40x32",
+      "metric": "free_residual_relative",
+      "value": 3.470235610214383e-08,
+      "limit": 1e-08
+    }
+  ],
+  "native_roof60": {
+    "executed": true,
+    "mean_A_UZ_mm": -304.03279649519095,
+    "minus_archived_Schur_A_mm": [
+      4.120920493733138e-09,
+      4.0597569750389084e-09
+    ],
+    "mechanical_convergence_qualified": false
+  },
+  "exclusions": [
+    "No general MITC4 family qualification",
+    "No runtime preflight promotion by this publication",
+    "No accepted fine 2 mm plate state",
+    "No Scordelis-Lo convergence or N/M/Q qualification",
+    "No distorted or warped elements, junctions or shear-dominated cases",
+    "N=0 on this plate does not qualify a nonzero membrane response"
+  ],
+  "reproduction": "tests/verification/test_mitc4_lot07_archived_evidence.py re-reads archived states; it does not solve a new FE model or certify future solver revisions"
+}

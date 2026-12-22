@@ -1,0 +1,175 @@
+name: Software checks 0.3.0
+
+on:
+  pull_request:
+    branches: ['0.3.0']
+  push:
+    branches: ['0.3.0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: software-030-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    if: >-
+      github.repository == 'emptiesvoid-cloud/QF_solver' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.ref == '0.3.0') ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/0.3.0'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and record Git identity
+        shell: bash
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_HEAD: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            read -r merge_base merge_head extra <<< "$(git show -s --format=%P HEAD)"
+            test -z "${extra:-}"
+            test "$merge_head" = "$PR_HEAD"
+            test "$merge_base" = "$(git rev-parse refs/remotes/origin/0.3.0)"
+            git merge-base --is-ancestor "$BASE_SHA" "$merge_base"
+            echo "event_base=$BASE_SHA actual_merge_base=$merge_base"
+          else
+            test "$PUSH_HEAD" = "$GITHUB_SHA"
+          fi
+          echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF base=$BASE_SHA head=$PR_HEAD executed=$GITHUB_SHA tree=$(git rev-parse HEAD^{tree})"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install software dependencies
+        run: |
+          python -m pip install -r requirements/baseline-standard.txt
+          python -m pip install -e . --no-deps
+          python -m pip install -r requirements/baseline-docs.txt
+          python -m pip install 'mkdocs>=1.6,<2' 'mkdocs-material>=9.5,<10'
+      - name: Test the merge checks
+        run: python -B -m unittest discover -s .github/gov-030 -p test_verify.py
+      - name: Ruff
+        run: python -m ruff check src/qf_solver src/solveur tests scripts
+      - name: Privacy additions
+        env:
+          PRIVACY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python scripts/check_privacy_diff.py --base "$PRIVACY_BASE_SHA"
+      - name: Progressive typing
+        run: >-
+          python -m mypy src/solveur/core/errors.py src/solveur/core/qualification.py
+          src/solveur/io/manifest.py src/solveur/verification/traceability.py
+      - name: Compile sources
+        run: python -m compileall -q src scripts tests qf_solver.py mitc4_solver.py
+      - name: Bounded software and documentation contracts
+        run: >-
+          python -B scripts/ci_linux_bounded_step.py
+          --seconds 600 --memory-bytes 4294967296 --pids 256
+          --cpu-quota-us 200000 --cpu-period-us 100000 --
+          python -m pytest -q -rs
+          tests/l01/test_compare_tet4.py::test_analytical_and_one_percent
+          tests/l01/test_compare_tet4.py::test_individual_reaction_error_even_if_resultant_and_moment_close
+          tests/l01/test_compare_tet4.py::test_rejects_counterexamples_with_complete_reactions
+          tests/l01/test_compare_tet4.py::test_rejects_invalid_structure_and_fields
+          tests/l01/test_compare_balance.py::test_balance_rejects_missing_or_perturbed_reaction
+          tests/l01/test_compare_restart.py::test_restart_accepts_coherent_and_rejects_one_percent
+          tests/l01/test_compare_restart.py::test_restart_rejects_nonfinite_primary_fields
+          tests/l01/test_compare_restart.py::test_restart_rejects_shifted_times
+          tests/l01/test_compare_restart.py::test_restart_rejects_missing_duplicate_or_reordered_steps
+          tests/l01/test_compare_restart.py::test_restart_rejects_wrong_checkpoint
+          tests/l01/test_compare_restart.py::test_restart_rejects_invalid_fields_or_suffix
+          tests/l01/test_compare_restart.py::test_checkpoint_reader_rejects_changed_bytes
+          tests/l01/test_installed_paths.py::test_source_package_uses_its_own_checkout
+          tests/l01/test_installed_paths.py::test_installed_package_does_not_borrow_checkout_resources
+          tests/l01/test_ci_registration.py::test_ci_registration_accepts_exact_synthetic_identity
+          tests/l01/test_ci_registration.py::test_ci_registration_rejects_wrong_checkout_and_wheel
+          tests/l01/test_ci_registration.py::test_ci_registration_rejects_wrong_wheel_name
+          tests/l01/test_ci_registration.py::test_ci_registration_rejects_wrong_node_and_synthetic_signature
+          tests/l01/test_ci_registration.py::test_automatic_pr_rejects_mismatched_identity
+          tests/l01/test_ci_registration.py::test_automatic_push_accepts_ancestor_and_binds_tree
+          tests/l01/test_ci_registration.py::test_automatic_push_rejects_invalid_update
+          tests/l01/test_ci_registration.py::test_ci_preflight_refuses_unregistered_node_and_low_space
+          tests/l01/test_ci_registration.py::test_ci_controller_preserves_native_guards_and_refuses_skipped_junit
+          tests/l01/test_ci_registration.py::test_ci_solver_environment_does_not_inherit_signing_secrets
+          tests/l01/test_ci_registration.py::test_ci_smoke_waits_for_zombie_pid_to_disappear
+          tests/l01/test_restart_supervision_synthetic.py::test_interruption_preserves_exit_code_and_stops_descendant
+          tests/l01/test_restart_supervision_synthetic.py::test_interruption_rejects_already_completed_process
+          tests/l01/test_ci_matrix_review.py::test_cross_platform_doublet_compares_subspaces_not_bases
+          tests/l01/test_ci_matrix_review.py::test_review_rejects_missing_hidden_output
+          tests/l01/test_ci_matrix_review.py::test_independent_restart_recalculates_and_rejects_bad_primary
+          tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_same_repository_pull_request
+          tests/unit/test_ci_verify_pr_identity.py::test_check_accepts_approved_branch_push
+          tests/unit/test_ci_verify_pr_identity.py::test_check_rejects_push_outside_main
+          tests/unit/test_ci_verify_pr_identity.py::test_candidate_dispatch_binds_privacy_base
+          tests/unit/test_shell_nodal_recovery.py
+          tests/unit/test_result_serialization_contracts.py::test_nodal_and_modal_serialization_are_sorted_and_named
+          tests/unit/test_result_serialization_contracts.py::test_complex_serialization_exposes_real_imag_amplitude_and_phase
+          tests/unit/test_result_serialization_contracts.py::test_legacy_six_dof_vector_pads_missing_shell_dofs
+          tests/unit/test_result_serialization_contracts.py::test_versioned_experimental_result_dtos_round_trip_without_solver_execution
+          tests/unit/test_result_serialization_contracts.py::test_reduced_harmonic_json_round_trip_preserves_signed_zero_phase_metadata
+          tests/unit/test_result_serialization_contracts.py::test_harmonic_result_rejects_mismatched_frequency_and_response_counts
+          tests/unit/test_j5c_archive_safety.py::test_archived_input_hash_mismatch_is_rejected
+          tests/unit/test_j5c_archive_safety.py::test_output_directory_must_be_new_and_separate_from_inputs
+          tests/unit/test_j5c_archive_safety.py::test_historical_contract_git_blob_reconstructs_frozen_pre_run_bytes
+          tests/unit/test_archive_recovery.py::test_recovery_keeps_raw_bytes_and_maps_crlf_to_replay
+          tests/unit/test_archive_recovery.py::test_recovery_refuses_tampered_source
+          tests/unit/test_archive_recovery.py::test_named_collection_uses_its_own_manifest
+          tests/unit/test_dynamic_checkpoint.py::test_npz_checkpoint_round_trip_and_versioned_copy
+          tests/unit/test_nonlinear_checkpoint.py::test_nonlinear_checkpoint_round_trip_and_versioned_copy
+          tests/documentation/test_engineering_page_contracts.py::test_documentation_review_registry_is_safe_and_complete
+          tests/documentation/test_engineering_page_contracts.py::test_every_registered_page_contains_the_engineering_contract
+          tests/documentation/test_engineering_page_contracts.py::test_owner_review_page_records_the_explicit_decision_without_qualification
+          tests/documentation/test_engineering_page_contracts.py::test_final_owner_review_pins_the_accepted_pdf
+          tests/documentation/test_docs_generation.py::test_public_release_status_copy_distinguishes_release_and_tagged_source
+          tests/documentation/test_docs_generation.py::test_current_public_surfaces_use_consistent_version_without_promotion
+          tests/documentation/test_docs_generation.py::test_candidate_api_contracts_are_not_backdated_to_published_release
+          tests/documentation/test_docs_generation.py::test_generated_status_matches_its_template_without_running_campaign
+          tests/documentation/test_docs_generation.py::test_every_controlled_page_is_registered_with_consistent_review_fields
+          tests/documentation/test_docs_generation.py::test_complete_review_metadata_is_not_itself_an_owner_decision
+          tests/integration/test_packaging.py::test_pyproject_declares_installable_solver_package
+          tests/integration/test_packaging.py::test_runtime_distribution_excludes_repository_only_trees
+          --junitxml=junit-software-030.xml
+      - name: MkDocs strict
+        run: mkdocs build --strict -f .github/pages/mkdocs.yml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: software-030-${{ github.sha }}
+          path: junit-software-030.xml
+          if-no-files-found: warn
+
+  required-check:
+    name: qf-030-software-complete
+    if: ${{ always() }}
+    needs: [contracts]
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ always() }}
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the current attempt
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QF_CI_NEEDS: ${{ toJSON(needs) }}
+        run: python3 -B .github/gov-030/verify.py --context qf-030-software-complete

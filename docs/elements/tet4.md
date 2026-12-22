@@ -9,6 +9,10 @@ approver: ""
 
 # Element solide TET4
 
+> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> [evidence limits](../verification/0.3.0.md). The material below keeps its
+> stated formulation and evidence version.
+
 ## Chapitres detailles
 
 - [Geometrie, orientation et ddl](tet4/geometrie_ddl.md)

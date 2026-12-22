@@ -37,7 +37,7 @@ Le registre machine-readable qui fait foi est
 | `orthotropic-solid-tet4-tet10` | accepte avec recommandations | campagne finale complexe differee | [solides orthotropes](revue_solides_orthotropes.md) |
 | `mitc4-laminate-static` | accepte avec recommandations | contraintes par pli et cas courbes restent a completer | [MITC4 multicouche](revue_composites_mitc4.md) |
 | `orthotropic-solid-singular-stress-assessment` | accepte avec recommandations le 29 juillet 2026 | conserver chemins, bandes et limites singulieres | [revue](revue_contraintes_singularites.md), decision JSON tracee |
-| `contact-v1-linear-static-bounded` | accepte pour usage engineering borne le 29 juillet 2026 | conserver le raffinement local recommande | [Owner review](revue_contact_v1.md) - [PDF](../assets/reviews/owner_review_contact_v1.pdf) |
+| `contact-v1-linear-static-bounded` | accepte pour usage engineering borne le 29 juillet 2026 | conserver le raffinement local recommande | [Owner review](revue_contact_v1.md) - Synthèse de revue Contact V1, usage borné et raffinement local recommandé |
 
 ## Ordre de revue recommande
 
@@ -125,3 +125,5 @@ python .\qf_solver.py qualification-readiness --scope orthotropic-solid-tet4-tet
 python -m pytest tests\verification\test_orthotropic_solid_vnv.py tests\verification\test_orthotropic_completion_vnv.py tests\unit\test_orthotropic_solid.py tests\unit\test_orthotropic_external.py
 python .\scripts\build_docs.py --profile engineering
 ```
+
+> La ressource détaillée d’origine n’est pas redistribuable avec cette documentation. Le résumé ne permet pas de reproduire la figure, le dossier ou le calcul. Une reproduction nécessite les entrées, paramètres et preuves obtenus séparément avec les droits appropriés.

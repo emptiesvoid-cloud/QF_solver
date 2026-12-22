@@ -1,0 +1,62 @@
+{
+  "all_loaded_model_fingerprints": {
+    "MITC3-P-D": "8ebd9767cb6e142c1e0aad7b8f6333609af11166ace6d546bc00e4025e1c413d",
+    "MITC3-P-R": "15ec5128edf37b96fe5eef720f054dd159bee07ab546e8de932f00d227b43460",
+    "MITC3-T2-N1": "37c4c9ee6ca156cb713d919fd16db61113ad198078213b79ebc6e519059aa0d0",
+    "MITC3-T2-N2": "19b0369e92e6b212c4b357dfe416b6b81ee82eca626a7c7c1b51103a29e3be28",
+    "MITC3-T2-N3": "221e98c7c035c0490c5fc0926f3852765a0f6ea87bd7f956fa605acd3f0d9dbc",
+    "MITC3-T20-D": "cd533836de221671568973d81e24f9099c78aa0b0ff765d7cf939847e25a0573",
+    "MITC3-T20-N1": "16d2c0fe0626d4ef18da4e86049c24122fe7b99b5cbbe7e2701515144a1c4f45",
+    "MITC3-T20-N2": "566a52c5b839e904f956267b684feba6346179b192a25cc7582d16cd4bf493aa",
+    "MITC3-T20-N3": "5d54c0268f35eb80aca3da529ac264a65055e450b4991c6789368eb91311a578",
+    "MITC3-T200-N1": "513a4a1c1983a0dbcd969ca030444bf1424f144b8a28d78a894961d8da623ec7",
+    "MITC3-T200-N2": "d34adfec177cb09a0af7c07184e45a221dbaf983239f4a8352e00486191bd515",
+    "MITC3-T200-N3": "5ce21ae02ac3e72e4bc735cf87fb21a70e949381549fc6d488729e3fc43e9115",
+    "MITC4-P-D": "8a00f8ff37abf2eac82c161cc8dc961fd99a7c703963ff7bf813f3b2f4ff3c8e",
+    "MITC4-P-R": "02f7a5e2f2f472faee41f8070e3263188a0cf4a3f445d21e6874dd4f09cc3555",
+    "MITC4-T2-N1": "a8a736f7c8ed9e20952a21a67c3278441ea9666a63d75fce8a6cd0552a98b35c",
+    "MITC4-T2-N2": "832bfc4a32351684fc7c8da249c3c98af34286749db38136bec1bf1484d22691",
+    "MITC4-T2-N3": "051fda966c7a4ec47b4a1a64d963dd9ec7d56c2687083c9e01ba8cca38b47992",
+    "MITC4-T20-D": "1646d5b239dcb2f0686435cd0feb584b5b6535d7eac1b90c143b6672342c5017",
+    "MITC4-T20-N1": "db7b1a61966bd82716b6df16a3f52c298f3dd2a19980cf29d77d517ba6b065fe",
+    "MITC4-T20-N2": "eaeaf136b6c8cce4153ffaaeb8b5557e49960e5fea84148bead53989ff8d01ae",
+    "MITC4-T20-N3": "8e9429b4c610b4b30de4c8cf9535adc0823cf0015e82e370ddbfe6551bf8d388",
+    "MITC4-T200-N1": "7963d8cda6af684383e872bd510b8d80dab715d531e129bad32284f986b6ccd5",
+    "MITC4-T200-N2": "bfa433e7772ba149a18fdcef24810c3a2b1b54bbfce06a34919efbd9e19ce84c",
+    "MITC4-T200-N3": "4b6e5b37200c5739074332daf94ab8777fc4dc53fb6364e8cec075926e0b053f"
+  },
+  "b1_matching_git_wheel_bytes": 569,
+  "description": "Supplementary recheck after E1, solely on archived values and model loading; no modification to the pre-E1 freeze",
+  "max_rigid_ratio": 3.6166703752457086e-16,
+  "new_resolutions": 0,
+  "sparse_spectra_recount": {
+    "expanded": {
+      "count": 48,
+      "negative_counts": {
+        "0": 48
+      },
+      "nullity": [
+        6
+      ]
+    },
+    "retained": {
+      "count": 72,
+      "negative_counts": {
+        "0": 72
+      },
+      "nullity": [
+        6
+      ]
+    },
+    "without_drilling": {
+      "count": 72,
+      "negative_counts": {
+        "0": 72
+      },
+      "nullity": [
+        9,
+        10
+      ]
+    }
+  }
+}
