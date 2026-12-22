@@ -5148,7 +5148,16 @@
         "tests/unit/test_code_aster_tet10_dynamic.py::test_tet10_dynamic_qf_modal_model_is_structural_and_finite": "optional Gmsh dependency is not installed",
         "tests/unit/test_code_aster_tet4_dynamic.py::test_tet4_dynamic_mesh_and_deck_use_linear_tetrahedra": "optional Gmsh dependency is not installed",
         "tests/unit/test_code_aster_tet4_dynamic.py::test_tet4_dynamic_qf_modal_model_is_structural_and_finite": "optional Gmsh dependency is not installed",
-        "tests/unit/test_orthotropic_external.py::test_complex_meshes_are_positive_and_solvable": "gmsh is optional"
+        "tests/unit/test_orthotropic_external.py::test_complex_meshes_are_positive_and_solvable": "gmsh is optional",
+        "tests/unit/test_j11_j10_spatial_pairwise.py::test_archived_j10_pairwise_postprocessing_matches_frozen_inputs": "optional QF research archive is not configured",
+        "tests/unit/test_j22_archive_provenance.py::test_j22_preflight_accepts_a_byte_identical_j19_copy": "optional QF research archive is not configured",
+        "tests/unit/test_j22_archive_provenance.py::test_j22_preflight_rejects_modified_j19_input": "optional QF research archive is not configured",
+        "tests/unit/test_j23_transient_reference.py::test_archived_tet10_mesh_and_load_match": "optional QF research archive is not configured",
+        "tests/unit/test_j23_transient_reference.py::test_generated_deck_model_and_time_contract": "optional QF research archive is not configured",
+        "tests/unit/test_j23_transient_reference.py::test_qf_reference_export_is_physical_time_aligned": "optional QF research archive is not configured",
+        "tests/unit/test_j23_transient_reference.py::test_external_history_comparison_accepts_synthetic_identical_curves[False]": "optional QF research archive is not configured",
+        "tests/unit/test_j23_transient_reference.py::test_external_history_comparison_accepts_synthetic_identical_curves[True]": "optional QF research archive is not configured",
+        "tests/unit/test_j8_hex8_diagnostics_math.py::test_recovery_case_ids_match_the_frozen_j7_inputs": "optional QF research archive is not configured"
       },
       "module_sha256": {
         "tests/integration/test_api_and_cli.py": "b069a6331ddd19f38fed9590ed9228d34ee35547fe88ea6ea133b9bf002aaad0",
