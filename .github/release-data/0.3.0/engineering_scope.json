@@ -1,44 +1,282 @@
 {
-  "schema_version": 1,
-  "state": "PROPOSED_NOT_AUTHORIZED",
+  "schema_version": 2,
+  "state": "OWNER_APPROVED_BOUNDED",
   "source_sha": "593e6f339d1cc9b389c53a0d55e723ba4cd156b7",
   "source_tree": "5c20d0556afb12e6458367ebaca2a6067fab78aa",
   "m2_j_operations": 0,
   "runs": 1,
   "run_attempt": 1,
-  "proposed_shared_limits": {
+  "limits": {
     "memory_bytes": 4294967296,
     "pids": 64,
     "cpu_quota_us": 200000,
     "cpu_period_us": 100000,
-    "artifact_bytes": 16777216
+    "artifact_bytes": 16777216,
+    "max_workload_seconds": 6000,
+    "max_cpu_seconds": 12000
   },
-  "jobs": {
-    "Full engineering campaign": {
-      "Full MITC4 benchmarks": {"seconds": 900, "scratch_bytes": 1073741824},
-      "Engineering profile": {"seconds": 1800, "scratch_bytes": 2147483648}
+  "selection_groups": {
+    "Bounded mechanical verification": {
+      "MITC4 bounded checks": "mitc4",
+      "TET10 bounded checks": "tet10"
     },
-    "Documentation evidence / ubuntu-latest": {
-      "Controlled meshed benchmarks": {"seconds": 900, "scratch_bytes": 1073741824},
-      "Regenerate controlled documentation evidence": {"seconds": 1500, "scratch_bytes": 2147483648},
-      "Documentation Markdown and PDF checks": {"seconds": 600, "scratch_bytes": 1073741824}
+    "Bounded software verification": {
+      "Compileall bounded checks": "compileall",
+      "Documentation selected checks": "docs_selected",
+      "Documentation overlay checks": "docs_overlay",
+      "Packaging selected checks": "packaging_selected"
     },
     "WP14 recovered evidence / targeted checks": {
-      "Run the nine previously failing evidence checks": {"seconds": 300, "scratch_bytes": 536870912}
+      "Run the nine previously failing evidence checks": "wp14"
     }
   },
-  "total_proposed_workload_seconds": 6000,
-  "total_proposed_cpu_seconds": 12000,
-  "recovered_evidence": {
-    "archive_sha256": "0393475ea1e78dcae2725b4dfcd649a6353c7094a6735efbfe16033a5df58a42",
-    "manifest_sha256": "c1f6136f031288438d94fd00fa9a4c8a8d4a429d11aee9c576e0c85ec8ce8836",
-    "manifest_members": 7,
-    "manifest_extracted_bytes": 687288
+  "evidence": {
+    "wp14": {
+      "status": "PASS_LOCAL",
+      "claim": "nine_exact_recovered_checks_only",
+      "provenance": "LOCAL_UNATTESTED",
+      "checks": [
+        "tests/verification/test_wp04_c_tet4_structural.py::test_c05_mesh_displacement_convergence",
+        "tests/verification/test_wp04_c_tet4_structural.py::test_c07_mesh_energy_convergence",
+        "tests/verification/test_wp04_c_tet4_structural.py::test_c08_mesh_representative_stress_convergence",
+        "tests/verification/test_wp04_e_cross_family.py::test_g04_12_recomputes_all_frozen_deltas_from_governing_source_records",
+        "tests/verification/test_wp04_e_cross_family.py::test_g04_12_source_file_hashes_and_carried_limitation_are_bound",
+        "tests/verification/test_wp04_f_final_closure.py::test_audit_scope_and_source_freeze",
+        "tests/verification/test_wp04_f_final_closure.py::test_original_failure_and_wp04b_metrics_are_preserved",
+        "tests/verification/test_wp04_f_final_closure.py::test_final_all_or_nothing_governance_decision",
+        "tests/verification/test_wp09_tet4_consistent_traction_study.py::test_frozen_study_contract_binds_runner_and_preserves_history"
+      ],
+      "receipt_sha256": "d3fe8e76ec3409a8c48faead52cb8865ba48df539e6e6a36b98591c4b5c70458",
+      "archive_sha256": "0393475ea1e78dcae2725b4dfcd649a6353c7094a6735efbfe16033a5df58a42",
+      "recovered_manifest_sha256": "c1f6136f031288438d94fd00fa9a4c8a8d4a429d11aee9c576e0c85ec8ce8836"
+    },
+    "mitc4": {
+      "status": "PASS_LOCAL",
+      "claim": "full_named_mitc4_checks_only",
+      "provenance": "LOCAL_UNATTESTED",
+      "checks": [
+        "element symmetry",
+        "six rigid body modes",
+        "rank and hourglass check",
+        "frame objectivity",
+        "distorted membrane patch",
+        "distorted transverse shear strain",
+        "constant kappa_x bending energy",
+        "constant kappa_y bending energy",
+        "constant kappa_xy bending energy",
+        "constant gamma_x shear energy",
+        "constant gamma_y shear energy",
+        "thin-plate shear locking study",
+        "Scordelis-Lo benchmark 24x24"
+      ],
+      "receipt_sha256": "43af5e30a7acf519386e5cb754bea76ee9c0eb999ef9baed0e20ae4d657c5f43"
+    },
+    "tet10": {
+      "status": "PASS_LOCAL",
+      "claim": "named_tet10_element_checks_only",
+      "provenance": "LOCAL_UNATTESTED",
+      "checks": [
+        "consistent mass symmetry",
+        "consistent mass total",
+        "consistent mass positive definiteness",
+        "affine strain patch",
+        "affine analytical energy",
+        "quadratic field recovery",
+        "TET4 linear refinement reference",
+        "closed-form one-dof edge eigenvalue"
+      ],
+      "receipt_sha256": "5589d4922812589e14aabe4305fea45775b548e5f67bb3a58e1580963e13e681"
+    },
+    "compileall": {
+      "status": "PASS_LOCAL",
+      "claim": "compilation_only",
+      "provenance": "LOCAL_UNATTESTED",
+      "checks": [
+        "1982_git_bound_python_sources"
+      ],
+      "receipt_sha256": "c29531d2aef4c550cad5092a2abf67e8cd6405fc4781ffcfe8c130d0197a93ef",
+      "input_count": 1982,
+      "inventory_sha256": "b661d92b2e5f5ae4ec1dd43dcc6d88265330cfc235f0bb7e0735af9360cbe79b"
+    },
+    "docs_selected": {
+      "status": "PASS_LOCAL_SUBSET",
+      "claim": "named_documentation_checks_only",
+      "provenance": "LOCAL_UNATTESTED",
+      "checks": [
+        "tests/documentation/test_docs_fields.py::test_equivalent_strain_3d_uses_engineering_shear_convention",
+        "tests/documentation/test_docs_fields.py::test_equivalent_strain_3d_is_rotation_invariant_for_principal_permutation",
+        "tests/documentation/test_docs_fields.py::test_shell_measure_uses_tensor_shear_not_raw_engineering_shear",
+        "tests/documentation/test_docs_fields.py::test_beam_measure_keeps_curvature_separate_from_dimensionless_strain",
+        "tests/documentation/test_docs_fields.py::test_field_measures_reject_wrong_component_counts[equivalent_strain_3d-values0]",
+        "tests/documentation/test_docs_fields.py::test_field_measures_reject_wrong_component_counts[shell_face_strain_measure-values1]",
+        "tests/documentation/test_docs_fields.py::test_field_measures_reject_wrong_component_counts[beam_curvature_measure-values2]",
+        "tests/documentation/test_engineering_page_contracts.py::test_documentation_review_registry_is_safe_and_complete",
+        "tests/documentation/test_engineering_page_contracts.py::test_every_registered_page_contains_the_engineering_contract",
+        "tests/documentation/test_engineering_page_contracts.py::test_owner_review_page_records_the_explicit_decision_without_qualification",
+        "tests/documentation/test_engineering_page_contracts.py::test_final_owner_review_pins_the_accepted_pdf",
+        "tests/documentation/test_export_media.py::test_reduced_export_uses_only_the_ten_reviewed_missing_figure_fallbacks",
+        "tests/documentation/test_export_media.py::test_checkout_or_present_figure_preserves_the_original_markdown",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_has_a_ten_page_pdf_contract[DOC-ELEM-001]",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_has_a_ten_page_pdf_contract[DOC-ELEM-002]",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_has_a_ten_page_pdf_contract[DOC-ELEM-003]",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_has_a_ten_page_pdf_contract[DOC-ELEM-BEAM2-001]",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_documents_strong_weak_forms_and_ten_tests[DOC-ELEM-001-TET4-FW]",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_documents_strong_weak_forms_and_ten_tests[DOC-ELEM-002-TET10-FW]",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_documents_strong_weak_forms_and_ten_tests[DOC-ELEM-003-MITC4-FW]",
+        "tests/documentation/test_extended_element_dossiers.py::test_primary_element_documents_strong_weak_forms_and_ten_tests[DOC-ELEM-BEAM2-001-BEAM2-]",
+        "tests/documentation/test_g03_figure_guards.py::test_public_figure_selection_excludes_mismatched_captions",
+        "tests/documentation/test_g03_figure_guards.py::test_generator_refuses_stale_mismatched_figures_before_publication[beam2_transverse_dynamic_code_aster.png]",
+        "tests/documentation/test_g03_figure_guards.py::test_generator_refuses_stale_mismatched_figures_before_publication[tet4_dynamic_code_aster.png]",
+        "tests/documentation/test_technical_content_closure.py::test_controlled_documentation_registry_references_the_recorded_owner_review"
+      ],
+      "receipt_sha256": "8008a68bf3457d2786a3065f1aecd922fa7e0d21f1973c2513016a4b989f21f1",
+      "original_process_exit": 1
+    },
+    "docs_overlay": {
+      "status": "PASS_LOCAL_WITH_HISTORICAL_OVERLAY",
+      "claim": "named_checks_with_historical_pdf_overlay_only",
+      "provenance": "LOCAL_UNATTESTED",
+      "checks": [
+        "tests/documentation/test_mitc3_review_pdf.py::test_mitc3_owner_review_pdf_pack_is_complete",
+        "tests/documentation/test_owner_review_audit_pack.py::test_pack_contains_every_scope_without_prefilled_decision",
+        "tests/documentation/test_owner_review_audit_pack.py::test_pack_page_counts_and_project_audit_verdict",
+        "tests/documentation/test_owner_review_audit_pack.py::test_markdown_sources_keep_decisions_pending"
+      ],
+      "receipt_sha256": "ea4446a8c8e4c41e3d7d1500042c2b1cee17ece13c4f96cfc7458dae623b394c",
+      "overlay_sha256": "b47c298168242a11c72c2c9694b5089731f5e0f6ee7c90a46294a09724beddb8"
+    },
+    "packaging_selected": {
+      "status": "PASS_LOCAL_SUBSET",
+      "claim": "named_packaging_checks_only",
+      "provenance": "LOCAL_UNATTESTED",
+      "checks": [
+        "tests/integration/test_packaging.py::test_pyproject_declares_installable_solver_package",
+        "tests/integration/test_packaging.py::test_locked_documentation_baseline_contains_pdf_runtime",
+        "tests/integration/test_packaging.py::test_pyproject_packages_include_public_and_internal_namespaces",
+        "tests/integration/test_packaging.py::test_runtime_distribution_excludes_repository_only_trees",
+        "tests/integration/test_packaging.py::test_large_container_is_optional_tooling_not_a_root_runtime_file",
+        "tests/integration/test_packaging.py::test_maintained_sources_use_only_qf_solver_brand",
+        "tests/integration/test_packaging.py::test_solver_cli_module_entry_point_runs",
+        "tests/integration/test_packaging.py::test_solver_cli_module_help_runs",
+        "tests/integration/test_packaging.py::test_solver_cli_version_runs",
+        "tests/integration/test_packaging.py::test_portable_launcher_exposes_qf_solver_identity",
+        "tests/integration/test_packaging.py::test_mitc4_cli_module_entry_point_runs",
+        "tests/integration/test_packaging.py::test_mitc4_cli_version_runs"
+      ],
+      "receipt_sha256": "1f491eb38ef5f3859e7115a83e2126232295e4bea830af8ddfcdd9d8a529c7a2",
+      "original_process_exit": 1
+    }
   },
-  "limitations": [
-    "Planning ceilings only. No scientific execution or retry is approved by this file.",
-    "Required step labels are retained. The final signed execution inventory must enumerate exact operations and replace the broad historical selections.",
-    "Documentation regeneration requires bounded writable generated directories and a disposition of nested campaign operations.",
-    "The limits are stop ceilings and do not predict completion."
-  ]
+  "omissions": {
+    "engineering_pytest": "NOT_RUN",
+    "quick_cli": "NOT_RUN_SEPARATELY",
+    "controlled_benchmarks": {
+      "status": "NOT_RUN",
+      "nodes": [
+        "tests/verification/test_j2_methods_vnv.py::test_j2_nonlinear_methods_campaign_characterizes_all_methods",
+        "tests/verification/test_j2_step_sensitivity_vnv.py::test_j2_step_sensitivity_campaign_passes",
+        "tests/verification/test_j2_structural_vnv.py::test_j2_structural_cyclic_campaign_passes",
+        "tests/verification/test_j2_unified_nonlinear_evidence.py::test_j2_mesh_sensitivity_campaign_is_reproducible",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-BEAM2-CANTILEVER-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-DYN-CANTILEVER-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-NL-J2-BAR-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SHL-COOK-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SHL-PINCHED-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SHL-SCORDELIS-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SOL-CANTILEVER-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SOL-TET10-LAME-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SOL-TET4-MEMBRANE-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SOL-TET4-PATCH-001]",
+        "tests/verification/test_meshed_benchmarks.py::test_controlled_meshed_benchmark_campaign[BM-SOL-TET4-TORSION-001]",
+        "tests/verification/test_mitc4_verification.py::test_full_reinforced_shear_locking_matrix_passes",
+        "tests/verification/test_mitc4_verification.py::test_structural_convergence_includes_cook_64_by_64_review",
+        "tests/verification/test_tet10_j2_structural_vnv.py::test_tet10_j2_structural_cyclic_campaign_uses_committed_hammer_states",
+        "tests/verification/test_tet10_mass_modal_loads_vnv.py::test_tet10_mass_modal_loads_campaign_passes",
+        "tests/verification/test_tet10_near_incompressible_vnv.py::test_tet10_near_incompressible_campaign_completes",
+        "tests/verification/test_tet10_structural_convergence_vnv.py::test_tet10_structural_convergence_campaign_passes",
+        "tests/verification/test_tet4_tl_buckling_vnv.py::test_tet4_total_lagrangian_buckling_campaign",
+        "tests/verification/test_tet4_tl_postbuckling_vnv.py::test_tet4_total_lagrangian_postbuckling_campaign",
+        "tests/verification/test_tet4_total_lagrangian_vnv.py::test_total_lagrangian_tet4_kernel_campaign_passes"
+      ]
+    },
+    "documentation_regeneration": "NOT_RUN",
+    "full_documentation": "NOT_RUN",
+    "documentation_skipped": [
+      {
+        "nodeid": "tests/documentation/test_extended_element_dossiers.py::test_generated_pdf_page_counts_meet_the_controlled_minimum",
+        "reason": "Build scripts/build_technical_pages_pdf.py before PDF checks."
+      },
+      {
+        "nodeid": "tests/documentation/test_technical_content_closure.py::test_every_implemented_element_analysis_pair_has_an_explicit_oracle_decision",
+        "reason": "optional controlled V&V evidence corpus is not installed"
+      },
+      {
+        "nodeid": "tests/documentation/test_technical_content_closure.py::test_documented_gaps_are_never_relabelled_as_mechanical_passes",
+        "reason": "optional controlled V&V evidence corpus is not installed"
+      },
+      {
+        "nodeid": "tests/documentation/test_technical_content_closure.py::test_content_closure_publishes_tables_hashes_and_external_views",
+        "reason": "optional controlled V&V evidence corpus is not installed"
+      }
+    ],
+    "historical_doc_failures_recovered_only_with_overlay": [
+      "tests/documentation/test_mitc3_review_pdf.py::test_mitc3_owner_review_pdf_pack_is_complete",
+      "tests/documentation/test_owner_review_audit_pack.py::test_pack_contains_every_scope_without_prefilled_decision",
+      "tests/documentation/test_owner_review_audit_pack.py::test_pack_page_counts_and_project_audit_verdict",
+      "tests/documentation/test_owner_review_audit_pack.py::test_markdown_sources_keep_decisions_pending"
+    ],
+    "historical_pr222_skips": [
+      {
+        "nodeid": "tests/unit/test_j11_j10_spatial_pairwise.py::test_archived_j10_pairwise_postprocessing_matches_frozen_inputs",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j22_archive_provenance.py::test_j22_preflight_accepts_a_byte_identical_j19_copy",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j22_archive_provenance.py::test_j22_preflight_rejects_modified_j19_input",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j23_transient_reference.py::test_archived_tet10_mesh_and_load_match",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j23_transient_reference.py::test_generated_deck_model_and_time_contract",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j23_transient_reference.py::test_qf_reference_export_is_physical_time_aligned",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j23_transient_reference.py::test_external_history_comparison_accepts_synthetic_identical_curves[False]",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j23_transient_reference.py::test_external_history_comparison_accepts_synthetic_identical_curves[True]",
+        "reason": "optional QF research archive is not configured"
+      },
+      {
+        "nodeid": "tests/unit/test_j8_hex8_diagnostics_math.py::test_recovery_case_ids_match_the_frozen_j7_inputs",
+        "reason": "optional QF research archive is not configured"
+      }
+    ],
+    "historical_pr222_source_sha": "e869dd4e2b18c12b87a8a9c7873aabb7c4b32f31"
+  },
+  "proof_producer": {
+    "state": "AUTHENTICATED_LOCAL_ACCEPTANCE",
+    "transfer_state": "NOT_DEMONSTRATED",
+    "publication_gate": "BOUNDED_OWNER_ACCEPTANCE_REQUIRED",
+    "reason": "The reviewed workflow authenticates acceptance of the local index only. It does not attest execution or transfer."
+  },
+  "claims": {
+    "scope": "selected_checks_only",
+    "qualification": "UNCHANGED",
+    "G03": "UNCLEARED",
+    "HCT3": "EXPERIMENTAL",
+    "MITC4D_N_D": "RESEARCH",
+    "M2_J": "NO_OPERATIONS"
+  }
 }

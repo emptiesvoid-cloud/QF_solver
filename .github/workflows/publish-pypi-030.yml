@@ -13,8 +13,8 @@ on:
         required: true
         type: string
       expected_tag_object_sha:
-        description: Exact annotated v0.3.0 tag object recorded after creation
-        required: true
+        description: Exact annotated v0.3.0 tag object, required for release staging
+        required: false
         type: string
       expected_private_staging_sha:
         description: Reviewed and pinned private staging commit
@@ -22,6 +22,11 @@ on:
         type: string
       confirm_publish:
         description: Publish after exact-source engineering verification and environment approval
+        required: true
+        type: boolean
+        default: false
+      confirm_transport_check:
+        description: Verify private staging only, without a tag or publication
         required: true
         type: boolean
         default: false
@@ -38,8 +43,67 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  transport-check:
+    if: ${{ inputs.confirm_transport_check == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi-030
+    permissions:
+      contents: read
+    env:
+      EXPECTED_WORKFLOW_SHA: ${{ inputs.expected_workflow_sha }}
+      PRIVATE_STAGING_SHA: ${{ inputs.expected_private_staging_sha }}
+      CONFIRM_TRANSPORT_CHECK: ${{ inputs.confirm_transport_check }}
+      CONFIRM_STAGE: ${{ inputs.confirm_stage }}
+      CONFIRM_PUBLISH: ${{ inputs.confirm_publish }}
+      EXPECTED_TAG_OBJECT_SHA: ${{ inputs.expected_tag_object_sha }}
+      ENGINEERING_RUN_ID: ${{ inputs.engineering_run_id }}
+    steps:
+      - name: Check out the reviewed governance source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - name: Verify the exclusive transport context and deploy-key availability
+        env:
+          PRIVATE_STAGING_KEY: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
+          test -n "$PRIVATE_STAGING_KEY"
+          python -B scripts/ci_transport_pypi_030.py check-transport-mode \
+            --expected-workflow-sha "$EXPECTED_WORKFLOW_SHA" --private-sha "$PRIVATE_STAGING_SHA"
+      - name: Check out the exact private staging commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          repository: emptiesvoid-cloud/qf0212-pypi-staging-private
+          ref: ${{ inputs.expected_private_staging_sha }}
+          path: private-staging
+          ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+          ssh-strict: true
+          ssh-known-hosts: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify private Git blobs and sealed asset hashes
+        run: >-
+          python -B scripts/ci_transport_pypi_030.py verify-transport
+          --private-root private-staging --private-sha "$PRIVATE_STAGING_SHA"
+          --expected-workflow-sha "$EXPECTED_WORKFLOW_SHA"
+          --contract .github/release-data/0.3.0/staging_contract.json
+
   stage:
-    if: ${{ inputs.confirm_stage == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    if: ${{ inputs.confirm_transport_check != true && inputs.confirm_stage == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

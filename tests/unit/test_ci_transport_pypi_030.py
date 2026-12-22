@@ -83,6 +83,16 @@ class TransportTests(unittest.TestCase):
                 transport.prepare(root / transport.PRIVATE_DIRECTORY, root / "rejected", self.contract)
 
     def test_stage_requires_exact_context_and_asset_bytes(self):
+        transport_env = {**self.env, "GITHUB_JOB": "transport-check", "CONFIRM_TRANSPORT_CHECK": "true",
+                         "CONFIRM_STAGE": "false", "CONFIRM_PUBLISH": "false",
+                         "EXPECTED_TAG_OBJECT_SHA": "", "ENGINEERING_RUN_ID": ""}
+        transport.verify_transport_mode("a" * 40, transport.PRIVATE_COMMIT, transport_env)
+        for key, value in (("GITHUB_JOB", "stage"), ("CONFIRM_TRANSPORT_CHECK", "false"),
+                           ("CONFIRM_STAGE", "true"), ("CONFIRM_PUBLISH", "true"),
+                           ("EXPECTED_TAG_OBJECT_SHA", "b" * 40), ("ENGINEERING_RUN_ID", "123")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                transport.verify_transport_mode("a" * 40, transport.PRIVATE_COMMIT,
+                                                {**transport_env, key: value})
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "checkout"
             self.checkout(root)
@@ -142,6 +152,20 @@ class TransportTests(unittest.TestCase):
         workflow = Path(__file__).resolve().parents[2] / ".github/workflows/publish-pypi-030.yml"
         jobs = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]
         stage, authorize, publish = (jobs[name] for name in ("stage", "authorize", "publish"))
+        transport_check = jobs["transport-check"]
+        self.assertEqual(transport_check["environment"]["name"], "pypi-030")
+        self.assertIn("inputs.confirm_transport_check == true", transport_check["if"])
+        self.assertIn("inputs.confirm_transport_check != true", stage["if"])
+        self.assertNotIn("PYPI_API_TOKEN", str(transport_check))
+        self.assertFalse(any("upload-artifact" in step.get("uses", "") or
+                             "gh-action-pypi-publish" in step.get("uses", "")
+                             for step in transport_check["steps"]))
+        private_checkouts = [step for step in transport_check["steps"]
+                             if step.get("with", {}).get("repository") == transport.PRIVATE_REPOSITORY]
+        self.assertEqual(len(private_checkouts), 1)
+        self.assertIs(private_checkouts[0]["with"]["ssh-strict"], True)
+        self.assertIs(private_checkouts[0]["with"]["persist-credentials"], False)
+        self.assertEqual(private_checkouts[0]["env"]["GIT_CONFIG_VALUE_0"], "false")
         self.assertEqual(stage["environment"]["name"], "pypi-030")
         self.assertEqual(authorize["environment"]["name"], "pypi-030")
         self.assertEqual(authorize["needs"], "stage")

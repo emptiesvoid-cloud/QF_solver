@@ -171,6 +171,17 @@ def verify_context(expected_sha: str, env: dict) -> None:
             "Unapproved workflow context")
 
 
+def verify_transport_mode(expected_sha: str, private_sha: str, env: dict) -> None:
+    """Require the isolated, non-publishing job before accessing private staging."""
+    verify_context(expected_sha, env)
+    verify_private_pin(private_sha)
+    require(env.get("GITHUB_JOB") == "transport-check"
+            and env.get("CONFIRM_TRANSPORT_CHECK") == "true"
+            and env.get("CONFIRM_STAGE") == "false" and env.get("CONFIRM_PUBLISH") == "false"
+            and not env.get("EXPECTED_TAG_OBJECT_SHA") and not env.get("ENGINEERING_RUN_ID"),
+            "Transport verification must be exclusive and have no release inputs")
+
+
 def stage(root: Path, output: Path, contract: dict, env: dict, expected_sha: str, private_sha: str,
           git_read=git) -> dict:
     verify_context(expected_sha, env)
@@ -188,6 +199,14 @@ def main() -> None:
     local.add_argument("--contract", type=Path, required=True)
     pin = commands.add_parser("check-private-pin")
     pin.add_argument("--private-sha", required=True)
+    mode = commands.add_parser("check-transport-mode")
+    mode.add_argument("--private-sha", required=True)
+    mode.add_argument("--expected-workflow-sha", required=True)
+    verify = commands.add_parser("verify-transport")
+    verify.add_argument("--private-root", type=Path, required=True)
+    verify.add_argument("--private-sha", required=True)
+    verify.add_argument("--expected-workflow-sha", required=True)
+    verify.add_argument("--contract", type=Path, required=True)
     remote = commands.add_parser("stage")
     remote.add_argument("--private-root", type=Path, required=True)
     remote.add_argument("--private-sha", required=True)
@@ -200,6 +219,17 @@ def main() -> None:
         if args.command == "check-private-pin":
             verify_private_pin(args.private_sha)
             print("Private staging commit matches the reviewed pin.")
+            return
+        if args.command in {"check-transport-mode", "verify-transport"}:
+            verify_transport_mode(args.expected_workflow_sha, args.private_sha, os.environ)
+            if args.command == "check-transport-mode":
+                print("Exclusive transport verification context matches.")
+                return
+            verify_contract(unique_json(args.contract.read_bytes()))
+            payloads = verify_private_checkout(args.private_root, args.private_sha)
+            print(json.dumps({"status": "PASS_EXACT_PRIVATE_TRANSPORT",
+                              "files": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                                        for name, data in payloads.items()}}, indent=2, sort_keys=True))
             return
         contract = unique_json(args.contract.read_bytes())
         if args.command == "prepare":
