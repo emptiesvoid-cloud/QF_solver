@@ -21,6 +21,9 @@ REFERENCE = [
 
 
 def write_scope(root, test_source, *, node=NODE, state="REVIEWED_SOFTWARE_ONLY"):
+    # The supervised temporary directory can live below the real checkout.
+    # Make the dummy project independent of the enclosing pytest configuration.
+    (root / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
     path = root / MODULE
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(test_source, encoding="utf-8")

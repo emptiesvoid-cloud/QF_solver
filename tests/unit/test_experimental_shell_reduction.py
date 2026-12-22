@@ -8,14 +8,15 @@ import pytest
 from scipy import sparse
 from solveur.experimental.shells import assembly, constraints, solver
 from solveur.experimental.shells.hct3 import geometry
-from test_experimental_shell_native import shell, plate, RESOURCE
+from test_experimental_shell_native import fixed_patch, shell, plate, RESOURCE
 
 
 def test_reduction_and_lift():
     for kind, n in ((None, 24), (geometry.PRESSURE, 931), (geometry.QUADRATIC, 656), (geometry.CUBIC, 625)):
         if kind is None:
-            model, authority = shell("N")
-            a = assembly.assemble(model, authority=authority)
+            a = fixed_patch("N")
+            with pytest.raises(ValueError, match="MITC4D_PUBLIC_EXCLUDED"):
+                solver.solve_reduced(constraints.reduce_system(a))
         else:
             a = assembly.assemble(plate(kind), q12=RESOURCE)
         s = a.store
@@ -69,8 +70,21 @@ def test_reduction_and_lift():
 
 
 def test_arithmetic_engine_capture():
-    _, auth = shell("N")
-    s = assembly.EvidenceStore(auth.approved.scope)
+    from solveur.experimental.shells.contracts import Scope
+
+    for variant in ("N", "D"):
+        _, auth = shell(variant)
+        closed = assembly.EvidenceStore(auth.approved.scope)
+        with pytest.raises(ValueError, match="MITC4D_PUBLIC_EXCLUDED"):
+            solver.binary_engine(closed, None, None)
+        with pytest.raises(ValueError, match="MITC4D_PUBLIC_EXCLUDED"):
+            solver.decimal_engine(closed, None, None, None)
+        assert not closed.staged()
+        closed.abort()
+    # Separate permitted arithmetic identity. No MITC4D operands or FE load.
+    specimen = plate()
+    s = assembly.EvidenceStore(Scope(specimen.request.selection, specimen.semantic_sha256,
+                                     "arithmetic/1", "double/1", "none"))
     # Synthetic linear algebra only, no mesh, kinematics or FE matrices.
     B = sparse.diags(([-1.0, -1.0], [4.0, 4.0, 4.0], [-1.0, -1.0]), [-1, 0, 1], format="csc")
     B.sort_indices()

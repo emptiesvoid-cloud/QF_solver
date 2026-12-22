@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_hex20_rescue_evidence_is_bounded_and_does_not_close_g08() -> None:
     evidence = json.loads(
-        (ROOT / "qualification" / "0_2_6" / "g08_hex20_calculix_rescue_evidence.json").read_text(
+        (ROOT / "docs/evidence/g03_public_projection/c08975d7ce810f8f5356.json").read_text(
             encoding="utf-8"
         )
     )

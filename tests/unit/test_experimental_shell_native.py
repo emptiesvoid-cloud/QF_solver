@@ -122,11 +122,78 @@ def plate(kind=geometry.PRESSURE):
     )
 
 
+def fixed_patch(choice):
+    """Two synthetic cells only. No campaign, native route, engine or result.
+
+    Exercise the internal scatter/reduction consumers using local I3 blocks
+    on the pinned patch. The fixture accepts no user geometry or authority.
+    """
+    from dataclasses import asdict
+
+    from solveur.experimental.shells import preflight
+    from solveur.experimental.shells.contracts import CellMap, Contribution, KinematicPlan
+    from solveur.experimental.shells.mitc4d import MITC4DKernel, loads, recovery, work
+    from solveur.experimental.shells.mitc4d.geometry import SITES
+    from solveur.experimental.shells.mitc4d.operators import BLOCKS, Element, material
+    from solveur.experimental.shells.model import Address
+
+    model, authority = shell(choice)
+    authority.verify(model)
+    inspection = preflight.inspect_experimental_model(model)
+    assert not inspection.available and inspection.selection.maturity == "RESEARCH"
+    assert inspection.resolved_id.value == "QF-MITC4D-" + choice
+    with pytest.raises(ExperimentalShellError) as refusal:
+        assembly.assemble(model, authority=authority)
+    assert refusal.value.code == "MITC4D_PUBLIC_EXCLUDED" and refusal.value.stage == "preflight"
+    req = model.request
+    assert len(req.nodes) == 6 and len(req.elements) == 2
+    approved = replace(authority.approved, scope=replace(authority.approved.scope, storage_revision="double/1"))
+    scope = approved.scope
+    store = assembly.EvidenceStore(scope)
+    port = MITC4DKernel(approved, store.write, store)
+    section = req.material
+    law = material(section.t, section.E, section.nu)
+    cells, blocks = [], []
+    for i, (face, directors) in enumerate(zip(req.elements, approved.incidences(model), strict=True)):
+        xyz = np.asarray(req.nodes)[list(face.nodes)]
+        elem = Element(xyz, directors)
+        elem.spectrum(choice, law).require_separation()
+        chart = port._record(f"chart/{i}", dict(nodes=face.nodes, sector=face.sector,
+                             X_m=xyz.tolist(), D=directors.tolist(), law_SI=law.tolist()))
+        sites = recovery.sites(Element(xyz, directors, SITES), i, face.sector, port._record)
+        ids = tuple(6 * node + k for node in face.nodes for k in range(6))
+        cells.append(CellMap(i, ids, (1,) * 24, chart, sites))
+        rows = elem.rows(choice)
+        for j, ((name, cols), high) in enumerate(zip(BLOCKS, elem.stiffness(choice, law), strict=True)):
+            label = f"{i}/{name}"
+            units = "1/m" if name in ("bending", "torsion") else "1"
+            op = port._array("operator/" + label, rows[..., cols], units + "/(m,rad)", chart.sha256)
+            k = port._array("stiffness/" + label, high, "(N,N*m)/(m,rad)", "global")
+            low = work.low_coefficients(rows[..., cols], law[cols, cols], elem.W, high)
+            port._array(work.PREFIX + label, low, k.unit, k.sha256)
+            blocks.append(Contribution(scope, i, name, j, op, k))
+    addresses = tuple(Address(dof, node=i) for i in range(6) for dof in req.selection.nodal_dofs)
+    plan = KinematicPlan(scope, addresses, (1.0,) * 36, tuple(cells))
+    plan.require_model(model)
+    support = loads.constraints(model, plan, port._record)
+    forces = loads.load_stream(model, scope, port._array)
+    force, independent = assembly._shell_loads(model, store, plan, forces)
+    stream, raw, stored, pairs = assembly._assemble_matrix(store, plan, blocks, None, None)
+    inventory = store.record("producer/inventory", [asdict(ref) for ref in store.staged()])
+    links = assembly._assembly_links(plan, support, blocks, forces, stream, raw, stored, force,
+                                     independent, None, pairs, inventory)
+    seal = store.record("assembly", links)
+    patch = assembly.Assembly(model, store, plan, support, tuple(blocks), forces, stream, raw, stored,
+                              force, independent, None, None, pairs, inventory, seal)
+    patch.verify()
+    return patch
+
+
 def test_native_q4_scatter():
     systems = []
     for choice in ("N", "D"):
-        model, authority = shell(choice)
-        a = assembly.assemble(model, authority=authority)
+        a = fixed_patch(choice)
+        model = a.model
         assert len(a.blocks) == 10 and len(a.plan.addresses) == 36
         h = a.store.unpack(a.stored)
         expected = {}
@@ -221,13 +288,18 @@ def test_source_and_stream_fail_closed():
         replace(authority, approved=replace(authority.approved, source_record=b"changed")),
         replace(authority, approved=replace(authority.approved, origin=(1.0, 0.0, 0.0))),
     ):
-        with pytest.raises(ValueError):
+        with pytest.raises(ExperimentalShellError, match="MITC4D_PUBLIC_EXCLUDED"):
             assembly.assemble(model, authority=bad)
+        if bad is not None:
+            with pytest.raises(ValueError):
+                bad.verify(model)
     doc = model.to_dict()
     doc["loads"][1]["value"] += 1
     with pytest.raises(ValueError):
         assembly.assemble(parse(doc), authority=authority)
-    a = assembly.assemble(model, authority=authority)
+    with pytest.raises(ValueError):
+        authority.verify(parse(doc))
+    a = fixed_patch("N")
     with pytest.raises(ValueError):
         assembly._assemble_matrix(a.store, a.plan, a.blocks[:-1], None, None)
     with pytest.raises(ValueError):

@@ -12,7 +12,7 @@ The policy trusts repository contributors who can push a same-repository PR or
 update `0.3.0` and the GitHub Actions runner and artifact service. A contributor
 with that access can change the workflow, its checks, or the test code. The
 manifest and digest bind data within a run; they are not a signature, a
-security boundary against such a contributor, or evidence of human approval.
+security boundary against such a contributor, or evidence of an individual Owner decision.
 No L01 HMAC secret, manual signature, or `qf-fem-ci-approval` review is used by
 this route. The shared protected environment and the approval mechanisms for
 other scientific campaigns, `main`, qualification and release are unchanged.

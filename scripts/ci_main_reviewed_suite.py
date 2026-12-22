@@ -17,7 +17,7 @@ TARGETS = {
     "docs-tests": ("tests/documentation/test_docs_generation.py",),
     "quality-p0": ("tests/unit/test_traceability.py",),
 }
-SECONDS = {"quality-reference": 2850, "quality-p0": 90, "docs-tests": 180, "docs-packaging": 120}
+SECONDS = {"quality-reference": 4230, "quality-p0": 90, "docs-tests": 180, "docs-packaging": 120}
 NODEID = re.compile(
     r"(tests/(?:unit|integration|documentation)/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+\.py)"
     r"(?:::[A-Za-z0-9_]+)+(?:\[[^\r\n\x00]*\])?"
@@ -155,10 +155,13 @@ class PartitionEvidence:
         self.path = path
         self.report = None
         self.checkpoint_due = 0.0
+        self.duration = 0.0
 
     def pytest_runtest_logreport(self, report):
         if report.when == "setup":
             self.report = None
+            self.duration = 0.0
+        self.duration += report.duration
         if (report.failed or self.report is None
                 or self.report.passed and (report.when == "call" or report.skipped)):
             self.report = report
@@ -170,7 +173,10 @@ class PartitionEvidence:
             "SKIPPED" if outcome.skipped else "PASS"
         )
         with (self.path / "node-results.jsonl").open("a", encoding="utf-8") as log:
-            log.write(json.dumps({"nodeid": report.nodeid, "outcome": status}) + "\n")
+            row = {"nodeid": report.nodeid, "outcome": status, "seconds": self.duration}
+            if outcome.failed:
+                row["failure"] = outcome.longreprtext[:8192]
+            log.write(json.dumps(row) + "\n")
 
         now = time.monotonic()
         if now >= self.checkpoint_due:

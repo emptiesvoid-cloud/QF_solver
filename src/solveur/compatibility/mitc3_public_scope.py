@@ -1,10 +1,11 @@
 """Model-level Owner decision for the installed MITC3 four-frequency witness."""
 
-import hashlib
 import json
 from functools import lru_cache
 from importlib.resources import files
 from typing import Any
+
+from solveur.io.manifest import content_digest
 
 
 @lru_cache(maxsize=1)
@@ -13,12 +14,16 @@ def _decision() -> dict[str, Any]:
     return json.loads(resource.read_bytes())
 
 
-def model_sha256(model: Any) -> str:
+def model_fingerprint(model: Any) -> str:
     """Hash the full loaded model used by both the API and the CLI."""
     from solveur.io.model_writer import model_to_dict
 
     encoded = json.dumps(model_to_dict(model), sort_keys=True, separators=(",", ":"), allow_nan=False)
-    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+    return content_digest(encoded.encode("utf-8"))
+
+
+# Compatibility name used by the frozen model-scope checks.
+model_sha256 = model_fingerprint
 
 
 def mitc3_public_scope(model: Any) -> str | None:

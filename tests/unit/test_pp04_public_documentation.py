@@ -85,7 +85,9 @@ def test_current_document_metadata_and_registry_are_coherent() -> None:
         assert entry["title"] == title
         assert (DOCS / path).is_file()
 
-    assert "applicable_version: 0.2.12" in _front_matter(DOCS / "index.md")
+    index = _front_matter(DOCS / "index.md").splitlines()
+    assert "status: controlled_candidate" in index
+    assert "applicable_version: 0.3.0-candidate" in index
     assert "applicable_version: 0.3.0" in _front_matter(DOCS / "architecture.md")
     assert "applicable_version: 0.2.11" in _front_matter(DOCS / "reference" / "registre_documentaire.md")
 

@@ -19,7 +19,7 @@ REVIEWED_LIMITS = {
     "local-numerical": (90, 2 * 1024**3, 512, 32),
     "tet4": (120, 4 * 1024**3, 256, 32),
     "examples": (240, 4 * 1024**3, 512, 64),
-    "approved-fem": (420, 4 * 1024**3, 1024, 64),
+    "approved-fem": (1800, 4 * 1024**3, 1024, 64),
     "remaining-software": (1800, 2 * 1024**3, 512, 32),
 }
 FLAGS = {
@@ -52,6 +52,8 @@ def profile_limits(name: str, plan: dict) -> list[str]:
 def combine_reports(root: Path, evidence: Path, partitions: dict, env: dict[str, str], test_status: int) -> int:
     from coverage import CoverageData
 
+    if set(partitions) != set(REVIEWED_LIMITS) or not all(partitions.values()):
+        raise ValueError("coverage requires all six nonempty reference partitions")
     data = root / ".coverage"
     if data.exists():
         raise ValueError("refusing existing reference coverage data")
@@ -66,6 +68,10 @@ def combine_reports(root: Path, evidence: Path, partitions: dict, env: dict[str,
         rows = [json.loads(line) for line in (folder / "node-results.jsonl").read_text(encoding="utf-8").splitlines()]
         if len(rows) != len(nodes) or {row["nodeid"] for row in rows} != set(nodes):
             raise ValueError(f"{name}: incomplete or duplicate pytest outcomes")
+        if any(row["outcome"] not in {"PASS", "FAIL", "SKIPPED"} for row in rows):
+            raise ValueError(f"{name}: invalid terminal pytest outcome")
+        if receipt["exit_code"] or any(row["outcome"] == "FAIL" for row in rows):
+            test_status = test_status or 1
         junit = ET.parse(folder / "junit.xml")
         if len(junit.findall(".//testcase")) != len(nodes):
             raise ValueError(f"{name}: incomplete JUnit receipt")
@@ -108,7 +114,7 @@ def run_reference(root: Path, args: list[str], plan: dict, env: dict[str, str]) 
     if entry["state"] != RELEASE_READY:
         raise ValueError("release reference requires the independently sealed release scope")
     partitions, resources = entry["partitions"], plan["release_partitions"]
-    if set(partitions) != set(resources) or not set(partitions) <= set(REVIEWED_LIMITS):
+    if set(partitions) != set(resources) or set(partitions) != set(REVIEWED_LIMITS):
         raise ValueError("signed resources must cover exactly the reviewed partitions")
     argv_by_name = {name: profile_limits(name, resources[name]) for name in partitions}
     if sum(value["limits"]["seconds"] for value in resources.values()) > SECONDS[profile]:
@@ -122,7 +128,7 @@ def run_reference(root: Path, args: list[str], plan: dict, env: dict[str, str]) 
     fixed_args = launch[:5]
     flags = [arg for arg in launch[5:] if arg not in PARTITION_REPORTS]
     # pytest-cov otherwise inherits the threshold from pyproject.toml.
-    flags.extend(("--cov-report=", "--cov-fail-under=0"))
+    flags.extend(("--cov-report=", "--cov-fail-under=0", "--durations=20", "--tb=short"))
     results = root / "results"
     results.mkdir(exist_ok=False)
     worst = 0

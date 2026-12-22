@@ -24,7 +24,8 @@ def _load(path: Path) -> dict[str, Any]:
 def test_wp13_owner_award_matches_official_progress_ledger() -> None:
     decision = _load(DECISION_PATH)
     progress = _load(QUALIFICATION / "progress.json")
-    owner_decisions = _load(QUALIFICATION / "owner_decisions.json")
+    assert not (QUALIFICATION / "owner_decisions.json").exists()
+    assert decision["decision_id"] == "OD-029-WP13-R2.1-01"
 
     wp13 = cast(dict[str, Any], progress["work_packages"]["WP13"])
     assert decision["status"] == "CLOSED_OWNER_ACCEPTED_WITH_LIMITATIONS"
@@ -42,6 +43,16 @@ def test_wp13_owner_award_matches_official_progress_ledger() -> None:
         int(package["validated_points"])
         for package in cast(dict[str, dict[str, Any]], progress["work_packages"]).values()
     ) == progress["validated_points"]
+    import os
+
+    if "QF_PRIVATE_EVIDENCE_ROOT" in os.environ:
+        _check_private_award(Path(os.environ["QF_PRIVATE_EVIDENCE_ROOT"]), decision)
+
+
+def _check_private_award(root: Path, decision: dict[str, Any]) -> None:
+    path = root / "qualification/0_2_9/owner_decisions.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == "e79f0ae78c118121a70d628f11613b6fd4e4b9dcb656ab5cc23625024ff89ac6"
+    owner_decisions = _load(path)
     assert any(
         item["id"] == decision["decision_id"]
         for item in cast(list[dict[str, Any]], owner_decisions["closed_decisions"])

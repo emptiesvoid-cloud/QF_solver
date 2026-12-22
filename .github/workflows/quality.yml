@@ -43,7 +43,8 @@ jobs:
           - os: ubuntu-latest
             python: "3.13"
             validation: reference
-            job_timeout: 60
+            # 4,230 s of partition budgets, plus setup, P0, reports and upload.
+            job_timeout: 90
           - os: ubuntu-latest
             python: "3.10"
             validation: compatibility

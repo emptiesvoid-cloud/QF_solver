@@ -9,7 +9,7 @@ from scripts.audit_release_archive import _scan_member, audit_release_archive
 
 
 def test_whole_repository_public_release_scan_preserves_unresolved_g03_findings(
-    current_public_release_scan,
+    current_public_release_scan, tmp_path, monkeypatch,
 ) -> None:
     if current_public_release_scan is None:
         report = audit_public_release()
@@ -21,9 +21,19 @@ def test_whole_repository_public_release_scan_preserves_unresolved_g03_findings(
     # not waive or silently replace this broader gate.
     assert report["status"] == "FAIL"
     assert report["findings"]
-    assert {item["identifier"] for item in report["findings"]} >= {
-        "workstation_path", "private_environment", "internal_workflow"
-    }
+    identifiers = {item["identifier"] for item in report["findings"]}
+    assert identifiers >= {"workstation_path", "internal_workflow", "private_email"}
+    assert "private_environment" not in identifiers
+    # A cleaned checkout must not contain a private environment marker.
+    # Prove detection against a separate deliberate contamination.
+    (tmp_path / "README.md").write_text("App" + "Data", encoding="utf-8")
+    # The synthetic directory may be ignored by the enclosing Git worktree.
+    monkeypatch.setattr("scripts.audit_public_release._tracked_public_files", lambda base: None)
+    contaminated = audit_public_release(tmp_path)
+    assert contaminated["status"] == "FAIL"
+    assert [(item["identifier"], item["path"], item["line"]) for item in contaminated["findings"]] == [
+        ("private_environment", "README.md", 1)
+    ]
 
 
 def test_audit_covers_public_launchers_and_release_environments() -> None:

@@ -11,7 +11,7 @@ from solveur.experimental.shells import assembly, constraints, guards
 from solveur.experimental.shells.contracts import CheckEvidence
 from solveur.experimental.shells.hct3 import dofs, geometry, operators, q12, residual
 from solveur.experimental.shells.mitc4d.balance import direct_action
-from test_experimental_shell_native import shell, plate, RESOURCE
+from test_experimental_shell_native import fixed_patch, shell, plate, RESOURCE
 
 
 def test_exact_guards():
@@ -118,8 +118,7 @@ def test_imposed_physical_controls():
         assert guards.aggregate(report.checks, ["assembled", "independent_Q12", "closed_f8", "balance"]) == "PASS"
         a.store.commit()
     for choice in ("N", "D"):
-        model, authority = shell(choice)
-        a = assembly.assemble(model, authority=authority)
+        a = fixed_patch(choice)
         r = constraints.reduce_system(a)
         u = np.zeros(36)
         u[list(r.affine.free)] = np.sin(np.arange(24) + 0.25) * 1e-6
@@ -135,8 +134,7 @@ def test_imposed_physical_controls():
 
 
 def test_changed_operands():
-    model, authority = shell("D")
-    a = assembly.assemble(model, authority=authority)
+    a = fixed_patch("D")
     r = constraints.reduce_system(a)
     for ref in (assembly.reference(a.store.json(a.stored)["data"]), r.b, a.constraints.permutation):
         print("corruption", ref.role, flush=True)

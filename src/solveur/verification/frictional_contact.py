@@ -127,7 +127,11 @@ class FrictionalContactVerificationCampaign:
         result = LinearStaticSolver().solve(model)
         row = result.solver["contact"]["contacts"][0]
         pressure = float(row["pressure"])
-        limit = friction * pressure
+        # The closed-form block reaction is independent of the computed
+        # pressure. Reusing the solver value can move the 55 N equality
+        # onto the sliding branch by one rounding unit.
+        reference_pressure = abs(normal_load) - normal_spring * float(model.nodes[3, 2])
+        limit = friction * reference_pressure
         stick_limit = limit * (normal_spring + contact_stiffness) / contact_stiffness
         if abs(tangential_load) <= stick_limit:
             expected_displacement = tangential_load / (normal_spring + contact_stiffness)

@@ -88,7 +88,7 @@ def restore_transition(
     model, session: NonlinearCheckpointSession, initial: NonlinearState, denominator: int, fixed: np.ndarray,
 ) -> tuple[NonlinearState, NonlinearState]:
     """Restore both checkpoints against their original models and the new load path."""
-    from solveur.api import load_model
+    from solveur.io.json_reader import JsonModelReader
 
     settings = session.settings
     store = session.store
@@ -114,7 +114,7 @@ def restore_transition(
                 raise InputValidationError("TET10 transition checkpoint output must use a separate directory.")
             _verify_file(checkpoint_path, digest)
             _verify_file(model_path, source_model["sha256"])
-            source = load_model(model_path)
+            source = JsonModelReader().read(model_path)
             if _reference_signature(source) != reference:
                 raise InputValidationError("TET10 transition physical model, loading or solver settings changed.")
             checkpoint = store.load(checkpoint_path, model=source, expected_dofs=initial.displacement.size)

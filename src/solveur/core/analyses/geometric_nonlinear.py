@@ -19,6 +19,7 @@ from solveur.core.nonlinear.checkpoint import NonlinearCheckpointSession, Nonlin
 from solveur.core.nonlinear.compensated_transition import (
     EXTENSION_OPTION as EXPERIMENTAL_FIXED_PATH_EXTENSION,
     SCHEMA as COMPENSATED_TRANSITION_SCHEMA,
+    _is_digest as _is_sha256,
     restore_transition,
     validate_request,
 )
@@ -68,13 +69,6 @@ _CONTINUED_EXTENSION_FIELDS = {
     "previous_extension",
 }
 
-
-def _is_sha256(value: object) -> bool:
-    return (
-        isinstance(value, str)
-        and len(value) == 64
-        and all(character in "0123456789abcdef" for character in value)
-    )
 
 
 def _extension_factors(parameters, original_steps):

@@ -1,151 +1,123 @@
-"""Recover from an I4 run with an imposed engine double, never a global solve."""
+"""Separate public admission, internal fixed fields and diagnostic exports."""
 
-from dataclasses import replace
-import csv
-import io
+from dataclasses import asdict, replace
 import json
-import sys
+import xml.etree.ElementTree as ET
 
 import numpy as np
 import pytest
 
-from solveur.experimental.shells import results, solver
-from solveur.experimental.shells.exports import native_export_bundle
+from solveur.experimental.shells import assembly, exports, preflight, recovery, results, solver
+from solveur.experimental.shells.catalog import ExperimentalShellError
 from solveur.experimental.shells.contracts import NativeField
-from solveur.experimental.shells.recovery import _recovery_digest
-from test_experimental_shell_native import RESOURCE, plate, shell
+from solveur.experimental.shells.hct3 import dofs, traces
+from solveur.experimental.shells.mitc4d import MITC4DKernel, recovery as local_fields
+from solveur.experimental.shells.recovery_archive import ArchivedState
+from test_experimental_shell_native import RESOURCE, fixed_patch, plate, shell
 
 
-def test_native_recovery_fixed_state_double(monkeypatch, tmp_path):
-    calls = []
+def _check_mesh(model, width, cell_type):
+    request = model.request
+    cells = [(element.nodes, cell_type) for element in request.elements]
+    xml = ET.fromstring(exports._vtu(request.nodes, cells, []))
+    piece = xml.find("./UnstructuredGrid/Piece")
+    assert int(piece.get("NumberOfCells")) == (160 if width == 3 else 2)
+    assert int(piece.get("NumberOfPoints")) == len(request.nodes)
+    vectors = {a.get("Name"): np.fromstring(a.text, dtype=int, sep=" ") for a in piece.findall("Cells/DataArray")}
+    np.testing.assert_array_equal(vectors["types"], [cell_type] * len(cells))
+    np.testing.assert_array_equal(vectors["offsets"], np.arange(1, len(cells) + 1) * width)
+    np.testing.assert_array_equal(vectors["connectivity"].reshape(-1, width), [c for c, _ in cells])
+    np.testing.assert_array_equal(np.fromstring(piece.find("Points/DataArray").text, sep=" ").reshape(-1, 3),
+                                  request.nodes)
 
-    def imposed(store, matrix, rhs):
-        calls.append("imposed, no solve or factorization")
-        options = store.record("engine/options", {"engine": "TEST DOUBLE", "nrhs": 0})
-        m = store.matrix("engine/B", store.unpack(matrix), "1")
-        b = store.array("engine/b", store.values(rhs), "sqrt(J)")
-        z = store.array("engine/z", np.cos(0.7 * np.arange(rhs.shape[0])) * 1e-5, "sqrt(J)")
-        return solver.Capture(m, b, options, (), z)
 
-    monkeypatch.setattr(solver, "binary_engine", imposed)
+def _check_direct_means(patch, fields):
+    from solveur.post.shell_nodal_frames import ShellRecoveryGeometry, average_shell_contributions
+
+    request = patch.model.request
+    for kind in ("ELEMENT_CENTER", "ELEMENT_CORNER"):
+        for node, xyz in enumerate(request.nodes):
+            contributions = []
+            for parent, element in enumerate(request.elements):
+                if node not in element.nodes:
+                    continue
+                index = 0 if kind == "ELEMENT_CENTER" else element.nodes.index(node)
+                selected = [f for f in fields if (f.site.parent, f.site.kind, f.site.index) == (parent, kind, index)]
+                values = {}
+                for f in selected:
+                    if f.name in {"membrane_strain", "curvature", "shear_strain"}:
+                        values[f.name] = patch.store.values(f.value).tolist()
+                    if f.name == "face_von_mises":
+                        key = "shell_top_von_mises" if f.site.face == "+d" else "shell_bottom_von_mises"
+                        values[key] = float(patch.store.values(f.value).item())
+                assert len(values) == 5
+                axes = np.array(patch.store.json(selected[0].site.frame)["axes"])
+                geo = ShellRecoveryGeometry(parent, request.selection.resolved_id.value, repr(request.material),
+                                            axes, np.array([request.nodes[i] for i in element.nodes]), False)
+                contributions.append((geo, values))
+            row = average_shell_contributions(node, np.asarray(xyz), contributions, [])
+            assert row["shell_recovery"]["status"] == "defined"
+            if node == 1:
+                assert [g.index for g, _ in contributions] == [0, 1]
+                for key in values:
+                    expected = sum(0.5 * np.asarray(v[key]) for _, v in contributions)
+                    np.testing.assert_allclose(row[key], expected, rtol=1e-12, atol=1e-18)
+
+
+def test_native_recovery_fixed_state_double(monkeypatch):
+    def forbidden(*args):
+        pytest.fail("The inspection-only request reached an engine")
+
+    monkeypatch.setattr(solver, "binary_engine", forbidden)
     for variant in ("N", "D"):
         model, authority = shell(variant)
-        run = results.execute_native(model, allow_experimental=True, authority=authority)
-        original_store = run.solution.reduction.assembly.store
-        before = original_store.inventory()
-        recovered = run.recover([(0, 0), (0, 1), (0, 5)])
-        recovered.verify()
-        assert original_store.inventory() == before
-        assert recovered.result.system == run.result.system
-        assert recovered.result.checks == run.result.checks
-        assert recovered.result.reactions == run.result.reactions
-        assert recovered.result.warnings == run.result.warnings
-        assert len(recovered.result.fields) == 54
-        assert {field.site.kind for field in recovered.result.fields} == {
-            "ELEMENT_CENTER", "ELEMENT_CORNER", "INTEGRATION_POINT"
-        }
-        assert all(field.diagnostic for field in recovered.result.fields if field.site.kind != "ELEMENT_CENTER")
-        energies = run.element_energies()
-        lifted = original_store.values(run.result.system.lifted_solution)
-        stored = original_store.unpack(run.result.system.stored)
-        np.testing.assert_allclose(sum(row[2] for row in energies), 0.5 * (lifted @ stored @ lifted), rtol=1e-12)
-        assert len(energies) == 2 and all(len(row[1]) == 5 for row in energies)
-        incomplete = recovered.nodal_averages("center")
-        assert incomplete[0]["status"] == "defined"
-        assert incomplete[1]["values"] is None and "incomplete_parent_fields" in incomplete[1]["status"]
-        complete = run.recover([(p, j) for p in (0, 1) for j in range(5)])
-        for mode in ("center", "corner"):
-            averaged = complete.nodal_averages(mode)
-            assert all(row["status"] == "defined" for row in averaged)
-            assert averaged[1]["parents"] == [0, 1]
-            assert [v["weight"] for v in averaged[1]["locations"]] == [0.5, 0.5]
-            assert set(averaged[1]["values"]) == {"membrane_strain", "curvature", "shear_strain",
-                                                    "shell_top_von_mises", "shell_bottom_von_mises"}
-        frame_reads = []
-        read_frame = complete.store.json
+        with pytest.raises(ExperimentalShellError, match="MITC4D_PUBLIC_EXCLUDED"):
+            results.execute_native(model, allow_experimental=True, authority=authority)
+        # I3 local sampling is independent of NativeRun. No invented PASS,
+        # factorization, registry or recovery of an adverse native state.
+        patch = fixed_patch(variant)
+        plan, store = patch.plan, patch.store
+        port = MITC4DKernel(replace(authority.approved, scope=plan.scope), store.write, store)
+        directors = authority.approved.incidences(model)
+        u = np.cos(0.7 * np.arange(36)) * 1e-5
+        lifted = store.array("lifted_solution", u, "m,rad")
+        energies = [0.5 * u[list(plan.cells[b.parent].indices)] @ store.values(b.stiffness)
+                    @ u[list(plan.cells[b.parent].indices)] for b in patch.blocks]
+        assert len(energies) == 10
+        np.testing.assert_allclose(sum(energies), 0.5 * (u @ store.unpack(patch.stored) @ u), rtol=1e-12)
 
-        def observe_frame(ref):
-            if sys._getframe(1).f_code.co_name == "native_export_bundle":
-                frame_reads.append(ref)
-            return read_frame(ref)
+        def sample(sites):
+            return tuple(local_fields.sample(model, plan, u, sites, directors, port._array, port._record))
 
-        monkeypatch.setattr(complete.store, "json", observe_frame)
-        bundle = native_export_bundle(complete)
-        expected_reads = []
-        for field in complete.result.fields:
-            if not expected_reads or expected_reads[-1] != field.site.frame:
-                expected_reads.append(field.site.frame)
-        assert frame_reads == expected_reads
-        assert len(frame_reads) < len(complete.result.fields)
-        document = json.loads(bundle["recovery.json"])
-        rows = list(csv.DictReader(io.StringIO(bundle["fields.csv"].decode())))
-        mean_rows = list(csv.DictReader(io.StringIO(bundle["nodal_averages.csv"].decode())))
-        assert len(mean_rows) == 12 and all(row["present"] == "1" for row in mean_rows)
-        assert document["source_lifted"]["sha256"] == run.result.system.lifted_solution.sha256
-        assert len(document["addresses"]) == len(document["lifted_dofs"]) == 36
-        import vtk
-        from vtk.util.numpy_support import vtk_to_numpy
-
-        for name in ("mesh.vtu", "samples.vtu"):
-            path = tmp_path / (variant + name)
-            path.write_bytes(bundle[name])
-            reader = vtk.vtkXMLUnstructuredGridReader()
-            reader.SetFileName(str(path))
-            reader.Update()
-            grid = reader.GetOutput()
-            if name == "mesh.vtu":
-                assert grid.GetNumberOfPoints() == 6 and grid.GetNumberOfCells() == 2
-                assert [grid.GetCell(0).GetPointId(i) for i in range(4)] == [0, 1, 2, 3]
-                assert all(grid.GetPointData().GetArray(mode + "_available").GetValue(i) == 1
-                           for mode in ("center", "corner") for i in range(6))
-            else:
-                assert grid.GetNumberOfPoints() == grid.GetNumberOfCells() == len(rows)
-                p = grid.GetPointData()
-                numeric = vtk_to_numpy(p.GetArray("value"))
-                present = vtk_to_numpy(p.GetArray("present"))
-                ids = vtk_to_numpy(p.GetArray("field_id"))
-                for i, row in enumerate(rows):
-                    assert present[i] == int(row["present"]) == 1
-                    assert ids[i] == int(row["field_id"])
-                    assert numeric[i] == float(row["value"])
-                    np.testing.assert_array_equal(grid.GetPoint(i), [float(row[k]) for k in ("x_m", "y_m", "z_m")])
-        missing = NativeField(complete.store.scope, "unsupported", complete.result.fields[0].site,
-                              None, "NOT_IMPLEMENTED", True)
-        missing_result = replace(complete.result, fields=(missing,))
-        masked = replace(complete, result=missing_result, digest=_recovery_digest(run, missing_result.fields))
-        masked_bundle = native_export_bundle(masked)
-        masked_row = next(csv.DictReader(io.StringIO(masked_bundle["fields.csv"].decode())))
-        assert masked_row["present"] == "0" and masked_row["value"] == ""
-        assert json.loads(masked_bundle["recovery.json"])["fields"][0]["values"] is None
-        path = tmp_path / (variant + "masked.vtu")
-        path.write_bytes(masked_bundle["samples.vtu"])
-        reader = vtk.vtkXMLUnstructuredGridReader()
-        reader.SetFileName(str(path))
-        reader.Update()
-        data = reader.GetOutput().GetPointData()
-        assert data.GetArray("present").GetValue(0) == 0
-        assert data.GetArray("value").GetValue(0) == 0.0  # Masked fill, never an available result.
-        with pytest.raises(ValueError, match="Changed recovery evidence"):
-            replace(recovered, digest="0" * 64).verify()
-        with pytest.raises(ValueError):
-            run.recover([(0, 0), (0, 0)])
-        import solveur.experimental.shells.exports as export_module
-
-        def fail_export(*args, **kwargs):
-            raise MemoryError("export failure witness")
-
-        with monkeypatch.context() as context:
-            context.setattr(export_module, "_vtu", fail_export)
-            with pytest.raises(MemoryError, match="export failure witness"):
-                native_export_bundle(complete)
-        with monkeypatch.context() as context:
-            context.setattr(complete.store, "json", fail_export)
-            with pytest.raises(MemoryError, match="export failure witness"):
-                native_export_bundle(complete)
-    assert calls == ["imposed, no solve or factorization"] * 2
+        sites = tuple(plan.cells[0].sites[j] for j in (0, 1, 5))
+        fields = sample(sites)
+        # The I3 producer emits 12 mid-surface and 2 fields per face.
+        assert len(fields) == 3 * 16
+        assert {field.site.kind for field in fields} == {"ELEMENT_CENTER", "ELEMENT_CORNER", "INTEGRATION_POINT"}
+        assert all(field.diagnostic for field in fields if field.site.kind != "ELEMENT_CENTER")
+        with pytest.raises(ValueError, match="SITE"):
+            sample((sites[0], sites[0]))
+        complete = sample(tuple(site for cell in plan.cells for site in cell.sites[:5]))
+        assert len(complete) == 2 * 5 * 16
+        _check_direct_means(patch, complete)
+        missing = NativeField(plan.scope, "unsupported", fields[0].site, None, "NOT_IMPLEMENTED", True)
+        store.commit()
+        before = store.inventory()
+        state = ArchivedState(asdict(plan.scope), {"decision": "NOT_RUN", "warnings": ["fixed state"],
+                              "solution": asdict(lifted)}, {}, {}, asdict(lifted), store.bytes(lifted),
+                              {"result": None}, {})
+        doc = json.loads(exports.recovery_json(state, (*fields, missing), store))
+        assert not doc["validated"] and doc["decision"] == "NOT_RUN"
+        assert doc["source_lifted"]["sha256"] == lifted.sha256
+        assert not doc["fields"][-1]["present"] and doc["fields"][-1]["values"] is None
+        for field, row in zip(fields, doc["fields"][:-1], strict=True):
+            assert row["present"]
+            np.testing.assert_array_equal(row["values"], store.values(field.value))
+        assert store.inventory() == before and len(plan.addresses) == len(u) == 36
+        _check_mesh(model, 4, 9)
 
 
-def test_native_hct3_recovery_fixed_state_double(monkeypatch, tmp_path):
+def test_native_hct3_recovery_fixed_state_double(monkeypatch):
     calls = []
 
     def imposed(store, matrix, rhs):
@@ -160,31 +132,54 @@ def test_native_hct3_recovery_fixed_state_double(monkeypatch, tmp_path):
     run = results.execute_native(plate(), allow_experimental=True, q12=RESOURCE)
     original_store = run.solution.reduction.assembly.store
     before = original_store.inventory()
-    recovered = run.recover([(0, 1), (0, 2)])
-    recovered.verify()
-    assert original_store.inventory() == before
-    assert recovered.result.system == run.result.system
-    assert recovered.result.reactions == run.result.reactions
-    assert len(recovered.result.fields) == 28
-    assert {field.site.kind for field in recovered.result.fields} == {"ELEMENT_CENTER", "ELEMENT_CORNER"}
+    model = run.solution.reduction.assembly.model
+    inspection = preflight.inspect_experimental_model(model)
+    assert inspection.selection.maturity == "EXPERIMENTAL"
+    assert inspection.status.value == "HCT_PUBLIC_EXCLUDED" and not inspection.available
+    assert run.decision != "PASS" and "NO_FACTOR_CAPTURE" in run.result.warnings
+    assert {c.check: c.decision for c in run.result.checks}["factorization"] == "NOT_RUN"
+    with pytest.raises(ExperimentalShellError, match="NUMERICAL_GUARD_REFUSED"):
+        run.recover([(0, 1), (0, 2)])
+    assert not run.result.fields and run.result.reactions
+    # Adverse evidence must still survive archive replay. A detached upgrade
+    # of the decision must not turn it into a recoverable result.
+    from solveur.experimental.shells.recovery_archive import restore_native_run
+
+    lifted = run.result.system.lifted_solution
+    refs = {ref.role: json.loads(json.dumps(asdict(ref))) for ref in before}
+    assert len(refs) == len(before)
+    archived = ArchivedState(
+        asdict(original_store.scope), original_store.json(run.seal), original_store.json(run.solution.seal),
+        original_store.json(run.solution.reduction.assembly.seal), refs[lifted.role], original_store.bytes(lifted),
+        refs, {ref.sha256: original_store.bytes(ref) for ref in before},
+    )
+    replay = restore_native_run(archived, model)
+    assert replay.result.system == run.result.system and replay.result.reactions == run.result.reactions
+    assert replay.decision == run.decision and replay.result.checks == run.result.checks
+    with pytest.raises(ValueError, match="Detached archived result"):
+        restore_native_run(replace(archived, result={**archived.result, "decision": "PASS"}), model)
+    with pytest.raises(ExperimentalShellError, match="NUMERICAL_GUARD_REFUSED"):
+        replay.recover([(0, 1)])
     integration = run.hct3_integration_sites(0)
     assert len(integration) == 192 and all(s.weight_physical > 0 and s.weight_reference > 0 for s in integration)
-    gauss_result = run.recover([integration[0]])
-    assert len(gauss_result.result.fields) == 14 and all(f.diagnostic for f in gauss_result.result.fields)
     with pytest.raises(ValueError, match="Unrecognized integration site"):
-        run.recover([replace(integration[0], weight_physical=integration[0].weight_physical * 2)])
-    bundle = native_export_bundle(recovered)
-    doc = json.loads(bundle["recovery.json"])
-    assert any(address["dof"] == "m" and address["edge"] is not None for address in doc["addresses"])
-    assert len(doc["addresses"]) == len(doc["lifted_dofs"])
-    import vtk
-
-    path = tmp_path / "hct3-mesh.vtu"
-    path.write_bytes(bundle["mesh.vtu"])
-    reader = vtk.vtkXMLUnstructuredGridReader()
-    reader.SetFileName(str(path))
-    reader.Update()
-    mesh = reader.GetOutput()
-    assert mesh.GetNumberOfCells() == 160
-    assert mesh.GetCell(0).GetNumberOfPoints() == 3
+        changed = replace(integration[0], weight_physical=integration[0].weight_physical * 2)
+        recovery._verify_archived_hct_sites(None, model, [changed], verified_run=run)
+    # Independent zero-field specimen, no native result or archived solution.
+    scope = original_store.scope
+    local = assembly.EvidenceStore(scope)
+    port = dofs.Port(scope, local.write, local)
+    geometry = run.solution.reduction.assembly.plate
+    plan = dofs.make_plan(model, geometry, port)
+    zero = port.array("lifted", np.zeros(len(plan.addresses)), "m,1")
+    assert any(address.dof == "m" and address.edge is not None for address in plan.addresses)
+    assert len(plan.addresses) == len(local.values(zero))
+    sampler = traces.Recovery(port, geometry)
+    fields = tuple(sampler.sample(model, plan, zero, plan.cells[0].sites[1:3]))
+    assert len(fields) == 28 and {f.site.kind for f in fields} == {"ELEMENT_CENTER", "ELEMENT_CORNER"}
+    gauss = tuple(sampler.sample(model, plan, zero, [integration[0]]))
+    assert len(gauss) == 14 and all(f.diagnostic for f in gauss)
+    assert all(not local.values(f.value).any() for f in (*fields, *gauss))
+    assert original_store.inventory() == before
+    _check_mesh(model, 3, 5)
     assert calls == ["imposed, no solve or factorization"]

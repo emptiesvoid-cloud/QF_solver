@@ -107,7 +107,11 @@ def test_fixed_state_route_with_engine_double(monkeypatch):
     for case in ("N", "D", "B1", "P01", "P02"):
         if case in ("N", "D"):
             model, authority = shell(case)
-            inputs = {"authority": authority}
+            with pytest.raises(ExperimentalShellError) as refusal:
+                results.execute_native(model, allow_experimental=True, authority=authority)
+            assert refusal.value.code == "MITC4D_PUBLIC_EXCLUDED" and refusal.value.stage == "preflight"
+            assert not calls
+            continue
         else:
             kind = dict(B1=geometry.PRESSURE, P01=geometry.QUADRATIC, P02=geometry.CUBIC)[case]
             model = plate(kind)
@@ -135,7 +139,7 @@ def test_fixed_state_route_with_engine_double(monkeypatch):
             replace(run.solution, trace=replace(t, raw_solution=t.engine_rhs)).verify()
         print("ROUTE", case, run.decision, decisions, run.seal.sha256, flush=True)
         save_evidence(s, case, "TEST DOUBLE / fixed state only / no FEM factorization")
-    assert len(calls) == 5
+    assert len(calls) == 3
 
 
 def test_engine_exception_aborts(monkeypatch):
@@ -147,8 +151,12 @@ def test_engine_exception_aborts(monkeypatch):
 
     monkeypatch.setattr(solver, "binary_engine", fail)
     model, auth = shell("D")
-    with pytest.raises(ArithmeticError, match="interruption"):
+    with pytest.raises(ExperimentalShellError, match="MITC4D_PUBLIC_EXCLUDED"):
         results.execute_native(model, authority=auth, allow_experimental=True)
+    assert not seen
+    # Exercise rollback on the admitted internal fixed-state fixture only.
+    with pytest.raises(ArithmeticError, match="interruption"):
+        results.execute_native(plate(), q12=RESOURCE, allow_experimental=True)
     assert len(seen) == 1
     store, ref = seen[0]
     with pytest.raises(RuntimeError):

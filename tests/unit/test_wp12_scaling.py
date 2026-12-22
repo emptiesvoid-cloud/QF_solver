@@ -12,7 +12,7 @@ from scripts.run_wp12_scaling import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT / "qualification" / "0_2_7" / "wp12_scaling_evidence.json"
+REPORT = ROOT / "docs/evidence/g03_public_projection/28c494f0903ba1fe3cd7.json"
 ASSEMBLY_PROBE = ROOT / "qualification" / "0_2_7" / "wp12_assembly_probe_300k.json"
 STATE = ROOT / "qualification" / "0_2_7" / "wp12_state.json"
 
