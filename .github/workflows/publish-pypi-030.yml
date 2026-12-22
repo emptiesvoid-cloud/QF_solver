@@ -25,6 +25,14 @@ on:
         description: Approved release-engineering workflow run on the exact tagged source
         required: false
         type: string
+      transport_run_id:
+        description: Successful approved candidate-distribution run containing the sealed files
+        required: true
+        type: string
+      transport_artifact_id:
+        description: Exact GitHub Actions artifact ID from that run
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -91,28 +99,34 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Check release and download only the selected files
+      - name: Verify the upstream Actions artifact provenance
         env:
           GH_TOKEN: ${{ github.token }}
+          TRANSPORT_RUN_ID: ${{ inputs.transport_run_id }}
+          TRANSPORT_ARTIFACT_ID: ${{ inputs.transport_artifact_id }}
         shell: bash
         run: |
           set -euo pipefail
-          gh release view v0.3.0 --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,assets > "$RUNNER_TEMP/qf030-release.json"
-          python - "$RUNNER_TEMP/qf030-release.json" <<'PY'
-          import json, sys
-          release = json.load(open(sys.argv[1], encoding='utf-8'))
-          expected = {'qf_solver-0.3.0-py3-none-any.whl', 'qf_solver-0.3.0.tar.gz', 'SHA256SUMS'}
-          assets = release.get('assets', [])
-          if (release.get('tagName') != 'v0.3.0' or release.get('isDraft') is not False
-                  or release.get('isPrerelease') is not False):
-              raise SystemExit('Release must be the published v0.3.0 release.')
-          if len(assets) != 3 or {asset['name'] for asset in assets} != expected:
-              raise SystemExit('Release asset set is not exactly the reviewed selection.')
-          PY
-          mkdir "$RUNNER_TEMP/qf030-selected"
-          gh release download v0.3.0 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/qf030-selected" \
-            --pattern 'qf_solver-0.3.0-py3-none-any.whl' \
-            --pattern 'qf_solver-0.3.0.tar.gz' --pattern 'SHA256SUMS'
+          python -B scripts/ci_transport_pypi_030.py provenance \
+            --run-id "$TRANSPORT_RUN_ID" --artifact-id "$TRANSPORT_ARTIFACT_ID"
+
+      - name: Download the verified upstream Actions artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          repository: emptiesvoid-cloud/QF_solver
+          run-id: ${{ inputs.transport_run_id }}
+          artifact-ids: ${{ inputs.transport_artifact_id }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/qf030-upstream
+
+      - name: Select and bind only the sealed distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B scripts/ci_transport_pypi_030.py select \
+            --upstream "$RUNNER_TEMP/qf030-upstream" --output "$RUNNER_TEMP/qf030-selected" \
+            --contract .github/release-data/0.3.0/staging_contract.json
 
       - name: Bind and verify the accepted staging evidence
         env:
