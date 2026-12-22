@@ -48,11 +48,16 @@ RELEASE_REGRESSION_CASES = frozenset({
 })
 
 
-def automatic_main_profile(profile: str, manifest: dict) -> bool:
-    return profile in SECONDS and (
+def approved_main_event(manifest: dict) -> bool:
+    """Select the main routes after the caller has authenticated the exact run."""
+    return (
         (manifest["event"] == "pull_request" and manifest.get("base_ref", "main") == "main")
         or (manifest["event"] == "push" and manifest["ref"] == "refs/heads/main")
     )
+
+
+def automatic_main_profile(profile: str, manifest: dict) -> bool:
+    return profile in SECONDS and approved_main_event(manifest)
 
 
 def scope_entry(root: Path, profile: str, expected_digest: str) -> dict:

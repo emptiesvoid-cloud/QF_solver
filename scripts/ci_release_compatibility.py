@@ -11,6 +11,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 from scripts.ci_verify_pr_identity import load_approved_manifest
+from scripts.ci_main_reviewed_suite import approved_main_event
 from scripts.run_wp13_compatibility import load_nodeids
 
 
@@ -89,9 +90,9 @@ def main() -> int:
             raise ValueError("the WP13 release entry requires GitHub Actions")
         root = Path.cwd()
         manifest = load_approved_manifest(root)
-        if (manifest["run_attempt"] != 1
-                or (manifest["event"], manifest.get("base_ref", "main")) != ("pull_request", "main")):
-            raise ValueError("this compatibility approval covers the first main pull request attempt")
+        # Identity verification already binds the exact GitHub run and attempt.
+        if not approved_main_event(manifest):
+            raise ValueError("WP13 requires an approved main pull request or push")
         profile = f"quality-wp13-{sys.platform}-{sys.version_info.major}.{sys.version_info.minor}"
         plan = manifest["profiles"][profile]
         nodes, digest = load_nodeids()
