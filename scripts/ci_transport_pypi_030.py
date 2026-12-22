@@ -1,112 +1,215 @@
-"""Verify Actions provenance and select the sealed 0.3.0 package bytes."""
+"""Verify and stage sealed 0.3.0 bytes from the pinned private Git checkout."""
+from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-from pathlib import Path, PureWindowsPath
+import os
+from pathlib import Path
 import re
 import subprocess
 
 REPOSITORY = "emptiesvoid-cloud/QF_solver"
+PRIVATE_REPOSITORY = "emptiesvoid-cloud/qf0212-pypi-staging-private"
+# Owner-controlled private staging, independently checked against Git blobs.
+PRIVATE_COMMIT = "cd9f225b0ad9efcca2253bf603fe643afed5e5fc"
+PRIVATE_TREE = "c69911587d1b6795fa5caf95cad4ba055e177ec3"
+PRIVATE_DIRECTORY = "qf030-sealed"
+PRIVATE_MANIFEST = "manifest.json"
 SOURCE = "593e6f339d1cc9b389c53a0d55e723ba4cd156b7"
 TREE = "5c20d0556afb12e6458367ebaca2a6067fab78aa"
-WORKFLOW = ".github/workflows/candidate-distribution-030.yml"
 WHEEL = "qf_solver-0.3.0-py3-none-any.whl"
 SDIST = "qf_solver-0.3.0.tar.gz"
-ARTIFACT = f"distribution-windows-latest-py3.13-{SOURCE}"
+ASSETS = {
+    WHEEL: (2219195, "5c388de1b5b6bd64c88d81d039f3ded4fe942b204b373e472ad240b4b659d5e4"),
+    SDIST: (1775767, "94296d929b38c3de974e9ba6e3b58d34a7db142e8ce4fc6b6fdf2382c76c7f4c"),
+}
+SUMS = "SHA256SUMS"
+SUMS_SHA256 = "797234e4dfb1d7fd2aecadb49cc9ce449380f0702580813a9b020734e1c6c19a"
 
 
-def require(condition, message):
+def require(condition: object, message: str) -> None:
     if not condition:
         raise ValueError(message)
 
 
-def verify_provenance(run, artifact, run_id, artifact_id):
-    """Check server-returned identities before downloading a cross-run artifact."""
-    require(re.fullmatch(r"[1-9][0-9]*", run_id) and re.fullmatch(r"[1-9][0-9]*", artifact_id),
-            "Run and artifact IDs must be positive integers")
-    require(str(run.get("id")) == run_id and run.get("path") == WORKFLOW
-            and run.get("event") in {"push", "pull_request"} and run.get("run_attempt") == 1
-            and run.get("status") == "completed" and run.get("conclusion") == "success"
-            and run.get("head_sha") == SOURCE, "Unapproved upstream run identity")
-    repository = run.get("repository", {})
-    head_repository = run.get("head_repository", {})
-    require(repository.get("full_name") == REPOSITORY and head_repository.get("full_name") == REPOSITORY
-            and repository.get("id") == head_repository.get("id") and repository.get("id"),
-            "Upstream run is not from the approved repository")
-    origin = artifact.get("workflow_run", {})
-    require(str(artifact.get("id")) == artifact_id and artifact.get("name") == ARTIFACT
-            and artifact.get("expired") is False
-            and str(origin.get("id")) == run_id and origin.get("head_sha") == SOURCE
-            and origin.get("repository_id") == repository["id"]
-            and origin.get("head_repository_id") == repository["id"]
-            and re.fullmatch(r"sha256:[0-9a-f]{64}", artifact.get("digest") or ""),
-            "Artifact does not belong to the approved run or is unavailable")
+def verify_contract(contract: dict) -> None:
+    expected = {name: {"bytes": size, "sha256": digest} for name, (size, digest) in ASSETS.items()}
+    expected[SUMS] = {"bytes": 188, "sha256": SUMS_SHA256}
+    require(contract.get("source_sha") == SOURCE and contract.get("source_tree") == TREE
+            and contract.get("publish") is False and contract.get("assets") == expected,
+            "Unexpected sealed contract")
 
 
-def api(endpoint):
-    result = subprocess.run(["gh", "api", f"repos/{REPOSITORY}/{endpoint}"],
-                            check=True, capture_output=True, text=True, timeout=60)
-    return json.loads(result.stdout)
+def verify_payload(name: str, data: bytes) -> None:
+    size, digest = ASSETS[name]
+    require(isinstance(data, bytes) and len(data) == size and hashlib.sha256(data).hexdigest() == digest,
+            "Sealed package size or digest differs")
 
 
-def regular_file(root, relative):
-    path = root / relative
-    require(not root.is_symlink() and not any(p.is_symlink() for p in (path, *path.parents))
-            and path.is_file() and path.resolve().is_relative_to(root.resolve()),
-            f"Missing or unsafe upstream file: {relative}")
-    return path
+def checksum_manifest() -> bytes:
+    data = "".join(f"{ASSETS[name][1]}  {name}\n" for name in (WHEEL, SDIST)).encode("ascii")
+    require(len(data) == 188 and hashlib.sha256(data).hexdigest() == SUMS_SHA256,
+            "Unexpected checksum manifest")
+    return data
 
 
-def select(upstream, output, contract):
-    require((contract.get("source_sha"), contract.get("source_tree")) == (SOURCE, TREE),
-            "Unexpected sealed source identity")
-    require(contract.get("publish") is False, "Expected a staging-only contract")
-    assets = contract.get("assets", {})
-    require(set(assets) == {WHEEL, SDIST, "SHA256SUMS"}, "Unexpected sealed selection")
-    report = json.loads(regular_file(upstream, "report.json").read_text(encoding="utf-8"))
-    require((report.get("source_sha"), report.get("source_tree")) == (SOURCE, TREE),
-            "Upstream report has a different source")
-    payloads = {}
-    for name in (WHEEL, SDIST):
-        path = regular_file(upstream, Path("direct") / name)
-        binding = assets[name]
-        require(type(binding.get("bytes")) is int and path.stat().st_size == binding["bytes"],
-                f"Unexpected size for {name}")
-        data = path.read_bytes()
-        digest = hashlib.sha256(data).hexdigest()
-        require(digest == binding.get("sha256"), f"Unexpected digest for {name}")
-        require(any(PureWindowsPath(item.get("path", "")).name == name
-                    and item.get("sha256") == digest and item.get("bytes") == len(data)
-                    for item in report.get("artifacts", [])), f"Unbound upstream report for {name}")
-        payloads[name] = data
-    checksums = "".join(f"{hashlib.sha256(payloads[n]).hexdigest()}  {n}\n" for n in (WHEEL, SDIST)).encode("ascii")
-    require(assets["SHA256SUMS"] == {"bytes": len(checksums), "sha256": hashlib.sha256(checksums).hexdigest()},
-            "Checksum manifest differs from the sealed contract")
-    payloads["SHA256SUMS"] = checksums
+def write_selected(output: Path, payloads: dict[str, bytes]) -> dict:
+    require(set(payloads) == set(ASSETS), "Unexpected package selection")
+    for name in ASSETS:
+        verify_payload(name, payloads[name])
+    files = {**payloads, SUMS: checksum_manifest()}
+    require(not output.exists() and not output.is_symlink(), "Output directory must be new")
     output.mkdir(parents=True, exist_ok=False)
-    for name, data in payloads.items():
-        (output / name).write_bytes(data)
+    for name, data in files.items():
+        with (output / name).open("xb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+    return {"status": "PASS_EXACT_SELECTED_ASSETS", "source_sha": SOURCE, "source_tree": TREE,
+            "files": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                      for name, data in files.items()}}
 
 
-def main():
+def regular_bytes(root: Path, relative: str, limit: int) -> bytes:
+    path = root / relative
+    require(not Path(relative).is_absolute() and ".." not in Path(relative).parts
+            and not any(p.is_symlink() for p in (path, *path.parents))
+            and path.is_file() and path.resolve().is_relative_to(root.resolve())
+            and path.stat().st_size <= limit, "Missing or unsafe private staging file")
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    require(len(data) <= limit, "Private staging file exceeds its limit")
+    return data
+
+
+def prepare(source: Path, output: Path, contract: dict) -> dict:
+    """Prepare a local copy of the sealed originals for Owner-controlled staging."""
+    verify_contract(contract)
+    payloads = {name: regular_bytes(source, name, size) for name, (size, _) in ASSETS.items()}
+    return write_selected(output, payloads)
+
+
+def git(root: Path, *args: str) -> bytes:
+    return subprocess.run(["git", "--no-replace-objects", "-C", str(root), *args],
+                          capture_output=True, check=True, timeout=30).stdout
+
+
+def unique_json(raw: bytes) -> dict:
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            require(key not in result, "Duplicate private manifest field")
+            result[key] = value
+        return result
+
+    return json.loads(raw, object_pairs_hook=pairs)
+
+
+def verify_private_pin(expected_sha: str) -> None:
+    require(isinstance(PRIVATE_COMMIT, str) and re.fullmatch(r"[0-9a-f]{40}", PRIVATE_COMMIT)
+            and isinstance(PRIVATE_TREE, str) and re.fullmatch(r"[0-9a-f]{40}", PRIVATE_TREE)
+            and expected_sha == PRIVATE_COMMIT, "Private staging identity is not pinned or differs")
+
+
+def verify_private_checkout(root: Path, expected_sha: str, git_read=git) -> dict[str, bytes]:
+    verify_private_pin(expected_sha)
+    require(not any(p.is_symlink() for p in (root, *root.parents)) and root.is_dir(),
+            "Unsafe private checkout root")
+    top = Path(git_read(root, "rev-parse", "--show-toplevel").decode().strip()).resolve()
+    head = git_read(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    tree = git_read(root, "rev-parse", "--verify", "HEAD^{tree}").decode().strip()
+    origin = git_read(root, "remote", "get-url", "origin").decode().strip()
+    require(top == root.resolve() and head == PRIVATE_COMMIT and tree == PRIVATE_TREE
+            and origin in {f"git@github.com:{PRIVATE_REPOSITORY}.git",
+                           f"ssh://git@github.com/{PRIVATE_REPOSITORY}.git"},
+            "Private repository, commit, tree or SSH origin differs")
+    directory = root / PRIVATE_DIRECTORY
+    require(not directory.is_symlink() and directory.is_dir()
+            and {p.name for p in directory.iterdir()} == {*ASSETS, PRIVATE_MANIFEST},
+            "Private staging selection differs")
+    payloads = {}
+    manifest_raw = None
+    for name in (*ASSETS, PRIVATE_MANIFEST):
+        relative = f"{PRIVATE_DIRECTORY}/{name}"
+        entry = git_read(root, "ls-tree", "-z", "HEAD", "--", relative)
+        records = entry.split(b"\0")
+        require(len(records) == 2 and records[1] == b"", "Missing or duplicate committed file")
+        metadata, filename = records[0].split(b"\t", 1)
+        mode, kind, oid = metadata.decode().split()
+        require(mode == "100644" and kind == "blob" and filename.decode() == relative,
+                "Private staging entry is not a regular Git blob")
+        limit = ASSETS[name][0] if name in ASSETS else 16384
+        data = regular_bytes(root, relative, limit)
+        blob_id = hashlib.sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
+        require(blob_id == oid, "Private checkout bytes differ from committed blob")
+        if name == PRIVATE_MANIFEST:
+            manifest_raw = data
+        else:
+            verify_payload(name, data)
+            payloads[name] = data
+    manifest = unique_json(manifest_raw)
+    require(type(manifest.get("schema_version")) is int and manifest == {
+        "schema_version": 1, "profile": "QF030_SEALED_DISTRIBUTIONS",
+        "source_sha": SOURCE, "source_tree": TREE,
+        "assets": {name: {"bytes": size, "sha256": digest} for name, (size, digest) in ASSETS.items()},
+    }, "Private manifest differs from sealed source or assets")
+    return payloads
+
+
+def verify_context(expected_sha: str, env: dict) -> None:
+    require(re.fullmatch(r"[0-9a-f]{40}", expected_sha) and env.get("GITHUB_SHA") == expected_sha
+            and env.get("GITHUB_WORKFLOW_SHA") == expected_sha
+            and env.get("GITHUB_WORKFLOW_REF") == (
+                f"{REPOSITORY}/.github/workflows/publish-pypi-030.yml@refs/heads/main")
+            and env.get("GITHUB_REPOSITORY") == REPOSITORY
+            and env.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and env.get("GITHUB_REF") == "refs/heads/main"
+            and env.get("GITHUB_RUN_ATTEMPT") == "1"
+            and env.get("GITHUB_ACTOR") == "emptiesvoid-cloud"
+            and env.get("GITHUB_TRIGGERING_ACTOR") == "emptiesvoid-cloud",
+            "Unapproved workflow context")
+
+
+def stage(root: Path, output: Path, contract: dict, env: dict, expected_sha: str, private_sha: str,
+          git_read=git) -> dict:
+    verify_context(expected_sha, env)
+    verify_contract(contract)
+    payloads = verify_private_checkout(root, private_sha, git_read)
+    return write_selected(output, payloads)
+
+
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    provenance = commands.add_parser("provenance")
-    provenance.add_argument("--run-id", required=True)
-    provenance.add_argument("--artifact-id", required=True)
-    selection = commands.add_parser("select")
-    selection.add_argument("--upstream", type=Path, required=True)
-    selection.add_argument("--output", type=Path, required=True)
-    selection.add_argument("--contract", type=Path, required=True)
+    local = commands.add_parser("prepare")
+    local.add_argument("--source", type=Path, required=True)
+    local.add_argument("--output", type=Path, required=True)
+    local.add_argument("--contract", type=Path, required=True)
+    pin = commands.add_parser("check-private-pin")
+    pin.add_argument("--private-sha", required=True)
+    remote = commands.add_parser("stage")
+    remote.add_argument("--private-root", type=Path, required=True)
+    remote.add_argument("--private-sha", required=True)
+    remote.add_argument("--output", type=Path, required=True)
+    remote.add_argument("--contract", type=Path, required=True)
+    remote.add_argument("--expected-workflow-sha", required=True)
+    remote.add_argument("--confirm-stage-exact-assets", action="store_true", required=True)
     args = parser.parse_args()
-    if args.command == "provenance":
-        require(re.fullmatch(r"[1-9][0-9]*", args.run_id) and re.fullmatch(r"[1-9][0-9]*", args.artifact_id),
-                "Run and artifact IDs must be positive integers")
-        verify_provenance(api(f"actions/runs/{args.run_id}"), api(f"actions/artifacts/{args.artifact_id}"),
-                          args.run_id, args.artifact_id)
-    else:
-        select(args.upstream, args.output, json.loads(args.contract.read_text(encoding="utf-8-sig")))
+    try:
+        if args.command == "check-private-pin":
+            verify_private_pin(args.private_sha)
+            print("Private staging commit matches the reviewed pin.")
+            return
+        contract = unique_json(args.contract.read_bytes())
+        if args.command == "prepare":
+            result = prepare(args.source, args.output, contract)
+        else:
+            result = stage(args.private_root, args.output, contract, os.environ, args.expected_workflow_sha,
+                           args.private_sha)
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
+        parser.exit(1, "FAIL_CLOSED: sealed asset preparation or verification failed.\n")
+    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
