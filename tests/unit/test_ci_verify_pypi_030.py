@@ -90,6 +90,39 @@ def test_engineering_gate_requires_exact_run_and_actual_steps(tmp_path, monkeypa
     monkeypatch.setattr(checks, "ENGINEERING_SCOPE", scope)
     with pytest.raises(ValueError, match="awaiting an exact Owner-approved contract"):
         checks.reviewed_scope_digest()
+    valid_scope = {
+        "state": "OWNER_APPROVED", "source_sha": checks.SOURCE, "source_tree": checks.SOURCE_TREE,
+        "m2_j_operations": 0, "runs": 1, "run_attempt": 1,
+        "limits": {"memory_bytes": 4 * 1024**3, "pids": 64, "cpu_quota_us": 200000,
+                   "cpu_period_us": 100000, "artifact_bytes": 16 * 1024**2},
+        "jobs": {job: {step: {"command": ["python", "fixture"], "operations": [step],
+                               "seconds": 1000, "scratch_bytes": 1024}
+                       for step in steps} for job, steps in checks.REQUIRED_STEPS.items()},
+        "total_workload_seconds": 6000,
+    }
+
+    def write_scope():
+        scope.write_text(json.dumps(valid_scope), encoding="utf-8")
+
+    write_scope()
+    assert checks.reviewed_scope_digest() == hashlib.sha256(scope.read_bytes()).hexdigest()
+    valid_scope["limits"]["memory_bytes"] += 1
+    write_scope()
+    with pytest.raises(ValueError, match="resource envelope"):
+        checks.reviewed_scope_digest()
+    valid_scope["limits"]["memory_bytes"] -= 1
+    valid_scope["limits"]["pids"] = 65
+    write_scope()
+    with pytest.raises(ValueError, match="resource envelope"):
+        checks.reviewed_scope_digest()
+    valid_scope["limits"]["pids"] = 64
+    first = next(iter(next(iter(valid_scope["jobs"].values())).values()))
+    first["seconds"] = 1001
+    valid_scope["total_workload_seconds"] = 6001
+    write_scope()
+    with pytest.raises(ValueError, match="total time"):
+        checks.reviewed_scope_digest()
+    scope.write_text('{"state":"PROPOSED_NOT_AUTHORIZED"}', encoding="utf-8")
     with pytest.raises(ValueError, match="awaiting an exact Owner-approved contract"):
         admission.check_admission(tmp_path, tmp_path, {}, {}, {})
     monkeypatch.setattr(admission, "reviewed_scope_digest", lambda: SCOPE_SHA)

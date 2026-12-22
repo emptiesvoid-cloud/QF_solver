@@ -133,8 +133,18 @@ def reviewed_scope_digest() -> str:
             or scope.get("source_tree") != SOURCE_TREE or type(scope.get("m2_j_operations")) is not int
             or scope["m2_j_operations"] != 0):
         raise ValueError("engineering limits and scope are awaiting an exact Owner-approved contract")
-    if scope.get("runs") != 1 or scope.get("run_attempt") != 1 or set(scope["jobs"]) != set(REQUIRED_STEPS):
+    if (type(scope.get("runs")) is not int or scope["runs"] != 1
+            or type(scope.get("run_attempt")) is not int or scope["run_attempt"] != 1
+            or set(scope["jobs"]) != set(REQUIRED_STEPS)):
         raise ValueError("engineering scope must bind the three required jobs and exactly one first attempt")
+    limits = scope["limits"]
+    if (type(limits["memory_bytes"]) is not int or not 0 < limits["memory_bytes"] <= 4 * 1024**3
+            or type(limits["pids"]) is not int or not 0 < limits["pids"] <= 64
+            or type(limits["cpu_quota_us"]) is not int or type(limits["cpu_period_us"]) is not int
+            or not 0 < limits["cpu_quota_us"] <= 2 * limits["cpu_period_us"]
+            or limits["cpu_period_us"] <= 0
+            or type(limits["artifact_bytes"]) is not int or not 0 < limits["artifact_bytes"] <= 16 * 1024**2):
+        raise ValueError("engineering scope exceeds the Owner resource envelope")
     total = 0
     for job, expected_steps in REQUIRED_STEPS.items():
         steps = scope["jobs"][job]
@@ -150,7 +160,7 @@ def reviewed_scope_digest() -> str:
                     or type(step.get("scratch_bytes")) is not int or step["scratch_bytes"] <= 0):
                 raise ValueError(f"{job} requires exact commands, operation identifiers, and bounded scratch and time")
             total += step["seconds"]
-    if total != scope["total_workload_seconds"] or total <= 0:
+    if total != scope["total_workload_seconds"] or not 0 < total <= 6000:
         raise ValueError("engineering total time must equal the exact per-step ceilings")
     return hashlib.sha256(raw).hexdigest()
 
