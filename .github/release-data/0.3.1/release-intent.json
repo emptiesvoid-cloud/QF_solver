@@ -1,0 +1,51 @@
+{
+  "schema_version": "qf-release-intent/1",
+  "repository": "emptiesvoid-cloud/QF_solver",
+  "version": "0.3.1",
+  "branches": {
+    "stable": "main",
+    "development": "working_0.3.1"
+  },
+  "fast": {
+    "catalogue": ".github/release-data/0.3.1/fast-catalog.json",
+    "workflow": ".github/workflows/qf-031-fast.yml",
+    "job_timeout_minutes": 10,
+    "attempts_max": 1,
+    "global_solver_calls": 0,
+    "global_assemblies": 0,
+    "global_factorizations": 0
+  },
+  "reference": {
+    "global_branch_coverage_min_percent": 80,
+    "p0_min_percent": 90,
+    "p0_modules": [
+      "solveur/core/errors.py",
+      "solveur/verification/traceability.py"
+    ],
+    "catalogue": ".github/ci/main-software-scope.json",
+    "state": "OWNER_ADMISSION_REQUIRED"
+  },
+  "scientific": {
+    "state": "OWNER_SCOPE_AND_BUDGET_REQUIRED",
+    "m2_j_operations": 0
+  },
+  "publication": {
+    "state": "SEPARATE_OWNER_AUTHORIZATION_REQUIRED"
+  },
+  "historical_dispositions": {
+    "G03": "FAIL_PRESERVED",
+    "WP14": "HOLD_NOT_PROMOTED",
+    "HCT3": "EXPERIMENTAL",
+    "MITC4D_N_D": "RESEARCH"
+  },
+  "main_required_checks": [
+    "docs-tests",
+    "Documentation evidence / ubuntu-latest",
+    "Full engineering campaign",
+    "ubuntu-latest / Python 3.10",
+    "ubuntu-latest / Python 3.13",
+    "windows-latest / Python 3.10",
+    "windows-latest / Python 3.13"
+  ],
+  "main_checks_app_id": 15368
+}

@@ -1,0 +1,52 @@
+name: QF 0.3.1 bounded fast CI
+
+on:
+  pull_request:
+    branches: [working_0.3.1]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [working_0.3.1]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qf-031-fast-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fast:
+    name: qf-031-fast
+    if: github.repository == 'emptiesvoid-cloud/QF_solver'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout event commit with bounded sparse scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts/qf_cicd_031
+            tests/qf_cicd_031
+            docs/ci
+            src
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify the event before running checks
+        run: python -B scripts/qf_cicd_031/fast_runner.py --identity-only
+      - name: Install pinned checker dependencies
+        run: >-
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/qf_cicd_031/requirements.txt
+      - name: Run the closed no-FEM validation catalogue
+        run: python -B scripts/qf_cicd_031/fast_runner.py --receipt "$RUNNER_TEMP/qf-031-fast-receipt.json"
+      - name: Retain fast CI receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qf-031-fast-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qf-031-fast-receipt.json
+          if-no-files-found: warn

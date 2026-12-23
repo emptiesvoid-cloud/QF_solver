@@ -1,0 +1,58 @@
+{
+  "schema_version": "qf-release-snapshot/1",
+  "phase": "DRAFT",
+  "repository": "emptiesvoid-cloud/QF_solver",
+  "version": "0.3.1",
+  "branches": {
+    "stable": "main",
+    "development": "working_0.3.1"
+  },
+  "intent": {
+    "repository_path": ".github/release-data/0.3.1/release-intent.json",
+    "blob_sha256": null
+  },
+  "identity": {
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "governance_commit": null,
+    "tag_name": null,
+    "tag_target": null,
+    "tag_object": null
+  },
+  "catalogue": {
+    "path": null,
+    "sha256": null,
+    "collected_nodeids": null,
+    "omissions_sha256": null,
+    "mechanical_accounting": "UNKNOWN"
+  },
+  "gates": {
+    "coverage": {
+      "branch_coverage": true,
+      "global_min_percent": 80,
+      "p0_min_percent": 90,
+      "p0_modules": [
+        "solveur/core/errors.py",
+        "solveur/verification/traceability.py"
+      ],
+      "status": "UNKNOWN"
+    },
+    "scientific_policy_reference": null,
+    "scientific_status": "UNKNOWN",
+    "archive_status": "UNKNOWN",
+    "zenodo_disposition_reference": null,
+    "required_checks": []
+  },
+  "budgets": [],
+  "distribution": {
+    "artifacts": [],
+    "staging_revision": null,
+    "staging_receipt": null,
+    "archive_clearance_receipt": null,
+    "staging_reference": null,
+    "staging_identity_kind": "UNKNOWN"
+  },
+  "owner_decisions": [],
+  "receipts": [],
+  "parent_snapshot_sha256": null
+}
