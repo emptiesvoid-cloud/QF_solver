@@ -1,0 +1,44 @@
+{
+  "schema": "qf-github-documentary-release-v1",
+  "repository": "emptiesvoid-cloud/QF_solver",
+  "release_title": "QF Solver 0.3.0",
+  "package_version": "0.3.0",
+  "pypi_build": {
+    "tag": "v0.3.0",
+    "annotated_tag_object": "044f7324071234bf21753349a950deaaf17e2ebf",
+    "source_commit": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "source_tree": "324b8286d2d01a15fac5da6da8f51774f988e7fb",
+    "publication": "already_published_immutable"
+  },
+  "github_documentary_surface": {
+    "tag": "v0.3.0-docs.1",
+    "prerelease": false,
+    "make_latest": true,
+    "target_policy": "exact_protected_merge_commit_with_the_verified_documentary_tree",
+    "base_commit": "5a6094be45208eb108992e66209f9f7057f76d53",
+    "corrected_files_sha256": {
+      "docs/evidence/g03_public_archives/l02_b3c-projection.tar.xz": "f6289fda2feeadd81563cafde0e35fc331c3995135221d521d68d22f710e3d1c",
+      "docs/evidence/g03_public_archives/l02_b5a-projection.tar.xz": "72eb2cc423dcd35da6f19821b7dfadd53d8ffaafb4fbdc56552539543536e11a",
+      "docs/evidence/g03_public_archives/l04_b_bis-projection.tar.xz": "5a555a6736a14371048db586b6a8d360ee4db2386946ce48c85039a00471eadc",
+      "docs/evidence/g03_public_archives/INDEX.md": "a065705886a60c4e8e02957bb36fea88a3fe9ae4afa428a5df2d69903695f24f"
+    },
+    "unchanged_scientific_members": 593,
+    "required_public_checks": [
+      "zip_and_tar_inventory_and_contents_match_the_reviewed_git_export",
+      "recursive_archive_check_passes",
+      "four_restricted_members_and_18_excluded_resources_absent"
+    ]
+  },
+  "release_assets": {
+    "qf_solver-0.3.0-py3-none-any.whl": "beaf5438f9239cd80d6ac82770f54ce1867065d70da4044c967921508824e3fa",
+    "qf_solver-0.3.0.tar.gz": "64f77db16ffe774eae621a28473fa7c1a6ebeaee2233c11245c5488908539a08",
+    "SHA256SUMS": "78e0a496d0e5c0536c4458fa615f23c0dc9cd8ba55de9b8cead5732decca16d5"
+  },
+  "retained_status": {
+    "G03": "FAIL",
+    "WP14": "HOLD_NOT_PROMOTED",
+    "QF-HCT3": "EXPERIMENTAL",
+    "QF-MITC4D-N/D": "RESEARCH"
+  },
+  "zenodo_automatic_archive_authorized": false
+}
