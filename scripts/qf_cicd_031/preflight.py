@@ -88,6 +88,8 @@ def check_intent(intent: dict) -> None:
     if any(fast.get(key) != 0 for key in ("global_solver_calls", "global_assemblies", "global_factorizations")):
         raise PreflightError("fast lane must declare zero global FEM operations")
     reference = intent.get("reference", {})
+    if reference.get("catalogue") != ".github/ci/main-software-scope.json":
+        raise PreflightError("reference catalogue path differs from the reviewed scope")
     if reference.get("global_branch_coverage_min_percent", 0) < 80 or reference.get("p0_min_percent", 0) < 90:
         raise PreflightError("historical coverage thresholds cannot be reduced")
     if set(reference.get("p0_modules", [])) != {"solveur/core/errors.py", "solveur/verification/traceability.py"}:
@@ -171,6 +173,35 @@ def check_required_results(required: list[str], observations: list[dict], *, com
             raise PreflightError("required check did not actually execute successfully: " + name)
 
 
+def check_reference_catalogue(supplied: dict, canonical: dict) -> None:
+    """Require the complete versioned reference scope, including authorized omissions."""
+    if not isinstance(supplied, dict) or not isinstance(canonical, dict):
+        raise PreflightError("reference catalogue must be an object")
+    parts = canonical.get("partitions")
+    nodes = canonical.get("nodeids")
+    omissions = canonical.get("optional_skips", {})
+    if (not isinstance(parts, dict) or not parts or not isinstance(nodes, list) or not nodes
+            or not all(isinstance(item, str) for item in nodes)):
+        raise PreflightError("versioned reference catalogue is incomplete")
+    if not all(isinstance(name, str) and isinstance(items, list) and items
+               and all(isinstance(item, str) for item in items) for name, items in parts.items()):
+        raise PreflightError("versioned reference partitions are invalid")
+    flattened = [item for items in parts.values() for item in items]
+    if len(flattened) != len(set(flattened)) or len(nodes) != len(set(nodes)) or set(flattened) != set(nodes):
+        raise PreflightError("versioned reference catalogue does not cover its cases exactly once")
+    other = supplied.get("partitions")
+    if not isinstance(other, dict) or set(other) != set(parts):
+        raise PreflightError("reference catalogue partition names differ from the versioned scope")
+    for name, expected_nodes in parts.items():
+        actual_nodes = other[name]
+        if (not isinstance(actual_nodes, list) or not all(isinstance(item, str) for item in actual_nodes)
+                or len(actual_nodes) != len(expected_nodes)
+                or set(actual_nodes) != set(expected_nodes)):
+            raise PreflightError("reference catalogue differs from the versioned scope: " + name)
+    if not isinstance(omissions, dict) or supplied.get("optional_skips", {}) != omissions:
+        raise PreflightError("reference catalogue omissions differ from the versioned scope")
+
+
 def check_budget(budget: dict) -> dict:
     """Check additive, explicitly supplied limits, without claiming their authorization."""
     limits, used, planned = (budget.get(name) for name in ("limits", "used", "planned"))
@@ -223,7 +254,7 @@ def live_state(intent: dict, expected_base: str) -> dict:
             "development_effective_rules": 0}
 
 
-def check_changed_paths(root: Path, base: str, candidate: str) -> list[str]:
+def check_changed_paths(root: Path, base: str, candidate: str, profile: str = "infrastructure") -> list[str]:
     try:
         git(root, "merge-base", "--is-ancestor", base, candidate)
     except UnknownError as exc:
@@ -231,14 +262,19 @@ def check_changed_paths(root: Path, base: str, candidate: str) -> list[str]:
     paths = git(root, "diff", "--name-only", base, candidate, "--").splitlines()
     if not paths:
         raise PreflightError("candidate has no changes")
+    if ".github/ci/main-software-scope.json" in paths:
+        raise PreflightError("reference catalogue changed and requires separate Owner review")
     bad = [path for path in paths if path != FAST and not path.startswith(ALLOWED_PREFIXES)]
-    if bad:
+    if profile == "infrastructure" and bad:
         raise PreflightError("candidate changes outside the infrastructure scope: " + ", ".join(bad))
+    if profile not in {"infrastructure", "development"}:
+        raise PreflightError("unknown development preflight profile")
     return paths
 
 
 def plan(root: Path, *, base: str, candidate: str, event: str, target: str,
-         pr_action: str = "opened", new_branch: bool = False, verify_live: bool = True) -> dict:
+         pr_action: str = "opened", new_branch: bool = False, verify_live: bool = True,
+         profile: str = "infrastructure") -> dict:
     if not identity.OID.fullmatch(base) or not identity.OID.fullmatch(candidate):
         raise PreflightError("exact base and candidate commit IDs are required")
     if event == "pull_request" and target != identity.DEVELOPMENT:
@@ -251,7 +287,7 @@ def plan(root: Path, *, base: str, candidate: str, event: str, target: str,
         raise PreflightError("candidate is not the checked-out commit")
     if git(root, "status", "--porcelain=v1", "--untracked-files=normal"):
         raise PreflightError("candidate checkout has uncommitted changes")
-    changes = check_changed_paths(root, base, candidate)
+    changes = check_changed_paths(root, base, candidate, profile)
     intent = read_git_json(root, candidate, INTENT)
     check_intent(intent)
     catalog = check_fast_catalogue(root, candidate)
@@ -273,7 +309,7 @@ def plan(root: Path, *, base: str, candidate: str, event: str, target: str,
         workflow_scan.inspect_default(workflow_scan.workflows_at(root, live["main_sha"]), event)
     except workflow_scan.ScanError as exc:
         raise PreflightError(str(exc)) from exc
-    return {"status": "PASS", "operation": event, "base": base, "candidate": candidate,
+    return {"status": "PASS", "operation": event, "profile": profile, "base": base, "candidate": candidate,
             "tree": git(root, "rev-parse", candidate + "^{tree}"), "target": target,
             "changes": changes, "workflow_plan": triggering, "live": live,
             "fast_tests": len(catalog["tests"]), "fast_budget_minutes": 10,
@@ -291,6 +327,7 @@ def cli() -> int:
     p.add_argument("--target", required=True)
     p.add_argument("--pr-action", default="opened", choices=["opened", "synchronize", "reopened"])
     p.add_argument("--new-branch", action="store_true")
+    p.add_argument("--profile", choices=["infrastructure", "development"], default="infrastructure")
     p.add_argument("--offline", action="store_true")
     s = sub.add_parser("snapshot", help="print a DRAFT snapshot from two exact commits")
     s.add_argument("--root", type=Path, default=Path.cwd())
@@ -316,7 +353,7 @@ def cli() -> int:
         if args.command == "plan":
             output = plan(args.root.resolve(), base=args.base, candidate=args.candidate, event=args.event,
                           target=args.target, pr_action=args.pr_action, new_branch=args.new_branch,
-                          verify_live=not args.offline)
+                          verify_live=not args.offline, profile=args.profile)
         elif args.command == "snapshot":
             output = snapshot.build(args.root.resolve(), args.candidate, args.governance)
         elif args.command == "coverage":
@@ -325,8 +362,19 @@ def cli() -> int:
             expected = bundle["expected_identity"]
             if expected.get("source_commit") != commit or expected.get("source_tree") != tree:
                 raise PreflightError("coverage receipts belong to a different source commit or tree")
-            intent = json.loads((args.root / INTENT).read_text(encoding="utf-8-sig"))
+            if (expected.get("repository") != identity.REPOSITORY
+                    or expected.get("event") not in {"pull_request", "push", "workflow_dispatch"}
+                    or type(expected.get("run_id")) is not int or expected["run_id"] < 1
+                    or type(expected.get("run_attempt")) is not int or expected["run_attempt"] < 1):
+                raise PreflightError("coverage event, repository, run or attempt identity is invalid")
+            intent = read_git_json(args.root, "HEAD", INTENT)
             check_intent(intent)
+            catalogue_path = intent["reference"]["catalogue"]
+            if (not isinstance(catalogue_path, str) or not catalogue_path.startswith(".github/ci/")
+                    or ".." in Path(catalogue_path).parts or "\\" in catalogue_path):
+                raise PreflightError("versioned reference catalogue path is invalid")
+            canonical = read_git_json(args.root, "HEAD", catalogue_path)
+            check_reference_catalogue(bundle["catalogue"], canonical["profiles"]["quality-reference"])
             if set(bundle["p0_modules"]) != set(intent["reference"]["p0_modules"]):
                 raise PreflightError("coverage bundle omits a required P0 module")
             if Path(bundle["source_root"]).resolve() != (args.root / "src").resolve():

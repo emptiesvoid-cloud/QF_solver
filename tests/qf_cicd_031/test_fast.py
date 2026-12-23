@@ -207,6 +207,32 @@ class FastTests(unittest.TestCase):
         with self.assertRaises(workflow_scan.ScanError):
             workflow_scan.plan(base, candidate, event="pull_request", target="working_0.3.1")
 
+    def test_development_profile_admits_a_product_delta_without_executing_it(self):
+        with mock.patch.object(preflight, "git", side_effect=["", "src/solveur/example.py\n"]):
+            self.assertEqual(preflight.check_changed_paths(self.root, A, B, "development"),
+                             ["src/solveur/example.py"])
+        with mock.patch.object(preflight, "git", side_effect=["", "src/solveur/example.py\n"]):
+            with self.assertRaises(preflight.PreflightError):
+                preflight.check_changed_paths(self.root, A, B, "infrastructure")
+        with mock.patch.object(preflight, "git", side_effect=["", ".github/ci/main-software-scope.json\n"]):
+            with self.assertRaises(preflight.PreflightError):
+                preflight.check_changed_paths(self.root, A, B, "development")
+
+    def test_reference_catalogue_cannot_be_silently_reduced(self):
+        canonical = {"nodeids": ["test-a", "test-b"],
+                     "partitions": {"one": ["test-a"], "two": ["test-b"]},
+                     "optional_skips": {"test-b": "reviewed omission"}}
+        supplied = {"partitions": {"one": ["test-a"], "two": ["test-b"]},
+                    "optional_skips": {"test-b": "reviewed omission"}}
+        preflight.check_reference_catalogue(supplied, canonical)
+        supplied["partitions"].pop("two")
+        with self.assertRaises(preflight.PreflightError):
+            preflight.check_reference_catalogue(supplied, canonical)
+        supplied["partitions"]["two"] = ["test-b"]
+        supplied["optional_skips"]["test-b"] = "different reason"
+        with self.assertRaises(preflight.PreflightError):
+            preflight.check_reference_catalogue(supplied, canonical)
+
     def test_fast_workflow_budget_and_permissions_are_sealed(self):
         raw = (ROOT / workflow_scan.FAST_PATH).read_bytes()
         workflow_scan.validate_fast(raw)

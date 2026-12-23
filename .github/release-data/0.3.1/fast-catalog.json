@@ -9,13 +9,13 @@
     "scripts/qf_cicd_031/coverage_gate.py": "da3fcf9753221b5b72c60a3761cd6739ea1343aedf2d8e405f2332182b857c2f",
     "scripts/qf_cicd_031/fast_runner.py": "77ba562c89aeed912de3477f589438832bcdfcc33b24bbb84a42128ffa968f47",
     "scripts/qf_cicd_031/identity.py": "a18cb71e94d9e632075e6194362f23784b2879eea243944f6dd80f78c80ae08e",
-    "scripts/qf_cicd_031/preflight.py": "7f9b1dec174e1938859c9170845d4f8c1cd25b6a4a7405fdfda4830bba980e51",
+    "scripts/qf_cicd_031/preflight.py": "7a3a43951d4e2d0aaa2e32cfd48c3c0665415c5967f03c2e153de145c9cce6b8",
     "scripts/qf_cicd_031/release_checks.py": "ec8f1e7b209a0216eef316d34f70ae0234f9708a82f35cab53df4a075e8ff3bd",
     "scripts/qf_cicd_031/requirements.txt": "88cb1ecdd3885624a6cdecc5b7e4efe3d95ca6dfc8b482571e37dbda1489286f",
     "scripts/qf_cicd_031/snapshot.py": "da1ba022af8f61a05ddded69adbd85d57abc004e560e8fe87caedda52c94c5e1",
     "scripts/qf_cicd_031/workflow_scan.py": "06e1d95702f6cf1d5fc59f515d35119687437c1f118aca33560869acd5d6543d",
     "tests/qf_cicd_031/__init__.py": "7e8c9c81fe71d697f105bac93ccd51b7cf6951072f4861d7aa3328c81baa8113",
-    "tests/qf_cicd_031/test_fast.py": "36d46c6c68781ec215302c5d355546de8b96ea9da0e389a12d3a0afe0253b8a8"
+    "tests/qf_cicd_031/test_fast.py": "6f90a3705a1be5f39a74afb6dd06bc16416efdbd8734555aebf902992da66299"
   },
   "tests": [
     "FastTests.test_additional_possible_workflow_is_refused",
@@ -25,6 +25,7 @@
     "FastTests.test_candidate_metadata_and_artifact_digests",
     "FastTests.test_combines_all_raw_coverage_before_threshold",
     "FastTests.test_default_branch_indirect_listener_is_refused",
+    "FastTests.test_development_profile_admits_a_product_delta_without_executing_it",
     "FastTests.test_development_push_triggers_only_fast_ci",
     "FastTests.test_duplicate_or_not_run_result_is_refused",
     "FastTests.test_existing_historical_workflow_cannot_change",
@@ -45,6 +46,7 @@
     "FastTests.test_product_python_sources_parse_without_execution",
     "FastTests.test_push_merge_identity_is_admitted",
     "FastTests.test_receipt_wrong_event_or_digest_is_refused",
+    "FastTests.test_reference_catalogue_cannot_be_silently_reduced",
     "FastTests.test_reference_thresholds_cannot_be_lowered",
     "FastTests.test_release_intent_preserves_thresholds_and_zero_fem",
     "FastTests.test_required_skipped_or_mismatched_check_is_not_pass",
