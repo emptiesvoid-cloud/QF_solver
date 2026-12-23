@@ -212,10 +212,14 @@ the package version, README, changelog, documentation and `CITATION.cff`
 agree under the `PRE_PUBLICATION` metadata check.
 
 The engineering requirement is met when engineering CI passes against that
-tag's source. Only for version 0.3.0 at source
-`593e6f339d1cc9b389c53a0d55e723ba4cd156b7`, the Owner may instead approve a
-bounded engineering contract in advance and explicitly accept its identified
-local evidence and deferred controls. The local evidence is classified
+tag's source. For the selected 0.3.0 distributions from source
+`47c6a827fd2a36cfa61e08a67bad1a954e776ca5` and tree
+`324b8286d2d01a15fac5da6da8f51774f988e7fb`, the Owner may instead approve the bounded
+engineering contract in advance and explicitly accept its identified local
+evidence and deferred controls. The engineering scope and staging contract
+under `.github/release-data/0.3.0/` must name this exact source and tree.
+The historical source `593e6f339d1cc9b389c53a0d55e723ba4cd156b7` retains the
+original observations and their scope. The local evidence is classified
 LOCAL_UNATTESTED. An HMAC-authenticated manifest binds its contents only and
 does not attest execution. The contract must record actual operations, limits, outcomes
 and provenance. Deferred controls retain their recorded NOT_RUN or SKIPPED

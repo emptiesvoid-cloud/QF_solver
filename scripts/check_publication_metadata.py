@@ -147,8 +147,17 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
             claims = re.findall(r"(?mi)^\*\*Current published release:\*\*\s*`([^`]+)`", page)
             _require(bool(published) and claims == published[:1] and "**Current release documentation:" not in page,
                      f"{path} must distinguish the candidate from the latest published release", failures)
-        _require(f"qf-solver=={version}" not in readme and f"qf-solver=={version}" not in install,
+        # Permit a single, explicitly conditional example in the long description.
+        # An unguarded pin anywhere else (including the install guide) remains an error.
+        pin = f"qf-solver=={version}"
+        example = (
+            f"\n\nFor the examples on this page, use the following pin only if PyPI lists {version}.\n\n"
+            f"```bash\npip install {pin}\n```\n"
+        )
+        _require(pin not in readme.replace(example, "", 1) and pin not in install,
                  "unpublished candidate must not be offered as a PyPI install", failures)
+        _require(not re.search(r"(?i)0\.3\.0 (?:is (?:now )?available (?:on|from) PyPI|is on PyPI)", readme),
+                 "README.md must not claim publication of the candidate", failures)
         for path in PUBLIC_PAGES:
             page = contents[path]
             if path.startswith("docs/"):

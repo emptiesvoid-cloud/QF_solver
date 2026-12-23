@@ -5591,7 +5591,7 @@
         "tests/unit/test_public_package_plan.py": "a9dcd880485b77e4f88a94dd08ff6e6a673c0c07c8828e6952adc567369473f5",
         "tests/unit/test_public_release_audit.py": "53c431ea88c1bd24dca44ef626aa8f656afc6393c564d33a4e3cec96f5eec3be",
         "tests/unit/test_public_volumetric_dataset.py": "86c7543686a9139dd662d247b1543e4fb96195f2a1e03dfa8366eb6527043ebc",
-        "tests/unit/test_publication_metadata_gate.py": "5edac4dce08e6f8192aa955f08cef3f0114cc2e020052bec9df9ad84f87bc4e7",
+        "tests/unit/test_publication_metadata_gate.py": "516e4844d7e622a4716fa20f792f86ad5b235f8778a77bbd966ea046094683e7",
         "tests/unit/test_pypi_030_profile.py": "4717f63a501ae72db43b67be1808ff6510fc254cbb8a14987b1c589114e93b85",
         "tests/unit/test_pypi_release_workflow.py": "1e773b1eb4155b179ea1731e40aaa9acc2855d8bd57f91d82a09e8ed7d587938",
         "tests/unit/test_quad8_nodal_traction.py": "b9492714e211bc62f8b82c5c0bf1675b53ca06d3aebbc77fd39f6686ed3265c8",
@@ -11078,7 +11078,7 @@
         "tests/documentation/test_docs_generation.py::test_generated_manifest_hashes_and_images_are_valid": "optional controlled V&V evidence corpus is not installed"
       },
       "module_sha256": {
-        "tests/documentation/test_docs_generation.py": "e5e87ecd7c1a2844c1e3f8de6cea71ecff5fea2993c639ab6bb0cdb523b33de2"
+        "tests/documentation/test_docs_generation.py": "a2f90349280b0fa7b9c7d39a891d579e62887b2bc08b2372555c3a2a67f846eb"
       }
     },
     "docs-packaging": {

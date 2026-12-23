@@ -12,20 +12,20 @@ import subprocess
 REPOSITORY = "emptiesvoid-cloud/QF_solver"
 PRIVATE_REPOSITORY = "emptiesvoid-cloud/qf0212-pypi-staging-private"
 # Owner-controlled private staging, independently checked against Git blobs.
-PRIVATE_COMMIT = "cd9f225b0ad9efcca2253bf603fe643afed5e5fc"
-PRIVATE_TREE = "c69911587d1b6795fa5caf95cad4ba055e177ec3"
+PRIVATE_COMMIT = "ec2efca86ba9d8b735f4e64f51074b917166e7a8"
+PRIVATE_TREE = "fb971ad0fd292868d7d2721f4e680736d56573c1"
 PRIVATE_DIRECTORY = "qf030-sealed"
 PRIVATE_MANIFEST = "manifest.json"
-SOURCE = "593e6f339d1cc9b389c53a0d55e723ba4cd156b7"
-TREE = "5c20d0556afb12e6458367ebaca2a6067fab78aa"
+SOURCE = "47c6a827fd2a36cfa61e08a67bad1a954e776ca5"
+TREE = "324b8286d2d01a15fac5da6da8f51774f988e7fb"
 WHEEL = "qf_solver-0.3.0-py3-none-any.whl"
 SDIST = "qf_solver-0.3.0.tar.gz"
 ASSETS = {
-    WHEEL: (2219195, "5c388de1b5b6bd64c88d81d039f3ded4fe942b204b373e472ad240b4b659d5e4"),
-    SDIST: (1775767, "94296d929b38c3de974e9ba6e3b58d34a7db142e8ce4fc6b6fdf2382c76c7f4c"),
+    WHEEL: (2226450, "beaf5438f9239cd80d6ac82770f54ce1867065d70da4044c967921508824e3fa"),
+    SDIST: (1799720, "64f77db16ffe774eae621a28473fa7c1a6ebeaee2233c11245c5488908539a08"),
 }
 SUMS = "SHA256SUMS"
-SUMS_SHA256 = "797234e4dfb1d7fd2aecadb49cc9ce449380f0702580813a9b020734e1c6c19a"
+SUMS_SHA256 = "78e0a496d0e5c0536c4458fa615f23c0dc9cd8ba55de9b8cead5732decca16d5"
 
 
 def require(condition: object, message: str) -> None:

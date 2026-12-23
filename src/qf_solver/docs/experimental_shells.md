@@ -1,10 +1,10 @@
-# Experimental shell inputs in the 0.3.0 candidate
+# Experimental shell inputs in QF Solver 0.3.0
 
-At the 2026-12-21 candidate freeze, this document describes an unpublished technical candidate. The historical
+The historical
 `MITC3` and `MITC4` routes keep their own inputs, defaults, and qualification
 boundaries. They are never substituted for the experimental identities.
 
-The candidate reads, saves and inspects three explicit selections using the
+QF Solver 0.3.0 reads, saves and inspects three explicit selections using the
 separate `qf.experimental.shell/1` envelope. QF-HCT3 is `EXPERIMENTAL`;
 QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`. Public input inspection remains
 available for all three; public resolution is closed before assembly. Existing
@@ -151,7 +151,7 @@ canonical object containing `scope`, `binding`, `local` and `origin`; a hash
 computed solely from an unreviewed submitted request is not a visa.
 
 The arguments `campaign_registry` and `attestation_id` cannot open any
-mechanical route in this candidate. For MITC4D, an old favorable result cannot authorize public recovery,
+mechanical route in 0.3.0. For MITC4D, an old favorable result cannot authorize public recovery,
 averaging, element energies or linked exports. Archived
 adverse states can be examined diagnostically. The enriched balance remains
 diagnostic only. A new review and a separate Owner decision would be required
