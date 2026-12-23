@@ -4,52 +4,209 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
+import os
 import json
+import re
 import subprocess
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 REPOSITORY = "emptiesvoid-cloud/QF_solver"
-SOURCE = "bb0c93f0f8ba02aa2c92a756b57afb13b644912f"
+SOURCE = "593e6f339d1cc9b389c53a0d55e723ba4cd156b7"
+SOURCE_TREE = "5c20d0556afb12e6458367ebaca2a6067fab78aa"
+ENGINEERING_WORKFLOW = ".github/workflows/release-engineering-030.yml"
+ENGINEERING_SCOPE = Path(__file__).resolve().parents[1] / ".github/release-data/0.3.0/engineering_scope.json"
+RECEIPT_NAME = "engineering-030-receipt.json"
+MAX_RECEIPT_BYTES = 65536
 PACKAGES = {
-    "qf_solver-0.3.0-py3-none-any.whl": (2218976, "bb8252db17b391ab690f6eacf19fd9a34b9ef1991ae63f755a47955048a9407f"),
-    "qf_solver-0.3.0.tar.gz": (1777124, "df9d678d0cf6a3b8df8ae1c95d7bde067ef472c4fd3c31d856db728e6bf1d45d"),
+    "qf_solver-0.3.0-py3-none-any.whl": (2219195, "5c388de1b5b6bd64c88d81d039f3ded4fe942b204b373e472ad240b4b659d5e4"),
+    "qf_solver-0.3.0.tar.gz": (1775767, "94296d929b38c3de974e9ba6e3b58d34a7db142e8ce4fc6b6fdf2382c76c7f4c"),
 }
-REQUIRED_STEPS = {
-    "Full engineering campaign": {"Full MITC4 benchmarks", "Engineering profile"},
-    "Documentation evidence / ubuntu-latest": {
-        "Controlled meshed benchmarks", "Regenerate controlled documentation evidence", "Documentation Markdown and PDF checks"
+# These labels describe only the approved bounded selection. They do not
+# certify the full historical engineering campaign.
+SCOPE_SHA256 = "1b525d5393a170a5eb0c8029f96f2fcdc5b40729f41810bae1b0237a831e7e6c"
+SCOPE_GROUPS = {
+    "Bounded mechanical verification": {"MITC4 bounded checks": "mitc4", "TET10 bounded checks": "tet10"},
+    "Bounded software verification": {
+        "Compileall bounded checks": "compileall", "Documentation selected checks": "docs_selected",
+        "Documentation overlay checks": "docs_overlay", "Packaging selected checks": "packaging_selected",
     },
-    "WP14 recovered evidence / targeted checks": {"Run the nine previously failing evidence checks"},
+    "WP14 recovered evidence / targeted checks": {"Run the nine previously failing evidence checks": "wp14"},
 }
+ENGINEERING_JOB = "Verify engineering admission only"
+ADMISSION_STEPS = {
+    "Check out governance commit", "Check out exact release source",
+    "Verify engineering admission only", "Upload accepted local evidence receipt",
+}
+PUBLISH_WORKFLOW = ".github/workflows/publish-pypi-030.yml"
 
 
-def verify_engineering(run_id: int, run: dict, job_listing: dict) -> None:
+def canonical_json(value: object) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")
+
+
+def local_evidence_approval() -> dict:
+    reviewed_scope_digest()
+    scope = json.loads(ENGINEERING_SCOPE.read_bytes(), object_pairs_hook=unique_keys)
+    index = {key: scope[key] for key in ("source_sha", "source_tree", "evidence", "omissions", "claims")}
+    return {
+        "kind": "owner_accepts_local_evidence_index",
+        "index_sha256": hashlib.sha256(canonical_json(index)).hexdigest(),
+        "provenance": "LOCAL_UNATTESTED", "execution_on_github": False, "claims": "selected_checks_only",
+    }
+
+
+def accepted_local_receipt(workflow_sha: str, run_id: int, workflow_sha256: str) -> dict:
+    """Describe acceptance of local evidence, without asserting execution or transfer."""
+    return {
+        "kind": "owner_accepted_local_evidence", "schema_version": 3, "repository": REPOSITORY,
+        "workflow_path": ENGINEERING_WORKFLOW, "workflow_sha": workflow_sha,
+        "workflow_sha256": workflow_sha256, "run_id": run_id, "run_attempt": 1,
+        "event": "workflow_dispatch", "ref": "refs/heads/main", "source_sha": SOURCE,
+        "source_tree": SOURCE_TREE, "scope_sha256": reviewed_scope_digest(),
+        "m2_j_operations": 0, "approval_method": "AUTHENTICATED_PROJECT_MANIFEST",
+        "local_evidence_approval": local_evidence_approval(),
+    }
+
+
+def reviewed_workflow_digest(workflow_sha: str, root: Path) -> str:
+    if not isinstance(workflow_sha, str) or not re.fullmatch(r"[a-f0-9]{40}", workflow_sha):
+        raise ValueError("invalid reviewed workflow SHA")
+    blob = subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{workflow_sha}:{ENGINEERING_WORKFLOW}"], cwd=root,
+    )
+    return hashlib.sha256(blob).hexdigest()
+
+
+def verify_publisher_context(runtime: dict, root: Path, workflow_sha: str) -> None:
+    head = subprocess.check_output(["git", "--no-replace-objects", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    if (runtime.get("GITHUB_ACTIONS") != "true" or runtime.get("GITHUB_REPOSITORY") != REPOSITORY
+            or runtime.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or runtime.get("GITHUB_REF") != "refs/heads/main" or runtime.get("GITHUB_RUN_ATTEMPT") != "1"
+            or runtime.get("GITHUB_ACTOR") != "emptiesvoid-cloud"
+            or runtime.get("GITHUB_TRIGGERING_ACTOR") != "emptiesvoid-cloud"
+            or runtime.get("GITHUB_WORKFLOW_REF") != f"{REPOSITORY}/{PUBLISH_WORKFLOW}@refs/heads/main"
+            or workflow_sha == SOURCE or not workflow_sha or workflow_sha != head
+            or runtime.get("GITHUB_SHA") != head or runtime.get("GITHUB_WORKFLOW_SHA") != head):
+        raise ValueError("engineering must use the same reviewed main commit as the publisher")
+
+
+def verify_engineering(
+    run_id: int, run: dict, job_listing: dict, *, workflow_sha: str, workflow_sha256: str,
+    scope_sha256: str, receipt: dict,
+) -> None:
     if (
-        run_id <= 0 or run.get("id") != run_id or run.get("head_sha") != SOURCE
-        or run.get("head_branch") != "main" or run.get("path", "").split("@", 1)[0] != ".github/workflows/quality.yml"
+        type(run_id) is not int or run_id <= 0
+        or not isinstance(workflow_sha, str) or not re.fullmatch(r"[a-f0-9]{40}", workflow_sha)
+        or workflow_sha == SOURCE or not isinstance(workflow_sha256, str)
+        or not re.fullmatch(r"[a-f0-9]{64}", workflow_sha256)
+        or run.get("id") != run_id or run.get("head_sha") != workflow_sha
+        or run.get("head_branch") != "main" or run.get("path") != ENGINEERING_WORKFLOW
         or run.get("repository", {}).get("full_name") != REPOSITORY
+        or run.get("head_repository", {}).get("full_name") != REPOSITORY
+        or run.get("actor", {}).get("login") != "emptiesvoid-cloud"
+        or run.get("triggering_actor", {}).get("login") != "emptiesvoid-cloud"
         or run.get("event") != "workflow_dispatch" or run.get("run_attempt") != 1
         or run.get("status") != "completed" or run.get("conclusion") != "success"
     ):
-        raise ValueError("engineering run must succeed on the exact accepted source")
+        raise ValueError("engineering must succeed on the exact reviewed workflow commit")
+    if scope_sha256 != reviewed_scope_digest():
+        raise ValueError("engineering scope digest differs from the reviewed bounded scope")
+    expected = accepted_local_receipt(workflow_sha, run_id, workflow_sha256)
+    if canonical_json(receipt) != canonical_json(expected):
+        raise ValueError("engineering receipt identity or local acceptance differs")
     jobs = job_listing["jobs"]
-    if job_listing["total_count"] != len(jobs):
-        raise ValueError("engineering job listing is incomplete")
-    for name, required in REQUIRED_STEPS.items():
-        matches = [job for job in jobs if job["name"] == name]
-        if len(matches) != 1:
-            raise ValueError(f"expected exactly one engineering job: {name}")
-        job = matches[0]
-        if (
-            job.get("run_id") != run_id or job.get("run_attempt") != 1 or job.get("head_sha") != SOURCE
-            or job.get("status") != "completed" or job.get("conclusion") != "success"
-        ):
-            raise ValueError(f"engineering job did not succeed on the tagged source: {name}")
-        executed = {step["name"] for step in job["steps"] if step.get("conclusion") == "success"}
-        if not required <= executed:
-            raise ValueError(f"engineering job has missing or unexecuted required steps: {name}")
+    if job_listing["total_count"] != 1 or len(jobs) != 1:
+        raise ValueError("engineering job listing is incomplete or contains unexpected jobs")
+    job = jobs[0]
+    if (job.get("name") != ENGINEERING_JOB or type(job.get("id")) is not int or job["id"] <= 0
+            or job.get("run_id") != run_id or job.get("run_attempt") != 1 or job.get("head_sha") != workflow_sha
+            or job.get("status") != "completed" or job.get("conclusion") != "success"):
+        raise ValueError("engineering admission job did not succeed on the reviewed workflow")
+    for name in ADMISSION_STEPS:
+        matches = [step for step in job["steps"] if step.get("name") == name]
+        if len(matches) != 1 or matches[0].get("conclusion") != "success":
+            raise ValueError(f"engineering admission step missing or unexecuted: {name}")
+
+
+def unique_keys(pairs: list[tuple]) -> dict:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate receipt or scope field")
+    return result
+
+
+def read_receipt(run_id: int, workflow_sha: str) -> dict:
+    name = f"qf030-engineering-receipt-{run_id}-attempt-1"
+    records = api(f"actions/runs/{run_id}/artifacts?per_page=100")
+    if records["total_count"] != len(records["artifacts"]):
+        raise ValueError("engineering artifact listing is incomplete")
+    matches = [record for record in records["artifacts"] if record["name"] == name]
+    if len(matches) != 1:
+        raise ValueError("expected exactly one engineering receipt artifact")
+    record = matches[0]
+    size = record["size_in_bytes"]
+    if record.get("expired") is not False or type(size) is not int or not 0 < size <= MAX_RECEIPT_BYTES:
+        raise ValueError("engineering receipt artifact is expired or oversized")
+    origin = record.get("workflow_run", {})
+    if origin.get("id") != run_id or origin.get("head_sha") != workflow_sha or origin.get("head_branch") != "main":
+        raise ValueError("engineering receipt artifact belongs to another workflow run")
+    artifact_id = record["id"]
+    if type(artifact_id) is not int or artifact_id <= 0:
+        raise ValueError("invalid engineering artifact identity")
+    raw = subprocess.check_output(["gh", "api", f"repos/{REPOSITORY}/actions/artifacts/{artifact_id}/zip"])
+    if len(raw) != size or record.get("digest") != "sha256:" + hashlib.sha256(raw).hexdigest():
+        raise ValueError("engineering receipt artifact bytes differ from GitHub")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        if (len(entries) != 1 or entries[0].filename != RECEIPT_NAME
+                or entries[0].file_size > MAX_RECEIPT_BYTES
+                or (entries[0].external_attr >> 16 & 0o170000) == 0o120000):
+            raise ValueError("engineering artifact must contain only the metadata receipt")
+        receipt = json.loads(archive.read(entries[0]), object_pairs_hook=unique_keys)
+    if not isinstance(receipt, dict):
+        raise ValueError("engineering receipt must be a JSON object")
+    return receipt
+
+
+def reviewed_scope_digest() -> str:
+    raw = ENGINEERING_SCOPE.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SCOPE_SHA256:
+        raise ValueError("engineering scope differs from the reviewed bounded contract")
+    scope = json.loads(raw, object_pairs_hook=unique_keys)
+    if (scope.get("schema_version") != 2 or scope.get("state") != "OWNER_APPROVED_BOUNDED"
+            or scope.get("source_sha") != SOURCE or scope.get("source_tree") != SOURCE_TREE
+            or type(scope.get("m2_j_operations")) is not int or scope["m2_j_operations"] != 0
+            or type(scope.get("runs")) is not int or scope["runs"] != 1
+            or type(scope.get("run_attempt")) is not int or scope["run_attempt"] != 1
+            or scope.get("selection_groups") != SCOPE_GROUPS):
+        raise ValueError("engineering scope does not match the approved bounded identity")
+    limits = scope["limits"]
+    if (limits != {"memory_bytes": 4 * 1024**3, "pids": 64, "cpu_quota_us": 200000,
+                   "cpu_period_us": 100000, "artifact_bytes": 16 * 1024**2,
+                   "max_workload_seconds": 6000, "max_cpu_seconds": 12000}):
+        raise ValueError("engineering scope differs from the Owner resource envelope")
+    ids = {scope_id for steps in SCOPE_GROUPS.values() for scope_id in steps.values()}
+    if set(scope["evidence"]) != ids:
+        raise ValueError("engineering scope lacks exact bounded evidence")
+    expected_counts = {"wp14": 9, "mitc4": 13, "tet10": 8, "compileall": 1,
+                       "docs_selected": 25, "docs_overlay": 4, "packaging_selected": 12}
+    for scope_id, evidence in scope["evidence"].items():
+        if (evidence.get("provenance") != "LOCAL_UNATTESTED"
+                or evidence.get("status") not in {"PASS_LOCAL", "PASS_LOCAL_SUBSET", "PASS_LOCAL_WITH_HISTORICAL_OVERLAY"}
+                or len(evidence.get("checks", [])) != expected_counts[scope_id]
+                or not re.fullmatch(r"[a-f0-9]{64}", evidence.get("receipt_sha256", ""))):
+            raise ValueError("engineering scope contains unreviewed local evidence")
+    if (scope["proof_producer"]["state"] != "AUTHENTICATED_LOCAL_ACCEPTANCE"
+            or scope["proof_producer"]["transfer_state"] != "NOT_DEMONSTRATED"
+            or scope["proof_producer"]["publication_gate"] != "BOUNDED_OWNER_ACCEPTANCE_REQUIRED"
+            or scope["claims"]["qualification"] != "UNCHANGED" or scope["claims"]["G03"] != "UNCLEARED"
+            or scope["claims"]["HCT3"] != "EXPERIMENTAL" or scope["claims"]["MITC4D_N_D"] != "RESEARCH"):
+        raise ValueError("engineering provenance or scientific limitations differ from the reviewed scope")
+    return SCOPE_SHA256
 
 
 def verify_packages(dist: Path) -> None:
@@ -84,17 +241,27 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--engineering-run", type=int)
     mode.add_argument("--publish-directory", type=Path)
+    parser.add_argument("--engineering-workflow-sha")
     args = parser.parse_args()
     try:
         if args.engineering_run is not None:
             run = args.engineering_run
             if run <= 0:
                 raise ValueError("a positive engineering run ID is required")
-            verify_engineering(run, api(f"actions/runs/{run}"), api(f"actions/runs/{run}/jobs?per_page=100"))
+            if args.engineering_workflow_sha is None:
+                raise ValueError("engineering requires the exact reviewed workflow SHA")
+            verify_publisher_context(os.environ, Path.cwd(), args.engineering_workflow_sha)
+            scope_sha256 = reviewed_scope_digest()
+            workflow_sha256 = reviewed_workflow_digest(args.engineering_workflow_sha, Path.cwd())
+            verify_engineering(
+                run, api(f"actions/runs/{run}"), api(f"actions/runs/{run}/attempts/1/jobs?per_page=100"),
+                workflow_sha=args.engineering_workflow_sha, workflow_sha256=workflow_sha256,
+                scope_sha256=scope_sha256, receipt=read_receipt(run, args.engineering_workflow_sha),
+            )
         else:
             verify_packages(args.publish_directory)
             require_version_absent()
-    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as error:
+    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
         parser.exit(1, f"PyPI 0.3.0 precondition failed: {error}\n")
     print("Selected PyPI 0.3.0 precondition verified.")
 

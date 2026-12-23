@@ -207,11 +207,22 @@ PyPI wheel and sdist are a bounded publication channel distinct from the
 GitHub repository's automatically generated source archives. The Owner may
 authorize that channel separately only when the *tagged* source is covered by
 a prospectively committed contract, the strict selected-source and served-docs
-scan passes, the wheel/sdist content and installed-package probes pass, the
-engineering CI passes against that tag's source, and the package version,
-README, changelog, documentation and `CITATION.cff` agree under the
-`PRE_PUBLICATION` metadata check. Following a PyPI-only release, apply
-`POST_PUBLICATION_PYPI` with the verified publication date and asset hashes.
+scan passes, the wheel/sdist content and installed-package probes pass, and
+the package version, README, changelog, documentation and `CITATION.cff`
+agree under the `PRE_PUBLICATION` metadata check.
+
+The engineering requirement is met when engineering CI passes against that
+tag's source. Only for version 0.3.0 at source
+`593e6f339d1cc9b389c53a0d55e723ba4cd156b7`, the Owner may instead approve a
+bounded engineering contract in advance and explicitly accept its identified
+local evidence and deferred controls. The local evidence is classified
+LOCAL_UNATTESTED. An HMAC-authenticated manifest binds its contents only and
+does not attest execution. The contract must record actual operations, limits, outcomes
+and provenance. Deferred controls retain their recorded NOT_RUN or SKIPPED
+status and cannot promote G03, WP14 or scientific qualifications. Following a
+PyPI-only release, the distribution metadata link named `Latest Published Release`
+identifies the latest GitHub Release and may therefore refer to an older version.
+Apply `POST_PUBLICATION_PYPI` with the verified publication date and asset hashes.
 Record a version DOI only after a separate deposit has assigned it and it
 resolves to the verified release. The manual `confirm_publish` input and any PyPI
 environment approval are the final publication decision; a candidate PASS

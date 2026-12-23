@@ -2,24 +2,24 @@
   "profile": "PYPI_030_BOUNDED",
   "package_version": "0.3.0",
   "release_tag": "v0.3.0",
-  "source_sha": "bb0c93f0f8ba02aa2c92a756b57afb13b644912f",
-  "source_tree": "a5dd08c33084dcfe68e8407e32f97fcc91b29177",
+  "source_sha": "593e6f339d1cc9b389c53a0d55e723ba4cd156b7",
+  "source_tree": "5c20d0556afb12e6458367ebaca2a6067fab78aa",
   "tag_object_sha": null,
   "assets": {
     "qf_solver-0.3.0-py3-none-any.whl": {
-      "bytes": 2218976,
-      "sha256": "bb8252db17b391ab690f6eacf19fd9a34b9ef1991ae63f755a47955048a9407f"
+      "bytes": 2219195,
+      "sha256": "5c388de1b5b6bd64c88d81d039f3ded4fe942b204b373e472ad240b4b659d5e4"
     },
     "qf_solver-0.3.0.tar.gz": {
-      "bytes": 1777124,
-      "sha256": "df9d678d0cf6a3b8df8ae1c95d7bde067ef472c4fd3c31d856db728e6bf1d45d"
+      "bytes": 1775767,
+      "sha256": "94296d929b38c3de974e9ba6e3b58d34a7db142e8ce4fc6b6fdf2382c76c7f4c"
     },
     "SHA256SUMS": {
       "bytes": 188,
-      "sha256": "cfa01b3817f146fe00c66a476e5733e9cc36409b74f94a97b2ab175bd0b210fc"
+      "sha256": "797234e4dfb1d7fd2aecadb49cc9ce449380f0702580813a9b020734e1c6c19a"
     }
   },
-  "installation_matrix_sha256": "359531a1822c69a5e2ee145ac7776abf5bf675fa8eebf01ab6f1b71315bda0fc",
+  "installation_matrix_sha256": "8917708ea306269d5b5b914af3404fe98628aaa55f22a796fe35f5625bd55dd4",
   "publication_scope": "SELECTED_DISTRIBUTION",
   "g03": "FAIL_PRESERVED",
   "wp14": "HOLD_NOT_PROMOTED",

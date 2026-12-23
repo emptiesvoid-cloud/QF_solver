@@ -13,7 +13,11 @@ on:
         required: true
         type: string
       expected_tag_object_sha:
-        description: Exact annotated v0.3.0 tag object recorded after creation
+        description: Exact annotated v0.3.0 tag object, required for release staging
+        required: false
+        type: string
+      expected_private_staging_sha:
+        description: Reviewed and pinned private staging commit
         required: true
         type: string
       confirm_publish:
@@ -21,8 +25,13 @@ on:
         required: true
         type: boolean
         default: false
+      confirm_transport_check:
+        description: Verify private staging only, without a tag or publication
+        required: true
+        type: boolean
+        default: false
       engineering_run_id:
-        description: Reviewed quality workflow run including successful tagged-source engineering jobs
+        description: Approved release-engineering workflow run on the exact tagged source
         required: false
         type: string
 
@@ -34,10 +43,71 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  stage:
-    if: ${{ inputs.confirm_stage == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+  transport-check:
+    if: ${{ inputs.confirm_transport_check == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment:
+      name: pypi-030
+    permissions:
+      contents: read
+    env:
+      EXPECTED_WORKFLOW_SHA: ${{ inputs.expected_workflow_sha }}
+      PRIVATE_STAGING_SHA: ${{ inputs.expected_private_staging_sha }}
+      CONFIRM_TRANSPORT_CHECK: ${{ inputs.confirm_transport_check }}
+      CONFIRM_STAGE: ${{ inputs.confirm_stage }}
+      CONFIRM_PUBLISH: ${{ inputs.confirm_publish }}
+      EXPECTED_TAG_OBJECT_SHA: ${{ inputs.expected_tag_object_sha }}
+      ENGINEERING_RUN_ID: ${{ inputs.engineering_run_id }}
+    steps:
+      - name: Check out the reviewed governance source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - name: Verify the exclusive transport context and deploy-key availability
+        env:
+          PRIVATE_STAGING_KEY: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
+          test -n "$PRIVATE_STAGING_KEY"
+          python -B scripts/ci_transport_pypi_030.py check-transport-mode \
+            --expected-workflow-sha "$EXPECTED_WORKFLOW_SHA" --private-sha "$PRIVATE_STAGING_SHA"
+      - name: Check out the exact private staging commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          repository: emptiesvoid-cloud/qf0212-pypi-staging-private
+          ref: ${{ inputs.expected_private_staging_sha }}
+          path: private-staging
+          ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+          ssh-strict: true
+          ssh-known-hosts: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify private Git blobs and sealed asset hashes
+        run: >-
+          python -B scripts/ci_transport_pypi_030.py verify-transport
+          --private-root private-staging --private-sha "$PRIVATE_STAGING_SHA"
+          --expected-workflow-sha "$EXPECTED_WORKFLOW_SHA"
+          --contract .github/release-data/0.3.0/staging_contract.json
+
+  stage:
+    if: ${{ inputs.confirm_transport_check != true && inputs.confirm_stage == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi-030
     permissions:
       contents: read
       actions: read
@@ -71,16 +141,16 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
           test "$(git cat-file -t refs/tags/v0.3.0)" = 'tag'
           test "$(git rev-parse refs/tags/v0.3.0)" = "$EXPECTED_TAG_OBJECT_SHA"
-          test "$(git rev-parse 'refs/tags/v0.3.0^{commit}')" = 'bb0c93f0f8ba02aa2c92a756b57afb13b644912f'
-          test "$(git rev-parse 'refs/tags/v0.3.0^{tree}')" = 'a5dd08c33084dcfe68e8407e32f97fcc91b29177'
+          test "$(git rev-parse 'refs/tags/v0.3.0^{commit}')" = '593e6f339d1cc9b389c53a0d55e723ba4cd156b7'
+          test "$(git rev-parse 'refs/tags/v0.3.0^{tree}')" = '5c20d0556afb12e6458367ebaca2a6067fab78aa'
           test "$(git for-each-ref --format='%(taggername)' refs/tags/v0.3.0)" = 'Quentin Farinazzo'
           test "$(git for-each-ref --format='%(taggeremail)' refs/tags/v0.3.0)" = '<284553195+emptiesvoid-cloud@users.noreply.github.com>'
-          git merge-base --is-ancestor 'bb0c93f0f8ba02aa2c92a756b57afb13b644912f' "$GITHUB_SHA"
+          git merge-base --is-ancestor '593e6f339d1cc9b389c53a0d55e723ba4cd156b7' "$GITHUB_SHA"
 
       - name: Check out the exact tagged candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: bb0c93f0f8ba02aa2c92a756b57afb13b644912f
+          ref: 593e6f339d1cc9b389c53a0d55e723ba4cd156b7
           path: tagged-source
           fetch-depth: 0
           fetch-tags: true
@@ -91,28 +161,45 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Check release and download only the selected files
+      - name: Check the reviewed private pin and deploy-key availability
         env:
-          GH_TOKEN: ${{ github.token }}
+          PRIVATE_STAGING_KEY: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+          PRIVATE_STAGING_SHA: ${{ inputs.expected_private_staging_sha }}
         shell: bash
         run: |
           set -euo pipefail
-          gh release view v0.3.0 --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,assets > "$RUNNER_TEMP/qf030-release.json"
-          python - "$RUNNER_TEMP/qf030-release.json" <<'PY'
-          import json, sys
-          release = json.load(open(sys.argv[1], encoding='utf-8'))
-          expected = {'qf_solver-0.3.0-py3-none-any.whl', 'qf_solver-0.3.0.tar.gz', 'SHA256SUMS'}
-          assets = release.get('assets', [])
-          if (release.get('tagName') != 'v0.3.0' or release.get('isDraft') is not False
-                  or release.get('isPrerelease') is not False):
-              raise SystemExit('Release must be the published v0.3.0 release.')
-          if len(assets) != 3 or {asset['name'] for asset in assets} != expected:
-              raise SystemExit('Release asset set is not exactly the reviewed selection.')
-          PY
-          mkdir "$RUNNER_TEMP/qf030-selected"
-          gh release download v0.3.0 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/qf030-selected" \
-            --pattern 'qf_solver-0.3.0-py3-none-any.whl' \
-            --pattern 'qf_solver-0.3.0.tar.gz' --pattern 'SHA256SUMS'
+          test -n "$PRIVATE_STAGING_KEY"
+          python -B scripts/ci_transport_pypi_030.py check-private-pin --private-sha "$PRIVATE_STAGING_SHA"
+
+      - name: Check out the exact private staging commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          repository: emptiesvoid-cloud/qf0212-pypi-staging-private
+          ref: ${{ inputs.expected_private_staging_sha }}
+          path: private-staging
+          ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+          ssh-strict: true
+          ssh-known-hosts: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+      - name: Verify the sealed originals from the private checkout
+        env:
+          EXPECTED_WORKFLOW_SHA: ${{ inputs.expected_workflow_sha }}
+          PRIVATE_STAGING_SHA: ${{ inputs.expected_private_staging_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B scripts/ci_transport_pypi_030.py stage \
+            --private-root private-staging --private-sha "$PRIVATE_STAGING_SHA" \
+            --expected-workflow-sha "$EXPECTED_WORKFLOW_SHA" --confirm-stage-exact-assets \
+            --output "$RUNNER_TEMP/qf030-selected" \
+            --contract .github/release-data/0.3.0/staging_contract.json
 
       - name: Bind and verify the accepted staging evidence
         env:
@@ -121,8 +208,12 @@ jobs:
         run: |
           set -euo pipefail
           matrix='.github/release-data/0.3.0/installation_matrix.csv'
-          echo '359531a1822c69a5e2ee145ac7776abf5bf675fa8eebf01ab6f1b71315bda0fc  '"$matrix" | sha256sum --check --strict
-          echo '1215c1c76620d238988a2116049b83ce987538ef576e333fd9d33151f176eb38  .github/release-data/0.3.0/staging_contract.json' | sha256sum --check --strict
+          echo '8917708ea306269d5b5b914af3404fe98628aaa55f22a796fe35f5625bd55dd4  '"$matrix" | sha256sum --check --strict
+          echo '1e52c8df0b4c9ccfbe56b2814d05cd70b56a0a061f66068966b9d98ba03e09fa  .github/release-data/0.3.0/staging_contract.json' | sha256sum --check --strict
+          echo '9b7a1de87537bc7713584248ca63e35af9cd0665c6c13a18d2801d420389b0b5  .github/release-data/0.3.0/installation_receipts_index.json' | sha256sum --check --strict
+          python -B scripts/check_pypi_030_receipt_index.py \
+            --contract .github/release-data/0.3.0/staging_contract.json \
+            --matrix "$matrix" --index .github/release-data/0.3.0/installation_receipts_index.json
           python - "$RUNNER_TEMP/qf030-staging-contract.json" <<'PY'
           import json, os, sys
           with open('.github/release-data/0.3.0/staging_contract.json', encoding='utf-8-sig') as stream:
@@ -142,7 +233,9 @@ jobs:
         env:
           ENGINEERING_RUN_ID: ${{ inputs.engineering_run_id }}
           GH_TOKEN: ${{ github.token }}
-        run: python -B scripts/ci_verify_pypi_030.py --engineering-run "$ENGINEERING_RUN_ID"
+        run: >-
+          python -B scripts/ci_verify_pypi_030.py --engineering-run "$ENGINEERING_RUN_ID"
+          --engineering-workflow-sha "$GITHUB_SHA"
 
       - name: Save exactly the verified packages
         id: upload
@@ -155,17 +248,37 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-  publish:
+  authorize:
     needs: stage
     if: ${{ inputs.confirm_publish == true && needs.stage.result == 'success' && needs.stage.outputs.artifact_id != '' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     environment:
       name: pypi-030
+    permissions: {}
+    outputs:
+      artifact_id: ${{ steps.bind.outputs.artifact_id }}
+    steps:
+      - name: Bind final Owner approval to the verified artifact
+        id: bind
+        env:
+          ARTIFACT_ID: ${{ needs.stage.outputs.artifact_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          echo "artifact_id=$ARTIFACT_ID" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: [stage, authorize]
+    if: ${{ inputs.confirm_publish == true && needs.stage.result == 'success' && needs.authorize.result == 'success' && needs.stage.outputs.artifact_id != '' && needs.authorize.outputs.artifact_id == needs.stage.outputs.artifact_id && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
       url: https://pypi.org/project/qf-solver/0.3.0/
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -173,7 +286,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          artifact-ids: ${{ needs.stage.outputs.artifact_id }}
+          artifact-ids: ${{ needs.authorize.outputs.artifact_id }}
           merge-multiple: true
           path: ${{ runner.temp }}/qf030-upload
       - name: Verify the two packages again and check for a version conflict
@@ -186,7 +299,9 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.3.0" --jq '.object.type + ":" + .object.sha')" = "tag:$EXPECTED_TAG_OBJECT_SHA"
           python -B scripts/ci_verify_pypi_030.py --publish-directory "$RUNNER_TEMP/qf030-upload"
-      - name: Publish the accepted bytes using Trusted Publishing
+      - name: Publish the accepted bytes using the existing PyPI environment
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33
         with:
+          user: __token__
+          password: ${{ secrets.PYPI_API_TOKEN }}
           packages-dir: ${{ runner.temp }}/qf030-upload
