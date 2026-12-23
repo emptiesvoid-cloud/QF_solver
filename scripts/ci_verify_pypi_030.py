@@ -15,19 +15,19 @@ import zipfile
 from pathlib import Path
 
 REPOSITORY = "emptiesvoid-cloud/QF_solver"
-SOURCE = "593e6f339d1cc9b389c53a0d55e723ba4cd156b7"
-SOURCE_TREE = "5c20d0556afb12e6458367ebaca2a6067fab78aa"
+SOURCE = "47c6a827fd2a36cfa61e08a67bad1a954e776ca5"
+SOURCE_TREE = "324b8286d2d01a15fac5da6da8f51774f988e7fb"
 ENGINEERING_WORKFLOW = ".github/workflows/release-engineering-030.yml"
 ENGINEERING_SCOPE = Path(__file__).resolve().parents[1] / ".github/release-data/0.3.0/engineering_scope.json"
 RECEIPT_NAME = "engineering-030-receipt.json"
 MAX_RECEIPT_BYTES = 65536
 PACKAGES = {
-    "qf_solver-0.3.0-py3-none-any.whl": (2219195, "5c388de1b5b6bd64c88d81d039f3ded4fe942b204b373e472ad240b4b659d5e4"),
-    "qf_solver-0.3.0.tar.gz": (1775767, "94296d929b38c3de974e9ba6e3b58d34a7db142e8ce4fc6b6fdf2382c76c7f4c"),
+    "qf_solver-0.3.0-py3-none-any.whl": (2226450, "beaf5438f9239cd80d6ac82770f54ce1867065d70da4044c967921508824e3fa"),
+    "qf_solver-0.3.0.tar.gz": (1799720, "64f77db16ffe774eae621a28473fa7c1a6ebeaee2233c11245c5488908539a08"),
 }
 # These labels describe only the approved bounded selection. They do not
 # certify the full historical engineering campaign.
-SCOPE_SHA256 = "1b525d5393a170a5eb0c8029f96f2fcdc5b40729f41810bae1b0237a831e7e6c"
+SCOPE_SHA256 = "ce3fa21538e7fbb7440efeba5cc8755dc24f7f2d9281ac2f54c10a1255a3817b"
 SCOPE_GROUPS = {
     "Bounded mechanical verification": {"MITC4 bounded checks": "mitc4", "TET10 bounded checks": "tet10"},
     "Bounded software verification": {
@@ -51,7 +51,8 @@ def canonical_json(value: object) -> bytes:
 def local_evidence_approval() -> dict:
     reviewed_scope_digest()
     scope = json.loads(ENGINEERING_SCOPE.read_bytes(), object_pairs_hook=unique_keys)
-    index = {key: scope[key] for key in ("source_sha", "source_tree", "evidence", "omissions", "claims")}
+    keys = ("source_sha", "source_tree", "historical_origin", "evidence", "omissions", "claims")
+    index = {key: scope[key] for key in keys}
     return {
         "kind": "owner_accepts_local_evidence_index",
         "index_sha256": hashlib.sha256(canonical_json(index)).hexdigest(),

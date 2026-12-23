@@ -102,6 +102,18 @@ jobs:
           --expected-workflow-sha "$EXPECTED_WORKFLOW_SHA"
           --contract .github/release-data/0.3.0/staging_contract.json
 
+      - name: Verify the bound 16-installation index
+        shell: bash
+        run: |
+          set -euo pipefail
+          matrix='.github/release-data/0.3.0/installation_matrix.csv'
+          echo 'bf8fa75eb9652c65f78445469f19067c71330424d7a7ec7e63efefa596d96b25  '"$matrix" | sha256sum --check --strict
+          echo 'd9a541a2b3cc5f7d0fa88e6fda420fa07bebd4763e8c73f64779cadf4adaed10  .github/release-data/0.3.0/staging_contract.json' | sha256sum --check --strict
+          echo '54b2be8ad89a0eaa6ef017171aa28e7e101f5e0c42c095af3dd4bac640ae277b  .github/release-data/0.3.0/installation_receipts_index.json' | sha256sum --check --strict
+          python -B scripts/check_pypi_030_receipt_index.py \
+            --contract .github/release-data/0.3.0/staging_contract.json \
+            --matrix "$matrix" --index .github/release-data/0.3.0/installation_receipts_index.json
+
   stage:
     if: ${{ inputs.confirm_transport_check != true && inputs.confirm_stage == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
@@ -141,16 +153,16 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
           test "$(git cat-file -t refs/tags/v0.3.0)" = 'tag'
           test "$(git rev-parse refs/tags/v0.3.0)" = "$EXPECTED_TAG_OBJECT_SHA"
-          test "$(git rev-parse 'refs/tags/v0.3.0^{commit}')" = '593e6f339d1cc9b389c53a0d55e723ba4cd156b7'
-          test "$(git rev-parse 'refs/tags/v0.3.0^{tree}')" = '5c20d0556afb12e6458367ebaca2a6067fab78aa'
+          test "$(git rev-parse 'refs/tags/v0.3.0^{commit}')" = '47c6a827fd2a36cfa61e08a67bad1a954e776ca5'
+          test "$(git rev-parse 'refs/tags/v0.3.0^{tree}')" = '324b8286d2d01a15fac5da6da8f51774f988e7fb'
           test "$(git for-each-ref --format='%(taggername)' refs/tags/v0.3.0)" = 'Quentin Farinazzo'
           test "$(git for-each-ref --format='%(taggeremail)' refs/tags/v0.3.0)" = '<284553195+emptiesvoid-cloud@users.noreply.github.com>'
-          git merge-base --is-ancestor '593e6f339d1cc9b389c53a0d55e723ba4cd156b7' "$GITHUB_SHA"
+          git merge-base --is-ancestor '47c6a827fd2a36cfa61e08a67bad1a954e776ca5' "$GITHUB_SHA"
 
       - name: Check out the exact tagged candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: 593e6f339d1cc9b389c53a0d55e723ba4cd156b7
+          ref: 47c6a827fd2a36cfa61e08a67bad1a954e776ca5
           path: tagged-source
           fetch-depth: 0
           fetch-tags: true
@@ -208,9 +220,9 @@ jobs:
         run: |
           set -euo pipefail
           matrix='.github/release-data/0.3.0/installation_matrix.csv'
-          echo '8917708ea306269d5b5b914af3404fe98628aaa55f22a796fe35f5625bd55dd4  '"$matrix" | sha256sum --check --strict
-          echo '1e52c8df0b4c9ccfbe56b2814d05cd70b56a0a061f66068966b9d98ba03e09fa  .github/release-data/0.3.0/staging_contract.json' | sha256sum --check --strict
-          echo '9b7a1de87537bc7713584248ca63e35af9cd0665c6c13a18d2801d420389b0b5  .github/release-data/0.3.0/installation_receipts_index.json' | sha256sum --check --strict
+          echo 'bf8fa75eb9652c65f78445469f19067c71330424d7a7ec7e63efefa596d96b25  '"$matrix" | sha256sum --check --strict
+          echo 'd9a541a2b3cc5f7d0fa88e6fda420fa07bebd4763e8c73f64779cadf4adaed10  .github/release-data/0.3.0/staging_contract.json' | sha256sum --check --strict
+          echo '54b2be8ad89a0eaa6ef017171aa28e7e101f5e0c42c095af3dd4bac640ae277b  .github/release-data/0.3.0/installation_receipts_index.json' | sha256sum --check --strict
           python -B scripts/check_pypi_030_receipt_index.py \
             --contract .github/release-data/0.3.0/staging_contract.json \
             --matrix "$matrix" --index .github/release-data/0.3.0/installation_receipts_index.json

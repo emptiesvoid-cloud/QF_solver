@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "state": "OWNER_APPROVED_BOUNDED",
-  "source_sha": "593e6f339d1cc9b389c53a0d55e723ba4cd156b7",
-  "source_tree": "5c20d0556afb12e6458367ebaca2a6067fab78aa",
+  "source_sha": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+  "source_tree": "324b8286d2d01a15fac5da6da8f51774f988e7fb",
   "m2_j_operations": 0,
   "runs": 1,
   "run_attempt": 1,
@@ -269,7 +269,7 @@
     "state": "AUTHENTICATED_LOCAL_ACCEPTANCE",
     "transfer_state": "NOT_DEMONSTRATED",
     "publication_gate": "BOUNDED_OWNER_ACCEPTANCE_REQUIRED",
-    "reason": "The reviewed workflow authenticates acceptance of the local index only. It does not attest execution or transfer."
+    "reason": "The workflow authenticates acceptance of the bounded historical index under the reviewed release identity. It supplies no new execution or complete engineering qualification."
   },
   "claims": {
     "scope": "selected_checks_only",
@@ -278,5 +278,30 @@
     "HCT3": "EXPERIMENTAL",
     "MITC4D_N_D": "RESEARCH",
     "M2_J": "NO_OPERATIONS"
+  },
+  "historical_origin": {
+    "source_sha": "593e6f339d1cc9b389c53a0d55e723ba4cd156b7",
+    "source_tree": "5c20d0556afb12e6458367ebaca2a6067fab78aa",
+    "original_scope_sha256": "1b525d5393a170a5eb0c8029f96f2fcdc5b40729f41810bae1b0237a831e7e6c",
+    "identical_git_objects": {
+      "src/solveur": "0edca44e640877fc22f391a64d919ec7fa8eeeb6",
+      "src/qf_solver/experimental": "86fca1b58bf315cd8024507b79980f5b28922fcc",
+      "src/qf_solver/archive_tools": "7c9dbf938ecf3d5c572e9879da8ed323ef4e265e",
+      "examples": "bc9a4360212b92cc44172b18a89aba720dbc4f08",
+      "qualification": "3423722900a032d8d372ad91e93982af777dd522",
+      "docs": "464227e0ec850f00344a0395d20b19a11da5ab94",
+      "research": "c131ce46a626ec6e55191d8248e2f1ab5b0483a0",
+      "requirements": "3ca08c04ffeaba654d2a9927b90c9729f7342000",
+      "tests/verification": "99e6116cbef1ffe311d432fc3a33789d310465c7",
+      "pyproject.toml": "c83c291006cb562799daf4547de24d14c6dcd478",
+      "MANIFEST.in": "367d677a5338b236db587db93fb301c35f340138",
+      "qf_solver.py": "d6ac7b5df6def30de74deba62796f846be68581e"
+    },
+    "installed_editorial_guides": [
+      "src/qf_solver/docs/candidate_examples.md",
+      "src/qf_solver/docs/experimental_shells.md"
+    ],
+    "execution_at_release_source_claimed": false,
+    "transfer_boundary": "The historical observations apply to the identified unchanged scientific inputs. Installed editorial guides and governance differ. Historical software and overlay receipts keep their original provenance. The authenticated run accepts this index and executes no engineering checks."
   }
 }

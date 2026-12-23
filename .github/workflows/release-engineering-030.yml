@@ -35,7 +35,7 @@ jobs:
       - name: Check out exact release source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 593e6f339d1cc9b389c53a0d55e723ba4cd156b7
+          ref: 47c6a827fd2a36cfa61e08a67bad1a954e776ca5
           path: release-source
           fetch-depth: 1
           persist-credentials: false

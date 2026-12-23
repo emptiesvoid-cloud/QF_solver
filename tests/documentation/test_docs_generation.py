@@ -84,7 +84,13 @@ def test_public_release_status_copy_distinguishes_release_and_tagged_source() ->
     assert "0.2.12 candidate remains unpublished" not in readme
     assert "0.2.11 is a **candidate, not yet published**" not in readme
     assert "`0.2.8` — release candidate; not published" not in readme
-    assert "Git tag" in readme and "v0.2.12" in readme
+    # Identify the historical Git tag by the complete source URI and its context.
+    assert (
+        "For historical reproduction only, the package pin is `qf-solver==0.2.12` "
+        "and the source reference is `git+https://github.com/emptiesvoid-cloud/QF_solver.git@v0.2.12`."
+    ) in normalized_readme
+    assert "only if PyPI lists 0.3.0." in normalized_readme
+    assert "pip install qf-solver==0.3.0" in readme
     assert "QF Solver 0.2.12 is the current documentation baseline for `main`" in normalized_roadmap
     assert "current published release" in normalized_roadmap
     assert "WP12_CLOSED_BOUNDED_FOR_0_2_12_ALPHA" in normalized_roadmap
