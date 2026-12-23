@@ -201,6 +201,9 @@ def test_unpublished_030_names_the_actual_published_version(tmp_path: Path) -> N
     for relative, old, new, diagnostic in (
         ("README.md", "QF Solver 0.3.0 is a bounded release", "QF Solver 0.3.0 has an unspecified scope", "bounded release scope"),
         ("README.md", "**QF Solver 0.3.0", "The current QF Solver release is `0.3.0`.\n\n**QF Solver 0.3.0", "current release claim"),
+        ("README.md", "only if PyPI lists 0.3.0", "to install now", "PyPI install"),
+        ("README.md", "pip install qf-solver==0.3.0", "pip install qf-solver==0.3.0\npip install qf-solver==0.3.0", "PyPI install"),
+        ("README.md", "QF Solver computes", "0.3.0 is available on PyPI. QF Solver computes", "claim publication"),
         ("docs/index.md", "Current published release:** `0.2.12`", "Current published release:** `0.3.0`", "distinguish"),
         ("docs/index.md", "Candidate documentation", "Current release documentation", "distinguish"),
         ("docs/getting-started/installation.md", "0.3.0-candidate", "0.2.12", "front matter"),
