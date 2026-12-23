@@ -1,6 +1,4 @@
-# Example inputs in the unpublished 0.3.0 candidate
-
-Publication status is recorded at the 2026-12-21 candidate freeze.
+# Example inputs in QF Solver 0.3.0
 
 Wheel data files are installed beneath the environment prefix, generally
 `<sys.prefix>/examples/`; obtain the prefix with `python -c "import sys; print(sys.prefix)"`.
@@ -18,7 +16,7 @@ completed analysis do not grant a general qualification.
 | New shell selection | `examples/experimental_shell_hct3_inspect.json`, `experimental_shell_mitc4d_n_inspect.json`, `experimental_shell_mitc4d_d_inspect.json` | Read and inspect only. QF-HCT3 is `EXPERIMENTAL`; QF-MITC4D-N/D are `RESEARCH`. Public resolution is closed for all three; MITC4D validated exports remain closed even with a reviewed registry. See [the shell guide](experimental_shells.md). |
 | HCT3 frozen B1 input | `examples/experimental_shell_hct3_b1.json`; SHA-256 `e3e5cc55ccf17a16055e4d290e5674c01a1d5916389569a83b46dc05bd5c4ec6` | Exact documented plate geometry, material, analytic load and support; inspection only. Prior fixed-state replays on Windows and Linux do not establish a new solve on this wheel. |
 | Frozen HEX8-L1 | `examples/j7_hex8_l1_16/model.json` | Exact J7 input, SHA-256 `827bd5cdad860fd9d52097f170b871be7a95a7c4d0e5d7f420769b8efb8a150a`. Only its recorded signed weighted tip UZ has the cited bounded status; no extension to other geometries or dynamics. |
-| HEX8-EAS | `examples/hex8_eas_inspect.json` selects `HEX8_EAS_EXPERIMENTAL` in a one-element, homogeneous isotropic, small-strain, direct linear-static input. | Illustrative experimental input; no new solve has been run for this candidate. This is not a general EAS qualification; preserve the historical failed cases. See the [versioned route documentation](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/docs/verification/hex8-eas-experimental-route-2026-11-25.md). |
+| HEX8-EAS | `examples/hex8_eas_inspect.json` selects `HEX8_EAS_EXPERIMENTAL` in a one-element, homogeneous isotropic, small-strain, direct linear-static input. | Illustrative experimental input; no new solve was recorded for this example. This is not a general EAS qualification; preserve the historical failed cases. See the [versioned route documentation](https://github.com/emptiesvoid-cloud/QF_solver/blob/1a554fbddda001d610e07f93f492c24faf1301fb/docs/verification/hex8-eas-experimental-route-2026-11-25.md). |
 | Frozen HEX20 L2 | `examples/hex20_regular_l2/regular-l2.json`; its `check.py` default validates the model without solving. | Exact model SHA-256 `97b589bd793697c5d6513cf390bb250459f66b0d4fa3f5fc8491ba436ba3eb78`; the formal scope applies only to the recorded model and conditions. |
 | Dynamics | `examples/tet4_transient_dynamic.json`, `tet4_harmonic_response.json`, `mitc3_newmark_cantilever.json` | Direct and reduced routes have separate applicability and evidence. |
 | Nonlinear | `examples/tet4_nonlinear_static.json`, `tet4_geometric_nonlinear_static.json`, `tet4_elastoplastic_static.json` | Inspect warnings and route-specific evidence. |
