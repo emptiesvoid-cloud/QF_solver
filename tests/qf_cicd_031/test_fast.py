@@ -167,6 +167,22 @@ class FastTests(unittest.TestCase):
         result = workflow_scan.plan(base, candidate, event="pull_request", target="working_0.3.1")
         self.assertEqual([x["path"] for x in result["triggered"]], [workflow_scan.FAST_PATH])
 
+    def test_synchronize_reports_legacy_job_skipped_by_exact_guard(self):
+        base, candidate = self.workflow_maps()
+        raw = (ROOT / workflow_scan.LEGACY_SYNTHETIC).read_bytes()
+        base[workflow_scan.LEGACY_SYNTHETIC] = raw
+        candidate[workflow_scan.LEGACY_SYNTHETIC] = raw
+        result = workflow_scan.plan(base, candidate, event="pull_request", target="working_0.3.1",
+                                    pr_action="synchronize")
+        row = next(item for item in result["triggered"] if item["path"] == workflow_scan.LEGACY_SYNTHETIC)
+        self.assertEqual(row["expected_job"], "SKIPPED_BY_EXACT_BASE_GUARD")
+        changed = raw.replace(b"base.ref == 'main'", b"base.ref != 'main'")
+        self.assertNotEqual(changed, raw)
+        base[workflow_scan.LEGACY_SYNTHETIC] = candidate[workflow_scan.LEGACY_SYNTHETIC] = changed
+        with self.assertRaises(workflow_scan.ScanError):
+            workflow_scan.plan(base, candidate, event="pull_request", target="working_0.3.1",
+                               pr_action="synchronize")
+
     def test_development_push_triggers_only_fast_ci(self):
         base, candidate = self.workflow_maps()
         result = workflow_scan.plan(base, candidate, event="push", target="working_0.3.1")

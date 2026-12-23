@@ -40,6 +40,8 @@ Le profil par défaut `infrastructure` limite le delta à la présente infrastru
 
 Une modification du catalogue historique de référence est bloquée dans les deux profils et nécessite une revue Owner distincte. La comparaison à un catalogue candidat ne prouve pas à elle seule son approbation ou l'authenticité des reçus.
 
+Un événement `synchronize` vers `working_0.3.1` déclenche aussi l'ancien workflow `pr132-ci-supervisor-synthetic.yml`. Son unique job ne peut être considéré comme ignoré que si sa condition historique exacte est intacte et que la base réelle est `working_0.3.1` : elle exige notamment la PR 132 et la base `main`. Le prévol signale alors `SKIPPED_BY_EXACT_BASE_GUARD`, jamais un PASS de ce job ; toute condition différente bloque pour revue. Son script historique est un essai synthétique de superviseur, pas une campagne FEM. Vérifier après l'événement les états effectivement reçus.
+
 `PASS` ne couvre que l'événement de développement prévu. `FAIL` donne cause et action ; `UNKNOWN`, y compris le mode `--offline` ou une API indisponible, interdit de déduire une autorisation. La sortie ne remplace ni les confirmations GitHub ni une décision Owner. Ne pas répéter automatiquement un run ni pousser une mise à jour de PR si l'événement supplémentaire n'est pas couvert par le mandat.
 
 Autres sous-commandes :

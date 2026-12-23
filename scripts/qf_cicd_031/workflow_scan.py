@@ -14,6 +14,14 @@ class ScanError(ValueError):
 
 FAST_PATH = ".github/workflows/qf-031-fast.yml"
 FAST_NAME = "QF 0.3.1 bounded fast CI"
+LEGACY_SYNTHETIC = ".github/workflows/pr132-ci-supervisor-synthetic.yml"
+LEGACY_GUARD = (
+    "github.event_name == 'pull_request' && github.event.number == 132 && "
+    "github.repository == 'emptiesvoid-cloud/QF_solver' && "
+    "github.event.pull_request.base.ref == 'main' && "
+    "github.event.pull_request.head.ref == 'docs/post-release-0212-consistency' && "
+    "github.event.pull_request.head.repo.full_name == github.repository"
+)
 DEFAULT_PR_TYPES = {"opened", "synchronize", "reopened"}
 EXPECTED_USES = {
     "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
@@ -196,6 +204,16 @@ def inspect_default(workflows: dict[str, bytes], event: str) -> None:
             raise ScanError("default-branch branch-creation listener requires review: " + path)
 
 
+def known_synthetic_skip(path: str, doc: dict, event: str, target: str, action: str) -> bool:
+    """Only the exact historical job guard can prove a skip on the development PR."""
+    jobs = doc.get("jobs")
+    return (path == LEGACY_SYNTHETIC and event == "pull_request" and action == "synchronize"
+            and target == "working_0.3.1" and doc.get("name") == "PR 132 synthetic CI supervisor probe"
+            and isinstance(jobs, dict) and set(jobs) == {"synthetic-probe"}
+            and isinstance(jobs["synthetic-probe"], dict)
+            and jobs["synthetic-probe"].get("if") == LEGACY_GUARD)
+
+
 def plan(base: dict[str, bytes], candidate: dict[str, bytes], *, event: str, target: str,
          pr_action: str = "opened", new_branch: bool = False) -> dict:
     if event not in {"push", "pull_request"}:
@@ -213,7 +231,10 @@ def plan(base: dict[str, bytes], candidate: dict[str, bytes], *, event: str, tar
     for path, raw in sorted(candidate.items()):
         doc = parse_workflow(raw)
         if event_matches(doc, event, target, pr_action):
-            triggered.append({"path": path, "event": event, "name": doc.get("name", "")})
+            entry = {"path": path, "event": event, "name": doc.get("name", "")}
+            if known_synthetic_skip(path, doc, event, target, pr_action):
+                entry["expected_job"] = "SKIPPED_BY_EXACT_BASE_GUARD"
+            triggered.append(entry)
         # A branch-creation event is considered even when the caller cannot prove
         # whether this push creates the branch.
         if event == "push" and event_matches(doc, "create", target):
@@ -225,11 +246,12 @@ def plan(base: dict[str, bytes], candidate: dict[str, bytes], *, event: str, tar
             doc = parse_workflow(raw)
             if event_matches(doc, "pull_request_target", target, pr_action):
                 triggered.append({"path": path, "event": "pull_request_target", "name": doc.get("name", "")})
-    others = [item for item in triggered if item["path"] != FAST_PATH or item["event"] != event]
+    others = [item for item in triggered if (item["path"] != FAST_PATH or item["event"] != event)
+              and item.get("expected_job") != "SKIPPED_BY_EXACT_BASE_GUARD"]
     if others:
         raise ScanError("additional workflow may trigger: " + ", ".join(x["path"] for x in others))
     expected = event == "pull_request" and target == "working_0.3.1" or event == "push" and target == "working_0.3.1"
-    if expected and len(triggered) != 1:
+    if expected and len([item for item in triggered if item["path"] == FAST_PATH and item["event"] == event]) != 1:
         raise ScanError("required fast workflow will not be triggered")
     return {"event": event, "target": target, "triggered": triggered,
             "fast_workflow_sha256": hashlib.sha256(candidate[FAST_PATH]).hexdigest(),

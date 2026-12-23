@@ -13,9 +13,9 @@
     "scripts/qf_cicd_031/release_checks.py": "ec8f1e7b209a0216eef316d34f70ae0234f9708a82f35cab53df4a075e8ff3bd",
     "scripts/qf_cicd_031/requirements.txt": "88cb1ecdd3885624a6cdecc5b7e4efe3d95ca6dfc8b482571e37dbda1489286f",
     "scripts/qf_cicd_031/snapshot.py": "da1ba022af8f61a05ddded69adbd85d57abc004e560e8fe87caedda52c94c5e1",
-    "scripts/qf_cicd_031/workflow_scan.py": "06e1d95702f6cf1d5fc59f515d35119687437c1f118aca33560869acd5d6543d",
+    "scripts/qf_cicd_031/workflow_scan.py": "5adaa93e32b6b5ab4003dab1ea590bd1905bb77ea6fcfff376dcfc3deee0bc32",
     "tests/qf_cicd_031/__init__.py": "7e8c9c81fe71d697f105bac93ccd51b7cf6951072f4861d7aa3328c81baa8113",
-    "tests/qf_cicd_031/test_fast.py": "6f90a3705a1be5f39a74afb6dd06bc16416efdbd8734555aebf902992da66299"
+    "tests/qf_cicd_031/test_fast.py": "8f336cb8d7d46c9c7924642a2b0a2afc07ee9d5f8024ef71d5068d83b216503a"
   },
   "tests": [
     "FastTests.test_additional_possible_workflow_is_refused",
@@ -52,6 +52,7 @@
     "FastTests.test_required_skipped_or_mismatched_check_is_not_pass",
     "FastTests.test_snapshot_schema_and_source_mismatch",
     "FastTests.test_source_and_governance_snapshot_are_distinct",
+    "FastTests.test_synchronize_reports_legacy_job_skipped_by_exact_guard",
     "FastTests.test_wrong_parent_and_branch_are_rejected"
   ]
 }
