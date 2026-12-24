@@ -3,4 +3,4 @@
 DISPLAY_NAME = "QF_solver"
 DISTRIBUTION_NAME = "qf-solver"
 PRIMARY_CLI = "qf-solver"
-__version__ = "0.3.0"
+__version__ = "0.3.1"

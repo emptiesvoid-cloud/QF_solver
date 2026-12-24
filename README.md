@@ -1,5 +1,7 @@
 # QF Solver
 
+> La branche de développement prépare une candidate corrective 0.3.1 non publiée. Son périmètre et ses limites figurent dans le [dossier de correction](docs/verification/external-audit-031.md).
+
 **Open-source finite element analysis for computational structural mechanics in Python**
 
 QF Solver computes displacements, stresses, natural modes and time histories from a structural model. You can follow a load from its definition in JSON through numerical integration, sparse assembly and the linear or nonlinear solve to the reactions at the supports. The same Python interface lets you inspect the mesh, check whether a method applies and trace a result back to its inputs.

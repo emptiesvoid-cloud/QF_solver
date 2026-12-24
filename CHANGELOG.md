@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — candidate non publiée
+
+Corrections mécaniques en cours de validation. Voir les [notes proposées](docs/whats-new/0.3.1-draft.md) et le [dossier des témoins](docs/verification/external-audit-031.md).
+
 ## 0.3.0 - Bounded release
 
 This entry describes the changes since 0.2.12 and the limits of the selected 0.3.0 distributions.
