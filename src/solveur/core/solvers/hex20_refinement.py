@@ -69,7 +69,8 @@ def refine(model, plan, reduction, loads, displacement, solver, info):
     trials = 0
     if before:
         increment, correction = solver.solve(
-            reduction.matrix, -residual[free], method=info.method, parameters=model.analysis.parameters
+            reduction.matrix, -residual[free], method=info.method,
+            parameters={**model.analysis.parameters, "_exact_direct_refinement": True},
         )
         if not correction.converged:
             raise NumericalConvergenceError("HEX20 quadrature defect correction did not converge.")
