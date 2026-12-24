@@ -99,3 +99,28 @@ The separate experimental [`campbell` route](campbell.md) orchestrates
 multiple `rotating_modal` solves and reports modal association and ambiguity;
 it does not change the WP05 physical formulation or imply general rotordynamics
 support.
+
+
+## Limitation de la candidate 0.3.1
+
+Le champ de diagnostic `gyroscopic_scope` identifie la contribution
+gyroscopique des disques et l'absence de contribution distribuée de l'arbre.
+À vitesse non nulle, les branches calculées peuvent omettre un dédoublement
+important des modes de flexion. Une étude de sensibilité mécanique et une
+comparaison indépendante sont nécessaires pour chaque application.
+Aucun seuil universel d'épaisseur ne permet de conclure.
+
+Une extension à étudier consiste à intégrer sur chaque élément l'opérateur
+antisymétrique de couplage des rotations transverses. Pour une section
+circulaire homogène, une proposition compatible avec la convention de signe
+du disque est
+
+$$
+G_e=-\int_0^L \rho(I_y+I_z)
+(N^T N)\otimes [a]_\times\,dx.
+$$
+
+`a` désigne l'axe unitaire et `N` les fonctions de forme des rotations.
+Cette proposition n'est pas assemblée par la route de production. Elle doit
+faire l'objet d'une dérivation indépendante, de tests de changement de repère
+et de comparaisons des branches avant et arrière.
