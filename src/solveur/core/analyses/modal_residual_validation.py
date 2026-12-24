@@ -30,6 +30,9 @@ BUDGET_INCONCLUSIVE_REASONS = frozenset(
         "aggregate_work_budget",
         "combined_stored_term_budget",
         "estimated_memory_budget",
+        "sparse_dimension_budget",
+        "sparse_work_budget",
+        "sparse_time_budget",
     }
 )
 
@@ -64,9 +67,10 @@ class ModalEigenpairValidation:
     reason: str
     checks: tuple[ModalResidualCheck, ...]
     operation_count: int = 0
+    sparse_limits: bool = False
 
     def to_dict(self) -> dict[str, object]:
-        return {
+        result: dict[str, object] = {
             "status": self.status,
             "reason": self.reason,
             "operation_count": self.operation_count,
@@ -79,6 +83,12 @@ class ModalEigenpairValidation:
             "exact_fallback": False,
             "checks": [check.to_dict() for check in self.checks],
         }
+        if self.sparse_limits:
+            result.update(max_dimension=4096, max_eigenpairs=64, max_stored_terms=100_000,
+                          max_operations=2_000_000, max_seconds=5.0,
+                          mass_screen="numerical_ldlt", spectral_completeness="NOT_VERIFIED")
+            result.pop("max_estimated_memory_bytes")
+        return result
 
 
 def is_budget_limited_inconclusive(validation: ModalEigenpairValidation) -> bool:

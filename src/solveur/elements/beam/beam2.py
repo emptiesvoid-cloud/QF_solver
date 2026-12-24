@@ -84,7 +84,7 @@ class Beam2Element:
         matrix: np.ndarray = np.zeros((12, 12), dtype=float)
         linear = np.array([[2.0, 1.0], [1.0, 2.0]], dtype=float)
         self._add_block(matrix, (0, 6), self.material.density * self.material.A * length / 6.0 * linear)
-        self._add_block(matrix, (3, 9), self.material.density * self.material.J * length / 6.0 * linear)
+        self._add_block(matrix, (3, 9), self.material.density * (self.material.Iy + self.material.Iz) * length / 6.0 * linear)
 
         hermite = np.array(
             [
@@ -116,21 +116,31 @@ class Beam2Element:
         local = transform @ np.asarray(global_displacement, dtype=float)
         if local.shape != (12,):
             raise ValueError("BEAM2 local displacement must contain 12 values.")
-        slope_y = (local[7] - local[1]) / length
-        slope_z = (local[8] - local[2]) / length
+
+        local_forces = self.local_stiffness(coords) @ local
+        # The exact static Timoshenko interpolation has non-linear rotations
+        # within a member. End-rotation averages include bending deformation.
+        # Recover effective shear from the elastic section resultants instead.
+        shear_forces = local_forces[[7, 8]]
+        effective_shear = shear_forces / np.array([
+            self.material.kappa_y * self.material.G * self.material.A,
+            self.material.kappa_z * self.material.G * self.material.A,
+        ])
         generalized_strain = np.array(
             [
                 (local[6] - local[0]) / length,
-                slope_y - 0.5 * (local[5] + local[11]),
-                slope_z + 0.5 * (local[4] + local[10]),
+                effective_shear[0],
+                effective_shear[1],
                 (local[9] - local[3]) / length,
                 (local[10] - local[4]) / length,
                 (local[11] - local[5]) / length,
             ],
             dtype=float,
         )
-        local_forces = self.local_stiffness(coords) @ local
+
         return {
+            "effective_shear_strain_local_yz": effective_shear.tolist(),
+            "elastic_shear_force_local_yz": shear_forces.tolist(),
             "local_frame": self.local_frame(coords).tolist(),
             "length": length,
             "local_displacement": local.tolist(),
