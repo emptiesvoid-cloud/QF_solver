@@ -233,11 +233,19 @@ class LinearStaticSolver:
                 )
                 solution, info = reusable_factorization.solve(reduction.rhs)
             else:
+                linear_parameters = model.analysis.parameters
+                if (backend_selection.selected == "scipy" and effective_method in {"direct", "spsolve"}
+                        and model.elements and all(e.type == "HEX20" for e in model.elements)
+                        and not (model.contacts or model.springs or model.linear_constraints())):
+                    # Refine the represented free-DOF system before its residual
+                    # gate. The original tolerance and subsequent quadrature
+                    # checks remain in force.
+                    linear_parameters = {**linear_parameters, "_exact_direct_refinement": True}
                 solution, info = linear_solver.solve(
                     reduced,
                     reduction.rhs,
                     method=effective_method,
-                    parameters=model.analysis.parameters,
+                    parameters=linear_parameters,
                 )
             if not info.converged:
                 raise NumericalConvergenceError(

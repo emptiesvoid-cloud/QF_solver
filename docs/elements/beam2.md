@@ -81,7 +81,12 @@ chaque plan de flexion, QF_solver emploie la matrice de masse Hermite
 Euler-Bernoulli pour `v/rz` ou `w/ry`, puis ajoute l'inertie rotatoire physique
 Timoshenko `rho Iz` ou `rho Iy` des rotations independantes. Les termes axiaux
 et de torsion utilisent les fonctions lineaires a deux noeuds avec `rho A` et
-`rho J`.
+`rho (I_y+I_z)`. La rigidite de torsion conserve `GJ`. Pour une section
+homogene, `J` est la constante de torsion de Saint-Venant et `I_y+I_z` est
+le moment quadratique polaire. Ces valeurs coincident pour un cercle plein
+ou un anneau circulaire, mais generalement pas pour un rectangle.
+`rho J` ne represente donc pas l'inertie axiale de rotation d'une section
+non circulaire.
 
 La campagne `VNV-BEAM2-MODAL-CODEASTER-POUDE-002` compare les six modes d'un
 porte-a-faux elance a Code_Aster 18.1.0 `POU_D_E`. L'ecart maximal observe est

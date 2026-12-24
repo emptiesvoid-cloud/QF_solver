@@ -42,13 +42,13 @@ from solveur.core.analyses.modal_options import (
     _positive_parameter,
     validate_slepc_modal_scale,
 )
+from solveur.core.analyses.modal_sparse_validation import sparse_route_available, validate_modal_for_analysis
 from solveur.core.analyses.modal_residual_validation import (
     ModalEigenpairValidation,
     _modal_eigenpair_preflight,
     is_budget_limited_inconclusive,
     modal_result_components_are_finite,
     modal_response_status,
-    validate_modal_eigenpairs,
 )
 from solveur.core.results import ModalResult
 from solveur.core.solvers.backend import select_backend, solve_with_slepc
@@ -249,6 +249,11 @@ class ModalAnalysisSolver:
             include_element_audits=not lazy_condensation,
             notes=audit_notes,
         )
+        eigenvalue_scale = max(float(np.max(np.abs(values), initial=0.0)), np.finfo(float).tiny)
+        negative_limit = 256 * np.finfo(float).eps * eigenvalue_scale
+        if np.any(values < -negative_limit):
+            raise NumericalConvergenceError("Modal eigensolve returned a negative physical eigenvalue.")
+        discarded_nonpositive_count = int(np.count_nonzero(values <= 1.0e-12))
         positive = values > 1.0e-12
         values = values[positive]
         vectors = vectors[:, positive]
@@ -272,6 +277,10 @@ class ModalAnalysisSolver:
             (None, 0) if exact_mitc3 or exact_mitc4 or exact_navier
             else _modal_eigenpair_preflight(kff, mff, values, vectors)
         )
+        if (preflight_reason in {"dimension_budget", "aggregate_work_budget", "combined_stored_term_budget",
+                                 "estimated_memory_budget"} and sparse_route_available(kff, mff)):
+            # The sparse route applies its own work limits without converting K or M to dense.
+            preflight_reason = None
         preflight_validation = (
             None
             if preflight_reason is None
@@ -336,9 +345,16 @@ class ModalAnalysisSolver:
                 iterations=refinement["iterations_performed"], tolerance=residual_limit,
             )
         else:
-            validation = validate_modal_eigenpairs(
+            validation = validate_modal_for_analysis(
                 kff, mff, values, vectors, residual_limit,
                 legacy_residuals=diagnostics.get("relative_residuals"),
+            )
+        if discarded_nonpositive_count and validation.status == "PASS_CERTIFIED":
+            # A discarded rigid or near-zero mode is not evidence that the
+            # requested positive spectrum was identified completely.
+            validation = ModalEigenpairValidation(
+                "INCONCLUSIVE", "unclassified_nonpositive_or_rigid_modes",
+                validation.checks, validation.operation_count, validation.sparse_limits,
             )
         if not modal_result_components_are_finite(diagnostics, frequencies, full_modes):
             validation = ModalEigenpairValidation(
@@ -350,14 +366,20 @@ class ModalAnalysisSolver:
             "PASS_CERTIFIED" if validation.status == "PASS_CERTIFIED" else "COMPUTED"
         )
         diagnostics["calculation_status"] = "COMPUTED"
+        diagnostics["modal_validation_scope"] = (
+            "specialized_witness" if exact_mitc3 or exact_mitc4 or exact_navier
+            else "represented_residuals_and_numerical_mass_screen"
+        )
+        diagnostics["spectral_completeness"] = "NOT_VERIFIED"
+        diagnostics["discarded_nonpositive_or_rigid_modes"] = discarded_nonpositive_count
         diagnostics["modal_validation_status"] = validation.status
         diagnostics["modal_use_policy"] = (
             "ALLOW_INCONCLUSIVE_COMPUTED_MODES"
-            if allow_budget_inconclusive and is_budget_limited_inconclusive(validation)
+            if modal_validation_policy == "allow_inconclusive" and is_budget_limited_inconclusive(validation)
             else "CERTIFIED_ONLY"
         )
         compatibility_result = (
-            allow_budget_inconclusive and is_budget_limited_inconclusive(validation)
+            modal_validation_policy == "allow_inconclusive" and is_budget_limited_inconclusive(validation)
         )
         if validation.status != "PASS_CERTIFIED" and not compatibility_result:
             computed_result = {

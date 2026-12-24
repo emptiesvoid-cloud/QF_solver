@@ -81,9 +81,16 @@ class NonlinearSolidMaterial(SolidMaterial):
     def stress_tangent(self, strain: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         strain = np.asarray(strain, dtype=float)
         elastic = self.elasticity_matrix
-        strain_norm2 = float(strain @ strain)
-        stress = elastic @ strain + self.hardening * strain_norm2 * strain
-        tangent = elastic + self.hardening * (strain_norm2 * np.eye(6) + 2.0 * np.outer(strain, strain))
+        # Voigt strains use engineering shear. W converts the Euclidean
+        # pairing to the tensor Frobenius product. The hardening potential is
+        # h/4 (e^T W e)^2 and stress is its work-conjugate gradient.
+        weights = np.array([1., 1., 1., .5, .5, .5])
+        weighted_strain = weights * strain
+        strain_norm2 = float(strain @ weighted_strain)
+        stress = elastic @ strain + self.hardening * strain_norm2 * weighted_strain
+        tangent = elastic + self.hardening * (
+            strain_norm2 * np.diag(weights) + 2.0 * np.outer(weighted_strain, weighted_strain)
+        )
         return stress, tangent
 
     def evaluate(

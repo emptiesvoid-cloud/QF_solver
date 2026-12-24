@@ -834,7 +834,8 @@ class LinearSystemSolver:
         through ``_validated_residual_metrics`` unchanged.  With the default
         of zero iterations the legacy direct path is bit-for-bit unchanged.
         """
-        raw_steps = parameters.get("experimental_direct_refinement_steps", 0)
+        exact_refinement = parameters.get("_exact_direct_refinement", False) is True
+        raw_steps = 2 if exact_refinement else parameters.get("experimental_direct_refinement_steps", 0)
         if isinstance(raw_steps, bool) or not isinstance(raw_steps, (int, np.integer)):
             raise ValueError("experimental_direct_refinement_steps must be a non-negative integer.")
         steps = int(raw_steps)
@@ -849,7 +850,16 @@ class LinearSystemSolver:
             return current, 0
         performed = 0
         for _ in range(steps):
-            correction_rhs = np.asarray(rhs, dtype=float) - matrix @ current
+            if exact_refinement:
+                from solveur.core.solvers.exact_real_residual import real_residual_metrics
+                try:
+                    accepted, _, _, correction_rhs = real_residual_metrics(matrix, rhs, current, limit)
+                except (ArithmeticError, ValueError, TimeoutError, MemoryError) as exc:
+                    raise NumericalConvergenceError(f"Exact direct refinement unavailable: {exc}") from exc
+                if accepted:
+                    break
+            else:
+                correction_rhs = np.asarray(rhs, dtype=float) - matrix @ current
             try:
                 with warnings.catch_warnings():
                     warnings.simplefilter("error", MatrixRankWarning)
@@ -930,6 +940,17 @@ class LinearSystemSolver:
         limit = validate_residual_failure_tolerance(parameters)
         if not np.isfinite(residual) or not np.isfinite(relative):
             raise NumericalConvergenceError(f"{method} produced a non-finite residual.")
+        if relative > limit and method in {"direct", "spsolve"} and not np.iscomplexobj(solution):
+            from solveur.core.solvers.exact_real_residual import real_residual_metrics
+            try:
+                accepted, precise_norm, precise_relative, _ = real_residual_metrics(matrix, rhs, solution, limit)
+            except (ArithmeticError, ValueError, TimeoutError, MemoryError):
+                pass
+            else:
+                if accepted:
+                    if guard_observer is not None:
+                        guard_observer(dict(decision="ACCEPT_EXACT_REAL", relative=precise_relative, limit=limit))
+                    return precise_norm, precise_relative
         if relative > limit:
             if guard_observer is not None:
                 guard_observer(dict(decision="REJECT_RAW", relative=relative, limit=limit))
@@ -1020,6 +1041,19 @@ class LinearSystemSolver:
             else:
                 decision = "ACCEPT_EXACT" if accepted else "REJECT_EXACT"
             retry_seconds = perf_counter() - started
+        if method in {"direct", "spsolve"} and not np.iscomplexobj(solution):
+            from solveur.core.solvers.exact_real_residual import real_residual_metrics
+            try:
+                accepted, precise_norm, precise_relative, _ = real_residual_metrics(matrix, rhs, solution, limit)
+            except (ArithmeticError, ValueError, TimeoutError, MemoryError) as exc:
+                exact_unavailable = str(exc)
+            else:
+                if accepted:
+                    if guard_observer is not None:
+                        guard_observer(dict(decision="ACCEPT_EXACT_REAL", relative=precise_relative,
+                                            limit=limit, upper_bound=relative_upper_bound))
+                    return precise_norm, precise_relative
+                decision = "REJECT_EXACT_REAL"
         if guard_observer is not None:
             record = dict(decision=decision, relative=relative, limit=limit,
                           upper_bound=relative_upper_bound, precise_relative=precise,
