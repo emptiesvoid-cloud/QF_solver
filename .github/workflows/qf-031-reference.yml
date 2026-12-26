@@ -17,7 +17,7 @@ jobs:
       github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
       github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
       github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
-      github.event.before == 'af72fbc7bd3d912a46f3f8d34b75f6eb06a5190e' &&
+      github.event.before == '671dcc24bf65b4a01cc55701952e23f86c5f70fa' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false
@@ -39,7 +39,8 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 6
+          # The regression doubles read SCIENCE six parents behind the synthetic merge.
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             .github

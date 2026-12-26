@@ -14,8 +14,8 @@ from unittest.mock import patch
 
 import coverage
 
-from ci_031_contract import (AUDITED_BASE, GROUPS, OWNER, GOVERNANCE, PREVIOUS_HEAD, ROOT, REPOSITORY, SCOPE,
-                             TESTS, WORKFLOW,
+from ci_031_contract import (AUDITED_BASE, GROUPS, OWNER, GOVERNANCE, PREVIOUS_HEAD, PREVIOUS_PREFLIGHT,
+                             PRIOR_GOVERNANCE, ROOT, REPOSITORY, SCOPE, TESTS, WORKFLOW,
                              authenticate_manifest, campaign_identity, canonical, contract, digest, read,
                              require, save, selections, verify_event, verify_original)
 from ci_031_results import check_prefix, p0_counts, terminal, validate_supervisor
@@ -44,12 +44,14 @@ def events(cases):
                GITHUB_TRIGGERING_ACTOR=OWNER, GITHUB_REPOSITORY=REPOSITORY, GITHUB_EVENT_NAME="pull_request",
                GITHUB_SHA=m["sha"], GITHUB_WORKFLOW_SHA=m["sha"], GITHUB_REF=m["ref"],
                GITHUB_WORKFLOW_REF=f"{REPOSITORY}/{WORKFLOW}@{m['ref']}")
+    parents = {m["head"]: [PREVIOUS_HEAD], PREVIOUS_HEAD: [PRIOR_GOVERNANCE, TESTS]}
+
     def fake_git(root, *args):
         if args[0] == "status":
             return b""
         if args[0] == "show":
-            if "-s" in args and args[-1] == m["head"]:
-                return f"{PREVIOUS_HEAD} {TESTS}".encode()
+            if "-s" in args and args[-1] in parents:
+                return " ".join(parents[args[-1]]).encode()
             return " ".join(m["parents"]).encode() if "-s" in args else b"synthetic"
         if args[-1].endswith(":src"):
             return contract()["source"]["src"].encode()
@@ -61,6 +63,12 @@ def events(cases):
     refused("tampered signed bytes", lambda: authenticate_manifest(raw + b" ", key, signature), cases)
     with patch("ci_031_contract.git", fake_git), patch("ci_031_contract.sha", return_value=m["workflow_sha256"]):
         verify_event(admitted, event, env)
+        for commit, invalid in ((m["head"], [PREVIOUS_HEAD, TESTS]), (PREVIOUS_HEAD, [PRIOR_GOVERNANCE])):
+            with patch.dict(parents, {commit: invalid}):
+                refused("unreviewed parents " + commit, lambda: verify_event(admitted, event, env), cases)
+        replay = admitted | {"run_id": PREVIOUS_PREFLIGHT}
+        refused("cancelled preflight", lambda: verify_event(
+            replay, event, env | {"GITHUB_RUN_ID": str(PREVIOUS_PREFLIGHT)}), cases)
         for k, v in [("number", 229), ("action", "opened"), ("after", "a"*40), ("before", "b"*40)]:
             refused(k, lambda: verify_event(admitted, event | {k: v}, env), cases)
         for k, v in [("GITHUB_RUN_ID", "124"), ("GITHUB_RUN_ATTEMPT", "2"), ("GITHUB_REF", "refs/heads/main"),
@@ -70,7 +78,7 @@ def events(cases):
         for k, v in [("historical_budget_sha256", m["historical_budget_sha256"][:60]), ("seconds", 8401),
                      ("m2j_credits", 1), ("science", "1"*40), ("parents", m["parents"][::-1]),
                      ("plan_sha256", "9"*64), ("run_attempt", True), ("tests", "3"*40),
-                     ("tests_tree", "4"*40), ("previous_run", 0)]:
+                     ("tests_tree", "4"*40), ("previous_run", 0), ("previous_preflight", 0)]:
             refused(k, lambda: verify_event(admitted | {k: v}, event, env), cases)
     return admitted
 
