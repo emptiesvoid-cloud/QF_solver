@@ -845,21 +845,27 @@ class LinearSystemSolver:
         if steps == 0:
             return solution, 0
         current = np.asarray(solution, dtype=float).copy()
-        _, relative = LinearSystemSolver._raw_residual_metrics(matrix, rhs, current)
-        if relative <= limit:
-            return current, 0
         performed = 0
         for _ in range(steps):
-            if exact_refinement:
-                from solveur.core.solvers.exact_real_residual import real_residual_metrics
-                try:
-                    accepted, _, _, correction_rhs = real_residual_metrics(matrix, rhs, current, limit)
-                except (ArithmeticError, ValueError, TimeoutError, MemoryError) as exc:
-                    raise NumericalConvergenceError(f"Exact direct refinement unavailable: {exc}") from exc
-                if accepted:
-                    break
+            # Use the same gate as the returned solution. Cancellation can
+            # make the rounded matvec look exact even when the gate rejects.
+            defects: list[np.ndarray] = []
+            try:
+                LinearSystemSolver._validated_residual_metrics(
+                    matrix, rhs, current, "direct", parameters, rejected_real_defects=defects,
+                )
+            except NumericalConvergenceError:
+                if defects:
+                    correction_rhs = defects[0]
+                else:
+                    # Only the experimental floating-point path may continue
+                    # without an exact defect, and only for a raw failure.
+                    _, relative = LinearSystemSolver._raw_residual_metrics(matrix, rhs, current)
+                    if exact_refinement or not np.isfinite(relative) or relative <= limit:
+                        raise
+                    correction_rhs = np.asarray(rhs, dtype=float) - matrix @ current
             else:
-                correction_rhs = np.asarray(rhs, dtype=float) - matrix @ current
+                break
             try:
                 with warnings.catch_warnings():
                     warnings.simplefilter("error", MatrixRankWarning)
@@ -881,9 +887,6 @@ class LinearSystemSolver:
                 )
             current += correction
             performed += 1
-            _, relative = LinearSystemSolver._raw_residual_metrics(matrix, rhs, current)
-            if relative <= limit:
-                break
         return current, performed
 
     @staticmethod
@@ -924,6 +927,7 @@ class LinearSystemSolver:
         experimental_exact_residual: bool = False,
         guard_observer=None,
         exact_residual_check=None,
+        rejected_real_defects: list[np.ndarray] | None = None,
     ) -> tuple[float, float]:
         solution_array = np.asarray(solution)
         if not np.all(np.isfinite(solution_array)):
@@ -943,7 +947,7 @@ class LinearSystemSolver:
         if relative > limit and method in {"direct", "spsolve"} and not np.iscomplexobj(solution):
             from solveur.core.solvers.exact_real_residual import real_residual_metrics
             try:
-                accepted, precise_norm, precise_relative, _ = real_residual_metrics(matrix, rhs, solution, limit)
+                accepted, precise_norm, precise_relative, defect = real_residual_metrics(matrix, rhs, solution, limit)
             except (ArithmeticError, ValueError, TimeoutError, MemoryError):
                 pass
             else:
@@ -951,6 +955,8 @@ class LinearSystemSolver:
                     if guard_observer is not None:
                         guard_observer(dict(decision="ACCEPT_EXACT_REAL", relative=precise_relative, limit=limit))
                     return precise_norm, precise_relative
+                if rejected_real_defects is not None:
+                    rejected_real_defects.append(defect)
         if relative > limit:
             if guard_observer is not None:
                 guard_observer(dict(decision="REJECT_RAW", relative=relative, limit=limit))
@@ -1044,7 +1050,7 @@ class LinearSystemSolver:
         if method in {"direct", "spsolve"} and not np.iscomplexobj(solution):
             from solveur.core.solvers.exact_real_residual import real_residual_metrics
             try:
-                accepted, precise_norm, precise_relative, _ = real_residual_metrics(matrix, rhs, solution, limit)
+                accepted, precise_norm, precise_relative, defect = real_residual_metrics(matrix, rhs, solution, limit)
             except (ArithmeticError, ValueError, TimeoutError, MemoryError) as exc:
                 exact_unavailable = str(exc)
             else:
@@ -1053,6 +1059,8 @@ class LinearSystemSolver:
                         guard_observer(dict(decision="ACCEPT_EXACT_REAL", relative=precise_relative,
                                             limit=limit, upper_bound=relative_upper_bound))
                     return precise_norm, precise_relative
+                if rejected_real_defects is not None:
+                    rejected_real_defects.append(defect)
                 decision = "REJECT_EXACT_REAL"
         if guard_observer is not None:
             record = dict(decision=decision, relative=relative, limit=limit,

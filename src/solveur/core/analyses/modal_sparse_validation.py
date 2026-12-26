@@ -16,7 +16,7 @@ from scipy.sparse.linalg import splu
 
 from solveur.core.analyses.modal_residual_validation import (
     ModalEigenpairValidation, ModalResidualCheck, _check_fraction, _fraction,
-    validate_modal_eigenpairs,
+    _Refuse, _modal_eigenpair_preflight, validate_modal_eigenpairs,
 )
 
 MAX_DIMENSION = 4096
@@ -48,6 +48,8 @@ def _screen_operators(k: csr_matrix, m: csr_matrix, n: int) -> str | None:
         return "nonpositive_mass_diagonal"
     scaling = diags(1.0 / np.sqrt(diagonal))
     scaled = (scaling @ m @ scaling).tocsc()
+    if not np.all(np.isfinite(scaled.data)):
+        return "nonfinite_scaled_mass"
     try:
         # With identical row/column permutations, U = D L^T is the
         # numerical LDL^T representation of this symmetric matrix.
@@ -60,6 +62,8 @@ def _screen_operators(k: csr_matrix, m: csr_matrix, n: int) -> str | None:
         if not np.all(np.isfinite(pivots)) or np.any(pivots <= floor):
             return "mass_not_numerically_positive_definite"
         discrepancy = factor.U - diags(pivots) @ factor.L.T
+        if not np.all(np.isfinite(discrepancy.data)):
+            return "mass_ldlt_screen_inconclusive"
         if _maximum(discrepancy) > 256 * np.finfo(float).eps * max(n, 1) * max(_maximum(factor.U), 1.0):
             return "mass_ldlt_screen_inconclusive"
     except (RuntimeError, ValueError, FloatingPointError):
@@ -72,15 +76,45 @@ def _screen_pairs(mass: object, values: np.ndarray, vectors: np.ndarray) -> str 
         return "negative_eigenvalue"
     if np.any(values == 0):
         return "rigid_mode_requires_separate_classification"
-    gram = vectors.T @ (mass @ vectors)
-    diagonal = np.diag(gram)
-    if not np.all(np.isfinite(gram)) or np.any(diagonal <= 0):
+    # Remove arbitrary column scales before products. Keep the original
+    # coefficients and vectors untouched for exact rational residuals.
+    columns = np.asarray(vectors, dtype=np.float64)
+    scales = np.max(np.abs(columns), axis=0)
+    if np.any(scales == 0):
         return "nonpositive_modal_mass"
-    correlation = gram / np.sqrt(np.outer(diagonal, diagonal))
+    columns = columns / scales
+    gram = columns.T @ (mass @ columns)
+    if not np.all(np.isfinite(gram)):
+        return "nonfinite_modal_gram"
+    diagonal = np.diag(gram)
+    if np.any(diagonal <= 0):
+        return "nonpositive_modal_mass"
+    norms = np.sqrt(diagonal)
+    correlation = gram / norms[:, None] / norms[None, :]
+    if not np.all(np.isfinite(correlation)):
+        return "nonfinite_modal_correlation"
     tolerance = max(1e-10, 256 * np.finfo(float).eps * vectors.shape[0])
     if np.max(np.abs(correlation - np.eye(values.size)), initial=0.) > tolerance:
         return "mass_orthogonality_failed"
     return None
+
+
+def _numerical_screen(
+    k: object, m: object, values: np.ndarray, vectors: np.ndarray, operations: int,
+) -> ModalEigenpairValidation | None:
+    # Promote before subtraction, sparse matvecs and the Gram product.
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore", under="ignore"):
+        k64 = csr_matrix(k, dtype=np.float64)
+        m64 = csr_matrix(m, dtype=np.float64)
+        reason = _screen_operators(k64, m64, vectors.shape[0])
+        if reason is None:
+            reason = _screen_pairs(m64, values, vectors)
+    if reason is None:
+        return None
+    status = "FAIL" if reason in {"negative_eigenvalue", "mass_orthogonality_failed",
+                                  "nonsymmetric_stiffness", "nonsymmetric_mass",
+                                  "nonpositive_modal_mass", "nonpositive_mass_diagonal"} else "INCONCLUSIVE"
+    return ModalEigenpairValidation(status, reason, (), operations)
 
 
 def _validate_modal_for_analysis(
@@ -93,17 +127,13 @@ def _validate_modal_for_analysis(
     v, p = eigenvalues, eigenvectors
     if (v.ndim != 1 or p.ndim != 2 or p.shape[1] != v.size or not v.size
             or p.dtype.kind not in "fiu" or v.dtype.kind not in "fiu"
-            or p.dtype.itemsize > 8 or v.dtype.itemsize > 8
-            or not np.all(np.isfinite(v)) or not np.all(np.isfinite(p))):
+            or p.dtype.itemsize > 8 or v.dtype.itemsize > 8):
         return ModalEigenpairValidation("INCONCLUSIVE", "invalid_eigenpair_data", ())
     n, count = p.shape
     if n <= 0 or n > MAX_DIMENSION or count > MAX_PAIRS:
         return ModalEigenpairValidation("INCONCLUSIVE", "sparse_dimension_budget", ())
-    if not sparse_route_available(stiffness, mass):
-        # Preserve the existing bounded validator for operators without
-        # inspectable sparse coefficients.
-        return validate_modal_eigenpairs(stiffness, mass, v, p, tolerance,
-                                         legacy_residuals=legacy_residuals)
+    if not np.all(np.isfinite(v)) or not np.all(np.isfinite(p)):
+        return ModalEigenpairValidation("INCONCLUSIVE", "invalid_eigenpair_data", ())
     if legacy_residuals is not None:
         if isinstance(legacy_residuals, np.ndarray):
             if legacy_residuals.shape != v.shape or legacy_residuals.dtype.kind not in "fiu" or legacy_residuals.dtype.itemsize > 8:
@@ -130,14 +160,9 @@ def _validate_modal_for_analysis(
             or k.dtype.itemsize > 8 or m.dtype.itemsize > 8):
         return ModalEigenpairValidation("INCONCLUSIVE", "unsupported_sparse_coefficients", (), operations)
     k, m = k.tocsr(), m.tocsr()
-    reason = _screen_operators(k, m, n)
-    if reason is None:
-        reason = _screen_pairs(m, v, p)
-    if reason is not None:
-        status = "FAIL" if reason in {"negative_eigenvalue", "mass_orthogonality_failed",
-                                      "nonsymmetric_stiffness", "nonsymmetric_mass",
-                                      "nonpositive_modal_mass", "nonpositive_mass_diagonal"} else "INCONCLUSIVE"
-        return ModalEigenpairValidation(status, reason, (), operations)
+    rejection = _numerical_screen(k, m, v, p, operations)
+    if rejection is not None:
+        return rejection
     if n <= 128:
         # Keep the existing exact checker and its historical limits.
         prior = validate_modal_eigenpairs(k, m, v, p, tolerance, legacy_residuals=legacy_residuals)
@@ -190,8 +215,16 @@ def _validate_modal_for_analysis(
                 n, terms, 2 * terms + 8*n + 3, seen[0],
                 f"{ratio.numerator}/{ratio.denominator}",
             ))
-    except (ArithmeticError, ValueError, TimeoutError, MemoryError) as exc:
-        return ModalEigenpairValidation("INCONCLUSIVE", str(exc) or type(exc).__name__, tuple(checks), operations)
+            if monotonic() >= deadline:
+                raise TimeoutError("sparse_time_budget")
+    except (ArithmeticError, ValueError, TimeoutError, MemoryError, _Refuse) as exc:
+        reason = str(exc) or type(exc).__name__
+        if any(c.status == "FAIL" for c in checks):
+            return ModalEigenpairValidation(
+                "FAIL", "one_or_more_represented_residuals_fail", tuple(checks), operations,
+                interruption_reason=reason,
+            )
+        return ModalEigenpairValidation("INCONCLUSIVE", reason, tuple(checks), operations)
     if any(c.status == "FAIL" for c in checks):
         return ModalEigenpairValidation("FAIL", "one_or_more_represented_residuals_fail", tuple(checks), operations)
     return ModalEigenpairValidation("PASS_CERTIFIED", "all_represented_residuals_certified", tuple(checks), operations)
@@ -199,5 +232,25 @@ def _validate_modal_for_analysis(
 
 def validate_modal_for_analysis(stiffness, mass, eigenvalues, eigenvectors, tolerance, *, legacy_residuals=None):
     """Report the limits of the selected validation route with the result."""
-    result = _validate_modal_for_analysis(stiffness, mass, eigenvalues, eigenvectors, tolerance, legacy_residuals=legacy_residuals)
-    return replace(result, sparse_limits=True) if sparse_route_available(stiffness, mass) else result
+    sparse = sparse_route_available(stiffness, mass)
+    # A small system with >64 pairs may still fit *all* original budgets.
+    # Never split an over-budget request into individually admissible batches.
+    use_original = not sparse
+    if sparse and isinstance(eigenvalues, np.ndarray) and eigenvalues.size > MAX_PAIRS:
+        reason, _ = _modal_eigenpair_preflight(stiffness, mass, eigenvalues, eigenvectors)
+        use_original = reason is None
+    if use_original:
+        result = validate_modal_eigenpairs(
+            stiffness, mass, eigenvalues, eigenvectors, tolerance, legacy_residuals=legacy_residuals,
+        )
+        if result.status != "PASS_CERTIFIED":
+            return result
+        if any((isspmatrix_csr(op) or isspmatrix_csc(op)) and not op.has_canonical_format
+               for op in (stiffness, mass)):
+            return ModalEigenpairValidation("INCONCLUSIVE", "unsupported_sparse_coefficients", ())
+        rejection = _numerical_screen(stiffness, mass, eigenvalues, eigenvectors, result.operation_count)
+        return rejection or result
+    result = _validate_modal_for_analysis(
+        stiffness, mass, eigenvalues, eigenvectors, tolerance, legacy_residuals=legacy_residuals,
+    )
+    return replace(result, sparse_limits=True)
