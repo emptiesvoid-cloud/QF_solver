@@ -127,7 +127,9 @@ def verify_fast(fast, head, p):
 
 FAILED_HEAD = "05d92ccb512a9795d87c9e685f733d7b9d854759"
 FAILED_RUN = 52002665546
-REMAINING = ("cli", "benchmark", "documentation")
+TAIL_HEAD = "15f24ad291f884b9a95050d899162cef3a30f1dc"
+TAIL_RUN = 52003979789
+REMAINING = ("documentation",)
 
 
 def prior_failure():
@@ -149,22 +151,39 @@ def prior_failure():
     a = get("actions/artifacts/17933258936")
     require(not a["expired"] and a["workflow_run"]["id"] == FAILED_RUN and a["digest"] ==
             "sha256:3baddc4f21b9577a410ad726508f9cd472d51692f00047d1d39819d34e059100", "prior logs")
+    tail = get(f"actions/runs/{TAIL_RUN}")
+    require(tail["id"] == TAIL_RUN and tail["run_attempt"] == 1 and tail["head_sha"] == TAIL_HEAD
+            and tail["repository"]["full_name"] == REPOSITORY and tail["event"] == "workflow_dispatch"
+            and tail["actor"]["login"] == OWNER and tail["path"] == PRODUCER
+            and tail["status"] == "completed" and tail["conclusion"] == "failure", "failed remaining run")
+    prior = get(f"actions/runs/{TAIL_RUN}/attempts/1/jobs?per_page=100")
+    require(prior["total_count"] == len(prior["jobs"]) == 5, "unexpected remaining jobs")
+    job, = [j for j in prior["jobs"] if j["conclusion"] != "skipped"]
+    require(job["id"] == 160790563439 and job["head_sha"] == TAIL_HEAD and job["conclusion"] == "failure",
+            "wrong remaining job")
+    for key, result in zip(("cli", "benchmark", "documentation"), ("success", "failure", "skipped")):
+        equal([s["conclusion"] for s in job["steps"] if s["name"] == f"Record remaining {key} evidence"],
+              [result], "documentation was not skipped")
+    record = get("actions/artifacts/17933982740")
+    require(not record["expired"] and record["workflow_run"]["id"] == TAIL_RUN and record["digest"] ==
+            "sha256:6f812829b2e29792271e55422ebd0d4c1eb4d844be6554662e2bc679308856c3", "remaining logs")
 
 
 def remaining_manifest(head, run_id, fast):
     p = plan()
-    require(type(run_id) is int and run_id > 0 and run_id != FAILED_RUN
-            and git(ROOT, "show", "-s", "--format=%P", head).decode().split() == [FAILED_HEAD], "remaining history")
-    return dict(repository=REPOSITORY, event="workflow_dispatch", ref=REF, sha=head, parents=[FAILED_HEAD],
+    require(type(run_id) is int and run_id > 0 and run_id not in (FAILED_RUN, TAIL_RUN)
+            and git(ROOT, "show", "-s", "--format=%P", head).decode().split() == [TAIL_HEAD], "remaining history")
+    return dict(repository=REPOSITORY, event="workflow_dispatch", ref=REF, sha=head, parents=[TAIL_HEAD],
                 run_id=run_id, run_attempt=1, workflow=PRODUCER, workflow_sha256=digest(git(ROOT, "show", head+":"+PRODUCER)),
                 environment=ENVIRONMENT, science=SCIENCE, tests=TESTS, plan_sha256=PIN, composition=LOCK,
                 reference=p["reference"], governance_delta=transfer(head), m2j=0, caps={k: p["caps"][k] for k in REMAINING},
-                transfer="ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY", fast=fast, prior_failure=FAILED_RUN,
+                transfer="ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY", fast=fast, prior_failure=FAILED_RUN, tail_failure=TAIL_RUN,
                 disposition="ENGINEERING_FAILED_NO_PROMOTION")
 
 
 def check_remaining(m, key):
-    require(m["prior_failure"] == FAILED_RUN and m["disposition"] == "ENGINEERING_FAILED_NO_PROMOTION"
+    require(m["prior_failure"] == FAILED_RUN and m["tail_failure"] == TAIL_RUN
+            and m["disposition"] == "ENGINEERING_FAILED_NO_PROMOTION"
             and key in REMAINING and m["caps"] == {k: plan()["caps"][k] for k in REMAINING}, "forbidden replay")
 
 
@@ -176,7 +195,7 @@ def admit(tmp, remaining=False):
     m = verify_signed(envelope, p)
     head = rev(ROOT, "HEAD")
     factory = remaining_manifest if remaining else dispatch
-    base = FAILED_HEAD if remaining else p["parent"]
+    base = TAIL_HEAD if remaining else p["parent"]
     equal(m, factory(head, int(env["GITHUB_RUN_ID"]), m["fast"]), "dispatch differs from PC admission")
     require(env["GITHUB_ACTOR"] == env["GITHUB_TRIGGERING_ACTOR"] == OWNER
             and env["GITHUB_WORKFLOW_REF"] == f"{REPOSITORY}/{PRODUCER}@{REF}"
