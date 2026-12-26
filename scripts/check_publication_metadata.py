@@ -134,13 +134,17 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
     capabilities = contents["docs/capabilities/index.md"]
     roadmap = " ".join(contents["docs/reference/feuille_de_route.md"].split())
 
-    candidate = phase == "PRE_PUBLICATION" and version == "0.3.0"
+    candidate = phase == "PRE_PUBLICATION" and version in {"0.3.0", "0.3.1"}
     if candidate:
         published = _released_versions(changelog)
         current = re.findall(r"(?i)current QF Solver release is\s+`([^`]+)`", readme)
         normalized_readme = " ".join(readme.split())
-        _require(f"QF Solver {version} is a bounded release" in normalized_readme,
-                 "README.md must identify the bounded release scope", failures)
+        if version == "0.3.0":
+            _require(f"QF Solver {version} is a bounded release" in normalized_readme,
+                     "README.md must identify the bounded release scope", failures)
+        else:
+            _require(f"QF Solver {version} is an unpublished corrective candidate" in normalized_readme,
+                     "README.md must identify the unpublished corrective candidate scope", failures)
         _require(bool(published) and version not in published and not current,
                  "README.md must avoid an unverified current release claim and retain the released history", failures)
         for path, page in (("docs/index.md", index), ("capability index", capabilities)):
@@ -154,9 +158,10 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
             f"\n\nFor the examples on this page, use the following pin only if PyPI lists {version}.\n\n"
             f"```bash\npip install {pin}\n```\n"
         )
-        _require(pin not in readme.replace(example, "", 1) and pin not in install,
+        install_readme = readme.replace(example, "", 1) if version == "0.3.0" else readme
+        _require(pin not in install_readme and pin not in install,
                  "unpublished candidate must not be offered as a PyPI install", failures)
-        _require(not re.search(r"(?i)0\.3\.0 (?:is (?:now )?available (?:on|from) PyPI|is on PyPI)", readme),
+        _require(not re.search(rf"(?i)\b{re.escape(version)}\b`?\s+(?:is (?:now )?available (?:on|from) PyPI|is on PyPI)", readme),
                  "README.md must not claim publication of the candidate", failures)
         for path in PUBLIC_PAGES:
             page = contents[path]
@@ -226,7 +231,7 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
         heading = re.search(rf"(?mi)^##\s+{re.escape(version)}\s+-\s+([^\n]+)", changelog)
         _require(heading is not None, "CHANGELOG.md must contain this version's entry", failures)
         if heading is not None:
-            if candidate:
+            if version == "0.3.0":
                 _require(heading.group(1).strip().lower() == "bounded release",
                          "PRE_PUBLICATION changelog must describe the bounded release without asserting publication",
                          failures)

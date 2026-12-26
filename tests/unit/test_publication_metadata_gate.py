@@ -177,11 +177,12 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert 'version = "0.3.0"' in project
+    assert 'version = "0.3.1"' in project
     assert '"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"' in project
     assert '"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"' in project
+    assert "QF Solver 0.3.1 is an unpublished corrective candidate" in readme
     assert "QF Solver 0.3.0 is a bounded release" in readme
-    assert citation["version"] == "0.3.0"
+    assert citation["version"] == "0.3.1"
     assert "10.5281/zenodo.22697897" in citation["message"]
     assert "without asserting a release date or version DOI" in citation["message"]
     assert "doi" not in citation
@@ -193,10 +194,45 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
 
 
 def test_unpublished_030_names_the_actual_published_version(tmp_path: Path) -> None:
-    for relative in (*PUBLIC_PAGES, "CITATION.cff", "pyproject.toml"):
+    # Historical 0.3.0 prepublication surface, independent of the current checkout.
+    documents = {
+        "pyproject.toml": '[project]\nname = "qf-solver"\nversion = "0.3.0"\n',
+        "CITATION.cff": (
+            'version: "0.3.0"\n'
+            'message: "Use 10.5281/zenodo.22697897 without asserting a release date or version DOI."\n'
+        ),
+        "README.md": (
+            "**QF Solver 0.3.0 is a bounded release for engineering-method development.**\n"
+            "QF Solver computes displacements. Rotating_modal and Campbell remain EXPERIMENTAL.\n"
+            "Historical G03 remains FAIL_PRESERVED and WP14 remains HOLD_NOT_PROMOTED.\n"
+            "\nFor the examples on this page, use the following pin only if PyPI lists 0.3.0.\n\n"
+            "```bash\npip install qf-solver==0.3.0\n```\n"
+        ),
+        "CHANGELOG.md": "## 0.3.0 - Bounded release\n\n## 0.2.12 - Released (2026-11-08)\n",
+        "docs/index.md": (
+            "**Candidate documentation:** `0.3.0`\n**Current published release:** `0.2.12`\n"
+        ),
+        "docs/capabilities/index.md": (
+            "**Candidate documentation:** `0.3.0`\n**Current published release:** `0.2.12`\n"
+            "Rotating_modal and Campbell remain EXPERIMENTAL.\n"
+        ),
+        "docs/getting-started/installation.md": (
+            "This guide applies to QF Solver `0.3.0`. Use pip install /path/to/selected.whl.\n"
+        ),
+        "docs/reference/feuille_de_route.md": (
+            "QF Solver 0.3.0 is the current documentation baseline.\n"
+            "QF Solver 0.2.12 is the current published release.\n"
+        ),
+        "CONTRIBUTING.md": "QF Solver `0.2.12` (`v0.2.12`) is the current published release.\n",
+        "SUPPORT.md": "The latest published release, currently `0.2.12`.\n",
+        "SECURITY.md": "Current release: `0.2.12` / `v0.2.12`\n",
+    }
+    for relative, content in documents.items():
         target = tmp_path / relative
         target.parent.mkdir(exist_ok=True, parents=True)
-        target.write_bytes((ROOT / relative).read_bytes())
+        if relative.startswith("docs/"):
+            content = "---\napplicable_version: 0.3.0-candidate\n---\n\n" + content
+        target.write_text(content, encoding="utf-8")
     assert check_publication_metadata(tmp_path, "v0.3.0", "PRE_PUBLICATION") == []
     for relative, old, new, diagnostic in (
         ("README.md", "QF Solver 0.3.0 is a bounded release", "QF Solver 0.3.0 has an unspecified scope", "bounded release scope"),
@@ -219,6 +255,36 @@ def test_unpublished_030_names_the_actual_published_version(tmp_path: Path) -> N
         failures = check_publication_metadata(tmp_path, "v0.3.0", "PRE_PUBLICATION")
         assert any(diagnostic in failure for failure in failures), (relative, failures)
         target.write_text(original, encoding="utf-8")
+
+
+def test_unpublished_031_requires_corrective_scope_and_published_history(tmp_path: Path) -> None:
+    for relative in (*PUBLIC_PAGES, "CITATION.cff", "pyproject.toml"):
+        target = tmp_path / relative
+        target.parent.mkdir(exist_ok=True, parents=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+    assert check_publication_metadata(tmp_path, "v0.3.1", "PRE_PUBLICATION") == []
+    for relative, suffix, diagnostic in (
+        ("README.md", "\nThe current QF Solver release is `0.3.1`.\n", "current release claim"),
+        ("README.md", "\nQF Solver 0.3.1 is available on PyPI.\n", "claim publication"),
+        ("README.md", "\npip install qf-solver==0.3.1\n", "PyPI install"),
+        ("docs/getting-started/installation.md", "\npip install qf-solver==0.3.1\n", "PyPI install"),
+        ("CHANGELOG.md", "\n## 0.3.1 - Released\n", "released history"),
+        ("CITATION.cff", '\ndate-released: "2026-12-26"\n', "release date"),
+    ):
+        target = tmp_path / relative
+        original = target.read_text(encoding="utf-8")
+        target.write_text(original + suffix, encoding="utf-8")
+        failures = check_publication_metadata(tmp_path, "v0.3.1", "PRE_PUBLICATION")
+        assert any(diagnostic in failure for failure in failures), (relative, failures)
+        target.write_text(original, encoding="utf-8")
+
+    readme = tmp_path / "README.md"
+    readme.write_text(
+        readme.read_text(encoding="utf-8").replace("an unpublished corrective candidate", "a major release"),
+        encoding="utf-8",
+    )
+    assert any("corrective candidate scope" in failure for failure in
+               check_publication_metadata(tmp_path, "v0.3.1", "PRE_PUBLICATION"))
 
 
 def test_prepublication_rejects_a_doi_or_date_claim(tmp_path: Path) -> None:

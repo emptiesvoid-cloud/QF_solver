@@ -44,6 +44,7 @@ nav:
       - When to Use QF Solver: getting-started/when-to-use-qf-solver.md
   - Capabilities:
       - Overview: capabilities/index.md
+      - 0.3.1 corrective scope: capabilities/0.3.1.md
       - 0.3.0 capability matrix: capabilities/0.3.0.md
       - Elements and Connections:
           - Element families: elements/index.md
@@ -101,6 +102,8 @@ nav:
       - QF Solver vs scikit-fem: comparisons/qf-vs-scikit-fem.md
       - QF Solver vs SfePy: comparisons/qf-vs-sfepy.md
   - Project:
+      - 0.3.1 corrective notes: whats-new/0.3.1-draft.md
+      - 0.3.0 erratum: whats-new/0.3.0-erratum.md
       - What's New 0.3.0: whats-new/0.3.0.md
       - What's New 0.2.12: whats-new/0.2.12.md
       - 0.2.12 Preparation (historical): whats-new/0.2.12-preparation.md

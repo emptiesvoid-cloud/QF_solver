@@ -1,6 +1,6 @@
 # QF Solver
 
-> La branche de développement prépare une candidate corrective 0.3.1 non publiée. Son périmètre et ses limites figurent dans le [dossier de correction](docs/verification/external-audit-031.md).
+> QF Solver 0.3.1 is an unpublished corrective candidate. The release notes list the fixes and the 0.3.0 erratum identifies results to recheck. [Release notes](docs/whats-new/0.3.1-draft.md) · [0.3.0 erratum](docs/whats-new/0.3.0-erratum.md)
 
 **Open-source finite element analysis for computational structural mechanics in Python**
 
@@ -27,13 +27,9 @@ pip install qf-solver
 qf-solver --version
 ```
 
-For the examples on this page, use the following pin only if PyPI lists 0.3.0.
+For the published 0.3.0 package, use `pip install qf-solver==0.3.0`.
 
-```bash
-pip install qf-solver==0.3.0
-```
-
-If you have the 0.3.0 wheel, verify its SHA-256 against the matching manifest and install it with `pip install ./qf_solver-0.3.0-py3-none-any.whl`. Check that `qf-solver --version` reports 0.3.0 before continuing. Use `qf-solver --help` for commands and `qf-solver methods` for analysis methods.
+For a supplied 0.3.1 wheel, verify its SHA-256 against the matching manifest and install it with `pip install ./qf_solver-0.3.1-py3-none-any.whl`. Check that `qf-solver --version` reports 0.3.1 and record the wheel hash. Use `qf-solver --help` for commands and `qf-solver methods` for analysis methods.
 
 <a id="first-model"></a>
 

@@ -7,6 +7,11 @@ on:
     branches: [main, '0.3.0']
   workflow_dispatch:
     inputs:
+      release_031_sha:
+        description: Exact integrated working_0.3.1 SHA for the admission precheck
+        type: string
+        required: false
+        default: ''
       include_extended_jobs:
         description: Run WP14 recovered evidence, benchmark, and engineering campaign jobs
         type: boolean
@@ -31,7 +36,7 @@ concurrency:
 
 jobs:
   standard-baseline:
-    if: ${{ github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main' }}
+    if: ${{ (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') && !inputs.release_031_sha }}
     environment: qf-fem-ci-approval
     name: ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
@@ -417,3 +422,37 @@ jobs:
           path: |
             docs/generated/docs_manifest.json
             docs/generated/review_readiness.json
+
+  qf-031-reference-admission:
+    name: 0.3.1 reference admission
+    if: >-
+      github.repository == 'emptiesvoid-cloud/QF_solver' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/working_0.3.1' &&
+      github.run_attempt == '1' &&
+      inputs.release_031_sha == github.sha
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify the authenticated 0.3.1 admission
+        env:
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
+        run: >-
+          python -B scripts/ci_031_admission.py --component reference
+          --receipt "$RUNNER_TEMP/qf-031-reference-admission.json"
+      - name: Upload the event-bound admission receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qf-031-reference-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qf-031-reference-admission.json
+          if-no-files-found: error

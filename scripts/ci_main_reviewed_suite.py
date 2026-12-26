@@ -19,7 +19,7 @@ TARGETS = {
 }
 SECONDS = {"quality-reference": 4230, "quality-p0": 90, "docs-tests": 180, "docs-packaging": 120}
 NODEID = re.compile(
-    r"(tests/(?:unit|integration|documentation)/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+\.py)"
+    r"(tests/(?:test_external_audit_031|(?:unit|integration|documentation)/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+)\.py)"
     r"(?:::[A-Za-z0-9_]+)+(?:\[[^\r\n\x00]*\])?"
 )
 KNOWN_CAMPAIGNS = {
@@ -87,6 +87,8 @@ def scope_entry(root: Path, profile: str, expected_digest: str) -> dict:
         if match is None:
             raise ValueError(f"invalid nodeid: {node}")
         path = match[1]
+        if path == "tests/test_external_audit_031.py" and (not release or profile != "quality-reference"):
+            raise ValueError("the external audit module belongs to the release reference only")
         base_node = node.split("[", 1)[0]
         if path in KNOWN_CAMPAIGNS and (
             not release or (base_node not in RELEASE_REGRESSION_CASES and node not in RELEASE_CAMPAIGN_EXCEPTIONS)
