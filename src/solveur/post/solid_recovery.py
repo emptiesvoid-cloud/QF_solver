@@ -167,7 +167,7 @@ def _stress_from_state(state: dict[str, object] | None, fallback: np.ndarray) ->
 def _jsonable_state(state: dict[str, object]) -> dict[str, object]:
     output: dict[str, object] = {}
     for key, value in state.items():
-        if key in {"strain", "plastic_dissipation"}:
+        if key == "strain":
             continue
         if isinstance(value, np.ndarray):
             output[key] = value.tolist()

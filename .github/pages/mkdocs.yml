@@ -20,6 +20,182 @@ exclude_docs: |
   elements/rbe2_rbe3_audit_vv.md
   verification/wp12_b_elements_loads_audit.md
 
+  /assets/generated/beam2_deformation.png
+  /assets/generated/benchmarks/bm-beam2-cantilever-001_checks.png
+  /assets/generated/benchmarks/bm-beam2-cantilever-001_deformation.png
+  /assets/generated/benchmarks/bm-beam2-cantilever-001_response.png
+  /assets/generated/benchmarks/bm-beam2-cantilever-001_strain_measure.png
+  /assets/generated/benchmarks/bm-dyn-cantilever-001_checks.png
+  /assets/generated/benchmarks/bm-dyn-cantilever-001_deformation.png
+  /assets/generated/benchmarks/bm-dyn-cantilever-001_response.png
+  /assets/generated/benchmarks/bm-dyn-cantilever-001_strain_measure.png
+  /assets/generated/benchmarks/bm-dyn-cantilever-001_von_mises.png
+  /assets/generated/benchmarks/bm-nl-j2-bar-001_checks.png
+  /assets/generated/benchmarks/bm-nl-j2-bar-001_deformation.png
+  /assets/generated/benchmarks/bm-nl-j2-bar-001_plastic_strain.png
+  /assets/generated/benchmarks/bm-nl-j2-bar-001_response.png
+  /assets/generated/benchmarks/bm-nl-j2-bar-001_strain_measure.png
+  /assets/generated/benchmarks/bm-nl-j2-bar-001_von_mises.png
+  /assets/generated/benchmarks/bm-shl-cook-001_checks.png
+  /assets/generated/benchmarks/bm-shl-cook-001_deformation.png
+  /assets/generated/benchmarks/bm-shl-cook-001_strain_measure.png
+  /assets/generated/benchmarks/bm-shl-cook-001_von_mises.png
+  /assets/generated/benchmarks/bm-shl-pinched-001_checks.png
+  /assets/generated/benchmarks/bm-shl-pinched-001_deformation.png
+  /assets/generated/benchmarks/bm-shl-pinched-001_strain_measure.png
+  /assets/generated/benchmarks/bm-shl-pinched-001_von_mises.png
+  /assets/generated/benchmarks/bm-shl-scordelis-001_checks.png
+  /assets/generated/benchmarks/bm-shl-scordelis-001_deformation.png
+  /assets/generated/benchmarks/bm-shl-scordelis-001_strain_measure.png
+  /assets/generated/benchmarks/bm-shl-scordelis-001_von_mises.png
+  /assets/generated/benchmarks/bm-sol-cantilever-001_checks.png
+  /assets/generated/benchmarks/bm-sol-cantilever-001_deformation.png
+  /assets/generated/benchmarks/bm-sol-cantilever-001_response.png
+  /assets/generated/benchmarks/bm-sol-cantilever-001_strain_measure.png
+  /assets/generated/benchmarks/bm-sol-cantilever-001_von_mises.png
+  /assets/generated/benchmarks/bm-sol-tet10-lame-001_checks.png
+  /assets/generated/benchmarks/bm-sol-tet10-lame-001_deformation.png
+  /assets/generated/benchmarks/bm-sol-tet10-lame-001_strain_measure.png
+  /assets/generated/benchmarks/bm-sol-tet10-lame-001_von_mises.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_checks.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_compression_deformation.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_compression_strain_measure.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_compression_von_mises.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_deformation.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_response.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_strain_measure.png
+  /assets/generated/benchmarks/bm-sol-tet4-membrane-001_von_mises.png
+  /assets/generated/benchmarks/bm-sol-tet4-patch-001_checks.png
+  /assets/generated/benchmarks/bm-sol-tet4-patch-001_deformation.png
+  /assets/generated/benchmarks/bm-sol-tet4-patch-001_strain_measure.png
+  /assets/generated/benchmarks/bm-sol-tet4-patch-001_von_mises.png
+  /assets/generated/benchmarks/bm-sol-tet4-torsion-001_checks.png
+  /assets/generated/benchmarks/bm-sol-tet4-torsion-001_deformation.png
+  /assets/generated/benchmarks/bm-sol-tet4-torsion-001_response.png
+  /assets/generated/benchmarks/bm-sol-tet4-torsion-001_strain_measure.png
+  /assets/generated/benchmarks/bm-sol-tet4-torsion-001_von_mises.png
+  /assets/generated/contact_friction_block_comparison.png
+  /assets/generated/contact_friction_structural_convergence.png
+  /assets/generated/contact_structural_convergence.png
+  /assets/generated/contact_structural_deformation.png
+  /assets/generated/content_closure/composite_nafems_convergence.png
+  /assets/generated/content_closure/mitc3_hemisphere_convergence.png
+  /assets/generated/content_closure/mitc4_conical_qf_deformation.png
+  /assets/generated/content_closure/orthotropic_lbracket_qf.png
+  /assets/generated/content_closure/tet10_structural_convergence.png
+  /assets/generated/content_closure/tet4_tl_code_aster_stress.png
+  /assets/generated/harmonic_response.png
+  /assets/generated/large_model_summary.png
+  /assets/generated/linear_solver_residuals.png
+  /assets/generated/mitc4_deformation.png
+  /assets/generated/mitc4_formulation.svg
+  /assets/generated/mitc4_harmonic_broadband_agreement.png
+  /assets/generated/mitc4_harmonic_broadband_peak_shapes.png
+  /assets/generated/mitc4_harmonic_broadband_response.png
+  /assets/generated/mitc4_harmonic_condensation_errors.png
+  /assets/generated/mitc4_harmonic_damping.png
+  /assets/generated/mitc4_harmonic_response.png
+  /assets/generated/mitc4_modal_plate_convergence.png
+  /assets/generated/mitc4_modal_plate_mode-11.png
+  /assets/generated/mitc4_nafems13h_deformed.png
+  /assets/generated/mitc4_nafems13h_model-setup.png
+  /assets/generated/mitc4_newmark_broadband_convergence.png
+  /assets/generated/mitc4_newmark_broadband_displacement.png
+  /assets/generated/mitc4_newmark_broadband_excitations.png
+  /assets/generated/mitc4_newmark_broadband_stress.png
+  /assets/generated/mitc4_newmark_convergence.png
+  /assets/generated/mitc4_newmark_extended_convergence.png
+  /assets/generated/mitc4_newmark_extended_histories.png
+  /assets/generated/mitc4_newmark_history.png
+  /assets/generated/mitc4_shear_locking.png
+  /assets/generated/modal_mode_1.png
+  /assets/generated/newmark_history.png
+  /assets/generated/nonlinear_convergence.png
+  /assets/generated/rbe2_deformation.png
+  /assets/generated/scordelis_lo.png
+  /assets/generated/solid_convergence.png
+  /assets/generated/spring_mass_mode.png
+  /assets/generated/tet10_cantilever.png
+  /assets/generated/tet10_deformation.png
+  /assets/generated/tet10_formulation.svg
+  /assets/generated/tet10_j2_cyclic_response.png
+  /assets/generated/tet4_cantilever.png
+  /assets/generated/tet4_compression.png
+  /assets/generated/tet4_deformation.png
+  /assets/generated/tet4_formulation.svg
+  /assets/gyro06-campbell.png
+  /assets/images/solver-mark.svg
+  /assets/images/vnv/mitc3_curved_composite_deformation.png
+  /assets/images/vnv/mitc3_curved_composite_projected_orientation.png
+  /assets/reviews/additional_stress_convergence.png
+  /assets/reviews/additional_stress_fields.png
+  /assets/reviews/bending_tet10_deformation.png
+  /assets/reviews/composite_bending_deformation.png
+  /assets/reviews/composite_conical_cutout_convergence.png
+  /assets/reviews/composite_conical_cutout_geometry.png
+  /assets/reviews/composite_curved_assembly_convergence.png
+  /assets/reviews/composite_curved_assembly_meshes.png
+  /assets/reviews/composite_failure_envelopes.png
+  /assets/reviews/composite_structural_convergence.png
+  /assets/reviews/conical_cutout_convergence.png
+  /assets/reviews/conical_cutout_geometry_deformation.png
+  /assets/reviews/contact_additional_models.png
+  /assets/reviews/curved_orientation_correlation.png
+  /assets/reviews/curved_orientation_deformation.png
+  /assets/reviews/mitc3_hemisphere_convergence.png
+  /assets/reviews/mitc3_hemisphere_geometry.png
+  /assets/reviews/mitc3_pinched_h20k.png
+  /assets/reviews/mitc3_refined_convergence.png
+  /assets/reviews/mitc3_scordelis_h20k.png
+  /assets/reviews/mitc4_modal_curved_distorted.png
+  /assets/reviews/mitc4_modal_eigsh_large.png
+  /assets/reviews/mitc4_modal_free_free.png
+  /assets/reviews/mitc4_modal_review_setup.png
+  /assets/reviews/mitc4_newmark_operational.png
+  /assets/reviews/mitc4_transient_review_setup.png
+  /assets/reviews/nafems_r0031_convergence.png
+  /assets/reviews/nafems_r0031_deformation.png
+  /assets/reviews/orthotropic_lbracket_qf.png
+  /assets/reviews/orthotropic_modal_convergence.png
+  /assets/reviews/orthotropic_newmark_convergence.png
+  /assets/reviews/orthotropic_perforated_qf.png
+  /assets/reviews/orthotropic_solid_convergence.png
+  /assets/reviews/ply_stress_convergence.png
+  /assets/reviews/ply_stress_profile.png
+  /assets/reviews/tet10_j2_complex_comparison.png
+  /assets/reviews/tet10_j2_complex_deformation.png
+  /assets/reviews/tet10_j2_structural_comparison.png
+  /assets/reviews/tet10_j2_structural_deformation.png
+  /assets/reviews/tet10_near_incompressible.png
+  /assets/reviews/tet10_nu0499_deformation.png
+  /assets/reviews/tet10_quadrature_convergence.png
+  /assets/reviews/tet10_structural_convergence.png
+  /assets/reviews/tet4_tl_assembly_convergence.png
+  /assets/reviews/tet4_tl_assembly_deformation.png
+  /assets/reviews/tet4_tl_buckling_convergence.png
+  /assets/reviews/tet4_tl_buckling_h5_convergence.png
+  /assets/reviews/tet4_tl_buckling_h5_mode.png
+  /assets/reviews/tet4_tl_buckling_mode.png
+  /assets/reviews/tet4_tl_code_aster_stress.png
+  /assets/reviews/tet4_tl_postbuckling_deformation.png
+  /assets/reviews/tet4_tl_postbuckling_imperfections.png
+  /assets/reviews/tet4_tl_postbuckling_paths.png
+  /assets/reviews/tet4_tl_step_sensitivity.png
+  /assets/reviews/tet4_tl_stress_convergence.png
+  /assets/reviews/tet4_tl_stress_deformation.png
+  /assets/reviews/torsion_tet10_deformation.png
+  /assets/verification/hex20/comparison/tet_hex8_hex20_multi_model_comparison.png
+  /assets/verification/hex8/comparison/tet_hex_multi_model_comparison.png
+  /evidence/g03_public_archives/l02_b3b-projection.tar.xz
+  /evidence/g03_public_archives/l02_b3c-projection.tar.xz
+  /evidence/g03_public_archives/l02_b3d-projection.tar.xz
+  /evidence/g03_public_archives/l02_b5a-projection.tar.xz
+  /evidence/g03_public_archives/l04_b_bis-projection.tar.xz
+  /generated/contact_friction/friction_block_comparison.png
+  /generated/contact_friction_structural/friction_structural_convergence.png
+  /generated/contact_structural/contact_structural_convergence.png
+  /generated/contact_structural/contact_structural_deformation.png
+  /generated/tet10_nonlinear_j2/cyclic_response.png
 theme:
   name: material
   custom_dir: overrides
@@ -44,6 +220,7 @@ nav:
       - When to Use QF Solver: getting-started/when-to-use-qf-solver.md
   - Capabilities:
       - Overview: capabilities/index.md
+      - 0.3.1 corrective scope: capabilities/0.3.1.md
       - 0.3.0 capability matrix: capabilities/0.3.0.md
       - Elements and Connections:
           - Element families: elements/index.md
@@ -101,6 +278,8 @@ nav:
       - QF Solver vs scikit-fem: comparisons/qf-vs-scikit-fem.md
       - QF Solver vs SfePy: comparisons/qf-vs-sfepy.md
   - Project:
+      - 0.3.1 corrective notes: whats-new/0.3.1-draft.md
+      - 0.3.0 erratum: whats-new/0.3.0-erratum.md
       - What's New 0.3.0: whats-new/0.3.0.md
       - What's New 0.2.12: whats-new/0.2.12.md
       - 0.2.12 Preparation (historical): whats-new/0.2.12-preparation.md
@@ -110,6 +289,7 @@ nav:
       - Roadmap: reference/feuille_de_route.md
 
 hooks:
+  - redact_excluded_assets.py
   - export_media.py
 
 plugins:

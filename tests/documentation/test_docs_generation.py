@@ -89,9 +89,10 @@ def test_public_release_status_copy_distinguishes_release_and_tagged_source() ->
         "For historical reproduction only, the package pin is `qf-solver==0.2.12` "
         "and the source reference is `git+https://github.com/emptiesvoid-cloud/QF_solver.git@v0.2.12`."
     ) in normalized_readme
-    assert "only if PyPI lists 0.3.0." in normalized_readme
+    assert "QF Solver 0.3.1 is an unpublished corrective candidate" in normalized_readme
+    assert "pip install qf-solver==0.3.1" not in readme
     assert "pip install qf-solver==0.3.0" in readme
-    assert "QF Solver 0.2.12 is the current documentation baseline for `main`" in normalized_roadmap
+    assert "QF Solver 0.3.0 is the current published release" in normalized_roadmap
     assert "current published release" in normalized_roadmap
     assert "WP12_CLOSED_BOUNDED_FOR_0_2_12_ALPHA" in normalized_roadmap
     assert "Version 0.2.9 was a development/source snapshot" in normalized_roadmap
@@ -105,9 +106,9 @@ def test_public_release_status_copy_distinguishes_release_and_tagged_source() ->
     assert "10.5281/zenodo.23214487" in index
     assert "2026-11-08" in index
     assert "10.5281/zenodo.24053923" in readme
-    assert "**Current published release:** `0.2.12`" in normalized_index
-    assert "**Candidate documentation:** `0.3.0` (unpublished)" in normalized_index
-    assert "QF Solver 0.3.0 is the current documentation baseline for this candidate" in normalized_roadmap
+    assert "**Current published release:** `0.3.0`" in normalized_index
+    assert "**Candidate documentation:** `0.3.1` (unpublished)" in normalized_index
+    assert "QF Solver 0.3.1 is the current documentation baseline for this corrective candidate" in normalized_roadmap
     assert "comparison overview is based on 0.2.11" in normalized_comparisons
     assert (
         "not been refreshed against the 0.2.10 release"
@@ -115,7 +116,7 @@ def test_public_release_status_copy_distinguishes_release_and_tagged_source() ->
     )
     assert "not a current capability or maturity record" in normalized_comparison_snapshot
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert 'version: "0.3.0"' in citation
+    assert 'version: "0.3.1"' in citation
     assert 'url: "https://qfsolver.org/"' in citation
     project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'Homepage = "https://qfsolver.org/"' in project
@@ -161,8 +162,8 @@ def test_current_public_surfaces_use_consistent_version_without_promotion(relati
     if relative == "architecture.md":
         version = "0.3.0"
     if relative in {"index.md", "capabilities/index.md", "getting-started/installation.md"}:
-        version = "0.3.0-candidate"
-        assert "0.2.12" in content and "unpublished" in content
+        version = "0.3.1-candidate"
+        assert "0.3.0" in content and "unpublished" in content
     assert f"applicable_version: {version}" in content
     normalized = " ".join(content.split()).lower()
     for stale in (
@@ -179,8 +180,8 @@ def test_current_public_surfaces_use_consistent_version_without_promotion(relati
         assert "general qualification" in normalized
     elif relative == "capabilities/index.md":
         assert "status: controlled_candidate" in normalized
-        assert "**current published release:** `0.2.12`" in normalized
-        assert "**candidate documentation:** `0.3.0` (unpublished)" in normalized
+        assert "**current published release:** `0.3.0`" in normalized
+        assert "**candidate documentation:** `0.3.1` (unpublished)" in normalized
         assert "qf-mitc4d-n and qf-mitc4d-d | `research`; inspection only" in normalized
         assert "qf-hct3 | `experimental`; input inspection" in normalized
         assert "public resolution is refused before assembly" in normalized
@@ -239,8 +240,8 @@ def test_generated_status_matches_its_template_without_running_campaign(
     publisher._status({})
     generated = (tmp_path / "docs" / "generated" / "status.md").read_text(encoding="utf-8")
     assert generated == (DOCS / "generated" / "status.md").read_text(encoding="utf-8")
-    assert '<h3>Source package version</h3><span class="value">0.3.0</span>' in generated
-    assert '<h3>Latest published release</h3><span class="value">0.2.12</span>' in generated
+    assert '<h3>Source package version</h3><span class="value">0.3.1</span>' in generated
+    assert '<h3>Latest published release</h3><span class="value">0.3.0</span>' in generated
 
 
 def test_tetra_boundary_faces_remove_shared_face() -> None:

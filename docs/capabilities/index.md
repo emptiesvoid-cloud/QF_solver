@@ -2,19 +2,20 @@
 doc_id: DOC-CAPABILITY-028-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.3.0-candidate
+applicable_version: 0.3.1-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver capability index
 
-**Publication status at the 2026-12-21 candidate freeze:**<br>
-**Candidate documentation:** `0.3.0` (unpublished)<br>
-**Current published release:** `0.2.12` (2026-11-08)<br>
+**Candidate documentation:** `0.3.1` (unpublished)<br>
+**Current published release:** `0.3.0` (2026-12-23)<br>
 **Rotating modal and Campbell:** `EXPERIMENTAL`, within their declared scope.
 
-## Selecting a 0.3.0 route
+## Selecting a route
+
+The [0.3.1 limitations table](0.3.1.md) identifies the routes affected by the corrective release and links to the cumulative 0.3.0 capability matrix.
 
 Use the [detailed capability matrix](0.3.0.md) to choose an interface
 and the [evidence tables](../verification/0.3.0.md) to check a model,

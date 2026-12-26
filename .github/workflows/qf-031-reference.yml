@@ -1,0 +1,357 @@
+name: QF 0.3.1 single protected reference
+on:
+  pull_request:
+    branches: [working_0.3.1]
+    types: [synchronize]
+permissions:
+  contents: read
+concurrency:
+  group: qf-031-single-reference
+  cancel-in-progress: false
+
+jobs:
+  probes:
+    if: >-
+      github.repository == 'emptiesvoid-cloud/QF_solver' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
+      github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
+      github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
+      github.event.before == 'b247d426e4207f04ef5b80817edc22302158c89b' &&
+      github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.13'}
+          - {os: ubuntu-latest, python: '3.12'}
+          - {os: ubuntu-latest, python: '3.10'}
+          - {os: windows-latest, python: '3.10'}
+          - {os: windows-latest, python: '3.13'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            qualification/0_2_12
+      - uses: ./governance/.github/actions/qf-031-setup
+        with:
+          python: '${{ matrix.python }}'
+      - name: Exercise platform termination and partial records
+        run: python -B governance/scripts/ci_031_probe.py
+      - name: Exercise all stages and failure paths without FEM
+        if: runner.os == 'Linux' && matrix.python == '3.13'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B governance/scripts/ci_031_precheck.py science "$RUNNER_TEMP/qf031-probe/packaging"
+          python -B governance/scripts/ci_031_regression.py
+          python -B governance/scripts/ci_031_doubles.py "$RUNNER_TEMP/qf031-probe/doubles.json"
+      - name: Detach fixed scratch
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: ./governance/scripts/ci_release_wp13_windows_scratch.ps1 -Cleanup
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf031-probe-${{ matrix.os }}-${{ matrix.python }}-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf031-probe/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  reference:
+    needs: probes
+    if: github.run_attempt == '1' && needs.probes.result == 'success'
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    outputs:
+      ledger: ${{ steps.segment.outputs.ledger }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            qualification/0_2_12
+      - uses: ./governance/.github/actions/qf-031-setup
+        with:
+          python: '3.13'
+      - name: Authenticate and execute the next serial segment
+        id: segment
+        env:
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
+        run: python -B governance/scripts/ci_031_serial.py reference
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf031-reference-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf031/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  docs:
+    needs: reference
+    if: github.run_attempt == '1' && needs.reference.result == 'success'
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    outputs:
+      ledger: ${{ steps.segment.outputs.ledger }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            qualification/0_2_12
+      - uses: ./governance/.github/actions/qf-031-setup
+        with:
+          python: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qf031-reference-${{ github.run_id }}-1
+          path: previous
+      - name: Authenticate and execute the next serial segment
+        id: segment
+        env:
+          PREVIOUS_LEDGER_SHA256: ${{ needs.reference.outputs.ledger }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
+        run: python -B governance/scripts/ci_031_serial.py docs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf031-docs-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf031/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  linux310:
+    needs: docs
+    if: github.run_attempt == '1' && needs.docs.result == 'success'
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      ledger: ${{ steps.segment.outputs.ledger }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            qualification/0_2_12
+      - uses: ./governance/.github/actions/qf-031-setup
+        with:
+          python: '3.10'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qf031-docs-${{ github.run_id }}-1
+          path: previous
+      - name: Authenticate and execute the next serial segment
+        id: segment
+        env:
+          PREVIOUS_LEDGER_SHA256: ${{ needs.docs.outputs.ledger }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
+        run: python -B governance/scripts/ci_031_serial.py linux310
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf031-linux310-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf031/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  win310:
+    needs: linux310
+    if: github.run_attempt == '1' && needs.linux310.result == 'success'
+    environment: qf-fem-ci-approval
+    runs-on: windows-latest
+    timeout-minutes: 25
+    outputs:
+      ledger: ${{ steps.segment.outputs.ledger }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            qualification/0_2_12
+      - uses: ./governance/.github/actions/qf-031-setup
+        with:
+          python: '3.10'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qf031-linux310-${{ github.run_id }}-1
+          path: previous
+      - name: Authenticate and execute the next serial segment
+        id: segment
+        env:
+          PREVIOUS_LEDGER_SHA256: ${{ needs.linux310.outputs.ledger }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
+        run: python -B governance/scripts/ci_031_serial.py win310
+      - name: Detach fixed scratch
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: ./governance/scripts/ci_release_wp13_windows_scratch.ps1 -Cleanup
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf031-win310-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf031/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  win313:
+    needs: win310
+    if: github.run_attempt == '1' && needs.win310.result == 'success'
+    environment: qf-fem-ci-approval
+    runs-on: windows-latest
+    timeout-minutes: 25
+    outputs:
+      ledger: ${{ steps.segment.outputs.ledger }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            qualification/0_2_12
+      - uses: ./governance/.github/actions/qf-031-setup
+        with:
+          python: '3.13'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qf031-win310-${{ github.run_id }}-1
+          path: previous
+      - name: Authenticate and execute the next serial segment
+        id: segment
+        env:
+          PREVIOUS_LEDGER_SHA256: ${{ needs.win310.outputs.ledger }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
+        run: python -B governance/scripts/ci_031_serial.py win313
+      - name: Detach fixed scratch
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: ./governance/scripts/ci_release_wp13_windows_scratch.ps1 -Cleanup
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf031-win313-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf031/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  finish:
+    needs: win313
+    if: github.run_attempt == '1' && needs.win313.result == 'success'
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      ledger: ${{ steps.segment.outputs.ledger }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            qualification/0_2_12
+      - uses: ./governance/.github/actions/qf-031-setup
+        with:
+          python: '3.13'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qf031-win313-${{ github.run_id }}-1
+          path: previous
+      - name: Authenticate and execute the next serial segment
+        id: segment
+        env:
+          PREVIOUS_LEDGER_SHA256: ${{ needs.win313.outputs.ledger }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
+        run: python -B governance/scripts/ci_031_serial.py finish
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf031-finish-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf031/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

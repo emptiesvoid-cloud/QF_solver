@@ -9,7 +9,8 @@ approver: ""
 
 # Capabilities and maturity
 
-> **0.3.0** · See the [current route matrix](../capabilities/0.3.0.md) and
+> See the [0.3.1 corrective scope](../capabilities/0.3.1.md), the
+> [cumulative route matrix](../capabilities/0.3.0.md) and
 > [evidence limits](../verification/0.3.0.md). The material below keeps its
 > stated formulation and evidence version.
 

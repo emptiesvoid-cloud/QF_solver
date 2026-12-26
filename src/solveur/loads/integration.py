@@ -16,6 +16,7 @@ from solveur.elements.registry import ElementRegistry
 from solveur.elements.beam.beam2 import Beam2Element
 from solveur.elements.shell.mitc3 import Mitc3ShellElement
 from solveur.elements.solid.hex8 import Hex8Element
+from solveur.elements.solid.hex_jacobian import require_positive_jacobian
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.quadrature import tetra_duffy_rule, triangle_duffy_rule, triangle_shape_functions
 from solveur.elements.solid.tet4 import Tet4Element
@@ -199,6 +200,8 @@ class DistributedLoadIntegrator:
     def _surface_vector(model: FiniteElementModel, load: SurfaceLoad | Quad8NodalTraction) -> np.ndarray:
         definition = model.elements[load.element]
         coords = model.nodes[list(definition.nodes)]
+        if definition.type in {"HEX8", "HEX8_EAS_EXPERIMENTAL", "HEX20"}:
+            require_positive_jacobian(coords)
         if isinstance(load, Quad8NodalTraction):
             if definition.type != "HEX20":
                 raise InputValidationError("surface_traction_nodal requires a HEX20 QUAD8 face.")
@@ -359,6 +362,7 @@ def _tet10_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
 
 
 def _hex8_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndarray:
+    require_positive_jacobian(coords)
     local = np.zeros(24, dtype=float)
     for point in Hex8Element.integration_points:
         weight = 1.0
@@ -378,6 +382,7 @@ def _hex20_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
         raise InputValidationError("HEX20 body load requires twenty finite nodal coordinates.")
     if force_density.shape != (3,) or not np.all(np.isfinite(force_density)):
         raise InputValidationError("HEX20 body load requires three finite force-density components.")
+    require_positive_jacobian(coords)
     local = np.zeros(60, dtype=float)
     for point, weight in zip(Hex20Element.integration_points, Hex20Element.integration_weights):
         shape = Hex20Element.shape_functions(point)

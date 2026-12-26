@@ -1,10 +1,10 @@
-# Experimental shell inputs in QF Solver 0.3.0
+# Experimental shell inputs in QF Solver 0.3.1
 
 The historical
 `MITC3` and `MITC4` routes keep their own inputs, defaults, and qualification
 boundaries. They are never substituted for the experimental identities.
 
-QF Solver 0.3.0 reads, saves and inspects three explicit selections using the
+QF Solver 0.3.1 reads, saves and inspects three explicit selections using the
 separate `qf.experimental.shell/1` envelope. QF-HCT3 is `EXPERIMENTAL`;
 QF-MITC4D-N and QF-MITC4D-D are `RESEARCH`. Public input inspection remains
 available for all three; public resolution is closed before assembly. Existing

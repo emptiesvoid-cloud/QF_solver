@@ -36,7 +36,7 @@ l’évaluation exacte restent celles du solveur existant.
 
 ## Témoins et limites
 
-Les tests `tests/integration/test_hex20_refinement_closeout.py` couvrent
+Les tests `tests/integration/test_hex20_refinement_cantilever_closeout.py` couvrent
 une console équivalente de 6 × 0,2 × 0,1, avec `E=10⁷` et `ν=0,3`,
 maillages de 1, 2, 4 et 6 éléments, dans les deux directions. Les charges
 de face sont distribuées avec les poids cohérents de la face quadratique.

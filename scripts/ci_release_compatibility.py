@@ -43,7 +43,7 @@ def receipt_status(receipt: dict, final_bytes: int, storage_limit: int, complete
 
 def windows_job(command: list[str], root: Path, scratch: Path, evidence: Path,
                 env: dict[str, str], limits: dict, storage: int, artifact: int,
-                expected_cases: int) -> int:
+                expected_cases: int, *, cpu_cores: int | None = None) -> int:
     # The existing Windows adapter is also used as a standalone script.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     try:
@@ -56,14 +56,17 @@ def windows_job(command: list[str], root: Path, scratch: Path, evidence: Path,
     receipt = {"stop_reason": "SUPERVISOR_ERROR"}
     try:
         job_env = env | {key: str(scratch) for key in ("TEMP", "TMP", "TMPDIR")}
-        job_env.update(PYTHONDONTWRITEBYTECODE="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+        job_env.update(QF_RELEASE_EVIDENCE=str(scratch), PYTHONDONTWRITEBYTECODE="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
                        OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
         receipt = run(command, cwd=root, environment=job_env, output_dir=evidence,
                       disk_paths=(scratch.drive + "\\",), seconds=limits["seconds"],
                       memory=limits["memory_bytes"], processes=limits["pids"],
                       stream_limit=artifact // 4, total_limit=artifact // 2, disk_floor=MIB,
                       temporary_dirs=(scratch,), temporary_limit=storage,
-                      archive_limit=artifact - MIB, rss_soft_limit=limits["memory_bytes"])
+                      archive_limit=artifact - MIB, rss_soft_limit=limits["memory_bytes"], cpu_cores=cpu_cores)
+        nodes = scratch / "node-results.jsonl"
+        if cpu_cores is not None and nodes.is_file() and nodes.stat().st_size <= artifact // 8:
+            shutil.copyfile(nodes, evidence / nodes.name)
         junit = scratch / "junit.xml"
         complete = False
         if junit.is_file() and junit.stat().st_size <= artifact // 4:

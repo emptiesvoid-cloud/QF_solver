@@ -1,4 +1,4 @@
-param([switch]$Cleanup)
+param([switch]$Cleanup, [switch]$Reference031)
 $ErrorActionPreference = 'Stop'
 $root = Join-Path (Resolve-Path -LiteralPath $env:RUNNER_TEMP).Path 'qf-release-wp13-mount'
 $image = Join-Path $root 'wp13.vhd'
@@ -12,7 +12,11 @@ if ($Cleanup) {
     exit 0
 }
 
-$capacity = python -B -m scripts.ci_release_compatibility --capacity-mib
+if ($Reference031) {
+    $capacity = python -B "$PSScriptRoot/ci_031_serial.py" capacity
+} else {
+    $capacity = python -B -m scripts.ci_release_compatibility --capacity-mib
+}
 if ($LASTEXITCODE -ne 0 -or $capacity -notmatch '^[0-9]+$' -or
     [int]$capacity -lt 64 -or [int]$capacity -gt 512) {
     throw 'The signed Windows storage capacity was not obtained.'

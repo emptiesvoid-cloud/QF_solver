@@ -1,12 +1,22 @@
 # Changelog
 
-## 0.3.1 — candidate non publiée
+## 0.3.1 - Corrective candidate (not published)
 
-Corrections mécaniques en cours de validation. Voir les [notes proposées](docs/whats-new/0.3.1-draft.md) et le [dossier des témoins](docs/verification/external-audit-031.md).
+- Correct BEAM2 torsional inertia and local shear recovery and restore
+  objectivity for the small-strain isotropic nonlinear elastic law.
+- Check computed modal pairs through the bounded sparse validation route
+  and refine difficult HEX20 static cases within the existing residual gate.
+- Warn about one-layer HEX8 EAS6 bending and warped MITC4 facets, and
+  report the disk-only gyroscopic scope.
+- Avoid repeated HEX8 geometry calculations within Gauss-point assembly.
 
-## 0.3.0 - Bounded release
+See the [release notes](docs/whats-new/0.3.1-draft.md), the
+[0.3.0 erratum](docs/whats-new/0.3.0-erratum.md) and
+[development witnesses](docs/verification/external-audit-031.md).
 
-This entry describes the changes since 0.2.12 and the limits of the selected 0.3.0 distributions.
+## 0.3.0 - Released (2026-12-23)
+
+This bounded release describes the changes since 0.2.12 and the limits of the selected 0.3.0 distributions. See the [0.3.0 erratum](docs/whats-new/0.3.0-erratum.md) for affected configurations.
 
 ### Interfaces and migration
 
