@@ -155,9 +155,16 @@ def _validate_modal_for_analysis(
     operations = count * (2 * terms + 8 * n + 3)
     if terms > MAX_TERMS or operations > MAX_OPERATIONS:
         return ModalEigenpairValidation("INCONCLUSIVE", "sparse_work_budget", (), operations)
-    if (not k.has_canonical_format or not m.has_canonical_format
-            or k.dtype.kind not in "fiu" or m.dtype.kind not in "fiu"
-            or k.dtype.itemsize > 8 or m.dtype.itemsize > 8):
+    if any(a.dtype.kind not in "fiu" or a.dtype.itemsize > 8 for a in (k, m)):
+        return ModalEigenpairValidation("INCONCLUSIVE", "unsupported_sparse_coefficients", (), operations)
+    # Sparse Schur products can permute indices. Sort private copies only
+    # after bounding the work. Never add duplicate floating-point entries.
+    # A caller may have changed the index arrays since SciPy cached its
+    # format flags. Recompute on copies of the actual compressed arrays.
+    k, m = k.copy(), m.copy()
+    k.sort_indices()
+    m.sort_indices()
+    if not k.has_canonical_format or not m.has_canonical_format:
         return ModalEigenpairValidation("INCONCLUSIVE", "unsupported_sparse_coefficients", (), operations)
     k, m = k.tocsr(), m.tocsr()
     rejection = _numerical_screen(k, m, v, p, operations)

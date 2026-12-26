@@ -133,9 +133,12 @@ class RobustnessQualificationCampaign:
         lines.extend(["", "## Benchmark global multi-element", "", "| Element | Noeuds | Elements | DDL | Iterations Newton | Residu max | PEEQ final | Dissipation plastique |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
         for row in summary["multi_element_benchmark"]["rows"]:
             lines.append(f"| {row['element']} | {row['node_count']} | {row['element_count']} | {row['dof_count']} | {row['newton_iterations']} | {row['maximum_relative_residual']:.3e} | {row['final_peeq']:.3e} | {row['final_plastic_dissipation']:.3e} |")
-        lines.extend(["", "## Bilan energetique", "", "| Element | W externe | U elastique | D plastique | Erreur relative | Dissipation non negative |", "| --- | ---: | ---: | ---: | ---: | --- |"])
+        lines.extend(["", "## Bilan energetique", "", "| Element | W externe | U elastique | U ecrouissage | D plastique | Erreur relative | Dissipation non negative | Statut |", "| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |"])
         for row in summary["energy_balance"]["rows"]:
-            lines.append(f"| {row['element']} | {row['total_external_work']:.6e} | {row['elastic_strain_energy']:.6e} | {row['plastic_dissipation']:.6e} | {row['relative_balance_error']:.3e} | {row['nonnegative_dissipation']} |")
+            if "relative_balance_error" not in row:
+                lines.append(f"| {row['element']} | — | — | — | — | — | — | FAIL ({row['reason']}) |")
+                continue
+            lines.append(f"| {row['element']} | {row['total_external_work']:.6e} | {row['elastic_strain_energy']:.6e} | {row['hardening_energy']:.6e} | {row['plastic_dissipation']:.6e} | {row['relative_balance_error']:.3e} | {row['nonnegative_dissipation']} | {row['status']} |")
         lines.extend(["", "## Rollback adversarial", "", f"Statut : **{summary['adversarial_rollback']['status']}**", "", f"Retry propre : `{summary['adversarial_rollback']['clean_retry']}`", f"Increments rejetes : `{summary['adversarial_rollback']['rejected_increments']}`", f"Erreur displacement vs reference : `{summary['adversarial_rollback']['final_displacement_relative_error']:.3e}`", f"Erreur PEEQ finale vs reference : `{summary['adversarial_rollback']['final_peeq_absolute_error']:.3e}`"])
         lines.extend(["", "## Raffinement maillage", "", "Les variations coarse/fine sont archivees sans seuil automatique.", ""])
         for family in summary["mesh_refinement_benchmark"]["rows"]:

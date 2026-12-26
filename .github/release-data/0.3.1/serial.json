@@ -1,20 +1,20 @@
 {
   "schema": "qf-031-serial/1",
   "source": {
-    "commit": "e0eefe8848c31068ebabd786d52e8b5bfb492656",
-    "tree": "7a31a49869f8c4ab166ed1cf59c79554f411a556",
+    "commit": "6ed0d0000cb901bd5fefeec9acaa45f827adbc7a",
+    "tree": "79f87480fdbae490ace5ecfdd57e7799d11e4e5c",
     "parents": [
-      "56f0ca50e6d67ea32440b221e07bdde41f215b61"
+      "591afa9f947c436e6807a48f1ad60c5418314de3"
     ],
-    "src": "7d232ab6539e6200fa4a056daef485d93c070dcd"
+    "src": "fca77d56895c11d698be8ebf4a726ab8bdaea05a"
   },
   "binding": {
     "schema": "qf-031-development-binding/1",
     "repository": "emptiesvoid-cloud/QF_solver",
-    "commit": "591afa9f947c436e6807a48f1ad60c5418314de3",
-    "tree": "81f8d442c6a831a4172b8c5c560a271b313b593d",
+    "commit": "8e8c75ef231f4a43800bdb4aa1ab57b68fd19230",
+    "tree": "7eeff2b6ff514ef516fdf35b4e86be57dfab1a04",
     "audited_base": "72b87c2d4cecebfa8386ac5167546b5ebdef0877",
-    "catalogue_sha256": "8888586a3fa9fc2d039b87278da229bc60ec530e2da66891fac1b19fc06f2596",
+    "catalogue_sha256": "7d39016c93bc6b0964ccc1b174d2a36df38b1fb81198dfb995d78e4774f8f672",
     "selections": {
       "quality-reference": {
         "count": 5320,
@@ -106,7 +106,7 @@
       "p0_min": 90,
       "p0_config_sha256": "9be89dd9f2ebb04d6b4342cfcdcb2deb1d20692f3f075dca0c6e36769a85b5c1"
     },
-    "source_inventory_sha256": "6bfde123f26ff363daad8c2febd600c54b4d826b01e9db69676fff836c58b7a1",
+    "source_inventory_sha256": "29f08eb127386eb4c8468a578126f207f07eed8c507169766e9bdf6ed6c79605",
     "dependency_lock_sha256": "375e9257dc4dd663785207f5be49e577c511c77b62a083725912e398d719744c",
     "workflow_sha256": {
       ".github/workflows/quality.yml": "8b0caeddab0ff41ac98474355eb2ba46ee539428eeaf2e0a02571fd8bc14bf96",
@@ -549,58 +549,65 @@
   },
   "staging": {
     "repository": "emptiesvoid-cloud/qf0212-pypi-staging-private",
-    "commit": "762bdda6cc490b6f4bb92094d4cc5e538df9c21e",
-    "tree": "aae6db45000e488c5a457b9a7486260fbebce2c0",
+    "commit": "04943c5e33dc92923a3a950fc787953c831c59f9",
+    "tree": "4dc5a37ec634ec42b9ebf14006bd29265bb7f886",
     "files": {
       "qf031-sealed/manifest.json": {
         "bytes": 510,
-        "sha256": "91c7a009fe651a65cc7acbe6c4114c66d2b856027a2043cba397760292313901",
-        "blob": "2eee16747602523aef46208d870c0d0f03019a95"
+        "sha256": "1ef7f5dd639f6cb342bd06b8433a97e7d684c19d9b0040ec71fbbe254b202e92",
+        "blob": "17cec5f64cc9adc5311bca5d6004bb3f32ad35f0"
       },
       "qf031-sealed/qf_solver-0.3.1-py3-none-any.whl": {
-        "bytes": 2173200,
-        "sha256": "923f8fc5aaf8eae3fd0168c220a5df993bbe784c2ae9f3a2a5879f6ca8c1e4aa",
-        "blob": "287e64bed38c63c56c9ec6cf0426bd54b3de06f1"
+        "bytes": 2173873,
+        "sha256": "fb856a6a5c04fb4b1d7a276e4a67a7e8c4d0aafbeb4870d65dc07e33e9e6f2ed",
+        "blob": "7e27b25af98329ac908bd0c69ba3721860886af3"
       },
       "qf031-sealed/qf_solver-0.3.1.tar.gz": {
-        "bytes": 1706844,
-        "sha256": "c0ab72da50f32a46017bc7e407ad4be4d62ed969d1e762c706f25817244c9605",
-        "blob": "9bdd9d7abe1180a54960bf9d8987a72d7aec6a5e"
+        "bytes": 1707620,
+        "sha256": "7787ee6b7df4c20274cda2d74b276878e51beecb23ce2fca1c0fc614d3baf06e",
+        "blob": "274527eecf57665bdba4864ae359ca384181be02"
       }
     },
-    "installation_index_sha256": "3ac7d407adb212a2f2e06a4cddf87c9052e5ccc6dcf1478ac5b243576ea74b18"
+    "installation_index_sha256": "35c03f9f335f186fc01ec37c2ffde446bf932441cb51ed3649e34b2254df9c1f"
   },
   "sealed": {
     "schema_version": 1,
     "profile": "QF031_SEALED_DISTRIBUTIONS",
-    "source_sha": "e0eefe8848c31068ebabd786d52e8b5bfb492656",
-    "source_tree": "7a31a49869f8c4ab166ed1cf59c79554f411a556",
+    "source_sha": "6ed0d0000cb901bd5fefeec9acaa45f827adbc7a",
+    "source_tree": "79f87480fdbae490ace5ecfdd57e7799d11e4e5c",
     "assets": {
       "qf_solver-0.3.1-py3-none-any.whl": {
-        "bytes": 2173200,
-        "sha256": "923f8fc5aaf8eae3fd0168c220a5df993bbe784c2ae9f3a2a5879f6ca8c1e4aa"
+        "bytes": 2173873,
+        "sha256": "fb856a6a5c04fb4b1d7a276e4a67a7e8c4d0aafbeb4870d65dc07e33e9e6f2ed"
       },
       "qf_solver-0.3.1.tar.gz": {
-        "bytes": 1706844,
-        "sha256": "c0ab72da50f32a46017bc7e407ad4be4d62ed969d1e762c706f25817244c9605"
+        "bytes": 1707620,
+        "sha256": "7787ee6b7df4c20274cda2d74b276878e51beecb23ce2fca1c0fc614d3baf06e"
       }
     }
   },
   "max_residual": 1e-08,
   "tests": {
-    "commit": "591afa9f947c436e6807a48f1ad60c5418314de3",
-    "tree": "81f8d442c6a831a4172b8c5c560a271b313b593d",
-    "src": "7d232ab6539e6200fa4a056daef485d93c070dcd",
+    "commit": "8e8c75ef231f4a43800bdb4aa1ab57b68fd19230",
+    "tree": "7eeff2b6ff514ef516fdf35b4e86be57dfab1a04",
+    "src": "fca77d56895c11d698be8ebf4a726ab8bdaea05a",
     "allowed_delta": [
       ".github/ci/main-software-scope.json",
-      "scripts/distribution_031_inventory.json",
-      "scripts/validate_031_resources.py",
-      "tests/integration/test_packaging.py",
-      "tests/unit/test_f1_architecture_audit.py",
-      "tests/unit/test_f3_public_claims.py",
-      "tests/unit/test_pp04_public_documentation.py",
-      "tests/unit/test_pp06_packaging_surface.py",
-      "tests/unit/test_public_document_audit.py"
+      "tests/integration/test_hex20_workflow.py",
+      "tests/integration/test_regression_snapshots.py",
+      "tests/snapshots/official_examples_summary.json",
+      "tests/unit/test_code_aster_mitc3_dynamic.py",
+      "tests/unit/test_eas_diagnostic_adapter.py",
+      "tests/unit/test_eas_diagnostic_static_e2e.py",
+      "tests/unit/test_g06_j2_depth_runner.py",
+      "tests/unit/test_hex20_campaign.py",
+      "tests/unit/test_linear_buckling.py",
+      "tests/unit/test_mitc4_modal_external.py",
+      "tests/unit/test_newton_exact_residual.py",
+      "tests/unit/test_newton_f36_exact_profile.py",
+      "tests/unit/test_nonlinear_multielement.py",
+      "tests/unit/test_qf031_numerical.py",
+      "tests/unit/test_wp10_final_modal.py"
     ]
   }
 }

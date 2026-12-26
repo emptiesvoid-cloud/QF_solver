@@ -17,7 +17,7 @@ jobs:
       github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
       github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
       github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
-      github.event.before == 'b247d426e4207f04ef5b80817edc22302158c89b' &&
+      github.event.before == '468c5091526bccb4d6cc281c9b500a0fe9033bcb' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false

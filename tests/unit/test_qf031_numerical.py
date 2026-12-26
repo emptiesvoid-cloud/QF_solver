@@ -75,6 +75,24 @@ def test_repeated_eigenvalue_requires_independent_columns(n, scale):
 
 
 def test_mass_screen_handles_mixed_scales_and_nonfinite_products():
+    # An index permutation is lossless. Adding duplicates could round away
+    # a residual. Both CSR and CSC inputs must remain byte-for-byte intact.
+    for fmt in ("csr", "csc"):
+        op = csr_matrix([[2., 1.], [1., 2.]]).asformat(fmt)
+        op.indices[:2] = [1, 0]
+        op.data[:2] = [1., 2.]
+        original = (op.indices.copy(), op.data.copy())
+        vec = np.array([[1.], [1.]])
+        for k, m, value in ((op, eye(2, format=fmt), 3.), (eye(2, format=fmt), op, 1. / 3.)):
+            assert sparse.validate_modal_for_analysis(k, m, np.array([value]), vec, 1e-8).status == "PASS_CERTIFIED"
+            assert sparse.validate_modal_for_analysis(k, m, np.array([2.]), vec, 1e-8).status == "FAIL"
+        np.testing.assert_array_equal(op.indices, original[0])
+        np.testing.assert_array_equal(op.data, original[1])
+        op.indices[0] = 0
+        refused = sparse.validate_modal_for_analysis(op, op, np.ones(1), vec, 1e-8)
+        assert refused.status == "INCONCLUSIVE" and refused.reason == "unsupported_sparse_coefficients"
+        assert not is_budget_limited_inconclusive(refused)
+
     phi = np.array([[1., 1.], [1., -1.]]) * [1e-200, 1e200]
     mass = eye(2, format="csr")
     assert sparse.validate_modal_for_analysis(mass, mass, np.ones(2), phi, 1e-7).status == "PASS_CERTIFIED"

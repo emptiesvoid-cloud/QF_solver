@@ -93,11 +93,20 @@ class Checks(unittest.TestCase):
                 os.chdir(folder)
                 path = Path("tests/documentation/test_docs_generation.py")
                 path.parent.mkdir(parents=True)
-                path.write_text("def test_leaf():\n    assert 2 == 3\n"
-                                "def test_safety():\n    raise FloatingPointError('stop')\n", encoding="utf-8")
+                path.write_text(
+                    "def test_leaf():\n    assert 2 == 3\n"
+                    "def test_second():\n    assert 'a' == 'b'\n"
+                    "def test_safety():\n    raise FloatingPointError('stop')\n"
+                    "def test_limit():\n    assert 0.1 <= 1e-8\n"
+                    "def test_status():\n    status = 'FAIL'\n    assert status == 'PASS'\n"
+                    "def test_manual():\n    raise AssertionError('stop')\n"
+                    "def helper():\n    assert False\n"
+                    "def test_indirect():\n    helper()\n", encoding="utf-8")
                 stage = contract()["stages"][7]
-                for label in ("leaf", "safety"):
+                for label in ("leaf", "safety", "limit", "status", "manual", "indirect"):
                     nodes = [path.as_posix() + "::test_" + label]
+                    if label == "leaf":
+                        nodes.append(path.as_posix() + "::test_second")
                     output = folder / label
                     output.mkdir()
                     self.assertEqual(run_tests(nodes, {}, stage["stage"], output), 1)

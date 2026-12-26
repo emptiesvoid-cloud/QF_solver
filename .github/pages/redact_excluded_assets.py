@@ -6,6 +6,16 @@ import re
 from urllib.parse import unquote, urljoin, urlsplit
 
 
+# These five generated reports also reference explicitly excluded local figures.
+_GENERATED_FIGURES = frozenset({
+    "generated/contact_friction/friction_block_comparison.png",
+    "generated/contact_friction_structural/friction_structural_convergence.png",
+    "generated/contact_structural/contact_structural_convergence.png",
+    "generated/contact_structural/contact_structural_deformation.png",
+    "generated/tet10_nonlinear_j2/cyclic_response.png",
+})
+
+
 class _Attributes(HTMLParser):
     def __init__(self, tag):
         super().__init__(convert_charrefs=True)
@@ -25,7 +35,7 @@ def _excluded_asset(url, page_url, excluded):
         return False
     resolved = urlsplit(urljoin("https://site.invalid/" + page_url, parsed.path))
     path = unquote(resolved.path).lstrip("/")
-    return path.startswith("assets/") and excluded(path)
+    return (path.startswith("assets/") or path in _GENERATED_FIGURES) and excluded(path)
 
 
 def redact_content(content, page_url, excluded):

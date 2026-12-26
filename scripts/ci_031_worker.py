@@ -1,6 +1,7 @@
 """Inner workload for the signed, supervised serial reference only."""
 from __future__ import annotations
 
+import ast
 import os
 from pathlib import Path
 import subprocess
@@ -34,6 +35,33 @@ def run_commands(stage, scratch):
     return 0
 
 
+def ordinary_assertion(item, call, report):
+    """Fail closed on fixture, library, command or contractual numerical stops."""
+    info = call.excinfo
+    if (call.when != "call" or info is None or info.type is not AssertionError
+            or info.value.__cause__ is not None or info.value.__context__ is not None
+            or hasattr(report, "wasxfail")):
+        return False
+    frame = info.traceback[-1]
+    if Path(frame.path).resolve() != item.path.resolve() or frame.name != getattr(item, "originalname", None):
+        return False
+    # Match the actual assert statement, including multi-line expressions.
+    tree = ast.parse(item.path.read_bytes(), filename=str(item.path))
+    statements = [n for n in ast.walk(tree) if isinstance(n, ast.Assert)
+                  and n.lineno <= frame.lineno + 1 <= n.end_lineno]
+    if len(statements) != 1:
+        return False
+    expression = statements[0].test
+    if any(isinstance(n, (ast.Lt, ast.LtE, ast.Gt, ast.GtE)) for n in ast.walk(expression)):
+        return False
+    text = ast.unparse(expression).lower()
+    return not any(word in text for word in (
+        "returncode", "exit_code", "isfinite", "isnan", "isinf", "residual", "energy_balance",
+        "converg", "tolerance", "threshold", "stop_reason", "status", "inconclusive", "certified",
+        "timeout", "budget", "identity", "digest", "sha256", "signature",
+    ))
+
+
 def run_tests(nodes, omissions, name, scratch):
     import pytest
     from coverage import Coverage
@@ -43,8 +71,7 @@ def run_tests(nodes, omissions, name, scratch):
         def pytest_runtest_makereport(self, item, call):
             result = yield
             report = result.get_result()
-            report.qf_call_assertion = (report.failed and call.when == "call" and call.excinfo is not None
-                                        and call.excinfo.type is AssertionError and not hasattr(report, "wasxfail"))
+            report.qf_call_assertion = report.failed and ordinary_assertion(item, call, report)
 
     # Collection takes place in the frozen checkout, with no external pytest plugins.
     args = ["-q", "--tb=short", "--durations=20", "-p", "no:cacheprovider",

@@ -44,7 +44,7 @@ concurrency:
 
 jobs:
   transport-check:
-    if: ${{ inputs.confirm_transport_check == true && inputs.expected_private_staging_sha != '762bdda6cc490b6f4bb92094d4cc5e538df9c21e' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    if: ${{ inputs.confirm_transport_check == true && inputs.expected_private_staging_sha != '04943c5e33dc92923a3a950fc787953c831c59f9' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -319,7 +319,7 @@ jobs:
           packages-dir: ${{ runner.temp }}/qf030-upload
 
   transport-031:
-    if: ${{ inputs.confirm_transport_check == true && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ci/qf-031-final-governance') && inputs.expected_private_staging_sha == '762bdda6cc490b6f4bb92094d4cc5e538df9c21e' && !inputs.confirm_publish && !inputs.confirm_stage && github.run_attempt == 1 }}
+    if: ${{ inputs.confirm_transport_check == true && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ci/qf-031-final-governance') && inputs.expected_private_staging_sha == '04943c5e33dc92923a3a950fc787953c831c59f9' && !inputs.confirm_publish && !inputs.confirm_stage && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -361,7 +361,7 @@ jobs:
           GIT_CONFIG_VALUE_0: 'false'
         with:
           repository: emptiesvoid-cloud/qf0212-pypi-staging-private
-          ref: 762bdda6cc490b6f4bb92094d4cc5e538df9c21e
+          ref: 04943c5e33dc92923a3a950fc787953c831c59f9
           path: private-staging
           ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
           ssh-strict: true

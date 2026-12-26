@@ -43,7 +43,8 @@ def receipt_status(receipt: dict, final_bytes: int, storage_limit: int, complete
 
 def windows_job(command: list[str], root: Path, scratch: Path, evidence: Path,
                 env: dict[str, str], limits: dict, storage: int, artifact: int,
-                expected_cases: int, *, cpu_cores: int | None = None) -> int:
+                expected_cases: int, *, cpu_cores: int | None = None,
+                diagnostic_assertions: bool = False) -> int:
     # The existing Windows adapter is also used as a standalone script.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     try:
@@ -73,9 +74,12 @@ def windows_job(command: list[str], root: Path, scratch: Path, evidence: Path,
             shutil.copyfile(junit, evidence / junit.name)
             try:
                 cases = ET.parse(junit).getroot().findall(".//testcase")
+                # QF031 alone can return 1 for a complete failed batch. The caller
+                # reconciles each failure with the pytest report before continuing.
+                failed = any(case.find("failure") is not None for case in cases)
                 complete = len(cases) == expected_cases and not any(
-                    case.find(tag) is not None for case in cases for tag in ("error", "failure", "skipped")
-                )
+                    case.find(tag) is not None for case in cases for tag in ("error", "skipped")
+                ) and (not failed or diagnostic_assertions and receipt["exit_code"] == 1)
             except ET.ParseError:
                 pass
         status = receipt_status(receipt, sampled_size((scratch,)), storage, complete)

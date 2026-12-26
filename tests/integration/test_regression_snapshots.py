@@ -2,6 +2,8 @@ import json
 import csv
 from pathlib import Path
 
+import pytest
+
 from solveur.api import check_mesh, load_model, save_result_csv, solve_model
 
 
@@ -44,6 +46,19 @@ def test_official_examples_regression_snapshots(tmp_path: Path):
         result = solve_model(model)
         data = result.to_dict()
         csv_paths = save_result_csv(result, tmp_path / stem / "csv", model)
+        if stem == "tet4_elastoplastic_static":
+            # Unit tetrahedron, constrained lateral strains, sigma_x = 6F.
+            # 1200 e - 800 a = 60 and 800 e - 1200 a = 5 + 100 a.
+            alpha = 21.0 / 460.0
+            assert data["max_displacement"] == pytest.approx(37.0 / 460.0, rel=1.e-10)
+            assert data["element_results"][0]["von_mises"] == pytest.approx(5 + 100 * alpha, rel=1.e-10)
+            expected = {"plastic_dissipation": 5 * alpha, "hardening_energy": 50 * alpha**2,
+                        "plastic_work": 5 * alpha + 50 * alpha**2}
+            for table in ("element_results", "post_results"):
+                with csv_paths[table].open(encoding="utf-8", newline="") as stream:
+                    row = next(csv.DictReader(stream))
+                for key, value in expected.items():
+                    assert float(row["material_state_" + key]) == pytest.approx(value, rel=1.e-10)
         observed[stem] = {
             "result": _official_result_summary(data),
             "audit": _official_audit_summary(data["audit"]),

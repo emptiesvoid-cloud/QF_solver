@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from ci_031_contract import GROUPS, ROOT, admitted, contract, read, require, save, sha
+from ci_031_contract import GROUPS, ROOT, admitted, check_source, clean, contract, read, require, rev, save, sha
 from ci_031_results import check_prefix, combined, partition, rows, terminal
 from ci_main_release_reference import REVIEWED_LIMITS, FLAGS
 from ci_main_reviewed_suite import SCOPE
@@ -48,7 +48,7 @@ def windows(stage, folder, command, source):
     cores, rest = divmod(lim["cpu_quota_us"], lim["cpu_period_us"])
     require(cores == 2 and not rest, "unsupported WP13 CPU budget")
     status = windows_job(command, source, scratch, folder, env, lim, lim["scratch_bytes"], lim["artifact_bytes"],
-                         stage["selection"]["count"], cpu_cores=cores)
+                         stage["selection"]["count"], cpu_cores=cores, diagnostic_assertions=True)
     shutil.copyfile(capacity, folder / "capacity.json")
     file = folder / "supervisor.json"
     r = read(file)
@@ -82,6 +82,15 @@ def inventory(folder):
     return sum(p.stat().st_size for p in files), {p.relative_to(folder).as_posix(): sha(p) for p in files}
 
 
+def revalidate(source, plan, manifest):
+    # Independent stages start new processes with their own scratch and
+    # evidence. Only the immutable checkout and verified ledger are shared.
+    clean(ROOT)
+    require(rev(ROOT, "HEAD") == manifest["sha"] and rev(ROOT, "HEAD^{tree}") == manifest["tree"],
+            "governance changed during diagnostics")
+    check_source(source, plan)
+
+
 def execute(group, source, evidence, previous, manifest, plan, selections, *, launch=supervised, combine=combined):
     start, stop = GROUPS[group]
     evidence.mkdir()
@@ -91,6 +100,8 @@ def execute(group, source, evidence, previous, manifest, plan, selections, *, la
     audit = set(selections["audit-supplemental"])
     try:
         for index in range(start, stop):
+            if any(item["result"] == "FAIL" for item in ledger["stages"]):
+                revalidate(source, plan, manifest)
             stage = plan["stages"][index]
             name = stage["stage"]
             folder = evidence / name
@@ -101,6 +112,9 @@ def execute(group, source, evidence, previous, manifest, plan, selections, *, la
             require(status in (0, 1), f"{name}: supervised exit {status}")
             optional = profiles.get(stage["selection"].get("profile"), {}).get("optional_skips", {})
             stats = terminal(stage, folder, nodes, optional, ledger["audit"], status=status)
+            if stats.get("failed"):
+                require(audit.isdisjoint(stats["failed"]), "failed input to mandatory audit")
+                revalidate(source, plan, manifest)
             if name in REVIEWED_LIMITS:
                 partition(folder, stage, plan, manifest)
                 ledger["audit"].update({r["nodeid"]: r["outcome"] for r in rows(folder) if r["nodeid"] in audit})
@@ -147,7 +161,7 @@ def main():
         prior = None
     ledger = execute(sys.argv[1], source, evidence, prior, manifest, plan, selections)
     if sys.argv[1] == "finish":
-        require(ledger["outcome"] == "COMPLETE", "mandatory software assertions failed; see ledger.json")
+        require(ledger["outcome"] == "COMPLETE", "mandatory assertions failed. See ledger.json")
         check_prefix(ledger, manifest, plan, 16)
     h = sha(evidence / "ledger.json")
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as f:

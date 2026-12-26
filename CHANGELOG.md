@@ -6,6 +6,9 @@
   objectivity for the small-strain isotropic nonlinear elastic law.
 - Check computed modal pairs through the bounded sparse validation route
   and refine difficult HEX20 static cases within the existing residual gate.
+  Sort unsorted sparse indices without summing duplicate entries.
+- Include stored hardening energy in the J2 work balance. Report a failed
+  TET4 balance when the load increments underresolve first yield.
 - Warn about one-layer HEX8 EAS6 bending and warped MITC4 facets, and
   report the disk-only gyroscopic scope.
 - Avoid repeated HEX8 geometry calculations within Gauss-point assembly.

@@ -72,7 +72,20 @@ def test_mesh_refinement_benchmark_records_internal_trends() -> None:
 
 
 def test_energy_balance_reconstructs_elastic_and_plastic_terms() -> None:
-    result = run_energy_balance_benchmark(("TET4",))
+    # The historical ten trapezoids span first yield inside step one.
+    # Retain this failure separately from the converged mechanical state.
+    coarse = run_energy_balance_benchmark(("TET4",))
+    initial = coarse["rows"][0]
+    assert coarse["status"] == initial["status"] == "FAIL"
+    assert initial["solver_status"] == "PASS"
+    assert initial["reason"] == "tet4_energy_balance_exceeds_limit"
+    assert initial["relative_balance_error"] > 1.0e-6
+    # Independent four-unknown, constant-strain tensor equilibrium oracle.
+    assert initial["total_external_work"] == pytest.approx(0.003529156898953685, rel=1e-8, abs=0)
+    assert initial["signed_balance_error"] == pytest.approx(-2.26957164736e-6, rel=1e-6, abs=0)
+    # Resolve yield in [0, 0.1] while retaining all original load targets.
+    path = tuple(i / 800 for i in range(1, 81)) + tuple(i / 10 for i in range(2, 11))
+    result = run_energy_balance_benchmark(("TET4",), path)
 
     assert result["status"] == "PASS_INTERNAL_ENERGY"
     row = result["rows"][0]
@@ -82,6 +95,18 @@ def test_energy_balance_reconstructs_elastic_and_plastic_terms() -> None:
     assert row["plastic_dissipation"] > 0.0
     assert row["nonnegative_dissipation"] is True
     assert row["relative_balance_error"] < 1.0e-6
+    for state in (initial, row):
+        assert state["hardening_energy"] > 0.0
+        assert state["plastic_work"] == pytest.approx(state["plastic_dissipation"] + state["hardening_energy"])
+        work = state["total_external_work"]
+        assert state["total_internal_work"] == pytest.approx(work, rel=1e-8, abs=0)
+        gap = work - state["elastic_strain_energy"] - state["plastic_work"]
+        assert state["relative_balance_error"] == pytest.approx(abs(gap) / abs(work), abs=1e-14)
+    # Volumes 1/6 and 1/3, initial yield stress 0.02 and modulus 10.
+    alpha = np.array([0.004617377050851838, 0.005305457886845427])
+    weights = np.array([1. / 6., 1. / 3.])
+    assert initial["hardening_energy"] == pytest.approx(weights @ (5 * alpha**2), rel=1e-8, abs=0)
+    assert initial["plastic_dissipation"] == pytest.approx(weights @ (0.02 * alpha), rel=1e-8, abs=0)
 
 
 def test_adversarial_rollback_retries_from_clean_committed_state() -> None:

@@ -114,7 +114,10 @@ def exercise(tmp):
         visits.append(name)
         folder.mkdir()
         status = int(name in inject)
-        save(folder / "supervisor.json", supervision(stage) | {"exit_code": status})
+        receipt = supervision(stage) | {"exit_code": status}
+        if stage["platform"] == "windows-latest":
+            receipt["supervisor_exit"] = status
+        save(folder / "supervisor.json", receipt)
         if name == "audit-supplemental":
             save(folder / "audit.json", dict.fromkeys(nodes[name], "PASS"))
             return 0
@@ -200,15 +203,24 @@ def exercise(tmp):
     visits.clear()
     inject.update({
         "software": next(n for n in nodes["software"] if "test_publication_metadata_gate" in n),
+        "local-numerical": next(n for n in nodes["local-numerical"] if n.endswith("test_physical_polar_construction")),
+        "tet4": nodes["tet4"][0],
+        "examples": nodes["examples"][0],
+        "approved-fem": next(n for n in nodes["approved-fem"] if n.endswith("test_official_examples_regression_snapshots")),
+        "quality-p0": nodes["quality-p0"][0],
+        "packaging-software": next(n for n in nodes["packaging-software"] if n.endswith("test_solver_cli_version_runs")),
+        **{k: next(n for n in nodes[k] if "test_nodal_and_modal_serialization" in n)
+           for k in nodes if k.startswith("wp13-")},
         "remaining-software": next(n for n in nodes["remaining-software"] if "test_pp04_public_documentation" in n),
         "docs-tests": next(n for n in nodes["docs-tests"] if n.endswith("test_public_release_status_copy_distinguishes_release_and_tagged_source")),
     })
     prior = None
-    with patch.dict(os.environ, env):
+    with patch.dict(os.environ, env), patch("ci_031_serial.revalidate") as recheck:
         for group in GROUPS:
             dest = tmp / ("diagnostic-" + group)
             failed = execute(group, src, dest, prior, m, plan, nodes, launch=launch)
             prior = dest / "ledger.json"
+    require(recheck.call_count == len(inject) + 15, "missing source revalidation")
     require(visits == successful and failed["outcome"] == "FAIL" and failed["coverage"]["diagnostic_only"]
             and {s["stage"]: s["failed"][0] for s in failed["stages"] if s["result"] == "FAIL"} == inject,
             "independent failures lost")
@@ -217,6 +229,17 @@ def exercise(tmp):
     failures = failed_folder / "node-results.jsonl"
     failures.write_bytes(failures.read_bytes().replace(b'"call_assertion": true', b'"call_assertion": false'))
     refused("non-assertion error", lambda: terminal(stage, failed_folder, nodes["software"], {}, {}, status=1), cases)
+    visits.clear()
+    with patch("ci_031_serial.revalidate", side_effect=ValueError("dirty checkout")):
+        refused("changed shared input", lambda: execute("reference", src, tmp / "dirty", None, m, plan,
+                                                       nodes, launch=launch), cases)
+    require(visits == ["software"], "continued after checkout drift")
+    inject.clear()
+    inject["local-numerical"] = next(n for n in nodes["local-numerical"] if "external_audit_031" in n)
+    visits.clear()
+    refused("required numerical audit", lambda: execute("reference", src, tmp / "audit-fail", None, m, plan,
+                                                        nodes, launch=launch), cases)
+    require(visits == ["software", "local-numerical"], "continued after a required audit failure")
     inject.clear()
     inject["software"] = next(n for n in nodes["software"] if "test_runtime_distribution_excludes" in n)
     visits.clear()

@@ -14,23 +14,52 @@ from ci_main_release_reference import REVIEWED_LIMITS, combine_reports
 from qf_cicd_031.coverage_gate import validate_receipts
 
 
+# Only complete pytest batches have independent successors. Site, static and
+# audit steps are commands or reconciliation, never candidates for deferral.
+BATCHES = frozenset(REVIEWED_LIMITS) | {
+    "quality-p0", "docs-tests", "packaging-software", "packaging-tet4",
+    "wp13-linux-3.10", "wp13-windows-3.10", "wp13-windows-3.13",
+}
+
+
 def independent(name, node):
-    """Only leaf software checks may defer an ordinary call assertion until the terminal verdict."""
+    """Classify a test already matched to the exact signed selection by terminal()."""
     path, _, test = node.partition("::")
-    if name in {"software", "remaining-software", "packaging-software"}:
-        if path == "tests/integration/test_packaging.py":
-            # Never proceed on invalid resource inventories or a failed numerical CLI.
-            return test in {
-                "test_mitc4_cli_version_runs", "test_solver_cli_version_runs",
-                "test_maintained_sources_use_only_qf_solver_brand", "test_solver_cli_module_help_runs",
-            }
-        return path in {
-            "tests/unit/test_publication_metadata_gate.py", "tests/unit/test_pp04_public_documentation.py",
-            "tests/unit/test_pp05_release_metadata.py", "tests/unit/test_pp06_packaging_surface.py",
-            "tests/unit/test_f3_public_claims.py", "tests/unit/test_public_document_audit.py",
-            "tests/unit/test_f1_architecture_audit.py",
+    if name not in BATCHES or not test.startswith("test_") or not path.endswith(".py"):
+        return False
+    if path == "tests/integration/test_packaging.py":
+        # No continuation on runtime resources, dependencies or a failed CLI solve.
+        return name in {"software", "packaging-software"} and test in {
+            "test_mitc4_cli_version_runs", "test_solver_cli_version_runs",
+            "test_maintained_sources_use_only_qf_solver_brand", "test_solver_cli_module_help_runs",
         }
-    return name == "docs-tests" and path == "tests/documentation/test_docs_generation.py"
+    if name == "docs-tests":
+        return path == "tests/documentation/test_docs_generation.py"
+    if name.startswith("wp13-"):
+        return path in {"tests/unit/test_result_serialization_contracts.py",
+                        "tests/unit/test_cli_path_contract.py", "tests/unit/test_json_io.py"}
+    if name == "quality-p0":
+        return path == "tests/unit/test_traceability.py"
+    if name == "tet4":
+        return node == "tests/unit/test_public_api_contract.py::test_minimal_documented_workflow_is_executable"
+    if name == "examples":
+        return path == "tests/integration/test_examples.py"
+    if name not in {"software", "local-numerical", "approved-fem", "remaining-software"}:
+        return False
+    if not path.startswith(("tests/unit/test_", "tests/integration/test_")):
+        return False
+    # The audit is consumed again at stage 16. Admission, numerical stops
+    # and shared inputs are prerequisites even for an ordinary assertion.
+    if any(key in path for key in (
+        "test_ci_", "external_audit_031", "test_qf031_", "test_031_", "qualification",
+        "test_m2_", "mitc4d", "native", "admission", "inventory", "distribution", "release_",
+        "privacy", "archive", "safety", "identity", "manifest", "budget", "resource", "provenance",
+    )):
+        return False
+    return not any(key in node.lower() for key in (
+        "residual", "energy_balance", "converg", "inconclusive", "tolerance", "threshold", "nonfinite",
+        "numerical_stop", "safety", "timeout", "memory_limit", "authorization", "signature",
+    ))
 
 
 def validate_supervisor(stage, receipt, *, expected_exit=0):
@@ -38,7 +67,7 @@ def validate_supervisor(stage, receipt, *, expected_exit=0):
     name = stage["stage"]
     require(receipt["exit_code"] == expected_exit and expected_exit in (0, 1) and 0 <= receipt["elapsed_seconds"] <= lim["seconds"], name + ": exit or timeout")
     if stage["platform"] == "windows-latest":
-        require(receipt["stop_reason"] is None and receipt["supervisor_exit"] == 0
+        require(receipt["stop_reason"] is None and receipt["supervisor_exit"] == expected_exit
                 and receipt["active_processes_after"] == 0 and receipt["verified_case_completion"] is True
                 and receipt["job_commit_limit_bytes"] == lim["memory_bytes"]
                 and receipt["active_process_limit"] == lim["pids"] and receipt["cpu_affinity"].bit_count() == 2
@@ -64,7 +93,7 @@ def terminal(stage, folder, nodes, omissions, audit, *, status=0):
     name = stage["stage"]
     r = read(folder / "supervisor.json")
     validate_supervisor(stage, r, expected_exit=status)
-    require(not status or name in {"software", "remaining-software", "docs-tests", "packaging-software"},
+    require(not status or name in BATCHES,
             name + ": non-deferrable supervised failure")
     if name == "audit-supplemental":
         equal(read(folder / "audit.json"), audit, "audit evidence mismatch")
@@ -90,7 +119,7 @@ def terminal(stage, folder, nodes, omissions, audit, *, status=0):
             require(node in omissions and row["reason"] == omissions[node], "unapproved omission: " + node)
             omitted[node] = row["reason"]
         elif row["outcome"] == "FAIL":
-            require(status == 1 and independent(name, node) and row.get("call_assertion") is True
+            require(status == 1 and node not in omissions and independent(name, node) and row.get("call_assertion") is True
                     and row.get("failure"), "non-deferrable case: " + node)
             failed.append(node)
         else:
@@ -220,7 +249,10 @@ def check_prefix(ledger, manifest, plan, stop, *, diagnostics=False):
     if stop >= 7:
         require(sum(x["passed"] + len(x["skipped"]) + len(x["failed"]) for x in steps[:6]) == 5320
                 and ledger["coverage"]["raw_files"] == 6, "incomplete reference or coverage")
-        require(ledger["coverage"]["diagnostic_only"] is any(s["failed"] for s in steps[:6]),
+        coverage = ledger["coverage"]
+        require(0 < coverage["covered"] <= coverage["total"]
+                and coverage["covered"] * 100 >= 80 * coverage["total"], "invalid global coverage")
+        require(coverage["diagnostic_only"] is any(s["failed"] for s in steps[:6]),
                 "coverage disposition")
         equal(sorted(ledger["coverage"]["p0"]), sorted(plan["coverage"]["modules"]), "missing P0")
         for label, item in ledger["coverage"]["p0"].items():

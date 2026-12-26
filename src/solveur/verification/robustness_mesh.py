@@ -367,6 +367,7 @@ def _energy_balance_for_result(result: Any) -> dict[str, Any]:
     internal_work = float(sum(float(step["incremental_internal_work"]) for step in steps))
     elastic_energy = 0.0
     plastic_dissipation = 0.0
+    hardening_energy = 0.0
     minimum_point_dissipation = float("inf")
     state_count = 0
 
@@ -387,13 +388,23 @@ def _energy_balance_for_result(result: Any) -> dict[str, Any]:
             strain = np.asarray(point["strain"], dtype=float)
             stress = np.asarray(state["stress"], dtype=float)
             plastic_strain = np.asarray(state.get("plastic_strain", np.zeros(6)), dtype=float)
-            point_dissipation = float(state.get("plastic_dissipation", 0.0))
+            # For this J2 benchmark the plastic work is D + H alpha^2 / 2.
+            # A state predating that split cannot certify this balance.
+            if "hardening_energy" not in state or "plastic_dissipation" not in state:
+                return {"status": "FAIL", "reason": "missing_j2_energy", "point": point_index}
+            point_dissipation = float(state["plastic_dissipation"])
+            stored = float(state["hardening_energy"])
+            if not np.isfinite(stored) or stored < 0.0 or not np.isfinite(weight) or weight <= 0.0:
+                return {"status": "FAIL", "reason": "invalid_j2_energy_or_weight", "point": point_index}
+            hardening_energy += weight * stored
             elastic_energy += weight * 0.5 * float((strain - plastic_strain) @ stress)
             plastic_dissipation += weight * point_dissipation
             minimum_point_dissipation = min(minimum_point_dissipation, point_dissipation)
             state_count += 1
 
-    balance_error = external_work - elastic_energy - plastic_dissipation
+    # The load controller reports trapezoidal work. Its quadrature error
+    # across first yield must remain visible even for converged increments.
+    balance_error = external_work - elastic_energy - hardening_energy - plastic_dissipation
     relative_balance_error = abs(balance_error) / max(abs(external_work), 1.0e-15)
     finite = all(
         np.isfinite(value)
@@ -401,17 +412,20 @@ def _energy_balance_for_result(result: Any) -> dict[str, Any]:
             external_work,
             internal_work,
             elastic_energy,
+            hardening_energy,
             plastic_dissipation,
             balance_error,
             relative_balance_error,
         )
     )
-    nonnegative_dissipation = minimum_point_dissipation >= -1.0e-12
+    nonnegative_dissipation = state_count > 0 and minimum_point_dissipation >= -1.0e-12
     return {
         "status": "PASS_INTERNAL_ENERGY" if finite and nonnegative_dissipation else "FAIL",
         "total_external_work": external_work,
         "total_internal_work": internal_work,
         "elastic_strain_energy": float(elastic_energy),
+        "hardening_energy": float(hardening_energy),
+        "plastic_work": float(plastic_dissipation + hardening_energy),
         "plastic_dissipation": float(plastic_dissipation),
         "absolute_balance_error": float(abs(balance_error)),
         "signed_balance_error": float(balance_error),
@@ -431,7 +445,7 @@ def run_energy_balance_benchmark(
     element_types: tuple[str, ...] = ELEMENT_TYPES,
     load_path: tuple[float, ...] = tuple(index / 10.0 for index in range(1, 11)),
 ) -> dict[str, Any]:
-    """Check work, elastic energy and plastic dissipation on all four families."""
+    """Compare trapezoidal work with elastic storage, hardening and J2 dissipation."""
 
     rows: list[dict[str, Any]] = []
     for family in element_types:
@@ -442,6 +456,13 @@ def run_energy_balance_benchmark(
         )
         result = solve_model(model, enforce_policy=False)
         balance = _energy_balance_for_result(result)
+        if result.status != "PASS":
+            balance.update(status="FAIL", reason="solver_not_converged")
+        elif str(family).upper() == "TET4" and balance["status"] == "PASS_INTERNAL_ENERGY":
+            # Retain the existing TET4 witness limit. Other families have
+            # no release band assigned by this internal benchmark.
+            if balance["relative_balance_error"] >= 1.0e-6:
+                balance.update(status="FAIL", reason="tet4_energy_balance_exceeds_limit")
         rows.append(
             {
                 "element": family,

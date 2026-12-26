@@ -5,6 +5,7 @@ import pytest
 from scipy.sparse import csr_matrix
 
 from solveur.api import list_methods, solve_model
+from solveur.compatibility.preflight import CompatibilityError
 from solveur.core.buckling import LinearBucklingSolver, _indefinite_generalized_critical_factor
 from solveur.core.errors import InputValidationError, NumericalConvergenceError
 from solveur.core.geometric_assembly import build_total_lagrangian_assembly
@@ -138,8 +139,13 @@ def test_linear_buckling_rejects_tension_without_bracket() -> None:
 def test_linear_buckling_rejects_non_isotropic_scope() -> None:
     model = _model()
     model.materials["solid"]["type"] = "nonlinear_isotropic_3d"
-    with pytest.raises(InputValidationError, match="isotropic_3d"):
+    with pytest.raises(CompatibilityError, match="NONLINEAR_SOLID_REQUIRES_NONLINEAR_STATIC") as exc:
         solve_model(model, enforce_policy=False)
+    refusal = exc.value.result
+    assert refusal.reason == "NONLINEAR_SOLID_REQUIRES_NONLINEAR_STATIC"
+    assert (refusal.element_family, refusal.analysis, refusal.material_model) == (
+        "TET4", "linear_buckling", "nonlinear_isotropic_3d",
+    )
 
 
 def test_linear_buckling_rejects_invalid_bracketing_controls() -> None:
