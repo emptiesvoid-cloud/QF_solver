@@ -8,6 +8,7 @@ from solveur.elements.shell.mitc4 import ShellMaterial
 
 from solveur.materials.failure import CompositeFailureEvaluator
 from solveur.materials.laminate import LaminateShellMaterial
+from solveur.materials.orthotropic import validate_material_orientation
 
 
 def shell_nodal_results(
@@ -55,8 +56,31 @@ def average_contributions(
             if key not in {"node", "local_node", "method", "coordinates"}
         }
     )
+    # Orthotropic fields are expressed in the element material basis.
+    # This includes cylindrical orientations evaluated at each centroid.
+    # Never average rotation matrices or local tensors from different bases.
+    local = {"material_orientation", "material_strain", "material_stress"}
+    if local.intersection(keys):
+        try:
+            frames = [
+                validate_material_orientation(np.asarray(item["material_orientation"], dtype=float))
+                for item in contributions
+            ]
+            compatible = all(np.array_equal(frame, frames[0]) for frame in frames[1:])
+        except (KeyError, TypeError, ValueError):
+            compatible = False
+        if compatible:
+            row["material_orientation"] = frames[0].tolist()
+            keys.remove("material_orientation")
+        else:
+            keys = [key for key in keys if key not in local]
+            row["material_frame_status"] = "omitted_incompatible_frames"
     for key in keys:
         values = [item[key] for item in contributions if key in item]
+        if key in {"stress_measure", "strain_measure"}:
+            if len(values) == len(contributions) and all(value == values[0] for value in values):
+                row[key] = values[0]
+            continue
         averaged = _average_numeric_values(values)
         if averaged is not None:
             row[key] = averaged

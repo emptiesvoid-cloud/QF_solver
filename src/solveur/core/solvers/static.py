@@ -22,6 +22,7 @@ from solveur.core.solvers.backend import select_backend
 from solveur.core.telemetry.events import EventStatus, EventType, MissingValueReason
 from solveur.core.telemetry.events import missing_value
 from solveur.core.telemetry.observer import TelemetryHandle, emit_route_event_best_effort
+from solveur.materials.solid_routes import require_linear_solid_response
 from solveur.mesh.validation import MeshValidator
 from solveur.post.audit import PostProcessingAuditor
 from solveur.post.stress import StressPostProcessor
@@ -44,6 +45,7 @@ class LinearStaticSolver:
         detail_level: str = "full",
         telemetry: TelemetryHandle | None = None,
     ) -> SolveResult:
+        require_linear_solid_response(model)
         if detail_level not in {"full", "summary"}:
             raise ValueError("detail_level must be 'full' or 'summary'.")
         if not model.contacts:

@@ -21,6 +21,7 @@ from solveur.compatibility.mitc4_public_scope import mitc4_public_scope
 from solveur.compatibility.mitc4_static_wp04_public_scope import mitc4_static_wp04_public_scope
 from solveur.compatibility.shell_dynamic_public_scope import shell_dynamic_public_scope
 from solveur.loads.entities import Quad8NodalTraction
+from solveur.materials.solid_routes import FINITE_SOLID_KINEMATICS, NONLINEAR_GUIDANCE, NONLINEAR_SOLID_LAWS
 from solveur.mesh.quality_contract import INVALID, MeshQualityAssessment, assess_model
 from solveur.paths import project_path
 
@@ -182,6 +183,12 @@ def _route_status(
             analysis,
             material,
             route,
+        )
+    if material in NONLINEAR_SOLID_LAWS and analysis != "nonlinear_static":
+        return _result(
+            "UNSUPPORTED_ROUTE", "NONLINEAR_SOLID_REQUIRES_NONLINEAR_STATIC",
+            f"{element} + {analysis} + {material}: {NONLINEAR_GUIDANCE}",
+            element, analysis, material, route,
         )
     if route == "arc_length" and analysis != "nonlinear_static":
         return _result(
@@ -403,6 +410,8 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
     }
     results: list[CompatibilityResult] = []
     quality_report = assess_model(model)
+    kinematics = str(getattr(analysis_settings, "parameters", {}).get("kinematics", "small_strain")).lower()
+    expected_law = FINITE_SOLID_KINEMATICS.get(kinematics)
     for index, element in enumerate(getattr(model, "elements", [])):
         material_data = getattr(model, "materials", {}).get(element.material)
         if not isinstance(material_data, dict):
@@ -425,6 +434,19 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
             formulation_or_route=route,
             load_categories=(*loads, "surface_traction_nodal") if index in nodal_traction_targets else loads,
         )
+        if result.ok and result.element_family in {"TET4", "TET10", "HEX8", "HEX20"}:
+            if expected_law and result.analysis != "geometric_nonlinear_static" and (
+                result.analysis != "nonlinear_static" or result.material_model != expected_law
+            ):
+                result = replace(
+                    result, status="UNSUPPORTED_ROUTE", reason="INCOMPATIBLE_SOLID_KINEMATICS",
+                    message=f"{kinematics} requires nonlinear_static and material type '{expected_law}'.",
+                )
+            elif result.analysis == "nonlinear_static" and material_data.get("orientation_field") is not None:
+                result = replace(
+                    result, status="UNSUPPORTED_ROUTE", reason="NONLINEAR_ORIENTATION_FIELD_UNSUPPORTED",
+                    message="Nonlinear material-state initialization does not support a centroid orientation_field.",
+                )
         results.append(result)
     if any(e.type == "HEX8_L1_EXPERIMENTAL" for e in getattr(model, "elements", [])):
         from solveur.experimental.j7_l1.scope import matches_witness

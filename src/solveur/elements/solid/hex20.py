@@ -12,6 +12,7 @@ from solveur.elements.solid.common import (
     von_mises_3d,
     relative_determinant,
 )
+from solveur.elements.solid.hex_jacobian import require_positive_jacobian
 from solveur.materials.solid import SolidConstitutiveMaterial
 
 
@@ -175,6 +176,8 @@ class Hex20Element:
                 f"HEX20 Jacobian determinant {minimum:.6e} is subnormal and not representable with reliable precision. "
                 f"Minimum det(J) must be >= {raw_limit:.17e} (model length cubed, m^3 in SI)."
             )
+
+        require_positive_jacobian(coords)
 
     @classmethod
     def b_matrix(cls, coords: np.ndarray, point: tuple[float, float, float] | np.ndarray) -> tuple[np.ndarray, float]:

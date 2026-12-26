@@ -40,6 +40,7 @@ from solveur.elements.solid.corotational_j2 import (
     corrected_tangent_strategy_version,
 )
 from solveur.core.results import SolveResult
+from solveur.materials.solid_routes import FINITE_SOLID_KINEMATICS
 from solveur.mesh.validation import MeshValidator
 from solveur.post.audit import PostProcessingAuditor
 from solveur.post.stress import StressPostProcessor
@@ -394,7 +395,7 @@ class NonlinearStaticSolver(NonlinearArcLengthMixin, NonlinearLoadControlMixin):
         validate_corotational_formulation(model)
         if kinematics == "small_strain":
             return
-        if kinematics not in {"total_lagrangian", "total_lagrangian_j2", "corotational_j2"}:
+        if kinematics not in FINITE_SOLID_KINEMATICS:
             raise InputValidationError(
                 "nonlinear_static kinematics must be 'small_strain', 'total_lagrangian' "
                 "'total_lagrangian_j2' or 'corotational_j2'."
@@ -412,9 +413,7 @@ class NonlinearStaticSolver(NonlinearArcLengthMixin, NonlinearLoadControlMixin):
         if len(families) != 1:
             raise InputValidationError(f"{kinematics} currently requires one homogeneous element family.")
         material_types = {str(model.materials[element.material].get("type", "")).lower() for element in model.elements}
-        expected_material = (
-            "von_mises_elastoplastic_3d" if kinematics in {"total_lagrangian_j2", "corotational_j2"} else "isotropic_3d"
-        )
+        expected_material = FINITE_SOLID_KINEMATICS[kinematics]
         if material_types != {expected_material}:
             raise InputValidationError(f"{kinematics} requires material type '{expected_material}'.")
 
