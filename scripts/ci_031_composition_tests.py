@@ -39,6 +39,24 @@ def synthetic():
 
 
 class Composition(TestCase):
+    def test_remaining_is_not_a_release_receipt(self):
+        p, ledger, m, files = synthetic()
+        m.update(disposition="ENGINEERING_FAILED_NO_PROMOTION", prior_failure=c.FAILED_RUN,
+                 caps={k: p["caps"][k] for k in c.REMAINING})
+        tail = {}
+        for k in c.REMAINING:
+            c.check_remaining(m, k)
+            tail.update({n: b for n, b in files.items() if n.startswith(k+"-")})
+            c.validate_group(tail, k, p)
+        for k in ("wp14", "mitc4", "engineering", "reference"):
+            with self.assertRaises(ValueError):
+                c.check_remaining(m, k)
+        for change in (dict(prior_failure=1), dict(disposition="PASS"), dict(caps=p["caps"])):
+            with self.assertRaises(ValueError):
+                c.check_remaining(m | change, "cli")
+        with self.assertRaises(ValueError):
+            c.assemble(tail, m, ledger, "mock")
+
     def test_inventory(self):
         p, ledger, _, _ = synthetic()
         receipt = c.reuse(p, ledger)

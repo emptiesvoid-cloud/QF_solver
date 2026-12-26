@@ -3,6 +3,11 @@ name: QF Solver historical admission and isolated 0.3.1 complement
 on:
   workflow_dispatch:
     inputs:
+      remaining_031:
+        description: Complete only the unstarted groups after 52002665546, without a release verdict
+        required: false
+        type: boolean
+        default: false
       compose_031:
         description: Run only the signed corrective supplement under protected approval
         required: false
@@ -31,7 +36,7 @@ concurrency:
 
 jobs:
   identity-preflight:
-    if: inputs.compose_031 == false && inputs.release_031_sha == '' && github.repository == 'emptiesvoid-cloud/QF_solver' && github.ref == 'refs/heads/main'
+    if: inputs.remaining_031 == false && inputs.compose_031 == false && inputs.release_031_sha == '' && github.repository == 'emptiesvoid-cloud/QF_solver' && github.ref == 'refs/heads/main'
     name: Verify engineering admission only
     environment: qf-fem-ci-approval
     runs-on: ubuntu-latest
@@ -77,7 +82,7 @@ jobs:
 
   wp14-031:
     name: WP14 recovered evidence / targeted checks
-    if: inputs.compose_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
+    if: inputs.compose_031 && !inputs.remaining_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
     environment: qf-031-engineering
     permissions:
       contents: read
@@ -151,7 +156,7 @@ jobs:
 
   engineering-031:
     name: Full engineering campaign
-    if: inputs.compose_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
+    if: inputs.compose_031 && !inputs.remaining_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
     environment: qf-031-engineering
     permissions:
       contents: read
@@ -212,7 +217,7 @@ jobs:
 
   docs-031:
     name: Documentation evidence / ubuntu-latest
-    if: inputs.compose_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
+    if: inputs.compose_031 && !inputs.remaining_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
     environment: qf-031-engineering
     permissions:
       contents: read
@@ -273,3 +278,53 @@ jobs:
           ${{ runner.temp }}/qf031-ext/*/supervisor.json'
         retention-days: 14
         if-no-files-found: warn
+
+  remaining-031:
+    name: Unstarted 0.3.1 checks only, engineering remains failed
+    if: inputs.remaining_031 && !inputs.compose_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
+    environment: qf-031-engineering
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: governance
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.13'
+    - run: 'python -m pip install --only-binary=:all: coverage==7.9.2 cryptography==48.0.0'
+    - name: Authenticate protected dispatch
+      run: python -B governance/scripts/ci_031_composition.py admit-remaining
+      env:
+        GH_TOKEN: ${{ github.token }}
+        QF_COMPOSE_ENVELOPE: ${{ secrets.QF_031_COMPOSE_ENVELOPE }}
+    - uses: ./governance/.github/actions/qf-031-setup
+      with:
+        python: '3.13'
+    - name: Install controlled documentation dependencies
+      run: python -m pip install -r science/requirements/baseline-docs.txt
+    - name: Record remaining cli evidence
+      run: python -B governance/scripts/ci_031_composition.py remaining cli
+    - name: Record remaining benchmark evidence
+      run: python -B governance/scripts/ci_031_composition.py remaining benchmark
+    - name: Record remaining documentation evidence
+      run: python -B governance/scripts/ci_031_composition.py remaining documentation
+
+    - name: Preserve separate evidence, never a release receipt
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qf031-remaining-${{ github.run_id }}-1
+        path: |
+          ${{ runner.temp }}/qf031-ext/proof
+          ${{ runner.temp }}/qf031-ext/*/pytest.log
+          ${{ runner.temp }}/qf031-ext/*/supervisor.json
+        retention-days: 14
+        if-no-files-found: error

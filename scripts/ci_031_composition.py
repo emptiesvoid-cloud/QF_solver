@@ -11,7 +11,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from ci_031_checks import (DOCUMENTATION, ENGINEERING, WP14, artifact, check_reference)
+from ci_031_checks import (DOCUMENTATION, ENGINEERING, WP14, artifact, check_reference, get)
 from ci_031_contract import (OWNER, PIN, REPOSITORY, ROOT, SCIENCE, TESTS, canonical, check_source, contract,
                              digest, equal, git, read, require, rev, save, sha)
 from ci_031_convergence import PRODUCER, profile, transfer
@@ -125,24 +125,72 @@ def verify_fast(fast, head, p):
     return hashed(data)
 
 
-def admit(tmp):
+FAILED_HEAD = "05d92ccb512a9795d87c9e685f733d7b9d854759"
+FAILED_RUN = 52002665546
+REMAINING = ("cli", "benchmark", "documentation")
+
+
+def prior_failure():
+    run = get(f"actions/runs/{FAILED_RUN}")
+    require(run["head_sha"] == FAILED_HEAD and run["id"] == FAILED_RUN and run["run_attempt"] == 1
+            and run["event"] == "workflow_dispatch" and run["path"] == PRODUCER
+            and run["repository"]["full_name"] == REPOSITORY and run["actor"]["login"] == OWNER
+            and run["status"] == "completed" and run["conclusion"] == "failure", "failed run required")
+    jobs = get(f"actions/runs/{FAILED_RUN}/attempts/1/jobs?per_page=100")
+    require(jobs["total_count"] == len(jobs["jobs"]) == 4, "unexpected failed producer")
+    by_name = {j["name"]: j for j in jobs["jobs"]}
+    equal({k: v["conclusion"] for k, v in by_name.items()},
+          {WP14: "success", ENGINEERING: "failure", DOCUMENTATION: "skipped",
+           "Verify engineering admission only": "skipped"}, "not eligible")
+    j = by_name[ENGINEERING]
+    require(j["id"] == 160787221695 and j["head_sha"] == FAILED_HEAD, "original job")
+    for step, expected in zip(STEPS[ENGINEERING], ["success", "failure", "skipped"]):
+        equal([s["conclusion"] for s in j["steps"] if s["name"] == step], [expected], "already executed")
+    a = get("actions/artifacts/17933258936")
+    require(not a["expired"] and a["workflow_run"]["id"] == FAILED_RUN and a["digest"] ==
+            "sha256:3baddc4f21b9577a410ad726508f9cd472d51692f00047d1d39819d34e059100", "prior logs")
+
+
+def remaining_manifest(head, run_id, fast):
+    p = plan()
+    require(type(run_id) is int and run_id > 0 and run_id != FAILED_RUN
+            and git(ROOT, "show", "-s", "--format=%P", head).decode().split() == [FAILED_HEAD], "remaining history")
+    return dict(repository=REPOSITORY, event="workflow_dispatch", ref=REF, sha=head, parents=[FAILED_HEAD],
+                run_id=run_id, run_attempt=1, workflow=PRODUCER, workflow_sha256=digest(git(ROOT, "show", head+":"+PRODUCER)),
+                environment=ENVIRONMENT, science=SCIENCE, tests=TESTS, plan_sha256=PIN, composition=LOCK,
+                reference=p["reference"], governance_delta=transfer(head), m2j=0, caps={k: p["caps"][k] for k in REMAINING},
+                transfer="ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY", fast=fast, prior_failure=FAILED_RUN,
+                disposition="ENGINEERING_FAILED_NO_PROMOTION")
+
+
+def check_remaining(m, key):
+    require(m["prior_failure"] == FAILED_RUN and m["disposition"] == "ENGINEERING_FAILED_NO_PROMOTION"
+            and key in REMAINING and m["caps"] == {k: plan()["caps"][k] for k in REMAINING}, "forbidden replay")
+
+
+def admit(tmp, remaining=False):
     env = os.environ
     ev = read(Path(env["GITHUB_EVENT_PATH"]))
     p = plan()
     envelope = json.loads(base64.b64decode(env["QF_COMPOSE_ENVELOPE"], validate=True), object_pairs_hook=unique_keys)
     m = verify_signed(envelope, p)
     head = rev(ROOT, "HEAD")
-    equal(m, dispatch(head, int(env["GITHUB_RUN_ID"]), m["fast"]), "dispatch differs from PC admission")
+    factory = remaining_manifest if remaining else dispatch
+    base = FAILED_HEAD if remaining else p["parent"]
+    equal(m, factory(head, int(env["GITHUB_RUN_ID"]), m["fast"]), "dispatch differs from PC admission")
     require(env["GITHUB_ACTOR"] == env["GITHUB_TRIGGERING_ACTOR"] == OWNER
             and env["GITHUB_WORKFLOW_REF"] == f"{REPOSITORY}/{PRODUCER}@{REF}"
             and env["GITHUB_EVENT_NAME"] == "workflow_dispatch" and env["GITHUB_RUN_ATTEMPT"] == "1"
             and env["GITHUB_REPOSITORY"] == ev["repository"]["full_name"] == REPOSITORY
             and env["GITHUB_REF"] == REF and ev["ref"] in (REF, REF.removeprefix("refs/heads/"))
             and head == env["GITHUB_SHA"] == env["GITHUB_WORKFLOW_SHA"] == ev["inputs"]["release_031_sha"]
-            and ev["inputs"]["compose_031"] == "true" and ev["inputs"]["execute_engineering"] == "false"
-            and ev["inputs"]["privacy_base_sha"] == p["parent"], "unexpected event")
+            and ev["inputs"].get("remaining_031", "false") == str(remaining).lower()
+            and ev["inputs"]["compose_031"] == str(not remaining).lower() and ev["inputs"]["execute_engineering"] == "false"
+            and ev["inputs"]["privacy_base_sha"] == base, "unexpected event")
+    if remaining:
+        prior_failure()
     require(not git(ROOT, "status", "--porcelain") and sha(ROOT/PRODUCER) == m["workflow_sha256"], "checkout")
-    subprocess.run([sys.executable, "-B", "scripts/check_privacy_diff.py", "--base", p["parent"]], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-B", "scripts/check_privacy_diff.py", "--base", base], cwd=ROOT, check=True)
     reuse(p, check_reference(p["reference"], m))
     verify_fast(m["fast"], head, p)
     save(tmp/"admission.json", envelope)
@@ -302,6 +350,14 @@ if __name__ == "__main__":
     tmp.mkdir(exist_ok=True)
     if action == "admit":
         admit(tmp)
+    elif action == "admit-remaining":
+        admit(tmp, remaining=True)
+    elif action == "remaining":
+        key, = argv
+        signed = verify_signed(read(tmp/"admission.json"), plan())
+        check_remaining(signed, key)
+        execute(tmp, key)
+        validate_group(load_files(tmp/"proof"), key, plan())
     elif action == "recover":
         verify_inputs(tmp)
     elif action == "run":
