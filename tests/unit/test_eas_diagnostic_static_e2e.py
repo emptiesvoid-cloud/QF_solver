@@ -1,6 +1,7 @@
 """Static route with synthetic systems and no element assembly or FEM."""
 import multiprocessing as mp
 from types import SimpleNamespace
+from itertools import count
 
 import numpy as np
 import pytest
@@ -10,7 +11,7 @@ import solveur.experimental.eas_residual.bounded_exact_supervisor as supervisor
 import solveur.experimental.eas_residual.diagnostic_adapter as adapter
 import solveur.core.solvers.static as static
 from solveur.core.errors import NumericalConvergenceError
-from solveur.core.solvers import linear
+from solveur.core.solvers import exact_real_residual, linear
 
 
 @pytest.fixture
@@ -25,7 +26,7 @@ def route(monkeypatch):
     monkeypatch.setattr(static.LinearSolverPolicy, "assess", lambda *a: SimpleNamespace(recommended_method="direct"))
     monkeypatch.setattr(static.LinearSolverPolicy, "enforce_method_contract", lambda *a: None)
     monkeypatch.setattr(static, "select_backend", lambda *a, **k: SimpleNamespace(selected="scipy"))
-    model = SimpleNamespace(contacts=[], distributed_loads=[], concentrated_masses=[], loads=[],
+    model = SimpleNamespace(materials={}, contacts=[], distributed_loads=[], concentrated_masses=[], loads=[],
                             elements=[SimpleNamespace(type="HEX8_EAS_EXPERIMENTAL")],
                             analysis=SimpleNamespace(type="linear_static", method="direct",
                                                      parameters={"experimental_eas_exact_residual_diagnostic": True}),
@@ -54,7 +55,11 @@ def test_accepted_route_does_not_run_supplemental(route, monkeypatch):
 
 
 @pytest.mark.parametrize("exact_pass", [True, False])
-def test_rejected_route_exact_result_never_promotes(route, exact_pass):
+def test_rejected_route_exact_result_never_promotes(route, exact_pass, monkeypatch):
+    if exact_pass:
+        # Exercise the fallback after the primary exact time budget expires.
+        ticks = count(0., exact_real_residual.MAX_SECONDS + 1.)
+        monkeypatch.setattr(exact_real_residual, "perf_counter", ticks.__next__)
     before = children()
     matrix = csr_matrix(np.array([[1e16, 1e16], [1e16, 1e16 + 2.0]])) if exact_pass else csr_matrix(np.eye(2))
     rhs = np.array([0.0, -2.0]) if exact_pass else np.ones(2)

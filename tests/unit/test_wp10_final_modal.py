@@ -88,37 +88,42 @@ def test_mode_mismatch_is_not_forced_to_pass() -> None:
     assert comparison["status"] == "FAIL"
 
 
-def test_final_runner_preserves_explicit_external_skip(tmp_path: Path) -> None:
+def test_final_runner_preserves_explicit_external_skip(tmp_path: Path, monkeypatch) -> None:
     output = tmp_path / "wp10_final_evidence.json"
     summary = run(output, run_external=False)
     serialized = json.loads(output.read_text(encoding="utf-8"))
-    assert summary["status"] == "INCONCLUSIVE"
-    assert summary["refinement"]["status"] == "INCONCLUSIVE"
-    assert summary["refinement"]["physical_criteria_pass"] is True
-    assert set(summary["refinement"]["modal_validation_statuses"]) <= {
-        "PASS_CERTIFIED",
-        "INCONCLUSIVE",
-    }
-    assert "INCONCLUSIVE" in summary["refinement"]["modal_validation_statuses"]
-    assert set(summary["refinement"]["modal_validation_reasons"]) <= {
-        "aggregate_work_budget",
-        "dimension_budget",
-    }
-    assert "aggregate_work_budget" in summary["refinement"]["modal_validation_reasons"]
-    assert all(
-        row["calculation_status"] == "COMPUTED"
-        and row["modal_validation_status"] in {"PASS_CERTIFIED", "INCONCLUSIVE"}
-        and (
-            row["modal_validation_status"] != "INCONCLUSIVE"
-            or row["modal_validation_reason"]
-            in {"aggregate_work_budget", "dimension_budget"}
-        )
-        for row in summary["refinement"]["levels"]
-    ), summary["refinement"]["levels"]
+    assert summary["status"] == "PASS_WITH_LIMITATIONS"
+    refinement = summary["refinement"]
+    assert refinement["status"] == "PASS_QUALIFIED"
+    assert refinement["physical_criteria_pass"] is True
+    assert refinement["modal_validation_statuses"] == ["PASS_CERTIFIED"]
+    assert refinement["modal_validation_reasons"] == []
+    assert len(refinement["levels"]) >= 3
+    for row in refinement["levels"]:
+        assert row["calculation_status"] == "COMPUTED"
+        assert row["modal_validation_status"] == "PASS_CERTIFIED"
+        assert row["modal_validation_reason"] == "all_represented_residuals_certified"
+        assert row["max_relative_residual"] <= 1.0e-7
+    assert summary["owner_decision"] == "OWNER_REVIEW_REQUIRED"
     assert summary["external"]["status"] == "SKIPPED_EXTERNAL_UNAVAILABLE"
     assert summary["maturity"] == "EXPERIMENTAL"
-    assert serialized["status"] == "INCONCLUSIVE"
+    assert serialized["status"] == "PASS_WITH_LIMITATIONS"
     assert serialized["artifact_classification"] == "CONTROLLED_PROOF"
+
+    # A withheld certificate still blocks promotion despite good frequencies.
+    from scripts import run_wp10_final_modal as runner
+
+    levels = {row["segments"]: row for row in refinement["levels"]}
+
+    def limited(segments, **kwargs):
+        return {**levels[segments], "modal_validation_status": "INCONCLUSIVE",
+                "modal_validation_reason": "aggregate_work_budget"}
+
+    monkeypatch.setattr(runner, "modal_metrics", limited)
+    limited_summary = runner.run(tmp_path / "limited.json", run_external=False)
+    assert limited_summary["status"] == limited_summary["refinement"]["status"] == "INCONCLUSIVE"
+    assert limited_summary["refinement"]["modal_validation_reasons"] == ["aggregate_work_budget"]
+    assert limited_summary["external"]["status"] == "SKIPPED_EXTERNAL_UNAVAILABLE"
 
 
 def test_code_aster_deck_extracts_physical_mode_components() -> None:

@@ -1,6 +1,7 @@
 """Synthetic Newton tests for the explicit F36 exact-residual profile."""
 
 import os
+from itertools import count
 import subprocess
 import sys
 import textwrap
@@ -14,6 +15,7 @@ from scipy.sparse import csr_matrix
 
 from solveur.core.analyses.geometric_nonlinear import GeometricNonlinearStaticSolver
 from solveur.core.analyses.settings import AnalysisSettings
+from solveur.core.solvers import exact_real_residual
 from solveur.core.errors import InputValidationError, NumericalConvergenceError
 from solveur.core.nonlinear.linear_solver import NonlinearLinearSolverAdapter
 from solveur.core.nonlinear.robustness import (
@@ -29,6 +31,13 @@ from solveur.core.nonlinear.state import NonlinearState
 from solveur.experimental import newton_residual as exact
 from solveur.experimental import newton_exact_csr as exact_kernel
 from solveur.experimental.eas_residual import bounded_exact_supervisor
+
+
+def _expire_primary_check(monkeypatch):
+    # The production exact check now certifies this cancellation. Expire
+    # only its clock to exercise the real bound rejection and Newton child.
+    ticks = count(0., exact_real_residual.MAX_SECONDS + 1.)
+    monkeypatch.setattr(exact_real_residual, "perf_counter", ticks.__next__)
 
 
 def _bound_system():
@@ -147,7 +156,8 @@ def test_f36_guard_acceptance_skips_exact_check(monkeypatch):
     assert report["profile"] == NEWTON_EXACT_PROFILE_F36
 
 
-def test_f36_bound_rejection_exact_pass_uses_spawned_checker():
+def test_f36_bound_rejection_exact_pass_uses_spawned_checker(monkeypatch):
+    _expire_primary_check(monkeypatch)
     adapter = NonlinearLinearSolverAdapter(_f36_options())
     matrix, rhs = _bound_system()
     correction, diagnostics = adapter.solve(matrix, rhs)
@@ -161,7 +171,8 @@ def test_f36_bound_rejection_exact_pass_uses_spawned_checker():
     assert adapter._exact_solver.checks_used == 1
 
 
-def test_f36_exact_pass_can_apply_the_synthetic_newton_correction():
+def test_f36_exact_pass_can_apply_the_synthetic_newton_correction(monkeypatch):
+    _expire_primary_check(monkeypatch)
     from solveur.core.nonlinear.iteration import solve_full_newton
 
     matrix, rhs = _bound_system()
@@ -234,6 +245,7 @@ def test_f36_exact_fail_refuses_correction_and_preserves_accepted_state(monkeypa
     ["TIMEOUT", "CHILD_EXIT_NONZERO", "INVALID_EXACT_RESULT", "PSUTIL_UNAVAILABLE", "MONITOR_ERROR"],
 )
 def test_f36_inconclusive_result_never_updates_newton_state(monkeypatch, reason):
+    _expire_primary_check(monkeypatch)
     from solveur.core.nonlinear.iteration import solve_full_newton
 
     matrix, rhs = _bound_system()
@@ -291,6 +303,7 @@ def test_f36_raw_guard_rejection_is_ineligible_and_skips_exact(monkeypatch):
 
 
 def test_f36_budget_is_shared_and_exhaustion_preserves_prior_acceptance(monkeypatch):
+    _expire_primary_check(monkeypatch)
     matrix, rhs = _bound_system()
     calls = []
 
