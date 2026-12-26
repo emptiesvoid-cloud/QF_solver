@@ -43,20 +43,36 @@ def test_tet10_dynamic_deck_uses_3d_mass_modal_newmark_and_harmonic(tmp_path) ->
 def test_tet10_dynamic_qf_modal_model_is_structural_and_finite(tmp_path) -> None:
     campaign = CodeAsterTet10DynamicsCampaign(tmp_path, mesh_size=0.80)
     model, root, tip = campaign._model(0.80, _modal_analysis())
-    # This deck checks the computed spectrum. AQ09 separately refuses to
-    # certify residuals outside its bounded work or dimension budget.
+    # This witness checks the computed spectrum. An explicit refusal must
+    # retain the spectrum without certifying it or hiding a failed check.
     try:
         result = solve_model(model, enforce_policy=False)
     except ModalResidualValidationError as error:
         assert error.validation_status == "INCONCLUSIVE"
-        assert error.diagnostics["reason"] == "dimension_budget"
+        diagnostics = error.diagnostics
+        assert diagnostics["status"] == "INCONCLUSIVE"
+        assert diagnostics["reason"] in {"dimension_budget", "sparse_time_budget"}
         candidate = error.computed_result
         assert isinstance(candidate, dict) and candidate["status"] == "INCONCLUSIVE"
         assert candidate["analysis"] == "modal"
+        assert candidate["solver"]["modal_residual_validation"] == diagnostics
+        if diagnostics["reason"] == "sparse_time_budget":
+            assert diagnostics["max_seconds"] == 5.0
+            assert candidate["solver"]["modal_use_policy"] == "CERTIFIED_ONLY"
+            assert all(check["status"] == "PASS_CERTIFIED" for check in diagnostics["checks"])
+        else:
+            assert diagnostics["checks"] == []
+        eigenvalues = candidate["eigenvalues"]
         frequencies = candidate["frequencies_hz"]
-        np.testing.assert_allclose(frequencies, np.sqrt(candidate["eigenvalues"]) / (2 * np.pi))
     else:
+        assert result.status == "PASS"
+        assert result.solver["modal_residual_validation"]["status"] == "PASS_CERTIFIED"
+        eigenvalues = result.eigenvalues
         frequencies = result.frequencies_hz
+
+    assert len(eigenvalues) == len(frequencies) == 6
+    assert np.all(np.isfinite(eigenvalues)) and np.all(eigenvalues > 0.0)
+    np.testing.assert_allclose(frequencies, np.sqrt(eigenvalues) / (2 * np.pi))
 
     assert model.node_count > 100
     assert len(model.elements) > 20
