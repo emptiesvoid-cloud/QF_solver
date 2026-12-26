@@ -181,6 +181,8 @@ class PartitionEvidence:
         )
         with (self.path / "node-results.jsonl").open("a", encoding="utf-8") as log:
             row = {"nodeid": report.nodeid, "outcome": status, "seconds": self.duration}
+            if outcome.skipped and isinstance(outcome.longrepr, tuple):
+                row["reason"] = outcome.longrepr[2].removeprefix("Skipped: ")
             if outcome.failed:
                 row["failure"] = outcome.longreprtext[:8192]
             log.write(json.dumps(row) + "\n")

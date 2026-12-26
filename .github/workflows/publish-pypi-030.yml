@@ -1,4 +1,4 @@
-name: Verify and publish selected PyPI 0.3.0 distributions
+name: PyPI 0.3.0 and protected 0.3.1 transport only
 
 on:
   workflow_dispatch:
@@ -44,7 +44,7 @@ concurrency:
 
 jobs:
   transport-check:
-    if: ${{ inputs.confirm_transport_check == true && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    if: ${{ inputs.confirm_transport_check == true && inputs.expected_private_staging_sha != '762bdda6cc490b6f4bb92094d4cc5e538df9c21e' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -317,3 +317,63 @@ jobs:
           user: __token__
           password: ${{ secrets.PYPI_API_TOKEN }}
           packages-dir: ${{ runner.temp }}/qf030-upload
+
+  transport-031:
+    if: ${{ inputs.confirm_transport_check == true && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ci/qf-031-final-governance') && inputs.expected_private_staging_sha == '762bdda6cc490b6f4bb92094d4cc5e538df9c21e' && !inputs.confirm_publish && !inputs.confirm_stage && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi-030
+    permissions:
+      contents: read
+    env:
+      EXPECTED_WORKFLOW_SHA: ${{ inputs.expected_workflow_sha }}
+      PRIVATE_STAGING_SHA: ${{ inputs.expected_private_staging_sha }}
+      CONFIRM_TRANSPORT_CHECK: ${{ inputs.confirm_transport_check }}
+      CONFIRM_STAGE: ${{ inputs.confirm_stage }}
+      CONFIRM_PUBLISH: ${{ inputs.confirm_publish }}
+      EXPECTED_TAG_OBJECT_SHA: ${{ inputs.expected_tag_object_sha }}
+      ENGINEERING_RUN_ID: ${{ inputs.engineering_run_id }}
+    steps:
+      - name: Check out the reviewed governance source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - name: Verify the exclusive transport context and deploy-key availability
+        env:
+          PRIVATE_STAGING_KEY: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
+          test -n "$PRIVATE_STAGING_KEY"
+          python -B scripts/ci_031_transport.py precheck
+      - name: Check out the exact private staging commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          repository: emptiesvoid-cloud/qf0212-pypi-staging-private
+          ref: 762bdda6cc490b6f4bb92094d4cc5e538df9c21e
+          path: private-staging
+          ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+          ssh-strict: true
+          ssh-known-hosts: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Compare exact Git blobs, byte counts and SHA-256
+        run: python -B scripts/ci_031_transport.py verify
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qf031-transport-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/transport-031.json
+          if-no-files-found: error
+          retention-days: 14

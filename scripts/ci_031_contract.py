@@ -1,0 +1,202 @@
+"""Frozen source, off-runner budget verification and GitHub event binding for 0.3.1."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from ci_031_admission import AUDITED_BASE, BUDGET, HISTORICAL_BUDGET_SHA256, REPOSITORY, describe, digest, git
+from ci_main_release_reference import REVIEWED_LIMITS
+from ci_main_reviewed_suite import SCOPE
+from ci_verify_pr_identity import authenticate_manifest
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = Path(".github/release-data/0.3.1/serial.json")
+PIN = "1a5d77e50b9d3ff4c4e5a327d7d8eb830e5a2688f8078c9e622dc6dc4e25e908"
+SCIENCE = "e0eefe8848c31068ebabd786d52e8b5bfb492656"
+GOVERNANCE = "ci/qf-031-final-governance"
+WORKFLOW = ".github/workflows/qf-031-reference.yml"
+WP13 = "qualification/0_2_12/wp13_compatibility_nodeids.json"
+GROUPS = {"reference": (0, 7), "docs": (7, 11), "linux310": (11, 12),
+          "win310": (12, 13), "win313": (13, 14), "finish": (14, 16)}
+OWNER = REPOSITORY.split("/")[0]
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def equal(actual, expected, reason):
+    require(canonical(actual) == canonical(expected), reason)
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def save(path, obj):
+    with path.open("xb") as stream:
+        stream.write(canonical(obj) + b"\n")
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        h = hashlib.sha256()
+        for data in iter(lambda: stream.read(1024**2), b""):
+            h.update(data)
+        return h.hexdigest()
+
+
+def contract():
+    raw = (ROOT / PLAN).read_bytes()
+    require(digest(raw) == PIN, "unreviewed execution plan")
+    obj = json.loads(raw)
+    equal(obj["binding"]["proposed_budget"], BUDGET, "budget envelope differs")
+    require(obj["historical"]["sha256"] == obj["binding"]["historical_budget_sha256"]
+            == HISTORICAL_BUDGET_SHA256 and len(HISTORICAL_BUDGET_SHA256) == 64, "historical digest")
+    stages = obj["stages"]
+    require([s["stage"] for s in stages] == list(BUDGET["stage_seconds"])
+            and len(stages) == 16 and sum(s["limits"]["seconds"] for s in stages) == 8400
+            and sum(s["limits"]["artifact_bytes"] for s in stages) == BUDGET["retained_bytes"],
+            "stage order, total time or total evidence allowance")
+    return obj
+
+
+def verify_original(raw, plan):
+    """Run on the Owner PC before signing. Never publish the private budget."""
+    require(digest(raw) == plan["historical"]["sha256"] == HISTORICAL_BUDGET_SHA256, "original budget bytes")
+    hist = json.loads(raw)
+    old = plan["historical"]
+    require(hist["source"]["commit"] == old["source"] and hist["source"]["tree"] == old["tree"]
+            and hist["source"]["remote_integrated_commit"] == AUDITED_BASE
+            and hist["catalogue_sha256"] == old["catalogue"]
+            and digest(git(ROOT, "show", f"{AUDITED_BASE}:{SCOPE.as_posix()}")) == old["catalogue"],
+            "original source or historical catalogue")
+    require(hist["total"]["minutes"] == 140 and hist["total"]["seconds"] == 8400
+            and hist["total"]["M2_J_credits"] == 0 and hist["total"]["attempts_per_stage"] == 1
+            and hist["total"]["max_concurrent_stages"] == 1 and len(hist["stages"]) == 16, "original totals")
+    current = selections(ROOT, plan)
+    for old_stage, stage in zip(hist["stages"], plan["stages"], strict=True):
+        name = stage["stage"]
+        limits = old_stage["limits"].copy()
+        if name in {"tet4", "packaging-tet4"}:
+            limits["pids"] = min(32, limits["pids"])
+        equal(limits, stage["limits"], name + ": limit drift")
+        require(name == old_stage["stage"], "stage order")
+        ids = old_stage["nodeids"]
+        if ids:
+            require(node_digest(ids) == old_stage["nodeids_sha256"], "old selection digest")
+        removed = sorted(set(ids) - set(current[name]))
+        equal(removed, old["docs_delta"] if name == "docs-tests" else [], name + ": historic case loss")
+        if name == "static-quality":
+            equal(stage["selection"]["checks"], old_stage["checks"], "static checks")
+    return digest(raw)
+
+
+def node_digest(nodes):
+    return digest(("\n".join(sorted(nodes)) + "\n").encode())
+
+
+def selections(source, plan):
+    require(sha(source / SCOPE) == plan["binding"]["catalogue_sha256"], "catalogue hash")
+    profiles = read(source / SCOPE)["profiles"]
+    selected = {}
+    for entry in plan["stages"]:
+        spec, name = entry["selection"], entry["stage"]
+        if "profile" in spec:
+            p = profiles[spec["profile"]]
+            nodes = p["partitions"][name] if spec["partition"] else p["nodeids"]
+        elif name.startswith("wp13-"):
+            raw = git(source, "show", f"{SCIENCE}:{WP13}")
+            require(digest(raw) == spec["sha256"], "WP13 pin")
+            nodes = json.loads(raw)["nodeids"]
+        else:
+            nodes = spec.get("nodeids", [])
+        require(len(nodes) == len(set(nodes)) == spec["count"], name + ": count")
+        if nodes:
+            require(node_digest(nodes) == spec["sorted_lf_sha256"]
+                    and digest(json.dumps(nodes, ensure_ascii=False, separators=(",", ":")).encode())
+                    == spec["ordered_json_sha256"], name + ": selection")
+        selected[name] = nodes
+    union = [n for name in REVIEWED_LIMITS for n in selected[name]]
+    require(len(union) == len(set(union)) == 5320 and set(union) == set(profiles["quality-reference"]["nodeids"])
+            and set(selected["audit-supplemental"]) <= set(union), "reference selection")
+    return selected
+
+
+def rev(root, field):
+    return git(root, "rev-parse", field).decode().strip()
+
+
+def clean(root):
+    require(not git(root, "status", "--porcelain", "--untracked-files=all"), "dirty checkout")
+
+
+def check_source(source, plan, *, detached=True):
+    require(source.resolve() != ROOT and rev(source, "HEAD") == SCIENCE
+            and rev(source, "HEAD^{tree}") == plan["source"]["tree"]
+            and rev(source, "HEAD:src") == plan["source"]["src"], "scientific checkout")
+    if detached:
+        require(subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=source).returncode == 1,
+                "release checkout must be detached")
+    clean(source)
+    equal(describe(source), plan["binding"], "scientific binding differs from the accepted source")
+    return selections(source, plan)
+
+
+def campaign_identity(governance, tree, head, number, run_id, workflow_digest, review_digest, mandate_digest):
+    return dict(schema="qf-031-owner/1", repository=REPOSITORY, event="pull_request", action="opened",
+                ref=f"refs/pull/{number}/merge", pr=number, base=AUDITED_BASE, base_ref="working_0.3.1",
+                head_ref=GOVERNANCE, head=head, parents=[AUDITED_BASE, head], sha=governance, tree=tree,
+                workflow=WORKFLOW, workflow_sha256=workflow_digest, run_id=run_id, run_attempt=1,
+                science=SCIENCE, plan_sha256=PIN, historical_budget_sha256=HISTORICAL_BUDGET_SHA256,
+                seconds=8400, m2j_credits=0, zero_m2j_scope_review_sha256=review_digest,
+                effective_mandate_sha256=mandate_digest, state="APPROVED_EXACT_DEVELOPMENT_SCOPE")
+
+
+def verify_event(manifest, event, env, root=ROOT):
+    pr = event["pull_request"]
+    for key in ("zero_m2j_scope_review_sha256", "effective_mandate_sha256"):
+        h = manifest[key]
+        require(isinstance(h, str) and len(h) == 64 and all(c in "0123456789abcdef" for c in h), key)
+    head, number = pr["head"]["sha"], event["number"]
+    run_id = int(env["GITHUB_RUN_ID"])
+    require(type(number) is int and number > 0 and run_id > 0 and pr["head"]["ref"] == GOVERNANCE
+            and pr["base"]["sha"] == AUDITED_BASE and pr["base"]["ref"] == "working_0.3.1"
+            and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"]
+            == event["repository"]["full_name"] == REPOSITORY and event["action"] == "opened",
+            "wrong PR origin or event")
+    commit = rev(root, "HEAD")
+    expected = campaign_identity(commit, rev(root, "HEAD^{tree}"), head, number, run_id,
+                                 digest(git(root, "show", f"HEAD:{WORKFLOW}")),
+                                 manifest["zero_m2j_scope_review_sha256"], manifest["effective_mandate_sha256"])
+    equal(manifest, expected, "mismatched signed PR")
+    require(env["GITHUB_ACTIONS"] == "true" and env["GITHUB_REPOSITORY"] == REPOSITORY
+            and env["GITHUB_EVENT_NAME"] == "pull_request" and env["GITHUB_RUN_ATTEMPT"] == "1"
+            and env["GITHUB_SHA"] == env["GITHUB_WORKFLOW_SHA"] == commit and env["GITHUB_REF"] == expected["ref"]
+            and env["GITHUB_WORKFLOW_REF"] == f"{REPOSITORY}/{WORKFLOW}@{expected['ref']}"
+            and env["GITHUB_ACTOR"] == env["GITHUB_TRIGGERING_ACTOR"] == OWNER, "wrong GitHub runtime")
+    require(sha(root / WORKFLOW) == expected["workflow_sha256"], "workflow checkout bytes")
+    require(git(root, "show", "-s", "--format=%P", commit).decode().split() == expected["parents"]
+            and rev(root, head + "^{tree}") == expected["tree"] and rev(root, head + "^") == SCIENCE,
+            "unreviewed integration or governance parent")
+    clean(root)
+
+
+def admitted(source):
+    raw = os.environ.pop("QF_APPROVED_IDENTITY_MANIFEST_JSON").encode()
+    manifest = authenticate_manifest(raw, os.environ.pop("QF_MANIFEST_AUTH_SECRET"),
+                                     os.environ.pop("QF_MANIFEST_SIGNATURE"))
+    verify_event(manifest, read(Path(os.environ["GITHUB_EVENT_PATH"])), os.environ)
+    hashes = {manifest["zero_m2j_scope_review_sha256"], manifest["effective_mandate_sha256"]}
+    require(len(hashes) == 2 and "0" * 64 not in hashes, "missing independent review or mandate")
+    plan = contract()
+    nodes = check_source(source, plan)
+    return plan, nodes, manifest

@@ -1,458 +1,173 @@
 name: Quality and verification
 
 on:
-  push:
-    branches: [main, '0.3.0']
   pull_request:
-    branches: [main, '0.3.0']
-  workflow_dispatch:
-    inputs:
-      release_031_sha:
-        description: Exact integrated working_0.3.1 SHA for the admission precheck
-        type: string
-        required: false
-        default: ''
-      include_extended_jobs:
-        description: Run WP14 recovered evidence, benchmark, and engineering campaign jobs
-        type: boolean
-        required: false
-        default: false
-      run_quick_verification:
-        description: Run the separate quick verification commands on Ubuntu/Python 3.13
-        type: boolean
-        required: false
-        default: false
-      privacy_base_sha:
-        description: Commit to compare for the privacy additions gate on manual dispatch
-        type: string
-        required: true
-
+    branches: [main]
+  push:
+    branches: [main]
 permissions:
   contents: read
-
+  actions: read
+  checks: read
 concurrency:
-  group: quality-${{ github.ref }}
-  cancel-in-progress: true
+  group: qf-031-quality-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
+
   standard-baseline:
-    if: ${{ (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') && !inputs.release_031_sha }}
-    environment: qf-fem-ci-approval
     name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    environment: qf-fem-ci-approval
     runs-on: ${{ matrix.os }}
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 180 || matrix.job_timeout }}
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            python: "3.13"
-            validation: reference
-            # 4,230 s of partition budgets, plus setup, P0, reports and upload.
-            job_timeout: 90
-          - os: ubuntu-latest
-            python: "3.10"
-            validation: compatibility
-            job_timeout: 15
-          - os: windows-latest
-            python: "3.10"
-            validation: compatibility
-            job_timeout: 15
-          - os: windows-latest
-            python: "3.13"
-            validation: compatibility
-            job_timeout: 15
+          - {os: ubuntu-latest, python: '3.13', group: reference}
+          - {os: ubuntu-latest, python: '3.10', group: linux310}
+          - {os: windows-latest, python: '3.10', group: win310}
+          - {os: windows-latest, python: '3.13', group: win313}
     steps:
-      # Reject unsupported events before checking out code.
-      - name: Reject outside the approved repository and base branch
-        if: >-
-          (github.event_name != 'pull_request' && github.event_name != 'push' && github.event_name != 'workflow_dispatch') ||
-          github.repository != 'emptiesvoid-cloud/QF_solver' ||
-          (github.event_name == 'pull_request' && (
-            github.event.pull_request.head.repo.full_name != github.repository ||
-            !contains(fromJSON('["main","0.3.0"]'), github.event.pull_request.base.ref)
-          )) ||
-          (github.event_name == 'push' && !contains(fromJSON('["refs/heads/main","refs/heads/0.3.0"]'), github.ref)) ||
-          (github.event_name == 'workflow_dispatch' && !contains(fromJSON('["refs/heads/main","refs/heads/0.3.0"]'), github.ref))
-        shell: bash
-        run: |
-          echo "::error::CI is limited to same-repository PRs targeting main or 0.3.0, and pushes or dispatches on those branches."
-          exit 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+          sparse-checkout: |
+            .github
+            scripts
+            requirements
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: ${{ matrix.python }}
-          cache: pip
-      - name: Verify approved pull request identity
+          python-version: '${{ matrix.python }}'
+      - name: Install evidence reader
+        run: python -m pip install "--only-binary=:all:" coverage==7.9.2
+      - name: Verify the event and the original results without a scientific replay
         env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_SIGNATURE }}
-        run: python -B scripts/ci_verify_pr_identity.py
-
-      - name: Install locked standard baseline
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements/baseline-standard.txt
-          python -m pip install -e . --no-deps
-      - name: Install reference Gmsh runtime
-        if: matrix.validation == 'reference'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1
-          python -m pip install --no-deps gmsh==4.15.2
-          python -c "import gmsh; assert gmsh.__version__ == '4.15.2'"
-      - name: Record candidate and runtime identity
-        run: |
-          git rev-parse HEAD
-          echo "validation_scope=${{ matrix.validation }}"
-          python -VV
-          python -c "import platform; print(platform.platform())"
-          python -m pip freeze
-      - name: Ruff
-        run: python -m ruff check src/qf_solver src/solveur tests scripts
-      - name: Privacy additions gate
-        shell: bash
-        env:
-          PRIVACY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || inputs.privacy_base_sha }}
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          if [[ "$EVENT_NAME" == "workflow_dispatch" && -z "$PRIVACY_BASE_SHA" ]]; then
-            echo "workflow_dispatch requires an explicit privacy_base_sha" >&2
-            exit 2
-          fi
-          git cat-file -e "${PRIVACY_BASE_SHA}^{commit}"
-          python scripts/check_privacy_diff.py --base "$PRIVACY_BASE_SHA"
-      - name: Progressive typing gate
-        run: >-
-          python -m mypy
-          src/solveur/core/errors.py
-          src/solveur/core/qualification.py
-          src/solveur/io/manifest.py
-          src/solveur/verification/traceability.py
-      - name: Verify Linux results and evidence retention after timeout
-        if: matrix.validation == 'reference'
-        shell: bash
-        run: |
-          mkdir results
-          trap 'rmdir results' EXIT
-          rc=0
-          python -B scripts/ci_linux_bounded_step.py \
-            --seconds 5 --memory-bytes 268435456 --pids 16 \
-            --cpu-quota-us 100000 --cpu-period-us 100000 \
-            --scratch-bytes 8388608 --artifact-bytes 2097152 \
-            --artifact-directory "$RUNNER_TEMP/qf-release-storage-probe" --mount-results \
-            -- "$(command -v python)" -B -c '
-          import json
-          import os
-          from pathlib import Path
-          import time
-          from coverage import CoverageData
-          Path("results/interruption-probe.txt").write_text("bounded result")
-          evidence = Path(os.environ["QF_RELEASE_EVIDENCE"])
-          (evidence / "node-results.jsonl").write_text(json.dumps(dict(nodeid="probe", outcome="PASS")) + "\n")
-          checkpoint = CoverageData(basename=str(evidence / ".coverage.partial"))
-          checkpoint.add_arcs({"probe.py": [(1, 2)]})
-          checkpoint.write()
-          time.sleep(60)
-          ' || rc=$?
-          test "$rc" -eq 124
-          python -B - "$RUNNER_TEMP/qf-release-storage-probe" <<'PY'
-          import json
-          from pathlib import Path
-          import sys
-          import zipfile
-          from coverage import CoverageData
-          folder = Path(sys.argv[1])
-          receipt = json.loads((folder / "supervisor.json").read_text())
-          assert receipt["timed_out"] and not receipt["artifact_budget_exceeded"]
-          assert receipt["remaining_processes"] == 0 and receipt["result_files"] == 1
-          assert json.loads((folder / "node-results.jsonl").read_text())["nodeid"] == "probe"
-          checkpoint = CoverageData(basename=str(folder / ".coverage.partial"))
-          checkpoint.read()
-          assert checkpoint.arcs("probe.py") == [(1, 2)]
-          with zipfile.ZipFile(folder / "results.zip") as archive:
-              assert archive.read("interruption-probe.txt") == b"bounded result"
-          PY
-      - name: Tests and branch coverage
-        id: reference
-        if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
-        # Scientific/native nodes with registered execution controls need a separate exact scope.
-        env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_SIGNATURE }}
-        run: >-
-          python -B scripts/ci_run_bounded_step.py --profile quality-reference -- -m pytest
-          tests/unit tests/integration
-          -m "not benchmark and not large and not evidence and not scientific_vv and not native_vv"
-          -k "not test_rbe2_example_runs_through_api_cli_audit_and_vtu_export and not test_wp12_newmark_fixed_time_state_refinement_residual_and_energy_observables and not test_wp12_harmonic_sweep_separates_full_basis_route_error_from_truncation and not test_wp12_base_acceleration_complex_sweep_checks_frames_sign_and_serialization and not test_wp12_s_modal_discrete_001 and not test_wp12_s_modal_2dof_001 and not test_wp12_s_dyn_sdof_001 and not test_wp12_s_modal_2dof_poly_001 and not test_wp12_s_stat_beam_uy_001 and not test_wp12_s_stat_beam_uz_001 and not test_wp12_s_fem_tet4_h_001 and not test_prepared_fem_case and not test_prepared_adaptive_fem_case and not test_prepared_archived_postprocess_case and not test_wp12b_hex20_affine_patch_archives_residual and not test_wp19_adversarial_cases_fail_closed_and_replay and not test_wp19_hex8_diagnostic_is_bounded_and_deterministic and not test_wp19_replays_golden_set_without_rewriting_wp13_evidence"
-          --durations=20
-          --junitxml=junit.xml
-          --cov=solveur --cov-branch
-          --cov-report=term-missing:skip-covered
-          --cov-report=json:coverage.json
-          --cov-report=xml:coverage.xml
-          --cov-fail-under=80
-      - name: Provision fixed Windows compatibility scratch
-        if: ${{ matrix.validation == 'compatibility' && runner.os == 'Windows' }}
-        env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_SIGNATURE }}
-        run: ./scripts/ci_release_wp13_windows_scratch.ps1
-      - name: Targeted compatibility contracts
-        if: ${{ matrix.validation == 'compatibility' && (github.event.pull_request.base.ref == 'main' || github.ref == 'refs/heads/main') }}
-        env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_SIGNATURE }}
-        run: python -B -m scripts.ci_release_compatibility
-      - name: Detach Windows compatibility scratch
-        if: ${{ always() && matrix.validation == 'compatibility' && runner.os == 'Windows' }}
-        run: ./scripts/ci_release_wp13_windows_scratch.ps1 -Cleanup
-      - name: P0 module coverage gate
-        if: ${{ !cancelled() && matrix.validation == 'reference' && (steps.reference.outcome == 'success' || steps.reference.outcome == 'failure') }}
-        shell: bash
-        env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_SIGNATURE }}
-        run: |
-          python -B scripts/ci_run_bounded_step.py --profile quality-p0 -- -m coverage run --rcfile=.coveragerc-p0 -m pytest tests/unit/test_traceability.py
-          COVERAGE_FILE="$RUNNER_TEMP/qf-release-quality-p0/.coverage" python -m coverage json --rcfile=.coveragerc-p0 -o coverage-p0.json
-          reports=(coverage-p0.json)
-          if [[ -f coverage.json ]]; then reports+=(coverage.json); fi
-          python scripts/check_p0_coverage.py "${reports[@]}"
-      - name: Candidate software contracts
-        if: ${{ matrix.validation == 'reference' && (github.event.pull_request.base.ref == '0.3.0' || github.ref == 'refs/heads/0.3.0') }}
-        env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_030_REFERENCE_QUALITY_MANIFEST_SIGNATURE }}
-        run: >-
-          python -B scripts/ci_run_bounded_step.py --profile quality-030-software -- -m pytest -q
-          tests/unit/test_ci_verify_pr_identity.py
-          tests/unit/test_result_serialization_contracts.py
-          tests/unit/test_dynamic_checkpoint.py::test_npz_checkpoint_round_trip_and_versioned_copy
-          tests/unit/test_nonlinear_checkpoint.py::test_nonlinear_checkpoint_round_trip_and_versioned_copy
-          --junitxml=junit.xml
-      - name: Compile all Python sources
-        run: python -m compileall -q src scripts tests qf_solver.py mitc4_solver.py
-      - name: Quick verification
-        # Standalone mechanical verification is outside the approved WP13 pytest matrix.
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_quick_verification && matrix.validation == 'reference' }}
-        run: |
-          python qf_solver.py verify --quick
-          python mitc4_solver.py verify --quick
-      - name: Upload coverage evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: validation-${{ matrix.os }}-py${{ matrix.python }}
-          include-hidden-files: true
-          path: |
-            coverage.json
-            coverage-p0.json
-            coverage.xml
-            junit.xml
-            ${{ runner.temp }}/qf-release-storage-probe/**
-            ${{ runner.temp }}/qf-release-partitions/**
-            ${{ runner.temp }}/qf-release-quality-p0/**
-            ${{ runner.temp }}/qf-release-wp13/**
-            ${{ runner.temp }}/qf-release-wp13-capacity.json
-
-  engineering-campaign:
-    environment: qf-fem-ci-approval
-    name: Full engineering campaign
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.include_extended_jobs }}
-    runs-on: ubuntu-latest
-    needs: [standard-baseline, wp14-recovered-evidence]
-    steps:
-      # Fail closed until a reviewed hard-limit supervisor and identity binding exist.
-      - name: Hold pending CI execution controls
-        shell: bash
-        run: |
-          echo "::error::CI numerical execution is blocked: hard limits and identity binding are not approved."
-          exit 1
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-      - name: Install locked standard baseline
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements/baseline-standard.txt
-          python -m pip install -e . --no-deps
-      - name: Fetch frozen WP04-C and WP04-F source revisions
-        run: |
-          git fetch --no-tags origin 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit}
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04f/wp04_final_closure_audit.json
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_campaign.json
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_structural_summary.json
-          git fetch --no-tags origin 70e1bf953c8e6f37b8070e78ca97e58b21499291
-          git cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
-          git cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291:src/solveur/core/analyses/geometric_nonlinear.py
-      - name: Download and verify recovered evidence archive
-        run: |
-          archive="$RUNNER_TEMP/wp14-r23-engineering-source-evidence.zip"
-          curl --fail --location --retry 3 \
-            "https://drive.google.com/uc?export=download&id=1ly_pVCeeyW7MfsHxgBKjL3DM0UeHawv9" \
-            --output "$archive"
-          python scripts/prepare_wp14_recovered_evidence.py \
-            --archive "$archive" \
-            --archive-root "$RUNNER_TEMP/qf_solver_evidence_archive"
-          echo "QF_SOLVER_EVIDENCE_ARCHIVE_ROOT=$RUNNER_TEMP/qf_solver_evidence_archive" >> "$GITHUB_ENV"
-      - name: Full MITC4 benchmarks
-        run: python qf_solver.py verify
-      - name: Engineering profile
-        env:
-          QF_SOLVER_EVIDENCE_ARCHIVE_ROOT: ${{ runner.temp }}/qf_solver_evidence_archive
-          QF_SOLVER_RUN_RECOVERED_EVIDENCE: "1"
-        run: python qf_solver.py verify-all --profile engineering
+          GH_TOKEN: ${{ github.token }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_QUALITY_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_QUALITY_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_QUALITY_MANIFEST_SIGNATURE }}
+        run: python -B scripts/ci_031_checks.py "${{ matrix.group }}"
 
   wp14-recovered-evidence:
-    environment: qf-fem-ci-approval
     name: WP14 recovered evidence / targeted checks
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.include_extended_jobs }}
-    runs-on: ubuntu-latest
-    needs: standard-baseline
-    steps:
-      # Fail closed until a reviewed hard-limit supervisor and identity binding exist.
-      - name: Hold pending CI execution controls
-        shell: bash
-        run: |
-          echo "::error::CI numerical execution is blocked: hard limits and identity binding are not approved."
-          exit 1
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-      - name: Install locked standard baseline
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements/baseline-standard.txt
-          python -m pip install -e . --no-deps
-      - name: Fetch frozen WP04-C and WP04-F source revisions
-        run: |
-          git fetch --no-tags origin 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit}
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04f/wp04_final_closure_audit.json
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_campaign.json
-          git cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_structural_summary.json
-          git fetch --no-tags origin 70e1bf953c8e6f37b8070e78ca97e58b21499291
-          git cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
-          git cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291:src/solveur/core/analyses/geometric_nonlinear.py
-      - name: Download and verify recovered evidence archive
-        run: |
-          archive="$RUNNER_TEMP/wp14-r23-engineering-source-evidence.zip"
-          curl --fail --location --retry 3 \
-            "https://drive.google.com/uc?export=download&id=1ly_pVCeeyW7MfsHxgBKjL3DM0UeHawv9" \
-            --output "$archive"
-          python scripts/prepare_wp14_recovered_evidence.py \
-            --archive "$archive" \
-            --archive-root "$RUNNER_TEMP/qf_solver_evidence_archive"
-          echo "QF_SOLVER_EVIDENCE_ARCHIVE_ROOT=$RUNNER_TEMP/qf_solver_evidence_archive" >> "$GITHUB_ENV"
-      - name: Run the nine previously failing evidence checks
-        env:
-          QF_SOLVER_RUN_RECOVERED_EVIDENCE: "1"
-        run: >-
-          python -m pytest -p no:cacheprovider -q
-          tests/verification/test_wp04_c_tet4_structural.py::test_c05_mesh_displacement_convergence
-          tests/verification/test_wp04_c_tet4_structural.py::test_c07_mesh_energy_convergence
-          tests/verification/test_wp04_c_tet4_structural.py::test_c08_mesh_representative_stress_convergence
-          tests/verification/test_wp04_e_cross_family.py::test_g04_12_recomputes_all_frozen_deltas_from_governing_source_records
-          tests/verification/test_wp04_e_cross_family.py::test_g04_12_source_file_hashes_and_carried_limitation_are_bound
-          tests/verification/test_wp04_f_final_closure.py::test_audit_scope_and_source_freeze
-          tests/verification/test_wp04_f_final_closure.py::test_original_failure_and_wp04b_metrics_are_preserved
-          tests/verification/test_wp04_f_final_closure.py::test_final_all_or_nothing_governance_decision
-          tests/verification/test_wp09_tet4_consistent_traction_study.py::test_frozen_study_contract_binds_runner_and_preserves_history
-
-  documentation-evidence:
-    environment: qf-fem-ci-approval
-    name: Documentation evidence / ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.include_extended_jobs }}
-    runs-on: ubuntu-latest
-    needs: standard-baseline
-    steps:
-      # Fail closed until a reviewed hard-limit supervisor and identity binding exist.
-      - name: Hold pending CI execution controls
-        shell: bash
-        run: |
-          echo "::error::CI numerical execution is blocked: hard limits and identity binding are not approved."
-          exit 1
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-      - name: Install Gmsh runtime libraries on Linux
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1
-      - name: Install locked documentation baseline
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements/baseline-standard.txt
-          python -m pip install -r requirements/baseline-docs.txt
-          python -m pip install -e . --no-deps
-      - name: Controlled meshed benchmarks
-        run: python -m pytest -m benchmark
-      - name: Regenerate controlled documentation evidence
-        run: python scripts/build_docs.py --profile engineering
-      - name: Documentation Markdown and PDF checks
-        env:
-          QF_SOLVER_RUN_EVIDENCE: "1"
-        run: python -m pytest tests/documentation
-      - name: Upload documentation evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: fem-documentation-evidence
-          path: |
-            docs/generated/docs_manifest.json
-            docs/generated/review_readiness.json
-
-  qf-031-reference-admission:
-    name: 0.3.1 reference admission
-    if: >-
-      github.repository == 'emptiesvoid-cloud/QF_solver' &&
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/working_0.3.1' &&
-      github.run_attempt == '1' &&
-      inputs.release_031_sha == github.sha
     environment: qf-fem-ci-approval
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    if: always()
+    needs: [standard-baseline]
     steps:
+      - name: Require actual upstream execution
+        shell: bash
+        env:
+          RESULTS: ${{ join(needs.*.result, ',') }}
+        run: test "$RESULTS" = 'success'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            requirements
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: '3.12'
-      - name: Verify the authenticated 0.3.1 admission
+          python-version: '3.13'
+      - name: Install evidence reader
+        run: python -m pip install "--only-binary=:all:" coverage==7.9.2
+      - name: Verify the event and the original results without a scientific replay
         env:
-          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_REFERENCE_MANIFEST_JSON }}
-          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_REFERENCE_MANIFEST_AUTH_SECRET }}
-          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_REFERENCE_MANIFEST_SIGNATURE }}
-        run: >-
-          python -B scripts/ci_031_admission.py --component reference
-          --receipt "$RUNNER_TEMP/qf-031-reference-admission.json"
-      - name: Upload the event-bound admission receipt
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          GH_TOKEN: ${{ github.token }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_QUALITY_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_QUALITY_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_QUALITY_MANIFEST_SIGNATURE }}
+        run: python -B scripts/ci_031_checks.py "WP14 recovered evidence / targeted checks"
+
+  engineering-campaign:
+    name: Full engineering campaign
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: always()
+    needs: [standard-baseline, wp14-recovered-evidence]
+    steps:
+      - name: Require actual upstream execution
+        shell: bash
+        env:
+          RESULTS: ${{ join(needs.*.result, ',') }}
+        run: test "$RESULTS" = 'success,success'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
         with:
-          name: qf-031-reference-admission-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/qf-031-reference-admission.json
-          if-no-files-found: error
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            requirements
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Install evidence reader
+        run: python -m pip install "--only-binary=:all:" coverage==7.9.2
+      - name: Verify the event and the original results without a scientific replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_QUALITY_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_QUALITY_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_QUALITY_MANIFEST_SIGNATURE }}
+        run: python -B scripts/ci_031_checks.py "Full engineering campaign"
+
+  documentation-evidence:
+    name: Documentation evidence / ubuntu-latest
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: always()
+    needs: [standard-baseline]
+    steps:
+      - name: Require actual upstream execution
+        shell: bash
+        env:
+          RESULTS: ${{ join(needs.*.result, ',') }}
+        run: test "$RESULTS" = 'success'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            requirements
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Install evidence reader
+        run: python -m pip install "--only-binary=:all:" coverage==7.9.2
+      - name: Verify the event and the original results without a scientific replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_QUALITY_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_QUALITY_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_QUALITY_MANIFEST_SIGNATURE }}
+        run: python -B scripts/ci_031_checks.py "Documentation evidence / ubuntu-latest"

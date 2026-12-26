@@ -1,0 +1,590 @@
+{
+  "schema": "qf-031-serial/1",
+  "source": {
+    "commit": "e0eefe8848c31068ebabd786d52e8b5bfb492656",
+    "tree": "7a31a49869f8c4ab166ed1cf59c79554f411a556",
+    "parents": [
+      "56f0ca50e6d67ea32440b221e07bdde41f215b61"
+    ],
+    "src": "7d232ab6539e6200fa4a056daef485d93c070dcd"
+  },
+  "binding": {
+    "schema": "qf-031-development-binding/1",
+    "repository": "emptiesvoid-cloud/QF_solver",
+    "commit": "e0eefe8848c31068ebabd786d52e8b5bfb492656",
+    "tree": "7a31a49869f8c4ab166ed1cf59c79554f411a556",
+    "audited_base": "72b87c2d4cecebfa8386ac5167546b5ebdef0877",
+    "catalogue_sha256": "43c8ae59346b0501a707c3c102a073cd9e289b7ce05e5f0e64d25370f42d5c08",
+    "selections": {
+      "quality-reference": {
+        "count": 5320,
+        "nodeids_sha256": "c0cc8ec1b85d8c6b7cfd090e5e1548f607abfbb15f231c3540d566b08f7a26e1",
+        "partitions": {
+          "remaining-software": {
+            "count": 4293,
+            "nodeids_sha256": "cec0556f5595eec17ebcdf0c807e7ba64b410cb27707f84225cfb8c65a3f3a14"
+          },
+          "approved-fem": {
+            "count": 699,
+            "nodeids_sha256": "3b107391e0eda8dc9f1c0b4af59ef545327ba18e2d2f97dd100653f734608c2d"
+          },
+          "software": {
+            "count": 162,
+            "nodeids_sha256": "adb6c6c25c853cf9bc75dd0d26290aaa6d572945e2f89034feac604501aa7a61"
+          },
+          "local-numerical": {
+            "count": 158,
+            "nodeids_sha256": "b946e9258a8d52564d6333166dde0fc3ac89d24daab3d9f1ac6a855c261046b2"
+          },
+          "tet4": {
+            "count": 2,
+            "nodeids_sha256": "328a81e9a340d2d05483b2d1782d7077c0c8d4d9f0b309d8df1712589a77fde0"
+          },
+          "examples": {
+            "count": 6,
+            "nodeids_sha256": "d8a1999442addca2ae1481d9b496d9d8d27d931bbb9d32d132a9dfd1f7161217"
+          }
+        }
+      },
+      "quality-p0": {
+        "count": 40,
+        "nodeids_sha256": "e09b0dd3e565163d3db527b9da4ffa618d422cfcfa8f21b85ebbb6d4a985ac76",
+        "partitions": {}
+      },
+      "docs-tests": {
+        "count": 63,
+        "nodeids_sha256": "a8d6461d950441b9106a20737dc9d0e9f809db4e71323f85a12541db47648620",
+        "partitions": {}
+      },
+      "docs-packaging": {
+        "count": 13,
+        "nodeids_sha256": "c2cc484ca9c35efa50ef2e159bf516ae7b2da7866fec1ae6261ba5a205661953",
+        "partitions": {
+          "packaging-software": {
+            "count": 12,
+            "nodeids_sha256": "9133baae8d4868467271400b1a21d76e054a7b02dff8fc292fee391bdc8570fe"
+          },
+          "packaging-tet4": {
+            "count": 1,
+            "nodeids_sha256": "14d90913799917c7c95b8dea413e93025aef726843b705cd27775d37e6a5d080"
+          }
+        }
+      }
+    },
+    "historical_budget_sha256": "0f82cbc5f53bb7b37647064dc1f6f2d4eba2f4311a87782fdf374f552bfae59b",
+    "proposed_budget": {
+      "stage_seconds": {
+        "software": 180,
+        "local-numerical": 90,
+        "tet4": 120,
+        "examples": 240,
+        "approved-fem": 1800,
+        "remaining-software": 1800,
+        "quality-p0": 90,
+        "docs-tests": 180,
+        "packaging-software": 60,
+        "packaging-tet4": 60,
+        "mkdocs-strict": 180,
+        "wp13-linux-3.10": 900,
+        "wp13-windows-3.10": 900,
+        "wp13-windows-3.13": 900,
+        "static-quality": 300,
+        "audit-supplemental": 600
+      },
+      "seconds": 8400,
+      "max_concurrent_stages": 1,
+      "attempts_per_stage": 1,
+      "cpu_cores": 2,
+      "pids": 64,
+      "memory_bytes": 4294967296,
+      "scratch_bytes": 2147483648,
+      "retained_bytes": 452984832,
+      "m2j_credits": 0
+    },
+    "coverage": {
+      "branch_min": 80,
+      "p0_min": 90,
+      "p0_config_sha256": "9be89dd9f2ebb04d6b4342cfcdcb2deb1d20692f3f075dca0c6e36769a85b5c1"
+    },
+    "source_inventory_sha256": "6bfde123f26ff363daad8c2febd600c54b4d826b01e9db69676fff836c58b7a1",
+    "dependency_lock_sha256": "375e9257dc4dd663785207f5be49e577c511c77b62a083725912e398d719744c",
+    "workflow_sha256": {
+      ".github/workflows/quality.yml": "8b0caeddab0ff41ac98474355eb2ba46ee539428eeaf2e0a02571fd8bc14bf96",
+      ".github/workflows/docs-tests.yml": "45aa096dd0d4871514a7cea3dcc623adfaba2d67ddfe4911bed352e0c02ae390"
+    }
+  },
+  "stages": [
+    {
+      "stage": "software",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 536870912,
+        "seconds": 180
+      },
+      "selection": {
+        "count": 162,
+        "sorted_lf_sha256": "adb6c6c25c853cf9bc75dd0d26290aaa6d572945e2f89034feac604501aa7a61",
+        "ordered_json_sha256": "6e5dabe88801cab6d84d16b4c36113285f0c8fdfbf94f6f51e7f4f363ba83185",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "quality-reference",
+        "partition": "software"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "local-numerical",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 536870912,
+        "seconds": 90
+      },
+      "selection": {
+        "count": 158,
+        "sorted_lf_sha256": "b946e9258a8d52564d6333166dde0fc3ac89d24daab3d9f1ac6a855c261046b2",
+        "ordered_json_sha256": "b1717976ccf9aa4a7ecb8834296393417adbe03fdcbbdce9fc51ce070688cbb2",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "quality-reference",
+        "partition": "local-numerical"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "tet4",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 32,
+        "scratch_bytes": 268435456,
+        "seconds": 120
+      },
+      "selection": {
+        "count": 2,
+        "sorted_lf_sha256": "328a81e9a340d2d05483b2d1782d7077c0c8d4d9f0b309d8df1712589a77fde0",
+        "ordered_json_sha256": "3cc58d07aaa9e4e676964d47ec048011b1e5a8c18d9406f1d8ea26187eceae1c",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "quality-reference",
+        "partition": "tet4"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "examples",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 64,
+        "scratch_bytes": 536870912,
+        "seconds": 240
+      },
+      "selection": {
+        "count": 6,
+        "sorted_lf_sha256": "d8a1999442addca2ae1481d9b496d9d8d27d931bbb9d32d132a9dfd1f7161217",
+        "ordered_json_sha256": "456715a8ba4009ea76d4d10998e2903edb98e6287339720038a40a0007975e94",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "quality-reference",
+        "partition": "examples"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "approved-fem",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 64,
+        "scratch_bytes": 1073741824,
+        "seconds": 1800
+      },
+      "selection": {
+        "count": 699,
+        "sorted_lf_sha256": "3b107391e0eda8dc9f1c0b4af59ef545327ba18e2d2f97dd100653f734608c2d",
+        "ordered_json_sha256": "45d46f2d0b77a0d42560b9a09d7c840c3a7f1d15254e292834ffc50b0bfd9948",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "quality-reference",
+        "partition": "approved-fem"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "remaining-software",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 536870912,
+        "seconds": 1800
+      },
+      "selection": {
+        "count": 4293,
+        "sorted_lf_sha256": "cec0556f5595eec17ebcdf0c807e7ba64b410cb27707f84225cfb8c65a3f3a14",
+        "ordered_json_sha256": "51a7c1cb2bd69f8d30310b3370cf49ec5b6881ba95ff965981ec9d26c464d03f",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "quality-reference",
+        "partition": "remaining-software"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "quality-p0",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 16777216,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 268435456,
+        "seconds": 90
+      },
+      "selection": {
+        "count": 40,
+        "sorted_lf_sha256": "e09b0dd3e565163d3db527b9da4ffa618d422cfcfa8f21b85ebbb6d4a985ac76",
+        "ordered_json_sha256": "f1495d6fc0eb5840841729146a3ccf3332d6a7a608011fbefe3ec07abafb51db",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "quality-p0",
+        "partition": null
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "docs-tests",
+      "platform": "ubuntu-latest",
+      "python": "3.12",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 2147483648,
+        "seconds": 180
+      },
+      "selection": {
+        "count": 63,
+        "sorted_lf_sha256": "a8d6461d950441b9106a20737dc9d0e9f809db4e71323f85a12541db47648620",
+        "ordered_json_sha256": "c411b7747948973c003866043e8038f02b4fd8595060ddd21479f07b05f187c0",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "docs-tests",
+        "partition": null
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "packaging-software",
+      "platform": "ubuntu-latest",
+      "python": "3.12",
+      "limits": {
+        "artifact_bytes": 16777216,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 536870912,
+        "seconds": 60
+      },
+      "selection": {
+        "count": 12,
+        "sorted_lf_sha256": "9133baae8d4868467271400b1a21d76e054a7b02dff8fc292fee391bdc8570fe",
+        "ordered_json_sha256": "7d9d5e0a44ec1cc05b018c68d6c172918f731893ae0c1df663f418971c90e09e",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "docs-packaging",
+        "partition": "packaging-software"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "packaging-tet4",
+      "platform": "ubuntu-latest",
+      "python": "3.12",
+      "limits": {
+        "artifact_bytes": 16777216,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 32,
+        "scratch_bytes": 134217728,
+        "seconds": 60
+      },
+      "selection": {
+        "count": 1,
+        "sorted_lf_sha256": "14d90913799917c7c95b8dea413e93025aef726843b705cd27775d37e6a5d080",
+        "ordered_json_sha256": "80a1414b2a55e5768c00b3da507774409dd5fb0c65ac8695da35dba3da808032",
+        "catalogue": ".github/ci/main-software-scope.json",
+        "profile": "docs-packaging",
+        "partition": "packaging-tet4"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "mkdocs-strict",
+      "platform": "ubuntu-latest",
+      "python": "3.12",
+      "limits": {
+        "artifact_bytes": 16777216,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 1073741824,
+        "seconds": 180
+      },
+      "selection": {
+        "count": 0,
+        "sorted_lf_sha256": null,
+        "ordered_json_sha256": null,
+        "command": "mkdocs build --strict -f .github/pages/mkdocs.yml",
+        "config_sha256": "4fd42eb86ec63df1ab9ed98ed63a60326e907f09a329ec85114fb1a38dc59cbc"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "wp13-linux-3.10",
+      "platform": "ubuntu-latest",
+      "python": "3.10",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 64,
+        "scratch_bytes": 536870912,
+        "seconds": 900
+      },
+      "selection": {
+        "count": 15,
+        "sorted_lf_sha256": "b88d6b7b8e8eab8e4da177f9543e75fea98f56847dad0284198eeed9fec2ce95",
+        "ordered_json_sha256": "3adbb021d2dbfc9dadeb4dca9adc48a5896fde9ea9f6cac1509a06fd835b2523",
+        "path": "qualification/0_2_12/wp13_compatibility_nodeids.json",
+        "sha256": "0fb5add51545ce77e0ce93ddc5c7c1cb20cff2d74f554136c47f24cf423156ba"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "wp13-windows-3.10",
+      "platform": "windows-latest",
+      "python": "3.10",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 64,
+        "scratch_bytes": 536870912,
+        "seconds": 900
+      },
+      "selection": {
+        "count": 15,
+        "sorted_lf_sha256": "b88d6b7b8e8eab8e4da177f9543e75fea98f56847dad0284198eeed9fec2ce95",
+        "ordered_json_sha256": "3adbb021d2dbfc9dadeb4dca9adc48a5896fde9ea9f6cac1509a06fd835b2523",
+        "path": "qualification/0_2_12/wp13_compatibility_nodeids.json",
+        "sha256": "0fb5add51545ce77e0ce93ddc5c7c1cb20cff2d74f554136c47f24cf423156ba"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "wp13-windows-3.13",
+      "platform": "windows-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 64,
+        "scratch_bytes": 536870912,
+        "seconds": 900
+      },
+      "selection": {
+        "count": 15,
+        "sorted_lf_sha256": "b88d6b7b8e8eab8e4da177f9543e75fea98f56847dad0284198eeed9fec2ce95",
+        "ordered_json_sha256": "3adbb021d2dbfc9dadeb4dca9adc48a5896fde9ea9f6cac1509a06fd835b2523",
+        "path": "qualification/0_2_12/wp13_compatibility_nodeids.json",
+        "sha256": "0fb5add51545ce77e0ce93ddc5c7c1cb20cff2d74f554136c47f24cf423156ba"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "static-quality",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 16777216,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 2147483648,
+        "pids": 32,
+        "scratch_bytes": 1073741824,
+        "seconds": 300
+      },
+      "selection": {
+        "count": 0,
+        "sorted_lf_sha256": null,
+        "ordered_json_sha256": null,
+        "checks": [
+          "ruff check src/qf_solver src/solveur tests scripts",
+          "mypy src/solveur/core/errors.py src/solveur/core/qualification.py src/solveur/io/manifest.py src/solveur/verification/traceability.py",
+          "compileall -q src scripts tests qf_solver.py mitc4_solver.py",
+          "check_privacy_diff.py against exact base"
+        ],
+        "base": "72b87c2d4cecebfa8386ac5167546b5ebdef0877"
+      },
+      "proposed_execution": "ONCE"
+    },
+    {
+      "stage": "audit-supplemental",
+      "platform": "ubuntu-latest",
+      "python": "3.13",
+      "limits": {
+        "artifact_bytes": 33554432,
+        "attempts": 1,
+        "cpu_period_us": 100000,
+        "cpu_quota_us": 200000,
+        "memory_bytes": 4294967296,
+        "pids": 64,
+        "scratch_bytes": 1073741824,
+        "seconds": 600
+      },
+      "selection": {
+        "count": 19,
+        "sorted_lf_sha256": "b75bc0789936a8f7cfe2f92b72091aef7e8d77c78091d65a21c94f7f0750aaf7",
+        "ordered_json_sha256": "121a9efac28c19daa3b14e73294d5c790310bc64f37386a1913c99ac1b07addb",
+        "included_in": "quality-reference",
+        "nodeids": [
+          "tests/test_external_audit_031.py::test_beam_axial_bending",
+          "tests/test_external_audit_031.py::test_beam_export",
+          "tests/test_external_audit_031.py::test_beam_shear",
+          "tests/test_external_audit_031.py::test_beam_torsion",
+          "tests/test_external_audit_031.py::test_hex20_model",
+          "tests/test_external_audit_031.py::test_hex8_eas_bending",
+          "tests/test_external_audit_031.py::test_hex8_geometry",
+          "tests/test_external_audit_031.py::test_material_linear",
+          "tests/test_external_audit_031.py::test_material_objectivity",
+          "tests/test_external_audit_031.py::test_material_tangent",
+          "tests/test_external_audit_031.py::test_mitc4_warp_guard",
+          "tests/test_external_audit_031.py::test_modal_bad_pairs",
+          "tests/test_external_audit_031.py::test_modal_boundary",
+          "tests/test_external_audit_031.py::test_modal_mass_and_spectrum",
+          "tests/test_external_audit_031.py::test_modal_model",
+          "tests/test_external_audit_031.py::test_modal_rigid_guard",
+          "tests/test_external_audit_031.py::test_residual_free_dofs",
+          "tests/test_external_audit_031.py::test_residual_roundoff",
+          "tests/test_external_audit_031.py::test_rotor_gyro_scope"
+        ]
+      },
+      "proposed_execution": "ACCOUNT_ONLY_NO_REPLAY"
+    }
+  ],
+  "coverage": {
+    "global_min": 80,
+    "apply_after_all_six_raw_branch_partitions": true,
+    "per_partition_threshold": false,
+    "modules": {
+      "solveur/core/errors.py": 90,
+      "solveur/verification/traceability.py": 90
+    },
+    "distinct_p0_config": "9be89dd9f2ebb04d6b4342cfcdcb2deb1d20692f3f075dca0c6e36769a85b5c1",
+    "combine_p0_raw_with_reference": false,
+    "config_sha256": "08fbad40f88c66d959f6230da1336e858b5295548bab94797b482d6c39006de9",
+    "require_exact_skip_reasons": true,
+    "allow_fail": false,
+    "allow_not_run": false
+  },
+  "historical": {
+    "source": "bac1341f175833a3f6f389636c4670611a3637cf",
+    "tree": "eb4495e3caf1d67083b719fe0bc8e9569121f6d1",
+    "catalogue": "47ccee9c96b6f94020305fd329328ad7e342ef72ad958fae7930d185849a2ec4",
+    "sha256": "0f82cbc5f53bb7b37647064dc1f6f2d4eba2f4311a87782fdf374f552bfae59b",
+    "docs_delta": [
+      "tests/documentation/test_legacy_document_metadata_031.py::LegacyDocumentMetadataTests::test_checkout_line_endings_are_accepted",
+      "tests/documentation/test_legacy_document_metadata_031.py::LegacyDocumentMetadataTests::test_content_changes_are_rejected",
+      "tests/documentation/test_legacy_document_metadata_031.py::LegacyDocumentMetadataTests::test_inline_metadata_remains_supported",
+      "tests/documentation/test_legacy_document_metadata_031.py::LegacyDocumentMetadataTests::test_pinned_page_remains_unchanged",
+      "tests/documentation/test_legacy_document_metadata_031.py::LegacyDocumentMetadataTests::test_review_cannot_be_asserted",
+      "tests/documentation/test_legacy_document_metadata_031.py::LegacyDocumentMetadataTests::test_unlisted_page_requires_a_header"
+    ]
+  },
+  "staging": {
+    "repository": "emptiesvoid-cloud/qf0212-pypi-staging-private",
+    "commit": "762bdda6cc490b6f4bb92094d4cc5e538df9c21e",
+    "tree": "aae6db45000e488c5a457b9a7486260fbebce2c0",
+    "files": {
+      "qf031-sealed/manifest.json": {
+        "bytes": 510,
+        "sha256": "91c7a009fe651a65cc7acbe6c4114c66d2b856027a2043cba397760292313901",
+        "blob": "2eee16747602523aef46208d870c0d0f03019a95"
+      },
+      "qf031-sealed/qf_solver-0.3.1-py3-none-any.whl": {
+        "bytes": 2173200,
+        "sha256": "923f8fc5aaf8eae3fd0168c220a5df993bbe784c2ae9f3a2a5879f6ca8c1e4aa",
+        "blob": "287e64bed38c63c56c9ec6cf0426bd54b3de06f1"
+      },
+      "qf031-sealed/qf_solver-0.3.1.tar.gz": {
+        "bytes": 1706844,
+        "sha256": "c0ab72da50f32a46017bc7e407ad4be4d62ed969d1e762c706f25817244c9605",
+        "blob": "9bdd9d7abe1180a54960bf9d8987a72d7aec6a5e"
+      }
+    },
+    "installation_index_sha256": "3ac7d407adb212a2f2e06a4cddf87c9052e5ccc6dcf1478ac5b243576ea74b18"
+  },
+  "sealed": {
+    "schema_version": 1,
+    "profile": "QF031_SEALED_DISTRIBUTIONS",
+    "source_sha": "e0eefe8848c31068ebabd786d52e8b5bfb492656",
+    "source_tree": "7a31a49869f8c4ab166ed1cf59c79554f411a556",
+    "assets": {
+      "qf_solver-0.3.1-py3-none-any.whl": {
+        "bytes": 2173200,
+        "sha256": "923f8fc5aaf8eae3fd0168c220a5df993bbe784c2ae9f3a2a5879f6ca8c1e4aa"
+      },
+      "qf_solver-0.3.1.tar.gz": {
+        "bytes": 1706844,
+        "sha256": "c0ab72da50f32a46017bc7e407ad4be4d62ed969d1e762c706f25817244c9605"
+      }
+    }
+  },
+  "max_residual": 1e-08
+}

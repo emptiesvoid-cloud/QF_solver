@@ -23,7 +23,7 @@ WORKFLOWS = {
     "reference": ".github/workflows/quality.yml",
     "documentation": ".github/workflows/docs-tests.yml",
 }
-HISTORICAL_BUDGET_SHA256 = "0f82cbc5f53bb7b37647064dc1f6f2d4eba2f4311a87782fdf552bfae59b"
+HISTORICAL_BUDGET_SHA256 = "0f82cbc5f53bb7b37647064dc1f6f2d4eba2f4311a87782fdf374f552bfae59b"
 STAGE_SECONDS = {
     **{name: limits[0] for name, limits in REVIEWED_LIMITS.items()},
     "quality-p0": 90, "docs-tests": 180, "packaging-software": 60, "packaging-tet4": 60,
@@ -94,6 +94,10 @@ def describe(root: Path) -> dict:
 
 
 def verify(manifest: dict, binding: dict, component: str, workflow_ref: str) -> None:
+    if (not SHA256.fullmatch(str(binding.get("historical_budget_sha256", "")))
+            or binding["historical_budget_sha256"] != HISTORICAL_BUDGET_SHA256
+            or binding.get("proposed_budget") != BUDGET):
+        raise ValueError("unverified historical budget or stage envelope")
     if (manifest.get("repository") != REPOSITORY or manifest.get("event") != "workflow_dispatch"
             or manifest.get("ref") != REF or manifest.get("run_attempt") != 1
             or workflow_ref != f"{REPOSITORY}/{WORKFLOWS[component]}@{REF}"
