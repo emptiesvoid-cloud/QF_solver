@@ -7,6 +7,11 @@ import numpy as np
 from solveur.materials.beam import BeamSectionMaterial
 
 
+_AUTO_REFERENCE_SWITCH = 0.9
+_AUTO_REFERENCE_BAND = 1.0e-8
+_REFERENCE_MIN_SINE = 1.0e-12
+
+
 class Beam2Element:
     """Linear 3D Timoshenko beam with six degrees of freedom per node."""
 
@@ -22,20 +27,33 @@ class Beam2Element:
         values = self._coordinates(coords)
         axis = values[1] - values[0]
         length = float(np.linalg.norm(axis))
-        if length <= 1.0e-14:
-            raise ValueError("Invalid BEAM2 length; nodes must be distinct.")
+        if not np.isfinite(length) or length <= 1.0e-14:
+            raise ValueError("Invalid BEAM2 length; nodes must be distinct and the length finite.")
         e1 = axis / length
         if self.material.reference_vector is None:
-            reference = np.array([0.0, 1.0, 0.0])
-            if abs(float(np.dot(reference, e1))) > 0.9:
+            alignment = abs(float(e1[1])) - _AUTO_REFERENCE_SWITCH
+            section = self.material
+            # Near the historical switch, roundoff can swap the section's principal axes.
+            if abs(alignment) <= _AUTO_REFERENCE_BAND and (
+                section.Iy != section.Iz or section.kappa_y != section.kappa_z
+            ):
+                raise ValueError("BEAM2 automatic section orientation is ambiguous; prescribe reference_vector.")
+            if alignment > _AUTO_REFERENCE_BAND:
                 reference = np.array([0.0, 0.0, 1.0])
+            else:
+                reference = np.array([0.0, 1.0, 0.0])
         else:
             reference = np.asarray(self.material.reference_vector, dtype=float)
-        transverse = reference - float(np.dot(reference, e1)) * e1
-        norm = float(np.linalg.norm(transverse))
-        if norm <= 1.0e-12:
-            raise ValueError("BEAM2 reference_vector must not be parallel to the beam axis.")
-        e2 = transverse / norm
+            # Scale before taking the norm so finite directions of any magnitude work.
+            reference = reference / np.max(np.abs(reference))
+            reference = reference / np.linalg.norm(reference)
+        normal = np.cross(e1, reference)
+        sine = float(np.linalg.norm(normal))
+        if sine <= _REFERENCE_MIN_SINE:
+            raise ValueError("BEAM2 reference_vector must not be parallel or nearly parallel to the beam axis.")
+        # Rebuild both transverse axes to remove loss of orthogonality near collinearity.
+        e2 = np.cross(normal / sine, e1)
+        e2 /= np.linalg.norm(e2)
         e3 = np.cross(e1, e2)
         return np.vstack((e1, e2, e3))
 
