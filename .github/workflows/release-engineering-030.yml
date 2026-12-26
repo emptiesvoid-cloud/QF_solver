@@ -99,7 +99,16 @@ jobs:
         QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_EXTENDED_MANIFEST_AUTH_SECRET }}
         QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_EXTENDED_MANIFEST_SIGNATURE }}
     - name: Fetch frozen WP04-C and WP04-F source revisions
-      run: git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit} && git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
+      run: |
+        set -euo pipefail
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit} 2>/dev/null || git -C science fetch --no-tags origin 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit}
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04f/wp04_final_closure_audit.json
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_campaign.json
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_structural_summary.json
+        git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit} 2>/dev/null || git -C science fetch --no-tags origin 70e1bf953c8e6f37b8070e78ca97e58b21499291
+        git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
+        git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291:src/solveur/core/analyses/geometric_nonlinear.py
     - name: Download and verify recovered evidence archive
       run: curl --fail --silent --show-error --location --max-time 90 --max-filesize 1000000 "https://drive.google.com/uc?export=download&id=1ly_pVCeeyW7MfsHxgBKjL3DM0UeHawv9" -o "$RUNNER_TEMP/qf031-ext/wp.zip" && python -B governance/scripts/ci_031_producer.py recover
     - name: Run the nine previously failing evidence checks
@@ -154,7 +163,16 @@ jobs:
         QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_EXTENDED_MANIFEST_AUTH_SECRET }}
         QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_EXTENDED_MANIFEST_SIGNATURE }}
     - name: Fetch frozen WP04-C and WP04-F source revisions
-      run: git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit} && git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
+      run: |
+        set -euo pipefail
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit} 2>/dev/null || git -C science fetch --no-tags origin 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit}
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04f/wp04_final_closure_audit.json
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_campaign.json
+        git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba:qualification/0_2_9/wp04_c_tet4_structural_summary.json
+        git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit} 2>/dev/null || git -C science fetch --no-tags origin 70e1bf953c8e6f37b8070e78ca97e58b21499291
+        git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
+        git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291:src/solveur/core/analyses/geometric_nonlinear.py
     - name: Download and verify recovered evidence archive
       run: curl --fail --silent --show-error --location --max-time 90 --max-filesize 1000000 "https://drive.google.com/uc?export=download&id=1ly_pVCeeyW7MfsHxgBKjL3DM0UeHawv9" -o "$RUNNER_TEMP/qf031-ext/wp.zip" && python -B governance/scripts/ci_031_producer.py recover
     - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093

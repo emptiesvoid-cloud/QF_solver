@@ -13,7 +13,7 @@ import zipfile
 from ci_031_contract import (GROUPS, OWNER, PIN, PREVIOUS_HEAD, PREVIOUS_PREFLIGHT, REPOSITORY, ROOT,
                              SCIENCE, TESTS, WORKFLOW, canonical, contract, digest, equal, git, require, rev)
 from ci_031_results import check_prefix
-from ci_031_convergence import PRODUCER, profile, scope, transfer
+from ci_031_convergence import PRODUCER, profile, scope as check_scope, transfer
 from ci_verify_pr_identity import load_approved_manifest
 from ci_verify_pypi_030 import unique_keys
 
@@ -159,7 +159,7 @@ def extended(files, spec, groups):
 
 def verify_extended(manifest, context):
     from ci_031_producer import validate_bundle
-    scope(profile())
+    check_scope(profile())
     specs = manifest["extended"]
     spec = specs[context]
     require(set(specs) == set(COMMANDS) and all(v == spec for v in specs.values()), "split producers")
