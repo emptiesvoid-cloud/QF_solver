@@ -3,6 +3,14 @@ name: QF Solver 0.3.0 engineering admission preflight
 on:
   workflow_dispatch:
     inputs:
+      release_031_sha:
+        description: Reviewed 0.3.1 producer tip, empty for historical preflight
+        type: string
+        required: false
+      privacy_base_sha:
+        description: Original reference governance SHA
+        type: string
+        required: false
       execute_engineering:
         description: Confirm the exact approved engineering scope for identity preflight
         type: boolean
@@ -18,7 +26,7 @@ concurrency:
 
 jobs:
   identity-preflight:
-    if: github.repository == 'emptiesvoid-cloud/QF_solver' && github.ref == 'refs/heads/main'
+    if: inputs.release_031_sha == '' && github.repository == 'emptiesvoid-cloud/QF_solver' && github.ref == 'refs/heads/main'
     name: Verify engineering admission only
     environment: qf-fem-ci-approval
     runs-on: ubuntu-latest
@@ -60,3 +68,180 @@ jobs:
           path: ${{ runner.temp }}/engineering-030-receipt.json
           if-no-files-found: error
           retention-days: 3
+
+  wp14-031:
+    name: WP14 recovered evidence / targeted checks
+    if: github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/working_0.3.1')
+    environment: qf-fem-ci-approval
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: governance
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: ./governance/.github/actions/qf-031-setup
+      with:
+        python: '3.13'
+    - name: Install controlled documentation dependencies
+      run: python -m pip install -r science/requirements/baseline-docs.txt
+    - name: Authenticate protected dispatch
+      run: python -B governance/scripts/ci_031_producer.py admit
+      env:
+        GH_TOKEN: ${{ github.token }}
+        QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_EXTENDED_MANIFEST_JSON }}
+        QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_EXTENDED_MANIFEST_AUTH_SECRET }}
+        QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_EXTENDED_MANIFEST_SIGNATURE }}
+    - name: Fetch frozen WP04-C and WP04-F source revisions
+      run: git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit} && git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
+    - name: Download and verify recovered evidence archive
+      run: curl --fail --silent --show-error --location --max-time 90 --max-filesize 1000000 "https://drive.google.com/uc?export=download&id=1ly_pVCeeyW7MfsHxgBKjL3DM0UeHawv9" -o "$RUNNER_TEMP/qf031-ext/wp.zip" && python -B governance/scripts/ci_031_producer.py recover
+    - name: Run the nine previously failing evidence checks
+      run: python -B governance/scripts/ci_031_producer.py run 0
+    - name: Carry authenticated partial results
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      timeout-minutes: 4
+      with:
+        name: qf031-part-1-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/qf031-ext/proof
+        retention-days: 14
+        if-no-files-found: error
+    - name: Preserve incomplete logs only
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: failure() || cancelled()
+      with:
+        name: qf031-incomplete-${{ github.job }}-${{ github.run_id }}-1
+        path: '${{ runner.temp }}/qf031-ext/*/pytest.log
+
+          ${{ runner.temp }}/qf031-ext/*/supervisor.json'
+        retention-days: 14
+        if-no-files-found: warn
+
+  engineering-031:
+    name: Full engineering campaign
+    if: github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/working_0.3.1')
+    environment: qf-fem-ci-approval
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    needs: wp14-031
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: governance
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: ./governance/.github/actions/qf-031-setup
+      with:
+        python: '3.13'
+    - name: Install controlled documentation dependencies
+      run: python -m pip install -r science/requirements/baseline-docs.txt
+    - name: Authenticate protected dispatch
+      run: python -B governance/scripts/ci_031_producer.py admit
+      env:
+        GH_TOKEN: ${{ github.token }}
+        QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_EXTENDED_MANIFEST_JSON }}
+        QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_EXTENDED_MANIFEST_AUTH_SECRET }}
+        QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_EXTENDED_MANIFEST_SIGNATURE }}
+    - name: Fetch frozen WP04-C and WP04-F source revisions
+      run: git -C science cat-file -e 0c7ecfaee74c1f0bb362afb1f0ac8bc45686c0ba^{commit} && git -C science cat-file -e 70e1bf953c8e6f37b8070e78ca97e58b21499291^{commit}
+    - name: Download and verify recovered evidence archive
+      run: curl --fail --silent --show-error --location --max-time 90 --max-filesize 1000000 "https://drive.google.com/uc?export=download&id=1ly_pVCeeyW7MfsHxgBKjL3DM0UeHawv9" -o "$RUNNER_TEMP/qf031-ext/wp.zip" && python -B governance/scripts/ci_031_producer.py recover
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: qf031-part-1-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/qf031-ext/proof
+    - name: Full MITC4 benchmarks
+      run: python -B governance/scripts/ci_031_producer.py run 1
+    - name: Engineering profile
+      run: python -B governance/scripts/ci_031_producer.py run 2
+    - name: Carry authenticated partial results
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      timeout-minutes: 4
+      with:
+        name: qf031-part-2-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/qf031-ext/proof
+        retention-days: 14
+        if-no-files-found: error
+    - name: Preserve incomplete logs only
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: failure() || cancelled()
+      with:
+        name: qf031-incomplete-${{ github.job }}-${{ github.run_id }}-1
+        path: '${{ runner.temp }}/qf031-ext/*/pytest.log
+
+          ${{ runner.temp }}/qf031-ext/*/supervisor.json'
+        retention-days: 14
+        if-no-files-found: warn
+
+  docs-031:
+    name: Documentation evidence / ubuntu-latest
+    if: github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/working_0.3.1')
+    environment: qf-fem-ci-approval
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    needs: engineering-031
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: governance
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: ./governance/.github/actions/qf-031-setup
+      with:
+        python: '3.13'
+    - name: Install controlled documentation dependencies
+      run: python -m pip install -r science/requirements/baseline-docs.txt
+    - name: Authenticate protected dispatch
+      run: python -B governance/scripts/ci_031_producer.py admit
+      env:
+        GH_TOKEN: ${{ github.token }}
+        QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_031_EXTENDED_MANIFEST_JSON }}
+        QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_031_EXTENDED_MANIFEST_AUTH_SECRET }}
+        QF_MANIFEST_SIGNATURE: ${{ secrets.QF_031_EXTENDED_MANIFEST_SIGNATURE }}
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: qf031-part-2-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/qf031-ext/proof
+    - name: Controlled meshed benchmarks
+      run: python -B governance/scripts/ci_031_producer.py run 3
+    - name: Regenerate controlled documentation evidence
+      run: python -B governance/scripts/ci_031_producer.py run 4
+    - name: Documentation Markdown and PDF checks
+      run: python -B governance/scripts/ci_031_producer.py run 5
+    - name: Validate complete evidence bundle
+      run: python -B governance/scripts/ci_031_producer.py run 6
+      timeout-minutes: 1
+    - name: Upload documentation evidence
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      timeout-minutes: 4
+      with:
+        name: qf031-controls-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/qf031-ext/proof
+        retention-days: 14
+        if-no-files-found: error
+    - name: Preserve incomplete logs only
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: failure() || cancelled()
+      with:
+        name: qf031-incomplete-${{ github.job }}-${{ github.run_id }}-1
+        path: '${{ runner.temp }}/qf031-ext/*/pytest.log
+
+          ${{ runner.temp }}/qf031-ext/*/supervisor.json'
+        retention-days: 14
+        if-no-files-found: warn

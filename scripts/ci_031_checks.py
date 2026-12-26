@@ -13,6 +13,7 @@ import zipfile
 from ci_031_contract import (GROUPS, OWNER, PIN, PREVIOUS_HEAD, PREVIOUS_PREFLIGHT, REPOSITORY, ROOT,
                              SCIENCE, TESTS, WORKFLOW, canonical, contract, digest, equal, git, require, rev)
 from ci_031_results import check_prefix
+from ci_031_convergence import PRODUCER, profile, scope, transfer
 from ci_verify_pr_identity import load_approved_manifest
 from ci_verify_pypi_030 import unique_keys
 
@@ -87,6 +88,7 @@ def artifact(spec, job_names, steps):
 def check_reference(spec, manifest):
     require(spec["event"] == "pull_request" and spec["workflow"] == WORKFLOW
             and spec["name"] == f"qf031-finish-{spec['run_id']}-1", "reference producer")
+    equal(spec, profile()["reference"], "only original R5")
     files = artifact(spec, GROUPS, {n: ["Authenticate and execute the next serial segment"] for n in GROUPS})
     ledger = json.loads(files["ledger.json"], object_pairs_hook=unique_keys)
     origin = ledger["identity"]
@@ -105,8 +107,9 @@ def check_reference(spec, manifest):
     require(0 < counts["total"] and counts["total"] >= counts["covered"]
             and counts["covered"] * 100 >= 80 * counts["total"], "invalid combined coverage receipt")
     require(manifest["transfer"] == "ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY" and manifest["science"] == SCIENCE
-            and manifest["tests"] == TESTS
-            and rev(ROOT, "HEAD^{tree}") == rev(ROOT, spec["head"] + "^{tree}"), "unapproved tree transfer")
+            and manifest["tests"] == TESTS, "unapproved transfer")
+    if rev(ROOT, "HEAD^{tree}") != rev(ROOT, spec["head"] + "^{tree}"):
+        equal(manifest["governance_delta"], transfer("HEAD"), "unsigned governance delta")
     git(ROOT, "merge-base", "--is-ancestor", SCIENCE, "HEAD")
     git(ROOT, "merge-base", "--is-ancestor", spec["head"], "HEAD")
     return ledger
@@ -154,6 +157,26 @@ def extended(files, spec, groups):
                     and digest(canonical(sorted(cases))) == spec["catalogues"][scope], "missing or non-passing " + scope)
 
 
+def verify_extended(manifest, context):
+    from ci_031_producer import validate_bundle
+    scope(profile())
+    specs = manifest["extended"]
+    spec = specs[context]
+    require(set(specs) == set(COMMANDS) and all(v == spec for v in specs.values()), "split producers")
+    require(spec["event"] == "workflow_dispatch" and spec["workflow"] == PRODUCER
+            and spec["name"] == f"qf031-controls-{spec['run_id']}-1"
+            and spec["catalogues"] == profile()["catalogues"]
+            and spec["separate_budget_sha256"] == profile()["budget_sha256"]
+            and spec["run_id"] != manifest["reference"]["run_id"], "producer scope")
+    equal(transfer(spec["head"]), manifest["governance_delta"], "wrong producer tree")
+    git(ROOT, "merge-base", "--is-ancestor", spec["head"], "HEAD")
+    steps = {k: list(v) + ["Authenticate protected dispatch"] for k, v in COMMANDS.items()}
+    for k in (WP14, ENGINEERING):
+        steps[k] += ["Fetch frozen WP04-C and WP04-F source revisions", "Download and verify recovered evidence archive"]
+    files = artifact(spec, list(COMMANDS), steps)
+    validate_bundle(files, spec)
+
+
 def main(context):
     env = os.environ
     manifest = load_approved_manifest(ROOT)
@@ -171,14 +194,7 @@ def main(context):
     subprocess.run([sys.executable, "-B", "scripts/check_privacy_diff.py", "--base", before], check=True)
     check_reference(manifest["reference"], manifest)
     if context in COMMANDS:
-        groups = [WP14, ENGINEERING] if context == ENGINEERING else [context]
-        spec = manifest["extended"][context]
-        require(spec["event"] == "workflow_dispatch" and spec["workflow"] != WORKFLOW
-                and spec["run_id"] != manifest["reference"]["run_id"], "extended work needs its own admission")
-        steps = {k: list(COMMANDS[k]) for k in groups}
-        for k in set(groups) & {ENGINEERING, WP14}:
-            steps[k] += ["Fetch frozen WP04-C and WP04-F source revisions", "Download and verify recovered evidence archive"]
-        extended(artifact(spec, groups, steps), spec, groups)
+        verify_extended(manifest, context)
     else:
         require(context == "docs-tests" or context in {"reference", "linux310", "win310", "win313"}, "unknown context")
     print("Authenticated evidence verified for", context, manifest["event"], manifest["run_id"],
