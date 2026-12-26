@@ -5470,7 +5470,7 @@
         "tests/unit/test_code_aster_mitc4_orthotropic_curved_dynamic.py": "1bb63584521a9bf5111b2b204ab83d45756efc887b2cabacdf56b738a0db9030",
         "tests/unit/test_code_aster_nafems.py": "670896a68a2d5dd97995f820c313eaf084f90fc1d57a3b687f6a720c2932243e",
         "tests/unit/test_code_aster_rbe.py": "2ccf2c75366386094e91311d2e93d28f32fce9bfbd71ee635381cbf8d4824230",
-        "tests/unit/test_code_aster_tet10_dynamic.py": "9281b6485af0d578f81b4a0d8a45057d69c9e151d500b43f76f45f833dc2dd26",
+        "tests/unit/test_code_aster_tet10_dynamic.py": "31fdd00fccc98442dfe3244d3377006bed1ae06bd4a1f9917d2696b58e73ea7f",
         "tests/unit/test_code_aster_tet10_j2_complex.py": "726a910b4c53219c88e12a371bcddd54408c41a5455a9fe86c87c87872179148",
         "tests/unit/test_code_aster_tet10_j2_structural.py": "ae6ba3dd2d1aa57a70babdbb24078401a421b1c97ebe059db9e000ec8dbe1f83",
         "tests/unit/test_code_aster_tet10_static.py": "92f4e05ef58aec31b79f03b870c54321ddad012100be7771004b79d8e684522b",

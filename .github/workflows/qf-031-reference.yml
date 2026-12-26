@@ -17,7 +17,7 @@ jobs:
       github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
       github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
       github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
-      github.event.before == '671dcc24bf65b4a01cc55701952e23f86c5f70fa' &&
+      github.event.before == 'cce5b99ff247e5cad3b60f7793c3fdcc86bf6c89' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false
@@ -40,7 +40,7 @@ jobs:
           path: governance
           ref: ${{ github.sha }}
           # The regression doubles read SCIENCE six parents behind the synthetic merge.
-          fetch-depth: 7
+          fetch-depth: 8
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -89,7 +89,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -131,7 +131,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -178,7 +178,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -225,7 +225,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -276,7 +276,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -327,7 +327,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
           sparse-checkout: |
             .github

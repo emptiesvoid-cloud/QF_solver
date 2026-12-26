@@ -16,9 +16,9 @@ runs:
         GIT_CONFIG_VALUE_1: 'true'
       with:
         path: science
-        ref: 7f374581a17442cc09e8862ae600f8496c3074f9
-        # TESTS is 17 commits past the audited base. Keep full history for protected stages.
-        fetch-depth: ${{ github.job == 'probes' && '18' || '0' }}
+        ref: 7b3d299c8edcbe89bd3b8589b3076d03419f99bd
+        # TESTS is 18 commits past the audited base. Keep full history for protected stages.
+        fetch-depth: ${{ github.job == 'probes' && '19' || '0' }}
         persist-credentials: false
     - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
       with:
@@ -30,8 +30,8 @@ runs:
         git -C governance config core.autocrlf false
         git -C science config core.autocrlf false
         git -C science config core.longpaths true
-        test "$(git -C science rev-parse HEAD)" = 7f374581a17442cc09e8862ae600f8496c3074f9
-        test "$(git -C science rev-parse 'HEAD^{tree}')" = 67ee14b55ccce77cfbad96faed2afb0a752ce442
+        test "$(git -C science rev-parse HEAD)" = 7b3d299c8edcbe89bd3b8589b3076d03419f99bd
+        test "$(git -C science rev-parse 'HEAD^{tree}')" = d9f68417b6b9728c8ceb337eb38f203376022fbf
         test -z "$(git -C science status --porcelain --untracked-files=all)"
     - name: Install runtime libraries for the reference and site
       if: runner.os == 'Linux' && inputs.python != '3.10'

@@ -119,7 +119,12 @@ def terminal(stage, folder, nodes, omissions, audit, *, status=0):
             require(node in omissions and row["reason"] == omissions[node], "unapproved omission: " + node)
             omitted[node] = row["reason"]
         elif row["outcome"] == "FAIL":
-            require(status == 1 and node not in omissions and independent(name, node) and row.get("call_assertion") is True
+            # A skip condition for absent Gmsh cannot by itself invalidate an
+            # independent assertion in an executed test. Retain the FAIL.
+            eligible = node not in omissions or (
+                name == "approved-fem" and omissions[node] == "optional Gmsh dependency is not installed"
+            )
+            require(status == 1 and eligible and independent(name, node) and row.get("call_assertion") is True
                     and row.get("failure"), "non-deferrable case: " + node)
             failed.append(node)
         else:

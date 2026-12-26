@@ -94,7 +94,7 @@ def check_reference(spec, manifest):
             and origin["head"] == spec["head"] and origin["sha"] == spec["merge_sha"]
             and origin["workflow"] == WORKFLOW and origin["event"] == "pull_request"
             and origin["action"] == "synchronize" and origin["pr"] == 228 and origin["tests"] == TESTS
-            and origin["tests_tree"] == contract()["tests"]["tree"] and origin["previous_run"] == 51956526881
+            and origin["tests_tree"] == contract()["tests"]["tree"] and origin["previous_run"] == 51974492479
             and origin["previous_preflight"] == PREVIOUS_PREFLIGHT and origin["before"] == PREVIOUS_HEAD
             and origin["plan_sha256"] == PIN and origin["science"] == SCIENCE
             and origin["workflow_sha256"] == digest(git(ROOT, "show", f"{spec['head']}:{WORKFLOW}"))

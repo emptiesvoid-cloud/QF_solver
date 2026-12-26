@@ -120,6 +120,27 @@ class Checks(unittest.TestCase):
                 os.chdir(original)
                 sys.modules.pop("test_docs_generation", None)
 
+    def test_executed_gmsh_leaf_keeps_fail_and_guards(self):
+        node = ("tests/unit/test_code_aster_tet10_dynamic.py::"
+                "test_tet10_dynamic_qf_modal_model_is_structural_and_finite")
+        stage = contract()["stages"][4]
+        optional = {node: "optional Gmsh dependency is not installed"}
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            save(folder / "supervisor.json", supervision(stage) | {"exit_code": 1})
+            (folder / "junit.xml").write_text(
+                '<testsuite><testcase classname="tests.unit.test_code_aster_tet10_dynamic" '
+                'name="' + node.split("::")[1] + '"><failure/></testcase></testsuite>', encoding="utf-8")
+            row = dict(nodeid=node, outcome="FAIL", seconds=1, failure="ordinary assertion", call_assertion=True)
+            data = folder / "node-results.jsonl"
+            data.write_bytes(canonical(row) + b"\n")
+            self.assertEqual(terminal(stage, folder, [node], optional, {}, status=1)["failed"], [node])
+            with self.assertRaisesRegex(ValueError, "non-deferrable"):
+                terminal(stage, folder, [node], {node: "unreviewed"}, {}, status=1)
+            data.write_bytes(canonical(row | {"call_assertion": False}) + b"\n")
+            with self.assertRaisesRegex(ValueError, "non-deferrable"):
+                terminal(stage, folder, [node], optional, {}, status=1)
+
     def test_real_pytest_adapter(self):
         original = Path.cwd()
         with tempfile.TemporaryDirectory() as name:

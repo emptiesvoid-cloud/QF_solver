@@ -44,7 +44,7 @@ def events(cases):
                GITHUB_TRIGGERING_ACTOR=OWNER, GITHUB_REPOSITORY=REPOSITORY, GITHUB_EVENT_NAME="pull_request",
                GITHUB_SHA=m["sha"], GITHUB_WORKFLOW_SHA=m["sha"], GITHUB_REF=m["ref"],
                GITHUB_WORKFLOW_REF=f"{REPOSITORY}/{WORKFLOW}@{m['ref']}")
-    parents = {m["head"]: [PREVIOUS_HEAD], PREVIOUS_HEAD: [PRIOR_GOVERNANCE, TESTS]}
+    parents = {m["head"]: [PREVIOUS_HEAD, TESTS], PREVIOUS_HEAD: [PRIOR_GOVERNANCE]}
 
     def fake_git(root, *args):
         if args[0] == "status":
@@ -63,7 +63,7 @@ def events(cases):
     refused("tampered signed bytes", lambda: authenticate_manifest(raw + b" ", key, signature), cases)
     with patch("ci_031_contract.git", fake_git), patch("ci_031_contract.sha", return_value=m["workflow_sha256"]):
         verify_event(admitted, event, env)
-        for commit, invalid in ((m["head"], [PREVIOUS_HEAD, TESTS]), (PREVIOUS_HEAD, [PRIOR_GOVERNANCE])):
+        for commit, invalid in ((m["head"], [PREVIOUS_HEAD]), (PREVIOUS_HEAD, [PRIOR_GOVERNANCE, TESTS])):
             with patch.dict(parents, {commit: invalid}):
                 refused("unreviewed parents " + commit, lambda: verify_event(admitted, event, env), cases)
         replay = admitted | {"run_id": PREVIOUS_PREFLIGHT}

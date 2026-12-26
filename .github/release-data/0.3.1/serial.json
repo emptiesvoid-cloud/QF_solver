@@ -11,10 +11,10 @@
   "binding": {
     "schema": "qf-031-development-binding/1",
     "repository": "emptiesvoid-cloud/QF_solver",
-    "commit": "7f374581a17442cc09e8862ae600f8496c3074f9",
-    "tree": "67ee14b55ccce77cfbad96faed2afb0a752ce442",
+    "commit": "7b3d299c8edcbe89bd3b8589b3076d03419f99bd",
+    "tree": "d9f68417b6b9728c8ceb337eb38f203376022fbf",
     "audited_base": "72b87c2d4cecebfa8386ac5167546b5ebdef0877",
-    "catalogue_sha256": "ac6903ffc9d37a113dccec96a2f9eb8b5eff0d899934f4b222a24606ef2015d7",
+    "catalogue_sha256": "dc47bf6787a7e5f51b01b7fe7cba94b4370cac0c841c359418136bc21c82f884",
     "selections": {
       "quality-reference": {
         "count": 5320,
@@ -588,8 +588,8 @@
   },
   "max_residual": 1e-08,
   "tests": {
-    "commit": "7f374581a17442cc09e8862ae600f8496c3074f9",
-    "tree": "67ee14b55ccce77cfbad96faed2afb0a752ce442",
+    "commit": "7b3d299c8edcbe89bd3b8589b3076d03419f99bd",
+    "tree": "d9f68417b6b9728c8ceb337eb38f203376022fbf",
     "src": "fca77d56895c11d698be8ebf4a726ab8bdaea05a",
     "allowed_delta": [
       ".github/ci/main-software-scope.json",
@@ -597,6 +597,7 @@
       "tests/integration/test_regression_snapshots.py",
       "tests/snapshots/official_examples_summary.json",
       "tests/unit/test_code_aster_mitc3_dynamic.py",
+      "tests/unit/test_code_aster_tet10_dynamic.py",
       "tests/unit/test_eas_diagnostic_adapter.py",
       "tests/unit/test_eas_diagnostic_static_e2e.py",
       "tests/unit/test_eas_lifting_scope.py",
