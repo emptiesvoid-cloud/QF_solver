@@ -112,20 +112,31 @@ def test_reversal_energy(hardening, steps):
     shear3 = 3 * 210000 / 2.6
     alpha1 = (shear3 * 0.005 - 250) / (shear3 + hardening)
     alpha2 = alpha1 + (shear3 * 0.01 - 2 * (250 + hardening * alpha1)) / (shear3 + hardening)
+    reference_alpha = 0.0
+    reference_work = 0.0
     for x in np.r_[np.linspace(0, .005, steps + 1), np.linspace(.005, -.005, steps + 1)[1:]]:
         strain = np.array([x, -x/2, -x/2, 0, 0, 0])
         stress, _, state = material.stress_tangent_state(strain, state)
         other, reference = integrate_j2(strain, reference, young=210000, poisson=0.3,
                                         yield_stress=250, hardening_modulus=hardening)
         np.testing.assert_allclose(stress, other, atol=1e-10, rtol=1e-12)
-    print(f"H={hardening} steps={steps} alpha={state['equivalent_plastic_strain']:.12g} "
-          f"D={state['plastic_dissipation']:.12g} D_ref={reference['plastic_dissipation']:.12g}")
-    for record in (state, reference):
-        assert record["equivalent_plastic_strain"] == pytest.approx(alpha2, rel=1e-12)
-        assert record["plastic_dissipation"] == pytest.approx(250 * alpha2, rel=1e-12)
-        stored = 0.5 * hardening * alpha2**2
-        assert record["hardening_energy"] == pytest.approx(stored, rel=1e-12)
-        assert record["plastic_work"] == pytest.approx(250 * alpha2 + stored, rel=1e-12)
+        # WP09 supplies the independent return mapping. Integrate the exact
+        # active plastic work between its successive yield radii here.
+        updated_alpha = reference["equivalent_plastic_strain"]
+        assert updated_alpha >= reference_alpha
+        mean_yield_radius = 250 + 0.5 * hardening * (reference_alpha + updated_alpha)
+        reference_work += mean_yield_radius * (updated_alpha - reference_alpha)
+        reference_alpha = updated_alpha
+        reference_stored = 0.5 * hardening * reference_alpha**2
+        assert state["plastic_work"] == pytest.approx(reference_work, rel=1e-12)
+        assert state["hardening_energy"] == pytest.approx(reference_stored, rel=1e-12)
+        assert state["plastic_dissipation"] == pytest.approx(reference_work - reference_stored, rel=1e-12)
+    assert reference_alpha == pytest.approx(alpha2, rel=1e-12)
+    assert state["equivalent_plastic_strain"] == pytest.approx(alpha2, rel=1e-12)
+    assert state["plastic_dissipation"] == pytest.approx(250 * alpha2, rel=1e-12)
+    stored = 0.5 * hardening * alpha2**2
+    assert state["hardening_energy"] == pytest.approx(stored, rel=1e-12)
+    assert state["plastic_work"] == pytest.approx(250 * alpha2 + stored, rel=1e-12)
     _, _, unloaded = material.stress_tangent_state(strain * 0.99, state)
     for key in ("plastic_dissipation", "plastic_work", "hardening_energy"):
         assert unloaded[key] == state[key]

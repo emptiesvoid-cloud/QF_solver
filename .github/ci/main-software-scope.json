@@ -5384,7 +5384,7 @@
         "tests/test_external_audit_031.py": "62725b3421f2c8731acca14ecc42c6f7bbf91238be635b2ea3a32d190341fc05",
         "tests/unit/test_028_wp01_maturity_matrix.py": "f9f9218ee2614f3bde008aec792af2b3b9c25d42215c352204d4a8a081f765c9",
         "tests/unit/test_029_step_up_baseline.py": "bee44b66a2e46e23980e978d987bafb3b2ef14e725c2a1b1bc6b4c7d56381af4",
-        "tests/unit/test_031_solid_contracts.py": "0e8ab910abad25a6feeedcf37d743ed30d7ff595d2db6df22c8a8cb2b69c9f4f",
+        "tests/unit/test_031_solid_contracts.py": "f831657cb6b466bdbe01dcd07c3065ed66cfea8169a5f182428d70636ef0d2fa",
         "tests/unit/test_031_solid_oracles.py": "15e953fcb7bc5fa456756de12be82450c452bf8b64271910c3eacfcffb02d2d3",
         "tests/unit/test_analysis_features.py": "f437db0de09c9d821341cdea2f524e5de6804c65046204fdce7fe496325d5502",
         "tests/unit/test_analytical_references.py": "5352d1bc1471da553e5006bd2ed8affc4cf4f09276b8bf7ea17455c40d6102ff",
