@@ -142,13 +142,19 @@ def test_runtime_distribution_excludes_repository_only_trees():
     }
     package_data = data["tool"]["setuptools"]["package-data"]
     assert "j7_hex8_l1_16_030_owner_promotion.json" in package_data["solveur.compatibility"]
-    # The seven additional destinations and the two small package-data families
-    # were reviewed in R3. Match the finite inventory, not arbitrary study trees
-    # or every file that happens to match a glob.
-    from scripts.validate_030_distribution import resolve_distribution_resources
+    if data["project"]["version"] == "0.3.0":
+        from scripts.validate_030_distribution import resolve_distribution_resources as resolve_030
 
-    source_data, wheel_data, packaged, sdist_only = resolve_distribution_resources(PROJECT_ROOT, data["tool"]["setuptools"])
-    assert len(source_data) == len(wheel_data) == 103
+        source_data, wheel_data, packaged, sdist_only = resolve_030(PROJECT_ROOT, data["tool"]["setuptools"])
+        assert len(source_data) == len(wheel_data) == 103
+    else:
+        assert data["project"]["version"] == "0.3.1"
+        from scripts.validate_031_resources import IMAGE, resolve_distribution_resources as resolve_031
+
+        source_data, wheel_data, packaged, sdist_only = resolve_031(PROJECT_ROOT, data["tool"]["setuptools"])
+        assert len(source_data) == len(wheel_data) == 102
+        assert IMAGE not in source_data
+        assert not any(member.endswith("/" + IMAGE) for member in wheel_data)
     assert len(packaged) == 17
     assert sdist_only == ("scripts/check_distribution_cell.py", "scripts/check_installed_distribution.py")
     studies = {path for path in source_data if path.startswith("qualification/studies/")}

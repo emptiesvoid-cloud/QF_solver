@@ -5368,7 +5368,7 @@
         "tests/integration/test_mitc3_workflow.py": "5afec8d93e089c765c7793f332a577f8897dfb04a0c9632680effba7becdb265",
         "tests/integration/test_mitc4_dynamic_cli.py": "51ee92a86c1a7a90a47ff05947a2a8abfd57e9cc6bbe26f7157d067bd17e529e",
         "tests/integration/test_p0_cli_contract.py": "d1ceb1c113680f67fdc4708aff74d980de36cc8a60e0d5ced8428e616ebc5742",
-        "tests/integration/test_packaging.py": "9b54670f7f82d836e117fa5649b34e9eb45b35575edc2d1f4cc4321eec82ba6d",
+        "tests/integration/test_packaging.py": "b847263944c12d4a3c3af337660c2ff835a1d0a064ccc5809446074830ed6c50",
         "tests/integration/test_public_qf_solver_api.py": "0ae2de01cee821ac514a1c7651481acbf88fea284fcbeb465f0b3f97ce8c3bdf",
         "tests/integration/test_qualification_campaign.py": "b1b3950e012714478b5afb3b789c7a19cd2b3a30be6c216d0df5a5451956a85a",
         "tests/integration/test_regression_snapshots.py": "e8e2b9ed30079f049424bec63c37403e80dfa52deabb6d2117f9ca98f7bf57d0",
@@ -11455,7 +11455,7 @@
       ],
       "optional_skips": {},
       "module_sha256": {
-        "tests/integration/test_packaging.py": "9b54670f7f82d836e117fa5649b34e9eb45b35575edc2d1f4cc4321eec82ba6d"
+        "tests/integration/test_packaging.py": "b847263944c12d4a3c3af337660c2ff835a1d0a064ccc5809446074830ed6c50"
       },
       "partitions": {
         "packaging-software": [
