@@ -16,14 +16,15 @@ ELASTIC = dict(type="isotropic_3d", E=210000., nu=0.)
 CUBIC = dict(ELASTIC, type="nonlinear_isotropic_3d", hardening=2.1e10)
 J2 = dict(ELASTIC, type="von_mises_elastoplastic_3d", yield_stress=250.)
 DOFS = ("UX", "UY", "UZ")
+LINEAR = dict(type="linear_static", method="direct", residual_failure_tolerance=1e-8)
 NEWTON = dict(type="nonlinear_static", method="newton_raphson", load_steps=6, max_iterations=40, tolerance=1e-10)
 
 
-def single_dof(material, analysis="linear_static"):
+def single_dof(material, analysis=None):
     return FiniteElementModel(
         np.vstack((np.zeros(3), np.eye(3))), [ElementDefinition("TET4", (0, 1, 2, 3), "m")], {"m": material},
         [BoundaryCondition(i, DOFS[1:] if i == 1 else DOFS) for i in range(4)],
-        [NodalLoad(1, "UX", 70.)], analysis=analysis,
+        [NodalLoad(1, "UX", 70.)], analysis=analysis or LINEAR,
     )
 
 
@@ -39,6 +40,7 @@ def test_static_equilibrium_or_refusal(law):
         stress = result.element_results[0]["stress"][0]
         print(law["type"], "ux", result.displacements[3], "sigma", stress, "force", stress/6,
               "residual", result.solver["relative_residual_norm"])
+        assert result.solver["relative_residual_norm"] <= 1e-8
         assert result.displacements[3] == pytest.approx(.002)
         assert stress / 6 == pytest.approx(70., rel=1e-12)
         assert law == ELASTIC
@@ -69,7 +71,7 @@ def test_invalid_hex_routes(element, case):
     model = FiniteElementModel(
         coords, [ElementDefinition(family, tuple(range(len(coords))), "m")], {"m": ELASTIC},
         [BoundaryCondition(i, DOFS[1:] if i == 1 else DOFS) for i in range(len(coords))],
-        [NodalLoad(1, "UX", 1.)],
+        [NodalLoad(1, "UX", 1.)], analysis=LINEAR,
     )
     with pytest.raises(MeshValidationError, match="Jacobian"):
         AnalysisRouter().solve(model)
@@ -133,9 +135,10 @@ def test_orthotropic_recovery(cylindrical):
         np.array([[0, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0], [-1, 0, 0]]),
         [ElementDefinition("TET4", (0, 1, 2, 3), "a"), ElementDefinition("TET4", (0, 2, 1, 4), "a" if cylindrical else "b")],
         materials, [BoundaryCondition(i, DOFS[1:] if i == 1 else DOFS) for i in range(5)],
-        [NodalLoad(1, "UX", 10.)],
+        [NodalLoad(1, "UX", 10.)], analysis=LINEAR,
     )
     result = AnalysisRouter().solve(model)
+    assert result.solver["relative_residual_norm"] <= 1e-8
     global_shear = [e["stress"][3] for e in result.element_results]
     local_shear = [e["material_stress"][3] for e in result.element_results]
     shared = result.nodal_results[0]
@@ -159,6 +162,9 @@ def test_total_lagrangian_identity():
     print(row["type"], row["kinematics"])
     assert row["type"] == "TET4_TOTAL_LAGRANGIAN"
     assert row["kinematics"] == "green_lagrange_second_piola"
+    for item in (row, *row["integration_points"], *row["nodal_results"], *result.nodal_results):
+        assert item["stress_measure"] == "SECOND_PIOLA_KIRCHHOFF"
+        assert item["strain_measure"] == "GREEN_LAGRANGE"
     point = row["integration_points"][0]
     ux = result.displacements[3]
     green = ux + .5 * ux**2
