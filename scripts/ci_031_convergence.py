@@ -7,7 +7,9 @@ PROFILE = ".github/release-data/0.3.1/convergence.json"
 FINGERPRINT = "42dc60bee14c8a34d01a0bbd91de281424a3a722694e0f04b77a2ce5e14699cf"
 PRODUCER = ".github/workflows/release-engineering-030.yml"
 PUBLISH = ".github/workflows/publish-pypi-031.yml"
-CHANGES = {PROFILE, PRODUCER, PUBLISH, *("scripts/ci_031_" + key + ".py" for key in
+CHANGES = {PROFILE, PRODUCER, PUBLISH,
+           ".github/release-data/0.3.1/composition.json", ".github/workflows/quality.yml",
+           "scripts/ci_031_composition.py", "scripts/ci_031_composition_tests.py", *("scripts/ci_031_" + key + ".py" for key in
            ("checks", "convergence", "producer", "publish", "convergence_doubles"))}
 
 

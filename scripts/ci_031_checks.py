@@ -13,7 +13,7 @@ import zipfile
 from ci_031_contract import (GROUPS, OWNER, PIN, PREVIOUS_HEAD, PREVIOUS_PREFLIGHT, REPOSITORY, ROOT,
                              SCIENCE, TESTS, WORKFLOW, canonical, contract, digest, equal, git, require, rev)
 from ci_031_results import check_prefix
-from ci_031_convergence import PRODUCER, profile, scope as check_scope, transfer
+from ci_031_convergence import profile, transfer
 from ci_verify_pr_identity import load_approved_manifest
 from ci_verify_pypi_030 import unique_keys
 
@@ -158,23 +158,8 @@ def extended(files, spec, groups):
 
 
 def verify_extended(manifest, context):
-    from ci_031_producer import validate_bundle
-    check_scope(profile())
-    specs = manifest["extended"]
-    spec = specs[context]
-    require(set(specs) == set(COMMANDS) and all(v == spec for v in specs.values()), "split producers")
-    require(spec["event"] == "workflow_dispatch" and spec["workflow"] == PRODUCER
-            and spec["name"] == f"qf031-controls-{spec['run_id']}-1"
-            and spec["catalogues"] == profile()["catalogues"]
-            and spec["separate_budget_sha256"] == profile()["budget_sha256"]
-            and spec["run_id"] != manifest["reference"]["run_id"], "producer scope")
-    equal(transfer(spec["head"]), manifest["governance_delta"], "wrong producer tree")
-    git(ROOT, "merge-base", "--is-ancestor", spec["head"], "HEAD")
-    steps = {k: list(v) + ["Authenticate protected dispatch"] for k, v in COMMANDS.items()}
-    for k in (WP14, ENGINEERING):
-        steps[k] += ["Fetch frozen WP04-C and WP04-F source revisions", "Download and verify recovered evidence archive"]
-    files = artifact(spec, list(COMMANDS), steps)
-    validate_bundle(files, spec)
+    from ci_031_composition import verify
+    verify(manifest, context)
 
 
 def main(context):
