@@ -87,7 +87,7 @@ def test_current_document_metadata_and_registry_are_coherent() -> None:
 
     index = _front_matter(DOCS / "index.md").splitlines()
     assert "status: controlled_candidate" in index
-    assert "applicable_version: 0.3.0-candidate" in index
+    assert "applicable_version: 0.3.1-candidate" in index
     assert "applicable_version: 0.3.0" in _front_matter(DOCS / "architecture.md")
     assert "applicable_version: 0.2.11" in _front_matter(DOCS / "reference" / "registre_documentaire.md")
 
@@ -105,8 +105,8 @@ def test_generated_status_avoids_fragile_test_count() -> None:
     assert "Test inventory" not in status
     assert re.search(r"full-suite test\s+inventory is recorded by the final Gate-E evidence", status)
     assert "0.2.8-development" not in status
-    assert '<h3>Source package version</h3><span class="value">0.3.0</span>' in status
-    assert '<h3>Latest published release</h3><span class="value">0.2.12</span>' in status
+    assert '<h3>Source package version</h3><span class="value">0.3.1</span>' in status
+    assert '<h3>Latest published release</h3><span class="value">0.3.0</span>' in status
     assert "whole-repository source archives are not cleared" in status
     assert "G03 FAIL" in status
     assert "Mixed distributed PETSc/MPI" in status
