@@ -72,7 +72,7 @@ def test_same_mesh_modal_comparison_accepts_identical_external_modes(tmp_path) -
     study.navier_error_limit = 1.0e6
     study.mac_limit = 0.0
     checks = result.solver["modal_residual_validation"]["checks"]
-    assert len(checks) == 10 and all(c["status"] == "PASS_CERTIFIED" for c in checks)
+    assert len(checks) == 12 and all(c["status"] == "PASS_CERTIFIED" for c in checks)
     summary = study.run(path)
     assert summary["status"] == "PASS"
     assert summary["modal_validation_status"] == "PASS_CERTIFIED"

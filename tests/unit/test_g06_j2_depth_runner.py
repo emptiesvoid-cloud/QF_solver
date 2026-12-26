@@ -31,7 +31,7 @@ def test_invariant_matrix_keeps_all_four_j2_families_and_external_status() -> No
     assert all(row["internal_pass"] and row["external_pass"] for row in rows)
     internal["energy_balance"]["rows"][0]["status"] = "FAIL"
     rejected = _invariant_matrix(internal, external)
-    assert rejected[0]["energy_balance"] == "FAIL" and not rejected[0]["internal_pass"]
+    assert rejected[0]["checks"]["energy_balance"] == "FAIL" and not rejected[0]["internal_pass"]
     assert all(row["internal_pass"] for row in rejected[1:])
 
 
