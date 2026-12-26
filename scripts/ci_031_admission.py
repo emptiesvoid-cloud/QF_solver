@@ -97,14 +97,16 @@ def verify(manifest: dict, binding: dict, component: str, workflow_ref: str) -> 
     if (manifest.get("repository") != REPOSITORY or manifest.get("event") != "workflow_dispatch"
             or manifest.get("ref") != REF or manifest.get("run_attempt") != 1
             or workflow_ref != f"{REPOSITORY}/{WORKFLOWS[component]}@{REF}"
-            or manifest.get("component") != component or manifest.get("qf_031") != binding):
+            or manifest.get("component") != component or manifest.get("qf_031") != binding
+            or manifest.get("sha") != binding["commit"] or manifest.get("tree") != binding["tree"]
+            or manifest.get("workflow_sha256") != binding["workflow_sha256"]):
         raise ValueError("signed 0.3.1 event, component or source binding differs")
     review = manifest.get("owner_review", {})
     if (review.get("state") != "APPROVED_EXACT_DEVELOPMENT_SCOPE"
             or not SHA256.fullmatch(str(review.get("effective_mandate_sha256", "")))
             or not SHA256.fullmatch(str(review.get("zero_m2j_scope_review_sha256", "")))
             or type(review.get("m2j_credits")) is not int or review["m2j_credits"] != 0
-            or type(review.get("seconds")) is not int or not 0 < review["seconds"] <= BUDGET["seconds"]):
+            or type(review.get("seconds")) is not int or review["seconds"] != BUDGET["seconds"]):
         raise ValueError("signed effective mandate, time ceiling or zero-M2-J review missing")
 
 

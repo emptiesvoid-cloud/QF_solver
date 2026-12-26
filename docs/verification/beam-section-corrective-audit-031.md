@@ -117,8 +117,8 @@ audité, puis appliquer le commit de la branche dédiée par `git cherry-pick`
 sur la branche d’intégration. Figer les sources du rejeu avant de résoudre
 les témoins autorisés. Les nodeids prioritaires sont les suivants.
 
-- `tests/integration/test_beam2_corrective_audit.py::test_beam2_rectangular_cantilever_preserves_explicit_orientation_under_subdivision`
-- `tests/integration/test_beam2_corrective_audit.py::test_beam2_automatic_orientation_outside_switch_is_subdivision_invariant`
+- `tests/integration/test_beam2_corrective_cantilever.py::test_beam2_rectangular_cantilever_preserves_explicit_orientation_under_subdivision`
+- `tests/integration/test_beam2_corrective_cantilever.py::test_beam2_automatic_orientation_outside_switch_is_subdivision_invariant`
 - `tests/test_external_audit_031.py::test_beam_torsion`
 - `tests/test_external_audit_031.py::test_beam_shear`
 - `tests/test_external_audit_031.py::test_beam_export`
@@ -135,7 +135,7 @@ borne proposée est de 16 éléments et 102 DDL totaux, avec 30 s par nodeid.
 - `src/solveur/materials/beam.py`
 - `src/solveur/materials/factory.py`
 - `tests/unit/test_beam2_corrective_audit.py`
-- `tests/integration/test_beam2_corrective_audit.py`
+- `tests/integration/test_beam2_corrective_cantilever.py`
 - `docs/elements/beam2.md`
 - `docs/elements/beam2/interpolation_matrices.md`
 - `docs/verification/beam-section-corrective-audit-031.md`
