@@ -32,9 +32,16 @@ def test_eas_raw_and_json_reject_prescribed_fixed_values(value):
         FiniteElementModel.from_raw(**raw)
     with pytest.raises(InputValidationError, match="value"):
         JsonModelReader().from_dict(raw)
-    # Other element routes keep their existing raw-model behavior.
+    # Fixed DOFs carry no prescribed value on any route, including zero.
     raw["elements"][0]["type"] = "HEX8"
-    assert FiniteElementModel.from_raw(**raw).fixed_dofs[0].dofs == ("UX", "UY", "UZ")
+    with pytest.raises(InputValidationError, match=r"fixed_dofs.*value.*zero displacement only"):
+        FiniteElementModel.from_raw(**raw)
+    with pytest.raises(InputValidationError, match="value"):
+        JsonModelReader().from_dict(raw)
+    del raw["fixed_dofs"][0]["value"]
+    model = FiniteElementModel.from_raw(**raw)
+    assert model.fixed_dofs == JsonModelReader().from_dict(raw).fixed_dofs
+    assert model.fixed_dofs[0].dofs == ("UX", "UY", "UZ")
 
 
 def test_eas_fixed_without_value_is_zero_boundary_in_both_interfaces():
