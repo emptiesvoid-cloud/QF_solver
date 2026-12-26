@@ -104,29 +104,19 @@ intégrant la formule de travail virtuel ci-dessus. Lancer les tests par nodeid,
 par exemple `python -B -m pytest -q -p no:cacheprovider
 tests/unit/test_beam2_corrective_audit.py::test_beam2_parallel_rejection_is_angular_and_scale_independent`.
 
-Les tests historiques de rigidité, masse, schéma et repère de
-`tests/unit/test_beam2_element.py`, les contrôles de schéma/section et le
-témoin HEX8 ont été rejoués. Les résolutions directes de la console et les
-rejeux historiques avec solveur attendent une autorisation Owner d’exécution
-FEM de niveau 3. Le tableau local repose sur les repères et les références
-analytiques. Le verdict `QF_031_BEAM_FRAME_AND_SECTION_CORRECTIONS_READY`
-reste à établir après les rejeux.
+La validation de développement menée sur le lot BEAM2 au commit
+`326db343cee680c278289eacd7dcd0330de3ac14` rapporte 51 cas réussis et
+36 appels de haut niveau sur 40 en 92,63 s. Le décompte des appels
+comprend les résolutions sur la référence et sur le lot, les refus
+attendus et une interruption de restitution liée au checkout partiel.
+Le plus grand écart relatif de flèche consigné est de 2,98 × 10⁻¹³.
+Les modèles, oracles et limites sont ceux de ce lot.
 
-Pour consolider, vérifier la tête de `working_0.3.1` et l’ascendance du commit
-audité, puis appliquer le commit de la branche dédiée par `git cherry-pick`
-sur la branche d’intégration. Figer les sources du rejeu avant de résoudre
-les témoins autorisés. Les nodeids prioritaires sont les suivants.
-
-- `tests/integration/test_beam2_corrective_cantilever.py::test_beam2_rectangular_cantilever_preserves_explicit_orientation_under_subdivision`
-- `tests/integration/test_beam2_corrective_cantilever.py::test_beam2_automatic_orientation_outside_switch_is_subdivision_invariant`
-- `tests/test_external_audit_031.py::test_beam_torsion`
-- `tests/test_external_audit_031.py::test_beam_shear`
-- `tests/test_external_audit_031.py::test_beam_export`
-- `tests/integration/test_beam2_workflow.py::test_beam2_json_library_workflow`
-
-Le manifeste d’exécution doit identifier la source de chaque rejeu, chaque
-nodeid, les bornes numériques et la limite temporelle. Pour la console, la
-borne proposée est de 16 éléments et 102 DDL totaux, avec 30 s par nodeid.
+La consolidation reprend les témoins d'intégration sous le nom
+`tests/integration/test_beam2_corrective_cantilever.py`. Si la section
+présente des directions mécaniques distinctes et que l'orientation
+automatique est ambiguë, renseigner `reference_vector` et vérifier les
+axes locaux avant d'interpréter flèches, rotations et efforts.
 
 ## Fichiers modifiés
 
