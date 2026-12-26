@@ -41,9 +41,9 @@ inspection only and no public resolution or validated recovery. Historical
 MITC3 and MITC4 are separate, without automatic substitution. Specific HCT3
 large-state failures are demonstrated; a safe general boundary is not.
 
-The 0.3.1 scientific objective is to extend HCT3 validation and, subject to
-favorable scientific results and a separate decision, prepare experimental
-activation of MITC4D. Neither qualification nor an activation date is promised.
+Further HCT3 validation and any experimental activation of MITC4D are outside
+the 0.3.1 corrective release. Both require separate evidence and a decision.
+Neither qualification nor an activation date is promised.
 Any change of scope requires a separate candidate and verification. The J10,
 F36 and J34C tools inspect archived data offline and retain historical failures
 and missing evidence.
