@@ -14,10 +14,10 @@ from ci_verify_pr_identity import authenticate_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = Path(".github/release-data/0.3.1/serial.json")
-PIN = "903089b683d29dfd50ca84c86133eaa7d6bae1d713a3d3369c0fc0121992a785"
+PIN = "5a55c1bcb5b46d4555c6f975b44b065e87c1868edeb77bf2c162da4377397056"
 SCIENCE = "6ed0d0000cb901bd5fefeec9acaa45f827adbc7a"
-TESTS = "8e8c75ef231f4a43800bdb4aa1ab57b68fd19230"
-PREVIOUS_HEAD = "468c5091526bccb4d6cc281c9b500a0fe9033bcb"
+TESTS = "7f374581a17442cc09e8862ae600f8496c3074f9"
+PREVIOUS_HEAD = "af72fbc7bd3d912a46f3f8d34b75f6eb06a5190e"
 GOVERNANCE = "ci/qf-031-final-governance"
 WORKFLOW = ".github/workflows/qf-031-reference.yml"
 WP13 = "qualification/0_2_12/wp13_compatibility_nodeids.json"
@@ -163,7 +163,7 @@ def check_source(source, plan, *, detached=True):
 
 def campaign_identity(governance, tree, head, number, run_id, workflow_digest, review_digest, mandate_digest):
     return dict(schema="qf-031-owner/1", repository=REPOSITORY, event="pull_request", action="synchronize",
-                before=PREVIOUS_HEAD, tests=TESTS, tests_tree=contract()["tests"]["tree"], previous_run=51948026189,
+                before=PREVIOUS_HEAD, tests=TESTS, tests_tree=contract()["tests"]["tree"], previous_run=51956526881,
                 ref=f"refs/pull/{number}/merge", pr=number, base=AUDITED_BASE, base_ref="working_0.3.1",
                 head_ref=GOVERNANCE, head=head, parents=[AUDITED_BASE, head], sha=governance, tree=tree,
                 workflow=WORKFLOW, workflow_sha256=workflow_digest, run_id=run_id, run_attempt=1,
@@ -179,7 +179,7 @@ def verify_event(manifest, event, env, root=ROOT):
         require(isinstance(h, str) and len(h) == 64 and all(c in "0123456789abcdef" for c in h), key)
     head, number = pr["head"]["sha"], event["number"]
     run_id = int(env["GITHUB_RUN_ID"])
-    require(type(number) is int and number == 228 and run_id > 0 and run_id not in (51941923397, 51948026189) and pr["head"]["ref"] == GOVERNANCE
+    require(type(number) is int and number == 228 and run_id > 0 and run_id not in (51941923397, 51948026189, 51956526881) and pr["head"]["ref"] == GOVERNANCE
             and pr["base"]["sha"] == AUDITED_BASE and pr["base"]["ref"] == "working_0.3.1"
             and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"]
             == event["repository"]["full_name"] == REPOSITORY and event["action"] == "synchronize"

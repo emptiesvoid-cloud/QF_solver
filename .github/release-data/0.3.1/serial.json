@@ -11,10 +11,10 @@
   "binding": {
     "schema": "qf-031-development-binding/1",
     "repository": "emptiesvoid-cloud/QF_solver",
-    "commit": "8e8c75ef231f4a43800bdb4aa1ab57b68fd19230",
-    "tree": "7eeff2b6ff514ef516fdf35b4e86be57dfab1a04",
+    "commit": "7f374581a17442cc09e8862ae600f8496c3074f9",
+    "tree": "67ee14b55ccce77cfbad96faed2afb0a752ce442",
     "audited_base": "72b87c2d4cecebfa8386ac5167546b5ebdef0877",
-    "catalogue_sha256": "7d39016c93bc6b0964ccc1b174d2a36df38b1fb81198dfb995d78e4774f8f672",
+    "catalogue_sha256": "ac6903ffc9d37a113dccec96a2f9eb8b5eff0d899934f4b222a24606ef2015d7",
     "selections": {
       "quality-reference": {
         "count": 5320,
@@ -588,8 +588,8 @@
   },
   "max_residual": 1e-08,
   "tests": {
-    "commit": "8e8c75ef231f4a43800bdb4aa1ab57b68fd19230",
-    "tree": "7eeff2b6ff514ef516fdf35b4e86be57dfab1a04",
+    "commit": "7f374581a17442cc09e8862ae600f8496c3074f9",
+    "tree": "67ee14b55ccce77cfbad96faed2afb0a752ce442",
     "src": "fca77d56895c11d698be8ebf4a726ab8bdaea05a",
     "allowed_delta": [
       ".github/ci/main-software-scope.json",
@@ -599,8 +599,10 @@
       "tests/unit/test_code_aster_mitc3_dynamic.py",
       "tests/unit/test_eas_diagnostic_adapter.py",
       "tests/unit/test_eas_diagnostic_static_e2e.py",
+      "tests/unit/test_eas_lifting_scope.py",
       "tests/unit/test_g06_j2_depth_runner.py",
       "tests/unit/test_hex20_campaign.py",
+      "tests/unit/test_hex8_sri_element.py",
       "tests/unit/test_linear_buckling.py",
       "tests/unit/test_mitc4_modal_external.py",
       "tests/unit/test_newton_exact_residual.py",
