@@ -11,10 +11,10 @@
   "binding": {
     "schema": "qf-031-development-binding/1",
     "repository": "emptiesvoid-cloud/QF_solver",
-    "commit": "e0eefe8848c31068ebabd786d52e8b5bfb492656",
-    "tree": "7a31a49869f8c4ab166ed1cf59c79554f411a556",
+    "commit": "591afa9f947c436e6807a48f1ad60c5418314de3",
+    "tree": "81f8d442c6a831a4172b8c5c560a271b313b593d",
     "audited_base": "72b87c2d4cecebfa8386ac5167546b5ebdef0877",
-    "catalogue_sha256": "43c8ae59346b0501a707c3c102a073cd9e289b7ce05e5f0e64d25370f42d5c08",
+    "catalogue_sha256": "8888586a3fa9fc2d039b87278da229bc60ec530e2da66891fac1b19fc06f2596",
     "selections": {
       "quality-reference": {
         "count": 5320,
@@ -586,5 +586,21 @@
       }
     }
   },
-  "max_residual": 1e-08
+  "max_residual": 1e-08,
+  "tests": {
+    "commit": "591afa9f947c436e6807a48f1ad60c5418314de3",
+    "tree": "81f8d442c6a831a4172b8c5c560a271b313b593d",
+    "src": "7d232ab6539e6200fa4a056daef485d93c070dcd",
+    "allowed_delta": [
+      ".github/ci/main-software-scope.json",
+      "scripts/distribution_031_inventory.json",
+      "scripts/validate_031_resources.py",
+      "tests/integration/test_packaging.py",
+      "tests/unit/test_f1_architecture_audit.py",
+      "tests/unit/test_f3_public_claims.py",
+      "tests/unit/test_pp04_public_documentation.py",
+      "tests/unit/test_pp06_packaging_surface.py",
+      "tests/unit/test_public_document_audit.py"
+    ]
+  }
 }

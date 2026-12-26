@@ -2,7 +2,7 @@ name: QF 0.3.1 single protected reference
 on:
   pull_request:
     branches: [working_0.3.1]
-    types: [opened]
+    types: [synchronize]
 permissions:
   contents: read
 concurrency:
@@ -16,6 +16,8 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
       github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
+      github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
+      github.event.before == 'b247d426e4207f04ef5b80817edc22302158c89b' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false
@@ -37,7 +39,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -53,6 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python -B governance/scripts/ci_031_precheck.py science "$RUNNER_TEMP/qf031-probe/packaging"
           python -B governance/scripts/ci_031_regression.py
           python -B governance/scripts/ci_031_doubles.py "$RUNNER_TEMP/qf031-probe/doubles.json"
       - name: Detach fixed scratch
@@ -85,7 +88,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -127,7 +130,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -174,7 +177,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -221,7 +224,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -272,7 +275,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github
@@ -323,7 +326,7 @@ jobs:
         with:
           path: governance
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 6
           persist-credentials: false
           sparse-checkout: |
             .github

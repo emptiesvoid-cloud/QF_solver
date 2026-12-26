@@ -86,7 +86,7 @@ def execute(group, source, evidence, previous, manifest, plan, selections, *, la
     start, stop = GROUPS[group]
     evidence.mkdir()
     ledger = read(previous) if start else {"identity": manifest, "stages": [], "audit": {}}
-    check_prefix(ledger, manifest, plan, start)
+    check_prefix(ledger, manifest, plan, start, diagnostics=True)
     profiles = read(source / SCOPE)["profiles"]
     audit = set(selections["audit-supplemental"])
     try:
@@ -98,21 +98,24 @@ def execute(group, source, evidence, previous, manifest, plan, selections, *, la
             print(f"Starting {index + 1}/16 {name}", flush=True)
             save(evidence / (name + ".start.json"), dict(stage=name, index=index, started=time.time(), attempt=1))
             status = launch(source, stage, folder)
-            require(status == 0, f"{name}: supervised exit {status}")
+            require(status in (0, 1), f"{name}: supervised exit {status}")
             optional = profiles.get(stage["selection"].get("profile"), {}).get("optional_skips", {})
-            stats = terminal(stage, folder, nodes, optional, ledger["audit"])
+            stats = terminal(stage, folder, nodes, optional, ledger["audit"], status=status)
             if name in REVIEWED_LIMITS:
                 partition(folder, stage, plan, manifest)
                 ledger["audit"].update({r["nodeid"]: r["outcome"] for r in rows(folder) if r["nodeid"] in audit})
             if name == "quality-p0":
                 ledger["coverage"] = combine(source, evidence, plan, profiles["quality-reference"], manifest)
             size, hashes = inventory(folder)
-            ledger["stages"].append(dict(stage=name, result="PASS", attempt=1, bytes=size, evidence=hashes,
+            result = "FAIL" if stats.get("failed") else "PASS"
+            if result == "FAIL":
+                print(f"::error::{name} failed. Collecting independent diagnostics only.", flush=True)
+            ledger["stages"].append(dict(stage=name, result=result, attempt=1, bytes=size, evidence=hashes,
                                          supervisor=read(folder / "supervisor.json"), **stats))
-            check_prefix(ledger, manifest, plan, index + 1)
+            check_prefix(ledger, manifest, plan, index + 1, diagnostics=True)
             print(f"Verified {index + 1}/16 {name}", flush=True)
         if stop == 16:
-            ledger["outcome"] = "COMPLETE"
+            ledger["outcome"] = "FAIL" if any(s["result"] == "FAIL" for s in ledger["stages"]) else "COMPLETE"
         save(evidence / "ledger.json", ledger)
         budget = sum(s["limits"]["artifact_bytes"] for s in plan["stages"][start:stop])
         require(inventory(evidence)[0] <= budget, "segment evidence exceeds retained-byte ceiling")
@@ -143,6 +146,9 @@ def main():
     else:
         prior = None
     ledger = execute(sys.argv[1], source, evidence, prior, manifest, plan, selections)
+    if sys.argv[1] == "finish":
+        require(ledger["outcome"] == "COMPLETE", "mandatory software assertions failed; see ledger.json")
+        check_prefix(ledger, manifest, plan, 16)
     h = sha(evidence / "ledger.json")
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as f:
         print(f"ledger={h}", file=f)

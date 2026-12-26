@@ -7,7 +7,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from ci_031_contract import AUDITED_BASE, SCIENCE, contract, read, require, rev, save, selections, sha
+from ci_031_contract import AUDITED_BASE, TESTS, contract, read, require, rev, save, selections, sha
 from ci_main_reviewed_suite import ExactSuite, PartitionEvidence, SCOPE
 
 
@@ -38,6 +38,14 @@ def run_tests(nodes, omissions, name, scratch):
     import pytest
     from coverage import Coverage
 
+    class CallFailures:
+        @pytest.hookimpl(hookwrapper=True)
+        def pytest_runtest_makereport(self, item, call):
+            result = yield
+            report = result.get_result()
+            report.qf_call_assertion = (report.failed and call.when == "call" and call.excinfo is not None
+                                        and call.excinfo.type is AssertionError and not hasattr(report, "wasxfail"))
+
     # Collection takes place in the frozen checkout, with no external pytest plugins.
     args = ["-q", "--tb=short", "--durations=20", "-p", "no:cacheprovider",
             f"--junitxml={scratch / 'junit.xml'}"]
@@ -49,7 +57,8 @@ def run_tests(nodes, omissions, name, scratch):
         p0.start()
     try:
         # Passing the nodeids within Python also avoids the OS argument length limit.
-        return int(pytest.main([*nodes, *args], plugins=[ExactSuite(nodes, omissions), PartitionEvidence(scratch)]))
+        return int(pytest.main([*nodes, *args], plugins=[CallFailures(), ExactSuite(nodes, omissions),
+                                                     PartitionEvidence(scratch)]))
     finally:
         if p0:
             p0.stop()
@@ -59,7 +68,7 @@ def run_tests(nodes, omissions, name, scratch):
 def main(name):
     source = Path.cwd()
     scratch = Path(os.environ["QF_RELEASE_EVIDENCE"]).resolve(strict=True)
-    require(rev(source, "HEAD") == SCIENCE and os.environ.get("PYTEST_DISABLE_PLUGIN_AUTOLOAD") == "1"
+    require(rev(source, "HEAD") == TESTS and os.environ.get("PYTEST_DISABLE_PLUGIN_AUTOLOAD") == "1"
             and Path(os.environ["TEMP"]).resolve() == scratch, "supervised worker context")
     plan = contract()
     stage = next(s for s in plan["stages"] if s["stage"] == name)

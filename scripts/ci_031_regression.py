@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import os
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -83,6 +84,32 @@ class Checks(unittest.TestCase):
         for key in ["CONFIRM_STAGE", "CONFIRM_PUBLISH", "PRIVATE_STAGING_SHA", "GITHUB_RUN_ATTEMPT", "GITHUB_REF"]:
             with self.assertRaises(ValueError):
                 context(env | {key: "true"}, "a"*40, stage)
+
+    def test_only_ordinary_call_assertions_defer(self):
+        original = Path.cwd()
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            try:
+                os.chdir(folder)
+                path = Path("tests/documentation/test_docs_generation.py")
+                path.parent.mkdir(parents=True)
+                path.write_text("def test_leaf():\n    assert 2 == 3\n"
+                                "def test_safety():\n    raise FloatingPointError('stop')\n", encoding="utf-8")
+                stage = contract()["stages"][7]
+                for label in ("leaf", "safety"):
+                    nodes = [path.as_posix() + "::test_" + label]
+                    output = folder / label
+                    output.mkdir()
+                    self.assertEqual(run_tests(nodes, {}, stage["stage"], output), 1)
+                    save(output / "supervisor.json", supervision(stage) | {"exit_code": 1})
+                    if label == "leaf":
+                        self.assertEqual(terminal(stage, output, nodes, {}, {}, status=1)["failed"], nodes)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "non-deferrable"):
+                            terminal(stage, output, nodes, {}, {}, status=1)
+            finally:
+                os.chdir(original)
+                sys.modules.pop("test_docs_generation", None)
 
     def test_real_pytest_adapter(self):
         original = Path.cwd()

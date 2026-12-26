@@ -69,7 +69,8 @@ def main():
         partial.read()
         require(partial.arcs("probe.py") == [(1, 2)], "checkpoint lost")
     require(read(destination / "node-results.jsonl") == {"nodeid": "synthetic"}, "missing terminal record")
-    save(destination / "verified.json", dict(source=plan["source"], stage_counts={n: len(ids) for n, ids in nodes.items()},
+    save(destination / "verified.json", dict(source=plan["source"], tests=plan["tests"],
+                                             stage_counts={n: len(ids) for n, ids in nodes.items()},
                                              status="SUPERVISION_ONLY", run_id=os.environ["GITHUB_RUN_ID"],
                                              sha=os.environ["GITHUB_SHA"], platform=sys.platform,
                                              python=sys.version, head=identity["head"], tree=identity["tree"], workflow=identity["workflow_sha256"], solver_calls=0))

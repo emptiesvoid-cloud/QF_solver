@@ -185,6 +185,8 @@ class PartitionEvidence:
                 row["reason"] = outcome.longrepr[2].removeprefix("Skipped: ")
             if outcome.failed:
                 row["failure"] = outcome.longreprtext[:8192]
+                if getattr(outcome, "qf_call_assertion", False):
+                    row["call_assertion"] = True
             log.write(json.dumps(row) + "\n")
 
         now = time.monotonic()

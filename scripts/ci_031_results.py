@@ -14,10 +14,29 @@ from ci_main_release_reference import REVIEWED_LIMITS, combine_reports
 from qf_cicd_031.coverage_gate import validate_receipts
 
 
-def validate_supervisor(stage, receipt):
+def independent(name, node):
+    """Only leaf software checks may defer an ordinary call assertion until the terminal verdict."""
+    path, _, test = node.partition("::")
+    if name in {"software", "remaining-software", "packaging-software"}:
+        if path == "tests/integration/test_packaging.py":
+            # Never proceed on invalid resource inventories or a failed numerical CLI.
+            return test in {
+                "test_mitc4_cli_version_runs", "test_solver_cli_version_runs",
+                "test_maintained_sources_use_only_qf_solver_brand", "test_solver_cli_module_help_runs",
+            }
+        return path in {
+            "tests/unit/test_publication_metadata_gate.py", "tests/unit/test_pp04_public_documentation.py",
+            "tests/unit/test_pp05_release_metadata.py", "tests/unit/test_pp06_packaging_surface.py",
+            "tests/unit/test_f3_public_claims.py", "tests/unit/test_public_document_audit.py",
+            "tests/unit/test_f1_architecture_audit.py",
+        }
+    return name == "docs-tests" and path == "tests/documentation/test_docs_generation.py"
+
+
+def validate_supervisor(stage, receipt, *, expected_exit=0):
     lim = stage["limits"]
     name = stage["stage"]
-    require(receipt["exit_code"] == 0 and 0 <= receipt["elapsed_seconds"] <= lim["seconds"], name + ": exit or timeout")
+    require(receipt["exit_code"] == expected_exit and expected_exit in (0, 1) and 0 <= receipt["elapsed_seconds"] <= lim["seconds"], name + ": exit or timeout")
     if stage["platform"] == "windows-latest":
         require(receipt["stop_reason"] is None and receipt["supervisor_exit"] == 0
                 and receipt["active_processes_after"] == 0 and receipt["verified_case_completion"] is True
@@ -41,17 +60,21 @@ def rows(folder):
     return [json.loads(line) for line in (folder / "node-results.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
-def terminal(stage, folder, nodes, omissions, audit):
+def terminal(stage, folder, nodes, omissions, audit, *, status=0):
     name = stage["stage"]
     r = read(folder / "supervisor.json")
-    validate_supervisor(stage, r)
+    validate_supervisor(stage, r, expected_exit=status)
+    require(not status or name in {"software", "remaining-software", "docs-tests", "packaging-software"},
+            name + ": non-deferrable supervised failure")
     if name == "audit-supplemental":
         equal(read(folder / "audit.json"), audit, "audit evidence mismatch")
         equal(audit, dict.fromkeys(nodes, "PASS"), "missing reference audit result")
         return {"reconciled": len(nodes), "reruns": 0}
     junit = ET.parse(folder / "junit.xml")
     cases = list(junit.iter("testcase"))
-    require(not any(case.find(tag) is not None for case in cases for tag in ("error", "failure")), "failed JUnit")
+    require(not any(c.find("error") is not None for c in cases), "JUnit error")
+    failures = [c for c in cases if c.find("failure") is not None]
+    require(bool(failures) == bool(status), "JUnit disagrees with supervisor")
     skipped = [c.find("skipped") for c in cases if c.find("skipped") is not None]
     if name in {"static-quality", "mkdocs-strict"}:
         require(len(cases) == (4 if name == "static-quality" else 1) and not skipped, "missing static or site checks")
@@ -59,17 +82,24 @@ def terminal(stage, folder, nodes, omissions, audit):
     results = rows(folder)
     require(len(results) == len(cases) == len(nodes) and {r["nodeid"] for r in results} == set(nodes),
             name + ": incomplete, duplicate or unlisted result")
-    omitted = {}
+    omitted, failed = {}, []
     for row in results:
         node = row["nodeid"]
         require(math.isfinite(row["seconds"]) and row["seconds"] >= 0, "invalid duration")
         if row["outcome"] == "SKIPPED":
             require(node in omissions and row["reason"] == omissions[node], "unapproved omission: " + node)
             omitted[node] = row["reason"]
+        elif row["outcome"] == "FAIL":
+            require(status == 1 and independent(name, node) and row.get("call_assertion") is True
+                    and row.get("failure"), "non-deferrable case: " + node)
+            failed.append(node)
         else:
             require(row["outcome"] == "PASS", "non-passing case: " + node)
     equal(sorted(x.get("message") for x in skipped), sorted(omitted.values()), "skip reasons disagree with JUnit")
-    return {"passed": len(nodes) - len(omitted), "skipped": omitted}
+    identifiers = [(x.split("::")[0][:-3].replace("/", "."), x.split("::", 1)[1]) for x in failed]
+    equal(sorted((c.get("classname"), c.get("name")) for c in failures), sorted(identifiers),
+          "JUnit disagrees with recorded failures")
+    return {"passed": len(nodes) - len(omitted) - len(failed), "skipped": omitted, "failed": failed}
 
 
 def p0_counts(reports, modules):
@@ -102,7 +132,8 @@ def coverage_identity(plan, manifest):
 
     cfg = plan["coverage"]
     return dict(repository=REPOSITORY, source_commit=plan["source"]["commit"], source_tree=plan["source"]["tree"],
-                    event=manifest["event"], run_id=manifest["run_id"], run_attempt=manifest["run_attempt"],
+                    tests_commit=plan["tests"]["commit"], tests_tree=plan["tests"]["tree"],
+                    catalogue_sha256=plan["binding"]["catalogue_sha256"], event=manifest["event"], run_id=manifest["run_id"], run_attempt=manifest["run_attempt"],
                     coverage_version=coverage.__version__, coverage_config_sha256=cfg["config_sha256"],
                     dependency_lock_sha256=plan["binding"]["dependency_lock_sha256"],
                     source_inventory_sha256=plan["binding"]["source_inventory_sha256"],
@@ -123,7 +154,24 @@ def combined(source, evidence, plan, catalogue, manifest):
         equal(receipt["identity"], identity, "partition provenance")
         equal(receipt["results"], rows(folder), "altered node results")
         receipts.append(receipt)
-    inputs = validate_receipts(catalogue, receipts, identity, evidence)
+    diagnostic = any(r["outcome"] == "FAIL" for receipt in receipts for r in receipt["results"])
+    if diagnostic:
+        # Keep failed rows intact. These files can only produce a diagnostic report.
+        inputs = []
+        for stage, receipt in zip(plan["stages"][:6], receipts, strict=True):
+            name = stage["stage"]
+            folder = evidence / name
+            path = folder / ".coverage"
+            require(receipt["partition"] == name and receipt["complete"] is True
+                    and receipt["coverage_file"] == name + "/.coverage"
+                    and path.resolve(strict=True).is_relative_to(evidence.resolve()) and not path.is_symlink()
+                    and path.stat().st_size <= 128 * 1024**2 and sha(path) == receipt["coverage_sha256"],
+                    "diagnostic coverage identity")
+            status = int(any(r["outcome"] == "FAIL" for r in receipt["results"]))
+            terminal(stage, folder, catalogue["partitions"][name], catalogue["optional_skips"], {}, status=status)
+            inputs.append(path)
+    else:
+        inputs = validate_receipts(catalogue, receipts, identity, evidence)
     for path in [*inputs, evidence / "quality-p0" / ".coverage"]:
         data = coverage.CoverageData(basename=str(path))
         data.read()
@@ -135,14 +183,14 @@ def combined(source, evidence, plan, catalogue, manifest):
     env = os.environ.copy()
     # The historical combiner reads all six complete raw files, then checks the unrounded ratio once.
     status = combine_reports(source, evidence, catalogue["partitions"], env, 0, output=output)
-    require(status == 0, "global coverage below 80% or interrupted combination")
+    require(status == int(diagnostic), "global coverage below 80% or interrupted combination")
     p0 = output / "p0.json"
     subprocess.run([sys.executable, "-B", "-m", "coverage", "json", "--rcfile=.coveragerc-p0",
                     "--fail-under=0", "-o", str(p0)], cwd=source, check=True,
                    env=env | {"COVERAGE_FILE": str(evidence / "quality-p0" / ".coverage")})
     report = read(output / "coverage.json")
     totals = report["totals"]
-    return dict(covered=totals["covered_lines"] + totals["covered_branches"],
+    return dict(diagnostic_only=diagnostic, covered=totals["covered_lines"] + totals["covered_branches"],
                 total=totals["num_statements"] + totals["num_branches"],
                 p0=p0_counts({"combined": report, "isolated": read(p0)}, cfg["modules"]),
                 raw_files=len(inputs), report_sha256=sha(output / "coverage.json"), p0_sha256=sha(p0))
@@ -155,19 +203,25 @@ def partition(folder, stage, plan, manifest):
                                          coverage_file=name + "/.coverage", coverage_sha256=sha(folder / ".coverage")))
 
 
-def check_prefix(ledger, manifest, plan, stop):
+def check_prefix(ledger, manifest, plan, stop, *, diagnostics=False):
     equal(ledger["identity"], manifest, "receipt belongs to another event")
     steps = ledger["stages"]
     require(len(steps) == stop and stop <= 16, "incomplete serial chain")
     for item, stage in zip(steps, plan["stages"][:stop], strict=True):
         equal(item["stage"], stage["stage"], "out of order or duplicate stage")
-        require(item["result"] == "PASS" and 0 < item["bytes"] <= stage["limits"]["artifact_bytes"]
+        failures = item.get("failed", [])
+        require(isinstance(failures, list) and len(set(failures)) == len(failures)
+                and (not failures or diagnostics and all(independent(item["stage"], n) for n in failures)),
+                "failed required case")
+        require(item["result"] == ("FAIL" if failures else "PASS") and 0 < item["bytes"] <= stage["limits"]["artifact_bytes"]
                 and item["attempt"] == 1 and item["evidence"], "stage failure or receipt overflow")
-        validate_supervisor(stage, item["supervisor"])
+        validate_supervisor(stage, item["supervisor"], expected_exit=int(bool(failures)))
     require(sum(s["supervisor"]["elapsed_seconds"] for s in steps) <= 8400, "workload time exceeded")
     if stop >= 7:
-        require(sum(x["passed"] + len(x["skipped"]) for x in steps[:6]) == 5320
+        require(sum(x["passed"] + len(x["skipped"]) + len(x["failed"]) for x in steps[:6]) == 5320
                 and ledger["coverage"]["raw_files"] == 6, "incomplete reference or coverage")
+        require(ledger["coverage"]["diagnostic_only"] is any(s["failed"] for s in steps[:6]),
+                "coverage disposition")
         equal(sorted(ledger["coverage"]["p0"]), sorted(plan["coverage"]["modules"]), "missing P0")
         for label, item in ledger["coverage"]["p0"].items():
             require(0 < item["total"] and item["total"] >= item["covered"]
@@ -177,6 +231,6 @@ def check_prefix(ledger, manifest, plan, stop):
         for index, item in enumerate(steps):
             spec = plan["stages"][index]["selection"]
             if index not in (10, 14, 15):
-                require(item["passed"] + len(item["skipped"]) == spec["count"], "missing stage results")
+                require(item["passed"] + len(item["skipped"]) + len(item["failed"]) == spec["count"], "missing stage results")
         require(len(steps[10]["commands"]) == 1 and len(steps[14]["commands"]) == 4, "missing static receipts")
         require(steps[-1]["reconciled"] == 19 and steps[-1]["reruns"] == 0, "audit not reconciled")

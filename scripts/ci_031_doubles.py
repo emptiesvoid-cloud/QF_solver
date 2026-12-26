@@ -14,7 +14,8 @@ from unittest.mock import patch
 
 import coverage
 
-from ci_031_contract import (AUDITED_BASE, GROUPS, OWNER, GOVERNANCE, ROOT, REPOSITORY, SCOPE, WORKFLOW,
+from ci_031_contract import (AUDITED_BASE, GROUPS, OWNER, GOVERNANCE, PREVIOUS_HEAD, ROOT, REPOSITORY, SCOPE,
+                             TESTS, WORKFLOW,
                              authenticate_manifest, campaign_identity, canonical, contract, digest, read,
                              require, save, selections, verify_event, verify_original)
 from ci_031_results import check_prefix, p0_counts, terminal, validate_supervisor
@@ -34,9 +35,9 @@ def refused(label, fn, cases):
 
 
 def events(cases):
-    m = campaign_identity("a"*40, "b"*40, "c"*40, 232, 123, digest(b"synthetic"), "d"*64, "e"*64)
+    m = campaign_identity("a"*40, "b"*40, "c"*40, 228, 123, digest(b"synthetic"), "d"*64, "e"*64)
     repo = {"full_name": REPOSITORY}
-    event = {"action": "opened", "number": m["pr"], "repository": repo,
+    event = {"action": "synchronize", "before": PREVIOUS_HEAD, "after": m["head"], "number": m["pr"], "repository": repo,
              "pull_request": {"base": {"sha": AUDITED_BASE, "ref": "working_0.3.1", "repo": repo},
                               "head": {"sha": m["head"], "ref": GOVERNANCE, "repo": repo}}}
     env = dict(GITHUB_ACTIONS="true", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1", GITHUB_ACTOR=OWNER,
@@ -47,8 +48,12 @@ def events(cases):
         if args[0] == "status":
             return b""
         if args[0] == "show":
+            if "-s" in args and args[-1] == m["head"]:
+                return f"{PREVIOUS_HEAD} {TESTS}".encode()
             return " ".join(m["parents"]).encode() if "-s" in args else b"synthetic"
-        return (m["sha"] if args[-1] == "HEAD" else m["science"] if args[-1].endswith("^") else m["tree"]).encode()
+        if args[-1].endswith(":src"):
+            return contract()["source"]["src"].encode()
+        return (m["sha"] if args[-1] == "HEAD" else m["tree"]).encode()
     key = "test-only" * 6
     raw = canonical(m)
     signature = hmac.digest(key.encode(), raw, "sha256").hex()
@@ -56,13 +61,16 @@ def events(cases):
     refused("tampered signed bytes", lambda: authenticate_manifest(raw + b" ", key, signature), cases)
     with patch("ci_031_contract.git", fake_git), patch("ci_031_contract.sha", return_value=m["workflow_sha256"]):
         verify_event(admitted, event, env)
+        for k, v in [("number", 229), ("action", "opened"), ("after", "a"*40), ("before", "b"*40)]:
+            refused(k, lambda: verify_event(admitted, event | {k: v}, env), cases)
         for k, v in [("GITHUB_RUN_ID", "124"), ("GITHUB_RUN_ATTEMPT", "2"), ("GITHUB_REF", "refs/heads/main"),
                      ("GITHUB_EVENT_NAME", "push"), ("GITHUB_EVENT_NAME", "workflow_dispatch"),
                      ("GITHUB_WORKFLOW_SHA", "d"*40), ("GITHUB_TRIGGERING_ACTOR", "unknown")]:
             refused(k + "=" + v, lambda: verify_event(admitted, event, env | {k: v}), cases)
         for k, v in [("historical_budget_sha256", m["historical_budget_sha256"][:60]), ("seconds", 8401),
                      ("m2j_credits", 1), ("science", "1"*40), ("parents", m["parents"][::-1]),
-                     ("plan_sha256", "9"*64), ("run_attempt", True)]:
+                     ("plan_sha256", "9"*64), ("run_attempt", True), ("tests", "3"*40),
+                     ("tests_tree", "4"*40), ("previous_run", 0)]:
             refused(k, lambda: verify_event(admitted | {k: v}, event, env), cases)
     return admitted
 
@@ -100,12 +108,13 @@ def exercise(tmp):
         for p in (path.parent, package):
             (p / "__init__.py").touch()
         path.write_text("a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\n", encoding="utf-8")
-    visits = []
+    visits, inject = [], {}
     def launch(source, stage, folder):
         name = stage["stage"]
         visits.append(name)
         folder.mkdir()
-        save(folder / "supervisor.json", supervision(stage))
+        status = int(name in inject)
+        save(folder / "supervisor.json", supervision(stage) | {"exit_code": status})
         if name == "audit-supplemental":
             save(folder / "audit.json", dict.fromkeys(nodes[name], "PASS"))
             return 0
@@ -121,12 +130,18 @@ def exercise(tmp):
             case = ET.SubElement(suite, "testcase", name=str(node))
             if not nodes[name]:
                 continue
+            if node == inject.get(name):
+                case.set("classname", node.split("::")[0][:-3].replace("/", "."))
+                case.set("name", node.split("::")[1])
+                ET.SubElement(case, "failure", message="ordinary assertion")
             if node in optional:
                 ET.SubElement(case, "skipped", message=optional[node])
             for phase in ("setup", "call", "teardown"):
                 skip = phase == "call" and node in optional
-                plugin.pytest_runtest_logreport(SimpleNamespace(nodeid=node, when=phase, duration=.01, failed=False,
-                    skipped=skip, passed=not skip, longrepr=("p", 1, "Skipped: " + optional[node]) if skip else None))
+                failed = phase == "call" and node == inject.get(name)
+                plugin.pytest_runtest_logreport(SimpleNamespace(nodeid=node, when=phase, duration=.01, failed=failed,
+                    longreprtext="ordinary assertion", qf_call_assertion=failed,
+                    skipped=skip, passed=not (skip or failed), longrepr=("p", 1, "Skipped: " + optional[node]) if skip else None))
         ET.ElementTree(suite).write(folder / "junit.xml", encoding="utf-8")
         if name in REVIEWED_LIMITS or name == "quality-p0":
             data = coverage.CoverageData(basename=str(folder / ".coverage"))
@@ -134,7 +149,7 @@ def exercise(tmp):
             data.add_arcs({str(modules[0 if name in REVIEWED_LIMITS else 1]): [(-1, n) for n in lines]
                            + [(n, -1) for n in lines]})
             data.write()
-        return 0
+        return status
     inputs = []
     env = {"PYTHONPATH": str(src / "src")}
     with patch.dict(os.environ, env):
@@ -181,7 +196,36 @@ def exercise(tmp):
                                                    launch=interrupt), cases)
     require(calls == ["software"] and (tmp / "stop/software/pytest.log").exists()
             and read(tmp / "stop/failure.json")["outcome"] == "INTERRUPTED", "timeout evidence lost")
-    return dict(status="PASS_DOUBLES_ONLY", stages=visits, rejected=cases, contract_coverage=ledger["coverage"],
+    successful = visits.copy()
+    visits.clear()
+    inject.update({
+        "software": next(n for n in nodes["software"] if "test_publication_metadata_gate" in n),
+        "remaining-software": next(n for n in nodes["remaining-software"] if "test_pp04_public_documentation" in n),
+        "docs-tests": next(n for n in nodes["docs-tests"] if n.endswith("test_public_release_status_copy_distinguishes_release_and_tagged_source")),
+    })
+    prior = None
+    with patch.dict(os.environ, env):
+        for group in GROUPS:
+            dest = tmp / ("diagnostic-" + group)
+            failed = execute(group, src, dest, prior, m, plan, nodes, launch=launch)
+            prior = dest / "ledger.json"
+    require(visits == successful and failed["outcome"] == "FAIL" and failed["coverage"]["diagnostic_only"]
+            and {s["stage"]: s["failed"][0] for s in failed["stages"] if s["result"] == "FAIL"} == inject,
+            "independent failures lost")
+    refused("failed full campaign", lambda: check_prefix(failed, m, plan, 16), cases)
+    failed_folder = tmp / "diagnostic-reference/software"
+    failures = failed_folder / "node-results.jsonl"
+    failures.write_bytes(failures.read_bytes().replace(b'"call_assertion": true', b'"call_assertion": false'))
+    refused("non-assertion error", lambda: terminal(stage, failed_folder, nodes["software"], {}, {}, status=1), cases)
+    inject.clear()
+    inject["software"] = next(n for n in nodes["software"] if "test_runtime_distribution_excludes" in n)
+    visits.clear()
+    refused("failed prerequisite", lambda: execute("reference", src, tmp / "unsafe", None, m, plan, nodes,
+                                                   launch=launch), cases)
+    require(visits == ["software"], "prerequisite failure must stop")
+    return dict(status="PASS_DOUBLES_ONLY", stages=successful, rejected=cases, contract_coverage=ledger["coverage"],
+                diagnostic={"stages": len(failed["stages"]), "outcome": failed["outcome"],
+                            "failures": [s["failed"] for s in failed["stages"] if s["result"] == "FAIL"]},
                 cases=[{k: v for k, v in s.items() if k not in {"supervisor", "evidence"}} for s in ledger["stages"]],
                 real_campaign="NOT_RUN", mechanical_calls=0)
 

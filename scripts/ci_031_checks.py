@@ -10,7 +10,7 @@ import subprocess
 import sys
 import zipfile
 
-from ci_031_contract import (GROUPS, OWNER, PIN, REPOSITORY, ROOT, SCIENCE, WORKFLOW, canonical, contract,
+from ci_031_contract import (GROUPS, OWNER, PIN, REPOSITORY, ROOT, SCIENCE, TESTS, WORKFLOW, canonical, contract,
                              digest, equal, git, require, rev)
 from ci_031_results import check_prefix
 from ci_verify_pr_identity import load_approved_manifest
@@ -93,6 +93,8 @@ def check_reference(spec, manifest):
     require(origin["run_id"] == spec["run_id"] and origin["run_attempt"] == 1
             and origin["head"] == spec["head"] and origin["sha"] == spec["merge_sha"]
             and origin["workflow"] == WORKFLOW and origin["event"] == "pull_request"
+            and origin["action"] == "synchronize" and origin["pr"] == 228 and origin["tests"] == TESTS
+            and origin["tests_tree"] == contract()["tests"]["tree"] and origin["previous_run"] == 51941923397
             and origin["plan_sha256"] == PIN and origin["science"] == SCIENCE
             and origin["workflow_sha256"] == digest(git(ROOT, "show", f"{spec['head']}:{WORKFLOW}"))
             and ledger["outcome"] == "COMPLETE" and digest(canonical(origin)) == spec["admission_sha256"],
@@ -102,6 +104,7 @@ def check_reference(spec, manifest):
     require(0 < counts["total"] and counts["total"] >= counts["covered"]
             and counts["covered"] * 100 >= 80 * counts["total"], "invalid combined coverage receipt")
     require(manifest["transfer"] == "ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY" and manifest["science"] == SCIENCE
+            and manifest["tests"] == TESTS
             and rev(ROOT, "HEAD^{tree}") == rev(ROOT, spec["head"] + "^{tree}"), "unapproved tree transfer")
     git(ROOT, "merge-base", "--is-ancestor", SCIENCE, "HEAD")
     git(ROOT, "merge-base", "--is-ancestor", spec["head"], "HEAD")

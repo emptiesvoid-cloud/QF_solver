@@ -16,7 +16,7 @@ runs:
         GIT_CONFIG_VALUE_1: 'true'
       with:
         path: science
-        ref: e0eefe8848c31068ebabd786d52e8b5bfb492656
+        ref: 591afa9f947c436e6807a48f1ad60c5418314de3
         fetch-depth: 0
         persist-credentials: false
     - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
@@ -29,8 +29,8 @@ runs:
         git -C governance config core.autocrlf false
         git -C science config core.autocrlf false
         git -C science config core.longpaths true
-        test "$(git -C science rev-parse HEAD)" = e0eefe8848c31068ebabd786d52e8b5bfb492656
-        test "$(git -C science rev-parse 'HEAD^{tree}')" = 7a31a49869f8c4ab166ed1cf59c79554f411a556
+        test "$(git -C science rev-parse HEAD)" = 591afa9f947c436e6807a48f1ad60c5418314de3
+        test "$(git -C science rev-parse 'HEAD^{tree}')" = 81f8d442c6a831a4172b8c5c560a271b313b593d
         test -z "$(git -C science status --porcelain --untracked-files=all)"
     - name: Install runtime libraries for the reference and site
       if: runner.os == 'Linux' && inputs.python != '3.10'
