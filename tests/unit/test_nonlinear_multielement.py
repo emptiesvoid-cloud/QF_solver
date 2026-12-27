@@ -145,6 +145,35 @@ def test_finite_kinematic_path_recovers_small_strain_limit() -> None:
     assert all(row["status"] == "PASS" for row in result["rows"])
     assert all(row["relative_displacement_error"] < 1.0e-8 for row in result["rows"])
     assert all(row["finite_kinematic_peeq"] == 0.0 for row in result["rows"])
+    from scripts.verify_vv063_reference import coefficients, elastic_bar, evaluate
+    from solveur.verification.robustness_geometric import _limit_assessment
+
+    elastic_bar()
+    assert result["historical_fixed_load_status"] == "FAIL"
+    for row in result["rows"]:
+        samples = row["samples"]
+        assert [p["load_factor"] for p in samples] == [1e-4, 1e-5, 1e-6]
+        assert [p["pointwise_status"] for p in samples] == ["FAIL", "FAIL", "PASS"]
+        assert len(row["relative_orders"]) == 2
+        assert all(abs(p - 1.) <= np.log10(1.001 / .999) for p in row["relative_orders"])
+        _, free, loads, _, v, w, rule = coefficients(row["element"])
+        for point in samples:
+            assert point["mechanically_valid"] and point["minimum_det_f"] > 0
+            assert point["small_strain_peeq"] == point["finite_kinematic_peeq"] == 0.
+            assert max(point["small_strain_relative_residual"], point["finite_kinematic_relative_residual"]) <= 1e-9
+            h = point["load_factor"]
+            delta = np.asarray(point["displacement_difference"])[free]
+            assert np.linalg.norm(delta / h**2 - w) <= 1e-3 * np.linalg.norm(w)
+            force, det, stress = evaluate(h * v + delta, rule)
+            assert det > 0. and stress < .02
+            assert np.linalg.norm(force - h * loads[free]) <= 1e-9 * np.linalg.norm(h * loads[free])
+
+        for change in ({"mechanically_valid": False}, {"elastic_reference_consistent": False},
+                       {"relative_displacement_error": 0.},
+                       {"relative_displacement_error": 1.01 * samples[1]["relative_displacement_error"]}):
+            assert not _limit_assessment([samples[0], {**samples[1], **change}, samples[2]])[0]
+        with pytest.raises(ValueError):
+            _limit_assessment(samples[:-1])
 
 
 def test_geometric_driver_composes_with_penalty_contact() -> None:

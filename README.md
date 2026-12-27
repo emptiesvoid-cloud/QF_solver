@@ -19,7 +19,7 @@ QF Solver computes displacements, stresses, natural modes and time histories fro
 ### Which results should I recheck?
 
 - **TET10** — Recheck nodal stress peaks and contour plots from earlier cubic-elastic calculations. The 64-point rule integrates the force and tangent. Nodal recovery evaluates the memoryless material law at each node using the local displacement gradient. Curved elements must pass a whole-element Jacobian sign check.
-- **Newton** — Recheck small loads that appeared to converge without a displacement correction. The relative residual no longer has a one-unit force floor.
+- **Newton** — Recheck small loads that appeared to converge without a displacement correction. The relative residual no longer has a one-unit force floor. Total Lagrangian TET4 now evaluates Green strain directly from the displacement gradient. VV-063 checks first-order convergence over three loads and retains the failed historical comparison at 1e-4.
 - **Dynamic loads and supports** — Check the fallback excitation for any load without a history and verify both Rayleigh damping targets. Supply each fixed support as an integer node index and a list of restrained degrees of freedom. These supports enforce zero displacement.
 
 <a id="installation"></a>

@@ -79,76 +79,122 @@ def run_finite_kinematic_j2_benchmark(
     }
 
 
+# ||v||, ||w||/||v|| and mean loaded-face w_x from the independent
+# elastic energy expansion in scripts/verify_vv063_reference.py.
+_LIMIT_ELASTIC = {
+    "TET4": (0.0021540321224588505, 0.0018133927762589458, -1.7305380569624475e-6),
+    "TET10": (0.004726485537467257, 0.002413422238582636, -3.1169886394400145e-6),
+    "HEX8": (0.001901736048982613, 0.0013576189821955774, -1.2687674999999995e-6),
+    "HEX20": (0.005022996942236478, 0.0021843935299918505, -3.5653542371366282e-6),
+}
+_LIMIT_LOADS = (1.0e-4, 1.0e-5, 1.0e-6)
+_LIMIT_PRECISION = 1.0e-3
+# Worst slope error when each leading coefficient is resolved to one part in 1000.
+_LIMIT_ORDER_TOL = float(np.log10((1 + _LIMIT_PRECISION) / (1 - _LIMIT_PRECISION)))
+
+
+def _limit_sample(family: str, load: float) -> dict[str, Any]:
+    model = _single_high_order_model(family) if family == "HEX20" else _refinement_model(family, 1)
+    model.analysis = replace(model.analysis, parameters={
+        **model.analysis.parameters, "load_path": [load], "max_iterations": 40, "tolerance": 1.0e-9,
+    })
+    finite = deepcopy(model)
+    finite.analysis = replace(finite.analysis, parameters={
+        **finite.analysis.parameters, "kinematics": "total_lagrangian_j2",
+    })
+    linear_result = solve_model(model, enforce_policy=False)
+    finite_result = solve_model(finite, enforce_policy=False)
+    small = linear_result.displacements
+    large = finite_result.displacements
+    loaded = np.flatnonzero(model.nodes[:, 0] == 1.)
+    scale = load / np.sqrt(len(loaded))
+    small_step, = linear_result.to_dict()["solver"]["steps"]
+    data = finite_result.to_dict()
+    finite_step, = data["solver"]["steps"]
+    points = [p for element in data["element_results"] for p in element["integration_points"]]
+    if not (np.all(np.isfinite(small)) and np.all(np.isfinite(large)) and np.linalg.norm(small) > 0):
+        raise ValueError("VV-063 requires finite displacements and a nonzero reference solution.")
+
+    def valid_step(step: dict[str, Any]) -> bool:
+        return bool(step["state_committed"] and step["load_factor"] == load
+                    and step["equivalent_plastic_strain_max"] == step["plastic_dissipation_max"] == 0.
+                    and np.isclose(step["residual_scale"], scale, atol=0., rtol=1.e-13)
+                    and 0. <= step["relative_residual"] <= 1.e-9
+                    and 0. <= step["residual_norm"] <= scale * 1.e-9)
+
+    norm = float(np.linalg.norm(small))
+    difference = large - small
+    error = float(np.linalg.norm(difference) / norm)
+    axial = float(np.mean(difference.reshape(-1, 3)[loaded, 0]) / load**2)
+    linear, coefficient, mean_axial = _LIMIT_ELASTIC[family]
+    coefficient_error = abs(error / (coefficient * load) - 1.)
+    axial_error = abs(axial / mean_axial - 1.)
+    mechanically_valid = bool(
+        linear_result.status == finite_result.status == "PASS"
+        and valid_step(small_step) and valid_step(finite_step)
+        and len(points) == {"TET4": 5, "TET10": 20, "HEX8": 8, "HEX20": 27}[family]
+        and all(np.isfinite(p["det_f"]) and p["det_f"] > 1.e-10
+                and p["equivalent_plastic_strain"] == 0. and 0. <= p["von_mises"] < .02 for p in points)
+    )
+    consistent = (mechanically_valid and abs(norm / (linear * load) - 1.) <= 1.e-9
+                  and max(coefficient_error, axial_error) <= _LIMIT_PRECISION)
+    return {
+        "element": family, "load_factor": load, "mechanically_valid": mechanically_valid,
+        "elastic_reference_consistent": consistent,
+        "small_strain_status": linear_result.status, "finite_kinematic_status": finite_result.status,
+        "small_strain_displacement_norm": norm,
+        "finite_kinematic_displacement_norm": float(np.linalg.norm(large)),
+        "relative_displacement_error": error, "displacement_difference": difference.tolist(),
+        "small_strain_relative_residual": float(small_step["relative_residual"]),
+        "finite_kinematic_relative_residual": float(finite_step["relative_residual"]),
+        "small_strain_peeq": float(small_step["equivalent_plastic_strain_max"]),
+        "finite_kinematic_peeq": float(finite_step["equivalent_plastic_strain_max"]),
+        "minimum_det_f": min((p["det_f"] for p in points), default=None),
+        "mean_axial_correction": axial, "coefficient_error": coefficient_error, "axial_error": axial_error,
+        "pointwise_status": "PASS" if mechanically_valid and error < 1.e-8 else "FAIL",
+    }
+
+
+def _limit_assessment(samples: list[dict[str, Any]]) -> tuple[bool, list[float]]:
+    if tuple(s["load_factor"] for s in samples) != _LIMIT_LOADS:
+        raise ValueError("Incomplete or reordered VV-063 load sequence.")
+    errors = [s["relative_displacement_error"] for s in samples]
+    if not all(np.isfinite(e) and e > 0. for e in errors):
+        return False, []
+    orders = [float(np.log10(a / b)) for a, b in zip(errors, errors[1:])]
+    valid = (all(s["mechanically_valid"] and s["elastic_reference_consistent"] for s in samples)
+             and errors[0] > errors[1] > errors[2] and errors[-1] < 1.e-8
+             and all(abs(order - 1.) <= _LIMIT_ORDER_TOL for order in orders))
+    return valid, orders
+
+
 def run_finite_kinematic_limit_recovery_benchmark(
     element_types: tuple[str, ...] = ELEMENT_TYPES,
 ) -> dict[str, Any]:
-    """Check recovery of the small-strain path as the load tends to zero."""
-
+    """VV-063. Check first-order recovery and keep the original fixed-load verdict."""
     rows: list[dict[str, Any]] = []
-    load_factor = 1.0e-4
     for family in element_types:
         if family not in ELEMENT_TYPES:
             raise ValueError("Finite-kinematic limit recovery supports TET4, TET10, HEX8 and HEX20.")
-        builder = _refinement_model if family in {"TET4", "TET10", "HEX8"} else _single_high_order_model
-        small_model = builder(family, 1) if builder is _refinement_model else builder(family)
-        small_model.analysis = replace(
-            small_model.analysis,
-            parameters={
-                **small_model.analysis.parameters,
-                "load_path": [load_factor],
-                "max_iterations": 40,
-                "tolerance": 1.0e-9,
-            },
-        )
-        small_result = solve_model(small_model, enforce_policy=False)
-        finite_model = deepcopy(small_model)
-        finite_model.analysis = replace(
-            finite_model.analysis,
-            parameters={
-                **finite_model.analysis.parameters,
-                "kinematics": "total_lagrangian_j2",
-            },
-        )
-        finite_result = solve_model(finite_model, enforce_policy=False)
-        displacement_error = float(
-            np.linalg.norm(finite_result.displacements - small_result.displacements)
-            / max(np.linalg.norm(small_result.displacements), 1.0e-15)
-        )
-        small_steps = small_result.to_dict()["solver"]["steps"]
-        finite_steps = finite_result.to_dict()["solver"]["steps"]
-        rows.append(
-            {
-                "element": family,
-                "status": (
-                    "PASS"
-                    if small_result.status == "PASS"
-                    and finite_result.status == "PASS"
-                    and displacement_error < 1.0e-8
-                    and float(finite_steps[-1]["equivalent_plastic_strain_max"]) == 0.0
-                    else "FAIL"
-                ),
-                "load_factor": load_factor,
-                "small_strain_status": small_result.status,
-                "finite_kinematic_status": finite_result.status,
-                "small_strain_displacement_norm": float(np.linalg.norm(small_result.displacements)),
-                "finite_kinematic_displacement_norm": float(np.linalg.norm(finite_result.displacements)),
-                "relative_displacement_error": displacement_error,
-                "small_strain_relative_residual": float(small_steps[-1]["relative_residual"]),
-                "finite_kinematic_relative_residual": float(finite_steps[-1]["relative_residual"]),
-                "finite_kinematic_peeq": float(finite_steps[-1]["equivalent_plastic_strain_max"]),
-            }
-        )
+        samples = [_limit_sample(family, load) for load in _LIMIT_LOADS]
+        valid, orders = _limit_assessment(samples)
+        rows.append({
+            **samples[-1], "status": "PASS" if valid else "FAIL",
+            "historical_fixed_load_status": samples[0]["pointwise_status"],
+            "samples": samples, "relative_orders": orders,
+        })
     return {
-        "status": "PASS_INTERNAL_RESEARCH"
-        if rows and all(row["status"] == "PASS" for row in rows)
-        else "FAIL",
-        "rows": rows,
-        "load_factor": load_factor,
+        "status": "PASS_INTERNAL_RESEARCH" if rows and all(r["status"] == "PASS" for r in rows) else "FAIL",
+        "historical_fixed_load_status": (
+            "PASS" if rows and all(r["historical_fixed_load_status"] == "PASS" for r in rows) else "FAIL"
+        ),
+        "rows": rows, "load_factor": _LIMIT_LOADS[-1], "load_factors": list(_LIMIT_LOADS),
+        "order_tolerance": _LIMIT_ORDER_TOL, "coefficient_relative_tolerance": _LIMIT_PRECISION,
         "comparison": "small_strain_vs_total_lagrangian_j2",
         "owner_acceptance_band_required": True,
         "limitations": [
-            "Single small-load recovery point per family; no finite-strain material validation claim.",
-            "This is a regime-consistency check and does not close the geometric nonlinearity gate.",
+            "The historical single-load comparison at 1e-4 is reported separately.",
+            "Discrete elastic limit only. No finite-strain plasticity qualification or external correlation.",
         ],
     }
 
