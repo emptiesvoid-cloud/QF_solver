@@ -19,7 +19,7 @@ approver: ""
 The maintained project overview and release archive are available at
 [qfsolver.org](https://qfsolver.org/) and its
 [published versions](https://qfsolver.org/versions). This source branch
-contains the 0.3.1 corrective candidate. See the [corrective notes](whats-new/0.3.1-draft.md) and [0.3.0 erratum](whats-new/0.3.0-erratum.md). Check each technical page's
+contains the 0.3.1 corrective candidate. See the [corrective notes](whats-new/0.3.1.md) and [0.3.0 erratum](whats-new/0.3.0-erratum.md). Check each technical page's
 version and scope when using historical evidence.
 
 Start with the [0.3.0 inspection guide](getting-started/0.3.0.md),

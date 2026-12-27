@@ -198,10 +198,17 @@ class RobustnessQualificationCampaign:
             f"familles `{[row['element'] for row in summary['multifamily_coupled_contact_benchmark']['rows']]}`, "
             f"contacts actifs `{[row.get('active_step_count', 0) for row in summary['multifamily_coupled_contact_benchmark']['rows']]}`."
         )
+        limit = summary["finite_kinematic_limit_recovery_benchmark"]
         lines.append(
-            f"Recuperation small-strain/finite-kinematic : **{summary['finite_kinematic_limit_recovery_benchmark']['status']}**, "
-            f"ecarts `{[row['relative_displacement_error'] for row in summary['finite_kinematic_limit_recovery_benchmark']['rows']]}`."
+            f"VV-063, limite des petites déformations **{limit['status']}**. "
+            f"Contrôle historique à 1e-4 **{limit['historical_fixed_load_status']}**."
         )
+        for row in limit["rows"]:
+            values = ", ".join(
+                f"{p['load_factor']:g} → {p['relative_displacement_error']:.6g} ({p['pointwise_status']})"
+                for p in row["samples"]
+            )
+            lines.append(f"- {row['element']} · {values}. Ordres relatifs {row['relative_orders']}.")
         lines.append(
             f"Failure contract : **{summary['failure_campaign']['status']}**, "
             f"cas principaux `{len(summary['failure_campaign']['cases'])}`, "

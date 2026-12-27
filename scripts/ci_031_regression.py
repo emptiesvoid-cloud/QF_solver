@@ -73,7 +73,7 @@ class Checks(unittest.TestCase):
 
     def test_transport_is_exclusive(self):
         stage = contract()["staging"]
-        ref = "refs/heads/" + GOVERNANCE
+        ref = "refs/heads/main"
         env = dict(GITHUB_REF=ref, GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_ACTIONS="true",
                    GITHUB_ACTOR=OWNER, GITHUB_TRIGGERING_ACTOR=OWNER, GITHUB_REPOSITORY=REPOSITORY,
                    GITHUB_JOB="transport-031", GITHUB_RUN_ATTEMPT="1", GITHUB_RUN_ID="11",
@@ -81,6 +81,9 @@ class Checks(unittest.TestCase):
                    GITHUB_WORKFLOW_SHA="a"*40, PRIVATE_STAGING_SHA=stage["commit"], CONFIRM_TRANSPORT_CHECK="true",
                    CONFIRM_STAGE="false", CONFIRM_PUBLISH="false", EXPECTED_TAG_OBJECT_SHA="", ENGINEERING_RUN_ID="")
         context(env, "a"*40, stage)
+        old = "refs/heads/" + GOVERNANCE
+        with self.assertRaises(ValueError):
+            context(env | {"GITHUB_REF": old, "GITHUB_WORKFLOW_REF": f"{REPOSITORY}/{WORKFLOW}@{old}"}, "a"*40, stage)
         for key in ["CONFIRM_STAGE", "CONFIRM_PUBLISH", "PRIVATE_STAGING_SHA", "GITHUB_RUN_ATTEMPT", "GITHUB_REF"]:
             with self.assertRaises(ValueError):
                 context(env | {key: "true"}, "a"*40, stage)

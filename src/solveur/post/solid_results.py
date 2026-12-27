@@ -121,7 +121,7 @@ def tet10_result(
         )
     else:
         nodal_results = tet10_extrapolated_nodal_results(
-            element, material, coords, nodes, integration_points
+            element, material, coords, nodes, integration_points, local_u=local_u
         )
     return {
         "element": index,
@@ -539,20 +539,35 @@ def tet10_extrapolated_nodal_results(
     coords: np.ndarray,
     node_indices: tuple[int, ...],
     integration_points: list[dict[str, object]],
+    *,
+    local_u: np.ndarray | None = None,
 ) -> list[dict[str, object]]:
-    """Recover a least-squares linear stress and strain field at TET10 nodes."""
-    points = np.asarray([point["barycentric"] for point in integration_points], dtype=float)
-    strains = element.extrapolate_integration_values(
-        np.asarray([point["strain"] for point in integration_points], dtype=float), points
-    )
-    stresses = element.extrapolate_integration_values(
-        np.asarray([point["stress"] for point in integration_points], dtype=float), points
-    )
-    recovery_method = (
-        "linear_extrapolation_from_hammer"
-        if len(integration_points) == Tet10Element.integration_point_count
-        else "linear_barycentric_least_squares"
-    )
+    """Evaluate memoryless Duffy routes at the nodes, preserving symmetric rules."""
+    if len(integration_points) == 64:
+        # A linear fit to an asymmetric Duffy cloud depends on the arbitrary
+        # corner numbering. On a curved map even the strain need not be linear.
+        # Evaluate the isoparametric gradient at each physical node instead.
+        if local_u is None or hasattr(material, "stress_tangent_state"):
+            raise ValueError("TET10 Duffy recovery requires a displacement and a memoryless law.")
+        strains = np.asarray([
+            element.b_matrix(coords, tuple(point))[0] @ local_u
+            for point in element.nodal_barycentric
+        ])
+        stresses = np.asarray([material.stress_tangent(strain)[0] for strain in strains])
+        recovery_method = "nodal_constitutive_evaluation"
+    else:
+        points = np.asarray([point["barycentric"] for point in integration_points], dtype=float)
+        strains = element.extrapolate_integration_values(
+            np.asarray([point["strain"] for point in integration_points], dtype=float), points
+        )
+        stresses = element.extrapolate_integration_values(
+            np.asarray([point["stress"] for point in integration_points], dtype=float), points
+        )
+        recovery_method = (
+            "linear_extrapolation_from_hammer"
+            if len(integration_points) == Tet10Element.integration_point_count
+            else "linear_barycentric_least_squares"
+        )
     rows: list[dict[str, object]] = []
     for local_index, node in enumerate(node_indices):
         result = solid_result(strains[local_index], stresses[local_index])

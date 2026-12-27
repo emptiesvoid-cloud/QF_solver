@@ -102,6 +102,14 @@ def _license_selected(root: Path, project: dict[str, Any]) -> bool:
         return False
     if isinstance(license_metadata, str):
         license_files = project.get("license-files", [])
+        if project.get("version") == "0.3.1":
+            notices = {"LICENSE", "LICENSE-DOCS", "NOTICE", "THIRD_PARTY_LICENSES.md"}
+            return (
+                license_metadata == "Apache-2.0 AND CC-BY-4.0"
+                and isinstance(license_files, list)
+                and set(license_files) == notices
+                and all((root / name).is_file() for name in notices)
+            )
         return license_metadata == "Apache-2.0" and isinstance(license_files, list) and "LICENSE" in license_files
     if not isinstance(license_metadata, dict):
         return False

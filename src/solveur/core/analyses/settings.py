@@ -5,7 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-from solveur.core.analyses.dynamic_controls import normalized_load_histories
+from solveur.core.analyses.dynamic_controls import normalized_load_histories, validate_load_function
+from solveur.core.errors import InputValidationError
 from solveur.core.analyses.residual_flexibility_config import residual_flexibility_config
 
 DEFAULT_METHODS = {
@@ -83,11 +84,15 @@ class AnalysisSettings:
         analysis_type = str(raw.get("type", "linear_static")).lower()
         method = str(raw.get("method", DEFAULT_METHODS.get(analysis_type, "direct"))).lower()
         parameters = dict(raw.get("parameters", {}))
+        if "load_factors_by_load" in parameters and "load_factors_by_load" in raw:
+            raise InputValidationError("Declare load_factors_by_load only once in analysis or analysis.parameters.")
         for key, value in raw.items():
             if key not in {"type", "method", "parameters"}:
                 parameters[key] = value
         if parameters.get("load_factors_by_load") is not None:
             parameters["load_factors_by_load"] = normalized_load_histories(parameters["load_factors_by_load"])
+            if analysis_type == "transient_dynamic":
+                validate_load_function(parameters)
         settings = cls(type=analysis_type, method=method, parameters=parameters)
         settings.validate()
         return settings

@@ -6,6 +6,7 @@ from copy import deepcopy
 from dataclasses import replace
 
 import numpy as np
+from scipy.linalg import norm as force_norm
 from scipy.sparse import csr_matrix
 
 from solveur.core.dofs import DofManager
@@ -178,7 +179,7 @@ class NonlinearLoadControlMixin:
                     max_reductions,
                     armijo,
                     current_factor * loads,
-                    max(float(np.linalg.norm(loads[free])), 1.0),
+                    float(force_norm(loads[free])),
                     commit_to_inputs=False,
                 )
             except RuntimeError as error:
@@ -331,7 +332,7 @@ class NonlinearLoadControlMixin:
 
         previous_load = np.zeros_like(target_load) if previous_load is None else previous_load
         base_displacement = displacement.copy()
-        force_scale = max(float(np.linalg.norm(target_load[free])), float(reference_force_norm or 0.0), 1.0)
+        force_scale = float(force_norm(target_load[free])) or reference_force_norm
         contact_diagnostics: dict[str, object] = {}
         phase_timing: dict[str, float | int] = {}
         contribution = _MaterialLoadControlContribution(
@@ -463,6 +464,7 @@ class NonlinearLoadControlMixin:
             load_factor=load_factor,
             iterations=max(int(raw["iterations"]) - 1, 0),
             residual_norm=float(raw["residual_final"]),
+            residual_scale=float(raw["residual_scale"]),
             relative_residual=float(raw["relative_residual"]),
             line_search_reductions=int(raw["line_search_iterations"]),
             min_line_search_factor=min(factors) if factors else 1.0,

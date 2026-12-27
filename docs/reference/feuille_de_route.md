@@ -92,3 +92,16 @@ not current public claims. Each requires its own technical evidence and
 decision. Historical plans and qualification records remain in the archive
 for provenance; they are not the active product roadmap and do not
 automatically become current claims.
+
+## 0.3.2 maintenance roadmap
+
+- **Curved TET10 volume diagnostics** — Integrate the cubic determinant with
+  a degree-three exact rule or explicitly report the approximation. Compare
+  the diagnostic with the analytic volume 0.206454166667 for the map
+  `x_i = r_i + 0.15 r_i²`. Keep the consistent mass check separate.
+- **Internal HEX20 diagonal mass** — Guard or document row-sum lumping.
+  A regular cube gives a negative corner mass of one eighth of total mass.
+  Preserve the public refusal of lumped dynamic mass.
+- **SIGPIPE outside CI** — Test coexistence with the meshing library in an
+  isolated Linux process, including custom signal handlers. Document the
+  scope of the existing launcher restoration.

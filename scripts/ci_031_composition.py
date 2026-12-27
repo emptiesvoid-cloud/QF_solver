@@ -107,7 +107,7 @@ def dispatch(head, run_id, fast):
                 transfer="ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY", fast=fast)
 
 
-def verify_fast(fast, head, p):
+def verify_fast(fast, head, p, *, pr=228, base=None):
     require(fast["event"] == "pull_request" and fast["head"] == head
             and fast["workflow"] == ".github/workflows/qf-031-fast.yml"
             and fast["name"] == f"qf-031-fast-receipt-{fast['run_id']}-1", "fast source")
@@ -116,10 +116,13 @@ def verify_fast(fast, head, p):
     identity = data["identity"]
     require(data["status"] == "PASS" and data["tests_expected"] == data["tests_run"] == 36
             and data["errors"] == data["skipped"] == data["failures"] == 0
-            and identity["pr"] == 228 and identity["attempt"] == 1 and identity["head"] == head
+            and identity["pr"] == pr and identity["attempt"] == 1 and identity["head"] == head
             and identity["run_id"] == fast["run_id"] and identity["tree"] == rev(ROOT, head+"^{tree}")
             and identity["executed"] == fast["merge_sha"] and identity["parents"] == [identity["base"], head],
             "fast outcomes")
+    if pr != 228:
+        require(pr == 231 and base and identity["base"] == base and identity["event"] == "pull_request"
+                and identity["ref"] == f"refs/pull/{pr}/merge", "wrong corrective PR")
     equal(sorted(row["test"].split(".")[-1] for row in data["tests"]),
           sorted(n.split("::")[-1] for n in p["fast"]), "fast identifiers")
     return hashed(data)

@@ -85,8 +85,8 @@ def test_candidate_citation_has_unpublished_version_metadata() -> None:
 
     assert "0.2.8" in _text("README.md")
     assert "0.2.8" in _text("CHANGELOG.md")
-    assert "QF Solver 0.3.1 is an unpublished corrective candidate" in _text("README.md")
-    assert "QF Solver 0.3.0 is a bounded release" in _text("README.md")
+    assert "QF Solver 0.3.1 corrects stress recovery" in _text("README.md")
+    assert "QF Solver 0.3.1 is a bounded release" in _text("README.md")
     assert "10.5281/zenodo.23106744" in _text("README.md")
     assert "10.5281/zenodo.22697897" in _text("README.md")
     assert "qf-solver==0.2.12" in _text("README.md")

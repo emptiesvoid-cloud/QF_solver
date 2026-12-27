@@ -1,20 +1,26 @@
 # QF Solver
 
-> QF Solver 0.3.1 is an unpublished corrective candidate. The release notes list the fixes and the 0.3.0 erratum identifies results to recheck. [Release notes](docs/whats-new/0.3.1-draft.md) · [0.3.0 erratum](docs/whats-new/0.3.0-erratum.md)
+QF Solver 0.3.1 corrects stress recovery, nonlinear convergence and dynamic load validation. [Release notes](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/whats-new/0.3.1.md) · [Results to recheck after 0.3.0](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/whats-new/0.3.0-erratum.md) · [Scope and limitations](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.1.md)
 
 **Open-source finite element analysis for computational structural mechanics in Python**
 
 QF Solver computes displacements, stresses, natural modes and time histories from a structural model. You can follow a load from its definition in JSON through numerical integration, sparse assembly and the linear or nonlinear solve to the reactions at the supports. The same Python interface lets you inspect the mesh, check whether a method applies and trace a result back to its inputs.
 
-**QF Solver 0.3.0 is a bounded release for engineering-method development, research and reproducible verification.** The examples below show how to read the evidence for a particular calculation. They also show where a converged solution can give a poor approximation.
+**QF Solver 0.3.1 is a bounded release for engineering-method development, research and reproducible verification.** The examples below show how to read the evidence for a particular calculation. They also show where a converged solution can give a poor approximation.
 
 [Install](#installation) · [First model](#first-model) · [Elements](#element-library) · [Analyses](#analysis-methods) · [Results](#results-and-diagnostics) · [Verification](#numerical-verification) · [Reports](#scientific-reports) · [Citation](#citation-and-contributions)
 
-[Project site](https://qfsolver.org/) · [Python API](https://qfsolver.org/docs/api) · [Capability matrix](https://github.com/emptiesvoid-cloud/QF_solver/blob/c245e5022ad009a88021e64caf013c6c847730a9/docs/capabilities/0.3.0.md) · [Examples](https://github.com/emptiesvoid-cloud/QF_solver/tree/c245e5022ad009a88021e64caf013c6c847730a9/examples) · [Changelog](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CHANGELOG.md)
+[Project site](https://qfsolver.org/) · [Python API](https://qfsolver.org/docs/api) · [Capability matrix](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.1.md) · [Examples](https://github.com/emptiesvoid-cloud/QF_solver/tree/c245e5022ad009a88021e64caf013c6c847730a9/examples) · [Changelog](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CHANGELOG.md)
 
 ![First bending mode of a TET10 cantilever, with the original mesh in black and the mode shape in colour](https://raw.githubusercontent.com/emptiesvoid-cloud/QF_solver/c245e5022ad009a88021e64caf013c6c847730a9/docs/assets/generated/content_closure/tet10_dynamic_code_aster.png)
 
 *First bending mode of the 8 m × 1 m × 1 m TET10 cantilever used for the Euler–Bernoulli frequency check. The axes are in metres and the plotted deformation is magnified by 88.2. The colour shows mode-shape magnitude in the solver’s normalization.* [TET10 cantilever study](https://github.com/emptiesvoid-cloud/QF_solver/blob/c245e5022ad009a88021e64caf013c6c847730a9/docs/verification/revue_tet10_lineaire.md#masse-modal-et-charges)
+
+### Which results should I recheck?
+
+- **TET10** — Recheck nodal stress peaks and contour plots from earlier cubic-elastic calculations. The 64-point rule integrates the force and tangent. Nodal recovery evaluates the memoryless material law at each node using the local displacement gradient. Curved elements must pass a whole-element Jacobian sign check.
+- **Newton** — Recheck small loads that appeared to converge without a displacement correction. The relative residual no longer has a one-unit force floor. Total Lagrangian TET4 now evaluates Green strain directly from the displacement gradient. VV-063 checks first-order convergence over three loads and retains the failed historical comparison at 1e-4.
+- **Dynamic loads and supports** — Check the fallback excitation for any load without a history and verify both Rayleigh damping targets. Supply each fixed support as an integer node index and a list of restrained degrees of freedom. These supports enforce zero displacement.
 
 <a id="installation"></a>
 
@@ -27,9 +33,7 @@ pip install qf-solver
 qf-solver --version
 ```
 
-For the published 0.3.0 package, use `pip install qf-solver==0.3.0`.
-
-For a supplied 0.3.1 wheel, verify its SHA-256 against the matching manifest and install it with `pip install ./qf_solver-0.3.1-py3-none-any.whl`. Check that `qf-solver --version` reports 0.3.1 and record the wheel hash. Use `qf-solver --help` for commands and `qf-solver methods` for analysis methods.
+For a downloaded 0.3.1 wheel, verify its SHA-256 against the matching manifest and install it with `pip install ./qf_solver-0.3.1-py3-none-any.whl`. Check that `qf-solver --version` reports 0.3.1 and record the wheel hash. Use `qf-solver --help` for commands and `qf-solver methods` for analysis methods.
 
 <a id="first-model"></a>
 

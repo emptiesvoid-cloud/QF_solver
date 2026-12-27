@@ -11,13 +11,13 @@ import hashlib
 import io
 
 
-SOURCE = '8aa038b647d4a6c30b3cac47337ba871c7f75f64'
-SOURCE_TREE = 'ffdc34eadda652e9a2d3a09b465ff38f1078265d'
-SRC_TREE = 'c5c5b8a44dac55574bb9c1eacf05ead72273adb2'
-SEALED = {'assets': {'qf_solver-0.3.1-py3-none-any.whl': {'bytes': 2178537, 'sha256': 'c255bcc315fcc10bbaf9d656cd5b0a9695638d2c1bd4462b309107fd55a684a4'}, 'qf_solver-0.3.1.tar.gz': {'bytes': 1712655, 'sha256': '4d0e91aa72fa6da85206b2eeaa73843391f1182e0bbe913b549ed0b12611e743'}}, 'profile': 'QF031_SEALED_DISTRIBUTIONS', 'schema_version': 1, 'source_sha': '8aa038b647d4a6c30b3cac47337ba871c7f75f64', 'source_tree': 'ffdc34eadda652e9a2d3a09b465ff38f1078265d'}
-STAGING = {'commit': 'a876b34ff6dd7f5d1aece134b8388a03bf009e32', 'files': {'qf031-sealed/manifest.json': {'blob': '7822f00f7b65c335305a515b53646c018f73ddc7', 'bytes': 510, 'sha256': 'da62ec6aba475982530d8512d94860e436639e20848ea298d1fccec8a547f520'}, 'qf031-sealed/qf_solver-0.3.1-py3-none-any.whl': {'blob': '25ff929d0cfbd2543c2abd9bdcedaa12fb5a6328', 'bytes': 2178537, 'sha256': 'c255bcc315fcc10bbaf9d656cd5b0a9695638d2c1bd4462b309107fd55a684a4'}, 'qf031-sealed/qf_solver-0.3.1.tar.gz': {'blob': '8e5ac27b9d860c5e491959ee7de36b32d78e3e2e', 'bytes': 1712655, 'sha256': '4d0e91aa72fa6da85206b2eeaa73843391f1182e0bbe913b549ed0b12611e743'}}, 'installation_index_sha256': '20aace75c8779fee0ceed21659221d6ec9f449b567f90d194e74dafeda41184e', 'repository': 'emptiesvoid-cloud/qf0212-pypi-staging-private', 'tree': '3e5b7abd9cb3e75ad6417411cda7489805a9cd30'}
-INSTALL_INDEX = '20aace75c8779fee0ceed21659221d6ec9f449b567f90d194e74dafeda41184e'
-INPUTS = 'cb169e013ad89c0112c8f34d3f0db15c7d4af71c43eb05e8ccffd0ac45ed7f57'
+SOURCE = '1cd48479690333c1036b704ea1fe8b142201ae54'
+SOURCE_TREE = 'ed3854be31c539fda6d14218dda7590da3dcbb78'
+SRC_TREE = '666dd70c6418ce251e10ab7e643c818357cef9c1'
+SEALED = {'schema_version': 1, 'profile': 'QF031_SEALED_DISTRIBUTIONS', 'source_sha': '1cd48479690333c1036b704ea1fe8b142201ae54', 'source_tree': 'ed3854be31c539fda6d14218dda7590da3dcbb78', 'assets': {'qf_solver-0.3.1-py3-none-any.whl': {'bytes': 2182910, 'sha256': '0037e202a1d27aeaefabd970ca40911bbcd3d01c45b0cb4ae15472fe83e8fc5f'}, 'qf_solver-0.3.1.tar.gz': {'bytes': 1717453, 'sha256': '0cbdb4461b23eb4a2504807c4f4c3e4a49bfd0bb142bf2df6e97f3616fc23cc7'}}}
+STAGING = {'repository': 'emptiesvoid-cloud/qf0212-pypi-staging-private', 'commit': 'a26c5a516dfa1acdc542ea895e00f745394c1e30', 'tree': '5deafffcb31b7ff166420c7a4789e64661e4215d', 'files': {'qf031-sealed/manifest.json': {'bytes': 510, 'sha256': '93e1e6779c9a38801309c56527364a083c7267cc36e88e896faaf34633edf48a', 'blob': '3a32dc71aead01d5d0fe3186ffa2c0a1ec732ade'}, 'qf031-sealed/qf_solver-0.3.1-py3-none-any.whl': {'bytes': 2182910, 'sha256': '0037e202a1d27aeaefabd970ca40911bbcd3d01c45b0cb4ae15472fe83e8fc5f', 'blob': 'adb3d0c1e71e1b5702f8f5470f35f4c8e6fb82dc'}, 'qf031-sealed/qf_solver-0.3.1.tar.gz': {'bytes': 1717453, 'sha256': '0cbdb4461b23eb4a2504807c4f4c3e4a49bfd0bb142bf2df6e97f3616fc23cc7', 'blob': 'b7fbcd05f3c7a44e694dcaefeeb4f20c2a39a866'}}, 'installation_index_sha256': '7a23faeda81482f4b2807a60f25e1a1d03c3aeef9f1586024d39c69535213d3f'}
+INSTALL_INDEX = '7a23faeda81482f4b2807a60f25e1a1d03c3aeef9f1586024d39c69535213d3f'
+INPUTS = '108771694e52fed92000e9daf0ee6488b95259e460faf0cd1fdb774b1bb38808'
 
 
 def verify_source(head):
@@ -38,7 +38,7 @@ def packages(folder):
         if name.endswith(".whl"):
             with zipfile.ZipFile(f) as z:
                 names = z.namelist()
-                require(len(names) == len(set(names)) == 737, "wheel inventory")
+                require(len(names) == len(set(names)) == 738, "wheel inventory")
                 raw = z.read("qf_solver-0.3.1.dist-info/METADATA")
                 records = list(csv.reader(io.StringIO(z.read("qf_solver-0.3.1.dist-info/RECORD").decode())))
                 require(sorted(row[0] for row in records) == sorted(names), "RECORD coverage")
@@ -52,11 +52,11 @@ def packages(folder):
         else:
             with tarfile.open(f) as t:
                 members = t.getmembers()
-                require(sum(m.isfile() for m in members) == 747 and len({m.name for m in members}) == len(members)
+                require(sum(m.isfile() for m in members) == 748 and len({m.name for m in members}) == len(members)
                         and all(m.isfile() or m.isdir() for m in members), "sdist inventory")
                 raw = t.extractfile("qf_solver-0.3.1/PKG-INFO").read()
         metadata = email.parser.BytesParser().parsebytes(raw)
         require(metadata["Name"] == "qf-solver" and metadata["Version"] == "0.3.1"
-                and metadata["Requires-Python"] == ">=3.10" and metadata["License-Expression"] == "Apache-2.0"
+                and metadata["Requires-Python"] == ">=3.10" and metadata["License-Expression"] == "Apache-2.0 AND CC-BY-4.0"
                 and raw.replace(b"\r\n", b"\n").split(b"\n\n", 1)[1].rstrip()
                 == git(ROOT, "show", SOURCE+":README.md").rstrip(), "package metadata")
