@@ -1,0 +1,25 @@
+# CI policy, frozen evidence, qualification contracts and release authority.
+/.github/ @emptiesvoid-cloud
+/docs/ci/ @emptiesvoid-cloud
+/docs/evidence/ @emptiesvoid-cloud
+/docs/verification/ @emptiesvoid-cloud
+/qualification/ @emptiesvoid-cloud
+/scripts/development_ci.py @emptiesvoid-cloud
+/scripts/run_development_checks.py @emptiesvoid-cloud
+/tests/development_ci/ @emptiesvoid-cloud
+/tests/conftest.py @emptiesvoid-cloud
+/tests/integration/conftest.py @emptiesvoid-cloud
+/tests/integration/test_031_solid_witnesses.py @emptiesvoid-cloud
+/scripts/ci_* @emptiesvoid-cloud
+/scripts/qf_cicd_*/ @emptiesvoid-cloud
+/scripts/*release* @emptiesvoid-cloud
+/scripts/*publication* @emptiesvoid-cloud
+/scripts/check_distribution* @emptiesvoid-cloud
+/scripts/check_p0_coverage.py @emptiesvoid-cloud
+/src/solveur/compatibility/*owner_promotion.json @emptiesvoid-cloud
+/PUBLIC_RELEASE_POLICY.md @emptiesvoid-cloud
+/QF_0212_PUBLIC_INTEGRATION_DECISION.md @emptiesvoid-cloud
+/.coveragerc-p0 @emptiesvoid-cloud
+/.gitattributes @emptiesvoid-cloud
+/AGENTS.md @emptiesvoid-cloud
+/development_autonomous_policy.json @emptiesvoid-cloud

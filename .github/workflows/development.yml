@@ -1,0 +1,115 @@
+name: QF Development
+
+on:
+  pull_request:
+    branches: [main, 'working_*']
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main, 'working_*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qf-development-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  NUMEXPR_NUM_THREADS: '1'
+
+jobs:
+  checks:
+    name: Identity and selected checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      owner: ${{ steps.plan.outputs.owner }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify the exact event and classify the complete Git delta
+        id: plan
+        run: python -B scripts/development_ci.py --event-plan "$RUNNER_TEMP/qf-plan.json"
+      - name: Install software and numerical test tools
+        if: github.event_name == 'pull_request' && (steps.plan.outputs.software == 'true' || steps.plan.outputs.mechanics == 'true')
+        run: 'python -m pip install --only-binary=:all: -r requirements/baseline-standard.txt'
+      - name: Install lightweight check tools
+        if: >-
+          github.event_name == 'pull_request' && steps.plan.outputs.software == 'false' &&
+          steps.plan.outputs.mechanics == 'false' &&
+          (steps.plan.outputs.documentation == 'true' || steps.plan.outputs.infrastructure == 'true')
+        run: 'python -m pip install --only-binary=:all: pytest==8.4.1 ruff==0.15.20'
+      - name: Install Markdown parser
+        if: github.event_name == 'pull_request' && steps.plan.outputs.documentation == 'true'
+        run: python -m pip install markdown-it-py==4.0.0
+      - name: Install distribution check tools
+        if: github.event_name == 'pull_request' && steps.plan.outputs.packaging == 'true'
+        run: 'python -m pip install --only-binary=:all: build==1.5.0 twine==7.0.0'
+      - name: Documentation and README links
+        if: github.event_name == 'pull_request' && steps.plan.outputs.documentation == 'true'
+        run: python -B scripts/run_development_checks.py "$RUNNER_TEMP/qf-plan.json" documentation
+      - name: Compile, Ruff, mypy and software contracts
+        if: github.event_name == 'pull_request' && steps.plan.outputs.software == 'true'
+        run: python -B scripts/run_development_checks.py "$RUNNER_TEMP/qf-plan.json" software
+      - name: Targeted numerical contracts
+        if: github.event_name == 'pull_request' && steps.plan.outputs.mechanics == 'true'
+        run: python -B scripts/run_development_checks.py "$RUNNER_TEMP/qf-plan.json" mechanics
+      - name: CI scope and workflow validation
+        if: github.event_name == 'pull_request' && steps.plan.outputs.infrastructure == 'true'
+        run: python -B scripts/run_development_checks.py "$RUNNER_TEMP/qf-plan.json" infrastructure
+      - name: Bounded FEM development witnesses
+        if: github.event_name == 'pull_request' && steps.plan.outputs.witness == 'true'
+        env:
+          QF_DEVELOPMENT_FEM: ${{ vars.QF_DEVELOPMENT_FEM }}
+        run: python -B scripts/run_development_checks.py "$RUNNER_TEMP/qf-plan.json" witness
+      - name: Release and qualification input preflight
+        if: >-
+          github.event_name == 'pull_request' &&
+          (steps.plan.outputs.release == 'true' || steps.plan.outputs.qualification == 'true')
+        run: python -B scripts/run_development_checks.py "$RUNNER_TEMP/qf-plan.json" release-inputs
+      - name: Build and verify wheel and sdist
+        if: github.event_name == 'pull_request' && steps.plan.outputs.packaging == 'true'
+        run: python -B scripts/run_development_checks.py "$RUNNER_TEMP/qf-plan.json" packaging
+
+  stable:
+    name: Owner admission to stable
+    needs: checks
+    if: github.event_name == 'pull_request' && needs.checks.outputs.owner == 'true'
+    environment: qf-stable-admission
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record the approved integration event
+        run: |
+          printf 'Stable admission for commit %s, run %s, attempt %s\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    name: ${{ github.event_name == 'pull_request' && 'QF Development Gate' || 'QF Integrated Identity' }}
+    needs: [checks, stable]
+    if: always()
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Enforce actual completion of all applicable jobs
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          OWNER_REQUIRED: ${{ needs.checks.outputs.owner }}
+          OWNER_JOB: ${{ needs.stable.result }}
+        run: |
+          test "$CHECKS" = success
+          case "$OWNER_REQUIRED:$OWNER_JOB" in
+            true:success|false:skipped) ;;
+            *) exit 1 ;;
+          esac
