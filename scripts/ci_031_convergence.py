@@ -7,7 +7,13 @@ PROFILE = ".github/release-data/0.3.1/convergence.json"
 FINGERPRINT = "42dc60bee14c8a34d01a0bbd91de281424a3a722694e0f04b77a2ce5e14699cf"
 PRODUCER = ".github/workflows/release-engineering-030.yml"
 PUBLISH = ".github/workflows/publish-pypi-031.yml"
-CHANGES = {"scripts/ci_031_targeted.py", PROFILE, PRODUCER, PUBLISH,
+REVISED = {
+    "tests/integration/test_api_and_cli.py": "3858ba9f4939b44d41300a0de077e77af6c8f442928a578612450e216475ddac",
+    "tests/unit/test_modal_two_dof_independent_oracle.py": "68d339635fa07b954ab5b268e7232b6789408ce62281f5a9c7e4691ccd4fe77e",
+    "tests/verification/test_mitc4_harmonic_vnv.py": "05113900021a89663962e607f9b099889c07d7b64d48d51f3a4648520a42c4af",
+    "tests/verification/test_mitc4_modal_plate_vnv.py": "90e66c22626639c4b857f90e692928c4b05b31f40d99cfb51086c48d3281f18d"
+}
+CHANGES = {*REVISED, "scripts/ci_031_targeted.py", PROFILE, PRODUCER, PUBLISH,
            ".github/release-data/0.3.1/composition.json", ".github/workflows/quality.yml",
            "scripts/ci_031_composition.py", "scripts/ci_031_composition_tests.py", *("scripts/ci_031_" + key + ".py" for key in
            ("checks", "convergence", "producer", "publish", "convergence_doubles"))}
@@ -28,7 +34,10 @@ def transfer(commit):
     for path in CHANGES:
         require(git(ROOT, "ls-tree", commit, "--", path).startswith(b"100644 blob "), "wrong mode")
     require(rev(ROOT, commit + ":src") == rev(ROOT, SCIENCE + ":src")
-            and rev(ROOT, commit + ":tests") == rev(ROOT, TESTS + ":tests"), "source/test change")
+            and set(git(ROOT, "diff", "--name-only", TESTS, commit, "--", "tests").decode().splitlines()) == set(REVISED),
+            "source/test change")
+    for path, value in REVISED.items():
+        require(digest(git(ROOT, "show", commit+":"+path)) == value, "wrong witness revision")
     return dict(anchor=anchor, tree=rev(ROOT, commit + "^{tree}"), profile=FINGERPRINT,
                 raw_sha256=digest(git(ROOT, *args, "--raw", "--no-abbrev", anchor, commit)))
 

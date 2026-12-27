@@ -11,32 +11,31 @@ import time
 import traceback
 
 import ci_031_composition as c
+from ci_031_convergence import REVISED
 
-PARENT = "493b48c3363439b825338c773ac2d5d3058dc1d8"
-PRIOR = (52002665546, 52003979789, 52004938752)
+PARENT = "581fd0ce860df3aa8728be7246999e8c563864b2"
+PRIOR = (52002665546, 52003979789, 52004938752, 52048707377)
 WITNESSES = [
     "tests/integration/test_api_and_cli.py::test_rbe2_example_runs_through_api_cli_audit_and_vtu_export",
     "tests/unit/test_modal_two_dof_independent_oracle.py::test_two_dof_eigenvalues_match_independent_characteristic_polynomial",
     "tests/verification/test_mitc4_harmonic_vnv.py::test_mitc4_harmonic_matches_modal_closed_form_and_static_limit",
     "tests/verification/test_mitc4_modal_plate_vnv.py::test_mitc4_plate_first_four_modes_converge_to_navier_reference",
 ]
-PHASE = "targeted-measurement-1"
-PURPOSE = "Reproduce the four refusals with captured operators and recover the lost benchmark logs in isolated mounts"
+PHASE = "targeted-corrections-2"
+PURPOSE = "Test corrected oracles, independently solve the six dynamic points, measure TET10 sparse work and compare the spectrum"
 
 
 def cases():
     p = c.plan()
     c.require(set(WITNESSES) <= set(p["select"]["engineering"]), "witness drift")
-    return dict(zip(["rbe2", "oracle", "harmonic", "navier"] + [f"mesh{i:02}" for i in range(1, 13)],
-                    WITNESSES + p["select"]["benchmark"], strict=True))
+    return dict(zip(["rbe2", "oracle", "harmonic", "navier", "mesh02", "mesh12"],
+                    WITNESSES + [p["select"]["benchmark"][i] for i in (1, 11)], strict=True))
 
 
 def constraints(key):
     stage = c.limits("benchmark" if key.startswith("mesh") else "engineering")
     stage["stage"] = PHASE+"-"+key
-    stage["limits"]["seconds"] = 420 if key in {"mesh07", "mesh11"} else 210
-    if key == "mesh11":
-        stage["limits"]["scratch_bytes"] = 3 * 1024**3
+    stage["limits"]["seconds"] = 420 if key == "mesh12" else 210
     return stage
 
 
@@ -46,13 +45,13 @@ def manifest(head, run_id, fast):
               and c.git(c.ROOT, "show", "-s", "--format=%P", head).decode().split() == [PARENT], "history")
     limits = {k: constraints(k) for k in cases()}
     total = sum(v["limits"]["seconds"] for v in limits.values())
-    c.require(total <= 7200 and len(cases()) == len(set(cases().values())) == 16, "scope")
+    c.require(total <= 1800 and len(cases()) == len(set(cases().values())) == 6, "scope")
     return dict(repository=c.REPOSITORY, event="workflow_dispatch", ref=c.REF, sha=head, parents=[PARENT],
                 run_id=run_id, run_attempt=1, workflow=c.PRODUCER, workflow_sha256=c.digest(c.git(c.ROOT, "show", head+":"+c.PRODUCER)),
                 environment=c.ENVIRONMENT, science=c.SCIENCE, tests=c.TESTS, plan_sha256=c.PIN, composition=c.LOCK,
                 reference=p["reference"], governance_delta=c.transfer(head), m2j=0, caps=limits,
                 transfer="ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY", fast=fast, prior_failure=c.FAILED_RUN,
-                tail_failure=c.TAIL_RUN, selection=cases(), phase=PHASE, purpose=PURPOSE, ceiling=total,
+                tail_failure=c.TAIL_RUN, selection=cases(), revisions=REVISED, phase=PHASE, purpose=PURPOSE, ceiling=total,
                 disposition="MEASUREMENTS_ONLY")
 
 
@@ -68,7 +67,7 @@ def modal_record(local):
     import numpy as np
     from scipy.linalg import eigh
     k, m, x, lam = (local[i] for i in ("kff", "mff", "vectors", "values"))
-    if k.shape[0] > 1700:
+    if k.shape[0] > 2600:
         return {"dimension": k.shape[0]}
     km, mm = matrix_summary(k), matrix_summary(m)
     gram = x.T @ (m @ x)
@@ -83,6 +82,17 @@ def modal_record(local):
     ref = eigh(std, driver="evd", eigvals_only=True)
     result.update(reference=ref[:len(lam)+1].tolist(), count_positive=int(np.sum(ref > 0)),
                   mass_condition=float(np.linalg.cond(b)), whitened_condition=float(ref[-1]/ref[0]))
+    # No product decision is overridden. Retain the native refusal alongside
+    # a separate check of the represented pairs at the campaign tolerance.
+    from solveur.core.analyses.bounded_modal_exact import ResidualLimits, evaluate_bounded
+    limits = ResidualLimits("TET10_DIAGNOSTIC_ONLY", 1e-8, 2600, 6, 600000, 7800000, 2048, 40., 768*1024**2)
+    ka, ma = k.tocsr(copy=True), m.tocsr(copy=True)
+    ka.sort_indices()
+    ma.sort_indices()
+    status = evaluate_bounded(ka, ma, lam, x, limits=limits, tolerance=1e-8, seconds=40.)
+    result["diagnostic_only"] = status.to_dict()
+    result["legacy"] = {key: local["diagnostics"].get(key) for key in
+                        ["max_relative_residual", "mass_orthogonality_error", "stiffness_diagonal_error"]}
     return result
 
 
@@ -123,6 +133,22 @@ def observe(call, output):
         if name == "solve" and "frequency_index" in loc:
             output["sweep"] = dict(index=int(loc["frequency_index"]), hz=float(loc["frequency"]),
                                    K=matrix_summary(loc["reduced_stiffness"]), M=matrix_summary(loc["reduced_mass"]))
+            if len(loc["reduced_loads"]) == 240:
+                from scipy.sparse.linalg import spsolve
+                from solveur.core.solvers.exact_residual import exact_complex_residual
+                data = []
+                output["countercheck_only"] = data
+                for freq in loc["frequencies"]:
+                    w = 2*np.pi*freq
+                    z = (loc["reduced_stiffness"] + (1j*w)*loc["reduced_damping"] -
+                         (w**2)*loc["reduced_mass"]).tocsr()
+                    loads = loc["reduced_loads"].astype(complex)
+                    candidate = spsolve(z.tocsc(), loads)
+                    ok, value = exact_complex_residual(z, loads, candidate, 1e-7, deadline=time.perf_counter()+5)
+                    oracle = np.linalg.solve(z.toarray(), loads)
+                    data.append(dict(hz=float(freq), exact=bool(ok), residual=str(value),
+                                     norm=float(np.linalg.norm(candidate)),
+                                     relative_difference=float(np.linalg.norm(candidate-oracle)/np.linalg.norm(oracle))))
         if name == "solve" and all(i in loc for i in ("validation", "vectors", "kff", "mff", "values")):
             output["modal"] = modal_record(loc)
         if name == "_point" and "size" in loc:
@@ -154,6 +180,9 @@ def worker(key):
     import pytest
     from ci_main_reviewed_suite import ExactSuite, PartitionEvidence
     node = cases()[key]
+    path = node.split("::")[0]
+    if path in REVISED:
+        c.require(c.sha(c.SOURCE/path) == REVISED[path], "worker test identity")
     audit = dict(node=node, peak_sampled=0, files={}, observations={})
     import threading
     stop = threading.Event()
@@ -203,7 +232,22 @@ def run(tmp):
         stage = constraints(key)
         c.require(time.monotonic()-start+stage["limits"]["seconds"] < 7200, "wall budget")
         cmd = [sys.executable, "-B", str(Path(__file__).resolve()), "worker", key]
-        code = subprocess.run(c.linux_args(stage, folder, cmd), cwd=c.SOURCE).returncode
+        path = node.split("::")[0]
+        dest = c.SOURCE/path
+        original = dest.read_bytes()
+        c.require(original == c.git(c.ROOT, "show", c.TESTS+":"+path), "unexpected baseline")
+        try:
+            if path in REVISED:
+                replacement = (c.ROOT/path).read_bytes()
+                c.require(c.digest(replacement) == REVISED[path], "unexpected patch")
+                dest.write_bytes(replacement)
+                c.equal(c.git(c.SOURCE, "diff", "--name-only").decode().splitlines(), [path], "overlay scope")
+            code = subprocess.run(c.linux_args(stage, folder, cmd), cwd=c.SOURCE).returncode
+            if path in REVISED:
+                c.require(c.sha(dest) == REVISED[path], "mutation")
+        finally:
+            if path in REVISED:
+                dest.write_bytes(original)
         c.require(code in (0, 1), "mandatory infrastructure stop")
         c.validate_supervisor(stage, c.read(folder/"supervisor.json"), expected_exit=code)
         row, = [c.decode(line) for line in (folder/"node-results.jsonl").read_bytes().splitlines()]
