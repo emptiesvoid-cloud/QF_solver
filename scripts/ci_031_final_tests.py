@@ -23,15 +23,16 @@ class ClosureTests(unittest.TestCase):
 
     def test_consumer_rejects_changed_tree(self):
         with patch.object(closure, "rev", side_effect=["current", "tree-a", "tree-b"]), \
-             patch.object(closure, "git", return_value=b"main head"):
+             patch.object(closure, "git", return_value=b"working producer"):
             with self.assertRaises(ValueError):
                 closure.verify_consumer("head", "main", "working", "producer")
 
     def test_consumer_checks_both_merges(self):
         def parents(root, *args):
-            return {"current": b"main head", "head": b"working producer"}[args[-1]]
-        with patch.object(closure, "rev", side_effect=["current", "tree", "tree", "tree", "tree"]), \
-             patch.object(closure, "git", side_effect=parents):
+            return {"current": b"main head", "head": (closure.INTEGRATED + " patch").encode(),
+                    "patch": closure.INTEGRATED.encode(), closure.INTEGRATED: b"working producer"}[args[-1]]
+        with patch.object(closure, "rev", side_effect=["current", "old", "old", "tree", "tree", "tree"]), \
+             patch.object(closure, "git", side_effect=parents), patch.object(closure, "check_reader_patch"):
             closure.verify_consumer("head", "main", "working", "producer")
 
     def test_selection_replays_only_untransferred(self):
@@ -81,6 +82,55 @@ class ClosureTests(unittest.TestCase):
         self.assertNotEqual(final.c.hashed(pr), final.c.hashed(push))
         with self.assertRaises(ValueError):
             publish.reader_manifest(dict(m, pr_merge="invalid"), "pull_request", "quality")
+
+    def test_one_environment_per_deployment(self):
+        doc = {"run_id": 1234}
+        env = {"id": 26653248607, "name": "qf-fem-ci-approval"}
+        receipt = {"comment": "Owner-authorized 0.3.1 identity " + final.c.hashed(doc),
+                   "state": "approved", "user": {"login": publish.OWNER}, "environments": [env]}
+        publish.verify_approvals([dict(receipt, environments=[env]*n) for n in (4, 2, 1)], doc)
+        publish.verify_approvals([receipt], doc)
+        for change in (dict(environments=[]), dict(environments=[env, dict(env, id=1)]),
+                       dict(environments=[dict(env, name="wrong")]), dict(user={"login": "other"}),
+                       dict(state="rejected"), dict(comment="different")):
+            with self.assertRaises(ValueError):
+                publish.verify_approvals([receipt, dict(receipt, **change)], doc)
+        with self.assertRaises(ValueError):
+            publish.verify_approvals([], doc)
+        with self.assertRaises(ValueError):
+            publish.verify_approvals([receipt], {"run_id": 1235})
+
+    def test_only_the_reviewed_reader_change_can_transfer(self):
+        merges = {"main": ["base", "head"], "head": [closure.INTEGRATED, "patch"],
+                  "patch": [closure.INTEGRATED], closure.INTEGRATED: ["old", "producer"]}
+        trees = {k: "new" for k in ("main", "head", "patch")}
+        trees.update({closure.INTEGRATED: "old-tree", "producer": "old-tree"})
+
+        def revision(root, ref):
+            return "main" if ref == "HEAD" else trees[ref.split("^")[0]]
+
+        with patch.object(closure, "rev", side_effect=revision), patch.object(
+                closure, "parents", side_effect=lambda ref: merges[ref]), patch.object(
+                closure, "check_reader_patch") as verify:
+            closure.verify_consumer("head", "base", "old", "producer")
+            verify.assert_called_once_with("patch")
+            for ref in trees:
+                with patch.dict(trees, {ref: "wrong"}), self.assertRaises(ValueError):
+                    closure.verify_consumer("head", "base", "old", "producer")
+            for ref in merges:
+                with patch.dict(merges, {ref: ["wrong"]}), self.assertRaises(ValueError):
+                    closure.verify_consumer("head", "base", "old", "producer")
+
+    def test_reader_patch_refuses_extra_paths_modes_and_content(self):
+        files = sorted(closure.READER_PATCH)
+        names = "\n".join(files).encode()
+        with patch.object(closure, "git", return_value=names+b"\nsrc/unreviewed.py"), self.assertRaises(ValueError):
+            closure.check_reader_patch("patch")
+        with patch.object(closure, "git", side_effect=[names, b"120000 blob ..."]), self.assertRaises(ValueError):
+            closure.check_reader_patch("patch")
+        with patch.object(closure, "git", return_value=names), patch.object(
+                closure, "regular_files"), self.assertRaises(ValueError):
+            closure.check_reader_patch("patch")
 
 
 if __name__ == "__main__":

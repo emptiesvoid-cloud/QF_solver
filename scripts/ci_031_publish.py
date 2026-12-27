@@ -92,6 +92,17 @@ def reader_manifest(m, event, path):
     return doc
 
 
+def verify_approvals(approvals, doc):
+    # A single approval covering parallel jobs repeats the environment for
+    # each deployment. Every entry must bind the same event and reviewer.
+    comment = "Owner-authorized 0.3.1 identity " + digest(canonical(doc))
+    require(isinstance(approvals, list) and approvals and all(
+            a["comment"] == comment and a["state"] == "approved" and a["user"]["login"] == OWNER
+            and isinstance(a["environments"], list) and a["environments"]
+            and all(e["id"] == 26653248607 and e["name"] == "qf-fem-ci-approval"
+                    for e in a["environments"]) for a in approvals), "missing reviewed CI identity")
+
+
 def readers(doc, names):
     rid, event, path = doc["run_id"], doc["event"], doc["workflow"]
     head = doc["head"] if event == "pull_request" else doc["sha"]
@@ -106,11 +117,7 @@ def readers(doc, names):
     require(run["head_branch"] == ("working_0.3.1" if event == "pull_request" else "main"),
             "wrong branch")
     approvals = get(f"actions/runs/{rid}/approvals")
-    comment = "Owner-authorized 0.3.1 identity " + digest(canonical(doc))
-    require(any(a["comment"] == comment for a in approvals) and all(
-            a["state"] == "approved" and a["user"]["login"] == OWNER
-            and [e["id"] for e in a["environments"]] == [26653248607] for a in approvals),
-            "missing reviewed CI identity")
+    verify_approvals(approvals, doc)
     jobs = get(f"actions/runs/{rid}/attempts/1/jobs?per_page=100")
     require(jobs["total_count"] == len(jobs["jobs"]) == len(names)
             and {j["name"] for j in jobs["jobs"]} == names, "incomplete CI")
