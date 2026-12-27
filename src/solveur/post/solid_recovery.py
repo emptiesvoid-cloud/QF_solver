@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import numpy as np
 
-from solveur.elements.solid.tet10 import Tet10Element
 from solveur.materials.orthotropic import OrthotropicSolidMaterial
 from solveur.materials.solid import SolidConstitutiveMaterial
 
@@ -98,45 +97,6 @@ def _solid_nodal_results(
         }
         row.update(_material_axis_subset(result))
         rows.append(row)
-    return rows
-
-
-def _tet10_extrapolated_nodal_results(
-    element: Tet10Element,
-    material: SolidConstitutiveMaterial,
-    coords: np.ndarray,
-    node_indices: tuple[int, ...],
-    integration_points: list[dict[str, object]],
-) -> list[dict[str, object]]:
-    """Recover a least-squares linear stress and strain field at TET10 nodes."""
-    points = np.asarray([point["barycentric"] for point in integration_points], dtype=float)
-    strains = element.extrapolate_integration_values(
-        np.asarray([point["strain"] for point in integration_points], dtype=float),
-        points,
-    )
-    stresses = element.extrapolate_integration_values(
-        np.asarray([point["stress"] for point in integration_points], dtype=float),
-        points,
-    )
-    recovery_method = (
-        "linear_extrapolation_from_hammer"
-        if len(integration_points) == Tet10Element.integration_point_count
-        else "linear_barycentric_least_squares"
-    )
-    rows: list[dict[str, object]] = []
-    for local_index, node in enumerate(node_indices):
-        result = _solid_result(strains[local_index], stresses[local_index])
-        result.update(_orthotropic_fields(material, strains[local_index], stresses[local_index]))
-        rows.append(
-            {
-                "node": int(node),
-                "local_node": int(local_index),
-                "method": recovery_method,
-                "coordinates": np.asarray(coords[local_index], dtype=float).tolist(),
-                **result,
-                "von_mises": Tet10Element.von_mises(stresses[local_index]),
-            }
-        )
     return rows
 
 

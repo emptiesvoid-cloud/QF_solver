@@ -10,6 +10,7 @@ from time import perf_counter
 from typing import Any, Protocol
 
 import numpy as np
+from scipy.linalg import norm as force_norm
 from scipy.sparse import csr_matrix
 
 from solveur.experimental.tet10_update import DisplacementPair
@@ -452,6 +453,8 @@ class UnifiedNewtonEngine:
 
         if tolerance <= 0.0 or not np.isfinite(tolerance):
             raise ValueError("Unified Newton tolerance must be finite and positive.")
+        if force_scale is not None and (not np.isfinite(force_scale) or force_scale < 0.0):
+            raise ValueError("Unified Newton force scale must be finite and nonnegative.")
         if max_iterations < 1:
             raise ValueError("Unified Newton requires max_iterations >= 1.")
         if not contributions:
@@ -618,11 +621,11 @@ class UnifiedNewtonEngine:
         if trial is None:
             raise RuntimeError("Unified Newton increment requires an open transaction trial.")
         target = load_factor * external
-        scale = max(
-            float(np.linalg.norm(target[free])),
-            float(force_scale or 0.0),
-            1.0,
-        )
+        # No implicit absolute tolerance in force units. At zero load use the
+        # supplied reference, or the first imbalance if there is no reference.
+        scale = max(float(force_norm(target[free])), float(force_scale or 0.0))
+        if not np.isfinite(scale):
+            raise ValueError("Unified Newton force norm is not representable.")
         residual_history: list[float] = []
         line_search_iterations = 0
         assembly_seconds = 0.0
@@ -641,6 +644,8 @@ class UnifiedNewtonEngine:
         stagnation_diagnostics: dict[str, Any] | None = None
 
         def add_robustness_diagnostics(details: dict[str, Any]) -> dict[str, Any]:
+            details["residual_scale"] = scale
+            details["absolute_force_tolerance"] = 0.0
             details["robustness"] = robustness_controller.configuration_diagnostics(
                 stagnation=stagnation_diagnostics,
                 line_search=line_search_events,
@@ -750,8 +755,12 @@ class UnifiedNewtonEngine:
                     reason=reason,
                     diagnostics=diagnostics,
                 )
-            residual_norm = float(np.linalg.norm(residual[free]))
-            relative = residual_norm / scale
+            residual_norm = float(force_norm(residual[free]))
+            if not np.isfinite(residual_norm):
+                raise ValueError("Unified Newton residual norm is not representable.")
+            if scale == 0.0:
+                scale = residual_norm
+            relative = residual_norm / scale if scale else 0.0
             residual_history.append(residual_norm)
             relative_residual_history.append(relative)
             stagnation_decision = robustness_controller.stagnation_decision(
@@ -805,6 +814,8 @@ class UnifiedNewtonEngine:
                         "load_factor": load_factor,
                         "iterations": iteration,
                         "relative_residual": relative,
+                        "residual_scale": scale,
+                        "absolute_force_tolerance": 0.0,
                         "termination_classification": "CONVERGED_RESIDUAL",
                         "residual_initial": residual_history[0],
                         "residual_final": residual_history[-1],
@@ -1068,6 +1079,8 @@ class UnifiedNewtonEngine:
                                     "load_factor": load_factor,
                                     "iterations": iteration,
                                     "relative_residual": relative,
+                                    "residual_scale": scale,
+                                    "absolute_force_tolerance": 0.0,
                                     "residual_initial": residual_history[0],
                                     "residual_final": residual_history[-1],
                                     "residual_history": tuple(residual_history),

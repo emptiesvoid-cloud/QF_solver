@@ -49,27 +49,62 @@ def rayleigh_damping_definition(
             "modal_damping_targets cannot be combined with rayleigh_alpha or rayleigh_beta."
         )
     targets = _modal_targets(raw_targets)
-    omegas = np.asarray([2.0 * math.pi * item["frequency_hz"] for item in targets])
-    ratios = np.asarray([item["damping_ratio"] for item in targets])
-    system = np.column_stack((0.5 / omegas, 0.5 * omegas))
-    try:
-        alpha, beta = np.linalg.solve(system, ratios)
-    except np.linalg.LinAlgError as exc:
-        raise InputValidationError(
-            "modal_damping_targets frequencies must be distinct."
-        ) from exc
-    tolerance = 1.0e-12 * max(abs(float(alpha)), abs(float(beta)), 1.0)
-    if alpha < -tolerance or beta < -tolerance:
+    low, high = sorted(targets, key=lambda item: item["frequency_hz"])
+    w1, w2 = (2.0 * math.pi * item["frequency_hz"] for item in (low, high))
+    if not math.isfinite(w2) or w1 == w2:
+        raise InputValidationError("modal_damping_targets frequencies must be distinct and finite.")
+    z1, z2 = low["damping_ratio"], high["damping_ratio"]
+    # Solve for dimensionless A = alpha/(2*w1), B = beta*w2/2.
+    # Comparing alpha and beta directly would mix inverse seconds and seconds.
+    r = w1 / w2
+    denominator = (1.0 - r) * (1.0 + r)
+    a = (z1 - r * z2) / denominator
+    b = (z2 - r * z1) / denominator
+    slack = 1.0e-12 * max(z1, z2)
+    if min(a, b) < -slack:
         raise InputValidationError(
             "modal_damping_targets produce a negative Rayleigh coefficient; "
             "choose physically compatible frequencies and damping ratios."
         )
+    alpha = max(a, 0.0) * w1 * 2.0
+    beta = max(b, 0.0) / w2 * 2.0
+    for omega, target in ((w1, z1), (w2, z2)):
+        reconstructed = 0.5 * (alpha / omega + beta * omega)
+        if not math.isclose(reconstructed, target, rel_tol=1.0e-12):
+            raise InputValidationError("Rayleigh coefficients cannot reproduce both modal_damping_targets.")
     return RayleighDampingDefinition(
-        max(float(alpha), 0.0),
-        max(float(beta), 0.0),
+        alpha,
+        beta,
         "rayleigh_fitted_to_modal_targets",
         tuple(targets),
     )
+
+
+def validate_load_function(params: dict[str, object]) -> None:
+    if any(key in params for key in ("load_table", "load_factors")):
+        return
+    kind = str(params.get("load_function", "constant")).lower()
+    supported = {"constant", "linear_ramp", "sine", "half_sine_pulse", "linear_chirp"}
+    if kind not in supported:
+        raise InputValidationError(
+            f"Unsupported dynamic load_function {kind!r}; allowed: {', '.join(sorted(supported))}."
+        )
+    required = {
+        "sine": ("load_frequency_hz",),
+        "half_sine_pulse": ("pulse_duration",),
+        "linear_chirp": ("chirp_start_hz", "chirp_end_hz", "chirp_duration"),
+    }.get(kind, ())
+    for key in required:
+        if key not in params:
+            raise InputValidationError(f"Dynamic load_function {kind!r} requires {key}.")
+        try:
+            value = float(params[key])
+        except (TypeError, ValueError) as exc:
+            raise InputValidationError(f"Dynamic parameter {key} must be numeric.") from exc
+        allow_zero = key in {"load_frequency_hz", "chirp_start_hz"}
+        if not np.isfinite(value) or value < 0.0 or (value == 0.0 and not allow_zero):
+            qualifier = "non-negative" if allow_zero else "positive"
+            raise InputValidationError(f"Dynamic parameter {key} must be finite and {qualifier}.")
 
 
 def normalized_load_histories(value: object, load_count: int | None = None) -> dict[str, list[Any]]:

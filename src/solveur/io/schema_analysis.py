@@ -185,6 +185,8 @@ class JsonSchemaAnalysisMixin:
             analysis_type = raw_type.lower()
             method = raw_method.lower() if raw_method is not None else None
             params = dict(value.get("parameters", {})) if isinstance(value.get("parameters", {}), Mapping) else {}
+            if "load_factors_by_load" in params and "load_factors_by_load" in value:
+                errors.append("Declare load_factors_by_load only once in analysis or analysis.parameters.")
             params.update({str(key): item for key, item in value.items() if key not in allowed})
         else:
             errors.append("analysis must be a string or an object.")
@@ -476,7 +478,7 @@ class JsonSchemaAnalysisMixin:
 
 
     def _validate_dynamic_load_function(self, params: Mapping[str, Any], errors: list[str]) -> None:
-        if any(key in params for key in ("load_table", "load_factors", "load_factors_by_load")):
+        if any(key in params for key in ("load_table", "load_factors")):
             return
         kind = params.get("load_function", "constant")
         allowed = {"constant", "linear_ramp", "sine", "half_sine_pulse", "linear_chirp"}

@@ -5325,7 +5325,13 @@
         "tests/unit/test_wpc01_r13_small_rotation_transfer.py::test_slave_patch_is_rejected_by_the_single_pair_experiment_contract",
         "tests/unit/test_wpc01_r13_small_rotation_transfer.py::test_slip_force_uses_same_mapping_and_existing_branch_transition",
         "tests/unit/test_wpc01_r13_small_rotation_transfer.py::test_stick_tangent_and_assembled_force_are_the_same_bstar_operator",
-        "tests/unit/test_wpc01_r13_small_rotation_transfer.py::test_zero_reference_gap_reduces_exactly_to_legacy_transfer"
+        "tests/unit/test_wpc01_r13_small_rotation_transfer.py::test_zero_reference_gap_reduces_exactly_to_legacy_transfer",
+        "tests/unit/test_final_audit_031.py::test_nodal_permutations_and_quadrature",
+        "tests/unit/test_final_audit_031.py::test_tet10_hidden_inversion_and_subdivision",
+        "tests/unit/test_final_audit_031.py::test_newton_force_units_and_unloading",
+        "tests/unit/test_final_audit_031.py::test_partial_history_fallback",
+        "tests/unit/test_final_audit_031.py::test_dimensionless_rayleigh_targets",
+        "tests/unit/test_final_audit_031.py::test_raw_supports_match_json"
       ],
       "optional_skips": {
         "tests/unit/test_code_aster_tet10_dynamic.py::test_tet10_dynamic_mesh_preserves_quadratic_connectivity_and_node_groups": "optional Gmsh dependency is not installed",
@@ -5346,7 +5352,7 @@
       },
       "module_sha256": {
         "tests/integration/test_031_solid_witnesses.py": "d2a9639dc33528526fffe50079bd11588e0848967ff2bb8f4f3959b42a964d51",
-        "tests/integration/test_api_and_cli.py": "b069a6331ddd19f38fed9590ed9228d34ee35547fe88ea6ea133b9bf002aaad0",
+        "tests/integration/test_api_and_cli.py": "3858ba9f4939b44d41300a0de077e77af6c8f442928a578612450e216475ddac",
         "tests/integration/test_beam2_corrective_cantilever.py": "40413819a65f68f0ecf9b9a3ccd2c42cf4216389eaaa0a93c47b52e315408122",
         "tests/integration/test_beam2_workflow.py": "0639a9a54b3e0577b76a07dcc34356146dcd7a70fd66acffabc7ad18371b2bad",
         "tests/integration/test_benchmark_cli.py": "546d7916ec9bad55959a85a7424557e8c74301e5b0eb7bf7ce0bfffe614e6708",
@@ -5581,7 +5587,7 @@
         "tests/unit/test_g12_lot2.py": "54d88e3833821bd1f820665a07ca82e62822c18e69b9ba7a2fb344c23e601584",
         "tests/unit/test_g13_external_correlations.py": "aa6f6cbfc4dc0aa9d3cbc19c780097d9d5e907ca363215a1b949ec2cb546af88",
         "tests/unit/test_g14_capability_coverage.py": "5e1053c69937c7b108dba0350279f5cef78557facb2d4f7f2af876ffe91d901b",
-        "tests/unit/test_gate_b_release_surface.py": "508006265195eb373c3ec5aeefd85ba58529bd0eb98cccc1cf731f4130dcda83",
+        "tests/unit/test_gate_b_release_surface.py": "ec40ada3eab7da3a925760d083a68d854feefe9304ffccc8c26c7cd0c2b8e281",
         "tests/unit/test_geometric_nonlinear_adaptive.py": "448bb535e961a3209aa4d9b9ffa49ee763d5813dd4983109ef1704145bd4fb54",
         "tests/unit/test_geometric_nonlinear_contracts.py": "7a65f430753dfb98a2a078ada6ab16d9b82af5c1877dcfc7c09c5e4cdedcfff0",
         "tests/unit/test_geometric_nonlinear_controls.py": "ac925aa2d15ef2467a4a982370f7458e407cc963ca10509aeebca1560a96bcb3",
@@ -5747,7 +5753,7 @@
         "tests/unit/test_nonlinear_state_transaction_contract.py": "a9c1daa6db2af59ead22282ea680830d5aa24fabf6586c0e630a9d20db2b224b",
         "tests/unit/test_normalize_public_sdist.py": "2fc6ce48f917418a55238ddf4ef9004c1ebadf395cbfca0fddb96b8d140db8ab",
         "tests/unit/test_observatory.py": "788a290a54a3f89d6342d472a151fa888b4412e4760bd5b6f142a9c8819ff47f",
-        "tests/unit/test_open_source_readiness.py": "3079482560c50ee79fe7be9c1e5900cd2edf1ecb78c5b607f30c278046ef200c",
+        "tests/unit/test_open_source_readiness.py": "26e49932847049ad3e44a08a300b630052254d6d60bd93df0b96e3b9b55af8d5",
         "tests/unit/test_orthotropic_additional_stress.py": "fc6827ee49f47348c3b268f16326fa61190f8d75a163cf01ccdcf820d53d8f45",
         "tests/unit/test_orthotropic_dynamic_large.py": "45e1016a935a7990bea8623711c520c60d5f5fdd89c19da4d70b92c1f0a93eb1",
         "tests/unit/test_orthotropic_external.py": "d16a1d048d0db8ff0ce5b6ccfefc33eea6d0e148e91353f428cf4de83c5fb10b",
@@ -5760,7 +5766,7 @@
         "tests/unit/test_p1_route_spring_rejections.py": "bc75a6ba9522ee13e51c698286d61bc5dfb9c2ce301e8d30b0f464bec0fbbf55",
         "tests/unit/test_p1_sparse_performance.py": "e3bf72ceb3b114925013b6d7f28ded7dbca46c5326d81a5f9fe6c87f1bcf113e",
         "tests/unit/test_pp04_public_documentation.py": "a99c6b0dc52b7bbadfb9106c6f651dc0f38b2731b76c82b316a76929713e7c6d",
-        "tests/unit/test_pp05_release_metadata.py": "3cae745a2681f766ace1cabed228e9ce8c85c1ad147ab9607eda93c3ca9edd81",
+        "tests/unit/test_pp05_release_metadata.py": "cf12c78d9cf51ab5634f3c7c3680cd4037f7d0c4012e537ad62d0d28e62812f5",
         "tests/unit/test_pp06_packaging_surface.py": "291d41c094c64e142ed9e8a5a922d1916c889e1a7bf1025b84cdf7a9e34e3d83",
         "tests/unit/test_prepared_dynamic_system.py": "aaadae37953e8e7601a49cee46b377c85c9180a07cb9ee5e59aa3ab4679ad16b",
         "tests/unit/test_public_3d_dataset.py": "9d6409f1ad55b5d9f5ef14f465cfd0cd375b8b8aa8a1227912fe54c19fa90cbf",
@@ -5770,7 +5776,7 @@
         "tests/unit/test_public_package_plan.py": "a9dcd880485b77e4f88a94dd08ff6e6a673c0c07c8828e6952adc567369473f5",
         "tests/unit/test_public_release_audit.py": "53c431ea88c1bd24dca44ef626aa8f656afc6393c564d33a4e3cec96f5eec3be",
         "tests/unit/test_public_volumetric_dataset.py": "86c7543686a9139dd662d247b1543e4fb96195f2a1e03dfa8366eb6527043ebc",
-        "tests/unit/test_publication_metadata_gate.py": "d48e05fa593eadb7fcdf8859fe792614b65337ac0e92e3cbec77e9187a4e8352",
+        "tests/unit/test_publication_metadata_gate.py": "4ffcb37704da79657ad11f429e71a236098769dd0e4e5d31a5a4c5aca0849399",
         "tests/unit/test_pypi_030_profile.py": "4717f63a501ae72db43b67be1808ff6510fc254cbb8a14987b1c589114e93b85",
         "tests/unit/test_pypi_release_workflow.py": "1e773b1eb4155b179ea1731e40aaa9acc2855d8bd57f91d82a09e8ed7d587938",
         "tests/unit/test_qf031_dynamic_modal.py": "a0041260d6154b9c78d0ea9885220bc64bb3b51af9161424c2d1afe433c59119",
@@ -5829,7 +5835,7 @@
         "tests/unit/test_step2b_qualification_reconciliation.py": "cb8ab1290655a920667c3dbfa061fe439fe9179a8b4a615e5e25a805673e779c",
         "tests/unit/test_step2d_stable_metadata.py": "e69bd494028917957f295d7004a3586fd526264ad694fa06041cc636f2b50e07",
         "tests/unit/test_tet10_compensated_update.py": "890002e97c067a6519b8a2e9c6908a33db1cf99bf67706a7d78577f785d0a2cb",
-        "tests/unit/test_tet10_element.py": "c97fc06d6c3d032b3eb53c70ae807a9740f26be4135c8da85c1a7cb05200ec02",
+        "tests/unit/test_tet10_element.py": "319f381240a521868e388e9db889ce0b3c862e48a6ac795f45b220c620347d60",
         "tests/unit/test_tet10_near_incompressible.py": "ec0f7d839c9820d217fbb052e37462199ad15f601139d05eddca2861d66fdba7",
         "tests/unit/test_tet10_review_record.py": "65f2db6f5aa21b0184f64183d956cc628cff5725805e85a868ca2ccb30964fb1",
         "tests/unit/test_tet4_element.py": "67622d239f1deb2035cfda61e3eec725bccb907c6dc67ef31f3725a7d29c13ae",
@@ -5964,7 +5970,8 @@
         "tests/unit/test_wp21_release.py": "83ac64188a479cab37a922b511143aa7a0fbe8587228ddf604368470057597ad",
         "tests/unit/test_wp_e01m_hencky_material_point.py": "cdd2651e9427c0e64284a75671d83d4f14cdd916a979759be0422f44dde84bfc",
         "tests/unit/test_wp_e01q_hencky_tangent.py": "a99bcc6ea32bff3e2a669d2923380033f23e587aab95f612ab4047f98b7d7b50",
-        "tests/unit/test_wpc01_r13_small_rotation_transfer.py": "7c6ec66a9b9b37f9c86e8837b782357cc991751b3738168c1df4c6eb35d4d630"
+        "tests/unit/test_wpc01_r13_small_rotation_transfer.py": "7c6ec66a9b9b37f9c86e8837b782357cc991751b3738168c1df4c6eb35d4d630",
+        "tests/unit/test_final_audit_031.py": "72acc1dee6b001e681a08023825a76098dcf543a5b18c85a599bd012de52b11c"
       },
       "partitions": {
         "remaining-software": [
@@ -11285,7 +11292,13 @@
           "tests/unit/test_qf031_numerical.py::test_timeout_keeps_completed_checks_and_never_waives_failure[2.0]",
           "tests/unit/test_qf031_numerical.py::test_unrepresentable_spectral_target_is_refused[1e+250]",
           "tests/unit/test_qf031_numerical.py::test_unrepresentable_spectral_target_is_refused[1e-250]",
-          "tests/unit/test_qf031_numerical.py::test_unrepresentable_spectral_target_is_refused[inf]"
+          "tests/unit/test_qf031_numerical.py::test_unrepresentable_spectral_target_is_refused[inf]",
+          "tests/unit/test_final_audit_031.py::test_nodal_permutations_and_quadrature",
+          "tests/unit/test_final_audit_031.py::test_tet10_hidden_inversion_and_subdivision",
+          "tests/unit/test_final_audit_031.py::test_newton_force_units_and_unloading",
+          "tests/unit/test_final_audit_031.py::test_partial_history_fallback",
+          "tests/unit/test_final_audit_031.py::test_dimensionless_rayleigh_targets",
+          "tests/unit/test_final_audit_031.py::test_raw_supports_match_json"
         ],
         "tet4": [
           "tests/unit/test_public_api_contract.py::test_minimal_documented_workflow_is_executable",
@@ -11300,7 +11313,7 @@
           "tests/integration/test_examples.py::test_modal_example_solves_through_api_and_cli"
         ]
       },
-      "development_review": "0.3.1 additions require independently authenticated candidate admission."
+      "development_review": "0.3.1 additions require independently authenticated candidate admission. Six analytic post-processing and input regressions added to local-numerical. No additional FEM case. The new source and catalogue require separate admission."
     },
     "quality-p0": {
       "state": "REVIEWED_RELEASE_CI",
@@ -11431,7 +11444,7 @@
         "tests/documentation/test_docs_generation.py::test_generated_manifest_hashes_and_images_are_valid": "optional controlled V&V evidence corpus is not installed"
       },
       "module_sha256": {
-        "tests/documentation/test_docs_generation.py": "226d9b8dee7abbf7f86955e4a0f4eef1246ba020d846620cbf5c793e83a8ef38"
+        "tests/documentation/test_docs_generation.py": "e7dcfbb356df71eaec6bebe321ee050f55f229352997f5be436017b2e4ee5e4c"
       }
     },
     "docs-packaging": {

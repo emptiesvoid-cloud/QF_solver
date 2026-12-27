@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 import logging
 from typing import Any
@@ -169,20 +170,34 @@ class FiniteElementModel:
                     material=str(item["material"]),
                 )
             )
+        if fixed_dofs is not None and not isinstance(fixed_dofs, list):
+            raise InputValidationError("fixed_dofs must be a list.")
+        parsed_fixed = []
         for index, item in enumerate(fixed_dofs or []):
+            path = f"fixed_dofs[{index}]"
+            if not isinstance(item, Mapping):
+                raise InputValidationError(f"{path} must be an object.")
             unsupported = set(item) - {"node", "dofs"}
             if unsupported:
                 raise InputValidationError(
                     f"fixed_dofs[{index}] contains unsupported fields {sorted(unsupported, key=str)}; "
                     "fixed_dofs impose zero displacement only."
                 )
-        parsed_fixed = [
-            BoundaryCondition(
-                node=int(item["node"]),
-                dofs=tuple(normalize_dof_name(dof) for dof in item["dofs"]),
-            )
-            for item in fixed_dofs or []
-        ]
+            node = item.get("node")
+            if isinstance(node, bool) or not isinstance(node, (int, np.integer)) or not 0 <= node < len(nodes):
+                raise InputValidationError(f"{path}.node must be an integer node index within the mesh.")
+            dofs = item.get("dofs")
+            if not isinstance(dofs, list) or not dofs:
+                raise InputValidationError(f"{path}.dofs must be a non-empty list.")
+            names = []
+            for dof in dofs:
+                if isinstance(dof, str) and dof.upper() in DOF_ORDER:
+                    names.append(dof.upper())
+                elif isinstance(dof, (int, np.integer)) and not isinstance(dof, bool) and 0 <= dof < len(DOF_ORDER):
+                    names.append(DOF_ORDER[int(dof)])
+                else:
+                    raise InputValidationError(f"{path}.dofs contains an invalid degree of freedom.")
+            parsed_fixed.append(BoundaryCondition(node=int(node), dofs=tuple(names)))
         parsed_loads: list[NodalLoad] = []
         for index, item in enumerate(loads or []):
             raw_value = item.get("value")

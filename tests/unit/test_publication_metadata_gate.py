@@ -180,8 +180,8 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
     assert 'version = "0.3.1"' in project
     assert '"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"' in project
     assert '"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"' in project
-    assert "QF Solver 0.3.1 is an unpublished corrective candidate" in readme
-    assert "QF Solver 0.3.0 is a bounded release" in readme
+    assert "QF Solver 0.3.1 corrects stress recovery" in readme
+    assert "QF Solver 0.3.1 is a bounded release" in readme
     assert citation["version"] == "0.3.1"
     assert "10.5281/zenodo.22697897" in citation["message"]
     assert "without asserting a release date or version DOI" in citation["message"]
@@ -280,10 +280,10 @@ def test_unpublished_031_requires_corrective_scope_and_published_history(tmp_pat
 
     readme = tmp_path / "README.md"
     readme.write_text(
-        readme.read_text(encoding="utf-8").replace("an unpublished corrective candidate", "a major release"),
+        readme.read_text(encoding="utf-8").replace("corrects stress recovery", "adds capabilities"),
         encoding="utf-8",
     )
-    assert any("corrective candidate scope" in failure for failure in
+    assert any("corrective maintenance scope" in failure for failure in
                check_publication_metadata(tmp_path, "v0.3.1", "PRE_PUBLICATION"))
 
 

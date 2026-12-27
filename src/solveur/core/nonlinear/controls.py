@@ -102,6 +102,7 @@ class NonlinearStep:
     arc_length_branch_direction: int | None = None
     arc_length_direction_alignment: float | None = None
     arc_length_constraint_residual: float | None = None
+    residual_scale: float | None = None
 
     def to_dict(self) -> dict[str, float | int | bool | str | None]:
         return {
@@ -109,6 +110,7 @@ class NonlinearStep:
             "load_factor": self.load_factor,
             "iterations": self.iterations,
             "residual_norm": self.residual_norm,
+            "residual_scale": self.residual_scale,
             "relative_residual": self.relative_residual,
             "line_search_reductions": self.line_search_reductions,
             "min_line_search_factor": self.min_line_search_factor,

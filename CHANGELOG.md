@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.3.1 - Corrective candidate (not published)
+## 0.3.1 - Corrective maintenance
+
+- Evaluate memoryless TET10 nodal fields on Duffy routes at the physical
+  nodes and bound the Jacobian sign throughout the tetrahedron.
+- Remove the one-unit Newton residual floor. Validate partial Newmark
+  histories, Rayleigh target compatibility and raw Python supports.
+- Describe the code and original examples in distribution license metadata.
 
 - Correct BEAM2 torsional inertia and local shear recovery and restore
   objectivity for the small-strain isotropic nonlinear elastic law.
@@ -13,7 +19,7 @@
   report the disk-only gyroscopic scope.
 - Avoid repeated HEX8 geometry calculations within Gauss-point assembly.
 
-See the [release notes](docs/whats-new/0.3.1-draft.md), the
+See the [release notes](docs/whats-new/0.3.1.md), the
 [0.3.0 erratum](docs/whats-new/0.3.0-erratum.md) and
 [development witnesses](docs/verification/external-audit-031.md).
 

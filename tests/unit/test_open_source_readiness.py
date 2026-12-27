@@ -30,7 +30,8 @@ def test_publication_governance_files_and_package_urls_exist() -> None:
 
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     assert project["name"] == "qf-solver"
-    assert project["license"] == "Apache-2.0"
+    assert project["license"] == "Apache-2.0 AND CC-BY-4.0"
+    assert {"LICENSE", "LICENSE-DOCS", "NOTICE", "THIRD_PARTY_LICENSES.md"} == set(project["license-files"])
     assert "LICENSE" in project["license-files"]
     assert (ROOT / "LICENSE").is_file()
     assert (ROOT / "LICENSE-DOCS").is_file()

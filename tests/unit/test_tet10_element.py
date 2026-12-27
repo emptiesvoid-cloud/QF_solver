@@ -230,7 +230,7 @@ def test_tet10_curved_recovery_preserves_affine_stress_field():
     result = StressPostProcessor().element_results(model, model.dof_manager(), displacement)[0]
 
     assert len(result["integration_points"]) == 64
-    assert result["nodal_results"][0]["method"] == "linear_barycentric_least_squares"
+    assert result["nodal_results"][0]["method"] == "nodal_constitutive_evaluation"
     for row in result["nodal_results"]:
         np.testing.assert_allclose(row["stress"], expected_stress, rtol=1.0e-11, atol=1.0e-8)
 

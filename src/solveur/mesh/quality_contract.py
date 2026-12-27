@@ -15,6 +15,7 @@ from solveur.elements.solid.hex8 import Hex8Element
 from solveur.elements.solid.hex_jacobian import hex_jacobian_status
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.tet10 import Tet10Element
+from solveur.elements.solid.tet10_jacobian import tet10_jacobian_status
 from solveur.mesh.quality import MeshQuality, MeshQualityThresholds
 
 QUALITY_CONTRACT_VERSION = "1.0"
@@ -411,11 +412,12 @@ def assess_element(
     if certificate is not None and not certificate["valid"]:
         fatal.append("WEDGE6_JACOBIAN_CERTIFICATE_INVALID")
     is_hex = family in {"HEX8", "HEX8_L1_EXPERIMENTAL", "HEX8_EAS_EXPERIMENTAL", "HEX20"}
-    if is_hex:
-        status = hex_jacobian_status(values)
+    if is_hex or family == "TET10":
+        status = hex_jacobian_status(values) if is_hex else tet10_jacobian_status(values)
         metrics["jacobian_certificate"] = status
         if status != "POSITIVE":
-            fatal.append(f"HEX_JACOBIAN_{status}")
+            prefix = "HEX" if is_hex else "TET10"
+            fatal.append(f"{prefix}_JACOBIAN_{status}")
             if positive:
                 orientation = "INCONSISTENT" if status == "NONPOSITIVE" else "UNAVAILABLE"
             positive = False
@@ -440,6 +442,10 @@ def assess_element(
         "thresholds": "legacy MeshQualityThresholds; diagnostic warnings only" if warnings else "none; no universal threshold applied",
         "conditioning": "not estimated; no universal conditioning cutoff",
     }
+    if family == "TET10":
+        provenance["jacobian_certificate"] = (
+            "Exact cubic Bernstein bounds on the closed tetrahedron. Min/max diagnostics use lattice samples."
+        )
     if is_hex:
         provenance["jacobian_certificate"] = (
             "Exact tensor Bernstein bounds on [-1,1]^3, degree "

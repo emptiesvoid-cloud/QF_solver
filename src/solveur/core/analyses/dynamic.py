@@ -19,6 +19,7 @@ from solveur.core.analyses.dynamic_checkpoint import (
 from solveur.core.analyses.dynamic_controls import (
     component_load_factors,
     rayleigh_damping_definition,
+    validate_load_function as _validate_load_function,
     validate_per_load_factors,
 )
 from solveur.core.analyses.dynamic_history import history_row, validated_history_probes, validated_shell_stress_probes
@@ -66,6 +67,7 @@ class NewmarkDynamicSolver:
             model.analysis.parameters,
             "dynamic_residual_failure_tolerance",
         )
+        _validate_load_function(model.analysis.parameters)
         report = self.validator.validate(model)
         if report.status == "FAIL":
             raise MeshValidationError("Mesh validation failed: " + "; ".join(report.errors))
@@ -86,7 +88,6 @@ class NewmarkDynamicSolver:
 
         dt, steps, beta, gamma = _validated_newmark_parameters(params)
         _validate_load_table(params.get("load_table"))
-        _validate_load_function(params)
         history_probes = validated_history_probes(dofs, params.get("history_probes", []))
         shell_stress_probes = validated_shell_stress_probes(
             model,
@@ -495,7 +496,9 @@ class NewmarkDynamicSolver:
         if kind == "linear_ramp":
             return min(time / max(steps * dt, dt), 1.0)
         if kind == "sine":
-            frequency = float(params.get("load_frequency_hz", 1.0))
+            if "load_frequency_hz" not in params:
+                raise InputValidationError("Dynamic load_function sine requires load_frequency_hz.")
+            frequency = float(params["load_frequency_hz"])
             return math.sin(2.0 * math.pi * frequency * time)
         if kind == "half_sine_pulse":
             duration = float(params["pulse_duration"])
@@ -509,6 +512,8 @@ class NewmarkDynamicSolver:
             sweep_rate = (stop - start) / duration
             phase = 2.0 * math.pi * (start * time + 0.5 * sweep_rate * time**2)
             return math.sin(phase)
+        if kind != "constant":
+            raise InputValidationError(f"Unsupported dynamic load_function {kind!r}.")
         return 1.0
 
     def _dynamic_load(
@@ -688,33 +693,6 @@ def _validate_load_table(value: object | None) -> None:
         if not np.isfinite(time) or not np.isfinite(factor) or time < 0.0 or time <= previous:
             raise InputValidationError("Dynamic load_table times must be finite, non-negative and strictly increasing.")
         previous = time
-
-
-def _validate_load_function(params: dict[str, object]) -> None:
-    if any(key in params for key in ("load_table", "load_factors", "load_factors_by_load")):
-        return
-    kind = str(params.get("load_function", "constant")).lower()
-    supported = {"constant", "linear_ramp", "sine", "half_sine_pulse", "linear_chirp"}
-    if kind not in supported:
-        raise InputValidationError(
-            f"Unsupported dynamic load_function {kind!r}; allowed: {', '.join(sorted(supported))}."
-        )
-    required = {
-        "sine": ("load_frequency_hz",),
-        "half_sine_pulse": ("pulse_duration",),
-        "linear_chirp": ("chirp_start_hz", "chirp_end_hz", "chirp_duration"),
-    }.get(kind, ())
-    for key in required:
-        if key not in params:
-            raise InputValidationError(f"Dynamic load_function {kind!r} requires {key}.")
-        try:
-            value = float(params[key])
-        except (TypeError, ValueError) as exc:
-            raise InputValidationError(f"Dynamic parameter {key} must be numeric.") from exc
-        allow_zero = key in {"load_frequency_hz", "chirp_start_hz"}
-        if not np.isfinite(value) or value < 0.0 or (value == 0.0 and not allow_zero):
-            qualifier = "non-negative" if allow_zero else "positive"
-            raise InputValidationError(f"Dynamic parameter {key} must be finite and {qualifier}.")
 
 
 def _checkpoint_signature_payload(model: FiniteElementModel) -> dict[str, object]:
