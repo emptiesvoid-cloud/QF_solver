@@ -18,8 +18,8 @@ PIN = "e7df10965db489550c5bea9891625444c4ca602ae142acb8aec85565dccf85be"
 SCIENCE = "8aa038b647d4a6c30b3cac47337ba871c7f75f64"
 TESTS = "8aa038b647d4a6c30b3cac47337ba871c7f75f64"
 PRIOR_GOVERNANCE = "671dcc24bf65b4a01cc55701952e23f86c5f70fa"
-PREVIOUS_HEAD = "903bc5140bdcc9345773813f0eb8af695c509c28"
-PREVIOUS_PREFLIGHT = 52059707043
+PREVIOUS_HEAD = "f062ee47f62fee041704062412f9116f1a5dc8bd"
+PREVIOUS_PREFLIGHT = 52066780574
 GOVERNANCE = "ci/qf-031-final-governance"
 WORKFLOW = ".github/workflows/qf-031-r6.yml"
 WP13 = "qualification/0_2_12/wp13_compatibility_nodeids.json"
@@ -183,7 +183,7 @@ def check_source(source, plan, *, detached=True):
 
 def campaign_identity(governance, tree, head, number, run_id, workflow_digest, review_digest, mandate_digest):
     return dict(schema="qf-031-owner/1", repository=REPOSITORY, event="pull_request", action="synchronize",
-                before=PREVIOUS_HEAD, tests=TESTS, tests_tree=contract()["tests"]["tree"], previous_run=52059707061,
+                before=PREVIOUS_HEAD, tests=TESTS, tests_tree=contract()["tests"]["tree"], previous_run=52066780498,
                 previous_preflight=PREVIOUS_PREFLIGHT,
                 ref=f"refs/pull/{number}/merge", pr=number, base=AUDITED_BASE, base_ref="working_0.3.1",
                 head_ref=GOVERNANCE, head=head, parents=[AUDITED_BASE, head], sha=governance, tree=tree,
@@ -202,7 +202,7 @@ def verify_event(manifest, event, env, root=ROOT):
     run_id = int(env["GITHUB_RUN_ID"])
     require(type(number) is int and number == 228 and run_id > 0
             and run_id not in (51941923397, 51948026189, 51956526881, 51974492479, 51981602832,
-                               52053725363, 52055520113, 52059707061, PREVIOUS_PREFLIGHT)
+                               52053725363, 52055520113, 52059707061, 52066780498, PREVIOUS_PREFLIGHT)
             and pr["head"]["ref"] == GOVERNANCE
             and pr["base"]["sha"] == AUDITED_BASE and pr["base"]["ref"] == "working_0.3.1"
             and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"]

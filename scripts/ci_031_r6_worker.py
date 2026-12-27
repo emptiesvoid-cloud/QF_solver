@@ -8,8 +8,12 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from ci_031_r6_contract import AUDITED_BASE, TESTS, contract, read, require, rev, save, selections, sha
-from ci_main_reviewed_suite import ExactSuite, PartitionEvidence, SCOPE
+# Spawn re-executes this file with pytest's inherited sys.path. At that
+# point science/scripts may precede governance/scripts and export an older
+# suite API. A child only needs its own target, never the CI entry point.
+if __name__ != "__mp_main__":
+    from ci_031_r6_contract import AUDITED_BASE, TESTS, contract, read, require, rev, save, selections, sha
+    from ci_main_reviewed_suite import ExactSuite, PartitionEvidence, SCOPE
 
 
 def commands(stage, scratch):

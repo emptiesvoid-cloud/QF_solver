@@ -128,8 +128,45 @@ class SpawnEvidence:
             self.record(failure=report.when, stderr=report.capstderr[-3072:])
 
 
+def probe_spawn(science_scripts, output):
+    """Recreate the conflicting path order with a real, non-solver spawn."""
+    import __main__
+    import multiprocessing as mp
+    import tempfile
+
+    scripts = Path(__file__).resolve().parent
+    worker = scripts / "ci_031_r6_worker.py"
+    # This isolated process reproduces the path order inherited from pytest.
+    sys.path.insert(0, str(science_scripts.resolve(strict=True)))
+    import ci_main_reviewed_suite as shadow
+    if (Path(shadow.__file__).resolve() != (science_scripts / "ci_main_reviewed_suite.py").resolve()
+            or hasattr(shadow, "validate_scope_entry")):
+        raise RuntimeError("expected the frozen, older suite on the child path")
+    __main__.__file__ = str(worker)
+    ctx = mp.get_context("spawn")
+    sizes = [32, 262144]
+    with tempfile.TemporaryDirectory() as tmp:
+        for size in sizes:
+            dst = Path(tmp) / str(size)
+            payload = bytes(range(32)) * (size // 32)
+            child = ctx.Process(target=dst.write_bytes, args=(payload,))
+            child.start()
+            child.join(20)
+            if child.is_alive():
+                child.kill()
+                child.join()
+                raise RuntimeError("spawn timeout")
+            if child.exitcode != 0 or dst.read_bytes() != payload:
+                raise RuntimeError("child did not finish")
+            child.close()
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump({"shadowed": True, "sizes": sizes, "exits": [0, 0]}, stream)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "probe":
+    if sys.argv[1] == "spawn":
+        probe_spawn(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif sys.argv[1] == "probe":
         synthetic(Path(sys.argv[2]))
     else:
         control(sys.argv[1])
