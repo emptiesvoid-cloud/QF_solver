@@ -188,12 +188,23 @@ def test_end_moment_cantilever_refinement() -> None:
             previous = ratio
 
 
-def test_tapered_wedge_json_example() -> None:
+def test_tapered_wedge_json_example(tmp_path) -> None:
     from pathlib import Path
+    from xml.etree import ElementTree
 
     from solveur.api.public import load_model, solve_model
+    from solveur.io.vtu_writer import VtuResultWriter
 
-    result = solve_model(load_model(Path(__file__).parents[2] / "examples/wedge6_032.json"))
+    model = load_model(Path(__file__).parents[2] / "examples/wedge6_032.json")
+    result = solve_model(model)
+    path = tmp_path / "prism.vtu"
+    VtuResultWriter().write(result, model, path)
+    grid = ElementTree.parse(path)
+    assert grid.findtext(".//Cells/DataArray[@Name='types']") == "13"
+    assert grid.findtext(".//Cells/DataArray[@Name='connectivity']") == "0 1 2 3 4 5"
+    text = grid.findtext(".//PointData/DataArray[@Name='Displacement']")
+    assert text
+    np.testing.assert_allclose(np.fromstring(text, sep=" "), result.displacements, rtol=5e-12, atol=1e-15)
     assert result.status == "PASS" and result.element_count == 1
     assert result.displacements[11] > 0.0
     assert result.audit.equilibrium["force_balance_relative_error"] < 1e-12

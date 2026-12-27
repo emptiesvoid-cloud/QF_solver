@@ -62,15 +62,33 @@ def test_tapered_mass_matches_analytic_moments() -> None:
                                atol=2e-15, rtol=2e-14)
 
 
+def test_mass_with_triangle_dependent_jacobian() -> None:
+    # x=r, y=s, Z=z*(1+r+2s). The physical volume factor is L0 + 2 L1 + 3 L2.
+    nodes = np.array([(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 0, 2), (0, 1, 3)], dtype=float)
+    element = Wedge6Element(SolidMaterial(E=100.0, nu=0.25, density=1.0))
+    expected = np.zeros((6, 6))
+    for i, j in np.ndindex(6, 6):
+        line = 1 / 3 if i // 3 == j // 3 else 1 / 6
+        for k, height in enumerate((1, 2, 3)):
+            powers = np.bincount([i % 3, j % 3, k], minlength=3)
+            triangle = np.prod([factorial(int(power)) for power in powers]) / factorial(5)
+            expected[i, j] += line * height * triangle
+    np.testing.assert_allclose(element.mass(nodes), np.kron(expected, np.eye(3)), atol=2e-15, rtol=2e-14)
+    np.testing.assert_allclose(expected.sum(), 1.0, atol=1e-15)
+
+
 def test_tapered_mass_and_stiffness_cyclic_permutation() -> None:
     element = Wedge6Element(SolidMaterial(E=100.0, nu=0.25, density=7.0))
     nodes = _tapered_nodes()
-    permutation = np.asarray((1, 2, 0, 4, 5, 3))
-    dofs = (3 * permutation[:, None] + np.arange(3)).reshape(-1)
     for operation in (element.mass, element.stiffness):
         original = operation(nodes)
-        permuted = operation(nodes[permutation])
-        np.testing.assert_allclose(permuted, original[np.ix_(dofs, dofs)], atol=5e-14, rtol=2e-13)
+        for shift in range(3):
+            lower = np.roll(np.arange(3), shift)
+            # Reversing both triangle orientation and thickness preserves det J.
+            for permutation in (np.r_[lower, lower + 3], np.r_[lower[::-1] + 3, lower[::-1]]):
+                dofs = (3 * permutation[:, None] + np.arange(3)).reshape(-1)
+                permuted = operation(nodes[permutation])
+                np.testing.assert_allclose(permuted, original[np.ix_(dofs, dofs)], atol=5e-14, rtol=2e-13)
 
 
 def test_affine_strain_on_tapered_prism() -> None:
