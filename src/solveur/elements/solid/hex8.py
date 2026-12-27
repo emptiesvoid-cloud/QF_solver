@@ -11,6 +11,7 @@ from solveur.elements.solid.common import (
     validate_coords_shape,
     von_mises_3d,
 )
+from solveur.elements.solid.hex_jacobian import require_positive_jacobian
 from solveur.materials.solid import SolidConstitutiveMaterial
 
 _GAUSS_COORDINATE = 1.0 / np.sqrt(3.0)
@@ -99,6 +100,8 @@ class Hex8Element:
             minimum = float(np.min(determinants))
             raise ValueError(f"Invalid HEX8 Jacobian determinant {minimum:.6e}.")
 
+        require_positive_jacobian(coords)
+
     @classmethod
     def b_matrix(cls, coords: np.ndarray, point: tuple[float, float, float] | np.ndarray) -> tuple[np.ndarray, float]:
         cls.validate_geometry(coords)
@@ -124,6 +127,7 @@ class Hex8Element:
         determinants = np.asarray([entry[3] for entry in geometry])
         if np.any(~np.isfinite(determinants)) or np.any(determinants <= tolerance):
             raise ValueError(f"Invalid HEX8 Jacobian determinant {float(np.min(determinants)):.6e}.")
+        require_positive_jacobian(coords)
         data = []
         for point, derivatives, jacobian, determinant in geometry:
             gradients = derivatives @ np.linalg.inv(jacobian).T

@@ -14,6 +14,7 @@ from solveur.io.schema_values import (
     is_numeric_matrix as _is_numeric_matrix,
     is_numeric_vector as _is_numeric_vector,
 )
+from solveur.materials.beam import resolve_beam_shear_modulus
 
 
 
@@ -96,13 +97,21 @@ class JsonSchemaAnalysisMixin:
 
     @staticmethod
     def _validate_beam_material(path: str, material: Mapping[str, Any], errors: list[str]) -> None:
-        if "G" not in material and "nu" not in material:
-            errors.append(f"{path} requires G or nu.")
+        elastic_scalars = ("E", "G", "nu")
         for field in ("E", "G", "A", "Iy", "Iz", "J", "kappa_y", "kappa_z"):
             if field in material and _is_number(material[field]) and float(material[field]) <= 0.0:
                 errors.append(f"{path}.{field} must be positive.")
-        if "nu" in material and _is_number(material["nu"]) and not -1.0 < float(material["nu"]) < 0.5:
-            errors.append(f"{path}.nu must satisfy -1 < nu < 0.5.")
+        if "G" not in material and "nu" not in material:
+            errors.append(f"{path} requires G or nu.")
+        elif "E" in material and all(_is_number(material[field]) for field in elastic_scalars if field in material):
+            young = float(material["E"])
+            shear = float(material["G"]) if "G" in material else None
+            nu = float(material["nu"]) if "nu" in material else None
+            if young > 0.0 and (shear is None or shear > 0.0):
+                try:
+                    resolve_beam_shear_modulus(young, G=shear, nu=nu)
+                except ValueError as exc:
+                    errors.append(f"{path}: {exc}")
         for field in ("density", "rho"):
             if field in material and _is_number(material[field]) and float(material[field]) < 0.0:
                 errors.append(f"{path}.{field} must be non-negative.")
@@ -110,7 +119,7 @@ class JsonSchemaAnalysisMixin:
             direction = material["reference_vector"]
             if not _is_numeric_vector(direction, 3):
                 errors.append(f"{path}.reference_vector must contain exactly 3 finite numbers.")
-            elif sum(float(value) ** 2 for value in direction) <= 1.0e-28:
+            elif not any(direction):
                 errors.append(f"{path}.reference_vector must be non-zero.")
 
 

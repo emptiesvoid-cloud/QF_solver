@@ -10,12 +10,14 @@ import sys
 from pathlib import Path
 
 APPROVED_BRANCHES = {"main", "0.3.0"}
+QF_031_DISPATCH_REF = "refs/heads/working_0.3.1"
 APPROVED_REFS = {f"refs/heads/{branch}" for branch in APPROVED_BRANCHES}
 WORKFLOWS = (".github/workflows/quality.yml", ".github/workflows/docs-tests.yml")
 
 
 def check(
-    root: Path, event: dict, manifest: dict, runtime: dict, *, allowed_untracked: tuple[str, ...] = (),
+    root: Path, event: dict, manifest: dict, runtime: dict, *,
+    allowed_untracked: tuple[str, ...] = (), allow_031_dispatch: bool = False,
 ) -> None:
     def git(*args: str) -> str:
         return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=root, text=True).strip()
@@ -76,9 +78,16 @@ def check(
         if git("rev-parse", "HEAD^{tree}") != manifest.get("tree"):
             raise ValueError("push tree mismatch")
     else:
-        if runtime.get("ref") not in APPROVED_REFS or git("rev-parse", "HEAD^{tree}") != manifest.get("tree"):
+        ref = runtime.get("ref")
+        candidate_dispatch = allow_031_dispatch and ref == QF_031_DISPATCH_REF
+        if (ref not in APPROVED_REFS and not candidate_dispatch) or git("rev-parse", "HEAD^{tree}") != manifest.get("tree"):
             raise ValueError("manual CI dispatch is limited to an approved branch tree")
-        if runtime["ref"] == "refs/heads/0.3.0":
+        if candidate_dispatch:
+            if event.get("ref") not in {ref, ref.removeprefix("refs/heads/")}:
+                raise ValueError("0.3.1 dispatch event branch differs from the runtime")
+            if event.get("inputs", {}).get("release_031_sha") != merge:
+                raise ValueError("0.3.1 dispatch input differs from the checked out commit")
+        if ref == "refs/heads/0.3.0" or candidate_dispatch:
             privacy_base = event.get("inputs", {}).get("privacy_base_sha")
             if not privacy_base or privacy_base != manifest.get("privacy_base_sha"):
                 raise ValueError("dispatch privacy base differs from the approved manifest")
@@ -113,7 +122,9 @@ def authenticate_manifest(raw: bytes, secret: str, signature: str) -> dict:
     return result
 
 
-def load_approved_manifest(root: Path, *, allowed_untracked: tuple[str, ...] = ()) -> dict:
+def load_approved_manifest(
+    root: Path, *, allowed_untracked: tuple[str, ...] = (), allow_031_dispatch: bool = False,
+) -> dict:
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     inline = os.environ.get("QF_APPROVED_IDENTITY_MANIFEST_JSON")
     path = os.environ.get("QF_APPROVED_IDENTITY_MANIFEST")
@@ -124,7 +135,8 @@ def load_approved_manifest(root: Path, *, allowed_untracked: tuple[str, ...] = (
     runtime = {"event": os.environ.get("GITHUB_EVENT_NAME"), "repository": os.environ.get("GITHUB_REPOSITORY"),
                "ref": os.environ.get("GITHUB_REF"), "sha": os.environ.get("GITHUB_SHA"),
                "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
-    check(root, event, manifest, runtime, allowed_untracked=allowed_untracked)
+    check(root, event, manifest, runtime, allowed_untracked=allowed_untracked,
+          allow_031_dispatch=allow_031_dispatch)
     return manifest
 
 

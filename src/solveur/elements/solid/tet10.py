@@ -13,7 +13,7 @@ from solveur.elements.solid.common import (
     von_mises_3d,
 )
 from solveur.elements.solid.quadrature import tetra_duffy_rule, tetra_lattice_points
-from solveur.materials.solid import SolidConstitutiveMaterial
+from solveur.materials.solid import NonlinearSolidMaterial, SolidConstitutiveMaterial
 
 
 class Tet10Element:
@@ -216,10 +216,28 @@ class Tet10Element:
     def nonlinear_integration_rule(
         self,
     ) -> tuple[tuple[tuple[float, float, float, float], float], ...]:
-        """Return the selected rule for stateful constitutive integration."""
+        """Return the material rule, including the opt-in stateful J2 choice."""
+        if self._cubic_response:
+            return tetra_duffy_rule(4)
         if self.nonlinear_quadrature == "code_aster_5":
             return self.code_aster_integration_rule()
         return self.hammer_integration_rule()
+
+    @property
+    def _cubic_response(self) -> bool:
+        return isinstance(self.material, NonlinearSolidMaterial) and self.material.hardening > 0.0
+
+    def constitutive_integration_rule(
+        self, coords: np.ndarray,
+    ) -> tuple[tuple[tuple[float, float, float, float], float], ...]:
+        """Choose the same force, tangent and recovery points for a given law."""
+        if hasattr(self.material, "stress_tangent_state"):
+            return self.nonlinear_integration_rule()
+        # On an affine TET10, B and strain are linear. B.T @ sigma and
+        # B.T @ C_t @ B are quartic for the cubic law. The Duffy transform
+        # raises each degree to at most six including its Jacobian, so the
+        # four-point Gauss product (exact through seven) suffices.
+        return self.stiffness_integration_rule(coords, quadrature_order=4 if self._cubic_response else None)
 
     @classmethod
     def extrapolate_integration_values(
@@ -269,10 +287,7 @@ class Tet10Element:
         internal = np.zeros(30, dtype=float)
         tangent = np.zeros((30, 30), dtype=float)
         updated_states: list[dict[str, object]] = []
-        if hasattr(self.material, "stress_tangent_state"):
-            rule = self.nonlinear_integration_rule()
-        else:
-            rule = self.stiffness_integration_rule(coords)
+        rule = self.constitutive_integration_rule(coords)
         for point_index, (point, weight) in enumerate(rule):
             b, det_j = self.b_matrix(coords, point)
             strain = b @ local_displacement

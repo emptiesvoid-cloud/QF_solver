@@ -73,11 +73,10 @@ def tet10_result(
     stress = element.stress(coords, local_u)
     state = material_state(material, strain)
     integration_points: list[dict[str, object]] = []
-    if states:
-        quadrature = element.nonlinear_integration_rule()
+    quadrature = element.constitutive_integration_rule(coords)
+    if hasattr(material, "stress_tangent_state"):
         quadrature_name = element.nonlinear_quadrature
     else:
-        quadrature = element.stiffness_integration_rule(coords)
         quadrature_name = "hammer" if len(quadrature) == 4 else "duffy_4"
     for point_index, (point, weight) in enumerate(quadrature):
         b_matrix, det_j = Tet10Element.b_matrix(coords, point)
@@ -597,7 +596,7 @@ def stress_from_state(state: dict[str, object] | None, fallback: np.ndarray) -> 
 def jsonable_state(state: dict[str, object]) -> dict[str, object]:
     output: dict[str, object] = {}
     for key, value in state.items():
-        if key in {"strain", "plastic_dissipation"}:
+        if key == "strain":
             continue
         if isinstance(value, np.ndarray):
             output[key] = value.tolist()

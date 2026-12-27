@@ -24,9 +24,14 @@ $$
 \mathbf e_3=\mathbf e_1\times\mathbf e_2.
 $$
 
-Un vecteur presque colineaire a l'axe est refuse. La matrice de rotation
-orthogonale doit verifier $\mathbf R^T\mathbf R=\mathbf I$ et
-$\det\mathbf R=+1$.
+Le critere angulaire est
+$\|\mathbf e_1\times\widehat{\mathbf r}\| > 10^{-12}$, avec
+$\widehat{\mathbf r}$ la direction de reference unitaire. Le calcul construit
+d'abord la normale par produit vectoriel, reconstruit et normalise
+$\mathbf e_2$, puis recalcule $\mathbf e_3$. La matrice de rotation orthogonale
+verifie $\mathbf R^T\mathbf R=\mathbf I$ et $\det\mathbf R=+1$.
+Le [choix automatique du repere](../beam2.md#repere-local) couvre l'absence de
+direction utilisateur.
 
 ## 2. Interpolation
 

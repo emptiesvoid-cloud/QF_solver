@@ -1,6 +1,7 @@
 """Synthetic tests of the Newton correction gate, with no FEM assembly."""
 
 import os
+from itertools import count
 from time import sleep
 from types import SimpleNamespace
 
@@ -10,6 +11,7 @@ from scipy.sparse import csr_matrix
 
 from solveur.core.analyses.geometric_nonlinear import GeometricNonlinearStaticSolver
 from solveur.core.analyses.settings import AnalysisSettings
+from solveur.core.solvers import exact_real_residual
 from solveur.core.errors import InputValidationError, NumericalConvergenceError
 from solveur.core.nonlinear.iteration import solve_full_newton
 from solveur.core.nonlinear.linear_solver import NonlinearLinearSolverAdapter
@@ -26,6 +28,13 @@ from solveur.experimental.eas_residual import bounded_exact_supervisor as superv
 PARAMS = {"backend": "scipy", "residual_failure_tolerance": 1e-7}
 
 
+def _expire_primary_check(monkeypatch):
+    # The production exact check now certifies this cancellation. Expire
+    # only its clock to exercise the real bound rejection and Newton child.
+    ticks = count(0., exact_real_residual.MAX_SECONDS + 1.)
+    monkeypatch.setattr(exact_real_residual, "perf_counter", ticks.__next__)
+
+
 def _bound_system():
     return csr_matrix([[1e9, -1e9], [0.0, 1.0]]), np.array([0.0, 1.0])
 
@@ -39,6 +48,14 @@ def _interrupted(pipe, *args):
 
 
 def test_accepted_and_disabled_do_not_start_check(monkeypatch):
+    # The unchanged two-by-two system is now certified before the child.
+    direct = NonlinearLinearSolverAdapter(NonlinearRobustnessOptions(exact_residual=True))
+    correction, details = direct.solve(*_bound_system())
+    np.testing.assert_array_equal(correction, np.ones(2))
+    assert details[NEWTON_EXACT_OPTION]["historical_decision"] == "ACCEPTED"
+    assert details[NEWTON_EXACT_OPTION]["exact"] == {"status": "NOT_RUN"}
+    assert direct._exact_solver.checks_used == 0
+    _expire_primary_check(monkeypatch)
     def unexpected(*args):
         pytest.fail("Unexpected exact verification")
 
@@ -78,7 +95,8 @@ def test_exact_check_budget_is_default_eight_and_experimentally_bounded_at_48():
         NonlinearRobustnessOptions.from_parameters({NEWTON_EXACT_MAX_CHECKS_OPTION: 8})
 
 
-def test_bound_pass_returns_original_without_refinement():
+def test_bound_pass_returns_original_without_refinement(monkeypatch):
+    _expire_primary_check(monkeypatch)
     adapter = NonlinearLinearSolverAdapter(NonlinearRobustnessOptions(exact_residual=True))
     x, diagnostics = adapter.solve(*_bound_system())
     np.testing.assert_array_equal(x, np.ones(2))
@@ -141,6 +159,7 @@ def test_identity_normalization_and_threshold_mismatch_refuse():
 
 
 def test_real_child_timeout_preserves_rejection(monkeypatch):
+    _expire_primary_check(monkeypatch)
     monkeypatch.setattr(exact, "TIMEOUT", 0.2)
     monkeypatch.setattr(exact, "_worker", _slow)
     with pytest.raises(NumericalConvergenceError) as failure:
@@ -151,6 +170,7 @@ def test_real_child_timeout_preserves_rejection(monkeypatch):
 
 
 def test_real_child_abnormal_exit_preserves_rejection(monkeypatch):
+    _expire_primary_check(monkeypatch)
     monkeypatch.setattr(exact, "_worker", _interrupted)
     with pytest.raises(NumericalConvergenceError) as failure:
         exact.ExactNewtonLinearSolver().solve(*_bound_system(), method="direct", parameters=PARAMS)
@@ -160,6 +180,7 @@ def test_real_child_abnormal_exit_preserves_rejection(monkeypatch):
 
 
 def test_missing_monitor_preserves_state_before_correction(monkeypatch):
+    _expire_primary_check(monkeypatch)
     monkeypatch.setattr(supervisor, "psutil", None)
     a, b = _bound_system()
 
@@ -190,6 +211,7 @@ def test_missing_monitor_preserves_state_before_correction(monkeypatch):
 
 
 def test_budget_persists_across_adapter_calls(monkeypatch):
+    _expire_primary_check(monkeypatch)
     adapter = NonlinearLinearSolverAdapter(
         NonlinearRobustnessOptions(exact_residual=True, exact_residual_max_checks=1)
     )
@@ -207,6 +229,7 @@ def test_budget_persists_across_adapter_calls(monkeypatch):
 
 @pytest.mark.parametrize("budget", [8, 24, 48])
 def test_check_budget_is_shared_across_fixed_increments(monkeypatch, budget):
+    _expire_primary_check(monkeypatch)
     a, b = _bound_system()
     increments = budget + 8
     replies = []
@@ -317,6 +340,7 @@ def test_input_changed_after_check_is_not_authorized(monkeypatch):
 
 
 def test_sampled_rss_limit_terminates_real_child(monkeypatch):
+    _expire_primary_check(monkeypatch)
     monkeypatch.setattr(exact, "RSS_LIMIT", 1024)
     monkeypatch.setattr(exact, "_worker", _slow)
     with pytest.raises(NumericalConvergenceError) as failure:

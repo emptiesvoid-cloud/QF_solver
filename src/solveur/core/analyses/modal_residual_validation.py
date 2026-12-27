@@ -68,6 +68,7 @@ class ModalEigenpairValidation:
     checks: tuple[ModalResidualCheck, ...]
     operation_count: int = 0
     sparse_limits: bool = False
+    interruption_reason: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         result: dict[str, object] = {
@@ -81,19 +82,22 @@ class ModalEigenpairValidation:
             "max_integer_bits": MAX_INTEGER_BITS,
             "max_estimated_memory_bytes": MAX_ESTIMATED_MEMORY_BYTES,
             "exact_fallback": False,
+            "spectral_completeness": "NOT_VERIFIED",
             "checks": [check.to_dict() for check in self.checks],
         }
+        if self.interruption_reason is not None:
+            result["interruption_reason"] = self.interruption_reason
         if self.sparse_limits:
             result.update(max_dimension=4096, max_eigenpairs=64, max_stored_terms=100_000,
                           max_operations=2_000_000, max_seconds=5.0,
-                          mass_screen="numerical_ldlt", spectral_completeness="NOT_VERIFIED")
+                          mass_screen="numerical_ldlt")
             result.pop("max_estimated_memory_bytes")
         return result
 
 
 def is_budget_limited_inconclusive(validation: ModalEigenpairValidation) -> bool:
     """True only when exact certification was withheld by a declared work cap."""
-    if validation.status != "INCONCLUSIVE":
+    if validation.status != "INCONCLUSIVE" or any(c.status == "FAIL" for c in validation.checks):
         return False
     if validation.reason in BUDGET_INCONCLUSIVE_REASONS:
         return True
@@ -445,6 +449,10 @@ def validate_modal_eigenpairs(
         check_modal_residual_exact(stiffness, mass, value, vectors[:, index], tolerance)
         for index, value in enumerate(values)
     )
+    if any(check.status == "FAIL" for check in checks):
+        return ModalEigenpairValidation(
+            "FAIL", "one_or_more_represented_residuals_fail", checks, total_operations
+        )
     if legacy_residuals is not None:
         if isinstance(legacy_residuals, np.ndarray):
             if legacy_residuals.size > MAX_EIGENPAIRS or legacy_residuals.shape != values.shape:
@@ -483,10 +491,6 @@ def validate_modal_eigenpairs(
             return ModalEigenpairValidation(
                 "INCONCLUSIVE", "nonfinite_legacy_diagnostic", checks, total_operations
             )
-    if any(check.status == "FAIL" for check in checks):
-        return ModalEigenpairValidation(
-            "FAIL", "one_or_more_represented_residuals_fail", checks, total_operations
-        )
     if any(check.status != "PASS_CERTIFIED" for check in checks):
         return ModalEigenpairValidation(
             "INCONCLUSIVE", "one_or_more_residuals_not_certified", checks, total_operations

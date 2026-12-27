@@ -43,9 +43,20 @@ rotations restent hors scope.
 
 L'axe local `e1` va du noeud 1 vers le noeud 2. La direction
 `reference_vector` est projetee dans le plan normal a `e1` pour construire
-`e2`, puis `e3 = e1 x e2`. Une direction de reference parallele a la poutre est
-refusee. Sans direction explicite, le solveur choisit un axe global non
-parallele de maniere deterministe.
+`e2`, puis `e3 = e1 x e2`. Le vecteur doit etre fini et non nul. Le solveur
+refuse les directions dont le sinus de l'angle avec `e1` est inferieur ou egal
+a `1e-12`, y compris au voisinage de l'antiparallelisme. La norme du vecteur
+de reference n'intervient pas dans ce critere.
+
+Sans direction explicite, le choix historique est l'axe global Y pour
+`abs(e1.y) < 0.9 - 1e-8` et Z pour `abs(e1.y) > 0.9 + 1e-8`. Dans la bande
+fermee `abs(abs(e1.y) - 0.9) <= 1e-8`, la section doit fournir un
+`reference_vector` si `Iy != Iz` ou `kappa_y != kappa_z`. Le choix entre Y et Z
+dans cette bande pourrait changer la rigidite physique sous l'effet de
+l'arrondi. Quand les deux paires sont egales, l'axe global Y est utilise
+dans la bande. Pour imposer un repere physique commun au maillage ou fixer la
+direction d'une charge locale, renseigner la meme direction de reference sur
+les elements colineaires.
 
 La transformation nodale est appliquee de la meme maniere aux translations et
 aux rotations. La matrice globale est donc obtenue par
@@ -56,9 +67,18 @@ K_e^{g}=T^{T}K_e^{l}T.
 
 ## Proprietes de section
 
-Le materiau `beam_isotropic` definit `E`, `G` ou `nu`, l'aire `A`, les moments
+Le materiau `beam_isotropic` definit `E`, l'aire `A`, les moments
 quadratiques `Iy`, `Iz`, la constante de torsion `J`, la densite et les
-facteurs de cisaillement `kappa_y`, `kappa_z`.
+facteurs de cisaillement `kappa_y`, `kappa_z`. Il faut aussi fournir `G` ou
+`nu`. Les entrees Python et JSON appliquent le meme contrat elastique.
+
+- Avec `G` seul, un module de cisaillement fini et strictement positif est
+  utilise directement avec `E`.
+- Avec `nu` seul, `-1 < nu < 0.5` et `G = E / (2 * (1 + nu))` doit etre fini
+  et strictement positif.
+- Avec `G` et `nu`, les deux modules de cisaillement doivent coincider a
+  `1e-6` pres en ecart relatif rapporte au plus grand des deux. Le `G` fourni
+  est alors conserve.
 
 Pour la flexion associee au deplacement local `v` et a la rotation `rz`, le
 parametre de Timoshenko est

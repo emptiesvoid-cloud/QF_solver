@@ -163,9 +163,13 @@ def test_sri_rejects_negative_central_jacobian_missed_by_full_rule() -> None:
 
     assert min(gauss_determinants) > 0.0
     assert center_determinant < 0.0
-    Hex8Element.validate_geometry(coords)
+    # Positive Gauss samples alone cannot certify the whole natural cube.
+    with pytest.raises(ValueError, match="Invalid HEX8 Jacobian determinant: non-positive detJ in the natural cube"):
+        Hex8Element.validate_geometry(coords)
     with pytest.raises(ValueError, match="Invalid HEX8-SRI Jacobian determinant"):
         Hex8SRIElement.validate_geometry(coords)
+    Hex8Element.validate_geometry(unit_hex())
+    Hex8SRIElement.validate_geometry(unit_hex())
 
 
 def test_sri_rejects_nonfinite_geometry_coordinates() -> None:

@@ -149,6 +149,11 @@ def run(argv: list[str], memory_bytes: int, pids: int, cpu_quota_us: int,
         _write(group / "memory.swap.max", "0")
         _write(group / "pids.max", str(pids))
         _write(group / "cpu.max", f"{cpu_quota_us} {cpu_period_us}")
+        if ((group / "memory.max").read_text().strip() != str(memory_bytes)
+                or (group / "memory.swap.max").read_text().strip() != "0"
+                or (group / "pids.max").read_text().strip() != str(pids)
+                or (group / "cpu.max").read_text().split() != [str(cpu_quota_us), str(cpu_period_us)]):
+            raise CgroupUnavailable("effective resource ceilings differ from the request")
         # Verify the recursive kill control is writable before starting work.
         _write(group / "cgroup.kill", "1")
 
@@ -203,6 +208,7 @@ def run(argv: list[str], memory_bytes: int, pids: int, cpu_quota_us: int,
             "elapsed_seconds": time.monotonic() - started,
             "memory_limit_bytes": memory_bytes,
             "memory_swap_limit_bytes": 0,
+            "memory_peak_bytes": int((group / "memory.peak").read_text()) if (group / "memory.peak").exists() else None,
             "memory_current_bytes": _read_int(group / "memory.current"),
             "memory_events": events,
             "pids_limit": pids,

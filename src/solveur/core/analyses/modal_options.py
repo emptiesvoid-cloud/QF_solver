@@ -87,7 +87,10 @@ class ModalSolverOptions:
             raise InputValidationError("Define only one of modal_shift_hz and modal_shift_eigenvalue.")
         shift_hz = _optional_nonnegative_float(parameters.get("modal_shift_hz"), "modal_shift_hz")
         if shift_hz is not None:
-            shift = (2.0 * math.pi * shift_hz) ** 2
+            omega = 2.0 * math.pi * shift_hz
+            shift = omega * omega
+            if not math.isfinite(shift) or (shift_hz > 0 and shift == 0):
+                raise InputValidationError("modal_shift_hz cannot be represented as a spectral shift.")
         else:
             shift = _optional_nonnegative_float(
                 parameters.get("modal_shift_eigenvalue"), "modal_shift_eigenvalue"
@@ -107,11 +110,12 @@ class ModalSolverOptions:
             raise InputValidationError("A modal shift requires method='eigsh' or method='lanczos'.")
         return cls(shift, shift_hz, which, tolerance, maxiter, ncv)
 
-    def to_dict(self) -> dict[str, object]:
+    def to_dict(self, *, used_method: str = "eigsh") -> dict[str, object]:
         return {
             "shift_eigenvalue": self.shift_eigenvalue,
             "shift_hz": self.shift_hz,
-            "which": self.which,
+            "requested_which": self.which,
+            "which": "LM" if used_method == "eigsh" else None,
             "tolerance": self.tolerance,
             "maxiter": self.maxiter,
             "ncv": self.ncv,
@@ -123,7 +127,7 @@ def _optional_nonnegative_float(value: object, name: str) -> float | None:
         return None
     try:
         result = float(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise InputValidationError(f"{name} must be a finite non-negative number.") from exc
     if not np.isfinite(result) or result < 0.0:
         raise InputValidationError(f"{name} must be a finite non-negative number.")

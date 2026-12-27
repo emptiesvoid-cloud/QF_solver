@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from solveur.elements.solid.hex8 import Hex8Element
+from solveur.elements.solid.hex_jacobian import require_positive_jacobian
 from solveur.materials.solid import SolidMaterial
 
 
@@ -60,6 +61,8 @@ class Hex8SRIElement:
         if np.any(~np.isfinite(determinants)) or np.any(determinants <= tolerance):
             minimum = float(np.min(determinants))
             raise ValueError(f"Invalid HEX8-SRI Jacobian determinant {minimum:.6e}.")
+
+        require_positive_jacobian(coords)
 
     @classmethod
     def b_matrix(cls, coords: np.ndarray, point: tuple[float, float, float] | np.ndarray) -> tuple[np.ndarray, float]:

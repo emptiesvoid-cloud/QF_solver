@@ -142,7 +142,49 @@ def test_rbe2_example_runs_through_api_cli_audit_and_vtu_export(tmp_path: Path) 
     save_result_vtu(result, model, vtu_path)
     completed = run_solver_cli("solve", "--input", model_path, "--output", result_path, "--overwrite")
 
-    assert check_mesh(model).status == "WARNING"
+    import numpy as np
+    from solveur.core.rbe import rbe2_constraints
+
+    mesh = check_mesh(model)
+    assert mesh.status == "PASS" and mesh.details["component_count"] == 1
+    assert mesh.details["isolated_nodes"] == [] and not mesh.errors and not mesh.warnings
+    # Without the RBE2, node 1 is no longer referenced by the support spring.
+    disconnected = json.loads(model_path.read_text(encoding="utf-8"))
+    disconnected["rbe2"] = []
+    disconnected["loads"] = []
+    isolated = tmp_path / "isolated.json"
+    isolated.write_text(json.dumps(disconnected), encoding="utf-8")
+    isolated_report = check_mesh(load_model(isolated))
+    assert isolated_report.details["isolated_nodes"] == [1]
+    assert any("isolated nodes" in msg for msg in isolated_report.warnings)
+
+    # u_s = u_m + theta cross (0, 2, 0). Verify the three MPCs on six
+    # independent virtual rigid motions, including rotations fixed in the solve.
+    transform = np.array([[1., 0., 0., 0., 0., -2.],
+                          [0., 1., 0., 0., 0., 0.],
+                          [0., 0., 1., 2., 0., 0.]])
+    constraints = rbe2_constraints(model.nodes, model.rbe2[0])
+    assert len(constraints) == 3
+    labels = ["UX", "UY", "UZ", "RX", "RY", "RZ"]
+    blocks = np.zeros((3, 9))
+    for j, constraint in enumerate(constraints):
+        for term in constraint.terms:
+            blocks[j, 6 * term.node + labels.index(term.dof)] += term.coefficient
+    np.testing.assert_array_equal(blocks[:, 6:], np.eye(3))
+    np.testing.assert_array_equal(-blocks[:, :6], transform)
+    force = np.array([20., 0., 0.])
+    work = np.r_[force, np.cross([0., 2., 0.], force)]
+    np.testing.assert_array_equal(transform.T @ force, work)
+    master = np.array([result.displacements[result.dofs.index(0, dof)] for dof in labels])
+    slave = np.array([result.displacements[result.dofs.index(1, dof)] for dof in labels[:3]])
+    np.testing.assert_allclose(master, [20./1000., 0., 0., 0., 0., 0.], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(slave, transform @ master, rtol=0, atol=1e-12)
+    assert abs(force @ slave - work @ master) <= 1e-12
+    eq = result.audit.equilibrium
+    moment = next(item["value"] for item in eq["reactions"] if item["node"] == 0 and item["dof"] == "RZ")
+    assert abs(moment - 40.) <= 1e-12
+    assert eq["constraint_forces"]["global_force_closure_relative_error"] <= 1e-12
+    np.testing.assert_allclose(eq["moment_imbalance_about_origin"], 0., rtol=0, atol=1e-12)
     assert completed.returncode == 0, completed.stderr
     data = json.loads(result_path.read_text(encoding="utf-8"))
     assert data["audit"]["equilibrium"]["moment_balance_relative_error"] <= 1.0e-12

@@ -2,16 +2,16 @@
 doc_id: DOC-STATE-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.3.0-candidate
+applicable_version: 0.3.1-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver
 
-**Publication status at the 2026-12-21 candidate freeze:**<br>
-**Candidate documentation:** `0.3.0` (unpublished)<br>
-**Current published release:** `0.2.12` (2026-11-08)<br>
+**Candidate documentation:** `0.3.1` (unpublished)<br>
+**Current published release:** `0.3.0` (2026-12-23)<br>
+**Historical 0.2.12 release:** 2026-11-08<br>
 **Published 0.2.12 DOI:** [`10.5281/zenodo.24053923`](https://doi.org/10.5281/zenodo.24053923)<br>
 **Published 0.2.11 DOI:** [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487)<br>
 **Project concept DOI:** [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897)
@@ -19,7 +19,7 @@ approver: ""
 The maintained project overview and release archive are available at
 [qfsolver.org](https://qfsolver.org/) and its
 [published versions](https://qfsolver.org/versions). This source branch
-contains the 0.3.0 development candidate. Check each technical page's
+contains the 0.3.1 corrective candidate. See the [corrective notes](whats-new/0.3.1-draft.md) and [0.3.0 erratum](whats-new/0.3.0-erratum.md). Check each technical page's
 version and scope when using historical evidence.
 
 Start with the [0.3.0 inspection guide](getting-started/0.3.0.md),

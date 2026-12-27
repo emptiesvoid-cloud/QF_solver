@@ -123,6 +123,12 @@ class RotatingModalInputValidator:
             material = model.materials.get(element.material)
             if not isinstance(material, dict) or str(material.get("type", "")).lower() != "beam_isotropic":
                 raise InputValidationError(f"BEAM2 element {index} requires a beam_isotropic material.")
+            for key in ("kappa_y", "kappa_z"):
+                if key in material and (
+                    isinstance(material[key], (bool, np.bool_))
+                    or not isinstance(material[key], (int, float, np.integer, np.floating))
+                ):
+                    raise InputValidationError(f"BEAM2 element {index} requires a numeric {key}.")
             try:
                 values = {
                     "E": float(material["E"]),
@@ -130,12 +136,19 @@ class RotatingModalInputValidator:
                     "Iy": float(material["Iy"]),
                     "Iz": float(material["Iz"]),
                     "J": float(material["J"]),
+                    "kappa_y": float(material.get("kappa_y", 5.0 / 6.0)),
+                    "kappa_z": float(material.get("kappa_z", 5.0 / 6.0)),
                     "density": float(material.get("density", material.get("rho", 0.0))),
                 }
-            except (KeyError, TypeError, ValueError) as exc:
+            except (KeyError, TypeError, ValueError, OverflowError) as exc:
                 raise InputValidationError(f"BEAM2 element {index} has incomplete circular-section data.") from exc
             if any(not np.isfinite(value) or value <= 0.0 for value in values.values()):
                 raise InputValidationError(f"BEAM2 element {index} section properties and density must be finite and positive.")
+            ky, kz = values["kappa_y"], values["kappa_z"]
+            if abs(ky - kz) > _GEOMETRY_RTOL * max(ky, kz):
+                raise InputValidationError(
+                    f"BEAM2 element {index} circular section requires kappa_y=kappa_z."
+                )
             inertia_scale = max(abs(values["Iy"]), abs(values["Iz"]))
             if abs(values["Iy"] - values["Iz"]) > _GEOMETRY_RTOL * inertia_scale:
                 raise InputValidationError(f"BEAM2 element {index} must use an isotropic circular section (Iy=Iz).")

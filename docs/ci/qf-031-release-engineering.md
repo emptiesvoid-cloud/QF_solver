@@ -38,7 +38,7 @@ Le contrôleur compare l'ascendance, l'état propre, le delta autorisé, tous le
 
 Le profil par défaut `infrastructure` limite le delta à la présente infrastructure. Pour examiner une branche de développement ordinaire, ajouter `--profile development` aux commandes : les changements de produit sont alors admis comme données, avec la même revue conservative des workflows et sans importer ou exécuter le solveur. Cela ne remplace ni les tests de comportement ni une autorisation scientifique.
 
-Une modification du catalogue historique de référence est bloquée dans les deux profils et nécessite une revue Owner distincte. La comparaison à un catalogue candidat ne prouve pas à elle seule son approbation ou l'authenticité des reçus.
+Les deux profils de prévol rapide bloquent une modification du catalogue de référence. Une revue Owner distincte est requise pour le delta correctif. La comparaison à un catalogue candidat ne prouve pas à elle seule son approbation ou l'authenticité des reçus.
 
 Un événement `synchronize` vers `working_0.3.1` déclenche aussi l'ancien workflow `pr132-ci-supervisor-synthetic.yml`. Son unique job ne peut être considéré comme ignoré que si sa condition historique exacte est intacte et que la base réelle est `working_0.3.1` : elle exige notamment la PR 132 et la base `main`. Le prévol signale alors `SKIPPED_BY_EXACT_BASE_GUARD`, jamais un PASS de ce job ; toute condition différente bloque pour revue. Son script historique est un essai synthétique de superviseur, pas une campagne FEM. Vérifier après l'événement les états effectivement reçus.
 
@@ -50,7 +50,7 @@ Autres sous-commandes :
 - `coverage --bundle <fichier.json>` demande les reçus de toutes les partitions, identités/run/tentative, digests des fichiers Coverage.py, inventaire de source, configuration et liste P0. Il confronte les partitions et les omissions au catalogue de référence versionné dans le commit candidat, vérifie les omissions avec leur motif exact et combine les données de branches avant seuil. Le résultat global reste UNKNOWN tant que l'authenticité des producteurs et l'autorisation scientifique ne sont pas établies. Les données P0 isolées ayant une configuration différente ne sont pas fusionnées automatiquement.
 - `checks --observations <fichier.json> --commit <SHA> --event <event> --attempt <n>` refuse un check manquant, dupliqué, issu d'une autre identité, `skipped` ou sans exécution démontrée. Les observations fournies ne sont pas elles-mêmes authentifiées.
 - `budget --budget <fichier.json>` compare des quantités additives nommées `limits`, `used` et `planned`, dont `attempts`. Tout dépassement ou toute dimension absente bloque ; les unités, mesures et décisions Owner restent à vérifier, d'où `UNKNOWN` même si l'arithmétique est correcte. Ce contrôle ne crée aucun quota système.
-- `release --snapshot <fichier.json> --artifact-dir <répertoire> --readme README.md` vérifie le schéma, la source, les SHA/tailles, les versions du projet et des artefacts, et les descriptions wheel/sdist. Il ne constitue pas une revue récursive complète des archives ou des droits et ne publie rien. Tant que `pyproject.toml` indique encore 0.3.0, une prépublication 0.3.1 est refusée.
+- `release --snapshot <fichier.json> --artifact-dir <répertoire> --readme README.md` vérifie le schéma, la source, les SHA/tailles, les versions du projet et des artefacts, et les descriptions wheel/sdist. Il ne constitue pas une revue récursive complète des archives ou des droits et ne publie rien.
 
 ## Validation rapide et limites
 
@@ -63,3 +63,21 @@ Le budget de dix minutes est un timeout de job GitHub, pas un quota prouvé de m
 La CI rapide n'utilise aucun environnement protégé ni secret. Les anciennes campagnes de référence/science utilisent leurs propres manifestes et environnements : lire le run, l'événement, la tentative, la ref, le déploiement et les reviewers en attente ; vérifier source, catalogue, budgets et autorisation avant toute approbation. Si l'Owner l'a explicitement déléguée et que la session et les permissions effectives le permettent, l'agent peut procéder depuis la session existante. Sinon l'Owner doit réaliser l'authentification personnelle ou la confirmation imposée. Aucune modification de secret, protection ou contournement de confirmation n'est permise.
 
 La PR #200 est hors périmètre : ne pas la modifier, rebaser ou fusionner. Une PR d'infrastructure ouverte sur working ne la valide pas et ne transfère aucun de ses anciens checks.
+
+## Pré-admission de la campagne corrective
+
+Les jobs « 0.3.1 reference admission » et « 0.3.1 documentation admission »
+sont des prévols protégés sur dispatch, destinés au SHA intégré sur
+`working_0.3.1`. Chaque manifeste authentifié lie le composant, le dépôt,
+l’arbre, les parents, le run, la tentative 1 et les empreintes des deux
+workflows. Le script `scripts/ci_031_admission.py` produit aussi la liaison
+locale non signée. Il vérifie la conservation des identifiants historiques,
+l’ordre de leurs lots et les motifs exacts d’omission.
+
+Le budget de référence comporte 16 étapes sérielles et 8 400 secondes.
+Le mandat effectif doit signer cette enveloppe et la revue de périmètre à
+zéro crédit M2-J. Chaque prévol écrit un reçu distinct sous `RUNNER_TEMP`.
+Son état `AUTHENTICATED_ADMISSION_PRECHECK` laisse la campagne à
+`NOT_RUN`. Le droit de déploiement de la branche, les secrets 0.3.1 et
+l’enchaînement supervisé des étapes restent à établir avant exécution.
+Les contextes historiques protégés de `main` gardent leur portée.

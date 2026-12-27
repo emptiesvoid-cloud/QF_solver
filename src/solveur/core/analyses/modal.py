@@ -198,6 +198,8 @@ class ModalAnalysisSolver:
         )
         try:
             if backend_selection.selected == "petsc":
+                if options.shift_eigenvalue:
+                    raise InputValidationError("The SLEPc modal route does not support a spectral shift.")
                 if not hasattr(kff, "tocsr") or not hasattr(mff, "tocsr"):
                     raise InputValidationError("SLEPc modal backend requires explicit sparse K and M operators.")
                 values, vectors = solve_with_slepc(kff, mff, mode_count, parameters)
@@ -320,7 +322,7 @@ class ModalAnalysisSolver:
         diagnostics["dense_modal_max_dofs"] = dense_limit
         diagnostics["dense_conversion_used"] = used_method == "eigh"
         diagnostics["backend"] = backend_selection.to_dict()
-        diagnostics["arpack"] = options.to_dict()
+        diagnostics["arpack"] = options.to_dict(used_method=used_method)
         diagnostics["assembly"] = {"stiffness": stiffness_assembly, "mass": mass_assembly}
         diagnostics["dynamic_reduction"] = dict(reducer.diagnostics)
         diagnostics["eigenpair_refinement"] = {
@@ -356,7 +358,7 @@ class ModalAnalysisSolver:
                 "INCONCLUSIVE", "unclassified_nonpositive_or_rigid_modes",
                 validation.checks, validation.operation_count, validation.sparse_limits,
             )
-        if not modal_result_components_are_finite(diagnostics, frequencies, full_modes):
+        if validation.status != "FAIL" and not modal_result_components_are_finite(diagnostics, frequencies, full_modes):
             validation = ModalEigenpairValidation(
                 "INCONCLUSIVE", "nonfinite_modal_result_component", validation.checks,
                 validation.operation_count,
@@ -469,7 +471,7 @@ class ModalAnalysisSolver:
         prefer_dense: bool = False,
     ) -> tuple[np.ndarray, np.ndarray, str]:
         if prefer_dense and kff.shape[0] <= dense_limit and hasattr(kff, "toarray"):
-            values, vectors = _dense_generalized_eigh(kff, mff, mode_count)
+            values, vectors = _dense_generalized_eigh(kff, mff, mode_count, shift=shift)
             return values, vectors, "eigh"
         if method == "lobpcg" and mode_count < kff.shape[0] - 1:
             preconditioner = _lobpcg_preconditioner(
@@ -529,14 +531,14 @@ class ModalAnalysisSolver:
             except ArpackNoConvergence:
                 if kff.shape[0] > dense_limit or not hasattr(kff, "toarray"):
                     raise
-                values, vectors = _dense_generalized_eigh(kff, mff, mode_count)
+                values, vectors = _dense_generalized_eigh(kff, mff, mode_count, shift=shift)
                 return values, vectors, "eigh"
         if kff.shape[0] > dense_limit:
             raise InputValidationError(
                 f"Dense modal solve refused for {kff.shape[0]} free dofs; limit={dense_limit}. "
                 "Use method='eigsh' and request fewer modes, or raise dense_modal_max_dofs explicitly."
             )
-        values, vectors = _dense_generalized_eigh(kff, mff, mode_count)
+        values, vectors = _dense_generalized_eigh(kff, mff, mode_count, shift=shift)
         return values, vectors, "eigh"
 
 

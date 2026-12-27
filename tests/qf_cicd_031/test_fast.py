@@ -21,7 +21,9 @@ import coverage
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.qf_cicd_031 import coverage_gate, fast_runner, identity, preflight, release_checks, snapshot, workflow_scan
+from scripts.qf_cicd_031 import (  # noqa: E402 - import from the checkout after setting its root
+    coverage_gate, fast_runner, identity, preflight, release_checks, snapshot, workflow_scan,
+)
 
 A, B, M, T = "a" * 40, "b" * 40, "c" * 40, "d" * 40
 H = "e" * 64

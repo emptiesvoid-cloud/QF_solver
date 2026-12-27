@@ -29,6 +29,10 @@ def test_invariant_matrix_keeps_all_four_j2_families_and_external_status() -> No
 
     assert [row["element"] for row in rows] == ["TET4", "TET10", "HEX8", "HEX20"]
     assert all(row["internal_pass"] and row["external_pass"] for row in rows)
+    internal["energy_balance"]["rows"][0]["status"] = "FAIL"
+    rejected = _invariant_matrix(internal, external)
+    assert rejected[0]["checks"]["energy_balance"] == "FAIL" and not rejected[0]["internal_pass"]
+    assert all(row["internal_pass"] for row in rejected[1:])
 
 
 def test_invariant_matrix_does_not_hide_missing_external_evidence() -> None:

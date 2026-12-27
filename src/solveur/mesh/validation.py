@@ -15,6 +15,7 @@ from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
 from solveur.elements.shell.frames import director_frame, rotation_subspace_is_invariant
 from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad
 from solveur.materials.factory import MaterialFactory
+from solveur.materials.solid_routes import require_linear_solid_response
 from solveur.mesh.constraint_validation import multipoint_constraint_errors
 from solveur.mesh.contact_validation import frictionless_contact_errors
 from solveur.mesh.quality import MeshQuality, MeshQualityThresholds
@@ -239,6 +240,8 @@ class MeshValidator:
                 entry["signed_volume"] <= self.thresholds.tet_min_signed_volume or invalid_tet10_jacobian
             ):
                 entry["quality_status"] = "FAIL"
+            elif entry.get("jacobian_certificate") in {"NONPOSITIVE", "UNRESOLVED"}:
+                entry["quality_status"] = "FAIL"
             elif element.type == "WEDGE6" and entry.get("quality_classification") == QUALITY_INVALID:
                 entry["quality_status"] = "FAIL"
             elif element.type == "WEDGE6" and entry.get("quality_classification") == QUALITY_WARNING:
@@ -454,6 +457,11 @@ class MeshValidator:
 
     @staticmethod
     def _check_analysis_requirements(model: FiniteElementModel, errors: list[str]) -> None:
+        if model.analysis.type not in {"nonlinear_static", "geometric_nonlinear_static"}:
+            try:
+                require_linear_solid_response(model)
+            except ValueError as exc:
+                errors.append(str(exc))
         if model.analysis.type not in {"modal", "transient_dynamic", "harmonic_response"}:
             if model.analysis.type == "nonlinear_static":
                 for index, element in enumerate(model.elements):

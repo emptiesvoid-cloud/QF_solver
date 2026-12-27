@@ -345,7 +345,7 @@ def test_hex8_eas_bending():
                              mat.nu*curvature*y*z)).ravel()
         reference_energy = .5*mat.E*curvature**2*aspect/12
         for label, element in (("EAS", eas), ("HEX8", standard)):
-            energy = .5*u@element.stiffness(xyz)@u
+            energy = .5*u @ element.stiffness(xyz) @ u
             print(f"{label} aspect={aspect:g} pure_bending_energy_ratio={energy/reference_energy:.9g}")
             assert energy > 0
 
@@ -436,7 +436,7 @@ def test_hex8_geometry():
         b, det = element.b_matrix(xyz, point)
         np.testing.assert_array_equal(b_cached, b)
         assert det_cached == det
-        reference += weight*det*(b.T@element.material.elasticity_matrix@b)
+        reference += weight*det*(b.T @ element.material.elasticity_matrix @ b)
         shape = element.shape_functions(point)
         mass += element.material.density*weight*det*np.kron(np.outer(shape, shape), np.eye(3))
         stress, constitutive = nonlinear.material.stress_tangent(b@displacement)

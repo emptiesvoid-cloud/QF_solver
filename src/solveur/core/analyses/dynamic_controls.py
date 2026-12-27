@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 
@@ -71,30 +72,42 @@ def rayleigh_damping_definition(
     )
 
 
-def validate_per_load_factors(value: object, load_count: int) -> None:
-    """Validate independent factor histories indexed by assembled load order."""
+def normalized_load_histories(value: object, load_count: int | None = None) -> dict[str, list[Any]]:
+    """Canonical JSON keys, with no lossy conversion of conflicting indices."""
     if value is None:
-        return
+        return {}
     if not isinstance(value, dict):
         raise InputValidationError("load_factors_by_load must be an object keyed by load index.")
-    for raw_index, raw_factors in value.items():
+    histories = {}
+    for raw_index, sequence in value.items():
+        if isinstance(raw_index, (bool, np.bool_)) or not isinstance(raw_index, (int, np.integer, str)):
+            raise InputValidationError(f"load_factors_by_load key {raw_index!r} must be an integer index.")
         try:
             index = int(raw_index)
-        except (TypeError, ValueError) as exc:
+        except ValueError as exc:
             raise InputValidationError(
                 f"load_factors_by_load key {raw_index!r} must be an integer index."
             ) from exc
-        if str(index) != str(raw_index) or not 0 <= index < load_count:
-            raise InputValidationError(
-                f"load_factors_by_load index {raw_index!r} is outside 0..{load_count - 1}."
-            )
+        key = str(index)
+        if key != str(raw_index) or index < 0 or (load_count is not None and index >= load_count):
+            domain = "non-negative indices" if load_count is None else f"0..{load_count - 1}"
+            raise InputValidationError(f"load_factors_by_load index {raw_index!r} is outside {domain}.")
+        if key in histories:
+            raise InputValidationError(f"Duplicate load_factors_by_load index {key}.")
+        histories[key] = sequence
+    return histories
+
+
+def validate_per_load_factors(value: object, load_count: int) -> None:
+    """Validate independent factor histories indexed by assembled load order."""
+    for index, raw_factors in normalized_load_histories(value, load_count).items():
         if not isinstance(raw_factors, list) or not raw_factors:
             raise InputValidationError(
                 f"load_factors_by_load[{index}] must be a non-empty list."
             )
         try:
             factors = np.asarray(raw_factors, dtype=float)
-        except (TypeError, ValueError) as exc:
+        except (TypeError, ValueError, OverflowError) as exc:
             raise InputValidationError(
                 f"load_factors_by_load[{index}] must contain numeric factors."
             ) from exc
@@ -111,17 +124,15 @@ def component_load_factors(
     fallback: float,
 ) -> list[float]:
     """Return one auditable factor per assembled load contribution."""
-    if not isinstance(value, dict):
-        return [float(fallback)] * load_count
+    histories = normalized_load_histories(value, load_count)
     factors: list[float] = []
     for index in range(load_count):
-        sequence = value.get(str(index))
+        sequence = histories.get(str(index))
         if sequence is None:
             factors.append(float(fallback))
             continue
-        values = list(sequence)
-        position = min(step, len(values) - 1)
-        factors.append(float(values[position]))
+        position = min(step, len(sequence) - 1)
+        factors.append(float(sequence[position]))
     return factors
 
 
