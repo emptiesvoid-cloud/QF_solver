@@ -39,8 +39,34 @@ An independent scalar witness uses `x=(1+z)r`, `y=(1+2z)s`,
 `(1/12)(1/3+3/12+2/30)`. The original rule misses the quartic term.
 The test checks all scalar mass entries against barycentric and beta
 integrals, and checks permutation invariance on the tapered prism.
+For this example the old rule underestimates the first diagonal entry per
+unit density by `1/1080`, approximately 1.71%. The enriched rule integrates
+the polynomial to floating-point accuracy.
 The analytic quadrature witness and matrix tests have distinct execution
 requirements. See the development test file for exact node identifiers.
+
+## Bounded development checks
+
+The development checks cover an analytically solvable constrained single-node
+static and three-mode problem, tapered-prism pressure and body resultants,
+rigid fields, a proper rotation, cyclic node permutation, affine strain,
+and an interior inversion missed by the six integration points. These are
+small witnesses and do not establish general qualification.
+
+The bending check uses a manufactured pure-bending field with zero Poisson
+ratio on a unit triangular cross-section and length four. Interpolation
+introduces a shear strain proportional to the axial distance from the
+segment midpoint. For segment length `h`, curvature `k` and total length
+`L`, the excess energy is `mu*k^2*L*h^2/48` in the declared unit geometry.
+The one-, two- and four-segment results follow this expression. The excess
+relative to the exact bending energy is 12, 3 and 0.75 respectively.
+This illustrates shear locking in this interpolation witness. It is not a
+cantilever displacement convergence study.
+
+The first pressure check failed because its expected triangle area was
+incorrect. The corrected oracle uses area 3 and pressure 2, giving force
+`(0,0,-6)` and moment `(-6,4,0)` about the origin. Both attempts remain in
+the development records.
 
 ## Limits and follow-up
 
