@@ -344,6 +344,7 @@ def test_transient_dynamic_sdof_matches_closed_form_initial_energy():
 
 def test_transient_dynamic_accepts_tabulated_load_factor():
     model = transient_tet4_model()
+    model.analysis.parameters.pop("load_function")
     model.analysis.parameters.update(
         {
             "steps": 4,

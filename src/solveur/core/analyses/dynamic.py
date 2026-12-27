@@ -18,6 +18,8 @@ from solveur.core.analyses.dynamic_checkpoint import (
 )
 from solveur.core.analyses.dynamic_controls import (
     component_load_factors,
+    global_load_source,
+    normalized_load_histories,
     rayleigh_damping_definition,
     validate_load_function as _validate_load_function,
     validate_per_load_factors,
@@ -394,6 +396,7 @@ class NewmarkDynamicSolver:
                 "rayleigh_beta": rayleigh_beta,
                 "damping_definition": damping_definition.to_dict(),
                 "load_definition": self._load_definition(params),
+                "global_load_definition": self._global_load_definition(params),
                 "load_component_count": len(load_vectors),
                 "residual_history": residual_history,
                 "time_history": history,
@@ -488,9 +491,10 @@ class NewmarkDynamicSolver:
 
     @staticmethod
     def _load_factor(params: dict[str, object], step: int, time: float, steps: int, dt: float) -> float:
-        if "load_factors" in params:
+        source = global_load_source(params)
+        if source == "load_factors":
             return _factor_from_sequence(params["load_factors"], step)
-        if "load_table" in params:
+        if source == "load_table":
             return _factor_from_table(params["load_table"], time)
         kind = str(params.get("load_function", "constant")).lower()
         if kind == "linear_ramp":
@@ -546,13 +550,17 @@ class NewmarkDynamicSolver:
 
     @staticmethod
     def _load_definition(params: dict[str, object]) -> str:
-        if "load_factors_by_load" in params:
+        if normalized_load_histories(params.get("load_factors_by_load")):
+            global_load_source(params)
             return "per_load_factors"
-        if "load_table" in params:
-            return "load_table"
-        if "load_factors" in params:
-            return "load_factors"
-        return str(params.get("load_function", "constant"))
+        return NewmarkDynamicSolver._global_load_definition(params)
+
+    @staticmethod
+    def _global_load_definition(params: dict[str, object]) -> str:
+        source = global_load_source(params)
+        if source != "load_function":
+            return source
+        return str(params.get("load_function", "constant")).lower()
 
 
 def _reduced_matrices(

@@ -6,6 +6,8 @@ from collections.abc import Mapping
 from typing import Any
 
 from solveur.core.analyses.settings import DEFAULT_METHODS, SUPPORTED_METHODS, reduced_damping_projection_errors
+from solveur.core.analyses.dynamic_controls import validate_load_function
+from solveur.core.errors import InputValidationError
 from solveur.core.analyses.residual_flexibility_config import validate_residual_flexibility_schema
 from solveur.io.laminate_schema import validate_laminate_plies
 from solveur.io.schema_values import (
@@ -187,6 +189,10 @@ class JsonSchemaAnalysisMixin:
             params = dict(value.get("parameters", {})) if isinstance(value.get("parameters", {}), Mapping) else {}
             if "load_factors_by_load" in params and "load_factors_by_load" in value:
                 errors.append("Declare load_factors_by_load only once in analysis or analysis.parameters.")
+            if analysis_type == "transient_dynamic":
+                for key in ("load_function", "load_table", "load_factors"):
+                    if key in params and key in value:
+                        errors.append(f"Declare {key} only once in analysis or analysis.parameters.")
             params.update({str(key): item for key, item in value.items() if key not in allowed})
         else:
             errors.append("analysis must be a string or an object.")
@@ -478,28 +484,7 @@ class JsonSchemaAnalysisMixin:
 
 
     def _validate_dynamic_load_function(self, params: Mapping[str, Any], errors: list[str]) -> None:
-        if any(key in params for key in ("load_table", "load_factors")):
-            return
-        kind = params.get("load_function", "constant")
-        allowed = {"constant", "linear_ramp", "sine", "half_sine_pulse", "linear_chirp"}
-        if not isinstance(kind, str) or kind.lower() not in allowed:
-            errors.append(
-                "analysis.load_function must be one of constant, linear_ramp, sine, half_sine_pulse or linear_chirp."
-            )
-            return
-        required = {
-            "sine": (("load_frequency_hz", False),),
-            "half_sine_pulse": (("pulse_duration", True),),
-            "linear_chirp": (
-                ("chirp_start_hz", False),
-                ("chirp_end_hz", True),
-                ("chirp_duration", True),
-            ),
-        }.get(kind.lower(), ())
-        for key, strictly_positive in required:
-            if key not in params:
-                errors.append(f"analysis.{key} is required for load_function {kind!r}.")
-            elif strictly_positive:
-                self._positive_number(f"analysis.{key}", params[key], errors)
-            else:
-                self._nonnegative_number(f"analysis.{key}", params[key], errors)
+        try:
+            validate_load_function(dict(params))
+        except InputValidationError as exc:
+            errors.append(str(exc))
