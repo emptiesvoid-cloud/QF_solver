@@ -42,7 +42,7 @@ def observe(key, data):
         original = ModalAnalysisSolver._solve_eigenproblem
 
         def timed(k, m, *args, **kwargs):
-            data.update(K=identity(k), M=identity(m))
+            data.update(K=identity(k), M=identity(m), k_nnz=int(k.nnz), m_nnz=int(m.nnz))
             start = time.perf_counter()
             result = original(k, m, *args, **kwargs)
             data["eigensolver_seconds"] = time.perf_counter() - start
@@ -186,10 +186,63 @@ def dynamics(root, data):
     with pytest.raises(ValueError):
         exact_complex_residual(z, forces, x*np.nan, 1e-7)
     guards = solver["cantilever_residual_checks"]
+    require(guards["operators"]["K"]["sha256"] == identity(k)
+            and guards["operators"]["M"]["sha256"] == identity(m), "clamped operators")
     require(guards["points"][3]["decision"] == "ACCEPT_EXACT" and len(guards["points"]) == 6, "guard")
     data.update(assembly=errors, force_norm=np.linalg.norm(rhs), total_load=load.sum(), alpha=alpha,
                 K=identity(k), M=identity(m), eigen_hz=natural[:6].tolist(), points=table, guards=guards,
                 negatives=["load", "operator", "damping", "grid", "singular", "timeout", "wrong", "nonfinite"])
+
+def tet10_reference(model, dofs, fixed, k0, m0):
+    """Integrate the quadratic basis by barycentric moments on the affine box mesh."""
+    from math import factorial, prod
+
+    xyz = model.nodes
+    require(np.max(np.abs(xyz.min(axis=0))) < 1e-12
+            and np.max(np.abs(xyz.max(axis=0) - [8., 1., 1.])) < 1e-12, "box bounds")
+    labels = ("UX", "UY", "UZ")
+    clamp = {dofs.index(int(i), label) for i in np.flatnonzero(xyz[:, 0] == 0.) for label in labels}
+    require(clamp == set(fixed), "box clamp")
+    unit = np.eye(4, dtype=int)
+    edges = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+    polys = [[(2, 2*u), (-1, u)] for u in unit] + [[(4, unit[i]+unit[j])] for i, j in edges]
+
+    def moment(powers):
+        return 6 * prod(factorial(int(v)) for v in powers) / factorial(int(sum(powers)) + 3)
+
+    mass = np.array([[sum(a*b*moment(i+j) for a, i in p for b, j in q)
+                      for q in polys] for p in polys])
+    second = (np.ones((4, 4)) + np.eye(4)) / 20.
+    mu, lame = 70e9/2.6, .3*70e9/(1.3*.4)
+    ka = np.zeros((dofs.ndof, dofs.ndof))
+    ma = np.zeros_like(ka)
+    volume = 0.
+    for e in model.elements:
+        nodes = list(e.nodes)
+        points = xyz[nodes]
+        affine = np.column_stack((np.ones(4), points[:4]))
+        vol = np.linalg.det(affine) / 6.
+        require(vol > 0., "orientation")
+        volume += vol
+        g = np.linalg.inv(affine)[1:].T
+        grad = np.zeros((10, 4, 3))
+        for i in range(4):
+            grad[i] = (4*unit[i, :, None]-1)*g[i]
+        for r, (i, j) in enumerate(edges, 4):
+            require(np.max(np.abs(2*points[r]-points[i]-points[j])) < 1e-11, "non-affine edge")
+            grad[r, i], grad[r, j] = 4*g[j], 4*g[i]
+        t = np.einsum("ira,rs,jsb->iajb", grad, second, grad)
+        trace = np.einsum("iaja->ij", t)
+        block = lame*t + mu*(t.transpose(0, 3, 2, 1) + np.einsum("ij,ab->iajb", trace, np.eye(3)))
+        indices = [dofs.index(i, label) for i in nodes for label in labels]
+        where = np.ix_(indices, indices)
+        ka[where] += vol*block.reshape(30, 30)
+        ma[where] += vol*2700.*np.kron(mass, np.eye(3))
+    errors = [norm_diff(k0.toarray(), ka), norm_diff(m0.toarray(), ma)]
+    require(abs(volume - 8.) < 1e-10 and max(errors) < 1e-11, "TET10 assembly")
+    return dict(relative=errors, volume=volume, mass=ma.sum()/3, elements=len(model.elements))
+
+
 
 def modes(root, data):
     from solveur.core.analyses import bounded_modal_exact as exact
@@ -213,6 +266,9 @@ def modes(root, data):
     free = np.setdiff1d(np.arange(dofs.ndof), fixed)
     k, m = (a[free][:, free].tocsr() for a in (k0, m0))
     require(data["K"] == identity(k) and data["M"] == identity(m), "different operators")
+    require(cert["stiffness_sha256"] == data["K"] and cert["mass_sha256"] == data["M"]
+            and cert["stored_terms"] == data["k_nnz"] + data["m_nnz"], "operator pin")
+    data["assembly"] = tet10_reference(model, dofs, fixed, k0, m0)
     full = np.column_stack([_mode_vector(row["shape"], model) for row in result["modes"]])
     x = full[free]
     lam = np.array([row["eigenvalue"] for row in result["modes"]])
@@ -239,7 +295,8 @@ def modes(root, data):
     negatives = {}
 
     def reject(key, target, values=lam, vectors=x, stiffness=k, mass=m, seconds=40.):
-        outcome = _certify_pairs(stiffness, mass, values, vectors, time.perf_counter()+seconds)
+        outcome = _certify_pairs(stiffness, mass, values, vectors, time.perf_counter()+seconds,
+                                 operator_hashes=(data["K"], data["M"]))
         negatives[key] = [outcome.status, outcome.reason]
         require(outcome.status == target, "negative " + key)
 
@@ -330,6 +387,7 @@ def check_cli(key, out, data, revision):
         with Image.open(png).convert("RGB") as image:
             require(sum(max(p)-min(p) > 20 for p in image.getdata()) > 5000, "empty image")
     data.update(summary=cli, api_manifest=meta, cli_manifest=cli_meta)
+    data["cli_numerics"] = read(root/("harmonic.json" if dynamic else "modal_tet10.result.json"))["solver"]
     # Retain exactly the command outputs, outside the ephemeral mount. No caches or environment.
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as z:

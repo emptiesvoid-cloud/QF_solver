@@ -15,15 +15,17 @@ import ci_031_composition as c
 from ci_031_contract import clean
 from ci_031_convergence import REVISED
 
-PARENT = "6e516a366e7115923f9f9acd1616b6df0d6f432d"
-TREE = "d2df025396cb8b568f5f16cf2d926825300b03d8"
+PARENT = "8aa038b647d4a6c30b3cac47337ba871c7f75f64"
+TREE = "ffdc34eadda652e9a2d3a09b465ff38f1078265d"
 BASE = "414ddf2e626e82b3509fcb77b62a374a9bec0c93"
+PREVIOUS = "7179b9c4f68c29e58ac9c75cd467972abf289498"
+FAILED_SOURCE = "6e516a366e7115923f9f9acd1616b6df0d6f432d"
 PRODUCT = ("src/solveur/benchmarks/dynamic.py", "src/solveur/verification/tet10_mass_modal_loads.py")
 GOV = ("scripts/ci_031_benchmark_checks.py", "scripts/ci_031_checks.py",
        "scripts/ci_031_composition.py", "scripts/ci_031_targeted.py")
-PRIOR = (52002665546, 52003979789, 52004938752, 52048707377, 52049955662, 52050688092)
-PHASE = "two-benchmarks-v1"
-BUDGET = 6923
+PRIOR = (52002665546, 52003979789, 52004938752, 52048707377, 52049955662, 52050688092, 52053940645)
+PHASE = "two-benchmarks-v2"
+BUDGET = 6867
 WITNESSES = [
     "tests/integration/test_api_and_cli.py::test_rbe2_example_runs_through_api_cli_audit_and_vtu_export",
     "tests/unit/test_modal_two_dof_independent_oracle.py::test_two_dof_eigenvalues_match_independent_characteristic_polynomial",
@@ -47,21 +49,30 @@ def cases():
                 and "check_mesh_and_solve_run" not in n
                 or n == "tests/integration/test_benchmark_cli.py::test_benchmarks_api_and_cli_catalog_agree"]
     c.require(len(software) == 25 and not set(software).intersection(p["extra"]), "impact scope")
-    return {"mesh02": [b[1]], "mesh12": [b[11]], "missing56": missing, "software": software}
+    # The 56 named results and 20 unrelated software checks are preserved
+    # at their original identity. Only these five rescan the revised surface.
+    affected = [n for n in software if n.split("::")[-1] in {
+        "test_maintained_sources_use_only_qf_solver_brand", "test_benchmark_runner_registry_matches_catalog",
+        "test_source_has_no_module_global_statement", "test_f1_audit_has_no_release_blocker",
+        "test_benchmarks_api_and_cli_catalog_agree"}]
+    c.require(len(affected) == 5, "software delta")
+    return {"mesh02": [b[1]], "mesh12": [b[11]], "software": affected}
 
 
 def constraints(key):
     stage = c.limits("benchmark" if key.startswith("mesh") else "engineering")
     stage["stage"] = PHASE+"-"+key
-    stage["limits"]["seconds"] = dict(mesh02=300, mesh12=480, missing56=480, software=300)[key]
+    stage["limits"]["seconds"] = dict(mesh02=300, mesh12=480, software=150)[key]
     return stage
 
 
 def delta(head):
-    c.require(c.rev(c.ROOT, PARENT+"^{tree}") == TREE and c.rev(c.ROOT, PARENT+"^") == BASE
+    c.require(c.rev(c.ROOT, PARENT+"^{tree}") == TREE and c.rev(c.ROOT, PARENT+"^") == PREVIOUS
+              and c.rev(c.ROOT, PREVIOUS+"^") == FAILED_SOURCE and c.rev(c.ROOT, FAILED_SOURCE+"^") == BASE
               and c.git(c.ROOT, "show", "-s", "--format=%P", head).decode().split() == [PARENT], "parents")
     history = c.transfer(BASE)
-    for before, after, paths in ((BASE, PARENT, PRODUCT), (PARENT, head, GOV)):
+    for before, after, paths in ((BASE, FAILED_SOURCE, PRODUCT), (FAILED_SOURCE, PREVIOUS, GOV),
+                                 (PREVIOUS, PARENT, PRODUCT), (PARENT, head, (GOV[0], GOV[3]))):
         c.equal(c.git(c.ROOT, "diff", "--no-renames", "--name-only", before, after).decode().splitlines(),
                 list(paths), "unauthorized delta")
         for name in paths:
@@ -79,7 +90,7 @@ def manifest(head, run_id, fast):
     selection = cases()
     limits = {k: constraints(k) for k in selection}
     total = sum(v["limits"]["seconds"] for v in limits.values())
-    c.require(total == 1560 and total <= BUDGET, "budget")
+    c.require(total == 930 and total <= BUDGET, "budget")
     return dict(repository=c.REPOSITORY, event="workflow_dispatch", ref=c.REF, sha=head, parents=[PARENT],
                 run_id=run_id, run_attempt=1, workflow=c.PRODUCER, workflow_sha256=c.digest(c.git(c.ROOT, "show", head+":"+c.PRODUCER)),
                 environment=c.ENVIRONMENT, science=PARENT, tests=PARENT, plan_sha256=c.PIN, composition=c.LOCK,
@@ -88,6 +99,8 @@ def manifest(head, run_id, fast):
                 tail_failure=c.TAIL_RUN, selection=selection, revisions=REVISED, phase=PHASE, ceiling=total,
                 checks={"mesh02": "API, CLI, TET4 assembly, modal expansion, exact guard, 6+2 points, refusals",
                         "mesh12": "API, isolated CLI, six exact checks, dense spectrum, Gram, refusals"},
+                previous_run=52053940645, previous_head=PREVIOUS,
+                hypothesis="Bind reductions to live principal blocks, check both FE assemblies by analytic moments",
                 disposition="CANDIDATE_EVIDENCE_ONLY")
 
 
