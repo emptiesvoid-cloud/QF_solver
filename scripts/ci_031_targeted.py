@@ -13,23 +13,22 @@ import traceback
 import ci_031_composition as c
 from ci_031_convergence import REVISED
 
-PARENT = "581fd0ce860df3aa8728be7246999e8c563864b2"
-PRIOR = (52002665546, 52003979789, 52004938752, 52048707377)
+PARENT = "28a631205d2201aeb69f3d955339f8e44d13e955"
+PRIOR = (52002665546, 52003979789, 52004938752, 52048707377, 52049955662)
 WITNESSES = [
     "tests/integration/test_api_and_cli.py::test_rbe2_example_runs_through_api_cli_audit_and_vtu_export",
     "tests/unit/test_modal_two_dof_independent_oracle.py::test_two_dof_eigenvalues_match_independent_characteristic_polynomial",
     "tests/verification/test_mitc4_harmonic_vnv.py::test_mitc4_harmonic_matches_modal_closed_form_and_static_limit",
     "tests/verification/test_mitc4_modal_plate_vnv.py::test_mitc4_plate_first_four_modes_converge_to_navier_reference",
 ]
-PHASE = "targeted-corrections-2"
-PURPOSE = "Test corrected oracles, independently solve the six dynamic points, measure TET10 sparse work and compare the spectrum"
+PHASE = "targeted-navier-convergence-3"
+PURPOSE = "Check that the 12x12 Navier frequency error is smaller than the 4x4 error and export grid metrics"
 
 
 def cases():
     p = c.plan()
     c.require(set(WITNESSES) <= set(p["select"]["engineering"]), "witness drift")
-    return dict(zip(["rbe2", "oracle", "harmonic", "navier", "mesh02", "mesh12"],
-                    WITNESSES + [p["select"]["benchmark"][i] for i in (1, 11)], strict=True))
+    return {"navier": WITNESSES[3]}
 
 
 def constraints(key):
@@ -45,7 +44,7 @@ def manifest(head, run_id, fast):
               and c.git(c.ROOT, "show", "-s", "--format=%P", head).decode().split() == [PARENT], "history")
     limits = {k: constraints(k) for k in cases()}
     total = sum(v["limits"]["seconds"] for v in limits.values())
-    c.require(total <= 1800 and len(cases()) == len(set(cases().values())) == 6, "scope")
+    c.require(total == 210 and len(cases()) == len(set(cases().values())) == 1, "scope")
     return dict(repository=c.REPOSITORY, event="workflow_dispatch", ref=c.REF, sha=head, parents=[PARENT],
                 run_id=run_id, run_attempt=1, workflow=c.PRODUCER, workflow_sha256=c.digest(c.git(c.ROOT, "show", head+":"+c.PRODUCER)),
                 environment=c.ENVIRONMENT, science=c.SCIENCE, tests=c.TESTS, plan_sha256=c.PIN, composition=c.LOCK,

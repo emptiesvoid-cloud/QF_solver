@@ -11,7 +11,7 @@ REVISED = {
     "tests/integration/test_api_and_cli.py": "3858ba9f4939b44d41300a0de077e77af6c8f442928a578612450e216475ddac",
     "tests/unit/test_modal_two_dof_independent_oracle.py": "68d339635fa07b954ab5b268e7232b6789408ce62281f5a9c7e4691ccd4fe77e",
     "tests/verification/test_mitc4_harmonic_vnv.py": "05113900021a89663962e607f9b099889c07d7b64d48d51f3a4648520a42c4af",
-    "tests/verification/test_mitc4_modal_plate_vnv.py": "90e66c22626639c4b857f90e692928c4b05b31f40d99cfb51086c48d3281f18d"
+    "tests/verification/test_mitc4_modal_plate_vnv.py": "3c4fceff30907d72ef6ede42492b87d860fa96d8f82de1768880d5ea1fb78b50"
 }
 CHANGES = {*REVISED, "scripts/ci_031_targeted.py", PROFILE, PRODUCER, PUBLISH,
            ".github/release-data/0.3.1/composition.json", ".github/workflows/quality.yml",
