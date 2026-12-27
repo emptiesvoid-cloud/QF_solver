@@ -336,6 +336,7 @@ jobs:
       contents: read
       actions: read
       checks: read
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -352,7 +353,7 @@ jobs:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
         path: science
-        ref: f6d4732c6f2cea9f62f49892cd84a4239a03d77e
+        ref: c3e17a874e7db60fb887a75a57405c8e6226b02d
         persist-credentials: false
         fetch-depth: 0
     - name: Install locked scientific runtime

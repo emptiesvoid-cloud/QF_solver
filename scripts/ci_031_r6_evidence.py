@@ -1,4 +1,4 @@
-"""Authenticate and reconcile the R9 reference from its six live artifacts."""
+"""Authenticate and reconcile the R11 reference from its six live artifacts."""
 from __future__ import annotations
 
 import base64
@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 from ci_031_checks import artifact, get
 from ci_031_r6_contract import (
-    AUDITED_BASE, GROUPS as SEGMENTS, MODULE, ORIGINAL, OWNER, PREVIOUS_HEAD, REVIEWED,
+    PR_BASE, REGISTERED_PR, GROUPS as SEGMENTS, MODULE, ORIGINAL, OWNER, PREVIOUS_HEAD, REVIEWED,
     ROOT, SCIENCE, TESTS, WORKFLOW, campaign_identity, canonical, contract, digest,
     equal, read, require, reviewed_scope, selections,
 )
@@ -25,7 +25,7 @@ RUN = MERGE = HEAD = None
 def bind(manifest):
     global RUN, MERGE, HEAD
     run, merge, head = manifest["run_id"], manifest["sha"], manifest["head"]
-    require(type(run) is int and run > 52069562599
+    require(type(run) is int and run > 52107399259 and REGISTERED_PR > 0 and manifest["pr"] == REGISTERED_PR
             and all(isinstance(x, str) and len(x) == 40
                     and all(c in "0123456789abcdef" for c in x) for x in (merge, head)),
             "invalid new reference identity")
@@ -115,10 +115,39 @@ def commit(sha):
     return obj
 
 
+def check_history(repository):
+    # The historical branch was merged. GitHub may omit the PR from a
+    # run's pull_requests field. Check the actual PR and its commits too.
+    pr = get("pulls/228")
+    listing = get("pulls/228/commits?per_page=100")
+    ids = {x["sha"] for x in listing}
+    require(pr["number"] == 228 and pr["merged"] is True and pr["state"] == "closed"
+            and pr["base"]["ref"] == "working_0.3.1" and pr["head"]["ref"] == "ci/qf-031-final-governance"
+            and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"] == repository
+            and pr["merge_commit_sha"] == "4fc482bb3900c07c519fa7a28d05cc8b421f3cf2"
+            and len(listing) == len(ids) == pr["commits"] == 43, "historical PR")
+    heads = {
+        52059707061: "903bc5140bdcc9345773813f0eb8af695c509c28",
+        52066780498: "f062ee47f62fee041704062412f9116f1a5dc8bd",
+        52069562599: "15f581cfeacae53aab8d4b30d2743ec83d898ba4",
+        52073273376: "30adc712cc96760b04375dec2056de490c5346d5",
+    }
+    for rid, head in heads.items():
+        run = get(f"actions/runs/{rid}")
+        require(run["id"] == rid and run["head_sha"] == head and head in ids
+                and run["event"] == "pull_request" and run["path"] == WORKFLOW and run["run_attempt"] == 1
+                and run["status"] == "completed" and run["head_branch"] == pr["head"]["ref"]
+                and run["conclusion"] == ("success" if rid == 52073273376 else "failure")
+                and run["repository"]["full_name"] == run["head_repository"]["full_name"] == repository
+                and [p["number"] for p in run["pull_requests"]] in ([], [228]), "historical run provenance")
+    for a, b in ((52066780498, 52059707061), (52069562599, 52066780498)):
+        require([p["sha"] for p in commit(heads[a])["parents"]] == [heads[b]], "historical parent")
+
+
 def verify_identity(m):
     require(m["run_id"] == RUN and m["sha"] == MERGE and m["head"] == HEAD
             and m["science"] == SCIENCE and m["tests"] == TESTS and m["workflow"] == WORKFLOW,
-            "not the authorized R9 event")
+            "not the authorized R11 event")
     review = (ROOT / REVIEW).read_bytes()
     require(digest(review) == m["zero_m2j_scope_review_sha256"], "scope review digest")
     scope_review = parse(review)
@@ -126,7 +155,7 @@ def verify_identity(m):
             "scope review source")
     for path, sha in scope_review["files_sha256"].items():
         require(digest(remote_bytes(path, HEAD)) == sha, "reviewed file changed: " + path)
-    expected = campaign_identity(MERGE, m["tree"], HEAD, 228, RUN, digest(remote_bytes(WORKFLOW, HEAD)),
+    expected = campaign_identity(MERGE, m["tree"], HEAD, REGISTERED_PR, RUN, digest(remote_bytes(WORKFLOW, HEAD)),
                                  digest(review), m["effective_mandate_sha256"])
     equal(m, expected, "manifest identity")
     require(len(m["effective_mandate_sha256"]) == 64
@@ -134,22 +163,23 @@ def verify_identity(m):
             and m["effective_mandate_sha256"] not in ("0" * 64, digest(review)), "mandate digest")
     merge, head, science = commit(MERGE), commit(HEAD), commit(SCIENCE)
     require(merge["tree"]["sha"] == m["tree"] == head["tree"]["sha"]
-            and [p["sha"] for p in merge["parents"]] == [AUDITED_BASE, HEAD]
-            and [p["sha"] for p in head["parents"]] == [PREVIOUS_HEAD, TESTS]
-            and PREVIOUS_HEAD == "15f581cfeacae53aab8d4b30d2743ec83d898ba4"
-            and [p["sha"] for p in commit(PREVIOUS_HEAD)["parents"]]
-                == ["f062ee47f62fee041704062412f9116f1a5dc8bd"]
-            and [p["sha"] for p in commit("f062ee47f62fee041704062412f9116f1a5dc8bd")["parents"]]
-                == ["903bc5140bdcc9345773813f0eb8af695c509c28"]
+            and [p["sha"] for p in merge["parents"]] == [PR_BASE, HEAD]
+            and [p["sha"] for p in head["parents"]] == [TESTS]
+            and PREVIOUS_HEAD == "212ccf74282d7a514b1afb5725a89e007abebfbe"
+            and [p["sha"] for p in commit(contract()["source"]["parents"][0])["parents"]] == [PREVIOUS_HEAD]
+            and [p["sha"] for p in science["parents"]] == contract()["source"]["parents"]
             and [p["sha"] for p in commit(TESTS)["parents"]] == [SCIENCE]
             and commit(TESTS)["tree"]["sha"] == contract()["tests"]["tree"]
             and science["tree"]["sha"] == contract()["source"]["tree"], "Git commit trees or parents")
     changed = git_bytes("diff", "--no-renames", "--name-only", SCIENCE, TESTS).decode().splitlines()
-    equal(changed, ["scripts/ci_031_serial.py"], "unexpected scientific-test delta")
-    require(digest(git_bytes("show", SCIENCE + ":scripts/ci_031_serial.py"))
-            == "f5c6898b8d0dcd7bc9ae07fd659d965ecd95524fba43c93a4b85cdb0be0318cf"
-            and digest(git_bytes("show", TESTS + ":scripts/ci_031_serial.py"))
-            == "e8ddacb537520494d6ac986857d4a78c5609862f4c99291c38135fbf0c7de9f2", "unreviewed CI environment change")
+    equal(changed, contract()["tests"]["allowed_delta"], "unexpected scientific-test delta")
+    for path in changed:
+        require(digest(git_bytes("show", TESTS + ":" + path)) == scope_review["files_sha256"][path],
+                "unreviewed checkout change")
+    require(scope_review["governance_head"] == HEAD and scope_review["tests"] == TESTS
+            and scope_review["tests_tree"] == contract()["tests"]["tree"]
+            and scope_review["reference_count"] == 5326 and scope_review["declared_m2j_credits"] == 0,
+            "wrong approved scope review")
     comparison = get(f"compare/{SCIENCE}...{HEAD}")
     require(comparison["merge_base_commit"]["sha"] == SCIENCE
             and comparison["status"] in ("ahead", "identical"), "source ancestry")
@@ -160,34 +190,22 @@ def verify_identity(m):
                 and comparison["status"] == "ahead", "producer is not a descendant")
     require(digest(remote_bytes(MODULE, SCIENCE)) == REVIEWED
             and m["module_binding"] == [MODULE, ORIGINAL, REVIEWED], "test module binding")
-    previous = get("actions/runs/52069562599")
-    require(m["previous_run"] == 52069562599 and previous["id"] == 52069562599
-            and previous["head_sha"] == PREVIOUS_HEAD and previous["event"] == "pull_request"
-            and previous["path"] == WORKFLOW and previous["run_attempt"] == 1
-            and previous["status"] == "completed" and previous["conclusion"] == "failure"
-            and previous["repository"]["full_name"] == previous["head_repository"]["full_name"]
-            and previous["repository"]["full_name"] == m["repository"]
-            and [pr["number"] for pr in previous["pull_requests"]] == [228],
-            "R8 failure provenance")
-    r7 = get("actions/runs/52066780498")
-    require(r7["id"] == 52066780498 and r7["head_sha"] == "f062ee47f62fee041704062412f9116f1a5dc8bd"
-            and r7["event"] == "pull_request" and r7["path"] == WORKFLOW and r7["run_attempt"] == 1
-            and r7["status"] == "completed" and r7["conclusion"] == "failure"
-            and r7["repository"]["full_name"] == m["repository"]
-            and [pr["number"] for pr in r7["pull_requests"]] == [228], "R7 failure provenance")
-    original = get("actions/runs/52059707061")
-    require(original["id"] == 52059707061 and original["head_sha"] == "903bc5140bdcc9345773813f0eb8af695c509c28"
-            and original["event"] == "pull_request" and original["path"] == WORKFLOW
-            and original["run_attempt"] == 1 and original["status"] == "completed"
-            and original["conclusion"] == "failure"
-            and original["repository"]["full_name"] == m["repository"]
-            and [pr["number"] for pr in original["pull_requests"]] == [228],
-            "R6 failure provenance")
+    require(m["previous_run"] == 52107399259, "prior reference")
+    failure = get("actions/runs/52107399259")
+    require(failure["head_sha"] == PREVIOUS_HEAD and failure["path"] == WORKFLOW
+            and failure["run_attempt"] == 1 and failure["conclusion"] == "failure"
+            and failure["event"] == "pull_request", "failed TET4 and VV-063 reference")
+    check_history(m["repository"])
+    probe = get("actions/runs/52106912667")
+    require(probe["conclusion"] == "failure" and probe["head_sha"] == "dbd8f97fa65d13b73fd44467a68ab7ae33a81ad1"
+            and probe["run_attempt"] == 1 and probe["path"] == WORKFLOW
+            and m["previous_preflight"] == probe["id"] and probe["event"] == "pull_request",
+            "previous probe identity")
     run = get(f"actions/runs/{RUN}")
     require(run["status"] == "completed" and run["conclusion"] == "success"
             and run["head_sha"] == HEAD and run["event"] == "pull_request"
             and run["path"] == WORKFLOW and run["run_attempt"] == 1
-            and [pr["number"] for pr in run["pull_requests"]] == [228],
+            and [pr["number"] for pr in run["pull_requests"]] == [REGISTERED_PR],
             "run or PR identity")
     reviews = get(f"actions/runs/{RUN}/approvals")
     require(len(reviews) >= len(GROUPS) and all(
@@ -198,7 +216,7 @@ def verify_identity(m):
 
 
 def verify(bundle):
-    """Return a deterministic summary only after all R9 evidence passes."""
+    """Return a deterministic summary only after all R11 evidence passes."""
     require(__debug__, "optimized Python")
     m, specs = bundle["manifest"], bundle["artifacts"]
     bind(m)
@@ -296,10 +314,10 @@ def verify(bundle):
         require(set(members) <= allowed, "unexpected artifact members")
         artifacts[group] = {k: spec[k] for k in ("artifact_id", "sha256", "name", "run_id", "attempt")}
         previous = ledger
-    require(len(reference_rows) == len(set(reference_rows)) == 5320, "reference identifier count")
+    require(len(reference_rows) == len(set(reference_rows)) == 5326 and set(reference_rows) == set(catalogue["quality-reference"]["nodeids"]), "reference identifier count")
     equal(skipped, omissions, "reference omission disposition")
-    return dict(status="PASS", scope="R9_COMPLETE", run_id=RUN, attempt=1, head=HEAD, merge=MERGE,
+    return dict(status="PASS", scope="R11_COMPLETE", run_id=RUN, attempt=1, head=HEAD, merge=MERGE,
                 science=SCIENCE, tests=TESTS, tests_tree=plan["tests"]["tree"], source_tree=plan["source"]["tree"], manifest_sha256=digest(canonical(m)),
-                plan_sha256=m["plan_sha256"], reference_identifiers=5320, reference_pass=5311,
+                plan_sha256=m["plan_sha256"], reference_identifiers=len(reference_rows), reference_pass=len(reference_rows) - len(skipped),
                 reference_skipped=skipped, coverage=previous["coverage"], thresholds={"global": 80, "p0": 90},
                 artifacts=artifacts, stages=summaries, ledger_sha256=digest(canonical(previous)))
