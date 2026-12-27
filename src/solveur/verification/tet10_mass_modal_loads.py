@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import sys
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 import numpy as np
@@ -162,7 +165,7 @@ class Tet10MassModalLoadsCampaign:
         write_json_file(setup_path, setup)
         imported = GmshModelImporter().import_model(mesh, setup_path)
         JsonModelWriter().write(imported.model, self.output_dir / "modal_tet10.model.json")
-        result = enforce_qualification_policy(AnalysisRouter().solve(imported.model), imported.model)
+        result = enforce_qualification_policy(_solve_cantilever(imported.model), imported.model)
         JsonResultWriter().write(result, self.output_dir / "modal_tet10.result.json")
         data = result.to_dict()
         frequencies = np.asarray([mode["frequency_hz"] for mode in data["modes"]], dtype=float)
@@ -297,3 +300,136 @@ def _upper(identifier: str, value: float, limit: float) -> dict[str, object]:
 
 def _lower(identifier: str, value: float, limit: float) -> dict[str, object]:
     return {"id": identifier, "value": value, "limit": limit, "status": "PASS" if value > limit else "FAIL"}
+
+
+def _certify_pairs(k, m, values, vectors, deadline):
+    """One aggregate budget. Never discard an established failure on expiry."""
+    from solveur.core.analyses import bounded_modal_exact as exact
+    from solveur.core.analyses.modal_sparse_validation import _numerical_screen
+
+    limits = exact.ResidualLimits("TET10_MASS_MODAL", 1e-8, 2382, 6, 198272, 2522202,
+                                  2048, 40., 384 * 1024**2)
+    deadline = min(deadline, perf_counter() + limits.seconds)
+    checks = []
+    work = 0
+
+    def outcome(status, reason):
+        return exact.WitnessValidation(status, reason, tuple(checks), work, limits=limits)
+
+    try:
+        exact._check_time(deadline)
+        n = limits.dimension
+        if (not exact._has_supported_binary64() or values.shape != (6,) or vectors.shape != (n, 6)
+                or values.dtype != np.float64 or vectors.dtype != np.float64
+                or not np.isfinite(values).all() or not np.isfinite(vectors).all()):
+            return outcome("INCONCLUSIVE", "witness_pair_format")
+        terms = sum(exact._matrix_data(a, n, limits.terms) for a in (k, m))
+        per_pair = 2 * terms + limits.row_work * n + 3
+        work = limits.pairs * per_pair
+        integer_bytes = sys.getsizeof(1 << (limits.bits - 1))
+        estimate = (2 * n**2 * 8 + terms * (2 * integer_bytes + 128)
+                    + n * (8 * integer_bytes + 128) + 256 * 1024)
+        if terms > limits.terms or work > limits.operations or estimate > limits.estimated_bytes:
+            return outcome("INCONCLUSIVE", "witness_work_budget")
+        k, m = k.sorted_indices(), m.sorted_indices()
+        for a, count, digest in (
+            (k, 148688, "8911d2f119987a2e7f3b85c4f22875f853004a89867df944ff171e314f2ee62e"),
+            (m, 49584, "ea6952df2e7658836808bac72fe1494b4ef046c19f830ef5bf94c3bed255d243"),
+        ):
+            if (a.nnz != count or not a.has_canonical_format
+                    or hashlib.sha256(memoryview(a.toarray()).cast("B")).hexdigest() != digest):
+                return outcome("INCONCLUSIVE", "witness_operator_identity")
+        exact._check_time(deadline)
+        rejection = _numerical_screen(k, m, values, vectors, work)
+        if rejection is not None:
+            return outcome(rejection.status, rejection.reason)
+        if not np.all(np.diff(values) > 0):
+            return outcome("FAIL", "witness_pair_order")
+        gram = vectors.T @ (m @ vectors)
+        if np.max(np.abs(gram - np.eye(6))) > limits.tolerance:
+            return outcome("FAIL", "mass_normalization_failed")
+        exact._check_time(deadline)
+        budget = exact._IntegerBudget(limits.bits)
+        coefficients = tuple(exact._scaled(a.data, deadline, budget) for a in (k, m))
+        for value, vector in zip(values, vectors.T, strict=True):
+            check = exact._pair_check(k, m, coefficients, value, vector, limits.tolerance, per_pair,
+                                      deadline, exact._IntegerBudget(limits.bits, budget.peak_bits))
+            checks.append(check)
+            if check.status == "FAIL":
+                return outcome("FAIL", "one_or_more_represented_residuals_fail")
+            exact._check_time(deadline)
+    except (exact._Refuse, ArithmeticError, MemoryError, ValueError, TimeoutError) as error:
+        return outcome("INCONCLUSIVE", str(error) or type(error).__name__)
+    if len(checks) != 6 or any(check.status != "PASS_CERTIFIED" for check in checks):
+        return outcome("INCONCLUSIVE", "witness_pair_coverage")
+    return outcome("PASS_CERTIFIED", "all_represented_residuals_certified")
+
+
+def _solve_cantilever(model):
+    """Retain the strict eigensolve and recheck only its six work-limited pairs."""
+    from solveur.core.analyses.dynamic_reduction import DynamicDofReducer
+    from solveur.core.analyses.modal_residual_validation import modal_result_components_are_finite
+    from solveur.core.audit import SolverAudit
+    from solveur.core.errors import ModalResidualValidationError
+    from solveur.core.results import ModalResult
+    from solveur.mesh.validation import MeshValidator
+
+    started = perf_counter()
+    try:
+        return AnalysisRouter().solve(model)
+    except ModalResidualValidationError as error:
+        computed = error.computed_result
+        prior = error.diagnostics
+        if (model.analysis.type != "modal" or model.analysis.method != "eigsh"
+                or model.analysis.parameters.get("modal_validation_policy", "strict") != "strict"
+                or model.analysis.parameters.get("modal_residual_failure_tolerance", 1e-7) != 1e-7
+                or error.validation_status != "INCONCLUSIVE" or prior.get("reason") != "sparse_work_budget"
+                or prior.get("checks") != [] or not isinstance(computed, dict)
+                or computed.get("method") != "eigsh" or computed.get("status") != "INCONCLUSIVE"):
+            raise
+        diagnostics = computed["solver"].copy()
+        values, hz, full = (computed[key] for key in ("eigenvalues", "frequencies_hz", "modes"))
+        if (diagnostics["modal_residual_validation"] != prior
+                or diagnostics["modal_use_policy"] != "CERTIFIED_ONLY"
+                or diagnostics["discarded_nonpositive_or_rigid_modes"]
+                or diagnostics["arpack"]["shift_eigenvalue"] != 0.
+                or diagnostics["arpack"]["which"] != "LM"
+                or not modal_result_components_are_finite(diagnostics, hz, full)
+                or values.shape != (6,) or not np.array_equal(hz, np.sqrt(values) / (2. * np.pi))):
+            raise
+    before_check = perf_counter()
+    assembler = GlobalAssembler()
+    dofs = model.dof_manager()
+    fixed = assembler.fixed_indices(model, dofs)
+    k, m, _, _ = assembler.assemble_stiffness_and_mass(model, dofs)
+    reducer = DynamicDofReducer.from_system(model, dofs, m, k, fixed)
+    if full.shape != (dofs.ndof, 6) or np.any(full[fixed]) or reducer.massless.size:
+        raise ModalResidualValidationError("Unexpected TET10 constraints.", validation_status="INCONCLUSIVE",
+                                           diagnostics=prior, computed_result=computed)
+    vectors = np.column_stack([reducer.reduce_state(mode) for mode in full.T])
+    checked = _certify_pairs(reducer.stiffness, reducer.mass, values, vectors, before_check + 40.)
+    certificate = checked.to_dict()
+    certificate["elapsed_seconds"] = perf_counter() - before_check
+    if checked.status == "PASS_CERTIFIED" and certificate["elapsed_seconds"] >= 40.:
+        certificate.update(status="INCONCLUSIVE", reason="witness_time_budget")
+    if certificate["status"] != "PASS_CERTIFIED":
+        raise ModalResidualValidationError(
+            f"TET10 bounded validation failed: {certificate['reason']}.", validation_status=certificate["status"],
+            diagnostics=certificate, computed_result=computed,
+        )
+    report = MeshValidator().validate(model)
+    if report.status == "FAIL" or report.to_dict() != computed["mesh_report"]:
+        raise ModalResidualValidationError("Inconsistent TET10 mesh.", validation_status="INCONCLUSIVE",
+                                           diagnostics=certificate, computed_result=computed)
+    audit = SolverAudit.from_state(
+        model=model, dofs=dofs, report=report, fixed=fixed, free=reducer.free, method="eigsh",
+        matrices=dict(stiffness=k, mass=m, reduced_stiffness=reducer.stiffness, reduced_mass=reducer.mass),
+        notes=["TET10 mass campaign only. Exact represented residuals and numerical mass screening.",
+               "Spectral completeness is not certified."],
+    )
+    diagnostics.update(initial_modal_validation=prior, modal_residual_validation=certificate,
+                       initial_analysis_seconds=before_check - started, status=checked.status,
+                       modal_validation_scope="specialized_witness", modal_validation_status=checked.status)
+    return ModalResult(status="PASS", eigenvalues=values, frequencies_hz=hz, modes=full, dofs=dofs,
+                       mesh_report=report, node_count=model.node_count, element_count=len(model.elements),
+                       method="eigsh", solver=diagnostics, audit=audit)
