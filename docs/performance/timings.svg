@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="648" viewBox="0 0 940 648" role="img">
+  <title>Reduction in median time to read and solve each model</title>
+  <desc>Public QF Solver 0.3.1 versus the development build on Windows. The table gives times and ranges. BEAM2-24 60.4%, TET4-3 37.2%, TET4-5 20.9%, TET10-2 64.8%, HEX8-3 41.9%, HEX8-5 38.0%, HEX20-2 83.0%, WEDGE6-3 53.4%, WEDGE6-5 53.4%, MITC3-4 25.2%, MITC4-4 58.0%, WEDGE6-2 modal 62.5%</desc>
+  <rect x="0" y="0" width="940.0" height="648" fill="#ffffff" rx="3" />
+  <text x="30" y="40" fill="#203949" font-size="25" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="start">Reduction in median time to read and solve</text>
+  <text x="30" y="69" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="start">Public 0.3.1 vs development build 5788469  ·  4 calls per version  ·  Ryzen 5 5500  ·  1 BLAS thread</text>
+  <text x="30" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="start">MODEL</text>
+  <text x="246" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">DOFs</text>
+  <text x="280.0" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="middle">0%</text>
+  <rect x="280.0" y="120" width="1.0" height="440" fill="#dbe6ec" rx="3" />
+  <text x="388.0" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="middle">20%</text>
+  <rect x="388.0" y="120" width="1.0" height="440" fill="#dbe6ec" rx="3" />
+  <text x="496.0" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="middle">40%</text>
+  <rect x="496.0" y="120" width="1.0" height="440" fill="#dbe6ec" rx="3" />
+  <text x="604.0" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="middle">60%</text>
+  <rect x="604.0" y="120" width="1.0" height="440" fill="#dbe6ec" rx="3" />
+  <text x="712.0" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="middle">80%</text>
+  <rect x="712.0" y="120" width="1.0" height="440" fill="#dbe6ec" rx="3" />
+  <text x="820.0" y="108" fill="#203949" font-size="13" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="middle">100%</text>
+  <rect x="820.0" y="120" width="1.0" height="440" fill="#dbe6ec" rx="3" />
+  <text x="30" y="144" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">BEAM2-24</text>
+  <text x="246" y="144" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">150</text>
+  <rect x="280" y="130" width="326.3" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="144" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">60.4%</text>
+  <text x="30" y="181" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">TET4-3</text>
+  <text x="246" y="181" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">336</text>
+  <rect x="280" y="167" width="200.6" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="181" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">37.2%</text>
+  <text x="30" y="218" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">TET4-5</text>
+  <text x="246" y="218" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">1,188</text>
+  <rect x="280" y="204" width="112.7" height="17" fill="#13756b" rx="3" />
+  <text x="895" y="218" fill="#13756b" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">20.9%</text>
+  <text x="30" y="255" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">TET10-2</text>
+  <text x="246" y="255" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">675</text>
+  <rect x="280" y="241" width="350.1" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="255" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">64.8%</text>
+  <text x="30" y="292" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">HEX8-3</text>
+  <text x="246" y="292" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">336</text>
+  <rect x="280" y="278" width="226.4" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="292" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">41.9%</text>
+  <text x="30" y="329" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">HEX8-5</text>
+  <text x="246" y="329" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">1,188</text>
+  <rect x="280" y="315" width="204.9" height="17" fill="#13756b" rx="3" />
+  <text x="895" y="329" fill="#13756b" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">38.0%</text>
+  <text x="30" y="366" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">HEX20-2</text>
+  <text x="246" y="366" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">423</text>
+  <rect x="280" y="352" width="448.2" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="366" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">83.0%</text>
+  <text x="30" y="403" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">WEDGE6-3</text>
+  <text x="246" y="403" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">336</text>
+  <rect x="280" y="389" width="288.5" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="403" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">53.4%</text>
+  <text x="30" y="440" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">WEDGE6-5</text>
+  <text x="246" y="440" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">1,188</text>
+  <rect x="280" y="426" width="288.5" height="17" fill="#13756b" rx="3" />
+  <text x="895" y="440" fill="#13756b" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">53.4%</text>
+  <text x="30" y="477" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">MITC3-4</text>
+  <text x="246" y="477" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">270</text>
+  <rect x="280" y="463" width="136.0" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="477" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">25.2%</text>
+  <text x="30" y="514" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">MITC4-4</text>
+  <text x="246" y="514" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">270</text>
+  <rect x="280" y="500" width="313.2" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="514" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">58.0%</text>
+  <text x="30" y="551" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="start">WEDGE6-2 modal</text>
+  <text x="246" y="551" fill="#203949" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="end">135</text>
+  <rect x="280" y="537" width="337.4" height="17" fill="#275f95" rx="3" />
+  <text x="895" y="551" fill="#275f95" font-size="16" font-family="Segoe UI, Arial, sans-serif" font-weight="700" text-anchor="end">62.5%</text>
+  <text x="30" y="594" fill="#203949" font-size="15" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="start">Teal bars show the three 1,188-DOF models. Each bar uses the same model on both versions.</text>
+  <text x="30" y="620" fill="#203949" font-size="15" font-family="Segoe UI, Arial, sans-serif" font-weight="400" text-anchor="start">Windows 10  ·  Linear static except the three-mode prism case  ·  Imports and export excluded</text>
+</svg>

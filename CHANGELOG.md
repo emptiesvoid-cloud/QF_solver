@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.2 - Performance and prismatic elements (unreleased)
+
+- Reject conflicting global Newmark histories and empty or invalid sequences.
+  Trace the global fallback separately from the factors applied to each load.
+  See the [0.3.1 erratum](docs/whats-new/0.3.1-erratum.md).
+- Integrate the consistent WEDGE6 mass on non-affine prisms using a higher-order
+  rule. Keep the six-point stiffness and recovery rule. Review mass-dependent
+  results on tapered and warped meshes.
+- Reduce repeated geometry checks, TET10 lattice work, HEX20 derivative and
+  stress recovery cost, resource searches and duplicate audit evaluations.
+  See the [timings and limits](docs/performance/0.3.2.md).
+- Add [bounded witnesses and examples](docs/whats-new/0.3.2.md) and an
+  eight-family benchmark generator. Scientific qualification is pending.
+
 ## 0.3.1 - Corrective maintenance
 
 - Evaluate memoryless TET10 nodal fields on Duffy routes at the physical

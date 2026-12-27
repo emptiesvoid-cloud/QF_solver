@@ -68,13 +68,59 @@ incorrect. The corrected oracle uses area 3 and pressure 2, giving force
 `(0,0,-6)` and moment `(-6,4,0)` about the origin. Both attempts remain in
 the development records.
 
+## Bending under a prescribed end moment
+
+A second witness solves a cantilever with a unit square section, clamped
+at `Z=0`, two conforming prisms per axial layer, `E=1200` and zero Poisson
+ratio. For curvature `k=0.01`, the exact three-dimensional displacement is
+`u_x=-k Z²/2`, `u_y=0`, `u_z=k(x-1/2)Z`. The only nonzero stress is
+`sigma_zz=12(x-1/2)`. Consistent top-face nodal forces integrate that
+linear traction and give a unit moment with zero net force. The exact
+work product `fᵀu` is `0.01 L`. The table gives computed work divided by
+this reference. Values below one indicate excessive stiffness.
+
+| Length / width | 1 layer | 2 layers | 4 layers | 8 layers |
+|---|---:|---:|---:|---:|
+| 2 | 0.33333 | 0.66667 | 0.88889 | 0.96970 |
+| 8 | 0.03030 | 0.11111 | 0.33333 | 0.66667 |
+
+Refinement improves compliance in this nested sequence. At length 8 with
+eight layers, the work is still one third low. The displacement solution
+minimizes potential energy over the discrete space. The earlier interpolation
+test instead prescribes nodal values of the continuum field. These two tests
+measure different effects of the same interpolation constraint.
+
+## Geometry, interfaces and data paths
+
+A second analytic mass matrix uses `x=r`, `y=s`,
+`Z=z(1+r+2s)`. Its volume factor is linear in the triangle coordinates.
+Integrating the resulting cubic monomials with the simplex factorial
+formula checks the part of the enriched rule that the first example does
+not exercise. The total volume is 1. All six orientation-preserving prism
+relabelings agree after DOF reordering on the first tapered example,
+including triangle reversals paired with exchange of the two ends.
+
+A six-element stack with three layers reproduces the constant uniaxial
+traction solution `u_z=Z/E` through the shared faces at zero Poisson ratio.
+Force and moment balance errors are below 10⁻¹² in that test. The tapered
+[JSON example](../../examples/wedge6_032.json) also checks VTU cell type 13,
+connectivity and the exported displacement vector. These paths existed
+before 0.3.2. The INP mapping for C3D6 and mixed-result HDF5 layout are
+visible in the source but were not exercised in this study.
+
+[Element tests](../../tests/unit/test_wedge6_032.py) and
+[integration tests](../../tests/integration/test_wedge6_032.py) include
+the analytical references and tolerances. The small experimental Newmark
+and harmonic regression tests on an affine prism check finite outputs only.
+They do not validate non-affine forced response.
+
 ## Limits and follow-up
 
 The six-point stiffness integrand on a non-affine prism generally contains
-inverse-Jacobian terms and is not guaranteed exact. Cyclic node permutations
+inverse-Jacobian terms and is not guaranteed exact. Admissible node permutations
 and affine strain reproduction are useful checks, but they do not establish
 convergence in bending, torsion, pressure or extreme slenderness. The richer
 reference rule is a numerical comparison, not an independent physical
 validation. No general distortion limit or new modal qualification is
 claimed. The example `examples/wedge6_032.json` supplies a small tapered
-static model for inspection and future bounded runs.
+static model for inspection. No torsion or Lamé tube study was performed.
