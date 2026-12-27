@@ -2,12 +2,18 @@ name: Publish sealed QF 0.3.1 after separate Owner visa
 'on':
   workflow_dispatch:
     inputs:
+      confirm_transport:
+        required: true
+        type: boolean
+        default: false
+        description: Verify private transport only
       expected_head:
         required: true
         type: string
         description: Exact accepted main merge
       expected_tag:
-        required: true
+        required: false
+        default: ""
         type: string
         description: Annotated v0.3.1 tag object
       confirm_publish:
@@ -31,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: pypi-030
-    if: inputs.confirm_publish && github.ref == 'refs/heads/main' && inputs.expected_head == github.sha && github.run_attempt == 1 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.actor == 'emptiesvoid-cloud'
+    if: inputs.confirm_publish && inputs.confirm_transport == false && github.ref == 'refs/heads/main' && inputs.expected_head == github.sha && github.run_attempt == 1 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.actor == 'emptiesvoid-cloud'
     outputs:
       artifact_id: ${{ steps.stage.outputs.artifact-id }}
     steps:
@@ -62,7 +68,7 @@ jobs:
         GIT_CONFIG_VALUE_0: 'false'
       with:
         repository: emptiesvoid-cloud/qf0212-pypi-staging-private
-        ref: 04943c5e33dc92923a3a950fc787953c831c59f9
+        ref: a876b34ff6dd7f5d1aece134b8388a03bf009e32
         path: private-staging
         ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
         ssh-strict: true
@@ -82,7 +88,7 @@ jobs:
         retention-days: 3
   authorize:
     needs: stage
-    if: inputs.confirm_publish && github.ref == 'refs/heads/main' && inputs.expected_head == github.sha && github.run_attempt == 1 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.actor == 'emptiesvoid-cloud' && needs.stage.result == 'success' && needs.stage.outputs.artifact_id != ''
+    if: inputs.confirm_publish && inputs.confirm_transport == false && github.ref == 'refs/heads/main' && inputs.expected_head == github.sha && github.run_attempt == 1 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.actor == 'emptiesvoid-cloud' && needs.stage.result == 'success' && needs.stage.outputs.artifact_id != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
@@ -110,7 +116,7 @@ jobs:
     needs:
     - stage
     - authorize
-    if: inputs.confirm_publish && github.ref == 'refs/heads/main' && inputs.expected_head == github.sha && github.run_attempt == 1 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.actor == 'emptiesvoid-cloud' && needs.stage.result == 'success' && needs.stage.outputs.artifact_id != '' && needs.authorize.result
+    if: inputs.confirm_publish && inputs.confirm_transport == false && github.ref == 'refs/heads/main' && inputs.expected_head == github.sha && github.run_attempt == 1 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.actor == 'emptiesvoid-cloud' && needs.stage.result == 'success' && needs.stage.outputs.artifact_id != '' && needs.authorize.result
       == 'success' && needs.authorize.outputs.artifact_id == needs.stage.outputs.artifact_id
     steps:
     - *id001
@@ -130,3 +136,52 @@ jobs:
         user: __token__
         password: ${{ secrets.PYPI_API_TOKEN }}
         packages-dir: ${{ runner.temp }}/qf031-upload
+
+  transport-031:
+    if: inputs.confirm_transport && !inputs.confirm_publish && inputs.expected_tag == '' && github.ref == 'refs/heads/main' && inputs.expected_head == github.sha && github.run_attempt == 1 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.actor == 'emptiesvoid-cloud'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi-030
+    steps:
+    - name: Check out the exact governance source
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Set up Python
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.13'
+    - name: Check out the exact private staging commit
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      env:
+        GIT_CONFIG_COUNT: '1'
+        GIT_CONFIG_KEY_0: core.autocrlf
+        GIT_CONFIG_VALUE_0: 'false'
+      with:
+        repository: emptiesvoid-cloud/qf0212-pypi-staging-private
+        ref: a876b34ff6dd7f5d1aece134b8388a03bf009e32
+        path: private-staging
+        ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
+        ssh-strict: true
+        ssh-known-hosts: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+        persist-credentials: false
+        submodules: false
+        lfs: false
+    - name: Verify the exact private bytes
+      run: python -B scripts/ci_031_transport.py verify
+      env:
+        EXPECTED_WORKFLOW_SHA: ${{ inputs.expected_head }}
+        PRIVATE_STAGING_SHA: a876b34ff6dd7f5d1aece134b8388a03bf009e32
+        CONFIRM_TRANSPORT_CHECK: 'true'
+        CONFIRM_STAGE: 'false'
+        CONFIRM_PUBLISH: 'false'
+        EXPECTED_TAG_OBJECT_SHA: ${{ inputs.expected_tag }}
+        ENGINEERING_RUN_ID: ''
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qf031-transport-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/transport-031.json
+        if-no-files-found: error
+        retention-days: 3

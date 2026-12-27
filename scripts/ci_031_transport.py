@@ -5,15 +5,16 @@ import os
 from pathlib import Path
 import sys
 
-from ci_031_contract import (GOVERNANCE, OWNER, PIN, REPOSITORY, ROOT, contract, equal, git,
+from ci_031_r6_contract import PIN
+from ci_031_contract import (OWNER, REPOSITORY, ROOT, equal, git,
                              read, require, rev, save, sha)
 
-WORKFLOW = ".github/workflows/publish-pypi-030.yml"
+WORKFLOW = ".github/workflows/publish-pypi-031.yml"
 
 
 def context(env, expected, staging):
     ref = env["GITHUB_REF"]
-    require(ref in {"refs/heads/main", "refs/heads/" + GOVERNANCE}
+    require(ref == "refs/heads/main"
             and env["GITHUB_EVENT_NAME"] == "workflow_dispatch" and env["GITHUB_ACTIONS"] == "true"
             and env["GITHUB_ACTOR"] == env["GITHUB_TRIGGERING_ACTOR"] == OWNER
             and env["GITHUB_REPOSITORY"] == REPOSITORY and env["GITHUB_JOB"] == "transport-031"
@@ -46,8 +47,10 @@ def verify(root, plan):
 
 
 def main(mode):
-    p = contract()
+    from ci_031_candidate_packages import SOURCE, STAGING, SEALED, verify_source
+    p = dict(source=SOURCE, staging=STAGING, sealed=SEALED)
     env = os.environ
+    verify_source(env["EXPECTED_WORKFLOW_SHA"])
     context(env, env["EXPECTED_WORKFLOW_SHA"], p["staging"])
     require(rev(ROOT, "HEAD") == env["EXPECTED_WORKFLOW_SHA"] and not git(ROOT, "diff", "HEAD", "--name-only"),
             "governance checkout")
@@ -55,6 +58,13 @@ def main(mode):
         return
     require(mode == "verify", "invalid transport mode")
     stage = verify(ROOT / "private-staging", p)
+    from ci_031_candidate_packages import packages
+    import tempfile
+    import shutil
+    with tempfile.TemporaryDirectory(dir=env["RUNNER_TEMP"]) as folder:
+        for name in SEALED["assets"]:
+            shutil.copyfile(ROOT / "private-staging" / "qf031-sealed" / name, Path(folder) / name)
+        packages(Path(folder))
     save(Path(env["RUNNER_TEMP"]) / "transport-031.json",
          dict(status="PASS_TRANSPORT_ONLY", publish=False, run=int(env["GITHUB_RUN_ID"]), attempt=1,
               workflow_sha=env["GITHUB_WORKFLOW_SHA"], workflow_sha256=sha(ROOT / WORKFLOW), plan_sha256=PIN,

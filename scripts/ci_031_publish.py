@@ -1,7 +1,6 @@
 """0.3.1 production gate. No credential handling for the upload and no build step."""
 from __future__ import annotations
 
-import email.parser
 import itertools
 import json
 import os
@@ -9,15 +8,13 @@ from pathlib import Path
 import re
 import shutil
 import sys
-import tarfile
 import urllib.error
 import urllib.request
-import zipfile
 
-from ci_031_checks import (DOCUMENTATION, ENGINEERING, WP14, artifact, check_reference, get, verify_extended)
-from ci_031_contract import (OWNER, PIN, REPOSITORY, ROOT, SCIENCE, TESTS, contract, equal, git,
-                             require, rev, sha)
-from ci_031_convergence import PUBLISH, profile, transfer
+from ci_031_checks import (DOCUMENTATION, ENGINEERING, WP14, artifact, get)
+from ci_031_r6_contract import PIN
+from ci_031_contract import (OWNER, REPOSITORY, ROOT, canonical, digest, equal, require, rev, sha)
+from ci_031_convergence import PUBLISH
 from ci_031_transport import WORKFLOW, verify
 from ci_verify_pr_identity import load_approved_manifest
 from ci_verify_pypi_030 import unique_keys
@@ -44,26 +41,8 @@ def cells(p, assets):
 
 
 def packages(folder):
-    sealed = contract()["sealed"]
-    assets = sealed["assets"]
-    cells(profile(), assets)
-    require(not folder.is_symlink() and {x.name for x in folder.iterdir()} == set(assets)
-            and sealed["source_sha"] == SCIENCE, "wrong release set")
-    for name, info in assets.items():
-        f = folder/name
-        require(f.is_file() and not f.is_symlink() and f.stat().st_size == info["bytes"] and sha(f) == info["sha256"],
-                "package drift")
-        if name.endswith(".whl"):
-            with zipfile.ZipFile(f) as z:
-                raw = z.read("qf_solver-0.3.1.dist-info/METADATA")
-        else:
-            with tarfile.open(f) as t:
-                raw = t.extractfile("qf_solver-0.3.1/PKG-INFO").read()
-        metadata = email.parser.BytesParser().parsebytes(raw)
-        require(metadata["Name"] == "qf-solver" and metadata["Version"] == "0.3.1"
-                and metadata["Requires-Python"] == ">=3.10"
-                and raw.replace(b"\r\n", b"\n").split(b"\n\n", 1)[1].rstrip()
-                == git(ROOT, "show", SCIENCE+":README.md").rstrip(), "package metadata")
+    from ci_031_candidate_packages import packages as check
+    check(folder)
 
 
 def available():
@@ -91,16 +70,47 @@ def target(env, fetch=get):
     return head
 
 
-def readers(rid, event, head, path, names, number, base):
+def reader_manifest(m, event, path):
+    """Reconstruct exactly the input authenticated by each protected job."""
+    base, branch = m["parents"]
+    rid = m["readers"][event][path]
+    pr = event == "pull_request"
+    workflow = ".github/workflows/" + path + ".yml"
+    require(type(rid) is int and rid > 0 and event in {"push", "pull_request"}
+            and path in {"quality", "docs-tests"}, "reader identity")
+    hashes = {p: sha(ROOT/p) for p in (".github/workflows/quality.yml", ".github/workflows/docs-tests.yml")}
+    doc = dict(repository=REPOSITORY, event=event, run_id=rid, run_attempt=1,
+               workflow=workflow, workflow_sha256=hashes, head=branch,
+               plan_sha256=PIN, final=m["final"], parents=m["parents"])
+    if pr:
+        merge = m["pr_merge"]
+        require(re.fullmatch(r"[a-f0-9]{40}", merge) and type(m["pr"]) is int, "reviewed merge identity")
+        doc.update(base=base, base_ref="main", pr=m["pr"], ref=f"refs/pull/{m['pr']}/merge",
+                   sha=merge, merge_tree=m["tree"])
+    else:
+        doc.update(before=base, tree=m["tree"], ref="refs/heads/main", sha=m["sha"])
+    return doc
+
+
+def readers(doc, names):
+    rid, event, path = doc["run_id"], doc["event"], doc["workflow"]
+    head = doc["head"] if event == "pull_request" else doc["sha"]
     run = get(f"actions/runs/{rid}")
     require(run["id"] == rid and run["head_sha"] == head and run["path"] == path and run["event"] == event
             and run["run_attempt"] == 1 and run["conclusion"] == "success"
-            and run["repository"]["full_name"] == run["head_repository"]["full_name"] == REPOSITORY, "wrong readers")
-    if event == "pull_request":
-        require(any(r["number"] == number and r["head"]["sha"] == head and r["base"]["sha"] == base
-                    for r in run["pull_requests"]), "wrong CI pull request")
-    else:
-        require(run["head_branch"] == "main", "wrong push")
+            and run["actor"]["login"] == run["triggering_actor"]["login"] == OWNER
+            and run["repository"]["full_name"] == run["head_repository"]["full_name"] == REPOSITORY,
+            "wrong readers")
+    # GitHub can clear run.pull_requests once the PR is merged. Match the
+    # immutable approval for its authenticated pre-merge head, base and tree.
+    require(run["head_branch"] == ("working_0.3.1" if event == "pull_request" else "main"),
+            "wrong branch")
+    approvals = get(f"actions/runs/{rid}/approvals")
+    comment = "Owner-authorized 0.3.1 identity " + digest(canonical(doc))
+    require(any(a["comment"] == comment for a in approvals) and all(
+            a["state"] == "approved" and a["user"]["login"] == OWNER
+            and [e["id"] for e in a["environments"]] == [26653248607] for a in approvals),
+            "missing reviewed CI identity")
     jobs = get(f"actions/runs/{rid}/attempts/1/jobs?per_page=100")
     require(jobs["total_count"] == len(jobs["jobs"]) == len(names)
             and {j["name"] for j in jobs["jobs"]} == names, "incomplete CI")
@@ -113,36 +123,36 @@ def readers(rid, event, head, path, names, number, base):
 
 
 def approval(m, head):
-    p = profile()
-    plan = contract()
-    equal(m["governance_delta"], transfer(head), "release tree")
-    equal(m["reference"], p["reference"], "reference")
+    from ci_031_candidate_packages import SOURCE, STAGING, INSTALL_INDEX, INPUTS, verify_source
+    from ci_031_final import verify_release
+    verify_source(head)
     require(m["run_attempt"] == 1 and m["sha"] == head and m["event"] == "workflow_dispatch"
             and m["tag_object"] == os.environ["EXPECTED_TAG"] and m["workflow"] == PUBLISH
-            and m["publish_sha256"] == sha(ROOT/PUBLISH) and m["source"] == m["science"] == SCIENCE
-            and m["tests"] == TESTS and m["plan_sha256"] == PIN and m["install_index"] == p["install_index"]
-            and m["inputs"] == p["inputs"] and m["staging"] == plan["staging"]["commit"]
-            and m["decision"] == "OWNER_GO_PYPI_031" and m["archives_target"] == head
-            and m["G03"] == "FAIL" and m["distribution_visa"] is True, "missing publication visa")
+            and m["publish_sha256"] == sha(ROOT/PUBLISH) and m["source"] == SOURCE
+            and m["install_index"] == INSTALL_INDEX and m["inputs"] == INPUTS
+            and m["staging"] == STAGING["commit"] and m["decision"] == "OWNER_GO_PYPI_031"
+            and m["archives_target"] == head and m["G03"] == "FAIL"
+            and m["distribution_visa"] is True, "missing publication visa")
+    require(len(m["parents"]) == 2, "main merge required")
+    verify_release(m["final"], m["parents"][1])
     base, branch = m["parents"]
     pr = get("pulls/"+str(m["pr"]))
     require(pr["number"] != 200 and pr["merged"] and pr["merge_commit_sha"] == head
             and pr["head"]["sha"] == branch and pr["base"]["ref"] == "main"
+            and pr["base"]["sha"] == base and pr["head"]["ref"] == "working_0.3.1"
             and rev(ROOT, branch+"^{tree}") == rev(ROOT, head+"^{tree}"), "merge differs")
-    for event, commit in (("pull_request", branch), ("push", head)):
+    for event in ("pull_request", "push"):
         for path, names in (("quality", QUALITY), ("docs-tests", {"docs-tests"})):
-            readers(m["readers"][event][path], event, commit, ".github/workflows/"+path+".yml", names, m["pr"], base)
-    check_reference(m["reference"], m)
-    verify_extended(m, ENGINEERING)
+            readers(reader_manifest(m, event, path), names)
     dry = m["transport"]
     require(dry["head"] == head and dry["event"] == "workflow_dispatch" and dry["workflow"] == WORKFLOW
             and dry["name"] == f"qf031-transport-{dry['run_id']}-1", "dry run identity")
     files = artifact(dry, ["transport-031"], {"transport-031": ["Check out the exact private staging commit",
-                     "Compare exact Git blobs, byte counts and SHA-256"]})
+                     "Verify the exact private bytes"]})
     equal(json.loads(files["transport-031.json"], object_pairs_hook=unique_keys),
           dict(status="PASS_TRANSPORT_ONLY", publish=False, run=dry["run_id"], attempt=1, workflow_sha=head,
                workflow_sha256=sha(ROOT/WORKFLOW), plan_sha256=PIN, event="workflow_dispatch",
-               ref="refs/heads/main", source=plan["source"], staging=plan["staging"]), "dry receipt")
+               ref="refs/heads/main", source=SOURCE, staging=STAGING), "dry receipt")
 
 
 def main(action):
@@ -152,9 +162,10 @@ def main(action):
         approval(load_approved_manifest(ROOT), head)
     elif action == "stage":
         source = ROOT/"private-staging"
-        verify(source, contract())
+        from ci_031_candidate_packages import STAGING, SEALED
+        verify(source, dict(staging=STAGING, sealed=SEALED))
         folder.mkdir()
-        for name in contract()["sealed"]["assets"]:
+        for name in SEALED["assets"]:
             shutil.copyfile(source/"qf031-sealed"/name, folder/name)
         packages(folder)
     elif action == "publish-check":

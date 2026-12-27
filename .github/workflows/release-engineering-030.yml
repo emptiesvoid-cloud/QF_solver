@@ -3,6 +3,11 @@ name: QF Solver historical admission and isolated 0.3.1 complement
 on:
   workflow_dispatch:
     inputs:
+      final_031:
+        description: Run signed final 0.3.1 engineering complement
+        required: false
+        type: boolean
+        default: false
       remaining_031:
         description: 0.3.1 signed targeted recovery on isolated measured volumes, without a release verdict
         required: false
@@ -321,3 +326,65 @@ jobs:
         path: ${{ runner.temp }}/qf031-ext/
         retention-days: 14
         if-no-files-found: error
+
+
+  final-031:
+    name: Verify the 0.3.1 engineering complement
+    if: inputs.final_031 && !inputs.compose_031 && !inputs.remaining_031 && !inputs.execute_engineering && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && github.ref == 'refs/heads/ci/qf-031-final-governance'
+    environment: qf-031-engineering
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: governance
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.13'
+    - run: 'python -m pip install --only-binary=:all: coverage==7.9.2 cryptography==48.0.0 pytest==8.4.1'
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: science
+        ref: f6d4732c6f2cea9f62f49892cd84a4239a03d77e
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Install locked scientific runtime
+      working-directory: science
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1
+        python -m pip install -r requirements/baseline-standard.txt
+        python -m pip install --no-deps gmsh==4.15.2
+        python -m pip install -e . --no-deps
+    - name: Install controlled documentation dependencies
+      run: python -m pip install -r science/requirements/baseline-docs.txt
+    - name: Authenticate and execute engineering complement
+      run: python -B governance/scripts/ci_031_final.py all
+      env:
+        GH_TOKEN: ${{ github.token }}
+        QF_COMPOSE_ENVELOPE: ${{ secrets.QF_031_COMPOSE_ENVELOPE }}
+    - name: Preserve authenticated engineering receipt
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qf031-controls-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/qf031-final/proof/
+        retention-days: 14
+        if-no-files-found: error
+
+    - name: Preserve failed engineering diagnostics
+      if: failure()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qf031-controls-diagnostic-${{ github.run_id }}-1
+        path: |
+          ${{ runner.temp }}/qf031-final/*/pytest.log
+          ${{ runner.temp }}/qf031-final/*/supervisor.json
+        retention-days: 14
+        if-no-files-found: warn

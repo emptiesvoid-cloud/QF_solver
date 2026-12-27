@@ -169,27 +169,29 @@ def verify_extended(manifest, context):
 
 
 def main(context):
+    """Verify one event-bound admission and its independently sealed producer."""
+    from ci_031_final import RESTRICTIONS, VERDICT, verify_release
+    from ci_031_r6_contract import PIN as candidate_pin
     env = os.environ
     manifest = load_approved_manifest(ROOT)
     path = ".github/workflows/" + ("docs-tests" if context == "docs-tests" else "quality") + ".yml"
     require(manifest["repository"] == REPOSITORY and manifest["event"] in {"pull_request", "push"}
             and manifest["run_attempt"] == 1 and env["GITHUB_WORKFLOW_SHA"] == manifest["sha"]
             and env["GITHUB_WORKFLOW_REF"] == f"{REPOSITORY}/{path}@{manifest['ref']}"
-            and manifest["workflow"] == path and manifest["plan_sha256"] == PIN, "unsupported event identity")
+            and manifest["workflow"] == path and manifest["plan_sha256"] == candidate_pin, "unsupported event identity")
     if manifest["event"] == "push":
-        require(manifest["ref"] == "refs/heads/main" and manifest["parents"] == [manifest["before"], manifest["head"]],
-                "post-merge parents")
+        require(manifest["ref"] == "refs/heads/main"
+                and manifest["parents"] == [manifest["before"], manifest["head"]], "post-merge parents")
     else:
         require(manifest["base_ref"] == "main", "wrong PR target")
+    require(context in {WP14, ENGINEERING, DOCUMENTATION, "docs-tests",
+                        "reference", "linux310", "win310", "win313"}, "unknown context")
     before = manifest.get("before") or manifest["base"]
     subprocess.run([sys.executable, "-B", "scripts/check_privacy_diff.py", "--base", before], check=True)
-    check_reference(manifest["reference"], manifest)
-    if context in COMMANDS:
-        verify_extended(manifest, context)
-    else:
-        require(context == "docs-tests" or context in {"reference", "linux310", "win310", "win313"}, "unknown context")
-    print("Authenticated evidence verified for", context, manifest["event"], manifest["run_id"],
-          "source", SCIENCE, "no scientific replay or WP14 promotion")
+    receipt = verify_release(manifest["final"], manifest["head"], context)
+    require(receipt["verdict"] == VERDICT and receipt["restrictions"] == RESTRICTIONS,
+            "invalid release receipt")
+    print("Authenticated producer verified for", context, manifest["event"], manifest["run_id"])
 
 
 if __name__ == "__main__":
