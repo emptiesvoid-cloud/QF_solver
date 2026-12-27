@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from math import sqrt
+from math import fsum, sqrt
 import numpy as np
 
 from solveur.core.nonlinear.contracts import evaluate_constitutive
@@ -28,6 +28,37 @@ _PRODUCTION_POINTS = tuple(
     for t in (-_GAUSS2, _GAUSS2)
 )
 _PRODUCTION_WEIGHTS = tuple(1.0 / 6.0 for _ in _PRODUCTION_POINTS)
+
+
+def _mass_rule() -> tuple[tuple[tuple[float, float, float], float], ...]:
+    # Duffy map from the unit square to the triangle. Three points in u
+    # integrate degree four including its Jacobian, and two in v integrate
+    # degree three. Three line points integrate degree four in t.
+    u_points, u_weights = np.polynomial.legendre.leggauss(3)
+    v_points, v_weights = np.polynomial.legendre.leggauss(2)
+    t_points, t_weights = np.polynomial.legendre.leggauss(3)
+    return tuple(
+        (
+            (float((u + 1.0) / 2.0), float((1.0 - u) * (v + 1.0) / 4.0), float(t)),
+            float(wu * wv * wt * (1.0 - u) / 8.0),
+        )
+        for u, wu in zip(u_points, u_weights, strict=True)
+        for v, wv in zip(v_points, v_weights, strict=True)
+        for t, wt in zip(t_points, t_weights, strict=True)
+    )
+
+
+_MASS_RULE = _mass_rule()
+
+
+def _is_affine_prism(coords: np.ndarray) -> bool:
+    # Test the exact sum of the stored floating-point coordinates. Comparing
+    # rounded edge differences can incorrectly classify a tapered prism.
+    return all(
+        fsum((coords[i + 3, axis], coords[0, axis], -coords[i, axis], -coords[3, axis])) == 0.0
+        for i in (1, 2)
+        for axis in range(3)
+    )
 
 
 def _duffy_reference_rule() -> tuple[tuple[tuple[float, float, float], float], ...]:
@@ -224,12 +255,23 @@ class Wedge6Element:
     def mass(self, coords: np.ndarray) -> np.ndarray:
         """Return the consistent translational mass matrix for modal analysis.
 
-        The production rule is exact for the polynomial mass integrand of an
-        affine six-node prism.  The richer rule remains available through the
-        reference V&V path and is intentionally not a second production route.
+        Integrate N_i N_j det(J) with a rule exact for the polynomial
+        integrand of a general valid linear prism. The six-point stiffness
+        rule is sufficient for affine mass geometry, but can underintegrate
+        a warped or tapered prism.
         """
 
-        return self._mass_with_quadrature(coords, "production")
+        if self.material.density <= 0.0:
+            raise ValueError("WEDGE6 modal analysis requires a positive material density.")
+        values = self._validated_coords(coords)
+        self.validate_geometry(values)
+        scalar_mass = np.zeros((self.node_count, self.node_count), dtype=float)
+        rule = zip(self.integration_points, self.integration_weights, strict=True) if _is_affine_prism(values) else _MASS_RULE
+        for point, weight in rule:
+            shape = self.shape_functions(point)
+            determinant = self.jacobian_determinant(values, point)
+            scalar_mass += self.material.density * weight * determinant * np.outer(shape, shape)
+        return np.kron(symmetrize(scalar_mass), np.eye(3))
 
     def reference_mass(self, coords: np.ndarray) -> np.ndarray:
         """Return the richer-rule mass matrix for verification comparison only."""
