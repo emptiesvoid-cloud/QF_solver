@@ -1,6 +1,7 @@
 """Observe Linux spawn failures without changing solver replies or their deadlines."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -128,7 +129,7 @@ class SpawnEvidence:
             self.record(failure=report.when, stderr=report.capstderr[-3072:])
 
 
-def probe_spawn(science_scripts, output):
+def probe_spawn(science_scripts, output, *, current=False):
     """Recreate the conflicting path order with a real, non-solver spawn."""
     import __main__
     import multiprocessing as mp
@@ -139,9 +140,12 @@ def probe_spawn(science_scripts, output):
     # This isolated process reproduces the path order inherited from pytest.
     sys.path.insert(0, str(science_scripts.resolve(strict=True)))
     import ci_main_reviewed_suite as shadow
-    if (Path(shadow.__file__).resolve() != (science_scripts / "ci_main_reviewed_suite.py").resolve()
-            or hasattr(shadow, "validate_scope_entry")):
-        raise RuntimeError("expected the frozen, older suite on the child path")
+    path = (science_scripts / "ci_main_reviewed_suite.py").resolve()
+    expected = ("f53aec48dce4350f0dc241768d37d3b115f0a44da68d579d60d16ffb9b53b674" if current else
+                "9074e98ff9789451968eed6958987c0d93506dad9e2278c534642b3c7770c5ba")
+    if (Path(shadow.__file__).resolve() != path or hashlib.sha256(path.read_bytes()).hexdigest() != expected
+            or hasattr(shadow, "validate_scope_entry") != current):
+        raise RuntimeError("unexpected child suite identity or API")
     __main__.__file__ = str(worker)
     ctx = mp.get_context("spawn")
     sizes = [32, 262144]
@@ -166,6 +170,8 @@ def probe_spawn(science_scripts, output):
 if __name__ == "__main__":
     if sys.argv[1] == "spawn":
         probe_spawn(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif sys.argv[1] == "spawn-current":
+        probe_spawn(Path(sys.argv[2]), Path(sys.argv[3]), current=True)
     elif sys.argv[1] == "probe":
         synthetic(Path(sys.argv[2]))
     else:

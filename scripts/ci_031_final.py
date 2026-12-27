@@ -21,17 +21,21 @@ if __name__ != "__mp_main__":
                                            SRC_TREE, STAGING, verify_source)
     from ci_031_contract import ROOT, digest, equal, git, require, rev, sha
     from ci_031_r6_results import check_prefix
-    WORKING = r.AUDITED_BASE
+    WORKING = r.PR_BASE
 
 TRANSFERS = "a7cb07bb7f5b808aa929fc682d40a22f3883aaa4a2bde8c61c9a727244089726"
-MAIN = "951c9cedcef670566d18787eb56178e13983eeeb"
+MAIN = "73b8b8d6b0cacb4f980487cf84a5564515d09d28"
 DATA = Path(".github/release-data/0.3.1")
-INPUT_PIN = "18c3a93bdfc3a58b899e8759a6d69e20709f3405126362e8633bf531178a84f7"
+INPUT_PIN = "8b31c8909dc7d9802336b670dc8539579d45b887fbf20f88eeae435e72ae2794"
 HISTORICAL = "4ba029c0c482ed59992efcb0a39156b6acac031748d3494cacc45dd8115202f7"
 VERDICT = "QF_031_COMPLEMENTARY_ENGINEERING_PASS"
 JOB = "Verify the 0.3.1 engineering complement"
 STEPS = ["Authenticate and execute engineering complement", "Preserve authenticated engineering receipt"]
 CAPS = dict(engineering=1200, documentation=900, mitc4=900, cli=600)
+if __name__ != "__mp_main__":
+    MESHES = {f"mesh{i:02d}": n for i, n in enumerate(c.plan()["select"]["benchmark"], 1)}
+    CAPS.update(dict.fromkeys(MESHES, 180))
+OBSERVED = {"mesh02", "mesh12"}
 RESTRICTIONS = dict(G03="FAIL", WP14="HOLD_NOT_PROMOTED", HCT3="EXPERIMENTAL",
                     MITC4D_N_D="RESEARCH", zenodo=False, m2j=0, publication=False)
 
@@ -59,8 +63,9 @@ def sealed():
         require(row.get(keys[0]) == SOURCE and row.get(keys[1]) == SOURCE_TREE
                 and not set(other).intersection(row) and row["m2j_credits_used"] == 0,
                 "unbound or ambiguous installation")
-    require(math.isclose(d["supervised_used"] + d["remaining"], 7200, rel_tol=0, abs_tol=1e-8)
-            and sum(CAPS.values()) <= d["remaining"], "engineering budget")
+    require(math.isclose(d["supervised_used"] + d["remaining"], 6776, rel_tol=0, abs_tol=1e-8)
+            and d["ceiling"] == 6776 and sum(CAPS.values()) == 5760 <= d["remaining"]
+            and d["scope_review_sha256"] == sha(ROOT / DATA / "scope-review.json"), "engineering budget")
     return d
 
 
@@ -77,8 +82,8 @@ def inputs():
     sealed()
     b = c.verify_signed(c.decode((ROOT / DATA / "candidate-proof.json").read_bytes()), c.plan())
     require(b["source"] == SOURCE == r.SCIENCE and b["tests"] == r.TESTS
-            and b["scope"] == "R9_AND_COMPLEMENT_INPUTS" and b["inputs"] == INPUT_PIN
-            and b["history_sha256"] == HISTORICAL and b["remaining"] == 6545.0 and b["m2j"] == 0,
+            and b["scope"] == "R11_AND_COMPLEMENT_INPUTS" and b["inputs"] == INPUT_PIN
+            and b["history_sha256"] == HISTORICAL and b["remaining"] == 6086.100933658 and b["m2j"] == 0,
             "candidate proof identity or budget")
     equal(b["restrictions"], RESTRICTIONS, "restrictions")
     equal(c.hashed(b["transfers"]), TRANSFERS, "changed transfer decisions")
@@ -91,16 +96,62 @@ def verified_inputs(b, summary):
             and summary["head"] == b["reference"]["manifest"]["head"]
             and summary["science"] == SOURCE and summary["tests"] == r.TESTS
             and summary["tests_tree"] == r.contract()["tests"]["tree"] and summary["plan_sha256"] == r.PIN
-            and summary["reference_pass"] == 5311 and len(summary["reference_skipped"]) == 9,
-            "incomplete R9 reference or unverified digest")
+            and summary["reference_pass"] == 5317 and len(summary["reference_skipped"]) == 9,
+            "incomplete R11 reference or unverified digest")
     return b, summary, b["transfers"]
+
+
+def verified_history():
+    """Revalidate the original evidence with its own immutable code and test tree."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as work:
+        prior = Path(work) / "prior"
+        subprocess.run(["git", "clone", "--quiet", "--shared", "--config", "core.autocrlf=false",
+                        "--no-checkout", str(ROOT), str(prior)],
+                       check=True)
+        git(prior, "checkout", "--quiet", "--detach", MAIN)
+        require(rev(prior, "HEAD") == MAIN and not git(prior, "status", "--porcelain")
+                and not git(prior, "diff", "--name-only", history.PARENT, MAIN, "--", "src", "tests"),
+                "unverified historical checkout")
+        code = ("import sys; sys.path.insert(0, 'scripts'); import ci_031_evidence as h; "
+                "from ci_031_contract import canonical; sys.stdout.buffer.write(canonical(h.verify()))")
+        return compact_history(c.decode(subprocess.check_output([sys.executable, "-B", "-c", code], cwd=prior)))
+
+
+def verify_transfers(historical):
+    """Only unchanged archive guards with fully resolved dependencies may transfer again."""
+    changed = history.changed(history.PARENT, SOURCE, "src")
+    require(len(changed) == 20 and all(path.endswith(".py") for path in changed)
+            and not history.changed(history.PARENT, SOURCE, "tests/conftest.py")
+            and not history.changed(history.PARENT, SOURCE, "qualification"), "transfer boundary")
+    modules = {path[4:-3].replace("/", ".") for path in changed}
+    graph, dynamic = history.module_graph()
+    guards = {n: item for n, item in historical["transfer"]["groups"]["engineering"].items()
+              if item["disposition"] == "TRANSFERRED"}
+    require(len(guards) == 36, "archive guard count")
+    origins = {(node.split("::")[0], item["origin"]["tests"]) for node, item in guards.items()}
+    for path, origin in origins:
+        require(not history.changed(origin, SOURCE, path)
+                and not history.changed(history.PARENT, SOURCE, path)
+                and (ROOT/path).read_bytes() == git(ROOT, "show", SOURCE+":"+path), "modified guard")
+        roots, opaque = history.test_roots(ROOT/path)
+        seen = set()
+        todo = list(roots)
+        while todo:
+            name = todo.pop()
+            if name not in seen:
+                seen.add(name)
+                todo.extend(graph.get(name, ()))
+        require(not opaque and not seen.intersection(dynamic | modules), "unresolved guard dependency")
 
 
 def authenticate_upstream():
     """Only the producer needs the full dependency graph and all raw test data."""
     b = inputs()
     summary = ref_reader.verify(b["reference"])
-    equal(compact_history(history.verify()), b["transfers"], "different engineering history")
+    equal(verified_history(), b["transfers"], "different engineering history")
+    verify_transfers(b["transfers"])
     return verified_inputs(b, summary)
 
 
@@ -108,9 +159,9 @@ def verify_ledger(b, summary, context):
     """Recheck the run, all six jobs, final ledger and the requested platform."""
     bundle = b["reference"]
     m = bundle["manifest"]
-    require(m["run_id"] > 52069562599 and m["run_attempt"] == 1 and m["science"] == SOURCE
-            and m["tests"] == r.TESTS and m["previous_run"] == 52069562599
-            and m["plan_sha256"] == r.PIN and m["m2j_credits"] == 0, "wrong R8 reference")
+    require(m["run_id"] > 52107399259 and m["run_attempt"] == 1 and m["science"] == SOURCE
+            and m["tests"] == r.TESTS and m["previous_run"] == 52107399259
+            and m["plan_sha256"] == r.PIN and m["m2j_credits"] == 0, "wrong R11 reference")
     equal(c.hashed(m), summary["manifest_sha256"], "reference manifest changed")
     step = "Authenticate and execute the next serial segment"
     specs = bundle["artifacts"]
@@ -149,7 +200,7 @@ def parents(sha1):
 def delta(head, summary):
     base = summary["head"]
     verify_source(head)
-    equal(parents(head), [base], "producer must follow R9 head")
+    equal(parents(head), [base], "producer must follow R11 head")
     require(not git(ROOT, "diff", "--name-only", SOURCE, head, "--", "src", "tests",
                     "qualification", "requirements", ".coveragerc-p0", "pyproject.toml", "README.md"),
             "scientific inputs changed")
@@ -162,7 +213,7 @@ def delta(head, summary):
 
 
 def limits(key):
-    stage = c.limits(key)
+    stage = c.limits("benchmark" if key in MESHES else key)
     stage["limits"]["seconds"] = CAPS[key]
     return stage
 
@@ -176,12 +227,41 @@ def manifest(head, run_id, fast, verified):
                 environment=c.ENVIRONMENT, science=SOURCE, tests=r.TESTS, plan_sha256=r.PIN,
                 composition=c.LOCK, reference=b["reference"], governance_delta=delta(head, summary),
                 m2j=0, caps={key:limits(key) for key in CAPS}, fast=fast,
-                phase="AUTHENTICATED_R9_COMPLEMENT", ceiling=sum(CAPS.values()),
+                phase="AUTHENTICATED_R11_COMPLEMENT", ceiling=sum(CAPS.values()),
                 remaining=b["remaining"], inputs=INPUT_PIN, contract=c.hashed(b), selection=selection(historical))
 
 
 def group(files, key, selection):
     p = c.plan()
+    if key in MESHES:
+        mapped = {"benchmark-" + n[len(key)+1:]: v for n, v in files.items() if n.startswith(key+"-")}
+        p["select"]["benchmark"] = selection[key]
+        p["caps"]["benchmark"] = CAPS[key]
+        result = c.validate_group(mapped, "benchmark", p)
+        c.validate_supervisor(limits(key), c.decode(mapped["benchmark-supervisor.json"]))
+        if key in OBSERVED:
+            record = c.decode(mapped["benchmark-audit.json"])
+            obs = record["observations"]
+            raw = base64.b64decode(obs["outputs_zip_base64"], validate=True)
+            dynamic = key == "mesh02"
+            if dynamic:
+                equal(obs["negatives"], ["load", "operator", "damping", "grid", "singular", "timeout",
+                                         "wrong", "nonfinite"], "dynamic counterchecks")
+            else:
+                failures = {"duplicate", "orthogonality", "normalization", "residual", "failure_then_expiry"}
+                inconclusive = {"budget", "identity", "mass", "nonfinite", "storage", "expiry_after_first_success"}
+                equal({n: v[0] for n, v in obs["negatives"].items()},
+                      dict.fromkeys(failures, "FAIL") | dict.fromkeys(inconclusive, "INCONCLUSIVE"),
+                      "modal counterchecks")
+            require(record["source"] == SOURCE and record["tests"] == r.TESTS
+                    and record["nodes"] == selection[key] and obs["code"] == 0 and obs["negatives"]
+                    and len(obs["points" if dynamic else "pairs"]) == (8 if dynamic else 6)
+                    and len(obs["summary"]["checks"]) == (3 if dynamic else 12)
+                    and all(x["status"] == "PASS" for x in obs["summary"]["checks"])
+                    and 0 < len(raw) < 24*1024**2 and digest(raw) == obs["outputs_zip_sha256"],
+                    "incomplete command comparison")
+            result["command_archive_sha256"] = digest(raw)
+        return result
     if key in selection:
         p["select"][key] = selection[key]
     result = c.validate_group(files, key, p)
@@ -202,9 +282,10 @@ def reconcile(historical, results, current, fast):
     equal(sorted(historical["mesh"]), p["select"]["benchmark"], "mesh selection")
     require(all(x["disposition"] == "TRANSFERRED" and not x["changed_dependencies"]
                 for x in t["mesh"].values()), "unproven mesh transfer")
-    meshes = {n: (dict(disposition="TRANSFERRED", run=52048707377, source=c.SCIENCE)
-                  if n in t["mesh"] else dict(disposition="EXECUTED", run=52055520113, source=SOURCE))
-              for n in historical["mesh"]}
+    meshes = {}
+    for key, node in MESHES.items():
+        require(key in results and results[key]["results"] == {node: "PASS"}, "missing current mesh")
+        meshes[node] = dict(disposition="EXECUTED", run=current, source=SOURCE)
     extra = {}
     for n, category in sorted(p["extra"].items()):
         if category.startswith("B_"):
@@ -240,9 +321,10 @@ def validate(files, m, verified):
     for k in CAPS:
         expected.update(k+"-"+v for v in ["supervisor.json", "pytest.log"] +
                         (["node-results.jsonl", "junit.xml"] if k in selection(historical) else ["coverage.json"]))
+    expected.update(k+"-audit.json" for k in OBSERVED)
     equal(sorted(files), sorted(expected), "unexpected proof files")
     equal(c.verify_signed(c.decode(files["admission.json"]), c.plan()), m, "admission mismatch")
-    fast_hash = c.verify_fast(m["fast"], m["sha"], c.plan())
+    fast_hash = c.verify_fast(m["fast"], m["sha"], c.plan(), pr=r.REGISTERED_PR, base=WORKING)
     groups = {k:group(files, k, selection(historical)) for k in CAPS}
     mapped = reconcile(historical, groups, m["run_id"], m["fast"])
     duration = sum(v["seconds"] for v in groups.values())
@@ -263,7 +345,8 @@ def selection(historical):
     named = historical["transfer"]["groups"]["engineering"]
     return dict(engineering=sorted(n for n, x in named.items()
                                   if x["disposition"] == "HISTORICAL_ONLY"),
-                documentation=c.plan()["select"]["documentation"])
+                documentation=c.plan()["select"]["documentation"],
+                **{k: [n] for k, n in MESHES.items()})
 
 
 def verify_release(spec, head, context=None):
@@ -304,7 +387,7 @@ def admit(tmp):
             and ev["inputs"]["privacy_base_sha"] == m["parents"][0], "dispatch identity")
     require(not git(ROOT, "status", "--porcelain") and sha(ROOT/c.PRODUCER) == m["workflow_sha256"],
             "dirty governance")
-    c.verify_fast(m["fast"], head, c.plan())
+    c.verify_fast(m["fast"], head, c.plan(), pr=r.REGISTERED_PR, base=WORKING)
     subprocess.run([sys.executable, "-B", "scripts/check_privacy_diff.py", "--base", m["parents"][0]],
                    cwd=ROOT, check=True)
     r.save(tmp/"admission.json", envelope)
@@ -324,12 +407,24 @@ def worker(admission_path, key):
     from importlib.util import find_spec
     require(Path(find_spec("solveur").origin).resolve() == source/"src/solveur/__init__.py",
             "solver origin")
-    if key in ("engineering", "documentation"):
+    if key in ("engineering", "documentation") or key in MESHES:
         signed = c.verify_signed(r.read(admission_path), c.plan())
         require(signed["science"] == SOURCE and signed["tests"] == r.TESTS
-                and signed["phase"] == "AUTHENTICATED_R9_COMPLEMENT",
+                and signed["phase"] == "AUTHENTICATED_R11_COMPLEMENT",
                 "worker admission")
-        return run_tests(signed["selection"][key], {}, "composed-"+key, out)
+        nodes = signed["selection"][key]
+        if key in MESHES:
+            equal(nodes, [MESHES[key]], "mesh selection")
+        if key in OBSERVED:
+            from ci_031_benchmark_checks import check_cli, observe
+            obs = {}
+            with observe(key, obs):
+                code = run_tests(nodes, {}, "composed-"+key, out)
+            if code == 0:
+                check_cli(key, out, obs, r.TESTS)
+                r.save(out/"audit.json", dict(source=SOURCE, tests=r.TESTS, nodes=nodes, observations=obs))
+            return code
+        return run_tests(nodes, {}, "composed-"+key, out)
     records = []
     for args in (c.CLI if key == "cli" else [["qf_solver.py", "verify"]]):
         code = subprocess.run([sys.executable, "-B", *args], cwd=source).returncode
@@ -355,7 +450,7 @@ def execute(tmp, key, verified):
     folder = tmp/key
     cmd = [sys.executable, "-B", str(Path(__file__).resolve()), "worker", key, str(tmp/"admission.json")]
     subprocess.run(c.linux_args(limits(key), folder, cmd), cwd=c.SOURCE, check=True)
-    for name in ("supervisor.json", "pytest.log", "node-results.jsonl", "junit.xml", "coverage.json"):
+    for name in ("supervisor.json", "pytest.log", "node-results.jsonl", "junit.xml", "coverage.json", "audit.json"):
         if (folder/name).is_file():
             with (proofdir/(key+"-"+name)).open("xb") as f:
                 f.write((folder/name).read_bytes())
@@ -380,6 +475,6 @@ if __name__ == "__main__":
     tmp.mkdir(exist_ok=True)
     require(action == "all" and not argv, "unapproved action")
     verified = admit(tmp)
-    for key in ("engineering", "mitc4", "cli", "documentation"):
+    for key in ("engineering", "mitc4", "cli", *MESHES, "documentation"):
         execute(tmp, key, verified)
     seal(tmp, verified)

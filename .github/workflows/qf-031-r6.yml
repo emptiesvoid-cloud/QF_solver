@@ -1,4 +1,4 @@
-name: QF 0.3.1 R9 protected reference
+name: QF 0.3.1 R11 protected reference
 on:
   pull_request:
     branches: [working_0.3.1]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qf-031-single-r9
+  group: qf-031-single-r11
   cancel-in-progress: false
 
 jobs:
@@ -14,10 +14,10 @@ jobs:
     if: >-
       github.repository == 'emptiesvoid-cloud/QF_solver' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
-      github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
-      github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
-      github.event.before == '15f581cfeacae53aab8d4b30d2743ec83d898ba4' &&
+      github.event.pull_request.head.ref == 'ci/qf-031-post-audit' &&
+      github.event.pull_request.base.sha == '98eaf8069e66f4328f7823b25fccd2b16d3e4770' &&
+      github.event.number == 231 && github.event.after == github.event.pull_request.head.sha &&
+      github.event.before == '212ccf74282d7a514b1afb5725a89e007abebfbe' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false
@@ -56,7 +56,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -B governance/scripts/ci_031_ipc.py spawn science/scripts "$RUNNER_TEMP/qf031-probe/spawn.json"
+          # Reproduce the original import collision and check today's frozen interface separately.
+          mkdir "$RUNNER_TEMP/legacy-suite"
+          git -C governance show f6d4732c6f2cea9f62f49892cd84a4239a03d77e:scripts/ci_main_reviewed_suite.py > "$RUNNER_TEMP/legacy-suite/ci_main_reviewed_suite.py"
+          python -B governance/scripts/ci_031_ipc.py spawn "$RUNNER_TEMP/legacy-suite" "$RUNNER_TEMP/qf031-probe/spawn.json"
+          python -B governance/scripts/ci_031_ipc.py spawn-current science/scripts "$RUNNER_TEMP/qf031-probe/spawn-current.json"
           python -B governance/scripts/ci_031_ipc.py probe "$RUNNER_TEMP/qf031-probe/ipc.json"
           python -B governance/scripts/ci_031_r6_precheck.py science "$RUNNER_TEMP/qf031-probe/packaging"
           PYTEST_ADDOPTS=--rootdir=. python -B governance/scripts/ci_031_regression.py

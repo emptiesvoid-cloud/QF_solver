@@ -21,35 +21,69 @@ class ClosureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 closure.verify_consumer("head", "main", "working", "producer")
 
-    def test_consumer_rejects_changed_tree(self):
-        with patch.object(closure, "rev", side_effect=["current", "tree-a", "tree-b"]), \
-             patch.object(closure, "git", return_value=b"working producer"):
-            with self.assertRaises(ValueError):
-                closure.verify_consumer("head", "main", "working", "producer")
-
     def test_consumer_checks_both_merges(self):
-        def parents(root, *args):
-            return {"current": b"main head", "head": (closure.INTEGRATED + " patch").encode(),
-                    "patch": closure.INTEGRATED.encode(), closure.INTEGRATED: b"working producer"}[args[-1]]
-        with patch.object(closure, "rev", side_effect=["current", "old", "old", "tree", "tree", "tree"]), \
-             patch.object(closure, "git", side_effect=parents), patch.object(closure, "check_reader_patch"):
-            closure.verify_consumer("head", "main", "working", "producer")
+        merges = {"main": ["base", "head"], "head": ["old", "producer"]}
+        trees = {k: "new" for k in ("main", "head", "producer")}
+
+        def revision(root, ref):
+            return "main" if ref == "HEAD" else trees[ref.split("^")[0]]
+
+        with patch.object(closure, "rev", side_effect=revision), patch.object(
+                closure, "parents", side_effect=lambda ref: merges[ref]):
+            closure.verify_consumer("head", "base", "old", "producer")
+            for ref in trees:
+                with patch.dict(trees, {ref: "wrong"}), self.assertRaises(ValueError):
+                    closure.verify_consumer("head", "base", "old", "producer")
+            for ref in merges:
+                with patch.dict(merges, {ref: ["wrong"]}), self.assertRaises(ValueError):
+                    closure.verify_consumer("head", "base", "old", "producer")
+
+    def test_rejects_non_regular_producer(self):
+        with patch.object(closure, "git", return_value=b"120000 blob ..."), self.assertRaises(ValueError):
+            closure.regular_files("producer", ["link"])
 
     def test_selection_replays_only_untransferred(self):
         history = {"transfer": {"groups": {"engineering": {
             "a": {"disposition": "HISTORICAL_ONLY"}, "b": {"disposition": "TRANSFERRED"}
         }}}}
         with patch.object(final.c, "plan", return_value={"select": {"documentation": ["doc"]}}):
-            self.assertEqual(final.selection(history), {"engineering": ["a"], "documentation": ["doc"]})
+            selection = final.selection(history)
+            self.assertEqual(selection.pop("engineering"), ["a"])
+            self.assertEqual(selection.pop("documentation"), ["doc"])
+            self.assertEqual(selection, {k: [v] for k, v in final.MESHES.items()})
+            self.assertEqual(len(selection), 12)
+            self.assertEqual(sum(final.CAPS.values()), 5760)
 
+
+    def test_mesh_evidence_rejects_relabelled_cases_excess_time_and_failed_outcomes(self):
+        key = "mesh01"
+        nodes = [final.MESHES[key]]
+        limits = final.limits(key)["limits"]
+        record = dict(exit_code=0, elapsed_seconds=1.5, timed_out=False, violation=None,
+                      remaining_processes=0, pids_current=0, memory_limit_bytes=2**32, memory_swap_limit_bytes=0,
+                      pids_limit=64, cgroup_cleanup="removed", cpu_max="200000 100000",
+                      scratch_limit_bytes=2**31, scratch_exhausted=False, artifact_budget_exceeded=False,
+                      omitted_artifacts=[])
+        row = dict(nodeid=nodes[0], seconds=1, outcome="PASS")
+        files = {key+"-supervisor.json": final.c.canonical(record), key+"-pytest.log": b"test",
+                 key+"-node-results.jsonl": final.c.canonical(row),
+                 key+"-junit.xml": b"<testsuite><testcase/></testsuite>"}
+        self.assertEqual(limits["seconds"], 180)
+        self.assertEqual(final.group(files, key, {key: nodes})["results"], {nodes[0]: "PASS"})
+        for name, value in (("supervisor.json", dict(record, elapsed_seconds=180.001)),
+                            ("supervisor.json", dict(record, scratch_exhausted=True)),
+                            ("node-results.jsonl", dict(row, outcome="FAIL")),
+                            ("node-results.jsonl", dict(row, nodeid=final.MESHES["mesh02"]))):
+            with self.assertRaises(ValueError):
+                final.group(files | {key+"-"+name: final.c.canonical(value)}, key, {key: nodes})
 
     def test_reference_digest_cannot_promote_an_incomplete_result(self):
         ref = dict(status="PASS", run_id=7, head="head", science=final.SOURCE,
                    tests=final.r.TESTS, tests_tree=final.r.contract()["tests"]["tree"],
-                   plan_sha256=final.r.PIN, reference_pass=5311,
+                   plan_sha256=final.r.PIN, reference_pass=5317,
                    reference_skipped={str(i): "omitted" for i in range(9)})
         spec = dict(reference=dict(manifest=dict(run_id=7, head="head")), transfers={})
-        for altered in (dict(status="FAIL"), dict(reference_pass=5310), dict(reference_skipped={}),
+        for altered in (dict(status="FAIL"), dict(reference_pass=5316), dict(reference_skipped={}),
                         dict(science="old"), dict(head="old"), dict(run_id=6)):
             bad = dict(ref, **altered)
             spec["reference_sha256"] = final.c.hashed(bad)
@@ -68,6 +102,17 @@ class ClosureTests(unittest.TestCase):
         self.assertEqual(len(mapping["identifiers"]), 616)
         self.assertEqual(mapping["counts"], dict(EXECUTED=24, TRANSFERRED=36, FAST=36,
                                                  SEPARATE_QUALIFICATION=345, RESERVED=175))
+        self.assertEqual(len(mapping["meshes"]), 12)
+        self.assertTrue(all(x == dict(disposition="EXECUTED", run=3, source=final.SOURCE)
+                            for x in mapping["meshes"].values()))
+        for key in final.MESHES:
+            good = evidence.pop(key)
+            with self.assertRaises(ValueError):
+                final.reconcile(history, evidence, 3, fast)
+            evidence[key] = {"results": {final.MESHES[key]: "SKIP"}}
+            with self.assertRaises(ValueError):
+                final.reconcile(history, evidence, 3, fast)
+            evidence[key] = good
         del evidence["engineering"]["results"][next(iter(evidence["engineering"]["results"]))]
         with self.assertRaises(ValueError):
             final.reconcile(history, evidence, 3, fast)
@@ -99,38 +144,6 @@ class ClosureTests(unittest.TestCase):
             publish.verify_approvals([], doc)
         with self.assertRaises(ValueError):
             publish.verify_approvals([receipt], {"run_id": 1235})
-
-    def test_only_the_reviewed_reader_change_can_transfer(self):
-        merges = {"main": ["base", "head"], "head": [closure.INTEGRATED, "patch"],
-                  "patch": [closure.INTEGRATED], closure.INTEGRATED: ["old", "producer"]}
-        trees = {k: "new" for k in ("main", "head", "patch")}
-        trees.update({closure.INTEGRATED: "old-tree", "producer": "old-tree"})
-
-        def revision(root, ref):
-            return "main" if ref == "HEAD" else trees[ref.split("^")[0]]
-
-        with patch.object(closure, "rev", side_effect=revision), patch.object(
-                closure, "parents", side_effect=lambda ref: merges[ref]), patch.object(
-                closure, "check_reader_patch") as verify:
-            closure.verify_consumer("head", "base", "old", "producer")
-            verify.assert_called_once_with("patch")
-            for ref in trees:
-                with patch.dict(trees, {ref: "wrong"}), self.assertRaises(ValueError):
-                    closure.verify_consumer("head", "base", "old", "producer")
-            for ref in merges:
-                with patch.dict(merges, {ref: ["wrong"]}), self.assertRaises(ValueError):
-                    closure.verify_consumer("head", "base", "old", "producer")
-
-    def test_reader_patch_refuses_extra_paths_modes_and_content(self):
-        files = sorted(closure.READER_PATCH)
-        names = "\n".join(files).encode()
-        with patch.object(closure, "git", return_value=names+b"\nsrc/unreviewed.py"), self.assertRaises(ValueError):
-            closure.check_reader_patch("patch")
-        with patch.object(closure, "git", side_effect=[names, b"120000 blob ..."]), self.assertRaises(ValueError):
-            closure.check_reader_patch("patch")
-        with patch.object(closure, "git", return_value=names), patch.object(
-                closure, "regular_files"), self.assertRaises(ValueError):
-            closure.check_reader_patch("patch")
 
 
 if __name__ == "__main__":

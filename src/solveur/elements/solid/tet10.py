@@ -13,6 +13,7 @@ from solveur.elements.solid.common import (
     von_mises_3d,
 )
 from solveur.elements.solid.quadrature import tetra_duffy_rule, tetra_lattice_points
+from solveur.elements.solid.tet10_jacobian import require_positive_jacobian
 from solveur.materials.solid import NonlinearSolidMaterial, SolidConstitutiveMaterial
 
 
@@ -132,6 +133,7 @@ class Tet10Element:
     @classmethod
     def b_matrix(cls, coords: np.ndarray, barycentric: tuple[float, float, float, float]) -> tuple[np.ndarray, float]:
         coords = validate_coords_shape(coords, (10, 3), "TET10")
+        require_positive_jacobian(coords)
         dnr = cls.shape_derivatives_reference(barycentric)
         jacobian = dnr.T @ coords
         det_j = float(np.linalg.det(jacobian))
@@ -193,6 +195,7 @@ class Tet10Element:
             raise ValueError(
                 f"Invalid TET10 sampled jacobian {diagnostics['sampled_jacobian_min']:.6e}."
             )
+        require_positive_jacobian(coords)
         if quadrature_order is None and (
             diagnostics["mid_edge_deviation_ratio_max"] <= cls.straight_sided_tolerance
         ):
@@ -232,6 +235,7 @@ class Tet10Element:
     ) -> tuple[tuple[tuple[float, float, float, float], float], ...]:
         """Choose the same force, tangent and recovery points for a given law."""
         if hasattr(self.material, "stress_tangent_state"):
+            require_positive_jacobian(coords)
             return self.nonlinear_integration_rule()
         # On an affine TET10, B and strain are linear. B.T @ sigma and
         # B.T @ C_t @ B are quartic for the cubic law. The Duffy transform
@@ -305,6 +309,7 @@ class Tet10Element:
             raise ValueError("TET10 modal analysis requires a positive material density.")
         if self.corner_signed_volume(coords) <= 1.0e-14:
             raise ValueError("Invalid TET10 corner orientation or volume.")
+        require_positive_jacobian(coords)
         mass = np.zeros((30, 30), dtype=float)
         identity = np.eye(3)
         for point, weight in tetra_duffy_rule(5):

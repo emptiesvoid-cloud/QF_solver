@@ -68,7 +68,7 @@ jobs:
         GIT_CONFIG_VALUE_0: 'false'
       with:
         repository: emptiesvoid-cloud/qf0212-pypi-staging-private
-        ref: a876b34ff6dd7f5d1aece134b8388a03bf009e32
+        ref: a26c5a516dfa1acdc542ea895e00f745394c1e30
         path: private-staging
         ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
         ssh-strict: true
@@ -161,7 +161,7 @@ jobs:
         GIT_CONFIG_VALUE_0: 'false'
       with:
         repository: emptiesvoid-cloud/qf0212-pypi-staging-private
-        ref: a876b34ff6dd7f5d1aece134b8388a03bf009e32
+        ref: a26c5a516dfa1acdc542ea895e00f745394c1e30
         path: private-staging
         ssh-key: ${{ secrets.QF030_PRIVATE_STAGING_DEPLOY_KEY }}
         ssh-strict: true
@@ -173,7 +173,7 @@ jobs:
       run: python -B scripts/ci_031_transport.py verify
       env:
         EXPECTED_WORKFLOW_SHA: ${{ inputs.expected_head }}
-        PRIVATE_STAGING_SHA: a876b34ff6dd7f5d1aece134b8388a03bf009e32
+        PRIVATE_STAGING_SHA: a26c5a516dfa1acdc542ea895e00f745394c1e30
         CONFIRM_TRANSPORT_CHECK: 'true'
         CONFIRM_STAGE: 'false'
         CONFIRM_PUBLISH: 'false'

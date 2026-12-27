@@ -9,6 +9,20 @@ from solveur.elements.solid.tet4 import Tet4Element
 from solveur.materials.solid import SolidMaterial
 
 
+def _green_from_displacement_gradient(gradient: np.ndarray) -> np.ndarray:
+    """Compute Green strain before adding the identity can round away small stretches."""
+    transpose = gradient.swapaxes(-1, -2)
+    return 0.5 * (gradient + transpose + transpose @ gradient)
+
+
+def _validated_deformation(gradient: np.ndarray) -> np.ndarray:
+    deformation = np.eye(3) + gradient
+    determinant = float(np.linalg.det(deformation))
+    if not np.all(np.isfinite(deformation)) or determinant <= 1.0e-10:
+        raise ValueError(f"Invalid finite deformation gradient determinant {determinant:.6e}.")
+    return deformation
+
+
 class TotalLagrangianTet4Kernel:
     """Finite-kinematics TET4 with a Saint-Venant-Kirchhoff material."""
 
@@ -19,9 +33,10 @@ class TotalLagrangianTet4Kernel:
         self, reference_coords: np.ndarray, local_displacement: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray]:
         """Return reference-configuration internal force and consistent tangent."""
-        coords, displacement, volume, gradients = self._validated_inputs(reference_coords, local_displacement)
-        deformation = self.deformation_gradient(coords, displacement)
-        strain = self.green_lagrange_strain(deformation)
+        _, displacement, volume, gradients = self._validated_inputs(reference_coords, local_displacement)
+        gradient = displacement.reshape(4, 3).T @ gradients
+        deformation = _validated_deformation(gradient)
+        strain = _green_from_displacement_gradient(gradient)
         stress = self.second_piola_stress(strain)
         first_piola = deformation @ stress
         internal = volume * np.einsum("iJ,aJ->ai", first_piola, gradients).reshape(12)
@@ -30,16 +45,19 @@ class TotalLagrangianTet4Kernel:
 
     def internal_force(self, reference_coords: np.ndarray, local_displacement: np.ndarray) -> np.ndarray:
         """Return only the internal force, without forming the consistent tangent."""
-        coords, displacement, volume, gradients = self._validated_inputs(reference_coords, local_displacement)
-        deformation = self.deformation_gradient(coords, displacement)
-        strain = self.green_lagrange_strain(deformation)
+        _, displacement, volume, gradients = self._validated_inputs(reference_coords, local_displacement)
+        gradient = displacement.reshape(4, 3).T @ gradients
+        deformation = _validated_deformation(gradient)
+        strain = _green_from_displacement_gradient(gradient)
         first_piola = deformation @ self.second_piola_stress(strain)
         return volume * np.einsum("iJ,aJ->ai", first_piola, gradients).reshape(12)
 
     def strain_energy(self, reference_coords: np.ndarray, local_displacement: np.ndarray) -> float:
         """Return total Saint-Venant-Kirchhoff strain energy in the reference volume."""
-        coords, displacement, volume, _ = self._validated_inputs(reference_coords, local_displacement)
-        strain = self.green_lagrange_strain(self.deformation_gradient(coords, displacement))
+        _, displacement, volume, gradients = self._validated_inputs(reference_coords, local_displacement)
+        gradient = displacement.reshape(4, 3).T @ gradients
+        _validated_deformation(gradient)
+        strain = _green_from_displacement_gradient(gradient)
         lam, mu = self.lame_constants
         density = 0.5 * lam * float(np.trace(strain)) ** 2 + mu * float(np.sum(strain * strain))
         return volume * density
@@ -49,11 +67,7 @@ class TotalLagrangianTet4Kernel:
         """Compute F = I + grad_X(u) from reference shape gradients."""
         coords = validate_coords_shape(reference_coords, (4, 3), "TET4-TL")
         displacement = np.asarray(local_displacement, dtype=float).reshape(4, 3)
-        deformation = np.eye(3) + displacement.T @ Tet4Element.shape_gradients(coords)
-        determinant = float(np.linalg.det(deformation))
-        if not np.all(np.isfinite(deformation)) or determinant <= 1.0e-10:
-            raise ValueError(f"Invalid finite deformation gradient determinant {determinant:.6e}.")
-        return deformation
+        return _validated_deformation(displacement.T @ Tet4Element.shape_gradients(coords))
 
     @staticmethod
     def green_lagrange_strain(deformation_gradient: np.ndarray) -> np.ndarray:

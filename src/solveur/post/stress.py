@@ -55,16 +55,14 @@ from solveur.post.solid_results import hex8_eas_experimental_result as _hex8_eas
 from solveur.post.solid_results import hex20_result as _hex20_result
 from solveur.post.solid_results import wedge6_result as _wedge6_result
 from solveur.post.solid_results import pyramid5_result as _pyramid5_result
+from solveur.post.solid_results import tet10_result
 from solveur.post.solid_recovery import (
-    _average_solid_points,
-    _material_state,
     _orthotropic_fields,
     _solid_nodal_results,
     _solid_point_result,
     _solid_result,
     _state_for_point,
     _stress_from_state,
-    _tet10_extrapolated_nodal_results,
 )
 
 
@@ -614,79 +612,7 @@ class StressPostProcessor:
             ),
         }
 
-    @staticmethod
-    def _tet10_result(
-        index: int,
-        element_type: str,
-        nodes: tuple[int, ...],
-        material: SolidConstitutiveMaterial,
-        coords: np.ndarray,
-        local_u: np.ndarray,
-        states: list[dict[str, object]] | None = None,
-        nonlinear_quadrature: str = "hammer4",
-    ) -> dict[str, object]:
-        element = Tet10Element(material, nonlinear_quadrature=nonlinear_quadrature)
-        strain = element.strain(coords, local_u)
-        stress = element.stress(coords, local_u)
-        state = _material_state(material, strain)
-        integration_points = []
-        quadrature = element.constitutive_integration_rule(coords)
-        if hasattr(material, "stress_tangent_state"):
-            quadrature_name = element.nonlinear_quadrature
-        else:
-            quadrature_name = "hammer" if len(quadrature) == 4 else "duffy_4"
-        for point_index, (point, weight) in enumerate(quadrature):
-            b_matrix, det_j = Tet10Element.b_matrix(coords, point)
-            point_strain = b_matrix @ np.asarray(local_u, dtype=float)
-            point_state = _state_for_point(material, point_strain, states, point_index)
-            point_stress = _stress_from_state(point_state, material.stress_tangent(point_strain)[0])
-            shape = Tet10Element.shape_functions(point)
-            point_result = _solid_point_result(
-                index=point_index,
-                location=quadrature_name,
-                barycentric=list(point),
-                coordinates=shape @ coords,
-                weight=weight * det_j,
-                strain=point_strain,
-                stress=point_stress,
-                von_mises=Tet10Element.von_mises(point_stress),
-                state=point_state,
-            )
-            point_result.update(_orthotropic_fields(material, point_strain, point_stress))
-            integration_points.append(point_result)
-        averaged_result = _average_solid_points(integration_points)
-        if states:
-            result = averaged_result
-            result["material_state"] = {
-                "model": str(integration_points[0].get("material_state", {}).get("model", "path_dependent")),
-                "source": "committed_integration_point_average",
-            }
-            result_stress = np.asarray(result["stress"], dtype=float)
-            location = "integration_average"
-        else:
-            result = _solid_result(strain, stress, state)
-            result_stress = stress
-            location = "center"
-        result.update(_orthotropic_fields(material, np.asarray(result["strain"]), result_stress))
-        if states:
-            nodal_results = _solid_nodal_results(
-                coords,
-                nodes,
-                averaged_result,
-                float(np.mean([point["von_mises"] for point in integration_points])),
-                "integration_average",
-            )
-        else:
-            nodal_results = _tet10_extrapolated_nodal_results(element, material, coords, nodes, integration_points)
-        return {
-            "element": index,
-            "type": element_type,
-            "location": location,
-            **result,
-            "von_mises": Tet10Element.von_mises(result_stress),
-            "integration_points": integration_points,
-            "nodal_results": nodal_results,
-        }
+    _tet10_result = staticmethod(tet10_result)
 
     @staticmethod
     def _mitc4_result(

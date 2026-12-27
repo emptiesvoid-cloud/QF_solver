@@ -51,7 +51,7 @@ def independent(name, node):
     # The audit is consumed again at stage 16. Admission, numerical stops
     # and shared inputs are prerequisites even for an ordinary assertion.
     if any(key in path for key in (
-        "test_ci_", "external_audit_031", "test_qf031_", "test_031_", "qualification",
+        "test_ci_", "external_audit_031", "test_final_audit_031", "test_qf031_", "test_031_", "qualification",
         "test_m2_", "mitc4d", "native", "admission", "inventory", "distribution", "release_",
         "privacy", "archive", "safety", "identity", "manifest", "budget", "resource", "provenance",
     )):
@@ -250,9 +250,9 @@ def check_prefix(ledger, manifest, plan, stop, *, diagnostics=False):
         require(item["result"] == ("FAIL" if failures else "PASS") and 0 < item["bytes"] <= stage["limits"]["artifact_bytes"]
                 and item["attempt"] == 1 and item["evidence"], "stage failure or receipt overflow")
         validate_supervisor(stage, item["supervisor"], expected_exit=int(bool(failures)))
-    require(sum(s["supervisor"]["elapsed_seconds"] for s in steps) <= 8400, "workload time exceeded")
+    require(sum(s["supervisor"]["elapsed_seconds"] for s in steps) <= plan["cumulative_limit_seconds"], "workload time exceeded")
     if stop >= 7:
-        require(sum(x["passed"] + len(x["skipped"]) + len(x["failed"]) for x in steps[:6]) == 5320
+        require(sum(x["passed"] + len(x["skipped"]) + len(x["failed"]) for x in steps[:6]) == 5326
                 and ledger["coverage"]["raw_files"] == 6, "incomplete reference or coverage")
         coverage = ledger["coverage"]
         require(0 < coverage["covered"] <= coverage["total"]
@@ -270,4 +270,4 @@ def check_prefix(ledger, manifest, plan, stop, *, diagnostics=False):
             if index not in (10, 14, 15):
                 require(item["passed"] + len(item["skipped"]) + len(item["failed"]) == spec["count"], "missing stage results")
         require(len(steps[10]["commands"]) == 1 and len(steps[14]["commands"]) == 4, "missing static receipts")
-        require(steps[-1]["reconciled"] == 19 and steps[-1]["reruns"] == 0, "audit not reconciled")
+        require(steps[-1]["reconciled"] == 25 and steps[-1]["reruns"] == 0, "audit not reconciled")

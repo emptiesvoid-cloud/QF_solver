@@ -46,6 +46,23 @@ def test_vectorized_energy_and_determinants_match_scalar_kernel():
 
     np.testing.assert_allclose(assembly.strain_energy(displacement), expected_energy, rtol=1.0e-13)
     np.testing.assert_allclose(assembly.deformation_determinants(displacement), np.linalg.det(deformation))
+    # The displacement gradient is representable even when I + grad(u) rounds to I.
+    unit = np.vstack([np.zeros((1, 3)), np.eye(3)])
+    material = SolidMaterial(E=1.e6, nu=0.)
+    batch = TotalLagrangianTet4Assembly(unit, np.array([[0, 1, 2, 3]]), material)
+    scalar = TotalLagrangianTet4Kernel(material)
+    for stretch in (2.**-60, -2.**-60):
+        u = np.zeros(12)
+        u[3] = stretch
+        green = stretch + 0.5 * stretch**2
+        force = material.E * green * (1. + stretch) / 6.
+        energy = material.E * green**2 / 12.
+        np.testing.assert_allclose([batch.assemble(u)[0][3], scalar.internal_force(unit, u)[3]],
+                                   force, rtol=1.e-14, atol=0.)
+        np.testing.assert_allclose([batch.strain_energy(u), scalar.strain_energy(unit, u)],
+                                   energy, rtol=1.e-14, atol=0.)
+        np.testing.assert_allclose(batch.element_states(u)["green_lagrange_strain"][0, 0, 0],
+                                   green, rtol=1.e-14, atol=0.)
 
 
 def test_element_states_match_finite_strain_identities():

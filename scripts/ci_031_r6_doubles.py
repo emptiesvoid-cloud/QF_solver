@@ -14,12 +14,12 @@ from unittest.mock import patch
 
 import coverage
 
-from ci_031_r6_contract import (AUDITED_BASE, GROUPS, OWNER, GOVERNANCE, PREVIOUS_HEAD, PREVIOUS_PREFLIGHT,
-                             ROOT, REPOSITORY, SCOPE, TESTS, WORKFLOW,
+from ci_031_r6_contract import (PR_BASE, GROUPS, OWNER, GOVERNANCE, PREVIOUS_HEAD, PREVIOUS_PREFLIGHT,
+                             ROOT, REPOSITORY, SCIENCE, SCOPE, TESTS, TET4_REPAIR, WORKFLOW,
                              authenticate_manifest, campaign_identity, canonical, contract, digest, read,
                              require, save, selections, verify_event, verify_original)
 from ci_031_r6_results import check_prefix, p0_counts, terminal, validate_supervisor
-from ci_031_r6_serial import execute, linux_args
+from ci_031_r6_serial import execute, linux_args, reserve_stage
 from ci_main_release_reference import REVIEWED_LIMITS
 from ci_main_reviewed_suite import PartitionEvidence
 from qf_cicd_031.coverage_gate import validate_receipts
@@ -34,17 +34,18 @@ def refused(label, fn, cases):
     raise AssertionError("incorrectly admitted " + label)
 
 
+@patch("ci_031_r6_contract.REGISTERED_PR", 12345)
 def events(cases):
-    m = campaign_identity("a"*40, "b"*40, "c"*40, 228, 123, digest(b"synthetic"), "d"*64, "e"*64)
+    m = campaign_identity("a"*40, "b"*40, "c"*40, 12345, 123, digest(b"synthetic"), "d"*64, "e"*64)
     repo = {"full_name": REPOSITORY}
     event = {"action": "synchronize", "before": PREVIOUS_HEAD, "after": m["head"], "number": m["pr"], "repository": repo,
-             "pull_request": {"base": {"sha": AUDITED_BASE, "ref": "working_0.3.1", "repo": repo},
+             "pull_request": {"base": {"sha": PR_BASE, "ref": "working_0.3.1", "repo": repo},
                               "head": {"sha": m["head"], "ref": GOVERNANCE, "repo": repo}}}
     env = dict(GITHUB_ACTIONS="true", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1", GITHUB_ACTOR=OWNER,
                GITHUB_TRIGGERING_ACTOR=OWNER, GITHUB_REPOSITORY=REPOSITORY, GITHUB_EVENT_NAME="pull_request",
                GITHUB_SHA=m["sha"], GITHUB_WORKFLOW_SHA=m["sha"], GITHUB_REF=m["ref"],
                GITHUB_WORKFLOW_REF=f"{REPOSITORY}/{WORKFLOW}@{m['ref']}")
-    parents = {m["head"]: [PREVIOUS_HEAD, TESTS]}
+    parents = {m["head"]: [TESTS], TESTS: [SCIENCE], SCIENCE: [TET4_REPAIR], TET4_REPAIR: [PREVIOUS_HEAD]}
     ancestry_ok = [True]
 
     def fake_git(root, *args):
@@ -71,7 +72,8 @@ def events(cases):
         ancestry_ok[0] = False
         refused("unverified scientific ancestry", lambda: verify_event(admitted, event, env), cases)
         ancestry_ok[0] = True
-        for commit, invalid in ((m["head"], [PREVIOUS_HEAD]),):
+        for commit, invalid in ((m["head"], [PREVIOUS_HEAD]), (TESTS, [TESTS, TESTS]),
+                                (SCIENCE, [PREVIOUS_HEAD]), (TET4_REPAIR, [TESTS])):
             with patch.dict(parents, {commit: invalid}):
                 refused("unreviewed parents " + commit, lambda: verify_event(admitted, event, env), cases)
         replay = admitted | {"run_id": PREVIOUS_PREFLIGHT}
@@ -110,6 +112,12 @@ def exercise(tmp):
     m = events(cases)
     plan = contract()
     nodes = selections(ROOT, plan)
+    stage = plan["stages"][4]
+    limit = plan["cumulative_limit_seconds"] - stage["limits"]["seconds"]
+    def prior(seconds):
+        return {"stages": [{"supervisor": {"elapsed_seconds": seconds}}]}
+    reserve_stage(prior(limit), stage, plan)
+    refused("residual time before launch", lambda: reserve_stage(prior(limit + 0.001), stage, plan), cases)
     refused("non-original budget", lambda: verify_original(b"{}", plan), cases)
     profiles = read(ROOT / SCOPE)["profiles"]
     src = tmp / "science"
@@ -256,6 +264,12 @@ def exercise(tmp):
     refused("required numerical audit", lambda: execute("reference", src, tmp / "audit-fail", None, m, plan,
                                                         nodes, launch=launch), cases)
     require(visits == ["software", "local-numerical"], "continued after a required audit failure")
+    inject.clear()
+    inject["local-numerical"] = next(n for n in nodes["local-numerical"] if "test_final_audit_031" in n)
+    visits.clear()
+    refused("final audit assertion", lambda: execute("reference", src, tmp / "new-audit-fail", None, m, plan,
+                                                     nodes, launch=launch), cases)
+    require(visits == ["software", "local-numerical"], "continued after final audit failure")
     inject.clear()
     inject["software"] = next(n for n in nodes["software"] if "test_runtime_distribution_excludes" in n)
     visits.clear()

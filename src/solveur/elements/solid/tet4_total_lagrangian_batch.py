@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix
 
+from solveur.elements.solid.tet4_total_lagrangian import _green_from_displacement_gradient
 from solveur.materials.solid import SolidMaterial
 
 
@@ -87,10 +88,7 @@ class TotalLagrangianTet4Assembly:
     def strain_energy(self, displacement: np.ndarray) -> float:
         """Return total Saint-Venant-Kirchhoff energy over the mesh."""
         local_displacement = self._local_displacements(displacement)
-        deformation, _ = self._kinematics(local_displacement)
-        green = 0.5 * (
-            np.einsum("miI,miJ->mIJ", deformation, deformation, optimize=True) - np.eye(3)
-        )
+        _, green, _ = self._state(local_displacement)
         lam, mu = self.lame_constants
         density = 0.5 * lam * np.trace(green, axis1=1, axis2=2) ** 2
         density += mu * np.einsum("mIJ,mIJ->m", green, green, optimize=True)
@@ -104,10 +102,7 @@ class TotalLagrangianTet4Assembly:
     def element_states(self, displacement: np.ndarray) -> dict[str, np.ndarray]:
         """Return finite-strain states at the constant TET4 integration point."""
         local_displacement = self._local_displacements(displacement)
-        deformation, second_piola = self._kinematics(local_displacement)
-        green = 0.5 * (
-            np.einsum("miI,miJ->mIJ", deformation, deformation, optimize=True) - np.eye(3)
-        )
+        deformation, green, second_piola = self._state(local_displacement)
         determinants = np.linalg.det(deformation)
         cauchy = np.einsum(
             "miI,mIJ,mjJ->mij", deformation, second_piola, deformation, optimize=True
@@ -133,20 +128,21 @@ class TotalLagrangianTet4Assembly:
         return lam, mu
 
     def _kinematics(self, local_displacement: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        deformation = np.eye(3) + np.einsum(
-            "mai,maJ->miJ", local_displacement, self.gradients, optimize=True
-        )
+        deformation, _, stress = self._state(local_displacement)
+        return deformation, stress
+
+    def _state(self, local_displacement: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        gradient = np.einsum("mai,maJ->miJ", local_displacement, self.gradients, optimize=True)
+        deformation = np.eye(3) + gradient
         determinants = np.linalg.det(deformation)
         if not np.all(np.isfinite(deformation)) or np.any(determinants <= 1.0e-10):
             minimum = float(np.nanmin(determinants))
             raise ValueError(f"Invalid finite deformation gradient determinant {minimum:.6e}.")
-        green = 0.5 * (
-            np.einsum("miI,miJ->mIJ", deformation, deformation, optimize=True) - np.eye(3)
-        )
+        green = _green_from_displacement_gradient(gradient)
         lam, mu = self.lame_constants
         traces = np.trace(green, axis1=1, axis2=2)
         stress = lam * traces[:, None, None] * np.eye(3) + 2.0 * mu * green
-        return deformation, stress
+        return deformation, green, stress
 
     def _consistent_tangents(self, deformation: np.ndarray, stress: np.ndarray) -> np.ndarray:
         identity = np.eye(3)

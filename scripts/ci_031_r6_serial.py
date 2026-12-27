@@ -91,6 +91,12 @@ def revalidate(source, plan, manifest):
     check_source(source, plan)
 
 
+def reserve_stage(ledger, stage, plan):
+    used = sum(item["supervisor"]["elapsed_seconds"] for item in ledger["stages"])
+    require(used + stage["limits"]["seconds"] <= plan["cumulative_limit_seconds"],
+            "insufficient supervised time remaining for the full stage")
+
+
 def execute(group, source, evidence, previous, manifest, plan, selections, *, launch=supervised, combine=combined):
     start, stop = GROUPS[group]
     evidence.mkdir()
@@ -103,6 +109,7 @@ def execute(group, source, evidence, previous, manifest, plan, selections, *, la
             if any(item["result"] == "FAIL" for item in ledger["stages"]):
                 revalidate(source, plan, manifest)
             stage = plan["stages"][index]
+            reserve_stage(ledger, stage, plan)
             name = stage["stage"]
             folder = evidence / name
             nodes = selections[name]

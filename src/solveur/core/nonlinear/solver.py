@@ -4,6 +4,7 @@ from __future__ import annotations
 
 
 import numpy as np
+from scipy.linalg import norm as force_norm
 from scipy.sparse import csr_matrix
 
 from solveur.core.assembly.assembler import GlobalAssembler
@@ -100,7 +101,7 @@ class NonlinearStaticSolver(NonlinearArcLengthMixin, NonlinearLoadControlMixin):
         self._continuation_commit_count = 0
         self._adaptive_policy_diagnostics: dict[str, object] = {}
         self._arc_radius_policy_diagnostics: dict[str, object] = {}
-        reference_force_norm = max(float(np.linalg.norm(loads[free])), 1.0)
+        reference_force_norm = float(force_norm(loads[free]))
         arc_length_controls = (
             ArcLengthControls.from_parameters(params, max_iterations=max_iterations)
             if model.analysis.method == "arc_length"

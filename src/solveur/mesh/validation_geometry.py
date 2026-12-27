@@ -7,6 +7,7 @@ import numpy as np
 from solveur.elements.shell.mitc4 import MITC4Element, ShellMaterial
 from solveur.elements.shell.mitc3 import Mitc3ShellElement
 from solveur.elements.solid.tet10 import Tet10Element
+from solveur.elements.solid.tet10_jacobian import tet10_jacobian_status
 from solveur.mesh.quality import MeshQuality, MeshQualityThresholds
 from solveur.mesh.solid_validation import geometry_error
 
@@ -32,6 +33,10 @@ def check_element_geometry(
                     f"Element {index}: invalid TET10 sampled Jacobian {minimum:.6e}; "
                     "the curved mapping is inverted or degenerate."
                 )
+            else:
+                status = tet10_jacobian_status(coords)
+                if status != "POSITIVE":
+                    errors.append(f"Element {index}: invalid TET10 Jacobian on the closed tetrahedron: {status}.")
     else:
         error = geometry_error(index, element_type, coords)
         if error is not None:
