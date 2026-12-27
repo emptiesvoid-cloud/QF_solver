@@ -290,6 +290,7 @@ def test_transient_dynamic_newmark_returns_time_history():
 
 def test_transient_dynamic_newmark_conserves_energy_without_damping():
     model = transient_tet4_model()
+    model.analysis.parameters.pop("load_function")
     model.analysis.parameters.update(
         {
             "steps": 60,

@@ -224,7 +224,7 @@ def main():
         report["samples"].append(sample)
         print(report["family"], report["dofs"], sample, flush=True)
         del result, model
-    report.update(status="success", converged=True)
+    report.update(status="success", converged=True if args.section == "full" else None)
     with (args.out / "measurement.json").open("x", encoding="utf-8") as f:
         json.dump(report, f, indent=2, allow_nan=False)
 

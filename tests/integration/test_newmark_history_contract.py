@@ -54,3 +54,19 @@ def test_newmark_history_response_and_trace():
     ):
         with pytest.raises(InputValidationError):
             JsonModelReader().from_dict({**base, "analysis": {**base["analysis"], **controls}})
+
+
+def test_newmark_json_example():
+    from solveur.api.public import load_model
+
+    model = load_model(Path(__file__).parents[2] / "examples/newmark_history_contract.json")
+    solver = solve_model(model).to_dict()["solver"]
+    assert solver["load_definition"] == "per_load_factors"
+    assert solver["global_load_definition"] == "load_table"
+    assert len(solver["time_history"]) == 2
+    for row in solver["time_history"]:
+        assert row["load_factor"] == 1.0
+        assert row["load_component_factors"] == [2.0]
+        assert row["dynamic_residual_norm"] < 1e-10
+    first = solver["time_history"][0]["probes"]["tip"]
+    np.testing.assert_allclose(first["displacement"], 6e-4 / 1.03, rtol=1e-10, atol=1e-12)

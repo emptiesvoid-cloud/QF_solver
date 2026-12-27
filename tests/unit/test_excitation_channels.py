@@ -345,11 +345,13 @@ def test_legacy_real_load_is_a_zero_phase_harmonic_coefficient_at_explicit_frequ
 
 
 def test_legacy_invalid_temporal_controls_fail_closed_before_factor_evaluation() -> None:
-    model = _model(
-        loads=[{"node": 1, "dof": "UX", "value": 1.0}],
-        parameters={"load_function": "linear_chirp", "chirp_start_hz": 0.0, "chirp_end_hz": 4.0, "chirp_duration": 0.0},
-    )
+    loads = [{"node": 1, "dof": "UX", "value": 1.0}]
+    invalid = {"load_function": "linear_chirp", "chirp_start_hz": 0.0, "chirp_end_hz": 4.0, "chirp_duration": 0.0}
+    with pytest.raises(InputValidationError, match="chirp_duration"):
+        _model(loads=loads, parameters=invalid)
+    model = _model(loads=loads)
     prepared = _prepared(model)
+    model.analysis.parameters.update(invalid)
     bound = ExcitationChannelSet.from_legacy_model(model, prepared).bind(prepared)
     with pytest.raises(InputValidationError, match="chirp_duration"):
         bound.full_real_rhs(prepared, time_s=0.0)

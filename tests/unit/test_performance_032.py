@@ -67,3 +67,19 @@ def test_resource_search_rechecks_files_between_lookups(tmp_path):
     assert project_path(target, roots=roots) == roots[0] / target
     (roots[0] / target).unlink()
     assert project_path(target, roots=roots) == roots[1] / target
+
+
+def test_tet10_lattice_at_sampled_jacobian_threshold():
+    corners = np.vstack((np.zeros(3), np.eye(3)))
+    unit = np.vstack([corners, [(corners[a] + corners[b]) / 2 for a, b, _ in Tet10Element.edge_nodes]])
+    points = tetra_lattice_points(4)
+    for side in (-1, 1):
+        coords = unit * (np.cbrt(1e-14) * (1.0 + side * 1e-12))
+        scalar = Tet10Element.jacobian_determinants(coords, points)
+        np.testing.assert_array_equal(Tet10Element.jacobian_determinants(coords), scalar)
+        assert bool(scalar.min() > 1e-14) == (side > 0)
+        if side < 0:
+            with pytest.raises(ValueError, match="sampled jacobian"):
+                Tet10Element.stiffness_integration_rule(coords)
+        else:
+            assert Tet10Element.stiffness_integration_rule(coords)

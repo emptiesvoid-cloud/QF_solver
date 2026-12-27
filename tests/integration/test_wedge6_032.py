@@ -129,3 +129,72 @@ def test_distortion_volume_and_hidden_inversion() -> None:
         assert Wedge6Element.jacobian_determinant(folded, point) > 0
     with pytest.raises(ValueError, match="JACOBIAN_ORIENTATION_INVALID"):
         Wedge6Element.validate_geometry(folded)
+
+
+def _stacked_prisms(length: float, layers: int, traction: np.ndarray) -> tuple[FiniteElementModel, np.ndarray]:
+    """Two conforming triangles per layer, exact consistent linear end traction."""
+    square = ((0, 0), (1, 0), (1, 1), (0, 1))
+    faces = ((0, 1, 2), (0, 2, 3))
+    nodes = [[x, y, length * i / layers] for i in range(layers + 1) for x, y in square]
+    elements = [
+        {"type": "WEDGE6", "nodes": [4 * j + a for j in (i, i + 1) for a in face], "material": "m"}
+        for i in range(layers) for face in faces
+    ]
+    force = np.zeros(4)
+    for face in faces:
+        # Integral of N_i N_j is A (1 + delta_ij) / 12 on a triangle of area A = 1/2.
+        for a in face:
+            force[a] += (sum(traction[b] for b in face) + traction[a]) / 24
+    model = FiniteElementModel.from_raw(
+        nodes=nodes,
+        elements=elements,
+        materials={"m": {"type": "isotropic_3d", "E": 1200.0, "nu": 0.0, "density": 1.0}},
+        fixed_dofs=[{"node": i, "dofs": ["UX", "UY", "UZ"]} for i in range(4)],
+        loads=[{"node": 4 * layers + i, "dof": "UZ", "value": float(f)} for i, f in enumerate(force)],
+        analysis={"type": "linear_static", "method": "direct"},
+    )
+    return model, force
+
+
+def test_prism_interface_transmits_constant_traction() -> None:
+    model, force = _stacked_prisms(4.0, 3, np.ones(4))
+    result = AnalysisRouter().solve(model)
+    expected = np.zeros_like(model.nodes, dtype=float)
+    expected[:, 2] = model.nodes[:, 2] / 1200.0
+    assert result.status == "PASS"
+    np.testing.assert_allclose(result.displacements.reshape(-1, 3), expected, atol=1e-14, rtol=2e-12)
+    np.testing.assert_allclose(force.sum(), 1.0, atol=1e-14)
+    assert result.audit.equilibrium["force_balance_relative_error"] < 1e-12
+    assert result.audit.equilibrium["moment_balance_relative_error"] < 1e-12
+
+
+def test_end_moment_cantilever_refinement() -> None:
+    # Exact 3D solution at nu=0: u_x = -k z^2/2, u_z = k (x-1/2) z.
+    # Only sigma_zz = E k (x-1/2) is nonzero. E k = 12 gives a unit moment.
+    x = np.array([-0.5, 0.5, 0.5, -0.5])
+    for length in (2.0, 8.0):
+        exact_work = 0.01 * length
+        previous = 0.0
+        for layers in (1, 2, 4, 8):
+            model, force = _stacked_prisms(length, layers, 12.0 * x)
+            result = AnalysisRouter().solve(model)
+            assert result.status == "PASS"
+            np.testing.assert_allclose([force.sum(), force @ x], [0.0, 1.0], atol=1e-14)
+            ratio = float(force @ result.displacements.reshape(-1, 3)[-4:, 2]) / exact_work
+            print(f"L={length:g} layers={layers} work/exact={ratio:.10f}")
+            # Conforming nested spaces with exact stiffness and boundary work.
+            assert previous < ratio <= 1.0 + 1e-12
+            assert result.audit.equilibrium["linear_energy_identity_relative_error"] < 1e-12
+            previous = ratio
+
+
+def test_tapered_wedge_json_example() -> None:
+    from pathlib import Path
+
+    from solveur.api.public import load_model, solve_model
+
+    result = solve_model(load_model(Path(__file__).parents[2] / "examples/wedge6_032.json"))
+    assert result.status == "PASS" and result.element_count == 1
+    assert result.displacements[11] > 0.0
+    assert result.audit.equilibrium["force_balance_relative_error"] < 1e-12
+    assert result.audit.equilibrium["moment_balance_relative_error"] < 1e-12
