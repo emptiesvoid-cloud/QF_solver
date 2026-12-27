@@ -1,4 +1,4 @@
-name: QF 0.3.1 R10 protected reference
+name: QF 0.3.1 R11 protected reference
 on:
   pull_request:
     branches: [working_0.3.1]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qf-031-single-r10
+  group: qf-031-single-r11
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
       github.event.pull_request.head.ref == 'ci/qf-031-post-audit' &&
       github.event.pull_request.base.sha == '98eaf8069e66f4328f7823b25fccd2b16d3e4770' &&
       github.event.number == 231 && github.event.after == github.event.pull_request.head.sha &&
-      github.event.before == 'dbd8f97fa65d13b73fd44467a68ab7ae33a81ad1' &&
+      github.event.before == '212ccf74282d7a514b1afb5725a89e007abebfbe' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false

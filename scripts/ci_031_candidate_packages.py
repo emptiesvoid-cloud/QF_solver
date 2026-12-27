@@ -11,13 +11,13 @@ import hashlib
 import io
 
 
-SOURCE = '336e48a869bad460e994d40933d6e1abfc7859d1'
-SOURCE_TREE = '8c8ebbfb2adefbf3da025c148e156fd37dd36ea1'
-SRC_TREE = 'c02b18749a2cc1b0f16b0f96a33501f432fe5f04'
-SEALED = {'schema_version': 1, 'profile': 'QF031_SEALED_DISTRIBUTIONS', 'source_sha': '336e48a869bad460e994d40933d6e1abfc7859d1', 'source_tree': '8c8ebbfb2adefbf3da025c148e156fd37dd36ea1', 'assets': {'qf_solver-0.3.1-py3-none-any.whl': {'bytes': 2181112, 'sha256': '2b4222d6e425a0ab82fd25c00bb6b082f3f7920dfb4c18d045af67bf259ff433'}, 'qf_solver-0.3.1.tar.gz': {'bytes': 1715618, 'sha256': '9d7ec3931100d785a0a8f3a6b3f46423e75caa0de33d5b3aeb5f53ed408de94a'}}}
-STAGING = {'repository': 'emptiesvoid-cloud/qf0212-pypi-staging-private', 'commit': '3582994dfcf9e6d21ea1d47140d206732f6f9195', 'tree': '3fca378266c2e02405f5f5990abbb14be284517f', 'files': {'qf031-sealed/manifest.json': {'bytes': 510, 'sha256': '027a55037a13a3621fad2193589df03c3f2c6a1d0096f799aa4303ad4a79b035', 'blob': '51f3d8b545a2cc2b2716ceded0c7e5d2e6d39d13'}, 'qf031-sealed/qf_solver-0.3.1-py3-none-any.whl': {'bytes': 2181112, 'sha256': '2b4222d6e425a0ab82fd25c00bb6b082f3f7920dfb4c18d045af67bf259ff433', 'blob': '1865e53f475dbb70db26fd45ef1b20b8f96f4475'}, 'qf031-sealed/qf_solver-0.3.1.tar.gz': {'bytes': 1715618, 'sha256': '9d7ec3931100d785a0a8f3a6b3f46423e75caa0de33d5b3aeb5f53ed408de94a', 'blob': '88e41dba0c2ab9567937976e14c5eff8f5d722a9'}}, 'installation_index_sha256': 'ec07f16c121b337bbe1ef2d71f299632106b39d551e691173dde41cddf3f480e'}
-INSTALL_INDEX = 'ec07f16c121b337bbe1ef2d71f299632106b39d551e691173dde41cddf3f480e'
-INPUTS = '1eb5305af9ed06e69f9dc408febc819e98dc248dea58d542aa99c4f98d39197a'
+SOURCE = '1cd48479690333c1036b704ea1fe8b142201ae54'
+SOURCE_TREE = 'ed3854be31c539fda6d14218dda7590da3dcbb78'
+SRC_TREE = '666dd70c6418ce251e10ab7e643c818357cef9c1'
+SEALED = {'schema_version': 1, 'profile': 'QF031_SEALED_DISTRIBUTIONS', 'source_sha': '1cd48479690333c1036b704ea1fe8b142201ae54', 'source_tree': 'ed3854be31c539fda6d14218dda7590da3dcbb78', 'assets': {'qf_solver-0.3.1-py3-none-any.whl': {'bytes': 2182910, 'sha256': '0037e202a1d27aeaefabd970ca40911bbcd3d01c45b0cb4ae15472fe83e8fc5f'}, 'qf_solver-0.3.1.tar.gz': {'bytes': 1717453, 'sha256': '0cbdb4461b23eb4a2504807c4f4c3e4a49bfd0bb142bf2df6e97f3616fc23cc7'}}}
+STAGING = {'repository': 'emptiesvoid-cloud/qf0212-pypi-staging-private', 'commit': 'a26c5a516dfa1acdc542ea895e00f745394c1e30', 'tree': '5deafffcb31b7ff166420c7a4789e64661e4215d', 'files': {'qf031-sealed/manifest.json': {'bytes': 510, 'sha256': '93e1e6779c9a38801309c56527364a083c7267cc36e88e896faaf34633edf48a', 'blob': '3a32dc71aead01d5d0fe3186ffa2c0a1ec732ade'}, 'qf031-sealed/qf_solver-0.3.1-py3-none-any.whl': {'bytes': 2182910, 'sha256': '0037e202a1d27aeaefabd970ca40911bbcd3d01c45b0cb4ae15472fe83e8fc5f', 'blob': 'adb3d0c1e71e1b5702f8f5470f35f4c8e6fb82dc'}, 'qf031-sealed/qf_solver-0.3.1.tar.gz': {'bytes': 1717453, 'sha256': '0cbdb4461b23eb4a2504807c4f4c3e4a49bfd0bb142bf2df6e97f3616fc23cc7', 'blob': 'b7fbcd05f3c7a44e694dcaefeeb4f20c2a39a866'}}, 'installation_index_sha256': '7a23faeda81482f4b2807a60f25e1a1d03c3aeef9f1586024d39c69535213d3f'}
+INSTALL_INDEX = '7a23faeda81482f4b2807a60f25e1a1d03c3aeef9f1586024d39c69535213d3f'
+INPUTS = '108771694e52fed92000e9daf0ee6488b95259e460faf0cd1fdb774b1bb38808'
 
 
 def verify_source(head):

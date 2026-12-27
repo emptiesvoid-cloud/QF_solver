@@ -15,7 +15,7 @@ from unittest.mock import patch
 import coverage
 
 from ci_031_r6_contract import (PR_BASE, GROUPS, OWNER, GOVERNANCE, PREVIOUS_HEAD, PREVIOUS_PREFLIGHT,
-                             ROOT, REPOSITORY, SCOPE, TESTS, WORKFLOW,
+                             ROOT, REPOSITORY, SCIENCE, SCOPE, TESTS, TET4_REPAIR, WORKFLOW,
                              authenticate_manifest, campaign_identity, canonical, contract, digest, read,
                              require, save, selections, verify_event, verify_original)
 from ci_031_r6_results import check_prefix, p0_counts, terminal, validate_supervisor
@@ -45,7 +45,7 @@ def events(cases):
                GITHUB_TRIGGERING_ACTOR=OWNER, GITHUB_REPOSITORY=REPOSITORY, GITHUB_EVENT_NAME="pull_request",
                GITHUB_SHA=m["sha"], GITHUB_WORKFLOW_SHA=m["sha"], GITHUB_REF=m["ref"],
                GITHUB_WORKFLOW_REF=f"{REPOSITORY}/{WORKFLOW}@{m['ref']}")
-    parents = {m["head"]: [PREVIOUS_HEAD], PREVIOUS_HEAD: [TESTS]}
+    parents = {m["head"]: [TESTS], TESTS: [SCIENCE], SCIENCE: [TET4_REPAIR], TET4_REPAIR: [PREVIOUS_HEAD]}
     ancestry_ok = [True]
 
     def fake_git(root, *args):
@@ -72,7 +72,8 @@ def events(cases):
         ancestry_ok[0] = False
         refused("unverified scientific ancestry", lambda: verify_event(admitted, event, env), cases)
         ancestry_ok[0] = True
-        for commit, invalid in ((m["head"], [TESTS]), (PREVIOUS_HEAD, [TESTS, TESTS])):
+        for commit, invalid in ((m["head"], [PREVIOUS_HEAD]), (TESTS, [TESTS, TESTS]),
+                                (SCIENCE, [PREVIOUS_HEAD]), (TET4_REPAIR, [TESTS])):
             with patch.dict(parents, {commit: invalid}):
                 refused("unreviewed parents " + commit, lambda: verify_event(admitted, event, env), cases)
         replay = admitted | {"run_id": PREVIOUS_PREFLIGHT}

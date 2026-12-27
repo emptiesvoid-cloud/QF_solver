@@ -13,12 +13,13 @@ from ci_main_reviewed_suite import SCOPE, validate_scope_entry
 from ci_verify_pr_identity import authenticate_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
-PLAN = Path(".github/release-data/0.3.1/serial-r10.json")
-PIN = "80a0c8896a49301ae9568d7ceefb69c039e8cb765b7cbf1b1368073473e4a96b"
-SCIENCE = "336e48a869bad460e994d40933d6e1abfc7859d1"
-TESTS = "1412c3550d2f51b490ecbe32698540001759b354"
+PLAN = Path(".github/release-data/0.3.1/serial-r11.json")
+PIN = "567663561b95afbea69753f11fb9458d34bb37ea9b6c6193fcce118a8f6f464a"
+SCIENCE = "1cd48479690333c1036b704ea1fe8b142201ae54"
+TESTS = "c3e17a874e7db60fb887a75a57405c8e6226b02d"
 PRIOR_GOVERNANCE = "09dd6bb1236e2c513a2ae69631a2910b038d535b"
-PREVIOUS_HEAD = "dbd8f97fa65d13b73fd44467a68ab7ae33a81ad1"
+PREVIOUS_HEAD = "212ccf74282d7a514b1afb5725a89e007abebfbe"
+TET4_REPAIR = "81454baf51a2b313daf1d84935649184f699fdb8"
 PREVIOUS_PREFLIGHT = 52106912667
 PR_BASE = "98eaf8069e66f4328f7823b25fccd2b16d3e4770"
 REGISTERED_PR = 231
@@ -70,7 +71,7 @@ def contract():
     require(obj["source"]["commit"] == SCIENCE and obj["tests"]["commit"] == obj["binding"]["commit"] == TESTS
             and obj["tests"]["tree"] == obj["binding"]["tree"] and obj["tests"]["src"] == obj["source"]["src"],
             "release identity drift")
-    equal(obj["cumulative_limit_seconds"], 6178, "residual time envelope")
+    equal(obj["cumulative_limit_seconds"], 5000, "residual time envelope")
     stages = obj["stages"]
     require([s["stage"] for s in stages] == list(BUDGET["stage_seconds"])
             and len(stages) == 16 and sum(s["limits"]["seconds"] for s in stages) == 8400
@@ -184,13 +185,13 @@ def check_source(source, plan, *, detached=True):
 
 def campaign_identity(governance, tree, head, number, run_id, workflow_digest, review_digest, mandate_digest):
     return dict(schema="qf-031-owner/1", repository=REPOSITORY, event="pull_request", action="synchronize",
-                before=PREVIOUS_HEAD, tests=TESTS, tests_tree=contract()["tests"]["tree"], previous_run=52073273376,
+                before=PREVIOUS_HEAD, tests=TESTS, tests_tree=contract()["tests"]["tree"], previous_run=52107399259,
                 previous_preflight=PREVIOUS_PREFLIGHT,
                 ref=f"refs/pull/{number}/merge", pr=number, base=PR_BASE, base_ref="working_0.3.1",
                 head_ref=GOVERNANCE, head=head, parents=[PR_BASE, head], sha=governance, tree=tree,
                 workflow=WORKFLOW, workflow_sha256=workflow_digest, run_id=run_id, run_attempt=1,
                 science=SCIENCE, module_binding=[MODULE, ORIGINAL, REVIEWED], plan_sha256=PIN, historical_budget_sha256=HISTORICAL_BUDGET_SHA256,
-                seconds=6178, m2j_credits=0, zero_m2j_scope_review_sha256=review_digest,
+                seconds=5000, m2j_credits=0, zero_m2j_scope_review_sha256=review_digest,
                 effective_mandate_sha256=mandate_digest, state="APPROVED_EXACT_DEVELOPMENT_SCOPE")
 
 
@@ -204,7 +205,7 @@ def verify_event(manifest, event, env, root=ROOT):
     require(type(number) is int and number == REGISTERED_PR and number > 0 and run_id > 0
             and run_id not in (51941923397, 51948026189, 51956526881, 51974492479, 51981602832,
                                52053725363, 52055520113, 52059707061, 52066780498, 52069562599, 52069562583,
-                               52073273376, 52073273320, 52106912681, PREVIOUS_PREFLIGHT)
+                               52073273376, 52073273320, 52106912681, PREVIOUS_PREFLIGHT, 52107399255, 52107399259)
             and pr["head"]["ref"] == GOVERNANCE
             and pr["base"]["sha"] == PR_BASE and pr["base"]["ref"] == "working_0.3.1"
             and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"]
@@ -224,8 +225,10 @@ def verify_event(manifest, event, env, root=ROOT):
     require(sha(root / WORKFLOW) == expected["workflow_sha256"], "workflow checkout bytes")
     require(git(root, "show", "-s", "--format=%P", commit).decode().split() == expected["parents"]
             and rev(root, head + "^{tree}") == expected["tree"]
-            and git(root, "show", "-s", "--format=%P", head).decode().split() == [PREVIOUS_HEAD]
-            and git(root, "show", "-s", "--format=%P", PREVIOUS_HEAD).decode().split() == [TESTS]
+            and git(root, "show", "-s", "--format=%P", head).decode().split() == [TESTS]
+            and git(root, "show", "-s", "--format=%P", TESTS).decode().split() == [SCIENCE]
+            and git(root, "show", "-s", "--format=%P", SCIENCE).decode().split() == [TET4_REPAIR]
+            and git(root, "show", "-s", "--format=%P", TET4_REPAIR).decode().split() == [PREVIOUS_HEAD]
             and git(root, "merge-base", "--is-ancestor", TESTS, head) == b""
             and rev(root, head + ":src") == contract()["source"]["src"]
             and rev(root, head + ":tests") == rev(root, TESTS + ":tests"),
