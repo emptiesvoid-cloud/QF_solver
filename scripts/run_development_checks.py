@@ -11,6 +11,7 @@ import sys
 import tempfile
 import tomllib
 import xml.etree.ElementTree as ET
+from collections import Counter
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
@@ -66,6 +67,24 @@ def python(*args: str, cwd: Path = ROOT, timeout: int = 240) -> None:
     run(sys.executable, "-B", *args, cwd=cwd, timeout=timeout)
 
 
+def junit_identity(node: str) -> tuple[str, str]:
+    """Translate a repository-relative pytest node ID to JUnit attributes."""
+    path, *parts = node.split("::")
+    if not path.endswith(".py") or not parts:
+        raise ValueError(f"invalid pytest node ID: {node!r}")
+    return ".".join([path[:-3].replace("/", "."), *parts[:-1]]), parts[-1]
+
+
+def verify_junit(nodes: tuple[str, ...], report: Path) -> None:
+    results = ET.parse(report).findall(".//testcase")
+    expected = Counter(junit_identity(node) for node in nodes)
+    observed = Counter((row.get("classname"), row.get("name")) for row in results)
+    if expected != observed or any(
+        row.find(kind) is not None for row in results for kind in ("failure", "error", "skipped")
+    ):
+        raise ValueError(f"{report.name}: selected test identities must execute and pass")
+
+
 def test_nodes(nodes: tuple[str, ...], report: Path, *, bounded: bool = False) -> None:
     runner = (
         "from pathlib import Path; import pytest, solveur, sys; "
@@ -84,9 +103,7 @@ def test_nodes(nodes: tuple[str, ...], report: Path, *, bounded: bool = False) -
         python("-m", "pytest", *args, timeout=90)
     else:
         python("-c", runner, *args, timeout=90)
-    results = ET.parse(report).findall(".//testcase")
-    if len(results) != len(nodes) or any(row.find(kind) is not None for row in results for kind in ("failure", "error", "skipped")):
-        raise ValueError(f"{report.name}: all {len(nodes)} selected tests must execute and pass")
+    verify_junit(nodes, report)
 
 
 def check_readme_links() -> None:
