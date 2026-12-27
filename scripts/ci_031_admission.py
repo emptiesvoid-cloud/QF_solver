@@ -47,7 +47,7 @@ def git(root: Path, *args: str) -> bytes:
     return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=root)
 
 
-def describe(root: Path) -> dict:
+def describe(root: Path, *, scope_reader=scope_entry) -> dict:
     commit = git(root, "rev-parse", "HEAD").decode("ascii").strip()
     tree = git(root, "rev-parse", "HEAD^{tree}").decode("ascii").strip()
     git(root, "merge-base", "--is-ancestor", AUDITED_BASE, commit)
@@ -63,7 +63,7 @@ def describe(root: Path) -> dict:
 
     inventory = {}
     for name, historical in baseline.items():
-        current = scope_entry(root, name, catalogue_sha256)
+        current = scope_reader(root, name, catalogue_sha256)
         if not set(historical["nodeids"]) <= set(current["nodeids"]):
             raise ValueError(f"{name}: historical nodeid removed")
         if historical.get("optional_skips", {}) != current.get("optional_skips", {}):

@@ -64,7 +64,11 @@ def scope_entry(root: Path, profile: str, expected_digest: str) -> dict:
     raw = (root / SCOPE).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_digest:
         raise ValueError("main software scope differs from the approved digest")
-    scope = json.loads(raw)
+    return validate_scope_entry(root, profile, json.loads(raw))
+
+
+def validate_scope_entry(root: Path, profile: str, scope: dict) -> dict:
+    """Check every rule and selected module of an authenticated catalogue."""
     entry = scope["profiles"][profile]
     schema = scope.get("schema")
     release = schema == "qf-main-release-scope-v1"
