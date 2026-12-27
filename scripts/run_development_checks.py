@@ -122,6 +122,13 @@ def read_metadata(wheel: Path, sdist: Path) -> tuple:
     return parser.parsebytes(wheel_data), parser.parsebytes(sdist_data)
 
 
+def utf8_description(metadata) -> str:
+    payload = metadata.get_payload(decode=True)
+    if not isinstance(payload, bytes):
+        raise ValueError("distribution has no readable long description")
+    return payload.decode("utf-8").replace("\r\n", "\n").rstrip("\n")
+
+
 def check_package(folder: Path, *, installed_check: bool) -> None:
     from packaging.utils import canonicalize_name
     from packaging.version import Version
@@ -137,12 +144,11 @@ def check_package(folder: Path, *, installed_check: bool) -> None:
     python("-m", "twine", "check", "--strict", str(wheel), str(sdist))
     python("scripts/check_distribution.py", str(wheel), str(sdist))
     for metadata in read_metadata(wheel, sdist):
-        body = metadata.get_payload()
         if (
             canonicalize_name(metadata["Name"]) != canonicalize_name(project["name"])
             or Version(metadata["Version"]) != Version(project["version"])
             or metadata["Description-Content-Type"] != "text/markdown"
-            or body.replace("\r\n", "\n").rstrip("\n") != description
+            or utf8_description(metadata) != description
         ):
             raise ValueError("distribution metadata differs from this checkout's pyproject.toml or README.md")
     for artifact in (wheel, sdist):
