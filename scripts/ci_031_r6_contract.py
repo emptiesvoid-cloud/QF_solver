@@ -18,8 +18,8 @@ PIN = "80a0c8896a49301ae9568d7ceefb69c039e8cb765b7cbf1b1368073473e4a96b"
 SCIENCE = "336e48a869bad460e994d40933d6e1abfc7859d1"
 TESTS = "1412c3550d2f51b490ecbe32698540001759b354"
 PRIOR_GOVERNANCE = "09dd6bb1236e2c513a2ae69631a2910b038d535b"
-PREVIOUS_HEAD = "1412c3550d2f51b490ecbe32698540001759b354"
-PREVIOUS_PREFLIGHT = 52073273320
+PREVIOUS_HEAD = "dbd8f97fa65d13b73fd44467a68ab7ae33a81ad1"
+PREVIOUS_PREFLIGHT = 52106912667
 PR_BASE = "98eaf8069e66f4328f7823b25fccd2b16d3e4770"
 REGISTERED_PR = 231
 GOVERNANCE = "ci/qf-031-post-audit"
@@ -204,7 +204,7 @@ def verify_event(manifest, event, env, root=ROOT):
     require(type(number) is int and number == REGISTERED_PR and number > 0 and run_id > 0
             and run_id not in (51941923397, 51948026189, 51956526881, 51974492479, 51981602832,
                                52053725363, 52055520113, 52059707061, 52066780498, 52069562599, 52069562583,
-                               52073273376, PREVIOUS_PREFLIGHT)
+                               52073273376, 52073273320, 52106912681, PREVIOUS_PREFLIGHT)
             and pr["head"]["ref"] == GOVERNANCE
             and pr["base"]["sha"] == PR_BASE and pr["base"]["ref"] == "working_0.3.1"
             and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"]
@@ -224,7 +224,8 @@ def verify_event(manifest, event, env, root=ROOT):
     require(sha(root / WORKFLOW) == expected["workflow_sha256"], "workflow checkout bytes")
     require(git(root, "show", "-s", "--format=%P", commit).decode().split() == expected["parents"]
             and rev(root, head + "^{tree}") == expected["tree"]
-            and git(root, "show", "-s", "--format=%P", head).decode().split() == [TESTS]
+            and git(root, "show", "-s", "--format=%P", head).decode().split() == [PREVIOUS_HEAD]
+            and git(root, "show", "-s", "--format=%P", PREVIOUS_HEAD).decode().split() == [TESTS]
             and git(root, "merge-base", "--is-ancestor", TESTS, head) == b""
             and rev(root, head + ":src") == contract()["source"]["src"]
             and rev(root, head + ":tests") == rev(root, TESTS + ":tests"),

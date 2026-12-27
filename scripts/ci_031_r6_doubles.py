@@ -45,7 +45,7 @@ def events(cases):
                GITHUB_TRIGGERING_ACTOR=OWNER, GITHUB_REPOSITORY=REPOSITORY, GITHUB_EVENT_NAME="pull_request",
                GITHUB_SHA=m["sha"], GITHUB_WORKFLOW_SHA=m["sha"], GITHUB_REF=m["ref"],
                GITHUB_WORKFLOW_REF=f"{REPOSITORY}/{WORKFLOW}@{m['ref']}")
-    parents = {m["head"]: [TESTS]}
+    parents = {m["head"]: [PREVIOUS_HEAD], PREVIOUS_HEAD: [TESTS]}
     ancestry_ok = [True]
 
     def fake_git(root, *args):
@@ -72,7 +72,7 @@ def events(cases):
         ancestry_ok[0] = False
         refused("unverified scientific ancestry", lambda: verify_event(admitted, event, env), cases)
         ancestry_ok[0] = True
-        for commit, invalid in ((m["head"], [TESTS, TESTS]),):
+        for commit, invalid in ((m["head"], [TESTS]), (PREVIOUS_HEAD, [TESTS, TESTS])):
             with patch.dict(parents, {commit: invalid}):
                 refused("unreviewed parents " + commit, lambda: verify_event(admitted, event, env), cases)
         replay = admitted | {"run_id": PREVIOUS_PREFLIGHT}
