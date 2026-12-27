@@ -549,6 +549,12 @@ plastique nulle dans les deux chemins. Cette cohérence de régime est une preuv
 interne utile pour `G02`, mais ne remplace ni une corrélation externe ni une
 qualification de grandes déformations plastiques.
 
+> **Erratum du 27 décembre 2026 (0.3.1).** Le plancher de force de Newton
+> permettait aux deux formulations de s’arrêter au premier déplacement linéaire.
+> Les écarts ci-dessus décrivent cet arrêt anticipé. La [vérification révisée
+> de VV-063](../../whats-new/0.3.1.md#vv-063-et-petites-charges) expose la
+> correction géométrique et conserve l’échec du critère à charge fixe.
+
 La campagne adversariale structurée est désormais agrégée au paquet principal:
 les cas `MAX_ITERATIONS`, tangente singulière, non-finis, élément/matériau
 invalides, contact, minimum d'incrément, rollback contact, échec backend,
