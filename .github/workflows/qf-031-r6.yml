@@ -1,4 +1,4 @@
-name: QF 0.3.1 R6 single protected reference
+name: QF 0.3.1 R7 protected reference
 on:
   pull_request:
     branches: [working_0.3.1]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qf-031-single-r6
+  group: qf-031-single-r7
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
       github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
       github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
       github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
-      github.event.before == 'b77855175b1855872631c121c80b95e204e1db5e' &&
+      github.event.before == '903bc5140bdcc9345773813f0eb8af695c509c28' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false
@@ -56,6 +56,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python -B governance/scripts/ci_031_ipc.py probe "$RUNNER_TEMP/qf031-probe/ipc.json"
           python -B governance/scripts/ci_031_r6_precheck.py science "$RUNNER_TEMP/qf031-probe/packaging"
           PYTEST_ADDOPTS=--rootdir=. python -B governance/scripts/ci_031_regression.py
           python -B governance/scripts/ci_031_r6_doubles.py "$RUNNER_TEMP/qf031-probe/doubles.json"

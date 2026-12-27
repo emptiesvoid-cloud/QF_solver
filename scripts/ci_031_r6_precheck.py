@@ -9,7 +9,7 @@ import sys
 import tempfile
 import tomllib
 
-from ci_031_r6_contract import TESTS, check_source, contract, digest, read, require, save, sha
+from ci_031_r6_contract import TESTS, check_source, contract, digest, node_digest, read, require, save, sha
 from ci_031_r6_worker import run_tests
 
 
@@ -66,7 +66,8 @@ def check_inventory(source):
 
 
 def main(source, output):
-    nodes = check_source(source, contract())["packaging-software"]
+    approved = check_source(source, contract())
+    nodes = approved["packaging-software"]
     require(len(nodes) == 12 and all(n.startswith("tests/integration/test_packaging.py::") for n in nodes)
             and all("check_mesh_and_solve_run" not in n for n in nodes), "non-mechanical selection")
     output.mkdir()
@@ -75,6 +76,18 @@ def main(source, output):
     os.environ.update(PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTHONDONTWRITEBYTECODE="1")
     report = check_inventory(source)
     require(run_tests(nodes, {}, "packaging-software", output) == 0, "real packaging checks failed")
+    # Independent publication and public-claim tests on the same clean input.
+    modules = {"tests/unit/test_" + n + ".py" for n in (
+        "f3_public_claims", "pp04_public_documentation", "pp05_release_metadata",
+        "pp06_packaging_surface", "public_document_audit", "publication_metadata_gate")}
+    selected = sorted(n for k in ("software", "local-numerical", "tet4", "examples",
+                                  "approved-fem", "remaining-software")
+                      for n in approved[k] if n.split("::")[0] in modules)
+    require(len(selected) == 39 and node_digest(selected) ==
+            "884c4a44f900ec892972f09ec08d50b8dbcaf5b793cad1086658816bbd528944", "metadata selection")
+    docs = output / "metadata"
+    docs.mkdir()
+    require(run_tests(selected, {}, "metadata", docs) == 0, "publication or documentation checks failed")
     save(output / "precheck.json", dict(tests=TESTS, inventory=report, nodeids=nodes,
                                         junit=digest((output / "junit.xml").read_bytes())))
 

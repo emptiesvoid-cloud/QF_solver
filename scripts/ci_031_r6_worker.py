@@ -80,12 +80,16 @@ def run_tests(nodes, omissions, name, scratch):
         args += ["-p", "pytest_cov", "--cov=solveur", "--cov-branch", "--cov-config=pyproject.toml",
                  "--cov-report=", "--cov-fail-under=0"]
     p0 = Coverage(config_file=".coveragerc-p0", data_file=str(scratch / ".coverage")) if name == "quality-p0" else None
+    observers = []
+    if name == "approved-fem" and sys.platform == "linux":
+        from ci_031_ipc import SpawnEvidence
+        observers.append(SpawnEvidence(scratch))
     if p0:
         p0.start()
     try:
         # Passing the nodeids within Python also avoids the OS argument length limit.
         return int(pytest.main([*nodes, *args], plugins=[CallFailures(), ExactSuite(nodes, omissions),
-                                                     PartitionEvidence(scratch)]))
+                                                     PartitionEvidence(scratch), *observers]))
     finally:
         if p0:
             p0.stop()
