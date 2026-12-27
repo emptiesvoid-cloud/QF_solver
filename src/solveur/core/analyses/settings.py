@@ -84,20 +84,24 @@ class AnalysisSettings:
         analysis_type = str(raw.get("type", "linear_static")).lower()
         method = str(raw.get("method", DEFAULT_METHODS.get(analysis_type, "direct"))).lower()
         parameters = dict(raw.get("parameters", {}))
-        if "load_factors_by_load" in parameters and "load_factors_by_load" in raw:
+        if analysis_type != "transient_dynamic" and "load_factors_by_load" in parameters and "load_factors_by_load" in raw:
             raise InputValidationError("Declare load_factors_by_load only once in analysis or analysis.parameters.")
+        if analysis_type == "transient_dynamic":
+            for key in ("load_function", "load_table", "load_factors", "load_factors_by_load"):
+                if key in parameters and key in raw:
+                    raise InputValidationError(f"Declare {key} only once in analysis or analysis.parameters.")
         for key, value in raw.items():
             if key not in {"type", "method", "parameters"}:
                 parameters[key] = value
         if parameters.get("load_factors_by_load") is not None:
             parameters["load_factors_by_load"] = normalized_load_histories(parameters["load_factors_by_load"])
-            if analysis_type == "transient_dynamic":
-                validate_load_function(parameters)
         settings = cls(type=analysis_type, method=method, parameters=parameters)
         settings.validate()
         return settings
 
     def validate(self) -> None:
+        if self.type == "transient_dynamic":
+            validate_load_function(self.parameters)
         if self.type not in SUPPORTED_METHODS:
             raise ValueError(f"Unsupported analysis type {self.type!r}.")
         if self.method not in SUPPORTED_METHODS[self.type]:
