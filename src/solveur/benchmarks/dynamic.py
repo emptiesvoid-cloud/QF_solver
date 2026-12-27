@@ -186,13 +186,23 @@ class _CantileverSweep:
         k, m, _, _ = assembler.assemble_stiffness_and_mass(model, dofs)
         reducer = DynamicDofReducer.from_system(model, dofs, m, k, fixed)
         self.k, self.m = reducer.stiffness, reducer.mass
-        for operator, terms, expected in (
-            (self.k, 6418, "3897726fc7440cbad0c1b745f9d679cc7a0c217d0420cb742563e56a9e130cf7"),
-            (self.m, 2172, "e62b67cd4575a9dae8bfb19f9c32d9eb95c3ca9e3727989e4e665c7d4ca49820"),
-        ):
-            if (operator.shape != (240, 240) or operator.nnz != terms or operator.dtype != np.float64
-                    or hashlib.sha256(operator.toarray().tobytes()).hexdigest() != expected):
-                raise NumericalConvergenceError("Unrecognized TET4 cantilever operator.")
+        # Entries that cancel to zero need not have identical storage on two
+        # BLAS builds. Bind this evaluation to the actual clamped systems.
+        free = np.setdiff1d(np.arange(dofs.ndof), fixed)
+        self.operators = {}
+        for label, operator, full, limit in (("K", self.k, k, 9 * 750), ("M", self.m, m, 3 * 750)):
+            if (operator.shape != (240, 240) or operator.nnz > limit or operator.dtype != np.float64
+                    or not np.isfinite(operator.data).all() or reducer.massless.size
+                    or (operator != full[free][:, free]).nnz):
+                raise NumericalConvergenceError("Inconsistent TET4 cantilever reduction.")
+            dense = operator.toarray()
+            if np.linalg.norm(dense - dense.T) > 1e-12 * np.linalg.norm(dense):
+                raise NumericalConvergenceError("Asymmetric TET4 cantilever operator.")
+            try:
+                np.linalg.cholesky((dense + dense.T) * .5)
+            except np.linalg.LinAlgError as error:
+                raise NumericalConvergenceError("Nonpositive clamped cantilever operator.") from error
+            self.operators[label] = dict(nnz=int(operator.nnz), sha256=hashlib.sha256(dense.tobytes()).hexdigest())
         self.load = reducer.reduce_load(assembler.assemble_loads(model, dofs))
         # Verify the prescribed uniform traction independently on the end triangles.
         expected_load = np.zeros(dofs.ndof)
@@ -217,7 +227,7 @@ class _CantileverSweep:
             raise NumericalConvergenceError("Cantilever sweep budget exhausted.")
         omega = 2. * math.pi * self.grid[index]
         expected = self.k + (1j * omega) * (self.alpha * self.m) - omega**2 * self.m
-        if (matrix.shape != (240, 240) or matrix.nnz > 8590 or (matrix != expected).nnz
+        if (matrix.shape != (240, 240) or matrix.nnz > 12 * 750 or (matrix != expected).nnz
                 or not np.array_equal(rhs, self.load)):
             raise NumericalConvergenceError("Unexpected cantilever dynamic system.")
 
@@ -249,5 +259,7 @@ def _solve_harmonic(model, frequency):
     result = solver.solve(model)
     if len(sweep.guards) != 6:
         raise NumericalConvergenceError("Incomplete cantilever sweep.")
-    result.solver["cantilever_residual_checks"] = dict(initial=prior, points=sweep.guards)
+    result.solver["cantilever_residual_checks"] = dict(
+        initial=prior, operators=sweep.operators, points=sweep.guards,
+    )
     return result

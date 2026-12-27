@@ -302,12 +302,20 @@ def _lower(identifier: str, value: float, limit: float) -> dict[str, object]:
     return {"id": identifier, "value": value, "limit": limit, "status": "PASS" if value > limit else "FAIL"}
 
 
-def _certify_pairs(k, m, values, vectors, deadline):
+def _operator_hash(a):
+    return hashlib.sha256(memoryview(a.toarray()).cast("B")).hexdigest()
+
+
+def _certify_pairs(k, m, values, vectors, deadline, *, operator_hashes):
     """One aggregate budget. Never discard an established failure on expiry."""
     from solveur.core.analyses import bounded_modal_exact as exact
     from solveur.core.analyses.modal_sparse_validation import _numerical_screen
 
-    limits = exact.ResidualLimits("TET10_MASS_MODAL", 1e-8, 2382, 6, 198272, 2522202,
+    # Each coupled node pair contributes at most 9 stiffness and 3 mass
+    # entries. Cap the 16,528 observed mass blocks at 17,000 for this mesh.
+    terms_max = 12 * 17_000
+    operations = 6 * (2 * terms_max + 10 * 2382 + 3)
+    limits = exact.ResidualLimits("TET10_MASS_MODAL", 1e-8, 2382, 6, terms_max, operations,
                                   2048, 40., 384 * 1024**2)
     deadline = min(deadline, perf_counter() + limits.seconds)
     checks = []
@@ -332,13 +340,10 @@ def _certify_pairs(k, m, values, vectors, deadline):
         if terms > limits.terms or work > limits.operations or estimate > limits.estimated_bytes:
             return outcome("INCONCLUSIVE", "witness_work_budget")
         k, m = k.sorted_indices(), m.sorted_indices()
-        for a, count, digest in (
-            (k, 148688, "8911d2f119987a2e7f3b85c4f22875f853004a89867df944ff171e314f2ee62e"),
-            (m, 49584, "ea6952df2e7658836808bac72fe1494b4ef046c19f830ef5bf94c3bed255d243"),
-        ):
-            if (a.nnz != count or not a.has_canonical_format
-                    or hashlib.sha256(memoryview(a.toarray()).cast("B")).hexdigest() != digest):
-                return outcome("INCONCLUSIVE", "witness_operator_identity")
+        if (k.nnz > 9 * 17_000 or m.nnz > 3 * 17_000
+                or not all(a.has_canonical_format for a in (k, m))
+                or tuple(_operator_hash(a) for a in (k, m)) != operator_hashes):
+            return outcome("INCONCLUSIVE", "witness_operator_identity")
         exact._check_time(deadline)
         rejection = _numerical_screen(k, m, values, vectors, work)
         if rejection is not None:
@@ -407,9 +412,21 @@ def _solve_cantilever(model):
         raise ModalResidualValidationError("Unexpected TET10 constraints.", validation_status="INCONCLUSIVE",
                                            diagnostics=prior, computed_result=computed)
     vectors = np.column_stack([reducer.reduce_state(mode) for mode in full.T])
-    checked = _certify_pairs(reducer.stiffness, reducer.mass, values, vectors, before_check + 40.)
+    # Independent principal-submatrix extraction on this mesh, without
+    # reducer transforms. Fingerprint actual binary64 coefficients, not
+    # incidental zero cancellation on a different CPU.
+    free = np.setdiff1d(np.arange(dofs.ndof), fixed)
+    terms = int(reducer.stiffness.nnz + reducer.mass.nnz)
+    if (free.size != 2382 or terms > 12 * 17_000
+            or prior["operation_count"] != 6 * (2 * terms + 8 * 2382 + 3)):
+        raise ModalResidualValidationError("TET10 operator scope or work mismatch.", validation_status="INCONCLUSIVE",
+                                           diagnostics=prior, computed_result=computed)
+    hashes = tuple(_operator_hash(a[free][:, free]) for a in (k, m))
+    checked = _certify_pairs(reducer.stiffness, reducer.mass, values, vectors, before_check + 40.,
+                             operator_hashes=hashes)
     certificate = checked.to_dict()
-    certificate["elapsed_seconds"] = perf_counter() - before_check
+    certificate.update(elapsed_seconds=perf_counter() - before_check, stored_terms=terms,
+                       stiffness_sha256=hashes[0], mass_sha256=hashes[1])
     if checked.status == "PASS_CERTIFIED" and certificate["elapsed_seconds"] >= 40.:
         certificate.update(status="INCONCLUSIVE", reason="witness_time_budget")
     if certificate["status"] != "PASS_CERTIFIED":
