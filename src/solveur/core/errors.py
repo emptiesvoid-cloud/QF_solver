@@ -1,4 +1,4 @@
-"""Stable solver error categories and process exit codes."""
+"""Stable solver error categories and CLI process exit codes."""
 
 from __future__ import annotations
 

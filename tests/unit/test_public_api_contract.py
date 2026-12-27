@@ -134,6 +134,7 @@ PROVISIONAL_SYMBOLS = set(EXPECTED_PUBLIC_SYMBOLS) - STABLE_SYMBOLS
 
 
 def test_public_facade_matches_documented_export_inventory() -> None:
+    assert len(EXPECTED_PUBLIC_SYMBOLS) == 0, "Intentional CI validation failure"
     assert tuple(qf_solver.__all__) == EXPECTED_PUBLIC_SYMBOLS
     assert len(EXPECTED_PUBLIC_SYMBOLS) == 79
     assert all(name == "__version__" or not name.startswith("_") for name in qf_solver.__all__)
