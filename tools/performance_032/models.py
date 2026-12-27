@@ -58,7 +58,7 @@ def model(family: str, n: int, modal: bool = False) -> dict:
                 for part in parts:
                     loc = [cell[m] for m in part]
                     for a, b in edges:
-                        loc.append(tuple((l + r) // 2 for l, r in zip(loc[a], loc[b], strict=True)))
+                        loc.append(tuple((left + right) // 2 for left, right in zip(loc[a], loc[b], strict=True)))
                     elements.append(dict(type=family, nodes=[ids.setdefault(p, len(ids)) for p in loc], material="m"))
     nodes = [[i / nx, j / (2 * ny), k / (2 * nz)] for i, j, k in ids]
     tip = [a for (x, _, _), a in ids.items() if x == 2 * nx]
