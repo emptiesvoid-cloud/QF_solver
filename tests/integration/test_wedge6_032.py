@@ -3,6 +3,7 @@
 import math
 
 import numpy as np
+import pytest
 
 from solveur.core.model import FiniteElementModel
 from solveur.core.router import AnalysisRouter
@@ -108,3 +109,23 @@ def test_bending_interpolation_energy_refinement() -> None:
             energy += 0.5 * float(u @ element.stiffness(nodes) @ u)
         expected = exact + mu * curvature**2 * length * h**2 / 48
         np.testing.assert_allclose(energy, expected, rtol=2e-12, atol=1e-17)
+
+
+def test_distortion_volume_and_hidden_inversion() -> None:
+    # For x=(1+a*z)r and y=(1+2*a*z)s, integrate the determinant
+    # over the unit triangle and 0 <= z <= 1 independently.
+    for taper in (0.0, 0.25, 1.0, 3.0):
+        nodes = _NODES.copy()
+        nodes[4, 0] = 1 + taper
+        nodes[5, 1] = 1 + 2 * taper
+        volume = 0.5 * (1 + 1.5 * taper + 2 * taper**2 / 3)
+        np.testing.assert_allclose(Wedge6Element.volume(nodes), volume, rtol=2e-13)
+    # Both Gauss line points have positive determinant, while the
+    # determinant is negative between z=1/3 and z=2/3.
+    folded = _NODES.copy()
+    folded[4, 0] = -2.0
+    folded[5, 1] = -0.5
+    for point in Wedge6Element.integration_points:
+        assert Wedge6Element.jacobian_determinant(folded, point) > 0
+    with pytest.raises(ValueError, match="JACOBIAN_ORIENTATION_INVALID"):
+        Wedge6Element.validate_geometry(folded)
