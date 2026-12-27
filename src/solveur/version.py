@@ -1,4 +1,4 @@
-"""Canonical public identity and version for QF_solver."""
+"""Canonical project identity and version for QF_solver."""
 
 DISPLAY_NAME = "QF_solver"
 DISTRIBUTION_NAME = "qf-solver"

@@ -230,3 +230,5 @@ The selected distributions are the wheel and source distribution. The historical
 Software is licensed under Apache-2.0. Original documentation and examples are under CC BY 4.0. Figures by Quentin Farinazzo, QF Solver, reproduced unchanged. See [licences and third-party notices](https://github.com/emptiesvoid-cloud/QF_solver/blob/c245e5022ad009a88021e64caf013c6c847730a9/THIRD_PARTY_LICENSES.md).
 
 [Contributing](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CONTRIBUTING.md) · [Report an issue](https://github.com/emptiesvoid-cloud/QF_solver/issues) · [Version history](https://qfsolver.org/versions) · [Release notes](https://github.com/emptiesvoid-cloud/QF_solver/blob/c245e5022ad009a88021e64caf013c6c847730a9/docs/whats-new/0.3.0.md)
+
+<!-- CI scope validation -->
