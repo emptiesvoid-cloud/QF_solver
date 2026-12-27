@@ -240,7 +240,7 @@ def material_states_to_dict(states: MaterialStateTable | None) -> list[dict[str,
 def _jsonable_state(state: dict[str, Any]) -> dict[str, Any]:
     output: dict[str, Any] = {}
     for key, value in state.items():
-        if key in {"strain", "plastic_dissipation"}:
+        if key == "strain":
             continue
         if isinstance(value, (bool, str)):
             output[key] = value

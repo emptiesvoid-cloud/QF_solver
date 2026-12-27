@@ -24,9 +24,14 @@ $$
 \mathbf e_3=\mathbf e_1\times\mathbf e_2.
 $$
 
-Un vecteur presque colineaire a l'axe est refuse. La matrice de rotation
-orthogonale doit verifier $\mathbf R^T\mathbf R=\mathbf I$ et
-$\det\mathbf R=+1$.
+Le critere angulaire est
+$\|\mathbf e_1\times\widehat{\mathbf r}\| > 10^{-12}$, avec
+$\widehat{\mathbf r}$ la direction de reference unitaire. Le calcul construit
+d'abord la normale par produit vectoriel, reconstruit et normalise
+$\mathbf e_2$, puis recalcule $\mathbf e_3$. La matrice de rotation orthogonale
+verifie $\mathbf R^T\mathbf R=\mathbf I$ et $\det\mathbf R=+1$.
+Le [choix automatique du repere](../beam2.md#repere-local) couvre l'absence de
+direction utilisateur.
 
 ## 2. Interpolation
 
@@ -126,3 +131,31 @@ gauchissement de Vlasov et pas de non-linearite de section.
 
 Code `solveur/elements/beam/beam2.py`, materiau/section
 `solveur/materials/beam.py`, exigences `REQ-BEAM-001` et `REQ-LOAD-001`.
+
+
+## Torsion et cisaillement de la candidate 0.3.1
+
+Pour un axe droit et une section homogene constante, les blocs associes aux
+rotations axiales des deux noeuds sont
+
+$$
+K_{T}=\frac{GJ}{L}\begin{bmatrix}1&-1\\-1&1\end{bmatrix},
+\qquad
+M_{T}=\frac{\rho(I_y+I_z)L}{6}
+\begin{bmatrix}2&1\\1&2\end{bmatrix}.
+$$
+
+`J`, `I_y` et `I_z` s'expriment en m⁴, `rho` en kg/m³ et `G` en Pa.
+Le bloc de masse rotatoire s'exprime en kg·m². Le gauchissement de
+Saint-Venant n'est pas une rotation de masse supplémentaire.
+
+Dans la récupération, les composantes locales effectives valent
+`gamma_y=V_y/(\kappa_y^s GA)` et `gamma_z=V_z/(\kappa_z^s GA)`.
+Les efforts utilisés sont les efforts élastiques du noeud 2, en N.
+Les champs exportés `effective_shear_strain_local_yz` et
+`elastic_shear_force_local_yz` indiquent leur repère et leur nature.
+Il ne s'agit pas d'une contrainte locale dans la section. Pour une charge
+répartie, ces valeurs proviennent de `K u` sans soustraction du chargement
+nodal équivalent. Elles décrivent la contribution élastique du champ
+interpolé et ne remplacent pas un diagramme d'effort tranchant en équilibre
+avec la charge répartie.

@@ -111,3 +111,21 @@ Une page complete et dix tests verts ne suffisent pas a qualifier l'element.
 La maturite exige une Owner review, des seuils traces, une baseline
 reproductible et une campagne couvrant effectivement les poutres epaisses,
 charges reparties, assemblages et dynamique revendiques.
+
+
+## Témoin de torsion de la candidate 0.3.1
+
+Pour une poutre uniforme encastrée-libre, sans inertie de bout, la première
+fréquence de torsion du modèle de Saint-Venant est
+
+$$
+f_1=\frac{1}{4L}\sqrt{\frac{GJ}{\rho(I_y+I_z)}}.
+$$
+
+Le test `beam_torsion` compare des sections circulaire, carrée et rectangulaire
+mince avec 1, 4 et 16 éléments. Pour 16 éléments, l'écart relatif vaut
+environ 4,02 × 10⁻⁴ sur les trois sections. Les fréquences axiale et de
+flexion sont contrôlées séparément. Les anciennes comparaisons Code_Aster
+sont conservées avec leur portée et leur version d'origine. Le témoin
+analytique et ses résultats avant et après correction sont présentés dans
+[le dossier de correction](../../verification/external-audit-031.md).

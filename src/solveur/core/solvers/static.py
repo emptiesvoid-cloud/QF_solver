@@ -22,6 +22,7 @@ from solveur.core.solvers.backend import select_backend
 from solveur.core.telemetry.events import EventStatus, EventType, MissingValueReason
 from solveur.core.telemetry.events import missing_value
 from solveur.core.telemetry.observer import TelemetryHandle, emit_route_event_best_effort
+from solveur.materials.solid_routes import require_linear_solid_response
 from solveur.mesh.validation import MeshValidator
 from solveur.post.audit import PostProcessingAuditor
 from solveur.post.stress import StressPostProcessor
@@ -44,6 +45,7 @@ class LinearStaticSolver:
         detail_level: str = "full",
         telemetry: TelemetryHandle | None = None,
     ) -> SolveResult:
+        require_linear_solid_response(model)
         if detail_level not in {"full", "summary"}:
             raise ValueError("detail_level must be 'full' or 'summary'.")
         if not model.contacts:
@@ -233,11 +235,19 @@ class LinearStaticSolver:
                 )
                 solution, info = reusable_factorization.solve(reduction.rhs)
             else:
+                linear_parameters = model.analysis.parameters
+                if (backend_selection.selected == "scipy" and effective_method in {"direct", "spsolve"}
+                        and model.elements and all(e.type == "HEX20" for e in model.elements)
+                        and not (model.contacts or model.springs or model.linear_constraints())):
+                    # Refine the represented free-DOF system before its residual
+                    # gate. The original tolerance and subsequent quadrature
+                    # checks remain in force.
+                    linear_parameters = {**linear_parameters, "_exact_direct_refinement": True}
                 solution, info = linear_solver.solve(
                     reduced,
                     reduction.rhs,
                     method=effective_method,
-                    parameters=model.analysis.parameters,
+                    parameters=linear_parameters,
                 )
             if not info.converged:
                 raise NumericalConvergenceError(

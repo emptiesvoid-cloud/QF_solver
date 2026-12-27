@@ -2,18 +2,15 @@
 doc_id: DOC-REF-004
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.3.0-candidate
+applicable_version: 0.3.1-candidate
 reviewer: ""
 approver: ""
 ---
 
 # Public roadmap
 
-The publication status below is recorded at the 2026-12-21 candidate freeze.
-
-QF Solver 0.3.0 is the current documentation baseline for this candidate.
-QF Solver 0.2.12 is the current documentation baseline for `main` and was
-published on 2026-11-08. QF Solver 0.2.12 is the current published release. The previous 0.2.11 release has version DOI
+QF Solver 0.3.1 is the current documentation baseline for this corrective candidate.
+QF Solver 0.3.0 is the current published release. The previous 0.2.11 release has version DOI
 [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487). Version
 0.2.9 was a development/source snapshot, not a PyPI package, GitHub Release,
 or version DOI. This roadmap is a product-level orientation; it is not a release gate,
@@ -44,9 +41,9 @@ inspection only and no public resolution or validated recovery. Historical
 MITC3 and MITC4 are separate, without automatic substitution. Specific HCT3
 large-state failures are demonstrated; a safe general boundary is not.
 
-The 0.3.1 scientific objective is to extend HCT3 validation and, subject to
-favorable scientific results and a separate decision, prepare experimental
-activation of MITC4D. Neither qualification nor an activation date is promised.
+Further HCT3 validation and any experimental activation of MITC4D are outside
+the 0.3.1 corrective release. Both require separate evidence and a decision.
+Neither qualification nor an activation date is promised.
 Any change of scope requires a separate candidate and verification. The J10,
 F36 and J34C tools inspect archived data offline and retain historical failures
 and missing evidence.

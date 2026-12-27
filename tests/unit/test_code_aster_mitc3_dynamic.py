@@ -28,11 +28,20 @@ def test_mitc3_dynamic_deck_declares_dkt_mass_modal_newmark_and_harmonic() -> No
 def test_mitc3_dynamic_qf_model_has_same_resultant_and_tip_mean_probe() -> None:
     campaign = CodeAsterMitc3DynamicsCampaign("unused", nx=4, ny=2)
     modal_model, _, _, tip = campaign._model(_modal_analysis())
-    modal_model.analysis.parameters["modal_validation_policy"] = "allow_inconclusive"
+    # Resolve the first bending mode at the stricter witness tolerance.
+    modal_model.analysis.parameters.update(
+        modal_residual_failure_tolerance=1.0e-8, modal_eigenpair_refinement_iterations=1,
+    )
     modal = solve_model(modal_model, enforce_policy=False)
-    assert modal.status == "INCONCLUSIVE"
-    assert modal.solver["modal_validation_status"] == "INCONCLUSIVE"
-    assert modal.solver["modal_residual_validation"]["reason"] == "aggregate_work_budget"
+    assert modal.status == "PASS"
+    assert modal.solver["modal_validation_status"] == "PASS_CERTIFIED"
+    assert modal.solver["modal_use_policy"] == "CERTIFIED_ONLY"
+    report = modal.solver["modal_residual_validation"]
+    assert report["reason"] == "all_represented_residuals_certified"
+    assert len(report["checks"]) == 6 and all(c["status"] == "PASS_CERTIFIED" for c in report["checks"])
+    assert modal.solver["max_relative_residual"] <= 1.0e-8
+    assert modal.solver["mass_orthogonality_error"] <= 1.0e-10
+    assert np.all(np.diff(modal.frequencies_hz) > 0.0)
     step = 1.0 / float(modal.frequencies_hz[0]) / 40.0
     model, _, _, tip = campaign._model(
         {
@@ -52,6 +61,7 @@ def test_mitc3_dynamic_qf_model_has_same_resultant_and_tip_mean_probe() -> None:
     )
     result = solve_model(model, enforce_policy=False)
 
+    assert result.status == "PASS"
     assert np.sum([load.value for load in model.loads]) == -1.0
     average = _tip_mean_history(result.solver["time_history"], tip)
     assert average.shape == (4,)

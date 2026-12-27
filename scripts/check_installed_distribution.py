@@ -6,6 +6,7 @@ software evidence, not M2-J or a scientific qualification campaign.
 
 from __future__ import annotations
 
+import argparse
 import base64
 import hashlib
 import importlib.metadata as metadata
@@ -368,13 +369,13 @@ def check_legacy(examples: Path, temp: Path):
     return report
 
 
-def main():
+def main(expected_version="0.3.0"):
     if not __debug__:
         raise SystemExit("Distribution checks require enabled Python assertions")
     prefix = Path(sys.prefix).resolve()
     assert under_prefix(Path(qf.__file__)) and under_prefix(Path(solveur.__file__))
     dist = metadata.distribution("qf-solver")
-    assert dist.version == qf.__version__ == "0.3.0"
+    assert dist.version == qf.__version__ == expected_version
     record_count = check_record(dist)
     registry = Path(legacy_preflight.REGISTRY_PATH)
     assert under_prefix(registry) and registry.is_file()
@@ -404,7 +405,7 @@ def main():
     cli = prefix / ("Scripts/qf-solver.exe" if sys.platform == "win32" else "bin/qf-solver")
     version = subprocess.run([str(cli), "--version"], check=True, capture_output=True, text=True).stdout.strip()
     help_text = subprocess.run([str(cli), "--help"], check=True, capture_output=True, text=True).stdout
-    assert "0.3.0" in version and "check-mesh" in help_text
+    assert expected_version in version and "check-mesh" in help_text
     for tool in ("j10_geometry", "f36_prefix", "j34c_archive"):
         subprocess.run([sys.executable, "-m", "qf_solver.archive_tools." + tool, "--help"],
                        check=True, capture_output=True, text=True)
@@ -420,4 +421,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--expected-version", default="0.3.0")
+    main(parser.parse_args().expected_version)

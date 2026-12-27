@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+from solveur.core.analyses.dynamic_controls import normalized_load_histories
 from solveur.core.analyses.residual_flexibility_config import residual_flexibility_config
 
 DEFAULT_METHODS = {
@@ -85,6 +86,8 @@ class AnalysisSettings:
         for key, value in raw.items():
             if key not in {"type", "method", "parameters"}:
                 parameters[key] = value
+        if parameters.get("load_factors_by_load") is not None:
+            parameters["load_factors_by_load"] = normalized_load_histories(parameters["load_factors_by_load"])
         settings = cls(type=analysis_type, method=method, parameters=parameters)
         settings.validate()
         return settings

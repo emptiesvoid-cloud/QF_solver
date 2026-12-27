@@ -1,0 +1,1273 @@
+[
+  {
+    "attempt": 1,
+    "case": "beam_torsion",
+    "counts": {
+      "beam_mass": 42,
+      "beam_stiffness": 42,
+      "dense_eigensolve": 6
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "fc0c8d51fec92abec81a0552b56fbbd3844edbe6332725b346779fdf1f40072a",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 2.80598,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 2,
+    "case": "beam_axial_bending",
+    "counts": {
+      "beam_mass": 16,
+      "beam_stiffness": 16,
+      "dense_eigensolve": 2
+    },
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "3ff41d9031aece7b24002916d320b3afed924104616e484dc1d78f5445bb3c03",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.534103,
+    "status": "PASS"
+  },
+  {
+    "attempt": 3,
+    "case": "beam_shear",
+    "counts": {
+      "beam_stiffness": 2,
+      "dense_solve": 1
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "b388fa1d08427a7d78d5789a8c98b617a64159927e21c91064750b1f22221dd9",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.673682,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 4,
+    "case": "beam_export",
+    "counts": {
+      "beam_stiffness": 6,
+      "dense_solve": 2
+    },
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "ba9ad047af67f70bc29c4f89f109bb988d599780e4cbc37ace454a5dad129e4d",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.532906,
+    "status": "PASS"
+  },
+  {
+    "attempt": 5,
+    "case": "material_objectivity",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "f57ed45c7d294d0890ab6511900e4667d53efdf97137412b1d42dd42adedc599",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.695587,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 6,
+    "case": "material_tangent",
+    "counts": {},
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "72b7b2d905e64480e4c4fcd15e58b4116640e9229649570b32391e3f0fcdad06",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.515675,
+    "status": "PASS"
+  },
+  {
+    "attempt": 7,
+    "case": "material_linear",
+    "counts": {},
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "ba9ad047af67f70bc29c4f89f109bb988d599780e4cbc37ace454a5dad129e4d",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.521657,
+    "status": "PASS"
+  },
+  {
+    "attempt": 8,
+    "case": "modal_boundary",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "0dbe79a56ce4a4ad803aa6e422cfb84103595f8e0b7a18d2c08fac7a007c058d",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.724193,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 9,
+    "case": "modal_bad_pairs",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "526a646f6071af6aa669bf136779bb547d749eac1b2c7b77dd7d25941011dbb9",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.674255,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 10,
+    "case": "modal_mass_and_spectrum",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "0469911698b25e36bdd69aa66027f8b9732b650413536f2ae4c915ca8b0a6e6e",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.70378,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 11,
+    "case": "residual_free_dofs",
+    "counts": {
+      "sparse_solve": 1
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "a313673ab56c60ed4489b73a50fa02d2425ca95cb400e5db17a0181e08d3c8c9",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.733708,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 12,
+    "case": "residual_roundoff",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "2a84735fd869cef23ed494e8e7c30dae3df97236639cb88d15ae04ac8579013e",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.741752,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 13,
+    "case": "hex8_eas_bending",
+    "counts": {
+      "dense_solve": 17,
+      "hex8_eas_stiffness": 14
+    },
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "c266de735e51892e3c75c5d523e0d8f68cbc9b57a59b6555e2b4f2172771d34c",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.562545,
+    "status": "PASS"
+  },
+  {
+    "attempt": 14,
+    "case": "mitc4_warp_guard",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "8f430cf15c4b0e10d8e44281b633838f634100d18a2935db96649ae201c612c5",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.675697,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 15,
+    "case": "rotor_gyro_scope",
+    "counts": {},
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "2c6e7ec13408e5c225592db11c529a8a81906ca3aeadb00298daede1338fc62a",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.557012,
+    "status": "PASS"
+  },
+  {
+    "attempt": 16,
+    "case": "hex8_geometry",
+    "counts": {
+      "hex8_stiffness": 3
+    },
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "937e9960688ce6dec29b388c01564fc937893c4588893cde005bd019196c8785",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.554143,
+    "status": "PASS"
+  },
+  {
+    "attempt": 17,
+    "case": "hex8_benchmark",
+    "counts": {},
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "503cf6e1e72d75f25a1b3442ecb9da2233350cef1f0a2b53f858712d1768a787",
+    "manifest_sha256": "537ac5e86974c5615f1a86cd2720536b8c6cff7f185eda50bf8f2a2f23b2fd24",
+    "reason": "Reproduction sur le tag public 0.3.0",
+    "seconds": 1.730534,
+    "status": "PASS"
+  },
+  {
+    "attempt": 18,
+    "case": "beam_torsion",
+    "counts": {
+      "beam_mass": 63,
+      "beam_stiffness": 63,
+      "dense_eigensolve": 9
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "35e0a081cbe90e9ef6a7cdfac72bbc7dddc68a4d7a3d58947ca12c3461824a7e",
+    "manifest_sha256": "9abb20d83ce5dde5d2f52e334b4edcba6a42d28ee845a244733f20fe8749be8b",
+    "reason": "Témoin affiné après correction de la construction du bilan et collecte de toutes les sections",
+    "seconds": 1.787694,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 19,
+    "case": "modal_bad_pairs",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "f01ca6248176c49eb22d9c9b57ba1e38c371c6aafca621c295a69639b8ee6e71",
+    "manifest_sha256": "9abb20d83ce5dde5d2f52e334b4edcba6a42d28ee845a244733f20fe8749be8b",
+    "reason": "Témoin affiné après correction de la construction du bilan et collecte de toutes les sections",
+    "seconds": 1.692345,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 20,
+    "case": "modal_mass_and_spectrum",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "7224edde0d64ef51880a79d340a6fd9238be48825268b345baacf33f40f6226b",
+    "manifest_sha256": "9abb20d83ce5dde5d2f52e334b4edcba6a42d28ee845a244733f20fe8749be8b",
+    "reason": "Témoin affiné après correction de la construction du bilan et collecte de toutes les sections",
+    "seconds": 1.722442,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 21,
+    "case": "residual_free_dofs",
+    "counts": {
+      "sparse_solve": 2
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "c447f8955259ef3f188de8a9ca5f34081e1592138f4e82fe8b7efa7fa589ad78",
+    "manifest_sha256": "9abb20d83ce5dde5d2f52e334b4edcba6a42d28ee845a244733f20fe8749be8b",
+    "reason": "Témoin affiné après correction de la construction du bilan et collecte de toutes les sections",
+    "seconds": 1.819264,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 22,
+    "case": "beam_torsion",
+    "counts": {
+      "beam_mass": 63,
+      "beam_stiffness": 63,
+      "dense_eigensolve": 9
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "bea29a98f87e315ec1335cf426ee8b4e926b0490cbca164351a9b7801e5741b4",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.694068,
+    "status": "PASS"
+  },
+  {
+    "attempt": 23,
+    "case": "beam_axial_bending",
+    "counts": {
+      "beam_mass": 16,
+      "beam_stiffness": 16,
+      "dense_eigensolve": 2
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "7364dba527e52ed74216feae2de0dd5e2e5ef7dfa40ec4ded82382c9379a18ea",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.55421,
+    "status": "PASS"
+  },
+  {
+    "attempt": 24,
+    "case": "beam_shear",
+    "counts": {
+      "beam_stiffness": 4,
+      "dense_solve": 2
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "43179acea7088ad0d36c6b7566d10d66d19e73c1d6214b7960a3cc9812f40469",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.532867,
+    "status": "PASS"
+  },
+  {
+    "attempt": 25,
+    "case": "beam_export",
+    "counts": {
+      "beam_stiffness": 6,
+      "dense_solve": 2
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "937e9960688ce6dec29b388c01564fc937893c4588893cde005bd019196c8785",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.547938,
+    "status": "PASS"
+  },
+  {
+    "attempt": 26,
+    "case": "material_objectivity",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "c06b133a17b3aa35a5e66ed729ed4b745cbfa8b223c89926c42c260686c43e60",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.533395,
+    "status": "PASS"
+  },
+  {
+    "attempt": 27,
+    "case": "material_tangent",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "a2f9f9b32e43ff0d9f29e05372f25e093f8012d7848e1fc901fae0b953c9b880",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.60676,
+    "status": "PASS"
+  },
+  {
+    "attempt": 28,
+    "case": "material_linear",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "aa0925a264d7dd6894ac1a4788141a0be6f80fd4a8e9eaec2d0fd177c5c38832",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.534528,
+    "status": "PASS"
+  },
+  {
+    "attempt": 29,
+    "case": "modal_boundary",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "bf0b79625710672ae19d89d1ba0ced120db2084ce25be24860778e01be9d5039",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.583641,
+    "status": "PASS"
+  },
+  {
+    "attempt": 30,
+    "case": "modal_bad_pairs",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "937e9960688ce6dec29b388c01564fc937893c4588893cde005bd019196c8785",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.548272,
+    "status": "PASS"
+  },
+  {
+    "attempt": 31,
+    "case": "modal_mass_and_spectrum",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "1ea8cfc0b2bccd3958522e8b2cefd352c93804fab751eb753ce44292fc80e993",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.543234,
+    "status": "PASS"
+  },
+  {
+    "attempt": 32,
+    "case": "residual_free_dofs",
+    "counts": {
+      "sparse_solve": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "142ec1c83f340f75a63103ddb814c8e5388dc31fa4be1548066fb8251a9e9a40",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.649606,
+    "status": "PASS"
+  },
+  {
+    "attempt": 33,
+    "case": "residual_roundoff",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "45fd31aab9b177020287118e481b78de69682722220bf243cbdd1eba045b02cc",
+    "manifest_sha256": "693975e32711f4245f923ff5b35c54260e2b8e7924cfc381865f0e740bf4ecd7",
+    "reason": "Vérification des corrections P0 ciblées",
+    "seconds": 1.546388,
+    "status": "PASS"
+  },
+  {
+    "attempt": 34,
+    "case": "modal_model",
+    "counts": {
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1,
+      "sparse_eigensolve": 1,
+      "sparse_solve": 1
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "2f7332f0eb6a4b98a32fb5fd6574954d71f672c6fdeaebae7f3caedb5b459469",
+    "manifest_sha256": "9d3ba193299d226aba24ecbb4289077e3ceb56ab69a17952bafa6a4f493a2c8b",
+    "reason": "Témoins de modèle et de domaine historique",
+    "seconds": 2.528102,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 35,
+    "case": "hex8_eas_bending",
+    "counts": {
+      "dense_solve": 49,
+      "hex8_eas_stiffness": 37,
+      "hex8_stiffness": 37
+    },
+    "exit_code": 0,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "48da543bea1291f5dbfc51f2f000ac05fbb1854d1e81deb910af26895739afc9",
+    "manifest_sha256": "9d3ba193299d226aba24ecbb4289077e3ceb56ab69a17952bafa6a4f493a2c8b",
+    "reason": "Témoins de modèle et de domaine historique",
+    "seconds": 1.783961,
+    "status": "PASS"
+  },
+  {
+    "attempt": 36,
+    "case": "mitc4_warp_guard",
+    "counts": {},
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "0627a73286bf3a1ac052a8a6785e81b128eb541445d8e7240bbd503cb12a9442",
+    "manifest_sha256": "9d3ba193299d226aba24ecbb4289077e3ceb56ab69a17952bafa6a4f493a2c8b",
+    "reason": "Témoins de modèle et de domaine historique",
+    "seconds": 1.726011,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 37,
+    "case": "rotor_gyro_scope",
+    "counts": {
+      "beam_mass": 1,
+      "beam_stiffness": 2,
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "e6aede290d9586939c0c7329d03d8723bc14a8487c9fc04bc04c7081c5772b6d",
+    "manifest_sha256": "9d3ba193299d226aba24ecbb4289077e3ceb56ab69a17952bafa6a4f493a2c8b",
+    "reason": "Témoins de modèle et de domaine historique",
+    "seconds": 2.223658,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 38,
+    "case": "modal_model",
+    "counts": {
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1,
+      "sparse_eigensolve": 1,
+      "sparse_solve": 1
+    },
+    "exit_code": 1,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "2a8489147d60424f7313eb0c77103f020ed123583b4ad01b6964818bc599b99e",
+    "manifest_sha256": "be3cd1568a54cd2f2b6587a845d3fb910ae0d898c33bd0eacd00dd2bf7448223",
+    "reason": "Vérification des gardes et du chemin modal corrigé",
+    "seconds": 2.420827,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 39,
+    "case": "hex8_eas_bending",
+    "counts": {
+      "dense_solve": 49,
+      "hex8_eas_stiffness": 37,
+      "hex8_stiffness": 37
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "1221293c3cb5023caadb9f528e7d3019707d35aaf5ce9e8ddb79c9186498df43",
+    "manifest_sha256": "be3cd1568a54cd2f2b6587a845d3fb910ae0d898c33bd0eacd00dd2bf7448223",
+    "reason": "Vérification des gardes et du chemin modal corrigé",
+    "seconds": 1.764125,
+    "status": "PASS"
+  },
+  {
+    "attempt": 40,
+    "case": "mitc4_warp_guard",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "2df215847230ea221a0b3bb13fdb14ffd058d6dd1391a5afcbafcee2481fdf4a",
+    "manifest_sha256": "be3cd1568a54cd2f2b6587a845d3fb910ae0d898c33bd0eacd00dd2bf7448223",
+    "reason": "Vérification des gardes et du chemin modal corrigé",
+    "seconds": 1.548356,
+    "status": "PASS"
+  },
+  {
+    "attempt": 41,
+    "case": "rotor_gyro_scope",
+    "counts": {
+      "beam_mass": 2,
+      "beam_stiffness": 3,
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "252df0d97444a16a42598e84d919bd08463b9b51a45bf42f8034e5d4716860fa",
+    "manifest_sha256": "be3cd1568a54cd2f2b6587a845d3fb910ae0d898c33bd0eacd00dd2bf7448223",
+    "reason": "Vérification des gardes et du chemin modal corrigé",
+    "seconds": 2.002796,
+    "status": "PASS"
+  },
+  {
+    "attempt": 42,
+    "case": "modal_model",
+    "counts": {
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1,
+      "sparse_eigensolve": 1,
+      "sparse_solve": 1
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "0b4c91f576f7e37e050efb04c443b66cbcb7f3bc962afe04eda32e5d8cfc219d",
+    "manifest_sha256": "914a3dd82449be36005b4ce61b720cdea8694d0efeee3f29191135295719b271",
+    "reason": "Registre de métadonnées rendu disponible après checkout clairsemé",
+    "seconds": 2.549723,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 43,
+    "case": "modal_model",
+    "counts": {
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1,
+      "sparse_eigensolve": 1,
+      "sparse_solve": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "a9fc19644bb80e7b55572c6cebf66b94db3f7fb101e8588c5b6ef9213a8cfa0b",
+    "manifest_sha256": "cd352ef38f62730194347898a1355738f7e6500e10b5adc3ea53f88af0612b6d",
+    "reason": "Vérification du solveur modal avec registre disponible",
+    "seconds": 2.455088,
+    "status": "PASS"
+  },
+  {
+    "attempt": 44,
+    "case": "hex8_benchmark",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "b1d9e3012f5ff0989b5bb219d3242da7a99db9c4b9a0624d8a81067efeb9fde8",
+    "manifest_sha256": "cd352ef38f62730194347898a1355738f7e6500e10b5adc3ea53f88af0612b6d",
+    "reason": "Mesure du candidat avant optimisation géométrique",
+    "seconds": 1.753563,
+    "status": "PASS"
+  },
+  {
+    "attempt": 45,
+    "case": "hex8_geometry",
+    "counts": {
+      "hex8_stiffness": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "74ed808bc7e279bf88c0b4c4985cddcf5af7c91ad15593a9da53546518ee6a8e",
+    "manifest_sha256": "19f1bdeab2bfea642215d5c88a629835db2a3f77d6b9004b00c8704e165e32a3",
+    "reason": "Vérification de la réutilisation géométrique et mesure du gain",
+    "seconds": 1.560654,
+    "status": "PASS"
+  },
+  {
+    "attempt": 46,
+    "case": "hex8_benchmark",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "af99499d55d12c662a914f9d828a32f46ba48c0076d1cf26e03063f3c079070f",
+    "manifest_sha256": "19f1bdeab2bfea642215d5c88a629835db2a3f77d6b9004b00c8704e165e32a3",
+    "reason": "Vérification de la réutilisation géométrique et mesure du gain",
+    "seconds": 1.585936,
+    "status": "PASS"
+  },
+  {
+    "attempt": 47,
+    "case": "modal_bad_pairs",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "f96f786471dcab821c199edb2c4b849eb85728f0d90507f86351167df9348dc0",
+    "manifest_sha256": "a4dd8ee03f12f907668e2373ebd086e4e9e00826c8c886c5a4c1c6ed3455fbe4",
+    "reason": "Verify final candidate route and bounded mechanical witness",
+    "seconds": 1.603087,
+    "status": "PASS"
+  },
+  {
+    "attempt": 48,
+    "case": "hex8_geometry",
+    "counts": {
+      "hex8_mass": 1,
+      "hex8_stiffness": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "9d1b5e1dfb13105a954eb4b30c82155db17ee454053fe8eb3c4ce251310813d4",
+    "manifest_sha256": "a4dd8ee03f12f907668e2373ebd086e4e9e00826c8c886c5a4c1c6ed3455fbe4",
+    "reason": "Verify final candidate route and bounded mechanical witness",
+    "seconds": 1.597081,
+    "status": "PASS"
+  },
+  {
+    "attempt": 49,
+    "case": "hex20_model",
+    "counts": {},
+    "exit_code": 1,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "766318ba7409bb0111a67898494ae94c05d11e186f1e54c33729c3c38e3da982",
+    "manifest_sha256": "a4dd8ee03f12f907668e2373ebd086e4e9e00826c8c886c5a4c1c6ed3455fbe4",
+    "reason": "Verify final candidate route and bounded mechanical witness",
+    "seconds": 2.277534,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 50,
+    "case": "material_objectivity",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "ec3555cbb1960e06fcaa30e967af6decab6e163b84f2e5e8e3d62b70e863aa26",
+    "manifest_sha256": "a4dd8ee03f12f907668e2373ebd086e4e9e00826c8c886c5a4c1c6ed3455fbe4",
+    "reason": "Verify final candidate route and bounded mechanical witness",
+    "seconds": 1.565696,
+    "status": "PASS"
+  },
+  {
+    "attempt": 51,
+    "case": "modal_model",
+    "counts": {
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1,
+      "sparse_eigensolve": 1,
+      "sparse_solve": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "faff886b333074ba5dba0d12095b80a4fc44bba5e14e22e42ae6b479300dcbca",
+    "manifest_sha256": "a4dd8ee03f12f907668e2373ebd086e4e9e00826c8c886c5a4c1c6ed3455fbe4",
+    "reason": "Verify final candidate route and bounded mechanical witness",
+    "seconds": 2.603824,
+    "status": "PASS"
+  },
+  {
+    "attempt": 52,
+    "case": "residual_free_dofs",
+    "counts": {
+      "sparse_solve": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "257da2a47e18556c866e704bc580fa4a228a83b005ee5215b06d2f5a384f1631",
+    "manifest_sha256": "a4dd8ee03f12f907668e2373ebd086e4e9e00826c8c886c5a4c1c6ed3455fbe4",
+    "reason": "Verify final candidate route and bounded mechanical witness",
+    "seconds": 1.700819,
+    "status": "PASS"
+  },
+  {
+    "attempt": 53,
+    "case": "hex20_model",
+    "counts": {
+      "global_stiffness": 2,
+      "sparse_solve": 3
+    },
+    "exit_code": 1,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "a35b8f94159153c471269bf66db23ea405a4ceb06e34cd1efeec82f259a2ebcd",
+    "manifest_sha256": "100c42a81656b7107e24e405c8467bea0e1aa674b7657082676126fcc6120417",
+    "reason": "Correct invalid material type in HEX20 model fixture",
+    "seconds": 2.687918,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 54,
+    "case": "hex20_model",
+    "counts": {
+      "global_stiffness": 2,
+      "sparse_solve": 3
+    },
+    "exit_code": 1,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "be4c57e35cc92b4225c7157fc009e9b4b89119844c6b4067bb8eb10dff5287a5",
+    "manifest_sha256": "c82a9d7a6bdd7935f99f86135e882e7cb0f14e17c0bba00563b45633f7376b96",
+    "reason": "Trace exact CSR and Gauss residuals before and after the historical quadrature correction",
+    "seconds": 2.756194,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 55,
+    "case": "hex20_model",
+    "counts": {
+      "global_stiffness": 2,
+      "sparse_solve": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "c69527f4ad38b27a9890a1c047b26d08cbd792ee732e6a9a7059f2eef5e377f5",
+    "manifest_sha256": "7621cd1cd5e5176af4a10049e93d2199d572d0c4c0e7d43788738549d58fbf68",
+    "reason": "Bound quadrature correction by unchanged assembled-system residual gate",
+    "seconds": 2.522477,
+    "status": "PASS"
+  },
+  {
+    "attempt": 56,
+    "case": "hex20_model",
+    "counts": {
+      "global_stiffness": 2,
+      "sparse_solve": 1
+    },
+    "exit_code": 1,
+    "head": "47c6a827fd2a36cfa61e08a67bad1a954e776ca5",
+    "log_sha256": "3bc484967b467a09873ee3fb7d0af2e7fbaf6780ba9531a11bd3804eed9acb76",
+    "manifest_sha256": "c20f82418857e6d7da22a78433f661301ec18e4448ecfecaa6417bfbd0bdce80",
+    "reason": "Reproduce bounded public HEX20 cantilever through the full static route",
+    "seconds": 2.530706,
+    "status": "FAIL"
+  },
+  {
+    "attempt": 57,
+    "case": "historical_beam_modes",
+    "counts": {
+      "beam_mass": 2,
+      "beam_stiffness": 3,
+      "dense_eigensolve": 1,
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "40abbd769eac139cf22dfce9c168ffc755d917b382b7e4c3983a9e0b37d651f7",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 3.154261,
+    "status": "PASS"
+  },
+  {
+    "attempt": 58,
+    "case": "historical_beam_post",
+    "counts": {
+      "beam_stiffness": 4,
+      "global_stiffness": 2,
+      "sparse_solve": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "25b9dd0ac4eaf7840c0e65710a75f9f9f89b82b78c39423023ec9857af013453",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 2.876683,
+    "status": "PASS"
+  },
+  {
+    "attempt": 59,
+    "case": "historical_beam_load",
+    "counts": {
+      "beam_stiffness": 4,
+      "global_stiffness": 2,
+      "sparse_solve": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "b9db7f007c48f68fedafc9471e42ddfcfb555a462015c9b0f477834467fb32af",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 2.844846,
+    "status": "PASS"
+  },
+  {
+    "attempt": 60,
+    "case": "historical_hex8_modes",
+    "counts": {
+      "hex8_mass": 2,
+      "hex8_stiffness": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "9791d8d553bbba2b4ca12dec28afaf4ec104242e974e8f2abe817b703d95165f",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 2.001397,
+    "status": "PASS"
+  },
+  {
+    "attempt": 61,
+    "case": "historical_hex8_affine",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "585a8bfd3d16ed7c7561dd1c88955beb2ebd13b09065c96d5c09d86659456299",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 2.00086,
+    "status": "PASS"
+  },
+  {
+    "attempt": 62,
+    "case": "historical_hex8_inverted",
+    "counts": {
+      "hex8_stiffness": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "8128ddb0856844460807eabe932248ec9088b74f6950a95dbffc5defea8c088a",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 1.972918,
+    "status": "PASS"
+  },
+  {
+    "attempt": 63,
+    "case": "historical_modal_policy",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "5c6536f7005096b250d4b7847cbfc878fe7db0f8fca474b016db7173fd5c85a3",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 2.466072,
+    "status": "PASS"
+  },
+  {
+    "attempt": 64,
+    "case": "historical_modal_scale",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "7853d2250ba591ad32e330bbcc78cac2ef43ee6628d249388c65347478c90258",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 2.455111,
+    "status": "PASS"
+  },
+  {
+    "attempt": 65,
+    "case": "historical_linear_guard",
+    "counts": {
+      "sparse_solve": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "2ef0add39388cb87dfacaa3b870156c6420734451c12bc6da701a0c65d24d0e9",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Check selected historical regression affected by corrective changes",
+    "seconds": 2.695917,
+    "status": "PASS"
+  },
+  {
+    "attempt": 66,
+    "case": "beam_torsion",
+    "counts": {
+      "beam_mass": 63,
+      "beam_stiffness": 63,
+      "dense_eigensolve": 9
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "e72010c6426b23f20d5e63b2e9ecab51d562490886217826faf8e7c182ca8af0",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.61017,
+    "status": "PASS"
+  },
+  {
+    "attempt": 67,
+    "case": "beam_axial_bending",
+    "counts": {
+      "beam_mass": 16,
+      "beam_stiffness": 16,
+      "dense_eigensolve": 2
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "7d43b228d5ca1fa292c1cb57def29c45af6ebea89da9910f1a8bc91882241971",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.561826,
+    "status": "PASS"
+  },
+  {
+    "attempt": 68,
+    "case": "beam_shear",
+    "counts": {
+      "beam_stiffness": 4,
+      "dense_solve": 2
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "ae2e1d9434f94c18a34d6a508b6fe570f8c467f9670a924f8cc9360f9a873508",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.59433,
+    "status": "PASS"
+  },
+  {
+    "attempt": 69,
+    "case": "beam_export",
+    "counts": {
+      "beam_stiffness": 6,
+      "dense_solve": 2
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "74ed808bc7e279bf88c0b4c4985cddcf5af7c91ad15593a9da53546518ee6a8e",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.566015,
+    "status": "PASS"
+  },
+  {
+    "attempt": 70,
+    "case": "material_objectivity",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "98bf229a76f7bb8296f6c73930fabbe093785f8aa8df6e285cdff59a56fb0b1a",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.553264,
+    "status": "PASS"
+  },
+  {
+    "attempt": 71,
+    "case": "material_tangent",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "b78179ad70a31bc0f29615e77eac298ee1e365d31a84dda21ff423071c525e21",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.55676,
+    "status": "PASS"
+  },
+  {
+    "attempt": 72,
+    "case": "material_linear",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "74ed808bc7e279bf88c0b4c4985cddcf5af7c91ad15593a9da53546518ee6a8e",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.553752,
+    "status": "PASS"
+  },
+  {
+    "attempt": 73,
+    "case": "modal_boundary",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "f618f6a69963a591f73b30a2f05f989384cf9fe9fdbf4e317fe7f053d783260e",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.612089,
+    "status": "PASS"
+  },
+  {
+    "attempt": 74,
+    "case": "modal_model",
+    "counts": {
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1,
+      "sparse_eigensolve": 1,
+      "sparse_solve": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "a9fc19644bb80e7b55572c6cebf66b94db3f7fb101e8588c5b6ef9213a8cfa0b",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 2.462371,
+    "status": "PASS"
+  },
+  {
+    "attempt": 75,
+    "case": "modal_bad_pairs",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "74ed808bc7e279bf88c0b4c4985cddcf5af7c91ad15593a9da53546518ee6a8e",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.564427,
+    "status": "PASS"
+  },
+  {
+    "attempt": 76,
+    "case": "modal_mass_and_spectrum",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "300dc57850e64bb637cfd7e0b131a9f8c28e1d9c018524f624f76c39b952b8d0",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.63978,
+    "status": "PASS"
+  },
+  {
+    "attempt": 77,
+    "case": "residual_free_dofs",
+    "counts": {
+      "sparse_solve": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "257da2a47e18556c866e704bc580fa4a228a83b005ee5215b06d2f5a384f1631",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.675151,
+    "status": "PASS"
+  },
+  {
+    "attempt": 78,
+    "case": "residual_roundoff",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "f7a3131e402b54cf68b93a5f48eb1dc80ab671a0f6295afe22a1a442d570406d",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.563311,
+    "status": "PASS"
+  },
+  {
+    "attempt": 79,
+    "case": "hex8_eas_bending",
+    "counts": {
+      "dense_solve": 49,
+      "hex8_eas_stiffness": 37,
+      "hex8_stiffness": 37
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "043c7f253a6bf3ef232a822d0b882c7c2bcda50ef50962e8e7eee35e1117b5f2",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.709814,
+    "status": "PASS"
+  },
+  {
+    "attempt": 80,
+    "case": "mitc4_warp_guard",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "2f7b8d510e4784a477506dd527a2db28010ad0823ef0352ff49b40d09da5afe0",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.577393,
+    "status": "PASS"
+  },
+  {
+    "attempt": 81,
+    "case": "rotor_gyro_scope",
+    "counts": {
+      "beam_mass": 2,
+      "beam_stiffness": 3,
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "ff394c0612bbc0d7bfffae4ca6620544d62733734c81228a722122c001d594ce",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 2.053314,
+    "status": "PASS"
+  },
+  {
+    "attempt": 82,
+    "case": "hex8_geometry",
+    "counts": {
+      "hex8_mass": 1,
+      "hex8_stiffness": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "9d1b5e1dfb13105a954eb4b30c82155db17ee454053fe8eb3c4ce251310813d4",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.60217,
+    "status": "PASS"
+  },
+  {
+    "attempt": 83,
+    "case": "hex8_benchmark",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "1e82c0a33f14fe218f7a95a71c1f9cbcc37ac06439e4420748103ad6281684d9",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 1.585975,
+    "status": "PASS"
+  },
+  {
+    "attempt": 84,
+    "case": "hex20_model",
+    "counts": {
+      "global_stiffness": 2,
+      "sparse_solve": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "09e9a4628d38f88758d27dd6cccadee158540872331d570e554480ad46d57f12",
+    "manifest_sha256": "fd61fd438529137ad1264af482c52d1c30a18063d32c77e781d645b5d4616bc1",
+    "reason": "Final frozen candidate targeted mechanical regression",
+    "seconds": 2.485533,
+    "status": "PASS"
+  },
+  {
+    "attempt": 85,
+    "case": "modal_boundary",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "2b36a42e463f86ec83cfc811db6999bee88d579f2b6031affed60800023cd9a8",
+    "manifest_sha256": "2278c344eb0eec777985e88629b33b8116199cff87125ed85590f263f4b08299",
+    "reason": "Validate final modal safety guard and release identity",
+    "seconds": 1.629199,
+    "status": "PASS"
+  },
+  {
+    "attempt": 86,
+    "case": "modal_bad_pairs",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "7046abce1955a005b65f5b85c61a3afbd5fb7d344180cdf8e212f5492c0b005b",
+    "manifest_sha256": "2278c344eb0eec777985e88629b33b8116199cff87125ed85590f263f4b08299",
+    "reason": "Validate final modal safety guard and release identity",
+    "seconds": 1.593081,
+    "status": "PASS"
+  },
+  {
+    "attempt": 87,
+    "case": "modal_mass_and_spectrum",
+    "counts": {},
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "3a61843e709115b7649d2206e153092bd55507f251bbfb41525871c47c984670",
+    "manifest_sha256": "2278c344eb0eec777985e88629b33b8116199cff87125ed85590f263f4b08299",
+    "reason": "Validate final modal safety guard and release identity",
+    "seconds": 1.594198,
+    "status": "PASS"
+  },
+  {
+    "attempt": 88,
+    "case": "modal_model",
+    "counts": {
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1,
+      "sparse_eigensolve": 1,
+      "sparse_solve": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "c9356f0a03fb30e5891ff37e8e1f4344429c26266c18df07bc891fce1047f034",
+    "manifest_sha256": "2278c344eb0eec777985e88629b33b8116199cff87125ed85590f263f4b08299",
+    "reason": "Validate final modal safety guard and release identity",
+    "seconds": 2.43497,
+    "status": "PASS"
+  },
+  {
+    "attempt": 89,
+    "case": "modal_rigid_guard",
+    "counts": {
+      "beam_mass": 2,
+      "beam_stiffness": 3,
+      "dense_eigensolve": 1,
+      "global_stiffness": 1,
+      "global_stiffness_mass": 1
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "2ba2a1b450a4b9f18aafcebf598706cc04e9496b59369762652838928a5750ef",
+    "manifest_sha256": "2278c344eb0eec777985e88629b33b8116199cff87125ed85590f263f4b08299",
+    "reason": "Validate final modal safety guard and release identity",
+    "seconds": 2.131793,
+    "status": "PASS"
+  },
+  {
+    "attempt": 90,
+    "case": "hex20_model",
+    "counts": {
+      "global_stiffness": 2,
+      "sparse_solve": 3
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "9e16565200ee36b107570ba35e3a2f4b26704816f0ad00192601bffb5044b7c4",
+    "manifest_sha256": "2278c344eb0eec777985e88629b33b8116199cff87125ed85590f263f4b08299",
+    "reason": "Validate final modal safety guard and release identity",
+    "seconds": 2.502472,
+    "status": "PASS"
+  },
+  {
+    "attempt": 91,
+    "case": "beam_export",
+    "counts": {
+      "beam_stiffness": 6,
+      "dense_solve": 2
+    },
+    "exit_code": 0,
+    "head": "c493bc397b51fa63f01bba08faf425bacfc78a5b",
+    "log_sha256": "9d1b5e1dfb13105a954eb4b30c82155db17ee454053fe8eb3c4ce251310813d4",
+    "manifest_sha256": "d0b9b19ae7e805a9ec47598a5da29445eb81b83b4f1b34de120c7b326fb0b5f2",
+    "reason": "Verify exported effective shear and elastic local forces explicitly",
+    "seconds": 1.610739,
+    "status": "PASS"
+  }
+]

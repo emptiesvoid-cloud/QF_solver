@@ -73,12 +73,9 @@ def test_json_model_input_preserves_explicit_modal_compatibility_policy() -> Non
     assert model.analysis.parameters["modal_validation_policy"] == "allow_inconclusive"
 
 
-def test_direct_modal_route_returns_computed_inconclusive_result_only_when_opted_in(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    size = 132
+def _synthetic_direct_modal(monkeypatch: pytest.MonkeyPatch, size: int):
     stiffness_matrix = diags(np.arange(1.0, size + 1.0), format="csr")
-    mass_matrix = csr_matrix(np.eye(size))
+    mass_matrix = diags(np.ones(size), format="csr")
     dofs = DofManager.from_node_requirements(
         {node: set(DOF_ORDER) for node in range(1, size // len(DOF_ORDER) + 1)}
     )
@@ -134,6 +131,27 @@ def test_direct_modal_route_returns_computed_inconclusive_result_only_when_opted
     )
     monkeypatch.setattr(modal_module.SolverAudit, "from_state", staticmethod(lambda **_kwargs: None))
 
+    return solver, model
+
+
+def test_direct_modal_route_accepts_six_diagonal_pairs_at_132_dofs(monkeypatch: pytest.MonkeyPatch) -> None:
+    solver, model = _synthetic_direct_modal(monkeypatch, 132)
+    model.analysis.parameters["modal_validation_policy"] = "strict"
+
+    result = solver.solve(model)
+
+    assert result.status == "PASS"
+    assert result.solver["modal_validation_status"] == "PASS_CERTIFIED"
+    assert result.modes.shape == (132, 6)
+
+
+def test_direct_modal_route_returns_computed_inconclusive_result_only_when_opted_in(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from solveur.core.analyses.modal_sparse_validation import MAX_DIMENSION
+
+    size = (MAX_DIMENSION // len(DOF_ORDER) + 1) * len(DOF_ORDER)
+    solver, model = _synthetic_direct_modal(monkeypatch, size)
     model.analysis.parameters["modal_validation_policy"] = "strict"
     with pytest.raises(ModalResidualValidationError) as strict_error:
         solver.solve(model)  # type: ignore[arg-type]

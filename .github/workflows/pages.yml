@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   build:
+    timeout-minutes: 10
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read

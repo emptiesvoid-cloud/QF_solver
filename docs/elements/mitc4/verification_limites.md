@@ -75,3 +75,15 @@ Tests: `tests/verification/test_mitc4_verification.py`,
 `tests/verification/test_meshed_benchmarks.py`. References:
 [REF-MITC4-DVORKIN](../../reference/references.md#ref-mitc4-dvorkin),
 [REF-MITC-BATHE](../../reference/references.md#ref-mitc-bathe).
+
+
+## Facettes gauchies
+
+Le MITC4 historique projette les quatre nœuds sur un plan local. Une facette
+gauchie peut produire une énergie sous mouvement rigide et un défaut de
+transport des moments. La candidate 0.3.1 émet un avertissement lorsque
+l'écart au plan dépasse l'arrondi géométrique. Les résultats gauchis
+demeurent expérimentaux et nécessitent une vérification indépendante des
+mouvements rigides et des moments. La [PR 200](https://github.com/emptiesvoid-cloud/QF_solver/pull/200)
+contient des études de transport distinctes, sans activation dans cette
+candidate.

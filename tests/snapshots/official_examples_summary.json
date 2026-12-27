@@ -726,6 +726,9 @@
         "material_state_plastic_strain_3",
         "material_state_plastic_strain_4",
         "material_state_plastic_strain_5",
+        "material_state_plastic_work",
+        "material_state_hardening_energy",
+        "material_state_plastic_dissipation",
         "equivalent_plastic_strain",
         "plastic_multiplier",
         "yield_function",
@@ -740,8 +743,8 @@
         "integration_points",
         "nodal_results"
       ],
-      "element_results_first_row_columns": 61,
-      "post_results_first_row_columns": 107
+      "element_results_first_row_columns": 64,
+      "post_results_first_row_columns": 110
     }
   },
   "tet4_transient_dynamic": {

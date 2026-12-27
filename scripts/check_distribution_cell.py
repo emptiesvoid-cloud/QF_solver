@@ -15,6 +15,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dist", type=Path, required=True)
     parser.add_argument("--workdir", type=Path)
+    parser.add_argument("--expected-version", default="0.3.0")
     args = parser.parse_args()
     dist = args.dist.resolve()
     wheels, sources = list(dist.glob("*.whl")), list(dist.glob("*.tar.gz"))
@@ -47,7 +48,7 @@ def main():
         python = target / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
         run([python, "-m", "pip", "install", wheel])
         run([python, "-m", "pip", "check"])
-        run([python, "-B", checker])
+        run([python, "-B", checker, "--expected-version", args.expected_version])
     print("Software-only cell checks completed in", work, flush=True)
 
 

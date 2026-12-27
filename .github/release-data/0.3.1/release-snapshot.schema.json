@@ -1,0 +1,1211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qf-solver:release-snapshot:1",
+  "title": "QF Solver — instantané externe de release, proposition",
+  "description": "Schéma de conception. Les données sont des assertions non vérifiées et ne constituent aucune autorisation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "phase",
+    "repository",
+    "version",
+    "branches",
+    "intent",
+    "identity",
+    "catalogue",
+    "gates",
+    "budgets",
+    "distribution",
+    "owner_decisions",
+    "receipts",
+    "parent_snapshot_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "qf-release-snapshot/1"
+    },
+    "phase": {
+      "enum": [
+        "DRAFT",
+        "CANDIDATE",
+        "PREPUBLICATION"
+      ]
+    },
+    "repository": {
+      "const": "emptiesvoid-cloud/QF_solver"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branches": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stable",
+        "development"
+      ],
+      "properties": {
+        "stable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "development": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_path",
+        "blob_sha256"
+      ],
+      "properties": {
+        "repository_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blob_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_commit",
+        "candidate_tree",
+        "governance_commit",
+        "tag_name",
+        "tag_target",
+        "tag_object"
+      ],
+      "properties": {
+        "candidate_commit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/gitId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_tree": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/gitId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "governance_commit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/gitId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tag_name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tag_target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/gitId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tag_object": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/gitId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "catalogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "collected_nodeids",
+        "omissions_sha256",
+        "mechanical_accounting"
+      ],
+      "properties": {
+        "path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collected_nodeids": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "omissions_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mechanical_accounting": {
+          "enum": [
+            "UNKNOWN",
+            "PARTIAL",
+            "COMPLETE"
+          ]
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage",
+        "scientific_policy_reference",
+        "scientific_status",
+        "archive_status",
+        "zenodo_disposition_reference",
+        "required_checks"
+      ],
+      "properties": {
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branch_coverage",
+            "global_min_percent",
+            "p0_min_percent",
+            "p0_modules",
+            "status"
+          ],
+          "properties": {
+            "branch_coverage": {
+              "const": true
+            },
+            "global_min_percent": {
+              "type": "number",
+              "minimum": 80,
+              "maximum": 100
+            },
+            "p0_min_percent": {
+              "type": "number",
+              "minimum": 90,
+              "maximum": 100
+            },
+            "p0_modules": {
+              "type": "array",
+              "uniqueItems": true,
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "solveur/core/errors.py"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "solveur/verification/traceability.py"
+                  }
+                }
+              ],
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            }
+          }
+        },
+        "scientific_policy_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scientific_status": {
+          "$ref": "#/$defs/status"
+        },
+        "archive_status": {
+          "$ref": "#/$defs/status"
+        },
+        "zenodo_disposition_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "branch",
+              "context",
+              "app_id"
+            ],
+            "properties": {
+              "branch": {
+                "type": "string",
+                "minLength": 1
+              },
+              "context": {
+                "type": "string",
+                "minLength": 1
+              },
+              "app_id": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/budget"
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifacts",
+        "staging_revision",
+        "staging_receipt",
+        "archive_clearance_receipt",
+        "staging_reference",
+        "staging_identity_kind"
+      ],
+      "properties": {
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "staging_revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staging_receipt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "archive_clearance_receipt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staging_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staging_identity_kind": {
+          "enum": [
+            "UNKNOWN",
+            "GIT_COMMIT",
+            "IMMUTABLE_ARTIFACT"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "staging_identity_kind": {
+                "const": "GIT_COMMIT"
+              }
+            },
+            "required": [
+              "staging_identity_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "staging_revision": {
+                "$ref": "#/$defs/gitId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "owner_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "scope",
+          "reference"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reference",
+          "sha256",
+          "status",
+          "scope"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "parent_snapshot_sha256": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "gitId": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "enum": [
+        "UNKNOWN",
+        "PASS",
+        "WARNING",
+        "FAIL",
+        "SKIPPED",
+        "ERROR",
+        "NOT_RUN"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "wheel",
+            "sdist",
+            "checksums",
+            "other"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "lane",
+        "event",
+        "attempts_max",
+        "wall_seconds",
+        "cpu_seconds",
+        "memory_bytes",
+        "processes",
+        "scratch_bytes",
+        "output_bytes",
+        "artifact_bytes",
+        "solver_calls",
+        "authority_reference",
+        "state",
+        "global_assemblies",
+        "global_factorizations"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lane": {
+          "enum": [
+            "preflight",
+            "fast",
+            "software",
+            "compatibility",
+            "reference",
+            "scientific",
+            "packaging",
+            "publication"
+          ]
+        },
+        "event": {
+          "enum": [
+            "local",
+            "pull_request",
+            "push",
+            "workflow_dispatch"
+          ]
+        },
+        "attempts_max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wall_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cpu_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "memory_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "processes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scratch_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "solver_calls": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authority_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "PROPOSED",
+            "MEASURED_APPROVED"
+          ]
+        },
+        "global_assemblies": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "global_factorizations": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "lane": {
+                "enum": [
+                  "preflight",
+                  "fast"
+                ]
+              }
+            },
+            "required": [
+              "lane"
+            ]
+          },
+          "then": {
+            "properties": {
+              "solver_calls": {
+                "const": 0
+              },
+              "global_assemblies": {
+                "const": 0
+              },
+              "global_factorizations": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "eventAdmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "run_id",
+        "run_attempt",
+        "workflow_path",
+        "workflow_commit",
+        "ref",
+        "executed_commit",
+        "executed_tree",
+        "catalogue_sha256",
+        "budget_id",
+        "admission_receipt",
+        "approval_reference",
+        "runtime",
+        "snapshot_sha256"
+      ],
+      "properties": {
+        "event": {
+          "enum": [
+            "pull_request",
+            "push",
+            "workflow_dispatch"
+          ]
+        },
+        "run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "run_attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workflow_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workflow_commit": {
+          "$ref": "#/$defs/gitId"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executed_commit": {
+          "$ref": "#/$defs/gitId"
+        },
+        "executed_tree": {
+          "$ref": "#/$defs/gitId"
+        },
+        "catalogue_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "budget_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "admission_receipt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pull_request": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "number",
+            "base_ref",
+            "base_commit",
+            "head_commit",
+            "merge_commit",
+            "merge_tree",
+            "ordered_parents"
+          ],
+          "properties": {
+            "number": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "base_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "base_commit": {
+              "$ref": "#/$defs/gitId"
+            },
+            "head_commit": {
+              "$ref": "#/$defs/gitId"
+            },
+            "merge_commit": {
+              "$ref": "#/$defs/gitId"
+            },
+            "merge_tree": {
+              "$ref": "#/$defs/gitId"
+            },
+            "ordered_parents": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/gitId"
+                },
+                {
+                  "$ref": "#/$defs/gitId"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "push": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "before",
+            "after",
+            "tree"
+          ],
+          "properties": {
+            "before": {
+              "$ref": "#/$defs/gitId"
+            },
+            "after": {
+              "$ref": "#/$defs/gitId"
+            },
+            "tree": {
+              "$ref": "#/$defs/gitId"
+            }
+          }
+        },
+        "dispatch": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "governance_commit",
+            "source_commit",
+            "source_tree"
+          ],
+          "properties": {
+            "governance_commit": {
+              "$ref": "#/$defs/gitId"
+            },
+            "source_commit": {
+              "$ref": "#/$defs/gitId"
+            },
+            "source_tree": {
+              "$ref": "#/$defs/gitId"
+            }
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "os",
+            "python",
+            "dependency_lock_sha256",
+            "runner_identity",
+            "backend",
+            "threads"
+          ],
+          "properties": {
+            "os": {
+              "type": "string",
+              "minLength": 1
+            },
+            "python": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dependency_lock_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "runner_identity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "backend": {
+              "type": "string",
+              "minLength": 1
+            },
+            "threads": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "snapshot_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "pull_request"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "pull_request"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "push"
+                  ]
+                },
+                {
+                  "required": [
+                    "dispatch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "push"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "push"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "pull_request"
+                  ]
+                },
+                {
+                  "required": [
+                    "dispatch"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "workflow_dispatch"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "dispatch"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "pull_request"
+                  ]
+                },
+                {
+                  "required": [
+                    "push"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "enum": [
+              "CANDIDATE",
+              "PREPUBLICATION"
+            ]
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "properties": {
+          "intent": {
+            "properties": {
+              "blob_sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "identity": {
+            "properties": {
+              "candidate_commit": {
+                "$ref": "#/$defs/gitId"
+              },
+              "candidate_tree": {
+                "$ref": "#/$defs/gitId"
+              },
+              "governance_commit": {
+                "$ref": "#/$defs/gitId"
+              }
+            }
+          },
+          "catalogue": {
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "collected_nodeids": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "omissions_sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "PREPUBLICATION"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "properties": {
+          "identity": {
+            "properties": {
+              "tag_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tag_target": {
+                "$ref": "#/$defs/gitId"
+              }
+            }
+          },
+          "gates": {
+            "properties": {
+              "scientific_policy_reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zenodo_disposition_reference": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "distribution": {
+            "properties": {
+              "artifacts": {
+                "minItems": 2,
+                "allOf": [
+                  {
+                    "contains": {
+                      "properties": {
+                        "kind": {
+                          "const": "wheel"
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ]
+                    }
+                  },
+                  {
+                    "contains": {
+                      "properties": {
+                        "kind": {
+                          "const": "sdist"
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "staging_revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "staging_receipt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "archive_clearance_receipt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "staging_reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "staging_identity_kind": {
+                "enum": [
+                  "GIT_COMMIT",
+                  "IMMUTABLE_ARTIFACT"
+                ]
+              }
+            }
+          },
+          "owner_decisions": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

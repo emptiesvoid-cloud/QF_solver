@@ -11,7 +11,7 @@ import zipfile
 
 TMP_MOUNT = Path("/mnt/qf-release-scratch")
 OUTPUTS = ("supervisor.json", "node-results.jsonl", ".coverage", ".coverage.partial",
-           "junit.xml", "coverage.json", "coverage.xml", "pytest.log", "results.zip")
+           "junit.xml", "coverage.json", "coverage.xml", "pytest.log", "results.zip", "audit.json")
 
 
 def run_child(scratch: Path, argv: list[str]) -> None:

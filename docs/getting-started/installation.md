@@ -2,35 +2,31 @@
 doc_id: DOC-START-PUB-001
 revision: 1.0
 status: controlled_candidate
-applicable_version: 0.3.0-candidate
+applicable_version: 0.3.1-candidate
 reviewer: ""
 approver: ""
 ---
 
 # Installation
 
-Publication status below is recorded at the 2026-12-21 candidate freeze.
-
-This guide applies to QF Solver `0.3.0` as an unpublished candidate.
-The current published release is `0.2.12`. Its release contract and
+This guide applies to QF Solver `0.3.1` as an unpublished corrective candidate.
+The current published release is `0.3.0`. Its release contract and
 checksum manifest identify the published wheel and sdist.
 GitHub's automatically generated source archives are outside that audit. See
-[What's New in 0.2.12](../whats-new/0.2.12.md) and
+[What's New in 0.3.0](../whats-new/0.3.0.md) and
 [the capability index](../capabilities/index.md) for maturity boundaries.
 
-## Local 0.3.0 candidate
+## Local 0.3.1 candidate
 
 See the [installed examples](0.3.0.md) and [migration guide](../reference/api_stability.md).
-Use Python 3.10 or later. Installation checks cover Python 3.10–3.13
-on Windows and Linux for the selected R4 artifacts. Separate builds
-have separate hashes and need their own checks.
+Use Python 3.10 or later. The installation matrix covers Python 3.10 through 3.13 on Windows and Linux. Record the artifact hash with each installation result.
 
 Use a fresh virtual environment outside the source checkout. Verify the
 supplied wheel against its SHA-256 manifest and record the source commit.
 Replace the path below with the path to that exact wheel.
 
 ```bash
-python -m pip install /path/to/qf_solver-0.3.0-py3-none-any.whl
+python -m pip install /path/to/qf_solver-0.3.1-py3-none-any.whl
 qf-solver --version
 ```
 
@@ -39,7 +35,16 @@ not establish scientific qualification. See the
 installed guide `qf_solver/docs/candidate_examples.md` for
 inspection commands and archive restrictions.
 
-## Published 0.2.12 release
+## Published 0.3.0 release
+
+```bash
+python -m pip install qf-solver==0.3.0
+qf-solver --version
+```
+
+See the [0.3.0 erratum](../whats-new/0.3.0-erratum.md) before relying on results from the affected configurations.
+
+## Historical 0.2.12 release
 
 Install the published 0.2.12 source from its fixed tag (requires Git):
 
@@ -80,8 +85,8 @@ print(qf_solver.__version__)
 
 For optional extras, use the same release as the solver. The following
 commands select the historical 0.2.12 distribution. For a supplied
-0.3.0 wheel, use the local wheel path with its extra, for example
-`python -m pip install "./qf_solver-0.3.0-py3-none-any.whl[hdf5]"`.
+0.3.1 wheel, use the local wheel path with its extra, for example
+`python -m pip install "./qf_solver-0.3.1-py3-none-any.whl[hdf5]"`.
 
 ```bash
 python -m pip install "qf-solver[mesh]==0.2.12"
@@ -95,7 +100,7 @@ python -m pip install "qf-solver[docs]==0.2.12"
 result dependency. `large` adds HDF5 and MPI/PETSc support used by the
 large-model route. `hpc` adds the optional SLEPc integration. `docs` adds the
 MkDocs/MkDocs Material site builder and the controlled Markdown/PDF tooling.
-The 0.3.0 candidate also declares the optional eas-diagnostic extra (psutil) for the EAS diagnostic workflow. These extras describe optional workflows. They are not required for core
+The 0.3.1 candidate also declares the optional eas-diagnostic extra (psutil) for the EAS diagnostic workflow. These extras describe optional workflows. They are not required for core
 import or small standard examples.
 Calling an HDF5 API without `h5py` raises a typed `InfrastructureError`;
 importing `qf_solver` does not require `h5py`.

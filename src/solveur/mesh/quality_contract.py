@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 
 from solveur.elements.solid.hex8 import Hex8Element
+from solveur.elements.solid.hex_jacobian import hex_jacobian_status
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.tet10 import Tet10Element
 from solveur.mesh.quality import MeshQuality, MeshQualityThresholds
@@ -409,12 +410,21 @@ def assess_element(
         fatal.append("JACOBIAN_ORIENTATION_INVALID")
     if certificate is not None and not certificate["valid"]:
         fatal.append("WEDGE6_JACOBIAN_CERTIFICATE_INVALID")
+    is_hex = family in {"HEX8", "HEX8_L1_EXPERIMENTAL", "HEX8_EAS_EXPERIMENTAL", "HEX20"}
+    if is_hex:
+        status = hex_jacobian_status(values)
+        metrics["jacobian_certificate"] = status
+        if status != "POSITIVE":
+            fatal.append(f"HEX_JACOBIAN_{status}")
+            if positive:
+                orientation = "INCONSISTENT" if status == "NONPOSITIVE" else "UNAVAILABLE"
+            positive = False
     if signed_volume <= 0.0:
         fatal.append("NONPOSITIVE_SIGNED_VOLUME")
     if not edges.size or np.any(edges <= 0.0):
         fatal.append("ZERO_LENGTH_EDGE")
     metrics["orientation_state"] = orientation
-    metrics["jacobian_sign_consistent"] = bool(finite and np.all(determinants > 0.0))
+    metrics["jacobian_sign_consistent"] = bool(finite and positive)
     provenance = {
         "contract": QUALITY_CONTRACT_VERSION,
         "metric_source": "solveur.mesh.quality_contract",
@@ -430,6 +440,12 @@ def assess_element(
         "thresholds": "legacy MeshQualityThresholds; diagnostic warnings only" if warnings else "none; no universal threshold applied",
         "conditioning": "not estimated; no universal conditioning cutoff",
     }
+    if is_hex:
+        provenance["jacobian_certificate"] = (
+            "Exact tensor Bernstein bounds on [-1,1]^3, degree "
+            + ("5" if family == "HEX20" else "2")
+            + " per axis. Min/max diagnostics use Gauss samples."
+        )
     classification = INVALID if fatal else VALID_WITH_WARNING if warnings else VALID
     return ElementQualityAssessment(element_id, family, classification, metrics, tuple(sorted(set(warnings))), tuple(fatal), provenance)
 

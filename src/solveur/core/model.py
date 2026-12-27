@@ -169,16 +169,13 @@ class FiniteElementModel:
                     material=str(item["material"]),
                 )
             )
-        paired = any(element.type == "HEX8_L1_EXPERIMENTAL" for element in parsed_elements)
-        if paired or any(element.type == "HEX8_EAS_EXPERIMENTAL" for element in parsed_elements):
-            for index, item in enumerate(fixed_dofs or []):
-                unsupported = set(item) - {"node", "dofs"}
-                if unsupported:
-                    raise InputValidationError(
-                        f"fixed_dofs[{index}] contains unsupported fields {sorted(unsupported)}; "
-                        f"{'HEX8_L1_EXPERIMENTAL' if paired else 'HEX8_EAS_EXPERIMENTAL'} "
-                        "fixed_dofs impose zero displacement only."
-                    )
+        for index, item in enumerate(fixed_dofs or []):
+            unsupported = set(item) - {"node", "dofs"}
+            if unsupported:
+                raise InputValidationError(
+                    f"fixed_dofs[{index}] contains unsupported fields {sorted(unsupported, key=str)}; "
+                    "fixed_dofs impose zero displacement only."
+                )
         parsed_fixed = [
             BoundaryCondition(
                 node=int(item["node"]),

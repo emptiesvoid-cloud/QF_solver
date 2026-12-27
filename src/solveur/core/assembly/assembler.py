@@ -20,6 +20,7 @@ from solveur.elements.registry import ElementRegistry
 from solveur.elements.solid.hex8_eas_experimental import require_hex8_eas_scope
 from solveur.loads.integration import DistributedLoadIntegrator, load_balance
 from solveur.materials.factory import MaterialFactory
+from solveur.materials.solid_routes import require_linear_solid_response
 
 
 class GlobalAssembler:
@@ -41,6 +42,10 @@ class GlobalAssembler:
         *,
         plan: AssemblyPlan | None = None,
     ) -> csr_matrix:
+        # Nonlinear mesh rank diagnostics use the initial elastic operator.
+        # The nonlinear equilibrium solver assembles its own consistent tangent.
+        if model.analysis.type not in {"nonlinear_static", "geometric_nonlinear_static"}:
+            require_linear_solid_response(model)
         return self._assemble_matrix(model, dofs, "stiffness", plan=plan)
 
     def assemble_factorized_mitc3_stiffness(
@@ -93,6 +98,7 @@ class GlobalAssembler:
         state-dependent materials without retaining a global dense-like
         assembly pattern.
         """
+        require_linear_solid_response(model)
         require_hex8_eas_scope(model)
         chunk_size = self._configured_chunk_size(model)
         plan_reused = plan is not None

@@ -4,9 +4,9 @@ from solveur.verification.hex20 import Hex20InternalCampaign
 def test_hex20_internal_campaign_covers_analysis_j2_and_three_model_comparison(tmp_path) -> None:
     summary = Hex20InternalCampaign(tmp_path).run()
 
-    assert summary["status"] == "INCONCLUSIVE"
-    assert summary["modal_certification"] == "INCONCLUSIVE"
-    assert summary["modal_certification_reason"] == "aggregate_work_budget"
+    assert summary["status"] == "PASS_INTERNAL"
+    assert summary["modal_certification"] == "PASS_CERTIFIED"
+    assert summary["modal_certification_reason"] == "all_represented_residuals_certified"
     assert summary["open_gates"] == ["H20-G10", "H20-G11", "H20-G12"]
     assert {row["id"] for row in summary["common_analysis_paths"]} == {
         "static",
@@ -15,7 +15,8 @@ def test_hex20_internal_campaign_covers_analysis_j2_and_three_model_comparison(t
         "harmonic",
     }
     paths = {row["id"]: row for row in summary["common_analysis_paths"]}
-    assert paths["modal"]["status"] == "INCONCLUSIVE"
+    assert paths["modal"]["status"] == paths["modal"]["solver_status"] == "PASS"
+    assert paths["modal"]["modal_validation_status"] == "PASS_CERTIFIED"
     assert paths["modal"]["calculation_status"] == "COMPUTED"
     assert all(paths[name]["status"] == "PASS" for name in ("static", "newmark", "harmonic"))
     assert summary["kernel_verification"]["status"] == "PASS"

@@ -11,6 +11,7 @@ from solveur.elements.solid.common import (
     validate_coords_shape,
     von_mises_3d,
 )
+from solveur.elements.solid.hex_jacobian import require_positive_jacobian
 from solveur.materials.solid import SolidConstitutiveMaterial
 
 _GAUSS_COORDINATE = 1.0 / np.sqrt(3.0)
@@ -99,6 +100,8 @@ class Hex8Element:
             minimum = float(np.min(determinants))
             raise ValueError(f"Invalid HEX8 Jacobian determinant {minimum:.6e}.")
 
+        require_positive_jacobian(coords)
+
     @classmethod
     def b_matrix(cls, coords: np.ndarray, point: tuple[float, float, float] | np.ndarray) -> tuple[np.ndarray, float]:
         cls.validate_geometry(coords)
@@ -109,11 +112,26 @@ class Hex8Element:
 
     @classmethod
     def integration_data(cls, coords: np.ndarray) -> tuple[tuple[tuple[float, float, float], float, np.ndarray, float], ...]:
-        cls.validate_geometry(coords)
-        data = []
+        coords = cls._validated_coords(coords)
+        if np.any(~np.isfinite(coords)):
+            raise ValueError("Invalid HEX8 Jacobian determinant: coordinates must be finite.")
+        tolerance = cls._jacobian_determinant_tolerance(coords)
+        # Geometry is local to this invocation. Each Gauss point has its own
+        # Jacobian, and all determinants are checked before any inversion.
+        geometry = []
         for point in cls.integration_points:
-            b_matrix, determinant = cls.b_matrix(coords, point)
-            data.append((point, 1.0, b_matrix, determinant))
+            derivatives = cls.shape_derivatives_reference(point)
+            jacobian = derivatives.T @ coords
+            determinant = float(np.linalg.det(jacobian))
+            geometry.append((point, derivatives, jacobian, determinant))
+        determinants = np.asarray([entry[3] for entry in geometry])
+        if np.any(~np.isfinite(determinants)) or np.any(determinants <= tolerance):
+            raise ValueError(f"Invalid HEX8 Jacobian determinant {float(np.min(determinants)):.6e}.")
+        require_positive_jacobian(coords)
+        data = []
+        for point, derivatives, jacobian, determinant in geometry:
+            gradients = derivatives @ np.linalg.inv(jacobian).T
+            data.append((point, 1.0, strain_displacement_from_gradients(gradients), determinant))
         return tuple(data)
 
     def stiffness(self, coords: np.ndarray) -> np.ndarray:

@@ -42,13 +42,13 @@ from solveur.core.analyses.modal_options import (
     _positive_parameter,
     validate_slepc_modal_scale,
 )
+from solveur.core.analyses.modal_sparse_validation import sparse_route_available, validate_modal_for_analysis
 from solveur.core.analyses.modal_residual_validation import (
     ModalEigenpairValidation,
     _modal_eigenpair_preflight,
     is_budget_limited_inconclusive,
     modal_result_components_are_finite,
     modal_response_status,
-    validate_modal_eigenpairs,
 )
 from solveur.core.results import ModalResult
 from solveur.core.solvers.backend import select_backend, solve_with_slepc
@@ -198,6 +198,8 @@ class ModalAnalysisSolver:
         )
         try:
             if backend_selection.selected == "petsc":
+                if options.shift_eigenvalue:
+                    raise InputValidationError("The SLEPc modal route does not support a spectral shift.")
                 if not hasattr(kff, "tocsr") or not hasattr(mff, "tocsr"):
                     raise InputValidationError("SLEPc modal backend requires explicit sparse K and M operators.")
                 values, vectors = solve_with_slepc(kff, mff, mode_count, parameters)
@@ -249,6 +251,11 @@ class ModalAnalysisSolver:
             include_element_audits=not lazy_condensation,
             notes=audit_notes,
         )
+        eigenvalue_scale = max(float(np.max(np.abs(values), initial=0.0)), np.finfo(float).tiny)
+        negative_limit = 256 * np.finfo(float).eps * eigenvalue_scale
+        if np.any(values < -negative_limit):
+            raise NumericalConvergenceError("Modal eigensolve returned a negative physical eigenvalue.")
+        discarded_nonpositive_count = int(np.count_nonzero(values <= 1.0e-12))
         positive = values > 1.0e-12
         values = values[positive]
         vectors = vectors[:, positive]
@@ -272,6 +279,10 @@ class ModalAnalysisSolver:
             (None, 0) if exact_mitc3 or exact_mitc4 or exact_navier
             else _modal_eigenpair_preflight(kff, mff, values, vectors)
         )
+        if (preflight_reason in {"dimension_budget", "aggregate_work_budget", "combined_stored_term_budget",
+                                 "estimated_memory_budget"} and sparse_route_available(kff, mff)):
+            # The sparse route applies its own work limits without converting K or M to dense.
+            preflight_reason = None
         preflight_validation = (
             None
             if preflight_reason is None
@@ -311,7 +322,7 @@ class ModalAnalysisSolver:
         diagnostics["dense_modal_max_dofs"] = dense_limit
         diagnostics["dense_conversion_used"] = used_method == "eigh"
         diagnostics["backend"] = backend_selection.to_dict()
-        diagnostics["arpack"] = options.to_dict()
+        diagnostics["arpack"] = options.to_dict(used_method=used_method)
         diagnostics["assembly"] = {"stiffness": stiffness_assembly, "mass": mass_assembly}
         diagnostics["dynamic_reduction"] = dict(reducer.diagnostics)
         diagnostics["eigenpair_refinement"] = {
@@ -336,11 +347,18 @@ class ModalAnalysisSolver:
                 iterations=refinement["iterations_performed"], tolerance=residual_limit,
             )
         else:
-            validation = validate_modal_eigenpairs(
+            validation = validate_modal_for_analysis(
                 kff, mff, values, vectors, residual_limit,
                 legacy_residuals=diagnostics.get("relative_residuals"),
             )
-        if not modal_result_components_are_finite(diagnostics, frequencies, full_modes):
+        if discarded_nonpositive_count and validation.status == "PASS_CERTIFIED":
+            # A discarded rigid or near-zero mode is not evidence that the
+            # requested positive spectrum was identified completely.
+            validation = ModalEigenpairValidation(
+                "INCONCLUSIVE", "unclassified_nonpositive_or_rigid_modes",
+                validation.checks, validation.operation_count, validation.sparse_limits,
+            )
+        if validation.status != "FAIL" and not modal_result_components_are_finite(diagnostics, frequencies, full_modes):
             validation = ModalEigenpairValidation(
                 "INCONCLUSIVE", "nonfinite_modal_result_component", validation.checks,
                 validation.operation_count,
@@ -350,14 +368,20 @@ class ModalAnalysisSolver:
             "PASS_CERTIFIED" if validation.status == "PASS_CERTIFIED" else "COMPUTED"
         )
         diagnostics["calculation_status"] = "COMPUTED"
+        diagnostics["modal_validation_scope"] = (
+            "specialized_witness" if exact_mitc3 or exact_mitc4 or exact_navier
+            else "represented_residuals_and_numerical_mass_screen"
+        )
+        diagnostics["spectral_completeness"] = "NOT_VERIFIED"
+        diagnostics["discarded_nonpositive_or_rigid_modes"] = discarded_nonpositive_count
         diagnostics["modal_validation_status"] = validation.status
         diagnostics["modal_use_policy"] = (
             "ALLOW_INCONCLUSIVE_COMPUTED_MODES"
-            if allow_budget_inconclusive and is_budget_limited_inconclusive(validation)
+            if modal_validation_policy == "allow_inconclusive" and is_budget_limited_inconclusive(validation)
             else "CERTIFIED_ONLY"
         )
         compatibility_result = (
-            allow_budget_inconclusive and is_budget_limited_inconclusive(validation)
+            modal_validation_policy == "allow_inconclusive" and is_budget_limited_inconclusive(validation)
         )
         if validation.status != "PASS_CERTIFIED" and not compatibility_result:
             computed_result = {
@@ -447,7 +471,7 @@ class ModalAnalysisSolver:
         prefer_dense: bool = False,
     ) -> tuple[np.ndarray, np.ndarray, str]:
         if prefer_dense and kff.shape[0] <= dense_limit and hasattr(kff, "toarray"):
-            values, vectors = _dense_generalized_eigh(kff, mff, mode_count)
+            values, vectors = _dense_generalized_eigh(kff, mff, mode_count, shift=shift)
             return values, vectors, "eigh"
         if method == "lobpcg" and mode_count < kff.shape[0] - 1:
             preconditioner = _lobpcg_preconditioner(
@@ -507,14 +531,14 @@ class ModalAnalysisSolver:
             except ArpackNoConvergence:
                 if kff.shape[0] > dense_limit or not hasattr(kff, "toarray"):
                     raise
-                values, vectors = _dense_generalized_eigh(kff, mff, mode_count)
+                values, vectors = _dense_generalized_eigh(kff, mff, mode_count, shift=shift)
                 return values, vectors, "eigh"
         if kff.shape[0] > dense_limit:
             raise InputValidationError(
                 f"Dense modal solve refused for {kff.shape[0]} free dofs; limit={dense_limit}. "
                 "Use method='eigsh' and request fewer modes, or raise dense_modal_max_dofs explicitly."
             )
-        values, vectors = _dense_generalized_eigh(kff, mff, mode_count)
+        values, vectors = _dense_generalized_eigh(kff, mff, mode_count, shift=shift)
         return values, vectors, "eigh"
 
 

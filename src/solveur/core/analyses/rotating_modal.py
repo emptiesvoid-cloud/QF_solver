@@ -95,6 +95,12 @@ class RotatingModalSolver:
             "assembly": {"stiffness": stiffness_diagnostics, "mass": mass_diagnostics},
             "mesh_warnings": list(mesh_report.warnings),
             "route_status": "EXPERIMENTAL_ROUTE",
+            "gyroscopic_scope": {
+                "disk": "INCLUDED",
+                "shaft": "OMITTED",
+                "nonzero_spin_requires_shaft_assessment": bool(validated.rotation.speed_rad_s != 0),
+                "note": "The computed branches omit distributed shaft gyroscopic coupling.",
+            },
             "maturity_is_not_inferred_from_numerical_status": True,
         }
         provenance = {

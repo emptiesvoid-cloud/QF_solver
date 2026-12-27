@@ -65,22 +65,38 @@ def refine(model, plan, reduction, loads, displacement, solver, info):
     internal, residual = quadrature_forces(model, plan, displacement, loads)
     before = after = stable_l2_norm(residual[free])
     steps = 0
+    accepted_scale = 0.0
+    trials = 0
     if before:
         increment, correction = solver.solve(
-            reduction.matrix, -residual[free], method=info.method, parameters=model.analysis.parameters
+            reduction.matrix, -residual[free], method=info.method,
+            parameters={**model.analysis.parameters, "_exact_direct_refinement": True},
         )
         if not correction.converged:
             raise NumericalConvergenceError("HEX20 quadrature defect correction did not converge.")
-        candidate = displacement.copy()
-        candidate[free] += increment
-        new_internal, new_residual = quadrature_forces(model, plan, candidate, loads)
-        candidate_norm = stable_l2_norm(new_residual[free])
-        if not np.isfinite(candidate_norm):
-            raise NumericalConvergenceError("Non-finite HEX20 quadrature residual.")
-        if candidate_norm < before:
-            displacement, internal, residual = candidate, new_internal, new_residual
-            after = candidate_norm
-            steps = 1
+        # The quadrature and assembled CSR operators can differ by roundoff.
+        # Accept an improvement only when both the original CSR gate and the
+        # quadrature residual support it. Never relax the residual tolerance.
+        for scale in (1., .5, .25, .125, .0625):
+            trials += 1
+            candidate = displacement.copy()
+            candidate[free] += scale * increment
+            try:
+                LinearSystemSolver._validated_residual_metrics(
+                    reduction.matrix, reduction.rhs, candidate[free], info.method, model.analysis.parameters
+                )
+            except NumericalConvergenceError:
+                continue
+            new_internal, new_residual = quadrature_forces(model, plan, candidate, loads)
+            candidate_norm = stable_l2_norm(new_residual[free])
+            if not np.isfinite(candidate_norm):
+                raise NumericalConvergenceError("Non-finite HEX20 quadrature residual.")
+            if candidate_norm < before:
+                displacement, internal, residual = candidate, new_internal, new_residual
+                after = candidate_norm
+                accepted_scale = scale
+                steps = 1
+                break
 
     # Retain the direct solver's residual contract on the final CSR solution.
     norm, relative = LinearSystemSolver._validated_residual_metrics(
@@ -97,6 +113,8 @@ def refine(model, plan, reduction, loads, displacement, solver, info):
         {
             "corrections_attempted": int(before != 0),
             "corrections_applied": steps,
+            "line_search_trials": trials,
+            "accepted_scale": accepted_scale,
             "free_residual_before": before,
             "free_residual_after": after,
             "residual_operator": "HEX20 Gauss virtual work, 40 decimal digits",

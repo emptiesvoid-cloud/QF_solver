@@ -36,6 +36,7 @@ from solveur.elements.solid.corotational_j2 import (
 )
 from solveur.elements.solid.hex8_eas_experimental import require_hex8_eas_scope
 from solveur.materials.factory import MaterialFactory
+from solveur.materials.solid_routes import require_linear_solid_response
 from solveur.materials.beam import BeamSectionMaterial
 from solveur.materials.laminate import LaminateShellMaterial
 from solveur.materials.solid import SolidConstitutiveMaterial
@@ -106,6 +107,8 @@ class StressPostProcessor:
         material_states: MaterialStateTable | None = None,
     ) -> list[dict[str, object]]:
         results: list[dict[str, object]] = []
+        if model.analysis.type not in {"nonlinear_static", "geometric_nonlinear_static"}:
+            require_linear_solid_response(model)
         require_hex8_eas_scope(model)
         for index, definition in enumerate(model.elements):
             spec = ElementRegistry.get(definition.type)
@@ -263,7 +266,7 @@ class StressPostProcessor:
         corotational_strain_limit: float = 0.05,
         corotational_formulation_id: str = LEGACY_COROTATIONAL_J2,
     ) -> dict[str, object]:
-        """Recover objective finite-kinematic J2 fields for a research path."""
+        """Recover finite-kinematic fields with the selected strain and stress measures."""
         if result_label == "corotational_j2":
             element_class = {
                 "TET4": CorotationalJ2Tet4Element,
@@ -557,13 +560,14 @@ class StressPostProcessor:
             nodal_results = _solid_nodal_results(
                 coords, nodes, result, float(result["von_mises"]), f"{result_label}_average"
             )
+        if result_label in {"total_lagrangian", "total_lagrangian_j2"}:
+            measures = {"strain_measure": "GREEN_LAGRANGE", "stress_measure": "SECOND_PIOLA_KIRCHHOFF"}
+            result.update(measures)
+            for item in (*points, *nodal_results):
+                item.update(measures)
         return {
             "element": index,
-            "type": (
-                f"{element_type}_TOTAL_LAGRANGIAN_J2"
-                if result_label == "total_lagrangian_j2"
-                else f"{element_type}_COROTATIONAL_J2"
-            ),
+            "type": f"{element_type}_{result_label.upper()}",
             "location": "integration_average",
             **result,
             "integration_points": points,
@@ -626,11 +630,10 @@ class StressPostProcessor:
         stress = element.stress(coords, local_u)
         state = _material_state(material, strain)
         integration_points = []
-        if states:
-            quadrature = element.nonlinear_integration_rule()
+        quadrature = element.constitutive_integration_rule(coords)
+        if hasattr(material, "stress_tangent_state"):
             quadrature_name = element.nonlinear_quadrature
         else:
-            quadrature = element.stiffness_integration_rule(coords)
             quadrature_name = "hammer" if len(quadrature) == 4 else "duffy_4"
         for point_index, (point, weight) in enumerate(quadrature):
             b_matrix, det_j = Tet10Element.b_matrix(coords, point)

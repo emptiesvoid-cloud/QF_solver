@@ -6,7 +6,7 @@ from typing import Any
 
 from solveur.elements.shell.mitc4 import ShellMaterial
 
-from solveur.materials.beam import BeamSectionMaterial
+from solveur.materials.beam import BeamSectionMaterial, resolve_beam_shear_modulus
 from solveur.materials.composite import OrthotropicLamina
 from solveur.materials.failure import PlyStrainAllowables, PlyStrengths
 from solveur.materials.laminate import ClassicalLaminate, LaminaPly, LaminateShellMaterial
@@ -25,15 +25,15 @@ class MaterialFactory:
     def create(data: dict[str, Any], *, coordinates: object | None = None) -> object:
         material_type = str(data.get("type", "")).lower()
         if material_type == "beam_isotropic":
-            if "G" in data:
-                shear_modulus = float(data["G"])
-            elif "nu" in data:
-                shear_modulus = float(data["E"]) / (2.0 * (1.0 + float(data["nu"])))
-            else:
-                raise ValueError("beam_isotropic requires G or nu.")
+            young = float(data["E"])
+            shear_modulus = resolve_beam_shear_modulus(
+                young,
+                G=float(data["G"]) if "G" in data else None,
+                nu=float(data["nu"]) if "nu" in data else None,
+            )
             reference = data.get("reference_vector")
             return BeamSectionMaterial(
-                E=float(data["E"]),
+                E=young,
                 G=shear_modulus,
                 A=float(data["A"]),
                 Iy=float(data["Iy"]),

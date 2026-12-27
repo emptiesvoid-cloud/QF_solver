@@ -68,7 +68,7 @@ def sampled_size(directories):
 
 def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, processes,
         stream_limit, total_limit, disk_floor, temporary_dirs=(), temporary_limit=268435456,
-        archive_dirs=(), archive_limit=67108864, rss_soft_limit=4294967296):
+        archive_dirs=(), archive_limit=67108864, rss_soft_limit=4294967296, cpu_cores=None):
     """Capture bounded streams and wait for an empty hard-limited Windows job."""
     if not argv or min(seconds, memory, processes, stream_limit, total_limit, disk_floor) <= 0:
         raise ValueError("command and limits must be positive")
@@ -91,8 +91,37 @@ def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, proc
         limits.BasicLimitInformation.LimitFlags = 0x00002000 | 0x00000200 | 0x00000008
         limits.BasicLimitInformation.ActiveProcessLimit = processes
         limits.JobMemoryLimit = memory
+        cpu = {}
+        if cpu_cores is not None:
+            available = sorted(psutil.Process().cpu_affinity())
+            logical = os.cpu_count()
+            if (type(cpu_cores) is not int or not logical or logical > 64
+                    or not 1 <= cpu_cores <= len(available) <= logical):
+                raise ValueError("unverified Windows processor topology")
+            mask = sum(1 << i for i in available[:cpu_cores])
+            limits.BasicLimitInformation.LimitFlags |= 0x10  # JOB_OBJECT_LIMIT_AFFINITY
+            limits.BasicLimitInformation.Affinity = mask
+            # ENABLE | HARD_CAP, in hundredths of one percent of total CPU.
+            rate = 10000 * cpu_cores // logical
+            setting = (win.W.DWORD * 2)(0x5, rate)
+            actual = (win.W.DWORD * 2)()
+            if not win.set_job(job, 15, C.byref(setting), C.sizeof(setting)):
+                raise C.WinError(C.get_last_error())
+            if not win.query_job(job, 15, C.byref(actual), C.sizeof(actual), None):
+                raise C.WinError(C.get_last_error())
+            if list(actual) != list(setting):
+                raise RuntimeError("CPU rate limit was not installed")
+            cpu = dict(cpu_rate=rate, cpu_affinity=mask, logical_processors=logical)
         if not win.set_job(job, 9, C.byref(limits), C.sizeof(limits)):
             raise C.WinError(C.get_last_error())
+        if cpu:
+            verified = win.EXTENDED()
+            if not win.query_job(job, 9, C.byref(verified), C.sizeof(verified), None):
+                raise C.WinError(C.get_last_error())
+            basic = verified.BasicLimitInformation
+            if (basic.LimitFlags & limits.BasicLimitInformation.LimitFlags != limits.BasicLimitInformation.LimitFlags
+                    or basic.Affinity != mask or basic.ActiveProcessLimit != processes or verified.JobMemoryLimit != memory):
+                raise RuntimeError("unverified Windows job limits")
         out_read, out_write = os.pipe()
         err_read, err_write = os.pipe()
         null_fd = os.open(os.devnull, os.O_RDONLY)
@@ -207,7 +236,7 @@ def run(argv, *, cwd, environment, output_dir, disk_paths, seconds, memory, proc
         measured = win.EXTENDED()
         if not win.query_job(job, 9, C.byref(measured), C.sizeof(measured), None):
             raise C.WinError(C.get_last_error())
-        return {"exit_code": code.value, "stop_reason": stop_reason,
+        return {**cpu, "exit_code": code.value, "stop_reason": stop_reason,
                 "elapsed_seconds": time.monotonic() - started, "active_processes_after": state.ActiveProcesses,
                 "peak_sampled_process_count": peak_active, "peak_job_commit_bytes": measured.PeakJobMemoryUsed,
                 "job_commit_limit_bytes": measured.JobMemoryLimit, "active_process_limit": processes,

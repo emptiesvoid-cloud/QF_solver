@@ -7,6 +7,11 @@ import numpy as np
 from solveur.materials.beam import BeamSectionMaterial
 
 
+_AUTO_REFERENCE_SWITCH = 0.9
+_AUTO_REFERENCE_BAND = 1.0e-8
+_REFERENCE_MIN_SINE = 1.0e-12
+
+
 class Beam2Element:
     """Linear 3D Timoshenko beam with six degrees of freedom per node."""
 
@@ -22,20 +27,33 @@ class Beam2Element:
         values = self._coordinates(coords)
         axis = values[1] - values[0]
         length = float(np.linalg.norm(axis))
-        if length <= 1.0e-14:
-            raise ValueError("Invalid BEAM2 length; nodes must be distinct.")
+        if not np.isfinite(length) or length <= 1.0e-14:
+            raise ValueError("Invalid BEAM2 length; nodes must be distinct and the length finite.")
         e1 = axis / length
         if self.material.reference_vector is None:
-            reference = np.array([0.0, 1.0, 0.0])
-            if abs(float(np.dot(reference, e1))) > 0.9:
+            alignment = abs(float(e1[1])) - _AUTO_REFERENCE_SWITCH
+            section = self.material
+            # Near the historical switch, roundoff can swap the section's principal axes.
+            if abs(alignment) <= _AUTO_REFERENCE_BAND and (
+                section.Iy != section.Iz or section.kappa_y != section.kappa_z
+            ):
+                raise ValueError("BEAM2 automatic section orientation is ambiguous; prescribe reference_vector.")
+            if alignment > _AUTO_REFERENCE_BAND:
                 reference = np.array([0.0, 0.0, 1.0])
+            else:
+                reference = np.array([0.0, 1.0, 0.0])
         else:
             reference = np.asarray(self.material.reference_vector, dtype=float)
-        transverse = reference - float(np.dot(reference, e1)) * e1
-        norm = float(np.linalg.norm(transverse))
-        if norm <= 1.0e-12:
-            raise ValueError("BEAM2 reference_vector must not be parallel to the beam axis.")
-        e2 = transverse / norm
+            # Scale before taking the norm so finite directions of any magnitude work.
+            reference = reference / np.max(np.abs(reference))
+            reference = reference / np.linalg.norm(reference)
+        normal = np.cross(e1, reference)
+        sine = float(np.linalg.norm(normal))
+        if sine <= _REFERENCE_MIN_SINE:
+            raise ValueError("BEAM2 reference_vector must not be parallel or nearly parallel to the beam axis.")
+        # Rebuild both transverse axes to remove loss of orthogonality near collinearity.
+        e2 = np.cross(normal / sine, e1)
+        e2 /= np.linalg.norm(e2)
         e3 = np.cross(e1, e2)
         return np.vstack((e1, e2, e3))
 
@@ -84,7 +102,7 @@ class Beam2Element:
         matrix: np.ndarray = np.zeros((12, 12), dtype=float)
         linear = np.array([[2.0, 1.0], [1.0, 2.0]], dtype=float)
         self._add_block(matrix, (0, 6), self.material.density * self.material.A * length / 6.0 * linear)
-        self._add_block(matrix, (3, 9), self.material.density * self.material.J * length / 6.0 * linear)
+        self._add_block(matrix, (3, 9), self.material.density * (self.material.Iy + self.material.Iz) * length / 6.0 * linear)
 
         hermite = np.array(
             [
@@ -116,21 +134,31 @@ class Beam2Element:
         local = transform @ np.asarray(global_displacement, dtype=float)
         if local.shape != (12,):
             raise ValueError("BEAM2 local displacement must contain 12 values.")
-        slope_y = (local[7] - local[1]) / length
-        slope_z = (local[8] - local[2]) / length
+
+        local_forces = self.local_stiffness(coords) @ local
+        # The exact static Timoshenko interpolation has non-linear rotations
+        # within a member. End-rotation averages include bending deformation.
+        # Recover effective shear from the elastic section resultants instead.
+        shear_forces = local_forces[[7, 8]]
+        effective_shear = shear_forces / np.array([
+            self.material.kappa_y * self.material.G * self.material.A,
+            self.material.kappa_z * self.material.G * self.material.A,
+        ])
         generalized_strain = np.array(
             [
                 (local[6] - local[0]) / length,
-                slope_y - 0.5 * (local[5] + local[11]),
-                slope_z + 0.5 * (local[4] + local[10]),
+                effective_shear[0],
+                effective_shear[1],
                 (local[9] - local[3]) / length,
                 (local[10] - local[4]) / length,
                 (local[11] - local[5]) / length,
             ],
             dtype=float,
         )
-        local_forces = self.local_stiffness(coords) @ local
+
         return {
+            "effective_shear_strain_local_yz": effective_shear.tolist(),
+            "elastic_shear_force_local_yz": shear_forces.tolist(),
             "local_frame": self.local_frame(coords).tolist(),
             "length": length,
             "local_displacement": local.tolist(),

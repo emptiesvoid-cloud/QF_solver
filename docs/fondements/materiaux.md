@@ -71,3 +71,23 @@ conventions, equations et demonstrations `0/90/+/-45 deg` sont detaillees dans
 stratifiees selectionnees et leurs resultantes sont disponibles dans des
 perimetres bornes; les indicateurs de rupture restent experimentaux et ne
 constituent pas une qualification generale des stratifies.
+
+
+## Élasticité non linéaire isotrope 3D
+
+La loi `nonlinear_isotropic_3d` est une élasticité à petites déformations,
+avec un terme cubique de coefficient `h`. Le vecteur de déformation utilise
+les cisaillements d'ingénieur dans l'ordre `xx, yy, zz, xy, yz, xz`.
+Les contraintes sont les composantes tensorielles correspondantes.
+Avec `W=diag(1,1,1,1/2,1/2,1/2)` et `q=e^T W e`, on obtient
+
+$$
+\psi=\tfrac12 e^T C e+\tfrac h4 q^2,\qquad
+\sigma=C e+hq W e,
+\qquad D=C+h\left(qW+2(W e)(W e)^T\right).
+$$
+
+Ainsi `q=||\varepsilon||_F^2`. La contrainte et la tangente sont conjuguées
+au travail des déformations d'ingénieur. Le terme non linéaire change pour
+les états comportant du cisaillement. Le cas `h=0` retrouve la loi linéaire.
+Cette modification ne concerne pas la loi de plasticité J2.

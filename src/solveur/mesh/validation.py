@@ -15,6 +15,7 @@ from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
 from solveur.elements.shell.frames import director_frame, rotation_subspace_is_invariant
 from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad
 from solveur.materials.factory import MaterialFactory
+from solveur.materials.solid_routes import require_linear_solid_response
 from solveur.mesh.constraint_validation import multipoint_constraint_errors
 from solveur.mesh.contact_validation import frictionless_contact_errors
 from solveur.mesh.quality import MeshQuality, MeshQualityThresholds
@@ -62,6 +63,11 @@ class MeshValidator:
         details = self._base_details(model)
         details["quality_thresholds"] = self.thresholds.to_dict()
         errors.extend(hex8_eas_scope_errors(model))
+        if any(element.type == "HEX8_EAS_EXPERIMENTAL" for element in model.elements):
+            warnings.append(
+                "HEX8_EAS_EXPERIMENTAL has no validated bending prediction for a single "
+                "element through the thickness. Check thickness refinement against an independent reference."
+            )
         self._check_nodes(model, errors)
         self._check_elements(model, errors, warnings)
         if model.analysis.type == "linear_static":
@@ -234,6 +240,8 @@ class MeshValidator:
                 entry["signed_volume"] <= self.thresholds.tet_min_signed_volume or invalid_tet10_jacobian
             ):
                 entry["quality_status"] = "FAIL"
+            elif entry.get("jacobian_certificate") in {"NONPOSITIVE", "UNRESOLVED"}:
+                entry["quality_status"] = "FAIL"
             elif element.type == "WEDGE6" and entry.get("quality_classification") == QUALITY_INVALID:
                 entry["quality_status"] = "FAIL"
             elif element.type == "WEDGE6" and entry.get("quality_classification") == QUALITY_WARNING:
@@ -286,6 +294,11 @@ class MeshValidator:
         warnings: list[str] = []
         if metrics["aspect_ratio"] > thresholds.mitc4_max_aspect_ratio:
             warnings.append(f"Element {index}: high MITC4 aspect ratio {metrics['aspect_ratio']:.3e}.")
+        if metrics["planarity"] > 128 * np.finfo(float).eps * metrics["edge_length_max"]:
+            warnings.append(
+                f"Element {index}: warped MITC4 uses a projected flat facet; "
+                "rigid-motion objectivity and moment transport are not validated."
+            )
         if metrics["planarity_ratio"] > thresholds.mitc4_max_planarity_ratio:
             warnings.append(
                 f"Element {index}: non-planar MITC4, normalized distance {metrics['planarity_ratio']:.3e}."
@@ -444,6 +457,11 @@ class MeshValidator:
 
     @staticmethod
     def _check_analysis_requirements(model: FiniteElementModel, errors: list[str]) -> None:
+        if model.analysis.type not in {"nonlinear_static", "geometric_nonlinear_static"}:
+            try:
+                require_linear_solid_response(model)
+            except ValueError as exc:
+                errors.append(str(exc))
         if model.analysis.type not in {"modal", "transient_dynamic", "harmonic_response"}:
             if model.analysis.type == "nonlinear_static":
                 for index, element in enumerate(model.elements):

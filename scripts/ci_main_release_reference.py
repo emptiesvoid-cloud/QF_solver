@@ -49,12 +49,13 @@ def profile_limits(name: str, plan: dict) -> list[str]:
     return [*result, "--scratch-bytes", str(scratch), "--artifact-bytes", str(artifacts)]
 
 
-def combine_reports(root: Path, evidence: Path, partitions: dict, env: dict[str, str], test_status: int) -> int:
+def combine_reports(root: Path, evidence: Path, partitions: dict, env: dict[str, str], test_status: int, *, output: Path | None = None) -> int:
     from coverage import CoverageData
 
     if set(partitions) != set(REVIEWED_LIMITS) or not all(partitions.values()):
         raise ValueError("coverage requires all six nonempty reference partitions")
-    data = root / ".coverage"
+    destination_root = output or root
+    data = destination_root / ".coverage"
     if data.exists():
         raise ValueError("refusing existing reference coverage data")
     suites = ET.Element("testsuites")
@@ -82,8 +83,9 @@ def combine_reports(root: Path, evidence: Path, partitions: dict, env: dict[str,
         raw.read()
         if not raw.has_arcs() or not raw.measured_files():
             raise ValueError(f"{name}: missing or empty branch coverage data")
-        destination = folder / f".coverage.{name}"
-        shutil.copyfile(source, destination)
+        destination = source if output else folder / f".coverage.{name}"
+        if not output:
+            shutil.copyfile(source, destination)
         inputs.append(str(destination))
 
     def report(*arguments):
@@ -91,10 +93,10 @@ def combine_reports(root: Path, evidence: Path, partitions: dict, env: dict[str,
                               cwd=root, env=env | {"COVERAGE_FILE": str(data)}, check=True)
 
     report("combine", "--keep", *inputs)
-    ET.ElementTree(suites).write(root / "junit.xml", encoding="utf-8", xml_declaration=True)
-    report("json", "--fail-under=0", "-o", "coverage.json")
-    report("xml", "--fail-under=0", "-o", "coverage.xml")
-    totals = json.loads((root / "coverage.json").read_text(encoding="utf-8"))["totals"]
+    ET.ElementTree(suites).write(destination_root / "junit.xml", encoding="utf-8", xml_declaration=True)
+    report("json", "--fail-under=0", "-o", str(destination_root / "coverage.json"))
+    report("xml", "--fail-under=0", "-o", str(destination_root / "coverage.xml"))
+    totals = json.loads((destination_root / "coverage.json").read_text(encoding="utf-8"))["totals"]
     count = totals["num_statements"] + totals["num_branches"]
     covered = totals["covered_lines"] + totals["covered_branches"]
     if count <= 0 or covered * 100 < count * 80:

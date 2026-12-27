@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import warnings
 from dataclasses import dataclass
 from typing import Literal
 
@@ -104,10 +105,20 @@ class MITC4Element:
         return np.kron(np.eye(4), T6)
 
     def project_to_local_midplane(self, coords_3d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        coords_3d = np.asarray(coords_3d, dtype=float)
+        if not np.all(np.isfinite(coords_3d)):
+            raise ValueError("MITC4 coordinates must be finite.")
         T = self.local_frame(coords_3d)
-        centroid = coords_3d.mean(axis=0)
-        coords_2d = ((coords_3d - centroid) @ T.T)[:, :2]
-        return T, coords_2d
+        centered = coords_3d - coords_3d.mean(axis=0)
+        projected = centered @ T.T
+        scale = float(np.max(np.linalg.norm(centered, axis=1), initial=0.0))
+        if np.max(np.abs(projected[:, 2]), initial=0.0) > 128 * np.finfo(float).eps * scale:
+            warnings.warn(
+                "Warped MITC4 uses a projected flat facet. Rigid-motion objectivity and "
+                "moment transport are not validated for this geometry.",
+                RuntimeWarning, stacklevel=2,
+            )
+        return T, projected[:, :2]
 
     def _check_jacobian(self, coords_2d: np.ndarray) -> None:
         dets = []

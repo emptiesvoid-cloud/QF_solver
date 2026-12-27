@@ -1,7 +1,8 @@
-# Example inputs in QF Solver 0.3.0
+# Example inputs in QF Solver 0.3.1
 
 Wheel data files are installed beneath the environment prefix, generally
 `<sys.prefix>/examples/`; obtain the prefix with `python -c "import sys; print(sys.prefix)"`.
+These examples carry forward the documented 0.3.0 routes. See the 0.3.0 erratum in the repository before reusing results from affected configurations.
 Copy an input to a working directory before use. Example availability and a
 completed analysis do not grant a general qualification.
 

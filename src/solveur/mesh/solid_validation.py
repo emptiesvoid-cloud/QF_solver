@@ -8,6 +8,7 @@ import numpy as np
 
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.hex8 import Hex8Element
+from solveur.elements.solid.hex_jacobian import hex_jacobian_status
 from solveur.elements.solid.hex8_eas_experimental import Hex8EASExperimentalElement
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.mesh.quality import MeshQuality
@@ -31,6 +32,8 @@ def quality_details(
             },
             warnings,
         )
+    if element_type in {"HEX8", "HEX8_L1_EXPERIMENTAL", "HEX8_EAS_EXPERIMENTAL"}:
+        return {"index": index, "type": element_type, "jacobian_certificate": hex_jacobian_status(coords)}, []
     if element_type != "HEX20":
         return None
     metrics = MeshQuality.hex20_metrics(coords)
@@ -48,7 +51,12 @@ def quality_details(
     # Keep rejection reports serializable when a quality metric is undefined.
     # Preserve the measured non-finite value in the geometry error message.
     reported_metrics = {key: value if np.isfinite(value) else None for key, value in metrics.items()}
-    return {"index": index, "type": element_type, **reported_metrics}, warnings
+    return {
+        "index": index,
+        "type": element_type,
+        "jacobian_certificate": hex_jacobian_status(coords),
+        **reported_metrics,
+    }, warnings
 
 
 def geometry_error(index: int, element_type: str, coords: np.ndarray) -> str | None:
