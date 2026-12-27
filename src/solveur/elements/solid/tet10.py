@@ -150,6 +150,9 @@ class Tet10Element:
     ) -> np.ndarray:
         """Evaluate the geometric Jacobian on a deterministic closed lattice."""
         coords = validate_coords_shape(coords, (10, 3), "TET10")
+        if points is None and cls is Tet10Element:
+            # One independent 3x3 Jacobian per original lattice point.
+            return np.linalg.det(_LATTICE_DERIVATIVES_T @ coords)
         samples = points or tetra_lattice_points(4)
         values = []
         for point in samples:
@@ -264,7 +267,7 @@ class Tet10Element:
     def stiffness(self, coords: np.ndarray, quadrature_order: int | None = None) -> np.ndarray:
         if self.corner_signed_volume(coords) <= 1.0e-14:
             raise ValueError("Invalid TET10 corner orientation or volume.")
-        stiffness = np.zeros((30, 30), dtype=float)
+        stiffness: np.ndarray = np.zeros((30, 30), dtype=float)
         for point, weight in self.stiffness_integration_rule(coords, quadrature_order):
             b, det_j = self.b_matrix(coords, point)
             stiffness += weight * det_j * (b.T @ self.material.elasticity_matrix @ b)
@@ -288,8 +291,8 @@ class Tet10Element:
         if self.corner_signed_volume(coords) <= 1.0e-14:
             raise ValueError("Invalid TET10 corner orientation or volume.")
         local_displacement = np.asarray(local_displacement, dtype=float)
-        internal = np.zeros(30, dtype=float)
-        tangent = np.zeros((30, 30), dtype=float)
+        internal: np.ndarray = np.zeros(30, dtype=float)
+        tangent: np.ndarray = np.zeros((30, 30), dtype=float)
         updated_states: list[dict[str, object]] = []
         rule = self.constitutive_integration_rule(coords)
         for point_index, (point, weight) in enumerate(rule):
@@ -310,7 +313,7 @@ class Tet10Element:
         if self.corner_signed_volume(coords) <= 1.0e-14:
             raise ValueError("Invalid TET10 corner orientation or volume.")
         require_positive_jacobian(coords)
-        mass = np.zeros((30, 30), dtype=float)
+        mass: np.ndarray = np.zeros((30, 30), dtype=float)
         identity = np.eye(3)
         for point, weight in tetra_duffy_rule(5):
             shape = self.shape_functions(point)
@@ -332,3 +335,10 @@ class Tet10Element:
     @staticmethod
     def von_mises(stress: np.ndarray) -> float:
         return von_mises_3d(stress)
+
+
+# Reference derivatives only. Geometry and determinant values are never retained.
+_LATTICE_DERIVATIVES_T = np.stack(
+    [Tet10Element.shape_derivatives_reference(point) for point in tetra_lattice_points(4)]
+).transpose(0, 2, 1)
+_LATTICE_DERIVATIVES_T.setflags(write=False)

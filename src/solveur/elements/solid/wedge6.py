@@ -189,11 +189,19 @@ class Wedge6Element:
     @classmethod
     def b_matrix(cls, coords: np.ndarray, point: tuple[float, float, float] | np.ndarray) -> tuple[np.ndarray, float]:
         cls.validate_geometry(coords)
-        jacobian = cls.jacobian(coords, point)
+        return cls._b_matrix_validated(coords, point)
+
+    @classmethod
+    def _b_matrix_validated(
+        cls, coords: np.ndarray, point: tuple[float, float, float] | np.ndarray
+    ) -> tuple[np.ndarray, float]:
+        """Use only within this call's certified geometry. Check detJ at the requested point."""
+        derivatives = cls.shape_derivatives_reference(point)
+        jacobian = derivatives.T @ cls._validated_coords(coords)
         determinant = float(np.linalg.det(jacobian))
         if determinant <= 0.0 or not np.isfinite(determinant):
             raise ValueError(f"WEDGE6_JACOBIAN_ORIENTATION_INVALID: detJ={determinant:.6e}.")
-        gradients = cls.shape_derivatives_reference(point) @ np.linalg.inv(jacobian).T
+        gradients = derivatives @ np.linalg.inv(jacobian).T
         return strain_displacement_from_gradients(gradients), determinant
 
     @classmethod
@@ -221,15 +229,13 @@ class Wedge6Element:
         else:
             raise ValueError(f"Unsupported WEDGE6 quadrature {quadrature!r}.")
         return tuple(
-            (point, float(weight), *cls.b_matrix(coords, point))
+            (point, float(weight), *cls._b_matrix_validated(coords, point))
             for point, weight in zip(points, weights, strict=True)
         )
 
     @classmethod
     def signed_volume(cls, coords: np.ndarray, quadrature: str = "production") -> float:
-        values = cls._validated_coords(coords)
-        cls.validate_geometry(values)
-        data = cls.integration_data(values, quadrature)
+        data = cls.integration_data(coords, quadrature)
         return float(sum(weight * determinant for _, weight, _, determinant in data))
 
     @classmethod
@@ -237,7 +243,7 @@ class Wedge6Element:
         return abs(cls.signed_volume(coords, quadrature))
 
     def stiffness(self, coords: np.ndarray, quadrature: str = "production") -> np.ndarray:
-        stiffness = np.zeros((self.dof_count, self.dof_count), dtype=float)
+        stiffness: np.ndarray = np.zeros((self.dof_count, self.dof_count), dtype=float)
         for _, weight, b_matrix, determinant in self.integration_data(coords, quadrature):
             stiffness += weight * determinant * (b_matrix.T @ self.material.elasticity_matrix @ b_matrix)
         return symmetrize(stiffness)
@@ -245,7 +251,7 @@ class Wedge6Element:
     def _mass_with_quadrature(self, coords: np.ndarray, quadrature: str) -> np.ndarray:
         if self.material.density <= 0.0:
             raise ValueError("WEDGE6 modal analysis requires a positive material density.")
-        mass = np.zeros((self.dof_count, self.dof_count), dtype=float)
+        mass: np.ndarray = np.zeros((self.dof_count, self.dof_count), dtype=float)
         identity = np.eye(3)
         for point, weight, _, determinant in self.integration_data(coords, quadrature):
             shape = self.shape_functions(point)
@@ -265,7 +271,7 @@ class Wedge6Element:
             raise ValueError("WEDGE6 modal analysis requires a positive material density.")
         values = self._validated_coords(coords)
         self.validate_geometry(values)
-        scalar_mass = np.zeros((self.node_count, self.node_count), dtype=float)
+        scalar_mass: np.ndarray = np.zeros((self.node_count, self.node_count), dtype=float)
         rule = zip(self.integration_points, self.integration_weights, strict=True) if _is_affine_prism(values) else _MASS_RULE
         for point, weight in rule:
             shape = self.shape_functions(point)
@@ -290,8 +296,8 @@ class Wedge6Element:
         displacement = np.asarray(local_displacement, dtype=float)
         if displacement.shape != (self.dof_count,):
             raise ValueError("WEDGE6 local displacement must have shape (18,).")
-        internal = np.zeros(self.dof_count, dtype=float)
-        tangent = np.zeros((self.dof_count, self.dof_count), dtype=float)
+        internal: np.ndarray = np.zeros(self.dof_count, dtype=float)
+        tangent: np.ndarray = np.zeros((self.dof_count, self.dof_count), dtype=float)
         updated_states: list[dict[str, object]] = []
         for point_index, (_, weight, b_matrix, determinant) in enumerate(self.integration_data(coords)):
             strain = b_matrix @ displacement

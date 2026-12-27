@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 from solveur.core.errors import InputValidationError
-from solveur.paths import PACKAGE_PARENT, project_path, project_root
+from solveur.paths import PACKAGE_PARENT, project_path, project_resource_roots, project_root
 
 if TYPE_CHECKING:
     from solveur.core.model import FiniteElementModel
@@ -127,13 +127,14 @@ class FormulaRegistry:
         orphans: list[str] = []
         issues: list[str] = []
         covered = 0
+        roots = project_resource_roots()
         for identifier in identifiers:
             record = self.formulas.get(identifier)
             if record is None:
                 orphans.append(identifier)
                 checks.append(ReadinessCheck(f"FORMULA-{identifier}", "FAIL", "formula record missing"))
                 continue
-            record_issues = self._record_issues(record, requirement_ids)
+            record_issues = self._record_issues(record, requirement_ids, roots)
             if record_issues:
                 issues.extend(f"{identifier}:{issue}" for issue in record_issues)
                 checks.append(ReadinessCheck(f"FORMULA-{identifier}", "FAIL", "; ".join(record_issues)))
@@ -157,18 +158,20 @@ class FormulaRegistry:
         )
 
     @staticmethod
-    def _record_issues(record: dict[str, object], requirement_ids: set[str]) -> list[str]:
+    def _record_issues(
+        record: dict[str, object], requirement_ids: set[str], roots: tuple[Path, ...] | None = None
+    ) -> list[str]:
         issues = [f"missing {field}" for field in FORMULA_LINK_FIELDS if not record.get(field)]
         requirement = str(record.get("requirement", ""))
         if requirement not in requirement_ids:
             issues.append(f"unknown requirement {requirement!r}")
-        document = _resolve_link(str(record.get("document", "")))
+        document = _resolve_link(str(record.get("document", "")), roots)
         if document is None:
             issues.append(f"missing document {record.get('document')!r}")
         elif str(record.get("section", "")) not in document.read_text(encoding="utf-8"):
             issues.append(f"missing section {record.get('section')!r}")
-        code_paths = [_resolve_link(str(path)) for path in _as_list(record.get("code"))]
-        test_paths = [_resolve_link(str(path)) for path in _as_list(record.get("tests"))]
+        code_paths = [_resolve_link(str(path), roots) for path in _as_list(record.get("code"))]
+        test_paths = [_resolve_link(str(path), roots) for path in _as_list(record.get("tests"))]
         if any(path is None for path in code_paths):
             issues.append("missing code path")
         if any(path is None for path in test_paths):
@@ -178,7 +181,7 @@ class FormulaRegistry:
             name = str(symbol).rsplit(".", 1)[-1]
             if not re.search(rf"\bdef\s+{re.escape(name)}\s*\(", code_text):
                 issues.append(f"missing function {symbol}")
-        reference = _resolve_link(str(record.get("reference", "")).split("#", 1)[0])
+        reference = _resolve_link(str(record.get("reference", "")).split("#", 1)[0], roots)
         if reference is None:
             issues.append(f"missing reference {record.get('reference')!r}")
         elif str(record.get("reference_id", "")) not in reference.read_text(encoding="utf-8"):
@@ -238,6 +241,7 @@ class QualificationRegistry:
         if scope not in scopes:
             allowed = ", ".join(self.scopes)
             raise InputValidationError(f"Unknown qualification scope {scope!r}; allowed: {allowed}.")
+        roots = project_resource_roots()
         scope_data = scopes[scope]
         scope_status = str(scope_data.get("status", "development"))
         identifiers = [str(value) for value in scope_data.get("requirements", [])]
@@ -279,11 +283,11 @@ class QualificationRegistry:
                 for relative in requirement.get(field, []):
                     relative_path = str(relative)
                     if field == "artifacts":
-                        exists, alias = self._artifact_path_exists(relative_path)
+                        exists, alias = self._artifact_path_exists(relative_path, roots)
                         if alias is not None:
                             artifact_aliases_used.append(f"{relative_path}->{alias}")
                     else:
-                        exists = _linked_path_exists(relative_path)
+                        exists = _linked_path(relative_path, roots).exists()
                     if not exists:
                         missing_paths.append(f"{identifier}:{field}:{relative}")
             if identifier.startswith(MECHANICAL_PREFIXES) and not requirement.get("independent_references"):
@@ -339,8 +343,8 @@ class QualificationRegistry:
             checks=tuple(checks),
         )
 
-    def _artifact_path_exists(self, relative: str) -> tuple[bool, str | None]:
-        direct = project_path(relative)
+    def _artifact_path_exists(self, relative: str, roots: tuple[Path, ...]) -> tuple[bool, str | None]:
+        direct = project_path(relative, roots=roots)
         if direct.exists():
             return True, None
         target = self.artifact_aliases.get(relative)
@@ -478,13 +482,9 @@ def model_traceability_summary(model: object) -> dict[str, Any]:
     }
 
 
-def _linked_path_exists(relative: str) -> bool:
-    return _linked_path(relative).exists()
-
-
-def _linked_path(relative: str) -> Path:
+def _linked_path(relative: str, roots: tuple[Path, ...] | None = None) -> Path:
     """Resolve source links to the corresponding module in an installed wheel."""
-    candidate = project_path(relative)
+    candidate = project_path(relative, roots=roots)
     parts = Path(relative).parts
     if not candidate.exists() and parts[:2] == ("src", "solveur") and ".." not in parts:
         return PACKAGE_PARENT.joinpath(*parts[1:])
@@ -512,8 +512,8 @@ def _resolve_registry_path(relative: str, registry_path: Path) -> Path:
     return (registry_path.parent / candidate).resolve()
 
 
-def _resolve_link(relative: str) -> Path | None:
-    candidate = _linked_path(relative)
+def _resolve_link(relative: str, roots: tuple[Path, ...] | None = None) -> Path | None:
+    candidate = _linked_path(relative, roots)
     return candidate if candidate.is_file() else None
 
 

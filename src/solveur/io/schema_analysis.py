@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from solveur.core.analyses.settings import DEFAULT_METHODS, SUPPORTED_METHODS, reduced_damping_projection_errors
 from solveur.core.analyses.dynamic_controls import validate_load_function
@@ -21,6 +21,45 @@ from solveur.materials.beam import resolve_beam_shear_modulus
 
 
 class JsonSchemaAnalysisMixin:
+    if TYPE_CHECKING:
+        # Hooks provided by JsonSchemaValidator when this mixin is composed.
+        _material_fields: dict[str, set[str]]
+
+        @staticmethod
+        def _reject_unknown(
+            path: str, value: Mapping[str, Any], allowed: set[str], errors: list[str], *, allow_extra: bool = False
+        ) -> None: ...
+
+        @staticmethod
+        def _require_fields(path: str, value: Mapping[str, Any], required: tuple[str, ...], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _require_any(path: str, value: Mapping[str, Any], names: tuple[str, ...], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _positive_number(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _nonnegative_number(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _positive_int(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _nonnegative_int(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_rayleigh(params: Mapping[str, Any], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_modal_damping_targets(params: Mapping[str, Any], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_load_table(value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_load_factors_by_load(value: Any, errors: list[str]) -> None: ...
+
     def _validate_materials(self, value: Any, errors: list[str]) -> set[str]:
         if not isinstance(value, Mapping):
             errors.append("materials must be an object keyed by material name.")
@@ -42,7 +81,7 @@ class JsonSchemaAnalysisMixin:
                 continue
             self._reject_unknown(path, material, allowed_fields, errors)
             if material_type == "beam_isotropic":
-                required = ("type", "E", "A", "Iy", "Iz", "J")
+                required: tuple[str, ...] = ("type", "E", "A", "Iy", "Iz", "J")
             elif material_type == "shell_isotropic":
                 required = ("type", "E", "nu", "t")
             elif material_type == "orthotropic_lamina":
@@ -201,8 +240,8 @@ class JsonSchemaAnalysisMixin:
             errors.append(f"analysis.type {analysis_type!r} is unsupported.")
             return
         if method is not None and method not in SUPPORTED_METHODS[analysis_type]:
-            allowed = ", ".join(SUPPORTED_METHODS[analysis_type])
-            errors.append(f"analysis.method {method!r} is unsupported for {analysis_type}; allowed: {allowed}.")
+            allowed_methods = ", ".join(SUPPORTED_METHODS[analysis_type])
+            errors.append(f"analysis.method {method!r} is unsupported for {analysis_type}; allowed: {allowed_methods}.")
         effective_method = method or DEFAULT_METHODS.get(analysis_type)
         errors.extend(
             validate_residual_flexibility_schema(
@@ -487,4 +526,4 @@ class JsonSchemaAnalysisMixin:
         try:
             validate_load_function(dict(params))
         except InputValidationError as exc:
-            errors.append(str(exc))
+            errors.extend(str(exc).splitlines())

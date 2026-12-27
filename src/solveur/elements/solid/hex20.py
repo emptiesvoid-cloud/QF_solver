@@ -85,7 +85,7 @@ class Hex20Element:
     def shape_functions(cls, point: tuple[float, float, float] | np.ndarray) -> np.ndarray:
         """Return the quadratic serendipity shape functions."""
         values_point = cls._validated_point(point)
-        values = np.zeros(20, dtype=float)
+        values: np.ndarray = np.zeros(20, dtype=float)
         for index, signs in enumerate(cls.node_signs):
             factors = 1.0 + signs * values_point
             values[index] = 0.125 * float(np.prod(factors)) * (float(signs @ values_point) - 2.0)
@@ -98,25 +98,23 @@ class Hex20Element:
     def shape_derivatives_reference(cls, point: tuple[float, float, float] | np.ndarray) -> np.ndarray:
         """Return derivatives with respect to the three reference coordinates."""
         values_point = cls._validated_point(point)
-        derivatives = np.zeros((20, 3), dtype=float)
+        derivatives: np.ndarray = np.zeros((20, 3), dtype=float)
         for index, signs in enumerate(cls.node_signs):
-            factors = 1.0 + signs * values_point
-            product = float(np.prod(factors))
+            # Multiply the complementary factors directly. Division by a
+            # product would be singular at corners and on element faces.
+            x, y, z = 1.0 + signs * values_point
+            product = float(x * y * z)
             linear = float(signs @ values_point) - 2.0
-            for axis in range(3):
-                other_product = float(np.prod(np.delete(factors, axis)))
-                derivatives[index, axis] = 0.125 * signs[axis] * (other_product * linear + product)
-        for index, (free_axis, fixed_axes, fixed_signs) in enumerate(cls.edge_data, start=8):
-            free_value = values_point[free_axis]
-            fixed_factors = {
-                axis: 1.0 + sign * values_point[axis]
-                for axis, sign in zip(fixed_axes, fixed_signs)
-            }
-            fixed_product = float(np.prod(tuple(fixed_factors.values())))
-            derivatives[index, free_axis] = -0.5 * fixed_product * free_value
-            for axis, sign in zip(fixed_axes, fixed_signs):
-                other = float(np.prod([fixed_factors[item] for item in fixed_axes if item != axis]))
-                derivatives[index, axis] = 0.25 * sign * other * (1.0 - free_value**2)
+            for axis, pair in enumerate((y * z, x * z, x * y)):
+                derivatives[index, axis] = 0.125 * signs[axis] * (float(pair) * linear + product)
+        for index, (free, (i, j), (si, sj)) in enumerate(cls.edge_data, start=8):
+            free_value = values_point[free]
+            fi = 1.0 + si * values_point[i]
+            fj = 1.0 + sj * values_point[j]
+            quadratic = 1.0 - free_value**2
+            derivatives[index, free] = -0.5 * float(fi * fj) * free_value
+            derivatives[index, i] = 0.25 * si * float(fj) * quadratic
+            derivatives[index, j] = 0.25 * sj * float(fi) * quadratic
         return derivatives
 
     @staticmethod
@@ -210,7 +208,7 @@ class Hex20Element:
         )
 
     def stiffness(self, coords: np.ndarray) -> np.ndarray:
-        stiffness = np.zeros((60, 60), dtype=float)
+        stiffness: np.ndarray = np.zeros((60, 60), dtype=float)
         with np.errstate(over="ignore", invalid="ignore"):
             for _, weight, b_matrix, determinant in self.integration_data(coords):
                 stiffness += weight * determinant * (b_matrix.T @ self.material.elasticity_matrix @ b_matrix)
@@ -228,8 +226,8 @@ class Hex20Element:
         displacement = np.asarray(local_displacement, dtype=float)
         if displacement.shape != (60,):
             raise ValueError("HEX20 local displacement must have shape (60,).")
-        internal = np.zeros(60, dtype=float)
-        tangent = np.zeros((60, 60), dtype=float)
+        internal: np.ndarray = np.zeros(60, dtype=float)
+        tangent: np.ndarray = np.zeros((60, 60), dtype=float)
         updated_states: list[dict[str, object]] = []
         for point_index, (_, weight, b_matrix, determinant) in enumerate(self.integration_data(coords)):
             strain = b_matrix @ displacement
@@ -254,7 +252,7 @@ class Hex20Element:
     def mass(self, coords: np.ndarray) -> np.ndarray:
         if self.material.density <= 0.0:
             raise ValueError("HEX20 modal analysis requires a positive material density.")
-        mass = np.zeros((60, 60), dtype=float)
+        mass: np.ndarray = np.zeros((60, 60), dtype=float)
         identity = np.eye(3)
         with np.errstate(over="ignore", invalid="ignore"):
             for point, weight, _, determinant in self.integration_data(coords):

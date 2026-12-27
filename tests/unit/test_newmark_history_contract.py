@@ -56,3 +56,26 @@ def test_partial_history_fallback_and_mutation():
         solver._dynamic_load(params, 1, 0.1, 2, 0.1, np.zeros(2), [np.ones(2)])
     with pytest.raises(InputValidationError):
         solver._load_definition(params)
+
+
+def test_split_declarations_and_numeric_boundaries():
+    base = json.loads((Path(__file__).parents[2] / "examples/tet4_transient_dynamic.json").read_text())
+    del base["analysis"]["load_function"]
+    table = [{"time": 0.0, "factor": -1e308}, {"time": 1e-32, "factor": 1e308}]
+    for reader in (lambda data: FiniteElementModel.from_raw(**data), JsonModelReader().from_dict):
+        for controls in (
+            {"load_table": table, "parameters": {"load_factors": [0.0]}},
+            {"load_factors": [0.0], "parameters": {"load_factors": [1.0]}},
+            {"load_factors": [True]}, {"load_factors": ["1.0"]}, {"load_factors": None},
+            {"load_table": [{"time": 0, "factor": 1}, {"time": -1, "factor": 2}]},
+            {"load_table": [{"time": 2**53, "factor": 0}, {"time": 2**53+1, "factor": 1}]},
+            {"load_function": "sine", "load_frequency_hz": float("inf")},
+            {"load_factors_by_load": None},
+        ):
+            with pytest.raises(InputValidationError):
+                reader({**base, "analysis": {**base["analysis"], **controls}})
+    solver = NewmarkDynamicSolver()
+    assert solver._load_factor({"load_table": table}, 1, 0.5e-32, 2, 0.5e-32) == 0.0
+    for sequence in ((1., -2.), np.array([1., -2.])):
+        model = FiniteElementModel.from_raw(**{**base, "analysis": {**base["analysis"], "load_factors": sequence}})
+        assert solver._load_factor(model.analysis.parameters, 5, 0.05, 5, 0.01) == -2.0

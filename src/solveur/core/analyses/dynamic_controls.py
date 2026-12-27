@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from numbers import Real
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, SupportsFloat, cast
 
 import numpy as np
 
@@ -104,8 +104,13 @@ def validate_load_function(params: dict[str, object]) -> None:
     source = global_load_source(params)
     if source == "load_factors":
         factors = params[source]
-        if not isinstance(factors, list) or not factors or not all(_finite_factor(v) for v in factors):
-            raise InputValidationError("Dynamic load_factors must be a non-empty list of finite numeric factors.")
+        if (
+            not isinstance(factors, (list, tuple, np.ndarray))
+            or (isinstance(factors, np.ndarray) and factors.ndim != 1)
+            or not len(factors)
+            or not all(_finite_factor(v) for v in factors)
+        ):
+            raise InputValidationError("Dynamic load_factors must be a non-empty sequence of finite numeric factors.")
         return
     if source == "load_table":
         table = params[source]
@@ -117,9 +122,10 @@ def validate_load_function(params: dict[str, object]) -> None:
                 raise InputValidationError("Dynamic load_table entries must contain exactly time and factor.")
             if not _finite_factor(item["time"]) or not _finite_factor(item["factor"]):
                 raise InputValidationError("Dynamic load_table values must be finite numbers.")
-            if item["time"] < 0 or item["time"] <= previous:
+            time = float(item["time"])
+            if time < 0 or time <= previous:
                 raise InputValidationError("Dynamic load_table times must be non-negative and strictly increasing.")
-            previous = item["time"]
+            previous = time
         return
     raw_kind = params.get("load_function", "constant")
     if not isinstance(raw_kind, str):
@@ -135,16 +141,21 @@ def validate_load_function(params: dict[str, object]) -> None:
         "half_sine_pulse": ("pulse_duration",),
         "linear_chirp": ("chirp_start_hz", "chirp_end_hz", "chirp_duration"),
     }.get(kind, ())
+    errors = []
     for key in required:
         if key not in params:
-            raise InputValidationError(f"Dynamic load_function {kind!r} requires {key}.")
+            errors.append(f"Dynamic load_function {kind!r} requires {key}.")
+            continue
         if not _finite_factor(params[key]):
-            raise InputValidationError(f"Dynamic parameter {key} must be finite and numeric.")
-        value = float(params[key])
+            errors.append(f"Dynamic parameter {key} must be finite and numeric.")
+            continue
+        value = float(cast(SupportsFloat, params[key]))
         allow_zero = key in {"load_frequency_hz", "chirp_start_hz"}
         if not np.isfinite(value) or value < 0.0 or (value == 0.0 and not allow_zero):
             qualifier = "non-negative" if allow_zero else "positive"
-            raise InputValidationError(f"Dynamic parameter {key} must be finite and {qualifier}.")
+            errors.append(f"Dynamic parameter {key} must be finite and {qualifier}.")
+    if errors:
+        raise InputValidationError("\n".join(errors))
 
 
 def normalized_load_histories(value: object, load_count: int | None = None) -> dict[str, list[Any]]:
@@ -231,8 +242,8 @@ def _positive_float(value: object, name: str) -> float:
 
 def _nonnegative_float(value: object, name: str) -> float:
     try:
-        result = float(value)
-    except (TypeError, ValueError) as exc:
+        result = float(cast(SupportsFloat, value))
+    except (TypeError, ValueError, OverflowError) as exc:
         raise InputValidationError(f"{name} must be a finite non-negative number.") from exc
     if not np.isfinite(result) or result < 0.0:
         raise InputValidationError(f"{name} must be a finite non-negative number.")

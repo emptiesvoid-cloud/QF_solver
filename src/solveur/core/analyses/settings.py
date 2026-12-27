@@ -102,6 +102,8 @@ class AnalysisSettings:
     def validate(self) -> None:
         if self.type == "transient_dynamic":
             validate_load_function(self.parameters)
+            if "load_factors_by_load" in self.parameters and self.parameters["load_factors_by_load"] is None:
+                raise InputValidationError("load_factors_by_load must be an object keyed by load index.")
         if self.type not in SUPPORTED_METHODS:
             raise ValueError(f"Unsupported analysis type {self.type!r}.")
         if self.method not in SUPPORTED_METHODS[self.type]:
