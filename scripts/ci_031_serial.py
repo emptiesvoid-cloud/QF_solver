@@ -41,7 +41,7 @@ def windows(stage, folder, command, source):
     require(image.is_file() and image.stat().st_size == volume["image_bytes"] <= lim["scratch_bytes"]
             and shutil.disk_usage(scratch).total == volume["size"] and 0 < volume["size"] <= lim["scratch_bytes"]
             and not any(scratch.iterdir()), "nonempty or unverified WP13 volume")
-    allow = {"SYSTEMROOT", "PATH", "PATHEXT", "COMSPEC", "USERPROFILE", "APPDATA", "LOCALAPPDATA",
+    allow = {"SYSTEMROOT", "PATH", "PATHEXT", "COMSPEC", "USERPROFILE",
              "WINDIR", "PROGRAMFILES", "PROGRAMFILES(X86)", "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE"}
     env = {k: v for k, v in os.environ.items() if k.upper() in allow}
     env.update(PYTHONUTF8="1", MPLCONFIGDIR=str(scratch / "matplotlib"))
