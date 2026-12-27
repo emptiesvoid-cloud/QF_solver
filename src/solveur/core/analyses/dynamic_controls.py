@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import math
+from numbers import Real
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, SupportsFloat, cast
 
 import numpy as np
 
@@ -80,10 +81,56 @@ def rayleigh_damping_definition(
     )
 
 
+def global_load_source(params: dict[str, object]) -> str:
+    """Select the global fallback once, rejecting competing declarations."""
+    declared = [key for key in ("load_function", "load_table", "load_factors") if key in params]
+    if len(declared) > 1:
+        raise InputValidationError(
+            "Declare only one global dynamic load history: load_function, load_table or load_factors."
+        )
+    return declared[0] if declared else "load_function"
+
+
+def _finite_factor(value: object) -> bool:
+    if not isinstance(value, Real) or isinstance(value, (bool, np.bool_)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def validate_load_function(params: dict[str, object]) -> None:
-    if any(key in params for key in ("load_table", "load_factors")):
+    source = global_load_source(params)
+    if source == "load_factors":
+        factors = params[source]
+        if (
+            not isinstance(factors, (list, tuple, np.ndarray))
+            or (isinstance(factors, np.ndarray) and factors.ndim != 1)
+            or not len(factors)
+            or not all(_finite_factor(v) for v in factors)
+        ):
+            raise InputValidationError("Dynamic load_factors must be a non-empty sequence of finite numeric factors.")
         return
-    kind = str(params.get("load_function", "constant")).lower()
+    if source == "load_table":
+        table = params[source]
+        if not isinstance(table, list) or not table:
+            raise InputValidationError("Dynamic load_table must be a non-empty list.")
+        previous = -math.inf
+        for item in table:
+            if not isinstance(item, dict) or set(item) != {"time", "factor"}:
+                raise InputValidationError("Dynamic load_table entries must contain exactly time and factor.")
+            if not _finite_factor(item["time"]) or not _finite_factor(item["factor"]):
+                raise InputValidationError("Dynamic load_table values must be finite numbers.")
+            time = float(item["time"])
+            if time < 0 or time <= previous:
+                raise InputValidationError("Dynamic load_table times must be non-negative and strictly increasing.")
+            previous = time
+        return
+    raw_kind = params.get("load_function", "constant")
+    if not isinstance(raw_kind, str):
+        raise InputValidationError("Dynamic load_function must be a string.")
+    kind = raw_kind.lower()
     supported = {"constant", "linear_ramp", "sine", "half_sine_pulse", "linear_chirp"}
     if kind not in supported:
         raise InputValidationError(
@@ -94,17 +141,21 @@ def validate_load_function(params: dict[str, object]) -> None:
         "half_sine_pulse": ("pulse_duration",),
         "linear_chirp": ("chirp_start_hz", "chirp_end_hz", "chirp_duration"),
     }.get(kind, ())
+    errors = []
     for key in required:
         if key not in params:
-            raise InputValidationError(f"Dynamic load_function {kind!r} requires {key}.")
-        try:
-            value = float(params[key])
-        except (TypeError, ValueError) as exc:
-            raise InputValidationError(f"Dynamic parameter {key} must be numeric.") from exc
+            errors.append(f"Dynamic load_function {kind!r} requires {key}.")
+            continue
+        if not _finite_factor(params[key]):
+            errors.append(f"Dynamic parameter {key} must be finite and numeric.")
+            continue
+        value = float(cast(SupportsFloat, params[key]))
         allow_zero = key in {"load_frequency_hz", "chirp_start_hz"}
         if not np.isfinite(value) or value < 0.0 or (value == 0.0 and not allow_zero):
             qualifier = "non-negative" if allow_zero else "positive"
-            raise InputValidationError(f"Dynamic parameter {key} must be finite and {qualifier}.")
+            errors.append(f"Dynamic parameter {key} must be finite and {qualifier}.")
+    if errors:
+        raise InputValidationError("\n".join(errors))
 
 
 def normalized_load_histories(value: object, load_count: int | None = None) -> dict[str, list[Any]]:
@@ -140,13 +191,7 @@ def validate_per_load_factors(value: object, load_count: int) -> None:
             raise InputValidationError(
                 f"load_factors_by_load[{index}] must be a non-empty list."
             )
-        try:
-            factors = np.asarray(raw_factors, dtype=float)
-        except (TypeError, ValueError, OverflowError) as exc:
-            raise InputValidationError(
-                f"load_factors_by_load[{index}] must contain numeric factors."
-            ) from exc
-        if factors.ndim != 1 or not np.all(np.isfinite(factors)):
+        if not all(_finite_factor(factor) for factor in raw_factors):
             raise InputValidationError(
                 f"load_factors_by_load[{index}] must contain finite scalar factors."
             )
@@ -197,8 +242,8 @@ def _positive_float(value: object, name: str) -> float:
 
 def _nonnegative_float(value: object, name: str) -> float:
     try:
-        result = float(value)
-    except (TypeError, ValueError) as exc:
+        result = float(cast(SupportsFloat, value))
+    except (TypeError, ValueError, OverflowError) as exc:
         raise InputValidationError(f"{name} must be a finite non-negative number.") from exc
     if not np.isfinite(result) or result < 0.0:
         raise InputValidationError(f"{name} must be a finite non-negative number.")

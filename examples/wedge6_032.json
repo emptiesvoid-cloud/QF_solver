@@ -1,0 +1,17 @@
+{
+  "analysis": {"type": "linear_static", "method": "direct"},
+  "nodes": [
+    [0, 0, 0], [1, 0, 0], [0, 1, 0],
+    [0, 0, 1], [2, 0, 1], [0, 3, 1]
+  ],
+  "elements": [{"type": "WEDGE6", "nodes": [0, 1, 2, 3, 4, 5], "material": "solid"}],
+  "materials": {
+    "solid": {"type": "isotropic_3d", "E": 100.0, "nu": 0.25, "density": 7.0}
+  },
+  "fixed_dofs": [
+    {"node": 0, "dofs": ["UX", "UY", "UZ"]},
+    {"node": 1, "dofs": ["UX", "UY", "UZ"]},
+    {"node": 2, "dofs": ["UX", "UY", "UZ"]}
+  ],
+  "loads": [{"node": 3, "dof": "UZ", "value": 1.0}]
+}

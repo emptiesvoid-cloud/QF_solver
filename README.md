@@ -21,6 +21,17 @@ can trace how a result was obtained and decide whether the evidence fits your mo
 **Stable release** · [QF Solver 0.3.1](https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.3.1)
 · 27 December 2026 · Python 3.10+
 
+> **Newmark and WEDGE6 users of 0.3.1** · Use only one global load history.
+> If you supplied both a table and a factor sequence, the recorded source can
+> disagree with the applied force. [Check affected histories](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.1-erratum.md).
+> Recheck mass-dependent results for tapered or warped prisms against the
+> [WEDGE6 mass analysis](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/wedge6-032.md).
+
+**In development** · [0.3.2 changes and examples](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2.md)
+· [Single-thread benchmarks across eight element families](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/performance/0.3.2.md).
+These measurements cover 135 to 1,188 degrees of freedom on one Windows host.
+The published package is still 0.3.1.
+
 > **Using historical results?** QF Solver 0.3.1 corrects stress recovery, nonlinear
 > convergence and dynamic load validation. Review earlier TET10 nodal fields and
 > curved meshes, small-load Newton runs, Newmark histories and Rayleigh targets,
@@ -104,7 +115,7 @@ gives the baseline inventory through 0.3.0. Read it with the
 | --- | --- |
 | [TET4 and TET10](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c001) | Four-node constant-strain and ten-node quadratic tetrahedra. Curved TET10 requires valid geometry and route-specific quadrature. |
 | [HEX8 and HEX20](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c003) | Trilinear and quadratic serendipity bricks. Check distortion, locking and through-thickness refinement. The regular HEX20 pure-bending acceptance covers one mesh and load vector. |
-| [WEDGE6 and mixed solids](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c005) | Six-node prism with bounded modal evidence and an experimental static route. Selected conforming TET4/WEDGE6/HEX8 meshes have their own records. |
+| [WEDGE6 and mixed solids](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c005) | Six-node prism with bounded modal evidence and an experimental static route. Selected conforming TET4/WEDGE6/HEX8 meshes have their own records. Check sensitivity to shear locking in bending. |
 | [BEAM2](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c018) | Two-node spatial Timoshenko beam with axial strain, bending, transverse shear and torsion for compatible prismatic isotropic sections. Check local section axes. Uniform torsion has no warping degree of freedom. |
 | [MITC3 and MITC4](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c020) | Three-node triangular MITC3+ with condensed bubble rotations, and four-node quadrilateral MITC4. Both are Reissner–Mindlin plate and shell formulations. Generic MITC3 routes remain experimental. Review shell normals, drilling constraints and rigid-motion energy on warped MITC4 facets. |
 
@@ -144,7 +155,7 @@ constraints before analysis.
 | [Linear statics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c033) | Constrained stiffness equations with recovery of support reactions. |
 | [Normal modes](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c036) | Generalized stiffness–mass eigenproblem. Bounded residual and mass-metric checks can be inconclusive. The retained eigenpairs do not establish spectral completeness. |
 | [Harmonic response](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c040) | Direct complex frequency response with compatible damping. Experimental modal superposition uses a compatible prepared system and retained basis. |
-| [Transient dynamics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c042) | Linear Newmark time integration in physical coordinates. Experimental modal Newmark advances the reduced system. Check time step, modal cutoff and load histories. |
+| [Transient dynamics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c042) | Linear Newmark time integration in physical coordinates. Experimental modal Newmark advances the reduced system. Check time step, modal cutoff and load histories. Per-load factor sequences override the global fallback for the specified loads. |
 | [Linear buckling](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c045) | Linearized eigenvalue stability analysis gives load factors and modes on supported models. Postbuckling requires a separate equilibrium path study. |
 | [Nonlinear statics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c046) | Residual and tangent assembly, full or modified Newton, line search and adaptive increments on supported routes. Trial material states commit on acceptance and roll back on rejection. Selected restart and experimental arc-length workflows have separate contracts. |
 

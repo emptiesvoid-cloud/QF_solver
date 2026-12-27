@@ -361,23 +361,17 @@ class SolverAudit:
         compact_post_results: list[dict[str, Any]] = []
         post_issue_checks: list[AuditCheck] = []
         post_check_counts = {"PASS": 0, "WARNING": 0, "FAIL": 0}
-        for post_result in post_results or []:
-            result_checks = _post_result_checks(post_result)
-            for check in result_checks:
-                if check.status in post_check_counts:
-                    post_check_counts[check.status] += 1
-            if any(check.status != "PASS" for check in result_checks):
-                compact_post_results.append(post_result)
-                post_issue_checks.extend(check for check in result_checks if check.status != "PASS")
-        global_checks = build_audit_checks(
-            analysis=model.analysis.type,
-            report=report,
-            boundary=boundary,
-            matrices=matrix_audits,
-            elements=[],
-            equilibrium=equilibrium_data,
-            post_results=(post_results or []) if detail == "values" and not compact else [],
-        )
+        # Full audits already emit every post check in build_audit_checks.
+        # Only compact output needs the separate issue list and aggregate counts.
+        if compact:
+            for post_result in post_results or []:
+                result_checks = _post_result_checks(post_result)
+                for check in result_checks:
+                    if check.status in post_check_counts:
+                        post_check_counts[check.status] += 1
+                if any(check.status != "PASS" for check in result_checks):
+                    compact_post_results.append(post_result)
+                    post_issue_checks.extend(check for check in result_checks if check.status != "PASS")
         checks = build_audit_checks(
             analysis=model.analysis.type,
             report=report,
@@ -407,6 +401,14 @@ class SolverAudit:
             diagnostic["export_size_estimate"] = size_estimate
             diagnostic["export_size_warning"] = size_warning
         if detail in {"summary", "diagnostic"}:
+            global_checks = build_audit_checks(
+                analysis=model.analysis.type,
+                report=report,
+                boundary=boundary,
+                matrices=matrix_audits,
+                elements=[],
+                equilibrium=equilibrium_data,
+            )
             counts = check_status_counts(global_checks)
             element_counts = element_diagnostic.get("element_check_counts", {})
             for status in ("PASS", "WARNING", "FAIL"):

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+from typing import SupportsFloat, cast
+
 import numpy as np
 
 from solveur.core.errors import InputValidationError
@@ -101,7 +104,7 @@ def tet10_result(
     if states:
         result = averaged_result
         result["material_state"] = {
-            "model": str(integration_points[0].get("material_state", {}).get("model", "path_dependent")),
+            "model": str(cast(dict[str, object], integration_points[0].get("material_state", {})).get("model", "path_dependent")),
             "source": "committed_integration_point_average",
         }
         result_stress = np.asarray(result["stress"], dtype=float)
@@ -146,8 +149,7 @@ def hex8_result(
     """Recover the integrated result for a HEX8 element."""
     element = Hex8Element(material)
     integration_points: list[dict[str, object]] = []
-    for point_index, point in enumerate(Hex8Element.integration_points):
-        b_matrix, determinant = element.b_matrix(coords, point)
+    for point_index, (point, _, b_matrix, determinant) in enumerate(element.integration_data(coords)):
         point_strain = b_matrix @ np.asarray(local_u, dtype=float)
         point_state = state_for_point(material, point_strain, states, point_index)
         point_stress = stress_from_state(point_state, material.stress_tangent(point_strain)[0])
@@ -280,10 +282,7 @@ def hex20_result(
     """Recover the integrated result for a HEX20 element."""
     element = Hex20Element(material)
     integration_points: list[dict[str, object]] = []
-    for point_index, (point, quadrature_weight) in enumerate(
-        zip(Hex20Element.integration_points, Hex20Element.integration_weights)
-    ):
-        b_matrix, determinant = element.b_matrix(coords, point)
+    for point_index, (point, quadrature_weight, b_matrix, determinant) in enumerate(element.integration_data(coords)):
         point_strain = b_matrix @ np.asarray(local_u, dtype=float)
         point_state = state_for_point(material, point_strain, states, point_index)
         point_stress = stress_from_state(point_state, material.stress_tangent(point_strain)[0])
@@ -361,7 +360,7 @@ def wedge6_result(
         sum(
             0.5
             * float(np.asarray(point["strain"], dtype=float) @ np.asarray(point["stress"], dtype=float))
-            * float(point["weight"])
+            * float(cast(SupportsFloat, point["weight"]))
             for point in integration_points
         )
     )
@@ -488,7 +487,7 @@ def solid_point_result(
 
 
 def average_solid_points(points: list[dict[str, object]]) -> dict[str, object]:
-    weights = np.asarray([float(point.get("weight", 1.0)) for point in points], dtype=float)
+    weights = np.asarray([float(cast(SupportsFloat, point.get("weight", 1.0))) for point in points], dtype=float)
     if np.sum(weights) <= 0.0:
         weights = np.ones(len(points), dtype=float)
     strain = weighted_average([point["strain"] for point in points], weights)
@@ -496,7 +495,7 @@ def average_solid_points(points: list[dict[str, object]]) -> dict[str, object]:
     result = solid_result(strain, stress)
     for key in ("equivalent_plastic_strain", "plastic_multiplier", "yield_function", "yield_stress"):
         if key in points[0]:
-            result[key] = float(np.average([float(point[key]) for point in points], weights=weights))
+            result[key] = float(np.average([float(cast(SupportsFloat, point[key])) for point in points], weights=weights))
     if "plastic_strain" in points[0]:
         result["plastic_strain"] = weighted_average(
             [point["plastic_strain"] for point in points], weights
@@ -506,7 +505,7 @@ def average_solid_points(points: list[dict[str, object]]) -> dict[str, object]:
 
 def solid_nodal_results(
     coords: np.ndarray,
-    node_indices: object,
+    node_indices: Iterable[int],
     result: dict[str, object],
     von_mises: float,
     method: str,
