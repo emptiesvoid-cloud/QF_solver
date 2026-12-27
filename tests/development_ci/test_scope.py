@@ -85,6 +85,17 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(ci.inspect(self.base, target)["profiles"], ["packaging", "release", "software"])
         self.assertIn("release", ci.inspect(self.base, self.base, branch="release/candidate")["profiles"])
 
+    def test_public_facades_route_numerical_contracts_without_fem_admission(self):
+        for path in ("src/solveur/api/public.py", "qf_solver.py"):
+            self.assertTrue(set(ci.MECHANICS) <= ci.classify(path))
+        for path in ("src/solveur/compat/mitc4/cli.py", "mitc4_solver.py"):
+            self.assertIn("structures", ci.classify(path))
+        self.write("src/solveur/api/public.py", "VALUE = 1\n")
+        target = self.commit("public facade")
+        plan = ci.inspect(self.base, target)
+        self.assertEqual(set(plan["mechanics"]), set(ci.MECHANICS))
+        self.assertFalse(plan["witness"])
+
     def test_event_requires_ordered_parents_and_checks_the_integrated_tree(self):
         self.git("checkout", "-b", "docs/edit")
         self.write("README.md", "# PR edit\n")
