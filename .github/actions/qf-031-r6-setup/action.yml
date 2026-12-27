@@ -16,7 +16,7 @@ runs:
         GIT_CONFIG_VALUE_1: 'true'
       with:
         path: science
-        ref: f6d4732c6f2cea9f62f49892cd84a4239a03d77e
+        ref: 1412c3550d2f51b490ecbe32698540001759b354
         # Full history is required for the frozen source and audited-base ancestry.
         fetch-depth: 0
         persist-credentials: false
@@ -30,8 +30,8 @@ runs:
         git -C governance config core.autocrlf false
         git -C science config core.autocrlf false
         git -C science config core.longpaths true
-        test "$(git -C science rev-parse HEAD)" = f6d4732c6f2cea9f62f49892cd84a4239a03d77e
-        test "$(git -C science rev-parse 'HEAD^{tree}')" = 61af6b5567932aad09f4011f01fd6ab70bf0616f
+        test "$(git -C science rev-parse HEAD)" = 1412c3550d2f51b490ecbe32698540001759b354
+        test "$(git -C science rev-parse 'HEAD^{tree}')" = d957b0cc576a3dee56b9b210baa5667743a7bed7
         test -z "$(git -C science status --porcelain --untracked-files=all)"
     - name: Install runtime libraries for the reference and site
       if: runner.os == 'Linux' && inputs.python != '3.10'

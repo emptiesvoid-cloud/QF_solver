@@ -1,4 +1,4 @@
-name: QF 0.3.1 R9 protected reference
+name: QF 0.3.1 R10 protected reference
 on:
   pull_request:
     branches: [working_0.3.1]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qf-031-single-r9
+  group: qf-031-single-r10
   cancel-in-progress: false
 
 jobs:
@@ -14,10 +14,10 @@ jobs:
     if: >-
       github.repository == 'emptiesvoid-cloud/QF_solver' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.head.ref == 'ci/qf-031-final-governance' &&
-      github.event.pull_request.base.sha == '72b87c2d4cecebfa8386ac5167546b5ebdef0877' &&
-      github.event.number == 228 && github.event.after == github.event.pull_request.head.sha &&
-      github.event.before == '15f581cfeacae53aab8d4b30d2743ec83d898ba4' &&
+      github.event.pull_request.head.ref == 'ci/qf-031-post-audit' &&
+      github.event.pull_request.base.sha == '98eaf8069e66f4328f7823b25fccd2b16d3e4770' &&
+      github.event.number == 231 && github.event.after == github.event.pull_request.head.sha &&
+      github.event.before == '1412c3550d2f51b490ecbe32698540001759b354' &&
       github.actor == 'emptiesvoid-cloud' && github.run_attempt == '1'
     strategy:
       fail-fast: false
