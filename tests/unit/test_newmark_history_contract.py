@@ -46,8 +46,8 @@ def test_partial_history_fallback_and_mutation():
     solver = NewmarkDynamicSolver()
     params = {"load_table": [{"time": 0, "factor": 1}], "load_factors_by_load": {"0": [2]}}
     np.testing.assert_array_equal(
-        solver._dynamic_load(params, 1, 0.1, 2, 0.1, np.zeros(2), [np.array([2., 0]), np.array([0, 3.])]),
-        [4., 3.],
+        solver._dynamic_load(params, 1, 0.1, 2, 0.1, np.zeros(2), [np.array([2.0, 0]), np.array([0, 3.0])]),
+        [4.0, 3.0],
     )
     assert solver._load_definition(params) == "per_load_factors"
     assert solver._load_definition({**params, "load_factors_by_load": {}}) == "load_table"
@@ -66,9 +66,11 @@ def test_split_declarations_and_numeric_boundaries():
         for controls in (
             {"load_table": table, "parameters": {"load_factors": [0.0]}},
             {"load_factors": [0.0], "parameters": {"load_factors": [1.0]}},
-            {"load_factors": [True]}, {"load_factors": ["1.0"]}, {"load_factors": None},
+            {"load_factors": [True]},
+            {"load_factors": ["1.0"]},
+            {"load_factors": None},
             {"load_table": [{"time": 0, "factor": 1}, {"time": -1, "factor": 2}]},
-            {"load_table": [{"time": 2**53, "factor": 0}, {"time": 2**53+1, "factor": 1}]},
+            {"load_table": [{"time": 2**53, "factor": 0}, {"time": 2**53 + 1, "factor": 1}]},
             {"load_function": "sine", "load_frequency_hz": float("inf")},
             {"load_factors_by_load": None},
         ):
@@ -76,6 +78,6 @@ def test_split_declarations_and_numeric_boundaries():
                 reader({**base, "analysis": {**base["analysis"], **controls}})
     solver = NewmarkDynamicSolver()
     assert solver._load_factor({"load_table": table}, 1, 0.5e-32, 2, 0.5e-32) == 0.0
-    for sequence in ((1., -2.), np.array([1., -2.])):
+    for sequence in ((1.0, -2.0), np.array([1.0, -2.0])):
         model = FiniteElementModel.from_raw(**{**base, "analysis": {**base["analysis"], "load_factors": sequence}})
         assert solver._load_factor(model.analysis.parameters, 5, 0.05, 5, 0.01) == -2.0

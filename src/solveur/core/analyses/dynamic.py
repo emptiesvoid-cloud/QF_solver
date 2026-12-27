@@ -187,9 +187,9 @@ class NewmarkDynamicSolver:
         for step in range(restart_step + 1, steps + 1):
             time = step * dt
             factor = self._load_factor(params, step, time, steps, dt)
-            component_factors = self._component_load_factors(params, step, time, steps, dt, len(load_vectors))
+            component_factors = component_load_factors(params.get("load_factors_by_load"), len(load_vectors), step, factor)
             force = sum(
-                (factor * vector for factor, vector in zip(component_factors, load_vectors, strict=True)),
+                (amplitude * vector for amplitude, vector in zip(component_factors, load_vectors, strict=True)),
                 np.zeros_like(loads),
             )
             reduced_force = reducer.reduce_load(force)

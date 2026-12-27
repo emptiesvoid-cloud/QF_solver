@@ -55,6 +55,11 @@ def observations(model, result):
         method=result.method,
         mesh=result.mesh_report.status,
         checks=digest([c.to_dict() for c in result.audit.checks]),
+        traceability=digest(result.audit.qualification.get("traceability", {})),
+        maturity=digest(result.audit.qualification.get("maturity", {})),
+        check_count=len(result.audit.checks),
+        element_audits=len(result.audit.element_audits),
+        post_results=len(result.audit.post_results),
         iterations=result.solver.get("iterations"),
         refinements=result.solver.get("direct_refinement_iterations"),
     )
