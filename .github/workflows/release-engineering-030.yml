@@ -311,7 +311,7 @@ jobs:
     - name: Install controlled documentation dependencies
       run: python -m pip install -r science/requirements/baseline-docs.txt
     - name: Measure isolated witnesses and retain individual failures
-      run: python -B governance/scripts/ci_031_targeted.py run
+      run: python -B governance/scripts/ci_031_completion.py run
 
     - name: Preserve separate evidence, never a release receipt
       if: always()
