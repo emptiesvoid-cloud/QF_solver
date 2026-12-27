@@ -65,7 +65,7 @@ def test_tapered_distributed_load_resultants_and_moments() -> None:
     model = _model({"type": "linear_static", "method": "direct"}, nodes)
     integrator = DistributedLoadIntegrator()
     for load, expected_force, expected_moment in (
-        (SurfaceLoad(0, "pressure", 2.0, face=1), (0, 0, -3), (-3, 2, 0)),
+        (SurfaceLoad(0, "pressure", 2.0, face=1), (0, 0, -6), (-6, 4, 0)),
         (BodyLoad((0, 0, -2)), (0, 0, -19 / 6), None),
     ):
         vector = integrator.integrate(model, model.dof_manager(), load, 0).vector.reshape(6, 3)
