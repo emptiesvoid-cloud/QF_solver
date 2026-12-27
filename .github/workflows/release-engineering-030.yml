@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       remaining_031:
-        description: Record only unstarted public documentation after 52003979789, without a release verdict
+        description: 0.3.1 signed targeted recovery on isolated measured volumes, without a release verdict
         required: false
         type: boolean
         default: false
@@ -280,7 +280,7 @@ jobs:
         if-no-files-found: warn
 
   remaining-031:
-    name: Unstarted 0.3.1 documentation only, engineering remains failed
+    name: Isolated corrective checks on frozen source
     if: inputs.remaining_031 && !inputs.compose_031 && github.repository == 'emptiesvoid-cloud/QF_solver' && github.run_attempt == 1 && inputs.release_031_sha == github.sha && !inputs.execute_engineering && github.ref == 'refs/heads/ci/qf-031-final-governance'
     environment: qf-031-engineering
     permissions:
@@ -310,17 +310,14 @@ jobs:
         python: '3.13'
     - name: Install controlled documentation dependencies
       run: python -m pip install -r science/requirements/baseline-docs.txt
-    - name: Record remaining documentation evidence
-      run: python -B governance/scripts/ci_031_composition.py remaining documentation
+    - name: Measure isolated witnesses and retain individual failures
+      run: python -B governance/scripts/ci_031_targeted.py run
 
     - name: Preserve separate evidence, never a release receipt
       if: always()
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
-        name: qf031-doc-only-${{ github.run_id }}-1
-        path: |
-          ${{ runner.temp }}/qf031-ext/proof
-          ${{ runner.temp }}/qf031-ext/*/pytest.log
-          ${{ runner.temp }}/qf031-ext/*/supervisor.json
+        name: qf031-targeted-${{ github.run_id }}-1
+        path: ${{ runner.temp }}/qf031-ext/
         retention-days: 14
         if-no-files-found: error

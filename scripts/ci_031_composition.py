@@ -194,8 +194,9 @@ def admit(tmp, remaining=False):
     envelope = json.loads(base64.b64decode(env["QF_COMPOSE_ENVELOPE"], validate=True), object_pairs_hook=unique_keys)
     m = verify_signed(envelope, p)
     head = rev(ROOT, "HEAD")
-    factory = remaining_manifest if remaining else dispatch
-    base = TAIL_HEAD if remaining else p["parent"]
+    from ci_031_targeted import PARENT, manifest
+    factory = manifest if remaining else dispatch
+    base = PARENT if remaining else p["parent"]
     equal(m, factory(head, int(env["GITHUB_RUN_ID"]), m["fast"]), "dispatch differs from PC admission")
     require(env["GITHUB_ACTOR"] == env["GITHUB_TRIGGERING_ACTOR"] == OWNER
             and env["GITHUB_WORKFLOW_REF"] == f"{REPOSITORY}/{PRODUCER}@{REF}"
