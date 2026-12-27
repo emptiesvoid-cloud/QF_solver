@@ -85,7 +85,8 @@ def artifact(spec, job_names, steps):
         return {name: z.read(name) for name in names if not name.endswith("/")}
 
 
-def check_reference(spec, manifest):
+def original_ledger(spec):
+    """Authenticate R5 as run. This does not transfer it to a new source."""
     require(spec["event"] == "pull_request" and spec["workflow"] == WORKFLOW
             and spec["name"] == f"qf031-finish-{spec['run_id']}-1", "reference producer")
     equal(spec, profile()["reference"], "only original R5")
@@ -106,6 +107,11 @@ def check_reference(spec, manifest):
     counts = ledger["coverage"]
     require(0 < counts["total"] and counts["total"] >= counts["covered"]
             and counts["covered"] * 100 >= 80 * counts["total"], "invalid combined coverage receipt")
+    return ledger
+
+
+def check_reference(spec, manifest):
+    ledger = original_ledger(spec)
     require(manifest["transfer"] == "ACCEPT_EXACT_SOURCE_EVIDENCE_ONLY" and manifest["science"] == SCIENCE
             and manifest["tests"] == TESTS, "unapproved transfer")
     if rev(ROOT, "HEAD^{tree}") != rev(ROOT, spec["head"] + "^{tree}"):

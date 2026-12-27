@@ -211,7 +211,12 @@ def admit(tmp, remaining=False):
         prior_failure()
     require(not git(ROOT, "status", "--porcelain") and sha(ROOT/PRODUCER) == m["workflow_sha256"], "checkout")
     subprocess.run([sys.executable, "-B", "scripts/check_privacy_diff.py", "--base", base], cwd=ROOT, check=True)
-    reuse(p, check_reference(p["reference"], m))
+    if remaining:
+        from ci_031_checks import original_ledger
+        require(m["transfer"] == "R5_HISTORICAL_ONLY", "no implicit R5 transfer")
+        original_ledger(p["reference"])
+    else:
+        reuse(p, check_reference(p["reference"], m))
     verify_fast(m["fast"], head, p)
     save(tmp/"admission.json", envelope)
 
