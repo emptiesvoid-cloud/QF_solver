@@ -55,8 +55,7 @@ class MeshValidator:
     """Validate model references, dofs and element geometry before solving."""
     def __init__(self, thresholds: MeshQualityThresholds | None = None) -> None:
         self.thresholds = thresholds or MeshQualityThresholds()
-        self._quality_cache_key: tuple[Any, ...] | None = None
-        self._quality_cache_value: tuple[list[dict[str, Any]], tuple[str, ...]] | None = None
+        self._quality_cache: tuple[tuple[Any, ...], list[dict[str, Any]], tuple[str, ...]] | None = None
 
     def validate(self, model: FiniteElementModel) -> MeshReport:
         errors: list[str] = []
@@ -175,8 +174,9 @@ class MeshValidator:
 
     def _element_quality_details(self, model: FiniteElementModel, warnings: list[str]) -> list[dict[str, Any]]:
         cache_key = self._quality_cache_fingerprint(model)
-        if cache_key == self._quality_cache_key and self._quality_cache_value is not None:
-            cached_details, cached_warnings = self._quality_cache_value
+        cached = self._quality_cache
+        if cached is not None and cache_key == cached[0]:
+            _, cached_details, cached_warnings = cached
             warnings.extend(cached_warnings)
             return deepcopy(cached_details)
 
@@ -249,10 +249,9 @@ class MeshValidator:
             entry["quality_warnings"] = local_warnings
             warnings.extend(local_warnings)
             details.append(entry)
-        self._quality_cache_key = cache_key
-        # MeshReport exposes mutable lists and nested diagnostics. Keep
-        # the cached copy private even on the first validation of a mesh.
-        self._quality_cache_value = (deepcopy(details), tuple(warnings[warning_start:]))
+        # Build the private copy before publishing the complete entry. A failed
+        # copy or a nested reader must never see a new key with stale diagnostics.
+        self._quality_cache = (cache_key, deepcopy(details), tuple(warnings[warning_start:]))
         return details
     def _quality_cache_fingerprint(self, model: FiniteElementModel) -> tuple[Any, ...]:
         node_digest = hashlib.sha256(np.ascontiguousarray(model.nodes, dtype=np.float64).tobytes()).hexdigest()

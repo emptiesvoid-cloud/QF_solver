@@ -146,6 +146,23 @@ def test_resume_identity_distinguishes_changed_operators():
             _validate_restart(state, signature, ndof, 3, 0.01, 0.25, 0.5)
 
 
+def _shell_strip(family):
+    path = Path(__file__).parents[2] / "examples" / f"{family.lower()}_shell_static.json"
+    data = json.loads(path.read_bytes())
+    # Only the first panel is too slender. Keep the 192 DOFs above
+    # the small-model rank-check limit to isolate mesh diagnostics.
+    data["nodes"] = [[x, y, 0] for x in [0, *range(12, 27)] for y in (0, 1)]
+    data["elements"] = []
+    for i in range(0, 30, 2):
+        a, b, c, d = i, i + 2, i + 3, i + 1
+        panels = [[a, b, c, d]] if family == "MITC4" else [[a, b, c], [a, c, d]]
+        data["elements"].extend({"type": family, "nodes": panel, "material": "skin"} for panel in panels)
+    data["loads"] = [{"node": 31, "dof": "UZ", "value": -1.0}]
+    data["fixed_dofs"][1]["node"] = 1
+    data["verification_profile"] = "qualification"
+    return JsonModelReader().from_dict(data)
+
+
 def test_published_report_cannot_mutate_the_quality_cache(monkeypatch):
     from solveur.core.assembly.assembler import GlobalAssembler
 
@@ -154,20 +171,7 @@ def test_published_report_cannot_mutate_the_quality_cache(monkeypatch):
 
     monkeypatch.setattr(GlobalAssembler, "assemble_stiffness", no_assembly)
     for family in ("MITC3", "MITC4"):
-        path = Path(__file__).parents[2] / "examples" / f"{family.lower()}_shell_static.json"
-        data = json.loads(path.read_bytes())
-        # Only the first panel is too slender. Keep the 192 DOFs above
-        # the small-model rank-check limit to isolate mesh diagnostics.
-        data["nodes"] = [[x, y, 0] for x in [0, *range(12, 27)] for y in (0, 1)]
-        data["elements"] = []
-        for i in range(0, 30, 2):
-            a, b, c, d = i, i + 2, i + 3, i + 1
-            panels = [[a, b, c, d]] if family == "MITC4" else [[a, b, c], [a, c, d]]
-            data["elements"].extend({"type": family, "nodes": panel, "material": "skin"} for panel in panels)
-        data["loads"] = [{"node": 31, "dof": "UZ", "value": -1.0}]
-        data["fixed_dofs"][1]["node"] = 1
-        data["verification_profile"] = "qualification"
-        model = JsonModelReader().from_dict(data)
+        model = _shell_strip(family)
         validator = MeshValidator()
         expected = MeshValidator().validate(model)
         assert expected.status == "FAIL" and expected.errors
@@ -228,3 +232,47 @@ def test_newmark_grid_aliases_and_split_controls_agree():
         model.analysis.parameters["dt"] = 0.125
         with pytest.raises(InputValidationError):
             _validated_newmark_parameters(model.analysis.parameters)
+
+
+def test_quality_cache_publishes_key_and_diagnostics_together(monkeypatch):
+    from solveur.core.assembly.assembler import GlobalAssembler
+    from solveur.mesh import validation
+
+    def no_assembly(*args, **kwargs):
+        pytest.fail("The mesh witness must stay on the validation path.")
+
+    monkeypatch.setattr(GlobalAssembler, "assemble_stiffness", no_assembly)
+    outcomes = {}
+    for family in ("MITC3", "MITC4"):
+        good = _shell_strip(family)
+        good.nodes[:2, 0] = 11.0
+        bad = _shell_strip(family)
+        expected = MeshValidator().validate(bad)
+        assert expected.status == "FAIL" and expected.errors
+        for interrupted in (True, False):
+            validator = MeshValidator()
+            assert validator.validate(good).status == "PASS"
+            observed = []
+
+            def interleave(value):
+                # Stop exactly between computing and publishing a new report.
+                # A nested read models a second caller without scheduler timing.
+                patch.undo()
+                if interrupted:
+                    raise MemoryError("interrupted snapshot")
+                observed.append(validator.validate(bad))
+                return validation.deepcopy(value)
+
+            with monkeypatch.context() as patch:
+                patch.setattr(validation, "deepcopy", interleave)
+                if interrupted:
+                    with pytest.raises(MemoryError, match="interrupted snapshot"):
+                        validator.validate(bad)
+                else:
+                    observed.append(validator.validate(bad))
+            observed.append(validator.validate(bad))
+            outcomes[family, interrupted] = [
+                report.status for report in observed if report.to_dict() != expected.to_dict()
+            ]
+            assert validator.validate(good).status == "PASS"
+    assert not any(outcomes.values()), outcomes
