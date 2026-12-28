@@ -22,6 +22,7 @@ from solveur.core.analyses.dynamic_controls import (
     global_load_source,
     normalized_load_histories,
     rayleigh_damping_definition,
+    serializable_load_controls,
     validate_load_function as _validate_load_function,
     validate_per_load_factors,
 )
@@ -708,7 +709,11 @@ def _checkpoint_signature_payload(model: FiniteElementModel) -> dict[str, object
         "contacts": [asdict(contact) for contact in model.contacts],
         "loads": [asdict(load) for load in model.loads],
         "distributed_loads": [asdict(load) for load in model.distributed_loads],
-        "analysis": {"type": model.analysis.type, "method": model.analysis.method, "parameters": parameters},
+        "analysis": {
+            "type": model.analysis.type,
+            "method": model.analysis.method,
+            "parameters": serializable_load_controls(parameters),
+        },
     }
 
 

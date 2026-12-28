@@ -81,3 +81,30 @@ def test_split_declarations_and_numeric_boundaries():
     for sequence in ((1.0, -2.0), np.array([1.0, -2.0])):
         model = FiniteElementModel.from_raw(**{**base, "analysis": {**base["analysis"], "load_factors": sequence}})
         assert solver._load_factor(model.analysis.parameters, 5, 0.05, 5, 0.01) == -2.0
+
+
+def test_numeric_history_snapshots_preserve_identity_and_mutation(tmp_path):
+    from solveur.api.public import load_model, save_model
+    from solveur.core.analyses.dynamic import _checkpoint_signature_payload
+    from solveur.io.dynamic_checkpoint import NpzDynamicCheckpointStore
+
+    raw = json.loads((Path(__file__).parents[2] / "examples/newmark_history_contract.json").read_text())
+    raw["analysis"] = {"type": "transient_dynamic", "method": "newmark", "steps": 2, "load_factors": [0.0, 1.0]}
+    model = FiniteElementModel.from_raw(**raw)
+    store = NpzDynamicCheckpointStore()
+    original = store.signature(_checkpoint_signature_payload(model))
+    values = np.array([0.0, 1.0], dtype=np.float32)
+    model.analysis.parameters["load_factors"] = values
+    path = tmp_path / "array.json"
+    save_model(model, path)
+    assert load_model(path).analysis.parameters["load_factors"] == [0.0, 1.0]
+    assert store.signature(_checkpoint_signature_payload(model)) == original
+    assert model.analysis.parameters["load_factors"] is values
+    values[1] = -1.0
+    assert store.signature(_checkpoint_signature_payload(model)) != original
+    model.analysis.parameters["load_factors_by_load"] = {np.int64(0): [np.float32(0.5)]}
+    save_model(model, path)
+    assert load_model(path).analysis.parameters["load_factors_by_load"] == {"0": [0.5]}
+    values[0] = np.nan
+    with pytest.raises(InputValidationError):
+        save_model(model, path)

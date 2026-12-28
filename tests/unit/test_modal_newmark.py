@@ -1185,3 +1185,31 @@ def test_result_rejects_complex_values_in_real_time_state() -> None:
     complex_state = result.displacements.astype(np.complex128) + 1j
     with pytest.raises(ValueError, match="must not contain complex values"):
         replace(result, displacements=complex_state)
+
+
+def test_orphan_override_refused_before_modal_preparation(monkeypatch) -> None:
+    def must_not_prepare(*args, **kwargs):
+        pytest.fail("A bad load index must be rejected before assembly")
+
+    monkeypatch.setattr(PreparedDynamicSystem, "prepare", must_not_prepare)
+    for load, index in ((None, "0"), (1.0, "1")):
+        model = _model(family="TET4", load=load, steps=2, extra_parameters={"load_factors_by_load": {index: [2]}})
+        with pytest.raises(InputValidationError, match="load_factors_by_load"):
+            ModalNewmarkTransientSolver().solve(model, source_sha=_SOURCE_SHA)
+
+
+def test_full_basis_preserves_chirp_and_numpy_factors() -> None:
+    for history in (
+        {"load_function": "linear_chirp", "chirp_start_hz": 1.0, "chirp_end_hz": 25.0, "chirp_duration": 0.02},
+        {"load_factors": np.array([0.0, 2.0, -0.5], dtype=np.float32)},
+    ):
+        model = _model(family="TET4", mode_count=None, load=0.25, dt=0.002, steps=8, extra_parameters=history)
+        prepared, basis = _prepared_basis(model)
+        modal = _run(model, prepared=prepared, basis=basis)
+        direct_model = copy.deepcopy(model)
+        direct_model.analysis = replace(direct_model.analysis, method="newmark")
+        direct = solve_model(direct_model)
+        assert basis.is_full_basis and np.linalg.norm(direct.displacements) > 0.0
+        for field in ("displacements", "velocities", "accelerations"):
+            np.testing.assert_allclose(getattr(modal, field), getattr(direct, field), rtol=1e-8, atol=1e-10)
+        assert modal.solver["physical_free_relative_error"] <= 1e-7
