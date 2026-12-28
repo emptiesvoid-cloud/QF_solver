@@ -1,0 +1,27 @@
+{
+  "schema": "qf-candidate-resources/1",
+  "releases": {
+    "0.3.2": {
+      "base": "0.3.1",
+      "data_files": {
+        "examples": {
+          "patterns": ["examples/*.json", "examples/wp_d02_dynamic_stress.py"],
+          "added": ["examples/newmark_history_contract.json", "examples/wedge6_032.json"],
+          "removed": []
+        }
+      },
+      "package_data": {},
+      "hash_changes": {
+        "examples/newmark_history_contract.json": {
+          "before": null,
+          "after": "9d4cf7aa2bc3e464ec1078f1466be0e5b3fea84db6b6e6b977a79205bf6a53e4"
+        },
+        "examples/wedge6_032.json": {
+          "before": null,
+          "after": "58f3afb93a373e1ef1a7eee4e521dae67bc722c538a5b93d5da00c2b820555fd"
+        }
+      },
+      "sdist_only": ["scripts/check_distribution_cell.py", "scripts/check_installed_distribution.py"]
+    }
+  }
+}
