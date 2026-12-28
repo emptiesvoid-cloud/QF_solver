@@ -22,7 +22,7 @@ def test_resource_inventory_rejects_mutations(monkeypatch: pytest.MonkeyPatch) -
     setuptools = config["tool"]["setuptools"]
     version = config["project"]["version"]
     read = resources._read_json
-    inventory = read(ROOT, "scripts/distribution_candidate_inventory.json")
+    inventory = read(ROOT, ".github/release-data/distribution-resources.json")
     current = resources.resolve_distribution_resources(ROOT, setuptools, version)
     if version == "0.3.2":
         from scripts.validate_032_resources import resolve_distribution_resources as previous
@@ -32,7 +32,7 @@ def test_resource_inventory_rejects_mutations(monkeypatch: pytest.MonkeyPatch) -
 
     def replace_inventory(value: dict) -> None:
         def read_modified(source: Path, name: str, digest: str | None = None) -> dict:
-            if name == "scripts/distribution_candidate_inventory.json":
+            if name == ".github/release-data/distribution-resources.json":
                 return value
             return read(source, name, digest)
 

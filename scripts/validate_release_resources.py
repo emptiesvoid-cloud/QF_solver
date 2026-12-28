@@ -62,7 +62,7 @@ def resolve_distribution_resources(
     entry["patterns"].remove(LOCATION + "/*.png")
     entry["files"].remove(IMAGE)
 
-    inventory = _read_json(source, "scripts/distribution_candidate_inventory.json")
+    inventory = _read_json(source, ".github/release-data/distribution-resources.json")
     require(set(inventory) == {"schema", "releases"} and inventory["schema"] == "qf-candidate-resources/1"
             and isinstance(inventory["releases"], dict) and version in inventory["releases"],
             "No reviewed resource contract for candidate")
