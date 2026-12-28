@@ -12,6 +12,11 @@ import numpy as np
 from solveur.core.errors import InputValidationError
 
 
+# Python permits these defaults. The strict input schema requires explicit values.
+NEWMARK_DEFAULT_DT = 0.01
+NEWMARK_DEFAULT_STEPS = 1
+
+
 @dataclass(frozen=True)
 class RayleighDampingDefinition:
     """Rayleigh coefficients and their traceable source."""
@@ -208,7 +213,10 @@ def serializable_load_controls(parameters: dict[str, Any]) -> dict[str, Any]:
     if isinstance(result.get("load_table"), list):
         validate_load_function(result)
         result["load_table"] = [{k: number(v) for k, v in row.items()} for row in result["load_table"]]
-    for key in ("load_frequency_hz", "pulse_duration", "chirp_start_hz", "chirp_end_hz", "chirp_duration"):
+    for key in (
+        "load_frequency_hz", "pulse_duration", "chirp_start_hz", "chirp_end_hz", "chirp_duration",
+        "time_step", "dt", "steps", "time_steps", "newmark_beta", "newmark_gamma",
+    ):
         if key in result:
             result[key] = number(result[key])
     return result
