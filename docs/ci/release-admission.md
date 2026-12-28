@@ -99,7 +99,7 @@ from the reconstructed plan. Its `files` object maps `mandate`,
 `zero_m2j_review`, `software_preflight`, `catalogue_review`,
 `composition_inventory`, `wheel` and `sdist` to the actual originals.
 Each reviewer reconstructs the request locally and compares its exact
-bytes with the proposed file before the Owner signs the event identity.
+bytes with the proposed file before the event identity is signed.
 
 ```sh
 python -B scripts/ci_release_reference.py request --source "$SOURCE" \
@@ -114,11 +114,34 @@ sensitive data before submission. The Owner marks the reviewed request
 ready. Validate the merge parents, tree, code owner approval on the exact
 head, live event, attempt, probe outputs and independent recollection.
 The unsigned observation in `verified.json` identifies the run. The Owner
-must validate the admission and supply the matching existing authentication
-material through the authorized protected channel. The proposed secret
+must validate the admission. The Owner or an explicitly delegated technical
+operator supplies the matching material through the protected channel. The secret
 references are `QF_REFERENCE_MANIFEST_JSON`, `QF_REFERENCE_MANIFEST_SIGNATURE`
 and `QF_REFERENCE_MANIFEST_AUTH_SECRET`. Never commit or log their contents.
-This procedure creates no environment, key or authorization.
+
+### Delegated reference authentication
+
+The Owner may authorize technical signing, provisioning, specific environment
+approvals and retirement in advance. Bind the original private mandate to
+`reviewed_sha256.mandate` in the request. Before approving the exact head,
+the Owner checks the mandate and its digest, including the repository, release,
+source and tests, producer, plan, catalogue, thresholds, validity window,
+remaining machine budget, zero M2-J and delegated actions. Require human
+CODEOWNER approval and the Owner's ready action. A local file, a digest alone
+or a successful check grants no authority. The first matching ready event
+consumes that request for one run and attempt 1. No retry, publication,
+scientific waiver or change to protections is delegated by this procedure.
+
+Reconstruct the live event and reconcile all five probes before signing.
+Check for pytest import name collisions within each planned batch. Use a
+dedicated random HMAC key independent of the contributor App. Verify locally
+before provisioning and again before each authorized admission. Serialize all
+writers to the protected environment. Preserve the same identity and key until
+the run ends and its receipts have been verified. Reconcile uncertain writes
+against the service before proceeding. Never replace unknown material or
+repeat an ambiguous approval. Retire only the campaign's own entries after
+verification. Preserve adverse results and require a new reviewed request
+after a failed attempt.
 
 Every supervised segment checks the live approval, event and authenticated
 manifest before it starts. Six protected jobs pass the previous ledger
