@@ -1219,7 +1219,7 @@ def test_modal_restart_accepts_equivalent_numeric_sequence_and_rejects_mutation(
     values = np.array([0.0, 2.0, -0.5], dtype=np.float32)
     checkpoint = tmp_path / "history.npz"
     model = _model(
-        family="TET4", mode_count=None, steps=8, dt=0.002, load=0.25,
+        family="TET4", mode_count=3, steps=8, dt=0.002, load=0.25,
         extra_parameters={
             "load_factors": values,
             "checkpoint_path": str(checkpoint),
@@ -1231,7 +1231,7 @@ def test_modal_restart_accepts_equivalent_numeric_sequence_and_rejects_mutation(
     restart = tmp_path / "history.step00000004.npz"
     assert restart.is_file()
     resumed = _model(
-        family="TET4", mode_count=None, steps=8, dt=0.002, load=0.25,
+        family="TET4", mode_count=3, steps=8, dt=0.002, load=0.25,
         extra_parameters={"load_factors": values.tolist(), "restart_from": str(restart)},
     )
     result = _run(resumed)
