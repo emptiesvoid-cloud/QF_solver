@@ -16,7 +16,25 @@ except ModuleNotFoundError:  # Python 3.10 compatibility.
 
 
 CONCEPT_DOI = "10.5281/zenodo.22697897"
-VERSION_RE = re.compile(r"\d+\.\d+\.\d+\Z")
+VERSION_RE = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
+# Candidate-specific editorial obligations live in data. Common publication
+# state checks apply to every candidate.
+CANDIDATE_CONTENT = {
+    "0.3.2": {
+        "ref": "working_0.3.2",
+        "warning": "Newmark and WEDGE6 users of 0.3.1",
+        "scope": (
+            "rejects competing global Newmark histories",
+            "corrects the consistent WEDGE6 mass for non-affine prisms",
+        ),
+        "links": (
+            "whats-new/0.3.2.md",
+            "whats-new/0.3.1-erratum.md",
+            "whats-new/wedge6-032.md",
+            "performance/0.3.2.md",
+        ),
+    },
+}
 DOI_RE = re.compile(r"10\.5281/zenodo\.(\d+)\Z")
 PUBLIC_PAGES = (
     "README.md",
@@ -158,6 +176,15 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
             notes = rf"\]\(https://github\.com/emptiesvoid-cloud/QF_solver/blob/[^/]+/docs/whats-new/{re.escape(version)}\.md\)"
             _require(re.search(notes, readme) is not None,
                      "README.md needs an absolute link to the candidate release notes", failures)
+        contract = CANDIDATE_CONTENT.get(version)
+        if contract is not None:
+            _require(f"> **{contract['warning']}**" in readme,
+                     "README.md must retain the candidate's historical user warnings", failures)
+            for phrase in contract["scope"]:
+                _require(phrase in normalized_readme, f"README.md must describe {phrase}", failures)
+            base = f"https://github.com/emptiesvoid-cloud/QF_solver/blob/{contract['ref']}/docs/"
+            for target in contract["links"]:
+                _require(f"]({base}{target})" in readme, f"README.md needs an absolute link to {target}", failures)
         _require(bool(published) and version not in published and not current,
                  "README.md must avoid an unverified current release claim and retain the released history", failures)
         for path, page in (("docs/index.md", index), ("capability index", capabilities)):
@@ -557,7 +584,7 @@ def check_publication_metadata(
 ) -> list[str]:
     """Validate release metadata against the explicitly selected publication phase."""
     failures: list[str] = []
-    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+    if not tag.startswith("v") or len(tag) > 65 or not VERSION_RE.fullmatch(tag[1:]):
         return ["release tag must be a stable vMAJOR.MINOR.PATCH tag"]
     version = tag[1:]
     if not VERSION_RE.fullmatch(version):

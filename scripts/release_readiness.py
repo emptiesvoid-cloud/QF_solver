@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 from typing import Any, Sequence
@@ -98,6 +99,14 @@ def _project_metadata(root: Path) -> dict[str, Any]:
 def _license_selected(root: Path, project: dict[str, Any]) -> bool:
     """Check the SPDX declaration and the corresponding license files."""
     license_metadata = project.get("license", {})
+    version = project.get("version")
+    if not isinstance(version, str) or len(version) > 64 or not re.fullmatch(
+        r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", version
+    ):
+        return False
+    # The combined licensing policy began with 0.3.1 and remains in force
+    # even if all references to the notices are accidentally removed.
+    combined_required = tuple(map(int, version.split("."))) >= (0, 3, 1)
     if not (root / "LICENSE").is_file():
         return False
     # Preserve the documentation license obligation even if its file was
@@ -112,7 +121,7 @@ def _license_selected(root: Path, project: dict[str, Any]) -> bool:
         notices = {"LICENSE", "LICENSE-DOCS", "NOTICE", "THIRD_PARTY_LICENSES.md"}
         # A separate documentation license requires the complete combined
         # declaration and notices, regardless of the package version.
-        if docs_license or license_metadata == "Apache-2.0 AND CC-BY-4.0":
+        if combined_required or docs_license or license_metadata == "Apache-2.0 AND CC-BY-4.0":
             return (
                 license_metadata == "Apache-2.0 AND CC-BY-4.0"
                 and set(license_files) == notices
@@ -122,7 +131,7 @@ def _license_selected(root: Path, project: dict[str, Any]) -> bool:
         return license_metadata == "Apache-2.0" and "LICENSE" in license_files
     if not isinstance(license_metadata, dict):
         return False
-    if docs_license:
+    if combined_required or docs_license:
         return False
     declared_file = str(license_metadata.get("file", ""))
     declared_text = str(license_metadata.get("text", "")).strip()

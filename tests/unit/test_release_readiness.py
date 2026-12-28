@@ -42,9 +42,12 @@ def test_license_contract_follows_distributed_notices_not_version(tmp_path: Path
     assert not check(tmp_path, project)
     (tmp_path / "LICENSE-DOCS").unlink()
     (tmp_path / "MANIFEST.in").write_text("include LICENSE-DOCS", encoding="utf-8")
-    assert not check(tmp_path, {"license": "Apache-2.0", "license-files": ["LICENSE"]})
+    apache = {"version": "0.3.0", "license": "Apache-2.0", "license-files": ["LICENSE"]}
+    assert not check(tmp_path, apache)
     (tmp_path / "MANIFEST.in").unlink()
-    assert check(tmp_path, {"license": "Apache-2.0", "license-files": ["LICENSE"]})
+    assert check(tmp_path, apache)
+    for version in ("0.3.1", "0.3.2", "0.4.0", "00.3.0", "0.3.0rc1", "", None):
+        assert not check(tmp_path, {**apache, "version": version})
     assert not check(tmp_path, project)
 
 
