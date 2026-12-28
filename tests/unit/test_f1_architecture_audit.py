@@ -5,6 +5,8 @@ import importlib
 import json
 from pathlib import Path
 
+from tests.helpers.release_expectations import RELEASE_INTENT
+
 
 ROOT = Path(__file__).resolve().parents[2]
 AUDIT_PATH = ROOT / "qualification" / "0_2_7" / "f1_architecture_audit.json"
@@ -68,7 +70,7 @@ def test_public_facades_and_maturity_boundaries_remain_explicit() -> None:
     # F1 is an immutable 0.2.7 snapshot; current runtime identity is a
     # separate release-surface contract.
     assert record["target_version"] == "0.2.7a0"
-    assert qf_solver.__version__ == "0.3.2"
+    assert qf_solver.__version__ == RELEASE_INTENT.candidate
     assert "solve_model" in qf_solver.__all__
     assert not hasattr(solveur, "solve_model")
     boundary = record["maturity_boundary"]

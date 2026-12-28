@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tests.helpers.release_expectations import RELEASE_INTENT
+
 import pytest
 
 
@@ -76,7 +78,7 @@ def test_candidate_version_registry_and_public_docs_are_aligned() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     from solveur.version import __version__
 
-    assert project["version"] == __version__ == "0.3.2"
+    assert project["version"] == __version__ == RELEASE_INTENT.candidate
     assert project["optional-dependencies"]["hdf5"] == ["h5py>=3.10"]
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert f'version: "{__version__}"' in citation
@@ -86,7 +88,7 @@ def test_candidate_version_registry_and_public_docs_are_aligned() -> None:
     assert project["urls"]["DOI"] == "https://doi.org/10.5281/zenodo.22697897"
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "QF Solver 0.3.1 corrects stress recovery" in readme
-    assert "QF Solver 0.3.2 is a bounded release" in readme
+    assert f"QF Solver {RELEASE_INTENT.candidate} is a bounded release" in readme
     assert "qf-solver==0.2.12" in readme
     assert "10.5281/zenodo.23214487" in readme
     assert "0.2.11 is a **candidate, not yet published**" not in readme

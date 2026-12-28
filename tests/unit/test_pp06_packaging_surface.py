@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from tests.helpers.release_expectations import RELEASE_INTENT
+
 try:
     import tomllib
 except ModuleNotFoundError:  # pragma: no cover - Python 3.10 compatibility
@@ -20,7 +22,7 @@ def _text(relative: str) -> str:
 def test_package_declares_complete_license_set_and_documentation_engine() -> None:
     project = tomllib.loads(_text("pyproject.toml"))["project"]
     assert project["name"] == "qf-solver"
-    assert project["version"] == "0.3.2"
+    assert project["version"] == RELEASE_INTENT.candidate
     assert set(project["license-files"]) == {"LICENSE", "LICENSE-DOCS", "NOTICE", "THIRD_PARTY_LICENSES.md"}
     docs = set(project["optional-dependencies"]["docs"])
     assert "mkdocs>=1.6,<2" in docs
