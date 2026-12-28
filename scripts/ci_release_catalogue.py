@@ -1,0 +1,193 @@
+"""Reconcile a release catalogue without running tests or granting admission.
+
+Collections are externally produced, source-bound inventories of exact pytest
+nodeids. Historical selections remain the authority for their original scope.
+The output is a proposal and requires independent review and authentication.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path, PurePosixPath
+
+NODE = re.compile(r"(tests/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+\.py)(?:::[A-Za-z0-9_]+)+(?:\[[^\r\n\x00]*\])?")
+SCHEMA = "qf-release-catalogue/1"
+
+
+def canonical(value: object) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def digest(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def git(root: Path, *args: str) -> bytes:
+    return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=root)
+
+
+def identity(root: Path) -> dict:
+    # Refuse dirty tracked inputs and untracked files. Ignored build output is
+    # not a source input and must never be imported by the collector.
+    if git(root, "status", "--porcelain=v1", "--untracked-files=all"):
+        raise ValueError("catalogue requires a clean source checkout")
+    return {key: git(root, "rev-parse", expr).decode().strip()
+            for key, expr in (("commit", "HEAD"), ("tree", "HEAD^{tree}"), ("src", "HEAD:src"))}
+
+
+def path_of(node: str) -> str:
+    match = NODE.fullmatch(node)
+    if not match:
+        raise ValueError(f"invalid nodeid: {node!r}")
+    return match[1]
+
+
+def module_digest(root: Path, name: str) -> str:
+    path = PurePosixPath(name)
+    if path.is_absolute() or ".." in path.parts or path.as_posix() != name:
+        raise ValueError(f"unsafe module path: {name}")
+    target = root.joinpath(*path.parts)
+    if target.is_symlink() or root.resolve() not in target.resolve().parents:
+        raise ValueError(f"unsafe module: {name}")
+    return digest(target.read_bytes())
+
+
+def check_serial(scope: dict, serial: dict) -> None:
+    """Verify all profile-based selections against their original R11 pins."""
+    for stage in serial["stages"]:
+        selection = stage["selection"]
+        if not selection.get("profile"):
+            continue
+        profile = scope["profiles"][selection["profile"]]
+        nodes = (profile["partitions"][selection["partition"]]
+                 if selection.get("partition") else profile["nodeids"])
+        if (len(nodes) != selection["count"]
+                or digest(json.dumps(nodes, separators=(",", ":"), ensure_ascii=False).encode())
+                != selection["ordered_json_sha256"]
+                or digest(("\n".join(sorted(nodes)) + "\n").encode()) != selection["sorted_lf_sha256"]):
+            raise ValueError(f"historical selection mismatch: {stage['stage']}")
+
+
+def build_catalogue(root: Path, historical_scope: dict, serial: dict,
+                    collection: dict, dispositions: dict) -> dict:
+    """Build a review proposal from exact source-bound collection observations.
+
+    Collection contains identity, modules {path: {sha256, nodeids}}, and a
+    collection_status of COMPLETE. Dispositions map each newly collected
+    node to {profile, partition, reason} or {exclude: reason}. Historical
+    nodeids may never disappear. Changed parameter IDs therefore require a
+    new independently reviewed baseline instead of an implicit rewrite.
+    """
+    check_serial(historical_scope, serial)
+    source = identity(root)
+    if collection.get("identity") != source or collection.get("collection_status") != "COMPLETE":
+        raise ValueError("collection is incomplete or bound to another source")
+    profiles = copy.deepcopy(historical_scope["profiles"])
+    if not profiles:
+        raise ValueError("empty historical scope")
+    modules = collection["modules"]
+    if not isinstance(modules, dict) or not modules:
+        raise ValueError("missing module collections")
+    old_nodes: set[str] = set()
+    required: set[str] = set()
+    for name, profile in profiles.items():
+        nodes = profile["nodeids"]
+        pins = profile["module_sha256"]
+        if len(set(nodes)) != len(nodes) or {path_of(n) for n in nodes} != set(pins):
+            raise ValueError(f"{name}: invalid historical inventory")
+        old_nodes.update(nodes)
+        parts = profile.get("partitions")
+        if parts is not None:
+            flattened = [n for part in parts.values() for n in part]
+            if len(flattened) != len(nodes) or set(flattened) != set(nodes):
+                raise ValueError(f"{name}: invalid historical partitions")
+        if not set(profile.get("optional_skips", {})) <= set(nodes):
+            raise ValueError(f"{name}: invalid historical omissions")
+        required.update(path for path, pin in pins.items() if module_digest(root, path) != pin)
+
+    # Every explicitly supplied observation must match the source, including
+    # modules not present in the baseline. No implicit guessing of parameters.
+    observed: set[str] = set()
+    for path, row in modules.items():
+        if module_digest(root, path) != row["sha256"]:
+            raise ValueError(f"collection module digest differs: {path}")
+        nodes = row["nodeids"]
+        if not isinstance(nodes, list) or not nodes or len(set(nodes)) != len(nodes):
+            raise ValueError(f"invalid collection for {path}")
+        if any(path_of(n) != path for n in nodes):
+            raise ValueError(f"collection path differs: {path}")
+        observed.update(nodes)
+    if not required <= set(modules):
+        raise ValueError(f"changed module collection missing: {sorted(required - set(modules))}")
+    expected_old = {n for n in old_nodes if path_of(n) in modules}
+    if not expected_old <= observed:
+        raise ValueError(f"historical nodeids missing: {sorted(expected_old - observed)}")
+    new_nodes = observed - old_nodes
+    if set(dispositions) != new_nodes:
+        raise ValueError("new node dispositions do not cover the collection exactly")
+
+    # Keep baseline order and partitions unchanged, appending only reviewed
+    # additions in their collected order. Exclusions remain visible.
+    for path, row in modules.items():
+        for node in row["nodeids"]:
+            if node not in new_nodes:
+                continue
+            decision = dispositions[node]
+            if set(decision) == {"exclude"} and isinstance(decision["exclude"], str) and decision["exclude"].strip():
+                continue
+            if (set(decision) != {"profile", "partition", "reason"}
+                    or not isinstance(decision["reason"], str) or not decision["reason"].strip()):
+                raise ValueError(f"invalid disposition: {node}")
+            name, partition = decision["profile"], decision["partition"]
+            if name not in profiles:
+                raise ValueError(f"unknown profile: {name}")
+            profile = profiles[name]
+            parts = profile.get("partitions")
+            if (parts is None and partition is not None) or (parts is not None and partition not in parts):
+                raise ValueError(f"unknown partition: {node}")
+            profile["nodeids"].append(node)
+            if parts is not None:
+                parts[partition].append(node)
+    for profile in profiles.values():
+        profile["module_sha256"] = {path: module_digest(root, path)
+                                    for path in sorted({path_of(n) for n in profile["nodeids"]})}
+    return {
+        "schema": SCHEMA, "state": "PROPOSAL_REQUIRES_REVIEW",
+        "identity": source, "historical_scope_sha256": digest(canonical(historical_scope)),
+        "historical_serial_sha256": digest(canonical(serial)),
+        "collection_sha256": digest(canonical(collection)),
+        "dispositions_sha256": digest(canonical(dispositions)),
+        "profiles": profiles, "dispositions": dispositions,
+    }
+
+
+def verify_catalogue(candidate: dict, root: Path, historical_scope: dict, serial: dict,
+                     collection: dict, dispositions: dict) -> None:
+    if candidate != build_catalogue(root, historical_scope, serial, collection, dispositions):
+        raise ValueError("catalogue differs from independently reconstructed proposal")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "scope", "serial", "collection", "dispositions"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--verify", type=Path)
+    args = parser.parse_args()
+    def read(path: Path) -> dict:
+        return json.loads(path.read_bytes())
+    inputs = (args.root.resolve(), read(args.scope), read(args.serial),
+              read(args.collection), read(args.dispositions))
+    if args.verify:
+        verify_catalogue(read(args.verify), *inputs)
+        print("PASS_PROPOSAL_RECONCILIATION_NO_AUTHORIZATION")
+    else:
+        print(json.dumps(build_catalogue(*inputs), indent=2, ensure_ascii=False, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
