@@ -6,7 +6,9 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
 from solveur.core.analyses.settings import DEFAULT_METHODS, SUPPORTED_METHODS, reduced_damping_projection_errors
-from solveur.core.analyses.dynamic_controls import validate_load_function
+from solveur.core.analyses.dynamic_controls import (
+    newmark_minimum_beta, validate_load_function, validate_newmark_declarations,
+)
 from solveur.core.errors import InputValidationError
 from solveur.core.analyses.residual_flexibility_config import validate_residual_flexibility_schema
 from solveur.io.laminate_schema import validate_laminate_plies
@@ -229,6 +231,10 @@ class JsonSchemaAnalysisMixin:
             if "load_factors_by_load" in params and "load_factors_by_load" in value:
                 errors.append("Declare load_factors_by_load only once in analysis or analysis.parameters.")
             if analysis_type == "transient_dynamic":
+                try:
+                    validate_newmark_declarations(value, params)
+                except InputValidationError as exc:
+                    errors.append(str(exc))
                 for key in ("load_function", "load_table", "load_factors"):
                     if key in params and key in value:
                         errors.append(f"Declare {key} only once in analysis or analysis.parameters.")
@@ -351,7 +357,7 @@ class JsonSchemaAnalysisMixin:
             beta = params.get("newmark_beta", 0.25)
             gamma = params.get("newmark_gamma", 0.5)
             if _is_number(beta) and _is_number(gamma):
-                minimum_beta = 0.25 * (float(gamma) + 0.5) ** 2
+                minimum_beta = newmark_minimum_beta(float(gamma))
                 if float(gamma) < 0.5 or float(beta) < minimum_beta:
                     errors.append(
                         "analysis Newmark parameters are not unconditionally stable; require "

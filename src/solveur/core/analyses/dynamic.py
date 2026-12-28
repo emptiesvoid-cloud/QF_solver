@@ -22,6 +22,9 @@ from solveur.core.analyses.dynamic_controls import (
     NEWMARK_DEFAULT_STEPS,
     component_load_factors,
     global_load_source,
+    interpolate_history,
+    newmark_minimum_beta,
+    validate_newmark_declarations,
     normalized_load_histories,
     rayleigh_damping_definition,
     serializable_load_controls,
@@ -658,15 +661,15 @@ def _factor_from_table(values: object, time: float) -> float:
         return table[-1][1]
     for left, right in zip(table, table[1:]):
         if left[0] <= time <= right[0]:
-            ratio = (time - left[0]) / (right[0] - left[0])
-            delta = right[1] - left[1]
-            if not math.isfinite(delta):
-                return float((1.0 - ratio) * left[1] + ratio * right[1])
-            return float(left[1] + ratio * delta)
+            return interpolate_history(left[0], left[1], right[0], right[1], time)
     return table[-1][1]
 
 
 def _validated_newmark_parameters(params: dict[str, Any]) -> tuple[float, int, float, float]:
+    validate_newmark_declarations(params)
+    for key in ("time_step", "dt", "newmark_beta", "newmark_gamma"):
+        if isinstance(params.get(key), (bool, np.bool_)):
+            raise InputValidationError(f"Newmark {key} must be numeric.")
     raw_steps = params.get("steps", params.get("time_steps", NEWMARK_DEFAULT_STEPS))
     if isinstance(raw_steps, (bool, np.bool_)) or not isinstance(raw_steps, (int, np.integer)):
         raise InputValidationError("Newmark steps must be a positive integer.")
@@ -679,7 +682,7 @@ def _validated_newmark_parameters(params: dict[str, Any]) -> tuple[float, int, f
         raise InputValidationError("Newmark time_step, steps, beta and gamma must be numeric.") from exc
     if not np.isfinite(dt) or dt <= 0.0 or steps <= 0:
         raise InputValidationError("Newmark time_step and steps must be positive.")
-    minimum_beta = 0.25 * (gamma + 0.5) ** 2
+    minimum_beta = newmark_minimum_beta(gamma)
     if not np.isfinite(beta) or not np.isfinite(gamma) or gamma < 0.5 or beta < minimum_beta:
         raise InputValidationError(
             "Unstable Newmark parameters: require gamma >= 0.5 and beta >= 0.25 * (gamma + 0.5)^2."
@@ -695,7 +698,16 @@ def _validate_load_table(value: object | None) -> None:
 def _checkpoint_signature_payload(model: FiniteElementModel) -> dict[str, object]:
     excluded = {"checkpoint_path", "checkpoint_interval", "checkpoint_keep_steps", "restart_from"}
     parameters = {key: value for key, value in model.analysis.parameters.items() if key not in excluded}
+    # Previous checkpoints can encode a different mass or load path
+    # for the same model data. Keep unrelated explicit-grid identities intact.
+    contracts: dict[str, str] = {}
+    if any(element.type in {"WEDGE6", "PRISM6"} for element in model.elements):
+        contracts["wedge6_mass"] = "affine-6-nonaffine-18"
+    table = parameters.get("load_table")
+    if isinstance(table, list) and len(table) > 1:
+        contracts["table_interpolation"] = "linear-nearest-endpoint-v1"
     return {
+        **contracts,
         "checkpoint_identity_schema": "qf-newmark-physical-resume/v2",
         "schema_version": model.schema_version,
         "units": model.units,
@@ -714,7 +726,7 @@ def _checkpoint_signature_payload(model: FiniteElementModel) -> dict[str, object
         "analysis": {
             "type": model.analysis.type,
             "method": model.analysis.method,
-            "parameters": serializable_load_controls(parameters),
+            "parameters": serializable_load_controls(parameters, include_time_grid=True),
         },
     }
 

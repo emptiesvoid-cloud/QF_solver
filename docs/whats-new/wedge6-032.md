@@ -23,6 +23,21 @@ determinants alone do not establish validity. A positive certificate does
 not establish acceptable conditioning or accuracy for slender or warped
 elements. There is no universal distortion cutoff.
 
+### Rejecting false positives from roundoff
+
+A coplanar prism can produce small positive floating-point determinants at
+every production point. Even the computed polynomial minimum can be positive
+when its scale is set by the same rounding error. Before accepting a prism,
+the solver now checks the minimum again using integer ratios of the stored
+coordinates. It evaluates the endpoints and any interior quadratic minimum
+at each triangle vertex before converting back to floating point. This
+additional check can only make the original decision more conservative.
+Every mass integration point must also have a finite positive determinant.
+
+Check any previously accepted prism with zero or suspect volume against
+the original geometry. Remesh degenerate regions and repeat affected
+analyses. Positive orientation alone gives no accuracy guarantee.
+
 ## Consistent mass on non-affine prisms
 
 The six-point triangle-by-line rule is sufficient for affine mass geometry.

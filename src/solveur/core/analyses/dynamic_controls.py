@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from numbers import Real
 from dataclasses import dataclass
-from typing import Any, SupportsFloat, cast
+from typing import Any, Mapping, SupportsFloat, cast
 
 import numpy as np
 
@@ -86,6 +86,25 @@ def rayleigh_damping_definition(
     )
 
 
+def interpolate_history(left_t: float, left: float, right_t: float, right: float, time: float) -> float:
+    """Interpolate a validated interval without reconstructing values at knots."""
+    if time == left_t:
+        return left
+    if time == right_t:
+        return right
+    # Compute the small distance directly. Subtracting a rounded ratio
+    # from one would discard the contribution of the more distant sample.
+    distance, remaining = time - left_t, right_t - time
+    if remaining < distance:
+        distance, left, right = remaining, right, left
+    fraction = distance / (right_t - left_t)
+    delta = right - left
+    if not math.isfinite(delta):
+        # Finite, opposite-sign endpoints can have an overflowing difference.
+        return (1.0 - fraction) * left + fraction * right
+    return left + fraction * delta
+
+
 def global_load_source(params: dict[str, object]) -> str:
     """Select the global fallback once, rejecting competing declarations."""
     declared = [key for key in ("load_function", "load_table", "load_factors") if key in params]
@@ -103,6 +122,34 @@ def _finite_factor(value: object) -> bool:
         return math.isfinite(value)
     except OverflowError:
         return False
+
+
+def validate_newmark_declarations(
+    parameters: Mapping[str, Any], nested: Mapping[str, Any] | None = None,
+) -> None:
+    """Check time and load scalars before flattening and again on mutable input."""
+    sources = (parameters,) if nested is None else (parameters, nested)
+    for keys in (
+        ("time_step", "dt"), ("steps", "time_steps"), ("newmark_beta",), ("newmark_gamma",),
+        ("load_frequency_hz",), ("pulse_duration",), ("chirp_start_hz",), ("chirp_end_hz",), ("chirp_duration",),
+    ):
+        values = [src[key] for src in sources for key in keys if key in src]
+        if len(values) < 2:
+            continue
+        if (
+            not all(_finite_factor(v) for v in values)
+            or (keys[0] == "steps" and not all(isinstance(v, (int, np.integer)) for v in values))
+            or any(v != values[0] for v in values[1:])
+        ):
+            raise InputValidationError(f"Inconsistent Newmark declarations for {'/'.join(keys)}.")
+
+
+def newmark_minimum_beta(gamma: float) -> float:
+    """Keep the original stability bound and reject out-of-range coefficients."""
+    try:
+        return 0.25 * (gamma + 0.5) ** 2
+    except OverflowError:
+        return math.inf
 
 
 def validate_load_function(params: dict[str, object]) -> None:
@@ -189,7 +236,9 @@ def normalized_load_histories(value: object, load_count: int | None = None) -> d
     return histories
 
 
-def serializable_load_controls(parameters: dict[str, Any]) -> dict[str, Any]:
+def serializable_load_controls(
+    parameters: dict[str, Any], *, include_time_grid: bool = False
+) -> dict[str, Any]:
     """Copy supported Python histories into JSON values without changing live inputs."""
 
     def number(value: Any) -> Any:
@@ -200,6 +249,13 @@ def serializable_load_controls(parameters: dict[str, Any]) -> dict[str, Any]:
         return value
 
     result = dict(parameters)
+    if include_time_grid:
+        # Keep JSON export and both restart identities on the same grid.
+        # Explicit aliases and invalid inputs must never be overwritten.
+        if "dt" not in result:
+            result.setdefault("time_step", NEWMARK_DEFAULT_DT)
+        if "time_steps" not in result:
+            result.setdefault("steps", NEWMARK_DEFAULT_STEPS)
     factors = result.get("load_factors")
     if isinstance(factors, (list, tuple, np.ndarray)):
         validate_load_function(result)

@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 import hashlib
-from typing import Any
+from typing import Any, TypedDict
 
 import numpy as np
 
-from solveur.core.dofs import normalize_dof_name
+from solveur.core.dofs import DofManager, normalize_dof_name
 from solveur.core.model import FiniteElementModel
 from solveur.elements.registry import ElementRegistry
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
@@ -39,6 +40,16 @@ from solveur.mesh.validation_helpers import (
 from solveur.mesh.validation_geometry import check_element_geometry as _check_element_geometry_impl
 
 
+class _ComponentCounts(TypedDict, total=False):
+    """The node set is replaced by its count before report serialization."""
+
+    fixed_dof_count: int
+    fixed_translation_dof_count: int
+    fixed_translation_nodes: set[int]
+    fixed_translation_node_count: int
+    load_count: int
+
+
 @dataclass(frozen=True)
 class MeshReport:
     """Validation report with blocking errors and non-blocking warnings."""
@@ -54,8 +65,7 @@ class MeshValidator:
     """Validate model references, dofs and element geometry before solving."""
     def __init__(self, thresholds: MeshQualityThresholds | None = None) -> None:
         self.thresholds = thresholds or MeshQualityThresholds()
-        self._quality_cache_key: tuple[Any, ...] | None = None
-        self._quality_cache_value: tuple[list[dict[str, Any]], tuple[str, ...]] | None = None
+        self._quality_cache: tuple[tuple[Any, ...], list[dict[str, Any]], tuple[str, ...]] | None = None
 
     def validate(self, model: FiniteElementModel) -> MeshReport:
         errors: list[str] = []
@@ -174,13 +184,11 @@ class MeshValidator:
 
     def _element_quality_details(self, model: FiniteElementModel, warnings: list[str]) -> list[dict[str, Any]]:
         cache_key = self._quality_cache_fingerprint(model)
-        if cache_key == self._quality_cache_key and self._quality_cache_value is not None:
-            cached_details, cached_warnings = self._quality_cache_value
+        cached = self._quality_cache
+        if cached is not None and cache_key == cached[0]:
+            _, cached_details, cached_warnings = cached
             warnings.extend(cached_warnings)
-            return [
-                {**entry, "quality_warnings": list(entry.get("quality_warnings", []))}
-                for entry in cached_details
-            ]
+            return deepcopy(cached_details)
 
         details: list[dict[str, Any]] = []
         warning_start = len(warnings)
@@ -251,8 +259,9 @@ class MeshValidator:
             entry["quality_warnings"] = local_warnings
             warnings.extend(local_warnings)
             details.append(entry)
-        self._quality_cache_key = cache_key
-        self._quality_cache_value = (details, tuple(warnings[warning_start:]))
+        # Build the private copy before publishing the complete entry. A failed
+        # copy or a nested reader must never see a new key with stale diagnostics.
+        self._quality_cache = (cache_key, deepcopy(details), tuple(warnings[warning_start:]))
         return details
     def _quality_cache_fingerprint(self, model: FiniteElementModel) -> tuple[Any, ...]:
         node_digest = hashlib.sha256(np.ascontiguousarray(model.nodes, dtype=np.float64).tobytes()).hexdigest()
@@ -341,7 +350,7 @@ class MeshValidator:
             edges = MITC3_EDGES if definition.type == "MITC3" else MITC4_EDGES
             for first, second in edges:
                 a, b = int(definition.nodes[first]), int(definition.nodes[second])
-                uses.setdefault(tuple(sorted((a, b))), []).append((index, a, b))
+                uses.setdefault((a, b) if a <= b else (b, a), []).append((index, a, b))
         for edge, entries in uses.items():
             if len(entries) > 2:
                 errors.append(f"Non-manifold shell edge {edge} belongs to {len(entries)} elements.")
@@ -625,7 +634,7 @@ class MeshValidator:
                 errors.append(f"{path}: {exc}")
 
     @staticmethod
-    def _check_conditions(model: FiniteElementModel, dofs: object, errors: list[str], warnings: list[str]) -> None:
+    def _check_conditions(model: FiniteElementModel, dofs: DofManager, errors: list[str], warnings: list[str]) -> None:
         constrained = 0
         for condition in model.fixed_dofs:
             if condition.node < 0 or condition.node >= model.node_count:
@@ -652,7 +661,7 @@ class MeshValidator:
     @staticmethod
     def _check_component_constraints(
         model: FiniteElementModel,
-        dofs: object,
+        dofs: DofManager,
         details: dict[str, Any],
         warnings: list[str],
     ) -> None:
@@ -662,7 +671,7 @@ class MeshValidator:
             for component in components
             for node in component.get("nodes", [])
         }
-        counts = {
+        counts: dict[int, _ComponentCounts] = {
             int(component["index"]): {
                 "fixed_dof_count": 0,
                 "fixed_translation_dof_count": 0,
@@ -738,7 +747,7 @@ class MeshValidator:
     @staticmethod
     def _check_mechanical_rank(
         model: FiniteElementModel,
-        dofs: object,
+        dofs: DofManager,
         details: dict[str, Any],
         warnings: list[str],
     ) -> None:

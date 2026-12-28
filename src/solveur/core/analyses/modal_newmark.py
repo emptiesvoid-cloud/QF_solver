@@ -236,7 +236,7 @@ class ModalNewmarkTransientSolver:
             alpha, rayleigh_beta = physical_rayleigh
             full_damping = (alpha * full_mass + rayleigh_beta * full_stiffness).tocsr()
 
-        physical_parameters = serializable_load_controls(_execution_parameters(parameters))
+        physical_parameters = serializable_load_controls(_execution_parameters(parameters), include_time_grid=True)
         identity: dict[str, Any] = {
             "schema_version": 1,
             "case_contract_version": MODAL_NEWMARK_CONTRACT,
@@ -283,6 +283,9 @@ class ModalNewmarkTransientSolver:
         }
         if base_specification is not None:
             identity["uniform_base_acceleration_identity"] = base_specification.identity
+        table = physical_parameters.get("load_table")
+        if (isinstance(table, list) and len(table) > 1) or any(len(c.time_history) > 1 for c in channels.channels):
+            identity["table_interpolation"] = "linear-nearest-endpoint-v1"
         execution_key = self.checkpoint_store.signature(identity)
         checkpoint_settings = DynamicCheckpointSettings.from_parameters(parameters, steps)
         restart_step = 0
