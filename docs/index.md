@@ -2,15 +2,15 @@
 doc_id: DOC-STATE-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.3.1-candidate
+applicable_version: 0.3.2-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver
 
-**Candidate documentation:** `0.3.1` (unpublished)<br>
-**Current published release:** `0.3.0` (2026-12-23)<br>
+**Candidate documentation:** `0.3.2` (unpublished)<br>
+**Current published release:** `0.3.1` (2026-12-27)<br>
 **Historical 0.2.12 release:** 2026-11-08<br>
 **Published 0.2.12 DOI:** [`10.5281/zenodo.24053923`](https://doi.org/10.5281/zenodo.24053923)<br>
 **Published 0.2.11 DOI:** [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487)<br>
@@ -19,8 +19,10 @@ approver: ""
 The maintained project overview and release archive are available at
 [qfsolver.org](https://qfsolver.org/) and its
 [published versions](https://qfsolver.org/versions). This source branch
-contains the 0.3.1 corrective candidate. See the [corrective notes](whats-new/0.3.1.md) and [0.3.0 erratum](whats-new/0.3.0-erratum.md). Check each technical page's
-version and scope when using historical evidence.
+contains the unpublished 0.3.2 candidate. See the [0.3.1 corrective notes](whats-new/0.3.1.md),
+[0.3.0 erratum](whats-new/0.3.0-erratum.md), and
+[development performance report](performance/0.3.2.md). Check each technical
+page's version and scope when using historical evidence.
 
 Start with the [0.3.0 inspection guide](getting-started/0.3.0.md),
 [capability matrix](capabilities/0.3.0.md), [scope tables](verification/0.3.0.md)

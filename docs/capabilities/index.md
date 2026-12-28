@@ -2,20 +2,21 @@
 doc_id: DOC-CAPABILITY-028-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.3.1-candidate
+applicable_version: 0.3.2-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver capability index
 
-**Candidate documentation:** `0.3.1` (unpublished)<br>
-**Current published release:** `0.3.0` (2026-12-23)<br>
+**Candidate documentation:** `0.3.2` (unpublished)<br>
+**Current published release:** `0.3.1` (2026-12-27)<br>
 **Rotating modal and Campbell:** `EXPERIMENTAL`, within their declared scope.
 
 ## Selecting a route
 
-The [0.3.1 limitations table](0.3.1.md) identifies the routes affected by the corrective release and links to the cumulative 0.3.0 capability matrix.
+The [0.3.1 limitations table](0.3.1.md) identifies the routes affected by
+that corrective release and links to the cumulative 0.3.0 capability matrix.
 
 Use the [detailed capability matrix](0.3.0.md) to choose an interface
 and the [evidence tables](../verification/0.3.0.md) to check a model,
@@ -49,8 +50,9 @@ and use the producing environment to investigate.
 
 ## HCT3 bounded evidence
 
-At the 2026-12-21 freeze this page describes an unpublished candidate, not an independent acceptance or
-release authorization. QF-HCT3 remains `EXPERIMENTAL`, with `qualification=NONE`.
+The 2026-12-21 review described an unpublished candidate. Its findings do not
+establish independent acceptance or release authorization. QF-HCT3 remains
+`EXPERIMENTAL`, with `qualification=NONE`.
 The public interface reads, saves and inspects inputs, but refuses every HCT3
 resolution before global assembly. This conservative boundary is independent of
 filename, benchmark name, mesh ordering, coordinate frame and support labels.
@@ -93,8 +95,8 @@ alone cannot establish equivalence of changed public interfaces or installations
 QF-MITC4D-N and QF-MITC4D-D remain `RESEARCH` and input-inspection only, without
 resolution, validated recovery or substitution. Historical MITC3 and MITC4
 remain separate and retain their own recorded scopes and restrictions. The
-0.3.1 objective is to extend HCT3 validation and conditionally prepare MITC4D
-experimental activation; no date or qualification is promised.
+historical objective was to extend HCT3 validation and conditionally prepare MITC4D
+experimental activation. No date or qualification is promised.
 
 ## Published evidence
 
@@ -126,7 +128,7 @@ scope and counts; this current index does not rewrite it.
 | Domain | Capability | Maturity / evidence status | Scope and limitation |
 | --- | --- | --- | --- |
 | Linear | TET4, TET10, HEX8, HEX20 | `QUALIFIED_BOUNDED` — [registry](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/consolidated_registry.json) | Recorded elastic element/analysis combinations only; read the registry row and route boundary. |
-| Linear | WEDGE6 static | `QUALIFIED_BOUNDED` — [WP05 Owner record](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/wp05_owner_gate_final.json) | Historical Gmsh Prism 6 isotropic small-strain cases. The installed 0.3.0 static route reports `EXPERIMENTAL_ROUTE`. |
+| Linear | WEDGE6 static | `QUALIFIED_BOUNDED` — [WP05 Owner record](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/wp05_owner_gate_final.json) | Historical Gmsh Prism 6 isotropic small-strain cases. The installed static route reports `EXPERIMENTAL_ROUTE`. |
 | Linear | MITC4 static sinusoidal plate, 20 mm, lot 07 | `QUALIFIED_BOUNDED` — [public register](https://github.com/emptiesvoid-cloud/QF_solver/blob/59bd232785db66a56594c45f797d4dc4a1b99833/src/solveur/compatibility/mitc4_static_lot07_030_owner_promotion.json), [original lot 07 evidence](https://github.com/emptiesvoid-cloud/QF_solver/tree/59bd232785db66a56594c45f797d4dc4a1b99833/qualification/studies/mitc4_static_030_sinus_t20_lot07) | Only the frozen 40×32 JSON model on 0.3.0, a planar isotropic 1×0.8 m plate, 20 mm thick, with prescribed supports, coherent sinusoidal load and `linear_static/direct` with SciPy. Algebraic checks pass on the three 20 mm meshes (10×8, 20×16, 40×32). The five accuracy criteria apply to and pass on 40×32 only. The historical run retains its native `WARNING` (“Qualification scope 'mitc4-linear-static' is not readiness PASS.”). The original lot records failures for the 2 mm plate at 40×32 and for Scordelis–Lo. |
 | Linear | MITC4 static sinusoidal plate, 2 mm, lot 07 R2 | `QUALIFIED_BOUNDED` — [public register and R2 evidence identities](https://github.com/emptiesvoid-cloud/QF_solver/blob/59bd232785db66a56594c45f797d4dc4a1b99833/src/solveur/compatibility/mitc4_static_lot07_t2_030_owner_promotion.json) | Only the frozen 40×32 planar isotropic JSON with prescribed supports and coherent sinusoidal load, `linear_static/direct` with SciPy. R2 passed the free residual limit of 1e−8 and the five accuracy criteria after one bounded correction. The Owner accepted the native `WARNING` for this model. The original residual `FAIL` and the R1 archive-limit `TECHNICAL_STOP` remain part of the evidence history. |
 | Linear | MITC4 Scordelis–Lo soft 40×40 | `QUALIFIED_BOUNDED` for two observations — [public register](https://github.com/emptiesvoid-cloud/QF_solver/blob/59bd232785db66a56594c45f797d4dc4a1b99833/src/solveur/compatibility/mitc4_static_scordelis_lo_030_owner_promotion.json), [point contract and evidence](https://github.com/emptiesvoid-cloud/QF_solver/tree/59bd232785db66a56594c45f797d4dc4a1b99833/qualification/studies/mitc4_static_030_scordelis_lo_40x40) | Only the two signed global UZ values at A− and A+ of the exact JSON, tested separately in `linear_static/direct` with SciPy. CLI and API list them in `observable_qualification`. The roof route remains `EXPERIMENTAL_ROUTE`. The Owner accepted the native `WARNING` for these observations. The 40→60 convergence check remains `FAIL` and N/M/Q remain diagnostic. C80 corrects an archived state and X6040 measures one refinement path. |
