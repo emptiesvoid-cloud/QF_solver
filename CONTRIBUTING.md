@@ -16,8 +16,8 @@ cases.
 
 ## Current release state
 
-QF Solver `0.3.0` (`v0.3.0`) is the current published release. See the
-[release notes](docs/whats-new/0.3.0.md). The project concept DOI is
+QF Solver `0.3.1` (`v0.3.1`) is the current published release. See the
+[release notes](docs/whats-new/0.3.1.md). The project concept DOI is
 [`10.5281/zenodo.22697897`](https://doi.org/10.5281/zenodo.22697897);
 the historical 0.2.11 version DOI is [`10.5281/zenodo.23214487`](https://doi.org/10.5281/zenodo.23214487).
 New changes on the default branch do not change the published scope. The public
