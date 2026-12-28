@@ -17,7 +17,7 @@ from scipy.sparse import csc_matrix
 
 from solveur.core.analyses.prepared_dynamic_system import PreparedDynamicSystem
 from solveur.core.assembly.assembler import GlobalAssembler
-from solveur.core.analyses.dynamic_controls import validate_per_load_factors
+from solveur.core.analyses.dynamic_controls import serializable_load_controls, validate_per_load_factors
 from solveur.core.dofs import DOF_ORDER, DofManager, normalize_dof_name
 from solveur.core.errors import InputValidationError
 from solveur.core.model import FiniteElementModel
@@ -31,6 +31,7 @@ _LEGACY_CONTROL_KEYS = (
     "load_frequency_hz",
     "chirp_start_hz",
     "chirp_end_hz",
+    "chirp_duration",
     "load_table",
     "load_factors",
     "load_factors_by_load",
@@ -558,7 +559,7 @@ class ExcitationChannelSet:
         return cls(
             channels,
             source_mode="legacy_adapter",
-            legacy_controls=controls,
+            legacy_controls=serializable_load_controls(controls),
             legacy_operator_identity=prepared.operator_identity,
         )
 
@@ -586,6 +587,7 @@ class ExcitationChannelSet:
             )
         if legacy_present:
             return cls.from_legacy_model(model, prepared, assembler=assembler)
+        validate_per_load_factors(model.analysis.parameters.get("load_factors_by_load"), 0)
         prepared.require_compatible(model)
         return cls(explicit_channels if explicit_channels is not None else ())
 

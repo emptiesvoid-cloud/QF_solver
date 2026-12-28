@@ -12,6 +12,11 @@ import numpy as np
 from solveur.core.errors import InputValidationError
 
 
+# Python permits these defaults. The strict input schema requires explicit values.
+NEWMARK_DEFAULT_DT = 0.01
+NEWMARK_DEFAULT_STEPS = 1
+
+
 @dataclass(frozen=True)
 class RayleighDampingDefinition:
     """Rayleigh coefficients and their traceable source."""
@@ -182,6 +187,39 @@ def normalized_load_histories(value: object, load_count: int | None = None) -> d
             raise InputValidationError(f"Duplicate load_factors_by_load index {key}.")
         histories[key] = sequence
     return histories
+
+
+def serializable_load_controls(parameters: dict[str, Any]) -> dict[str, Any]:
+    """Copy supported Python histories into JSON values without changing live inputs."""
+
+    def number(value: Any) -> Any:
+        if isinstance(value, np.integer):
+            return int(value)
+        if isinstance(value, Real) and not isinstance(value, (int, float)):
+            return float(value)
+        return value
+
+    result = dict(parameters)
+    factors = result.get("load_factors")
+    if isinstance(factors, (list, tuple, np.ndarray)):
+        validate_load_function(result)
+        result["load_factors"] = [number(v) for v in factors]
+    if result.get("load_factors_by_load") is not None:
+        overrides = normalized_load_histories(result["load_factors_by_load"])
+        result["load_factors_by_load"] = {
+            k: [number(v) for v in values] if isinstance(values, list) else values
+            for k, values in overrides.items()
+        }
+    if isinstance(result.get("load_table"), list):
+        validate_load_function(result)
+        result["load_table"] = [{k: number(v) for k, v in row.items()} for row in result["load_table"]]
+    for key in (
+        "load_frequency_hz", "pulse_duration", "chirp_start_hz", "chirp_end_hz", "chirp_duration",
+        "time_step", "dt", "steps", "time_steps", "newmark_beta", "newmark_gamma",
+    ):
+        if key in result:
+            result[key] = number(result[key])
+    return result
 
 
 def validate_per_load_factors(value: object, load_count: int) -> None:

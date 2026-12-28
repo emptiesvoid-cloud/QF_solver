@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.3.2 - Performance and prismatic elements (unreleased)
+## 0.3.2 - Performance and prismatic elements (candidate, not published)
 
 - Reject conflicting global Newmark histories and empty or invalid sequences.
+  Preserve the chirp duration in modal Newmark, reject overrides with no
+  corresponding load and serialize numeric Python histories consistently.
   Trace the global fallback separately from the factors applied to each load.
   See the [0.3.1 erratum](docs/whats-new/0.3.1-erratum.md).
 - Integrate the consistent WEDGE6 mass on non-affine prisms using a higher-order
@@ -14,7 +16,7 @@
 - Add [bounded witnesses and examples](docs/whats-new/0.3.2.md) and an
   eight-family benchmark generator. Scientific qualification is pending.
 
-## 0.3.1 - Corrective maintenance
+## 0.3.1 - Released (2026-12-27)
 
 - Evaluate memoryless TET10 nodal fields on Duffy routes at the physical
   nodes and bound the Jacobian sign throughout the tetrahedron.

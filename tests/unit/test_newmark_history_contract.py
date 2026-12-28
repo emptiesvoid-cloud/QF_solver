@@ -81,3 +81,51 @@ def test_split_declarations_and_numeric_boundaries():
     for sequence in ((1.0, -2.0), np.array([1.0, -2.0])):
         model = FiniteElementModel.from_raw(**{**base, "analysis": {**base["analysis"], "load_factors": sequence}})
         assert solver._load_factor(model.analysis.parameters, 5, 0.05, 5, 0.01) == -2.0
+
+
+def test_numeric_history_snapshots_preserve_identity_and_mutation(tmp_path):
+    from solveur.api.public import load_model, save_model
+    from solveur.core.analyses.dynamic import _checkpoint_signature_payload
+    from solveur.io.dynamic_checkpoint import NpzDynamicCheckpointStore
+
+    raw = json.loads((Path(__file__).parents[2] / "examples/newmark_history_contract.json").read_text())
+    raw["analysis"] = {"type": "transient_dynamic", "method": "newmark", "steps": 2, "load_factors": [0.0, 1.0]}
+    model = FiniteElementModel.from_raw(**raw)
+    store = NpzDynamicCheckpointStore()
+    original = store.signature(_checkpoint_signature_payload(model))
+    values = np.array([0.0, 1.0], dtype=np.float32)
+    model.analysis.parameters["load_factors"] = values
+    path = tmp_path / "array.json"
+    save_model(model, path)
+    loaded = load_model(path).analysis.parameters
+    assert loaded["load_factors"] == [0.0, 1.0]
+    assert loaded["time_step"] == 0.01 and loaded["steps"] == 2
+    assert "time_step" not in model.analysis.parameters
+    assert store.signature(_checkpoint_signature_payload(model)) == original
+    assert model.analysis.parameters["load_factors"] is values
+    values[1] = -1.0
+    assert store.signature(_checkpoint_signature_payload(model)) != original
+    model.analysis.parameters["load_factors_by_load"] = {np.int64(0): [np.float32(0.5)]}
+    save_model(model, path)
+    assert load_model(path).analysis.parameters["load_factors_by_load"] == {"0": [0.5]}
+    values[0] = np.nan
+    with pytest.raises(InputValidationError):
+        save_model(model, path)
+
+
+def test_newmark_writer_preserves_defaults_and_explicit_aliases(tmp_path):
+    from solveur.api.public import load_model, save_model
+    from solveur.core.analyses.dynamic import _validated_newmark_parameters
+
+    raw = json.loads((Path(__file__).parents[2] / "examples/newmark_history_contract.json").read_text())
+    path = tmp_path / "time-grid.json"
+    for controls in ({}, {"dt": np.float32(0.125), "time_steps": np.int64(5)}):
+        raw["analysis"] = {"type": "transient_dynamic", "method": "newmark", **controls}
+        model = FiniteElementModel.from_raw(**raw)
+        params = model.analysis.parameters
+        before = _validated_newmark_parameters(params)
+        save_model(model, path)
+        loaded = load_model(path).analysis.parameters
+        assert _validated_newmark_parameters(loaded) == before
+        assert set(params) == set(controls)
+        assert set(loaded) == (set(controls) or {"time_step", "steps"})

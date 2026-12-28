@@ -177,20 +177,28 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert 'version = "0.3.1"' in project
+    assert 'version = "0.3.2"' in project
     assert '"Latest Published Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/latest"' in project
     assert '"0.2.12 Release" = "https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.2.12"' in project
     assert "QF Solver 0.3.1 corrects stress recovery" in readme
-    assert "QF Solver 0.3.1 is a bounded release" in readme
-    assert citation["version"] == "0.3.1"
+    assert "QF Solver 0.3.2 is a bounded release" in readme
+    assert citation["version"] == "0.3.2"
     assert "10.5281/zenodo.22697897" in citation["message"]
     assert "without asserting a release date or version DOI" in citation["message"]
     assert "doi" not in citation
     assert "date-released" not in citation
+    assert "## 0.3.2 - Performance and prismatic elements (candidate, not published)" in changelog
+    assert "## 0.3.1 - Released (2026-12-27)" in changelog
     assert "## 0.2.12 - Released (2026-11-08)" in changelog
     assert "The selected distributions are the" in readme
     assert "qf-solver==0.2.12" in readme
     assert "when that version is available" not in readme
+    for page in PUBLIC_PAGES:
+        text = (ROOT / page).read_text(encoding="utf-8")
+        assert "qf-solver==0.3.2" not in text, page
+        assert "0.3.2 is available on PyPI" not in text, page
+        if page.startswith("docs/"):
+            assert "applicable_version: 0.3.2-candidate" in text, page
 
 
 def test_unpublished_030_names_the_actual_published_version(tmp_path: Path) -> None:
@@ -258,10 +266,47 @@ def test_unpublished_030_names_the_actual_published_version(tmp_path: Path) -> N
 
 
 def test_unpublished_031_requires_corrective_scope_and_published_history(tmp_path: Path) -> None:
-    for relative in (*PUBLIC_PAGES, "CITATION.cff", "pyproject.toml"):
+    # Historical 0.3.1 prepublication surface, independent of the current checkout.
+    documents = {
+        "pyproject.toml": '[project]\nname = "qf-solver"\nversion = "0.3.1"\n',
+        "CITATION.cff": (
+            'version: "0.3.1"\n'
+            'message: "Use 10.5281/zenodo.22697897 without asserting a release date or version DOI."\n'
+        ),
+        "README.md": (
+            "**QF Solver 0.3.1 is a bounded release for engineering-method development.**\n"
+            "QF Solver computes displacements. Rotating_modal and Campbell remain EXPERIMENTAL.\n"
+            "Historical G03 remains FAIL_PRESERVED and WP14 remains HOLD_NOT_PROMOTED.\n"
+            "QF Solver 0.3.1 corrects stress recovery.\n"
+            "[Notes](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/whats-new/0.3.1.md)\n"
+            "[Erratum](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/whats-new/0.3.0-erratum.md)\n"
+            "[Scope](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.1.md)\n"
+        ),
+        "CHANGELOG.md": "## 0.3.1 - Corrective maintenance\n\n## 0.3.0 - Released (2026-12-25)\n",
+        "docs/index.md": (
+            "**Candidate documentation:** `0.3.1`\n**Current published release:** `0.3.0`\n"
+        ),
+        "docs/capabilities/index.md": (
+            "**Candidate documentation:** `0.3.1`\n**Current published release:** `0.3.0`\n"
+            "Rotating_modal and Campbell remain EXPERIMENTAL.\n"
+        ),
+        "docs/getting-started/installation.md": (
+            "This guide applies to QF Solver `0.3.1`. Use pip install /path/to/selected.whl.\n"
+        ),
+        "docs/reference/feuille_de_route.md": (
+            "QF Solver 0.3.1 is the current documentation baseline.\n"
+            "QF Solver 0.3.0 is the current published release.\n"
+        ),
+        "CONTRIBUTING.md": "QF Solver `0.3.0` (`v0.3.0`) is the current published release.\n",
+        "SUPPORT.md": "The latest published release, currently `0.3.0`.\n",
+        "SECURITY.md": "Current release: `0.3.0` / `v0.3.0`\n",
+    }
+    for relative, content in documents.items():
         target = tmp_path / relative
         target.parent.mkdir(exist_ok=True, parents=True)
-        target.write_bytes((ROOT / relative).read_bytes())
+        if relative.startswith("docs/"):
+            content = "---\napplicable_version: 0.3.1-candidate\n---\n\n" + content
+        target.write_text(content, encoding="utf-8")
     assert check_publication_metadata(tmp_path, "v0.3.1", "PRE_PUBLICATION") == []
     for relative, suffix, diagnostic in (
         ("README.md", "\nThe current QF Solver release is `0.3.1`.\n", "current release claim"),

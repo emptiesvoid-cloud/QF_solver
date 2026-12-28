@@ -18,10 +18,13 @@ from solveur.core.analyses.dynamic_checkpoint import (
     DynamicCheckpointStore,
 )
 from solveur.core.analyses.dynamic_controls import (
+    NEWMARK_DEFAULT_DT,
+    NEWMARK_DEFAULT_STEPS,
     component_load_factors,
     global_load_source,
     normalized_load_histories,
     rayleigh_damping_definition,
+    serializable_load_controls,
     validate_load_function as _validate_load_function,
     validate_per_load_factors,
 )
@@ -664,11 +667,11 @@ def _factor_from_table(values: object, time: float) -> float:
 
 
 def _validated_newmark_parameters(params: dict[str, Any]) -> tuple[float, int, float, float]:
-    raw_steps = params.get("steps", params.get("time_steps", 1))
+    raw_steps = params.get("steps", params.get("time_steps", NEWMARK_DEFAULT_STEPS))
     if isinstance(raw_steps, (bool, np.bool_)) or not isinstance(raw_steps, (int, np.integer)):
         raise InputValidationError("Newmark steps must be a positive integer.")
     try:
-        dt = float(params.get("time_step", params.get("dt", 0.01)))
+        dt = float(params.get("time_step", params.get("dt", NEWMARK_DEFAULT_DT)))
         steps = int(raw_steps)
         beta = float(params.get("newmark_beta", 0.25))
         gamma = float(params.get("newmark_gamma", 0.5))
@@ -708,7 +711,11 @@ def _checkpoint_signature_payload(model: FiniteElementModel) -> dict[str, object
         "contacts": [asdict(contact) for contact in model.contacts],
         "loads": [asdict(load) for load in model.loads],
         "distributed_loads": [asdict(load) for load in model.distributed_loads],
-        "analysis": {"type": model.analysis.type, "method": model.analysis.method, "parameters": parameters},
+        "analysis": {
+            "type": model.analysis.type,
+            "method": model.analysis.method,
+            "parameters": serializable_load_controls(parameters),
+        },
     }
 
 

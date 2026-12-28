@@ -103,13 +103,13 @@ including triangle reversals paired with exchange of the two ends.
 A six-element stack with three layers reproduces the constant uniaxial
 traction solution `u_z=Z/E` through the shared faces at zero Poisson ratio.
 Force and moment balance errors are below 10⁻¹² in that test. The tapered
-[JSON example](../../examples/wedge6_032.json) also checks VTU cell type 13,
+[JSON example](https://github.com/emptiesvoid-cloud/QF_solver/blob/bf0b3ec3bfdaa66b753f49cdadc288f1c5cf8592/examples/wedge6_032.json) also checks VTU cell type 13,
 connectivity and the exported displacement vector. These paths existed
 before 0.3.2. The INP mapping for C3D6 and mixed-result HDF5 layout are
 visible in the source but were not exercised in this study.
 
-[Element tests](../../tests/unit/test_wedge6_032.py) and
-[integration tests](../../tests/integration/test_wedge6_032.py) include
+[Element tests](https://github.com/emptiesvoid-cloud/QF_solver/blob/bf0b3ec3bfdaa66b753f49cdadc288f1c5cf8592/tests/unit/test_wedge6_032.py) and
+[integration tests](https://github.com/emptiesvoid-cloud/QF_solver/blob/bf0b3ec3bfdaa66b753f49cdadc288f1c5cf8592/tests/integration/test_wedge6_032.py) include
 the analytical references and tolerances. The small experimental Newmark
 and harmonic regression tests on an affine prism check finite outputs only.
 They do not validate non-affine forced response.
