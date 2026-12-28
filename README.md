@@ -206,8 +206,9 @@ and compatible iterative methods such as CG, GMRES, BiCGSTAB and MINRES.
 Inspect the matrix assumptions, convergence criteria and free-degree-of-freedom
 residual. Specialized large-model tools support structured TET4 generation,
 chunked operations and post-processing. Optional PETSc/MPI evidence covers
-specific linear-static workloads and environments. It gives no general scaling
-guarantee, and generic mixed distributed execution remains `NOT_VALIDATED`.
+specific linear-static workloads and environments. These results support
+no general HPC or nonlinear distributed claim. Generic mixed distributed
+execution remains `NOT_VALIDATED`.
 [Assembly and solvers](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/fondements/assemblage.md) ·
 [Backend and large-model scopes](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c064)
 
@@ -229,7 +230,11 @@ equilibrium and energy balances, mesh and time-step studies, regression tests
 and selected external solver comparisons. A small algebraic residual measures
 agreement with the discrete equations. Discretization error and physical
 validation require different evidence. `QUALIFIED_BOUNDED` applies only to
-the recorded inputs, settings, observables and tolerances.
+the recorded inputs, settings, observables and tolerances. The
+[0.2.8 registry](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/consolidated_registry.json)
+preserves the original 46 combinations. A successful software check cannot
+establish physical validation, certification or general equivalence to another
+solver.
 
 | Evidence example | What the record supports |
 | --- | --- |

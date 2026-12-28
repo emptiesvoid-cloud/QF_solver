@@ -149,15 +149,12 @@ def test_runtime_distribution_excludes_repository_only_trees():
         assert len(source_data) == len(wheel_data) == 103
     else:
         assert data["project"]["version"] == "0.3.2"
-        from scripts.validate_031_resources import IMAGE, resolve_distribution_resources as resolve_031
+        from scripts.validate_032_resources import EXAMPLES, IMAGE, resolve_distribution_resources as resolve_032
 
-        source_data, wheel_data, packaged, sdist_only = resolve_031(PROJECT_ROOT, data["tool"]["setuptools"])
-        # The approved data inventory is unchanged. Check every versioned
-        # destination separately from the historical resource hashes.
-        prefix = "qf_solver-0.3.1.data/data/"
-        assert all(path.startswith(prefix) for path in wheel_data)
-        wheel_data = {"qf_solver-0.3.2.data/data/" + path[len(prefix):]: src for path, src in wheel_data.items()}
-        assert len(source_data) == len(wheel_data) == 102
+        source_data, wheel_data, packaged, sdist_only = resolve_032(PROJECT_ROOT, data["tool"]["setuptools"])
+        assert len(source_data) == len(wheel_data) == 104
+        for path in EXAMPLES:
+            assert wheel_data["qf_solver-0.3.2.data/data/" + path] == source_data[path]
         assert IMAGE not in source_data
         assert not any(member.endswith("/" + IMAGE) for member in wheel_data)
     assert len(packaged) == 17
