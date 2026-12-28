@@ -6,6 +6,8 @@ fixed versions in the tests.
 """
 
 from dataclasses import dataclass
+import json
+from pathlib import Path
 import re
 
 
@@ -18,10 +20,11 @@ class ReleaseIntent:
     def __post_init__(self) -> None:
         if self.phase != "PRE_PUBLICATION":
             raise ValueError("This expectation describes a prepublication candidate.")
-        if not all(re.fullmatch(r"\d+\.\d+\.\d+", value) for value in (self.candidate, self.published)):
+        if not all(re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", value)
+                   for value in (self.candidate, self.published)):
             raise ValueError("Release expectations require explicit three-part versions.")
-        if self.candidate == self.published:
-            raise ValueError("A candidate must be distinct from the published release.")
+        if tuple(map(int, self.candidate.split("."))) <= tuple(map(int, self.published.split("."))):
+            raise ValueError("A candidate must follow the published release.")
 
     @property
     def candidate_documentation(self) -> str:
@@ -32,4 +35,8 @@ class ReleaseIntent:
         return f"QF-PUBLIC-DOC-AUDIT-{self.candidate.replace('.', '')}-001"
 
 
-RELEASE_INTENT = ReleaseIntent(candidate="0.3.2", published="0.3.1", phase="PRE_PUBLICATION")
+_file = Path(__file__).resolve().parents[2] / ".github/release-data/release-intent.json"
+_reviewed = json.loads(_file.read_bytes())
+if _reviewed["schema"] != "qf-release-intent/1":
+    raise ValueError("Unknown reviewed release intent")
+RELEASE_INTENT = ReleaseIntent(**{k: _reviewed[k] for k in ("candidate", "published", "phase")})
