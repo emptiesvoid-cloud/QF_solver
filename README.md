@@ -27,10 +27,11 @@ can trace how a result was obtained and decide whether the evidence fits your mo
 > Recheck mass-dependent results for tapered or warped prisms against the
 > [WEDGE6 mass analysis](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/wedge6-032.md).
 
-**In development** · [0.3.2 changes and examples](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2.md)
+**Release candidate** · [0.3.2 changes and examples](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2.md)
 · [Single-thread benchmarks across eight element families](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/performance/0.3.2.md).
 These measurements cover 135 to 1,188 degrees of freedom on one Windows host.
-The published package is still 0.3.1.
+The candidate rejects competing global Newmark histories and corrects the
+consistent WEDGE6 mass for non-affine prisms. The published package is still 0.3.1.
 
 > **Using historical results?** QF Solver 0.3.1 corrects stress recovery, nonlinear
 > convergence and dynamic load validation. Review earlier TET10 nodal fields and
@@ -61,7 +62,7 @@ wheel or source distribution against the corresponding release checksums.
 Optional extras include `hdf5` for selected storage workflows and `mesh` for
 Gmsh tooling. PETSc and SLEPc require a compatible environment and an applicable
 analysis route. [Installation notes](https://qfsolver.org/getting-started) ·
-[Package metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/pyproject.toml)
+[Package metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/pyproject.toml)
 
 The wheel installs [`tet4_static.json`](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/examples/tet4_static.json)
 under the environment's `examples` directory. This single tetrahedron carries
@@ -259,7 +260,7 @@ export remain closed for MITC4D-N/D.
 [Experimental formulations and exclusions](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#controls-and-exclusions) ·
 [HCT3 records](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/index.md#hct3-bounded-evidence)
 
-QF Solver 0.3.1 is a bounded release for engineering-method development.
+QF Solver 0.3.2 is a bounded release candidate for engineering-method development.
 General finite-strain plasticity, nonlinear transient analysis, general
 postbuckling, thermal analysis and a general explicit time integrator are
 outside the documented scope. QF Solver has no general physical validation
@@ -304,7 +305,7 @@ version, source revision and distribution digest you used. Earlier software
 versions have separate DOIs for [0.2.12](https://doi.org/10.5281/zenodo.24053923),
 [0.2.11](https://doi.org/10.5281/zenodo.23214487) and
 [0.2.10](https://doi.org/10.5281/zenodo.23106744).
-[Software citation](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/CITATION.cff) ·
+[Software citation](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/CITATION.cff) ·
 [Report bibliography](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/CITATION_REPORTS.bib)
 
 ## Project and distribution
