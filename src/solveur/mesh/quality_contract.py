@@ -305,11 +305,12 @@ def _base_metrics(
     maximum = float(np.max(finite_determinants)) if finite_determinants.size else None
     ratio = None
     degeneracy = None
-    if finite_determinants.size and maximum is not None and maximum != 0.0:
+    if minimum is not None and maximum is not None and maximum != 0.0:
         ratio = float(minimum / maximum)
-        degeneracy = float(np.min(np.abs(finite_determinants)) / np.max(np.abs(finite_determinants)))
+        magnitudes = np.abs(finite_determinants)
+        degeneracy = float(magnitudes.min() / magnitudes.max())
     positive_edges = edge_lengths[edge_lengths > 0.0]
-    aspect = float(np.max(positive_edges) / np.min(positive_edges)) if positive_edges.size else None
+    aspect = float(positive_edges.max() / positive_edges.min()) if positive_edges.size else None
     orientation, _ = _orientation_state(determinants) if finite_determinants.size else ("UNAVAILABLE", False)
     return {
         "signed_volume": float(signed_volume),
@@ -359,8 +360,7 @@ def _family_data(
         determinants = np.asarray([6.0 * signed_volume], dtype=float)
         edges = _edge_lengths(coords, _TET4_EDGES)
         distortion = float(1.0 - MeshQuality.tet4_quality(coords))
-        warnings: tuple[str, ...] = ()
-        return signed_volume, determinants, edges, distortion, warnings
+        return signed_volume, determinants, edges, distortion, ()
     if family == "TET10":
         determinants = np.asarray(Tet10Element.jacobian_determinants(coords), dtype=float)
         integration_determinants = np.asarray(
@@ -368,27 +368,30 @@ def _family_data(
         )
         signed_volume = float(np.sum(integration_determinants) * Tet10Element.integration_weight)
         edges = _edge_lengths(coords, _TET10_EDGES)
-        ratio = float(np.min(determinants) / np.max(determinants)) if np.max(determinants) > 0.0 else None
+        maximum = determinants.max()
+        ratio = float(determinants.min() / maximum) if maximum > 0.0 else None
         diagnostics = Tet10Element.geometry_diagnostics(coords)
-        warnings = []
+        mid_edge_warnings: list[str] = []
         if diagnostics["mid_edge_deviation_ratio_max"] > MeshQualityThresholds().tet10_max_mid_edge_deviation_ratio:
-            warnings.append("MID_EDGE_DEVIATION_ABOVE_LEGACY_WARNING")
+            mid_edge_warnings.append("MID_EDGE_DEVIATION_ABOVE_LEGACY_WARNING")
         if ratio is not None and ratio < MeshQualityThresholds().tet10_min_jacobian_ratio:
-            warnings.append("JACOBIAN_RATIO_BELOW_LEGACY_WARNING")
-        return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, tuple(warnings)
+            mid_edge_warnings.append("JACOBIAN_RATIO_BELOW_LEGACY_WARNING")
+        return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, tuple(mid_edge_warnings)
     if family in {"HEX8", "HEX8_L1_EXPERIMENTAL", "HEX8_EAS_EXPERIMENTAL"}:
         points = Hex8Element.integration_points
         determinants = np.asarray([Hex8Element.jacobian_determinant(coords, point) for point in points], dtype=float)
         signed_volume = float(np.sum(determinants))
         edges = _edge_lengths(coords, _HEX8_EDGES)
-        ratio = float(np.min(determinants) / np.max(determinants)) if np.max(determinants) > 0.0 else None
+        maximum = determinants.max()
+        ratio = float(determinants.min() / maximum) if maximum > 0.0 else None
         return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, ()
     if family == "HEX20":
         points = Hex20Element.integration_points
         determinants = np.asarray([Hex20Element.jacobian_determinant(coords, point) for point in points], dtype=float)
         signed_volume = float(np.dot(np.asarray(Hex20Element.integration_weights), determinants))
         edges = _edge_lengths(coords, _HEX20_EDGES)
-        ratio = float(np.min(determinants) / np.max(determinants)) if np.max(determinants) > 0.0 else None
+        maximum = determinants.max()
+        ratio = float(determinants.min() / maximum) if maximum > 0.0 else None
         return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, ()
     if family == "WEDGE6":
         determinants = np.asarray(
@@ -456,7 +459,10 @@ def assess_element(
     if family in {"TET4", "TET10"}:
         selected_thresholds = thresholds or MeshQualityThresholds()
         if family == "TET4":
-            if float(metrics["aspect_ratio"]) > selected_thresholds.tet_max_aspect_ratio:
+            aspect = metrics["aspect_ratio"]
+            if aspect is None:
+                return _invalid_assessment(element_id, family, "GEOMETRY_EVALUATION_FAILED", metrics=metrics)
+            if float(aspect) > selected_thresholds.tet_max_aspect_ratio:
                 warnings.append("ASPECT_ABOVE_LEGACY_WARNING")
             if MeshQuality.tet4_quality(values) < selected_thresholds.tet_min_quality:
                 warnings.append("QUALITY_BELOW_LEGACY_WARNING")

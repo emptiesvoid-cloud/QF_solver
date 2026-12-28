@@ -276,3 +276,12 @@ def test_quality_cache_publishes_key_and_diagnostics_together(monkeypatch):
             ]
             assert validator.validate(good).status == "PASS"
     assert not any(outcomes.values()), outcomes
+
+
+def test_unrepresentable_tetra_edge_lengths_fail_closed():
+    # Coordinates are distinct, but all squared edge lengths underflow in binary64.
+    tetra = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]) * 1e-200
+    with np.errstate(under="ignore"):
+        result = assess_element(0, "TET4", tetra)
+    assert result.classification == "INVALID"
+    assert result.fatal_findings == ("GEOMETRY_EVALUATION_FAILED",)
