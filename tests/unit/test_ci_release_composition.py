@@ -78,3 +78,13 @@ def test_changed_inventory_requires_disposition(tmp_path):
     candidate["inventory"]["engineering"][node] = "B_API_CLI"
     result = c.reconcile(history, candidate, root=tmp_path)
     assert any("unreviewed inventory change" in item for item in result["issues"])
+
+
+def test_external_wp14_archive_cannot_be_substituted(tmp_path):
+    root = tmp_path / "source"
+    root.mkdir()
+    for path in (root / "inside.zip", tmp_path / "outside.zip"):
+        path.write_bytes(b"invalid archive")
+        with pytest.raises(ValueError, match="archive"):
+            c.wp14_hash(root, path)
+    assert "engineering_fixtures" not in c.REQUIRED_RESOURCES

@@ -7,6 +7,7 @@ The output is a proposal and requires independent review and authentication.
 from __future__ import annotations
 
 import argparse
+import ast
 import copy
 import hashlib
 import json
@@ -56,6 +57,33 @@ def module_digest(root: Path, name: str) -> str:
     return digest(target.read_bytes())
 
 
+def changed_tests(root: Path, prior: str) -> set[str]:
+    """Include new modules even if no earlier profile ever mentioned them."""
+    if not re.fullmatch("[a-f0-9]{40}", prior):
+        raise ValueError("invalid test baseline")
+    git(root, "merge-base", "--is-ancestor", prior, "HEAD")
+    changed = git(root, "diff", "--no-renames", "--name-only", "-z", prior, "HEAD", "--", "tests")
+    return {p for p in changed.decode().split("\0")
+            if re.fullmatch(r"tests/(?:.*/)?(?:test_[^/]+|[^/]+_test)\.py", p)}
+
+
+def functions(root: Path, name: str) -> list[str]:
+    """Enumerate explicit functions. Dynamic suites need an independently reviewed adapter."""
+    module_digest(root, name)
+    tree = ast.parse((root / name).read_bytes())
+    targets = []
+    for obj in tree.body:
+        cls = isinstance(obj, ast.ClassDef)
+        for fn in obj.body if cls else [obj]:
+            if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)) and fn.name.startswith("test_"):
+                node = name + "::" + (obj.name + "::" if cls else "") + fn.name
+                path_of(node)
+                targets.append(node)
+    if not targets or len(set(targets)) != len(targets):
+        raise ValueError("missing or ambiguous test functions: " + name)
+    return targets
+
+
 def check_serial(scope: dict, serial: dict) -> None:
     """Verify all profile-based selections against their original R11 pins."""
     for stage in serial["stages"]:
@@ -93,7 +121,7 @@ def build_catalogue(root: Path, historical_scope: dict, serial: dict,
     if not isinstance(modules, dict) or not modules:
         raise ValueError("missing module collections")
     old_nodes: set[str] = set()
-    required: set[str] = set()
+    required = changed_tests(root, serial["tests"]["commit"])
     for name, profile in profiles.items():
         nodes = profile["nodeids"]
         pins = profile["module_sha256"]
@@ -112,7 +140,7 @@ def build_catalogue(root: Path, historical_scope: dict, serial: dict,
     # Every explicitly supplied observation must match the source, including
     # modules not present in the baseline. No implicit guessing of parameters.
     observed: set[str] = set()
-    for path, row in modules.items():
+    for path, row in sorted(modules.items()):
         if module_digest(root, path) != row["sha256"]:
             raise ValueError(f"collection module digest differs: {path}")
         nodes = row["nodeids"]
@@ -120,6 +148,10 @@ def build_catalogue(root: Path, historical_scope: dict, serial: dict,
             raise ValueError(f"invalid collection for {path}")
         if any(path_of(n) != path for n in nodes):
             raise ValueError(f"collection path differs: {path}")
+        targets = functions(root, path)
+        if (type(row.get("functions")) is not int or row["functions"] != len(targets)
+                or set(targets) != {n.split("[", 1)[0] for n in nodes}):
+            raise ValueError(f"incomplete test functions: {path}")
         observed.update(nodes)
     if not required <= set(modules):
         raise ValueError(f"changed module collection missing: {sorted(required - set(modules))}")
@@ -132,7 +164,7 @@ def build_catalogue(root: Path, historical_scope: dict, serial: dict,
 
     # Keep baseline order and partitions unchanged, appending only reviewed
     # additions in their collected order. Exclusions remain visible.
-    for path, row in modules.items():
+    for path, row in sorted(modules.items()):
         for node in row["nodeids"]:
             if node not in new_nodes:
                 continue
@@ -225,8 +257,16 @@ def main() -> int:
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--verify", type=Path)
     args = parser.parse_args()
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key] = value
+        return result
+
     def read(path: Path) -> dict:
-        return json.loads(path.read_bytes())
+        return json.loads(path.read_bytes(), object_pairs_hook=unique)
     inputs = (args.root.resolve(), read(args.scope), read(args.serial),
               read(args.collection), read(args.dispositions))
     if args.verify:

@@ -71,7 +71,7 @@ def draft(history: dict, root: Path, source_tree: str, reference_nodes: list[str
             **old, "nodes": nodes, "resources": {}, "dispositions": {}, "m2j": 0}
 
 
-def reconcile(history: dict, candidate: dict, *, root: Path) -> dict:
+def reconcile(history: dict, candidate: dict, *, root: Path, wp14: Path | None = None) -> dict:
     """Check completeness and bytes; return review findings, never execution permission.
 
     Every historical inventory change needs a reason. Every current selected
@@ -156,11 +156,16 @@ def reconcile(history: dict, candidate: dict, *, root: Path) -> dict:
         issues.append("resource inventory must contain exactly the required entries")
     for name, record in resources.items():
         try:
-            actual = digest(safe_path(root, record["path"]))
+            if name == "wp14_archive":
+                actual = wp14_hash(root, wp14) if wp14 is not None and record["path"] is None else None
+            else:
+                actual = digest(safe_path(root, record["path"]))
         except (ValueError, KeyError):
             actual = None
-        if actual != record.get("sha256") or actual is None or record.get("state") != "REVIEWED":
+        if actual != record.get("sha256") or actual is None:
             issues.append("unverified resource: " + name)
+        elif record.get("state") != "REVIEWED":
+            issues.append("resource bytes matched, independent review required: " + name)
     for node in overlap:
         issues.append("reference overlap requires disposition: " + node)
     for key in ("mitc4", "cli"):
@@ -182,8 +187,35 @@ def reconcile(history: dict, candidate: dict, *, root: Path) -> dict:
                             "Historical outcomes and skips confer no current execution credit",
                             "Runtime, permissions, thresholds and budgets require separate admission"]}
 
-REQUIRED_RESOURCES = frozenset(("wp14_archive", "wp14_manifest", "engineering_fixtures",
-                                "runtime_lock", "documentation_inputs", "cli_routes"))
+REQUIRED_RESOURCES = frozenset(("wp14_archive", "wp14_manifest", "runtime_lock", "documentation_inputs", "cli_routes"))
+WP_MANIFEST = "qualification/0_2_9/wp14/wp14_r23_recovered_evidence_manifest.json"
+
+
+def wp14_hash(root: Path, path: Path) -> str:
+    """Verify the original external archive without importing it into a Git checkout."""
+    import zipfile
+
+    if __package__:
+        from .prepare_wp14_recovered_evidence import EXPECTED_ARCHIVE_SHA256, EXPECTED_MANIFEST_SHA256
+    else:
+        from prepare_wp14_recovered_evidence import EXPECTED_ARCHIVE_SHA256, EXPECTED_MANIFEST_SHA256
+
+    if (path.is_symlink() or not path.is_file() or path.resolve().is_relative_to(root.resolve())
+            or path.stat().st_size > 1024**2 or digest(path) != EXPECTED_ARCHIVE_SHA256):
+        raise ValueError("wrong or non-external archive")
+    manifest = read_json(safe_path(root, WP_MANIFEST), EXPECTED_MANIFEST_SHA256)
+    expected = {entry["archive_path"]: entry for entry in manifest["files"]}
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        if len(expected) != len(manifest["files"]) or len(names) != len(expected) or set(names) != set(expected):
+            raise ValueError("archive member mismatch")
+        for name, entry in expected.items():
+            if (archive.getinfo(name).file_size != entry["size_bytes"]
+                    or hashlib.sha256(archive.read(name)).hexdigest() != entry["sha256"]):
+                raise ValueError("archive payload mismatch")
+    return EXPECTED_ARCHIVE_SHA256
+
+
 CLI_ROUTES = (
     "compileall", "qf_solver.py verify --quick", "mitc4_solver.py verify --quick",
     "qf_solver.py verify-tet10",
@@ -267,6 +299,9 @@ def main() -> None:
     parser.add_argument("--history-sha256", required=True)
     parser.add_argument("--reference", type=Path, required=True, help="current main-software-scope.json")
     parser.add_argument("--reference-sha256", required=True)
+    parser.add_argument("--collection", type=Path, help="prospective reference collection")
+    parser.add_argument("--dispositions", type=Path)
+    parser.add_argument("--wp14-archive", type=Path, help="external original; never copied to Git")
     parser.add_argument("--candidate", type=Path)
     parser.add_argument("--output", type=Path, required=True, help="new file outside checkout")
     args = parser.parse_args()
@@ -281,11 +316,30 @@ def main() -> None:
     ref_bytes = git(root, "show", args.source + ":.github/ci/main-software-scope.json")
     if hashlib.sha256(ref_bytes).hexdigest() != args.reference_sha256:
         raise ValueError("reference catalogue is not from source")
+    if bool(args.collection) != bool(args.dispositions):
+        raise ValueError("both collection and dispositions required")
+    if args.collection is not None:
+        from qf_cicd_release.contract import assemble
+
+        plan, _, profiles = assemble(root, read_json(args.collection), read_json(args.dispositions))
+        if plan["source"]["commit"] != args.source:
+            raise ValueError("frozen reference differs from target")
+        reference = profiles["quality-reference"]["nodeids"]
     if args.action == "draft":
         result = draft(history, root, tree, reference)
         result["groups"]["cli"] = list(CLI_ROUTES)
         result["resources"] = {name: {"path": None, "sha256": None, "state": "MISSING"}
                                for name in sorted(REQUIRED_RESOURCES)}
+        for key, path in (("runtime_lock", "requirements/baseline-standard.txt"),
+                          ("documentation_inputs", "requirements/baseline-docs.txt"),
+                          ("wp14_manifest", WP_MANIFEST)):
+            fingerprint = digest(safe_path(root, path))
+            if fingerprint != hashlib.sha256(git(root, "show", args.source + ":" + path)).hexdigest():
+                raise ValueError("resource differs from source")
+            result["resources"][key] = dict(path=path, sha256=fingerprint, state="OBSERVED")
+        if args.wp14_archive:
+            result["resources"]["wp14_archive"] = dict(path=None, sha256=wp14_hash(root, args.wp14_archive),
+                                                        state="OBSERVED")
         for node, record in result["nodes"].items():
             path = record["path"]
             if path not in files or blob_id(safe_path(root, path)) != files[path]:
@@ -306,7 +360,7 @@ def main() -> None:
             match = NODE.fullmatch(node)
             if not match or match["path"] not in files or blob_id(safe_path(root, match["path"])) != files[match["path"]]:
                 raise ValueError("node differs from source: " + node)
-        result = reconcile(history, candidate, root=root)
+        result = reconcile(history, candidate, root=root, wp14=args.wp14_archive)
         historical_tree, historical_files = git_inventory(root, history["tests"])
         result["historical_test_tree"] = historical_tree
         result["changed_test_modules"] = sorted({

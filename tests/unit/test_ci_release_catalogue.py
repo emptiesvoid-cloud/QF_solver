@@ -11,7 +11,8 @@ def fixture_catalogue(tmp_path, monkeypatch):
     for path in (a, b):
         target = tmp_path / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text("# current\n", encoding="utf-8")
+        target.write_text("def test_old(): pass\ndef test_new(): pass\n" if path == a
+                          else "def test_extra(): pass\n", encoding="utf-8")
     old = a + "::test_old[1]"
     new = a + "::test_new[2]"
     extra = b + "::test_extra"
@@ -20,12 +21,13 @@ def fixture_catalogue(tmp_path, monkeypatch):
         "nodeids": [old], "module_sha256": {a: "0" * 64},
         "optional_skips": {old: "optional corpus"}, "partitions": {"lot": [old]},
     }}}
-    serial = {"stages": []}
+    serial = {"stages": [], "tests": {"commit": "a" * 40}}
+    monkeypatch.setattr(catalogue, "changed_tests", lambda root, prior: {a, b})
     ident = {"commit": "abc", "tree": "def", "src": "123"}
     monkeypatch.setattr(catalogue, "identity", lambda root: ident)
     collection = {"identity": ident, "collection_status": "COMPLETE", "modules": {
-        a: {"sha256": pin, "nodeids": [old, new]},
-        b: {"sha256": catalogue.module_digest(tmp_path, b), "nodeids": [extra]},
+        a: {"sha256": pin, "nodeids": [old, new], "functions": 2},
+        b: {"sha256": catalogue.module_digest(tmp_path, b), "nodeids": [extra], "functions": 1},
     }}
     decisions = {new: {"profile": "reference", "partition": "lot", "reason": "new witness"},
                  extra: {"exclude": "not part of scientific scope"}}
@@ -66,6 +68,19 @@ def test_catalogue_refuses_unreviewed_additions_and_mutated_output(tmp_path, mon
     candidate["profiles"]["reference"]["optional_skips"].clear()
     with pytest.raises(ValueError):
         catalogue.verify_catalogue(candidate, tmp_path, scope, serial, collection, decisions)
+
+
+def test_catalogue_refuses_silently_removed_new_module_or_function(tmp_path, monkeypatch):
+    scope, serial, collection, decisions = fixture_catalogue(tmp_path, monkeypatch)
+    for path in collection["modules"]:
+        changed, edited = copy.deepcopy(collection), copy.deepcopy(decisions)
+        row = changed["modules"][path]
+        del edited[row["nodeids"].pop()]
+        row["functions"] -= 1
+        if not row["nodeids"]:
+            del changed["modules"][path]
+        with pytest.raises(ValueError, match="missing|incomplete"):
+            catalogue.build_catalogue(tmp_path, scope, serial, changed, edited)
 
 
 def test_historical_serial_pins_are_checked():
