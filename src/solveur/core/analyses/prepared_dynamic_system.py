@@ -37,6 +37,8 @@ _EXCITATION_PARAMETER_KEYS = (
     "load_frequency_hz",
     "chirp_start_hz",
     "chirp_end_hz",
+    "chirp_duration",
+    "pulse_duration",
     "load_table",
     "load_factors",
     "load_factors_by_load",

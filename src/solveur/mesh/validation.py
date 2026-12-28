@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 import hashlib
 from typing import Any
@@ -177,10 +178,7 @@ class MeshValidator:
         if cache_key == self._quality_cache_key and self._quality_cache_value is not None:
             cached_details, cached_warnings = self._quality_cache_value
             warnings.extend(cached_warnings)
-            return [
-                {**entry, "quality_warnings": list(entry.get("quality_warnings", []))}
-                for entry in cached_details
-            ]
+            return deepcopy(cached_details)
 
         details: list[dict[str, Any]] = []
         warning_start = len(warnings)
@@ -252,7 +250,9 @@ class MeshValidator:
             warnings.extend(local_warnings)
             details.append(entry)
         self._quality_cache_key = cache_key
-        self._quality_cache_value = (details, tuple(warnings[warning_start:]))
+        # MeshReport exposes mutable lists and nested diagnostics. Keep
+        # the cached copy private even on the first validation of a mesh.
+        self._quality_cache_value = (deepcopy(details), tuple(warnings[warning_start:]))
         return details
     def _quality_cache_fingerprint(self, model: FiniteElementModel) -> tuple[Any, ...]:
         node_digest = hashlib.sha256(np.ascontiguousarray(model.nodes, dtype=np.float64).tobytes()).hexdigest()

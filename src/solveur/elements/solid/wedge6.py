@@ -276,6 +276,8 @@ class Wedge6Element:
         for point, weight in rule:
             shape = self.shape_functions(point)
             determinant = self.jacobian_determinant(values, point)
+            if determinant <= 0.0 or not np.isfinite(determinant):
+                raise ValueError(f"WEDGE6_JACOBIAN_ORIENTATION_INVALID: detJ={determinant:.6e}.")
             scalar_mass += self.material.density * weight * determinant * np.outer(shape, shape)
         return np.kron(symmetrize(scalar_mass), np.eye(3))
 

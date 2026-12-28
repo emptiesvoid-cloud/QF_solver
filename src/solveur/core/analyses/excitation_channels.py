@@ -17,7 +17,11 @@ from scipy.sparse import csc_matrix
 
 from solveur.core.analyses.prepared_dynamic_system import PreparedDynamicSystem
 from solveur.core.assembly.assembler import GlobalAssembler
-from solveur.core.analyses.dynamic_controls import serializable_load_controls, validate_per_load_factors
+from solveur.core.analyses.dynamic_controls import (
+    interpolate_history,
+    serializable_load_controls,
+    validate_per_load_factors,
+)
 from solveur.core.dofs import DOF_ORDER, DofManager, normalize_dof_name
 from solveur.core.errors import InputValidationError
 from solveur.core.model import FiniteElementModel
@@ -251,8 +255,7 @@ class ExcitationChannel:
             return self.time_history[-1].value
         for left, right in zip(self.time_history, self.time_history[1:]):
             if left.time_s <= time <= right.time_s:
-                fraction = (time - left.time_s) / (right.time_s - left.time_s)
-                return left.value + fraction * (right.value - left.value)
+                return interpolate_history(left.time_s, left.value, right.time_s, right.value, time)
         raise AssertionError("validated time history did not contain the requested interval")
 
     def to_dict(self) -> dict[str, object]:

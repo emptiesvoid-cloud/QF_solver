@@ -29,7 +29,9 @@ can trace how a result was obtained and decide whether the evidence fits your mo
 
 **Release candidate** · [0.3.2 changes and examples](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2.md)
 · [Single-thread benchmarks across eight element families](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/performance/0.3.2.md).
-These measurements cover 135 to 1,188 degrees of freedom on one Windows host.
+The initial study covered 135 to 1,188 degrees of freedom. A separate static
+study reached 23,808 on the same Windows host. Both measured development
+builds before the final validation changes. Neither shows a general memory saving.
 The candidate rejects competing global Newmark histories and corrects the
 consistent WEDGE6 mass for non-affine prisms. The published package is still 0.3.1.
 

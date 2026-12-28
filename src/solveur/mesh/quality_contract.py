@@ -165,15 +165,65 @@ def wedge6_detj_quadratic_coefficients(coords: Any) -> tuple[tuple[float, float,
     return tuple(coefficients)
 
 
+def _wedge6_exact_minimum(values: np.ndarray) -> float:
+    """Minimize det J on the stored binary64 geometry before rounding the result.
+
+    At each triangular vertex, let u = (1 + t) / 2. The two in-plane
+    derivatives are linear in u. The third is half a vertical edge.
+    Scale all coordinates by one common power of two, so that the signs
+    of the endpoint and stationary determinants use integer arithmetic.
+    """
+    coords: list[float] = values.ravel().tolist()
+    ratios = [x.as_integer_ratio() for x in coords]
+    scale = max(d for _, d in ratios)
+    xyz = [n * (scale // d) for n, d in ratios]
+    nodes = [xyz[i:i + 3] for i in range(0, 18, 3)]
+
+    def sub(x: list[int], y: list[int]) -> list[int]:
+        return [x[i] - y[i] for i in range(3)]
+
+    def det(x: list[int], y: list[int], z: list[int]) -> int:
+        return (
+            x[0] * (y[1] * z[2] - y[2] * z[1])
+            + x[1] * (y[2] * z[0] - y[0] * z[2])
+            + x[2] * (y[0] * z[1] - y[1] * z[0])
+        )
+
+    r0, s0 = sub(nodes[1], nodes[0]), sub(nodes[2], nodes[0])
+    r1, s1 = sub(nodes[4], nodes[3]), sub(nodes[5], nodes[3])
+    dr, ds = sub(r1, r0), sub(s1, s0)
+    candidates: list[tuple[int, int]] = []
+    for i in range(3):
+        edge = sub(nodes[i + 3], nodes[i])
+        c = det(r0, s0, edge)
+        end = det(r1, s1, edge)
+        a = det(dr, ds, edge)
+        b = end - c - a
+        candidates.append((min(c, end), 1))
+        if a > 0 and -2 * a < b < 0:
+            candidates.append((4 * a * c - b * b, 4 * a))
+    numerator, denominator = candidates[0]
+    for n, d in candidates[1:]:
+        if n * denominator < numerator * d:
+            numerator, denominator = n, d
+    try:
+        return numerator / (denominator * 2 * scale**3)
+    except OverflowError as exc:
+        raise ValueError("WEDGE6 minimum determinant is outside the finite range.") from exc
+
+
 def wedge6_jacobian_certificate(coords: Any) -> dict[str, Any]:
     """Certify the minimum WEDGE6 Jacobian determinant.
 
     The certificate checks the exact polynomial reduction implied by the
     linear shape functions.  The additional quadrature, face and interior
     samples remain diagnostics and are deliberately not the validity proof.
+    The candidates yield floating_minimum_detJ. An independent sign check on
+    the stored coordinates can only lower this bound before acceptance.
     """
 
-    coefficients = wedge6_detj_quadratic_coefficients(coords)
+    values = _wedge6_coordinates(coords)
+    coefficients = wedge6_detj_quadratic_coefficients(values)
     candidates: list[dict[str, float | str]] = []
     for vertex_index, (a, b, c) in enumerate(coefficients):
         scale = max(abs(a), abs(b), abs(c))
@@ -193,6 +243,13 @@ def wedge6_jacobian_certificate(coords: Any) -> dict[str, Any]:
     determinant_scale = max((abs(float(item["determinant"])) for item in candidates), default=0.0)
     tolerance = _WEDGE6_MACHINE_EPSILON * determinant_scale
     minimum = min((float(item["determinant"]) for item in candidates), default=float("nan"))
+    # Retain all original refusals. A positive roundoff residue must not
+    # certify a singular or inverted geometry, even if its own scale is tiny.
+    if not np.isfinite(coefficients).all() or not np.isfinite(determinant_scale):
+        raise ValueError("WEDGE6 determinant coefficients and scale must be finite.")
+    floating_minimum = minimum
+    if minimum > tolerance:
+        minimum = min(minimum, _wedge6_exact_minimum(values))
     ratio = minimum / determinant_scale if determinant_scale > 0.0 else 0.0
     if not np.isfinite(minimum) or minimum <= tolerance:
         classification = INVALID
@@ -204,6 +261,7 @@ def wedge6_jacobian_certificate(coords: Any) -> dict[str, Any]:
         "method": "triangular-vertex reduction plus quadratic t minimization",
         "coefficients": [list(item) for item in coefficients],
         "candidates": candidates,
+        "floating_minimum_detJ": floating_minimum,
         "minimum_detJ": minimum,
         "detJ_scale": determinant_scale,
         "geometry_tolerance": tolerance,

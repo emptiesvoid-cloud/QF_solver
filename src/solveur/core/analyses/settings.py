@@ -5,7 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-from solveur.core.analyses.dynamic_controls import normalized_load_histories, validate_load_function
+from solveur.core.analyses.dynamic_controls import (
+    normalized_load_histories, validate_load_function, validate_newmark_declarations,
+)
 from solveur.core.errors import InputValidationError
 from solveur.core.analyses.residual_flexibility_config import residual_flexibility_config
 
@@ -87,6 +89,7 @@ class AnalysisSettings:
         if analysis_type != "transient_dynamic" and "load_factors_by_load" in parameters and "load_factors_by_load" in raw:
             raise InputValidationError("Declare load_factors_by_load only once in analysis or analysis.parameters.")
         if analysis_type == "transient_dynamic":
+            validate_newmark_declarations(raw, parameters)
             for key in ("load_function", "load_table", "load_factors", "load_factors_by_load"):
                 if key in parameters and key in raw:
                     raise InputValidationError(f"Declare {key} only once in analysis or analysis.parameters.")
