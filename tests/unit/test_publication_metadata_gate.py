@@ -332,6 +332,62 @@ def test_unpublished_031_requires_corrective_scope_and_published_history(tmp_pat
                check_publication_metadata(tmp_path, "v0.3.1", "PRE_PUBLICATION"))
 
 
+def test_current_and_future_candidates_preserve_publication_boundaries(tmp_path: Path) -> None:
+    # Exercise the actual candidate and a synthetic later version without
+    # changing any tracked public document.
+    for version in ("0.3.2", "0.4.0"):
+        root = tmp_path / version
+        for relative in (*PUBLIC_PAGES, "CITATION.cff", "pyproject.toml"):
+            target = root / relative
+            target.parent.mkdir(exist_ok=True, parents=True)
+            content = (ROOT / relative).read_text(encoding="utf-8").replace("0.3.2", version)
+            target.write_text(content, encoding="utf-8")
+        tag = f"v{version}"
+        assert check_publication_metadata(root, tag, "PRE_PUBLICATION") == []
+        for relative, old, new, diagnostic in (
+            ("README.md", "bounded release candidate", "unspecified release", "bounded candidate"),
+            ("README.md", f"whats-new/{version}.md", "whats-new/missing.md", "absolute link"),
+            ("docs/index.md", f"{version}-candidate", "0.2.0", "front matter"),
+            ("CHANGELOG.md", "candidate, not published", "available", "explicitly unpublished"),
+            ("README.md", "# QF Solver", f"# QF Solver\n{version} is available on PyPI.", "claim publication"),
+            ("README.md", "# QF Solver", f"# QF Solver\npip install qf-solver=={version}", "PyPI install"),
+            ("CITATION.cff", f'version: "{version}"', f'date-released: "2026-12-27"\nversion: "{version}"', "release date"),
+        ):
+            target = root / relative
+            original = target.read_text(encoding="utf-8")
+            assert old in original
+            target.write_text(original.replace(old, new, 1), encoding="utf-8")
+            failures = check_publication_metadata(root, tag, "PRE_PUBLICATION")
+            assert any(diagnostic in failure for failure in failures), (version, relative, failures)
+            target.write_text(original, encoding="utf-8")
+
+
+def test_candidate_content_requires_scoped_warnings_and_exact_working_links(tmp_path: Path) -> None:
+    for relative in (*PUBLIC_PAGES, "CITATION.cff", "pyproject.toml"):
+        target = tmp_path / relative
+        target.parent.mkdir(exist_ok=True, parents=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+    readme = tmp_path / "README.md"
+    original = readme.read_text(encoding="utf-8")
+    for target in (
+        "whats-new/0.3.2.md", "whats-new/0.3.1-erratum.md",
+        "whats-new/wedge6-032.md", "performance/0.3.2.md",
+    ):
+        prefix = "https://github.com/emptiesvoid-cloud/QF_solver/blob/"
+        link = f"{prefix}working_0.3.2/docs/{target}"
+        assert link in original
+        readme.write_text(original.replace(link, f"{prefix}v0.3.2/docs/{target}"), encoding="utf-8")
+        assert any(target in error for error in check_publication_metadata(tmp_path, "v0.3.2"))
+    for old in (
+        "Newmark and WEDGE6 users of 0.3.1",
+        "rejects competing global Newmark histories",
+        "corrects the\nconsistent WEDGE6 mass for non-affine prisms",
+    ):
+        assert old in original
+        readme.write_text(original.replace(old, "unspecified scope", 1), encoding="utf-8")
+        assert check_publication_metadata(tmp_path, "v0.3.2")
+
+
 def test_prepublication_rejects_a_doi_or_date_claim(tmp_path: Path) -> None:
     _write_release_copy(tmp_path, "PRE_PUBLICATION", doi=VERSION_DOI, released=True)
     failures = check_publication_metadata(tmp_path, TAG, "PRE_PUBLICATION")
@@ -475,6 +531,8 @@ def test_unstable_or_mismatched_tag_is_rejected() -> None:
     assert "pyproject.toml version differs from release tag" in check_publication_metadata(
         ROOT, "v0.2.10", "PRE_PUBLICATION"
     )
+    for tag in ("v00.3.2", "v0.03.2", "v0.3.02", "v0.3.2rc1", "v0.3.2\n", "v٠.٣.٢", "v" + "1" * 100 + ".0.0"):
+        assert check_publication_metadata(ROOT, tag) == ["release tag must be a stable vMAJOR.MINOR.PATCH tag"]
 
 
 def test_public_claim_gate_rejects_forbidden_rotordynamics_claims(tmp_path: Path) -> None:
