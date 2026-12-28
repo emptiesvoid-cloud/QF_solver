@@ -19,7 +19,7 @@ from solveur.core.analyses.dynamic import (
     _validated_newmark_parameters,
 )
 from solveur.core.analyses.dynamic_checkpoint import DynamicCheckpointSettings
-from solveur.core.analyses.dynamic_controls import validate_per_load_factors
+from solveur.core.analyses.dynamic_controls import serializable_load_controls, validate_per_load_factors
 from solveur.core.analyses.dynamic_history import validated_history_probes
 from solveur.core.analyses.excitation_channels import BoundExcitationChannels, ExcitationChannelSet
 from solveur.core.analyses.modal_basis import ModalBasis
@@ -236,7 +236,7 @@ class ModalNewmarkTransientSolver:
             alpha, rayleigh_beta = physical_rayleigh
             full_damping = (alpha * full_mass + rayleigh_beta * full_stiffness).tocsr()
 
-        physical_parameters = _execution_parameters(parameters)
+        physical_parameters = serializable_load_controls(_execution_parameters(parameters))
         identity: dict[str, Any] = {
             "schema_version": 1,
             "case_contract_version": MODAL_NEWMARK_CONTRACT,

@@ -1213,3 +1213,30 @@ def test_full_basis_preserves_chirp_and_numpy_factors() -> None:
         for field in ("displacements", "velocities", "accelerations"):
             np.testing.assert_allclose(getattr(modal, field), getattr(direct, field), rtol=1e-8, atol=1e-10)
         assert modal.solver["physical_free_relative_error"] <= 1e-7
+
+
+def test_modal_restart_accepts_equivalent_numeric_sequence_and_rejects_mutation(tmp_path) -> None:
+    values = np.array([0.0, 2.0, -0.5], dtype=np.float32)
+    checkpoint = tmp_path / "history.npz"
+    model = _model(
+        family="TET4", mode_count=None, steps=8, dt=0.002, load=0.25,
+        extra_parameters={
+            "load_factors": values,
+            "checkpoint_path": str(checkpoint),
+            "checkpoint_interval": 4,
+            "checkpoint_keep_steps": True,
+        },
+    )
+    complete = _run(model)
+    restart = tmp_path / "history.step00000004.npz"
+    assert restart.is_file()
+    resumed = _model(
+        family="TET4", mode_count=None, steps=8, dt=0.002, load=0.25,
+        extra_parameters={"load_factors": values.tolist(), "restart_from": str(restart)},
+    )
+    result = _run(resumed)
+    for field in ("displacements", "velocities", "accelerations"):
+        np.testing.assert_array_equal(getattr(result, field), getattr(complete, field))
+    resumed.analysis.parameters["load_factors"][2] = 0.5
+    with pytest.raises(InputValidationError, match="restart is refused"):
+        _run(resumed)
