@@ -134,7 +134,9 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
     capabilities = contents["docs/capabilities/index.md"]
     roadmap = " ".join(contents["docs/reference/feuille_de_route.md"].split())
 
-    candidate = phase == "PRE_PUBLICATION" and version in {"0.3.0", "0.3.1"}
+    # Earlier snapshots have separate historical source-only contracts.
+    # Candidates from 0.3.0 onward share publication-state checks.
+    candidate = phase == "PRE_PUBLICATION" and tuple(map(int, version.split("."))) >= (0, 3, 0)
     if candidate:
         published = _released_versions(changelog)
         current = re.findall(r"(?i)current QF Solver release is\s+`([^`]+)`", readme)
@@ -142,7 +144,7 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
         if version == "0.3.0":
             _require(f"QF Solver {version} is a bounded release" in normalized_readme,
                      "README.md must identify the bounded release scope", failures)
-        else:
+        elif version == "0.3.1":
             _require(f"QF Solver {version} corrects stress recovery" in normalized_readme
                      and f"QF Solver {version} is a bounded release" in normalized_readme
                      and "unpublished corrective candidate" not in normalized_readme,
@@ -150,6 +152,12 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
             base = f"https://github.com/emptiesvoid-cloud/QF_solver/blob/{tag}/docs/"
             for target in ("whats-new/0.3.1.md", "whats-new/0.3.0-erratum.md", "capabilities/0.3.1.md"):
                 _require(f"]({base}{target})" in readme, f"README.md needs an absolute link to {target}", failures)
+        else:
+            _require(f"QF Solver {version} is a bounded release candidate" in normalized_readme,
+                     "README.md must identify the bounded candidate", failures)
+            notes = rf"\]\(https://github\.com/emptiesvoid-cloud/QF_solver/blob/[^/]+/docs/whats-new/{re.escape(version)}\.md\)"
+            _require(re.search(notes, readme) is not None,
+                     "README.md needs an absolute link to the candidate release notes", failures)
         _require(bool(published) and version not in published and not current,
                  "README.md must avoid an unverified current release claim and retain the released history", failures)
         for path, page in (("docs/index.md", index), ("capability index", capabilities)):

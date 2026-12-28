@@ -19,6 +19,35 @@ ROOT = Path(__file__).resolve().parents[2]
 _RELEASE_AUDIT_SUBPROCESS_TIMEOUT = 300
 
 
+def test_license_contract_follows_distributed_notices_not_version(tmp_path: Path) -> None:
+    notices = ["LICENSE", "LICENSE-DOCS", "NOTICE", "THIRD_PARTY_LICENSES.md"]
+    for name in notices:
+        (tmp_path / name).write_text("notice", encoding="utf-8")
+    project = {
+        "version": "0.4.0",
+        "license": "Apache-2.0 AND CC-BY-4.0",
+        "license-files": notices,
+    }
+    check = release_readiness_module._license_selected
+    assert check(tmp_path, project)
+    for change in (
+        {"license": "Apache-2.0"},
+        {"license": {"file": "LICENSE"}},
+        {"license-files": notices[:-1]},
+        {"license-files": notices + ["LICENSE"]},
+        {"license-files": [*notices, {}]},
+    ):
+        assert not check(tmp_path, {**project, **change})
+    (tmp_path / "NOTICE").unlink()
+    assert not check(tmp_path, project)
+    (tmp_path / "LICENSE-DOCS").unlink()
+    (tmp_path / "MANIFEST.in").write_text("include LICENSE-DOCS", encoding="utf-8")
+    assert not check(tmp_path, {"license": "Apache-2.0", "license-files": ["LICENSE"]})
+    (tmp_path / "MANIFEST.in").unlink()
+    assert check(tmp_path, {"license": "Apache-2.0", "license-files": ["LICENSE"]})
+    assert not check(tmp_path, project)
+
+
 def _read_subprocess_report(output: Path, completed: subprocess.CompletedProcess[str]) -> dict[str, object]:
     """Fail with child diagnostics when a release audit cannot write its report."""
     assert output.is_file(), (

@@ -332,6 +332,36 @@ def test_unpublished_031_requires_corrective_scope_and_published_history(tmp_pat
                check_publication_metadata(tmp_path, "v0.3.1", "PRE_PUBLICATION"))
 
 
+def test_current_and_future_candidates_preserve_publication_boundaries(tmp_path: Path) -> None:
+    # Exercise the actual candidate and a synthetic later version without
+    # changing any tracked public document.
+    for version in ("0.3.2", "0.4.0"):
+        root = tmp_path / version
+        for relative in (*PUBLIC_PAGES, "CITATION.cff", "pyproject.toml"):
+            target = root / relative
+            target.parent.mkdir(exist_ok=True, parents=True)
+            content = (ROOT / relative).read_text(encoding="utf-8").replace("0.3.2", version)
+            target.write_text(content, encoding="utf-8")
+        tag = f"v{version}"
+        assert check_publication_metadata(root, tag, "PRE_PUBLICATION") == []
+        for relative, old, new, diagnostic in (
+            ("README.md", "bounded release candidate", "unspecified release", "bounded candidate"),
+            ("README.md", f"whats-new/{version}.md", "whats-new/missing.md", "absolute link"),
+            ("docs/index.md", f"{version}-candidate", "0.2.0", "front matter"),
+            ("CHANGELOG.md", "candidate, not published", "available", "explicitly unpublished"),
+            ("README.md", "# QF Solver", f"# QF Solver\n{version} is available on PyPI.", "claim publication"),
+            ("README.md", "# QF Solver", f"# QF Solver\npip install qf-solver=={version}", "PyPI install"),
+            ("CITATION.cff", f'version: "{version}"', f'date-released: "2026-12-27"\nversion: "{version}"', "release date"),
+        ):
+            target = root / relative
+            original = target.read_text(encoding="utf-8")
+            assert old in original
+            target.write_text(original.replace(old, new, 1), encoding="utf-8")
+            failures = check_publication_metadata(root, tag, "PRE_PUBLICATION")
+            assert any(diagnostic in failure for failure in failures), (version, relative, failures)
+            target.write_text(original, encoding="utf-8")
+
+
 def test_prepublication_rejects_a_doi_or_date_claim(tmp_path: Path) -> None:
     _write_release_copy(tmp_path, "PRE_PUBLICATION", doi=VERSION_DOI, released=True)
     failures = check_publication_metadata(tmp_path, TAG, "PRE_PUBLICATION")

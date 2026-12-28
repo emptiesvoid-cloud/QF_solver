@@ -100,18 +100,29 @@ def _license_selected(root: Path, project: dict[str, Any]) -> bool:
     license_metadata = project.get("license", {})
     if not (root / "LICENSE").is_file():
         return False
+    # Preserve the documentation license obligation even if its file was
+    # accidentally removed while NOTICE or the source manifest still refers to it.
+    docs_license = (root / "LICENSE-DOCS").exists() or any(
+        "LICENSE-DOCS" in _read_text(root / name) for name in ("NOTICE", "MANIFEST.in")
+    )
     if isinstance(license_metadata, str):
         license_files = project.get("license-files", [])
-        if project.get("version") == "0.3.1":
-            notices = {"LICENSE", "LICENSE-DOCS", "NOTICE", "THIRD_PARTY_LICENSES.md"}
+        if not isinstance(license_files, list) or not all(isinstance(name, str) for name in license_files):
+            return False
+        notices = {"LICENSE", "LICENSE-DOCS", "NOTICE", "THIRD_PARTY_LICENSES.md"}
+        # A separate documentation license requires the complete combined
+        # declaration and notices, regardless of the package version.
+        if docs_license or license_metadata == "Apache-2.0 AND CC-BY-4.0":
             return (
                 license_metadata == "Apache-2.0 AND CC-BY-4.0"
-                and isinstance(license_files, list)
                 and set(license_files) == notices
+                and len(license_files) == len(notices)
                 and all((root / name).is_file() for name in notices)
             )
-        return license_metadata == "Apache-2.0" and isinstance(license_files, list) and "LICENSE" in license_files
+        return license_metadata == "Apache-2.0" and "LICENSE" in license_files
     if not isinstance(license_metadata, dict):
+        return False
+    if docs_license:
         return False
     declared_file = str(license_metadata.get("file", ""))
     declared_text = str(license_metadata.get("text", "")).strip()
