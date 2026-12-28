@@ -74,3 +74,25 @@ def test_historical_serial_pins_are_checked():
                "ordered_json_sha256": "0" * 64, "sorted_lf_sha256": "0" * 64}}]}
     with pytest.raises(ValueError):
         catalogue.check_serial(scope, serial)
+
+
+def test_p0_supplement_and_separate_ci_are_bound(tmp_path, monkeypatch):
+    scope, serial, collection, decisions = fixture_catalogue(tmp_path, monkeypatch)
+    old = scope["profiles"]["reference"]["nodeids"][0]
+    new = "tests/unit/test_a.py::test_new[2]"
+    extra = "tests/unit/test_b.py::test_extra"
+    scope["profiles"]["quality-reference"] = scope["profiles"].pop("reference")
+    scope["profiles"]["quality-p0"] = {
+        "nodeids": [old], "module_sha256": {"tests/unit/test_a.py": "0" * 64}, "optional_skips": {},
+    }
+    decisions[new]["profile"] = "quality-reference"
+    decisions[extra] = {"separate_profile": "fast-ci", "reason": "software-only"}
+    collection.update(p0_supplement=[new], p0_reasons={new: "coverage witness"},
+                      separate_profiles={"fast-ci": [extra]})
+    candidate = catalogue.build_catalogue(tmp_path, scope, serial, collection, decisions)
+    assert candidate["profiles"]["quality-p0"]["nodeids"] == [old, new]
+    assert candidate["separate_profiles"]["fast-ci"]["nodeids"] == [extra]
+    assert extra not in candidate["profiles"]["quality-reference"]["nodeids"]
+    collection["p0_supplement"].append(extra)
+    with pytest.raises(ValueError):
+        catalogue.build_catalogue(tmp_path, scope, serial, collection, decisions)

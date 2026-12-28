@@ -139,6 +139,11 @@ def build_catalogue(root: Path, historical_scope: dict, serial: dict,
             decision = dispositions[node]
             if set(decision) == {"exclude"} and isinstance(decision["exclude"], str) and decision["exclude"].strip():
                 continue
+            if set(decision) == {"separate_profile", "reason"}:
+                if (not isinstance(decision["reason"], str) or not decision["reason"].strip()
+                        or node not in collection.get("separate_profiles", {}).get(decision["separate_profile"], [])):
+                    raise ValueError(f"invalid separate profile disposition: {node}")
+                continue
             if (set(decision) != {"profile", "partition", "reason"}
                     or not isinstance(decision["reason"], str) or not decision["reason"].strip()):
                 raise ValueError(f"invalid disposition: {node}")
@@ -152,16 +157,59 @@ def build_catalogue(root: Path, historical_scope: dict, serial: dict,
             profile["nodeids"].append(node)
             if parts is not None:
                 parts[partition].append(node)
+    separate = {}
+    separate_seen = set()
+    for name, nodes in collection.get("separate_profiles", {}).items():
+        if (not isinstance(nodes, list) or not nodes or len(set(nodes)) != len(nodes)
+                or not set(nodes) <= new_nodes or set(nodes) & separate_seen
+                or any(dispositions[n].get("separate_profile") != name for n in nodes)):
+            raise ValueError(f"invalid separate profile: {name}")
+        separate_seen.update(nodes)
+        separate[name] = {"state": "PROPOSAL_REQUIRES_REVIEW", "nodeids": nodes,
+                          "module_sha256": {p: module_digest(root, p) for p in sorted({path_of(n) for n in nodes})}}
     for profile in profiles.values():
+        profile["state"] = "PROPOSAL_REQUIRES_REVIEW"
         profile["module_sha256"] = {path: module_digest(root, path)
                                     for path in sorted({path_of(n) for n in profile["nodeids"]})}
+    # P0 is a second coverage selection, not an exemption from reference
+    # execution. Only explicitly named existing reference cases may be added.
+    p0 = collection.get("p0_supplement", [])
+    reasons = collection.get("p0_reasons", {})
+    if (not isinstance(p0, list) or len(p0) != len(set(p0)) or not isinstance(reasons, dict)
+            or set(reasons) != set(p0) or not all(isinstance(r, str) and r.strip() for r in reasons.values())):
+        raise ValueError("invalid P0 supplement or reasons")
+    if p0:
+        reference = profiles["quality-reference"]
+        target = profiles["quality-p0"]
+        if not set(p0) <= set(reference["nodeids"]) or set(p0) & set(target["nodeids"]):
+            raise ValueError("P0 supplement must be an exact subset of reference outside P0")
+        if any(path_of(n) not in modules for n in p0) or "partitions" in target:
+            raise ValueError("P0 supplement must have observed modules and an unpartitioned target")
+        target["nodeids"].extend(p0)
+        target["module_sha256"].update({path_of(n): module_digest(root, path_of(n)) for n in p0})
+    # This inventory identifies review obligations. It cannot establish the
+    # transitive absence of M2-J execution or authorize any credits.
+    risk = {}
+    marked = {}
+    for name, profile in profiles.items():
+        for node in profile["nodeids"]:
+            path = path_of(node)
+            if path not in marked:
+                raw = (root / path).read_bytes()
+                marked[path] = bool(re.search(rb"m2[-_ ]?j\b|\bm2j\b", raw, re.I)
+                                    or re.search(r"(?:^|/)test_m2_i6_", path))
+            if marked[path]:
+                risk.setdefault(path, {"sha256": module_digest(root, path), "profiles": {}})
+                risk[path]["profiles"].setdefault(name, []).append(node)
     return {
         "schema": SCHEMA, "state": "PROPOSAL_REQUIRES_REVIEW",
         "identity": source, "historical_scope_sha256": digest(canonical(historical_scope)),
         "historical_serial_sha256": digest(canonical(serial)),
         "collection_sha256": digest(canonical(collection)),
         "dispositions_sha256": digest(canonical(dispositions)),
-        "profiles": profiles, "dispositions": dispositions,
+        "profiles": profiles, "separate_profiles": separate, "dispositions": dispositions, "p0_supplement": p0,
+        "p0_reasons": reasons, "m2j": {"credits": 0, "state": "TRANSITIVE_REVIEW_REQUIRED",
+                                      "identified_modules": risk},
     }
 
 
