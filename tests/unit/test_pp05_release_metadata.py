@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from tests.helpers.release_expectations import RELEASE_INTENT
+
 try:
     import tomllib
 except ModuleNotFoundError:  # pragma: no cover - Python 3.10 compatibility
@@ -58,10 +60,10 @@ def test_candidate_citation_has_unpublished_version_metadata() -> None:
     project = tomllib.loads(_text("pyproject.toml"))["project"]
     runtime = _text("src/solveur/version.py")
     citation = _text("CITATION.cff")
-    assert project["version"] == "0.3.2"
-    assert '__version__ = "0.3.2"' in runtime
+    assert project["version"] == RELEASE_INTENT.candidate
+    assert f'__version__ = "{RELEASE_INTENT.candidate}"' in runtime
     assert 'title: "QF Solver"' in citation
-    assert 'version: "0.3.2"' in citation
+    assert f'version: "{RELEASE_INTENT.candidate}"' in citation
     assert "without asserting a release date or version DOI" in citation
     assert "date-released:" not in citation
     assert "doi:" not in citation
@@ -86,7 +88,7 @@ def test_candidate_citation_has_unpublished_version_metadata() -> None:
     assert "0.2.8" in _text("README.md")
     assert "0.2.8" in _text("CHANGELOG.md")
     assert "QF Solver 0.3.1 corrects stress recovery" in _text("README.md")
-    assert "QF Solver 0.3.2 is a bounded release" in _text("README.md")
+    assert f"QF Solver {RELEASE_INTENT.candidate} is a bounded release" in _text("README.md")
     assert "10.5281/zenodo.23106744" in _text("README.md")
     assert "10.5281/zenodo.22697897" in _text("README.md")
     assert "qf-solver==0.2.12" in _text("README.md")
@@ -115,6 +117,6 @@ def test_release_registry_and_public_boundaries_remain_unchanged() -> None:
     }
     assert "no general HPC or nonlinear distributed claim" in _text("README.md")
     assert "`NOT_VALIDATED`" in _text("README.md")
-    assert "QF Solver `0.3.1` (`v0.3.1`) is the current published release" in _text("CONTRIBUTING.md")
+    assert f"QF Solver `{RELEASE_INTENT.published}` (`v{RELEASE_INTENT.published}`) is the current published release" in _text("CONTRIBUTING.md")
     assert "10.5281/zenodo.23214487" in _text("SECURITY.md")
     assert "haven't had the time to put everything on GitHub" not in _text("CONTRIBUTING.md")
