@@ -80,6 +80,63 @@ def observation():
 
 
 class ComplementTests(unittest.TestCase):
+    def test_pinned_history_already_available(self):
+        with patch.object(ev.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as run, \
+                patch.object(ev, "rev", side_effect=[ev.WP04F_COMMIT, ev.WP04F_TREE]):
+            ev.ensure_history(Path("."), ev.WP04F_COMMIT, ev.WP04F_TREE)
+        run.assert_called_once()
+        self.assertEqual(run.call_args.args[0][-2:], ["-e", ev.WP04F_COMMIT+"^{commit}"])
+
+    def test_pinned_history_missing_and_wrong_tree(self):
+        absent = subprocess.CompletedProcess([], 128)
+        with patch.object(ev.subprocess, "run", side_effect=[absent, subprocess.CompletedProcess([], 0)]) as run, \
+                patch.object(ev, "rev", side_effect=[ev.WP04F_COMMIT, ev.WP04F_TREE]):
+            ev.ensure_history(Path("."), ev.WP04F_COMMIT, ev.WP04F_TREE)
+        self.assertEqual(run.call_count, 2)
+        fetch = run.call_args.args[0]
+        self.assertEqual(fetch[-2:], ["https://github.com/"+REPOSITORY+".git", ev.WP04F_COMMIT])
+        self.assertTrue({"--no-write-fetch-head", "--no-tags", "--no-recurse-submodules"} <= set(fetch))
+        self.assertTrue(run.call_args.kwargs["check"])
+        self.assertIn("credential.helper=", fetch)
+        self.assertIn("http.extraHeader=", fetch)
+        with patch.object(ev.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)), \
+                patch.object(ev, "rev", side_effect=[ev.WP04F_COMMIT, "0"*40]), self.assertRaises(ValueError):
+            ev.ensure_history(Path("."), ev.WP04F_COMMIT, ev.WP04F_TREE)
+
+    def test_history_refuses_untrusted_inputs_and_failed_fetch(self):
+        with patch.object(ev.subprocess, "run") as run:
+            for revision in ("main", "0"*40, "--upload-pack=x"):
+                with self.assertRaises(ValueError):
+                    ev.ensure_history(Path("."), revision, ev.WP04F_TREE)
+            with patch.object(Path, "read_bytes", return_value=b"{}"), self.assertRaises(ValueError):
+                ev.check_wp04f(Path("."))
+            run.assert_not_called()
+        with patch.object(ev.subprocess, "run", side_effect=[
+                subprocess.CompletedProcess([], 128), subprocess.CalledProcessError(128, ["git"])]), \
+                self.assertRaises(subprocess.CalledProcessError):
+            ev.ensure_history(Path("."), ev.WP04F_COMMIT, ev.WP04F_TREE)
+
+    def test_historical_blob_and_inventory_must_match(self):
+        blob = "1"*40
+        audit = dict(audit_sha=ev.WP04F_COMMIT,
+                     provenance={"original_failure_preservation": {"summary_git_blob_at_audit_sha": blob}},
+                     source_audit={"source_files": [{"path": "src/example.py", "git_blob_sha": blob}],
+                                   "evidence_record_digests": {"record": "2"*64,
+                                                               "qualification/0_2_9/wp04d/h3_raw.npz": "3"*64}})
+        data = canonical(audit)
+        with patch.object(Path, "read_bytes", return_value=data), \
+                patch.object(ev, "WP04F_SHA256", hashlib.sha256(data).hexdigest()), \
+                patch.object(ev, "ensure_history"), patch.object(ev, "git") as git, patch.object(ev, "rev") as rev:
+            rev.return_value = "0"*40
+            with self.assertRaisesRegex(ValueError, "historical blob"):
+                ev.check_wp04f(Path("."))
+            rev.return_value = blob
+            git.return_value = b""
+            with self.assertRaisesRegex(ValueError, "historical evidence"):
+                ev.check_wp04f(Path("."))
+            git.return_value = b"record\0"
+            ev.check_wp04f(Path("."))
+
     def test_exact_observation_and_signed_bytes(self):
         replies, identity, now = observation()
         identity.update(ev.live(replies.__getitem__, identity, now))

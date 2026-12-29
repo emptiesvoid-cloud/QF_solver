@@ -40,6 +40,21 @@ must personally approve the exact head as code owner before marking the PR ready
 once. Verify the review, protections, exact merge and remaining balances first.
 The first matching Ready event consumes the request, including in case of failure.
 
+## Historical inputs
+
+Both checkouts verify the frozen WP04-F audit before collection. A complete
+branch history can still lack a detached audit revision. The reviewed producer
+pins the audit file digest, commit and tree. When the commit is absent it fetches
+only that revision from the canonical public repository, without updating
+branches, tags or FETCH_HEAD. It verifies the recorded source and failure blobs
+and the historical evidence inventory before proceeding. The science checkout
+must remain clean at its original revision.
+
+Check this path in an isolated object store without the historical commit.
+Repeat with the object already present. A failed fetch, changed input or
+unverified tree stops preparation. Never take a fetch target from the request.
+The probe cannot substitute for execution of the mandatory evidence tests.
+
 ## Run and verify
 
 The workflow reserves 10 minutes for the unprivileged probe and 180 minutes
