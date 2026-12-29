@@ -120,11 +120,11 @@ def physical_net(x, signs):
     """Exact oriented identity checks. Input admission requires a positive Triangle."""
     grad, det = _grad(x)
     vertices = np.vstack((x, x.sum(axis=0) / 3))
-    rad = np.full(27, Q(1), object)
-    w = np.full((3, 12), ZERO, object)
+    rad: np.ndarray = np.full(27, Q(1), object)
+    w: np.ndarray = np.full((3, 12), ZERO, object)
     for i in range(3):
         w[i, 3 * i] = Q(1)
-    net = {}
+    net: dict[tuple[int, ...], np.ndarray] = {}
 
     def point(*ids):
         return net[tuple(sorted(ids))]
@@ -146,7 +146,7 @@ def physical_net(x, signs):
     for i in range(3):
         net[i, 3, 3] = sum(point(i, j, 3) for j in range(3)) / 3
     net[3, 3, 3] = sum(point(i, 3, 3) for i in range(3)) / 3
-    B = np.full((3, 3, 9, 27), ZERO, object)
+    B: np.ndarray = np.full((3, 3, 9, 27), ZERO, object)
     nets = []
     gradients = []
     for k in range(3):
@@ -182,7 +182,7 @@ def law(mm):
         raise ValueError("Outside documented section")
     E, nu, t = 70_000_000_000, Q(3, 10), Q(mm, 1000)
     ext = E * t / (1 - nu**2)
-    C = np.full((9, 9), ZERO, object)
+    C: np.ndarray = np.full((9, 9), ZERO, object)
     for i, scale in ((0, ext * t * t / 12), (5, ext)):
         C[i : i + 3, i : i + 3] = np.array([[1, nu, 0], [nu, 1, 0], [0, 0, (1 - nu) / 2]], object) * scale
     C[3, 3] = C[4, 4] = Q(5, 12) * E * t / (1 + nu)
@@ -220,7 +220,7 @@ def moments(form, rule, physical, variant):
     return ((nodes.T * w[:, None, :]) @ nodes) * Q(1, dl**2 * dw)
 
 
-def contract(form, mm, G):
+def contract(form, mm, G) -> tuple[np.ndarray, int]:
     """Exact common-denominator contraction. Diagnostics cannot replace the Q12 action."""
     B = form.B
     if G.shape == (3, 4, 4):
@@ -233,7 +233,7 @@ def contract(form, mm, G):
     b, db = integers(B)
     g, dg = integers(G)
     C, dc = integers(law(mm))
-    A = np.zeros((27, 27), object)
+    A: np.ndarray = np.zeros((27, 27), object)
     for k in range(3):
         stress = (C @ b[k]).reshape(-1, 27)
         A += (g[k] @ b[k].reshape(len(g[k]), -1)).reshape(-1, 27).T @ stress
@@ -243,7 +243,7 @@ def contract(form, mm, G):
 
 
 def encode(A, d, rad):
-    matrix = np.zeros((27, 27), object)
+    matrix: np.ndarray = np.zeros((27, 27), object)
     for i, j in zip(*np.nonzero(np.triu(A))):
         matrix[i, j] = matrix[j, i] = truncate(A[i, j], d, rad[i] * rad[j])
     return matrix
@@ -340,7 +340,7 @@ class IndependentAction:
         plate = certify(model)
         affine = constraints(model.request, plate, plan.addresses)
         mm = round(model.request.material.t * 1000)
-        cache = {}
+        cache: dict[Triangle, dict[str, np.ndarray]] = {}
         count = [0] * n
         vectors = {name: [0] * n for name in ("q12", "closed", "split")}
         proofs = []
@@ -375,7 +375,7 @@ class IndependentAction:
                 free=affine.free,
             ),
         )
-        warnings = ()
+        warnings: tuple[str, ...] = ()
         if result.upper is not None and 0 <= LIMIT - result.upper <= AC80_MARGIN:
             warnings += ("AC80_MARGIN_REVIEW",)
         decision = result.status
