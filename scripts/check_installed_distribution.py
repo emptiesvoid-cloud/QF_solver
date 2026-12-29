@@ -381,8 +381,8 @@ def main(expected_version="0.3.0"):
     assert under_prefix(registry) and registry.is_file()
     json.loads(registry.read_text(encoding="utf-8"))
     sealed = resources.sealed_q12_bytes()
-    assert sha(sealed) == q12.RULE_SHA == "0b43be510d37c39b261c87ef1fe021573f8a45b084cf8dcfd2ad5b6ca50a339c"
-    assert len(sealed) == 2385
+    assert sha(sealed) == q12.RULE_SHA == "7bce5ac7bb3b0c0d2b4ff77059070c9714d6234419ce6b901f19ae31ba246c4e"
+    assert len(sealed) == 5058
     for name in ("experimental_shells.md", "candidate_examples.md"):
         assert files("qf_solver").joinpath("docs").joinpath(name).is_file()
     from qf_solver.archive_tools import f36_prefix, j10_geometry, j34c_archive

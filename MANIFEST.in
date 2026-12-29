@@ -1,6 +1,7 @@
 include CHANGELOG.md LICENSE LICENSE-DOCS NOTICE README.md THIRD_PARTY_LICENSES.md
 include CITATION.cff
 include src/solveur/experimental/shells/hct3/data/q12.npz
+include scripts/generate_hct3_quadrature.py
 include src/qf_solver/docs/experimental_shells.md
 include src/qf_solver/docs/candidate_examples.md
 include src/qf_solver/archive_tools/archive_cases.json

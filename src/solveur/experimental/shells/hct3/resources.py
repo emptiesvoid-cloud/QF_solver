@@ -9,7 +9,7 @@ from .q12 import Rule
 
 
 def sealed_q12_bytes() -> bytes:
-    """Return the original Q12 bytes after validating the archive and tables.
+    """Return the packaged Q12 bytes after validating the archive and tables.
 
     ``Rule.load`` checks the sealed archive hash, both array hashes, shapes,
     dtype, ordering and positivity.  No regeneration or fallback is used.
