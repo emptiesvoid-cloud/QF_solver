@@ -2,6 +2,9 @@
 
 ## 0.3.2 - Performance and prismatic elements (candidate, not published)
 
+- Include kinematic actions in linear static force, moment and energy
+  checks. Review previous MPC and rigid-link diagnostics using the
+  [static balance erratum](docs/whats-new/0.3.2-mpc-erratum.md).
 - Reject conflicting global Newmark histories and empty or invalid sequences.
   Preserve the chirp duration in modal Newmark, reject overrides with no
   corresponding load and serialize numeric Python histories consistently.

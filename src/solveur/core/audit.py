@@ -621,6 +621,14 @@ def _compact_load_assembly(load_assembly: dict[str, Any]) -> dict[str, Any]:
     return _load_assembly_summary(load_assembly)
 
 
+_KINEMATIC_BALANCE_KEYS = (
+    "kinematic_resultant",
+    "kinematic_moment_about_origin",
+    "kinematic_final_product",
+    "total_external_final_product",
+)
+
+
 def _compact_equilibrium(equilibrium: dict[str, Any]) -> dict[str, Any]:
     keys = (
         "sign_convention",
@@ -633,6 +641,7 @@ def _compact_equilibrium(equilibrium: dict[str, Any]) -> dict[str, Any]:
         "internal_force_norm",
         "displacement_norm",
         "external_work_at_final_load",
+        *_KINEMATIC_BALANCE_KEYS,
         "secant_internal_energy",
         "linear_energy_identity_relative_error",
         "external_resultant",
@@ -653,6 +662,7 @@ def _compact_equilibrium(equilibrium: dict[str, Any]) -> dict[str, Any]:
                 "equation_count",
                 "constraint_violation_norm",
                 "constraint_violation_max_abs",
+                "row_normalized_violation_norm",
                 "equilibrium_relative_error",
                 "global_force_closure_relative_error",
                 "global_moment_closure_relative_error",
@@ -1114,6 +1124,7 @@ def _equilibrium_diagnostic(equilibrium: dict[str, Any]) -> dict[str, Any]:
         "force_balance_relative_error",
         "moment_balance_relative_error",
         "linear_energy_identity_relative_error",
+        *_KINEMATIC_BALANCE_KEYS,
         "external_load_norm",
         "internal_force_norm",
     )
@@ -1126,6 +1137,7 @@ def _equilibrium_diagnostic(equilibrium: dict[str, Any]) -> dict[str, Any]:
                 "equation_count",
                 "constraint_violation_norm",
                 "constraint_violation_max_abs",
+                "row_normalized_violation_norm",
                 "equilibrium_relative_error",
                 "global_force_closure_relative_error",
                 "global_moment_closure_relative_error",
@@ -1214,9 +1226,15 @@ def static_equilibrium_summary(
     constraint_transform: spmatrix | None = None,
     ground_spring_reactions: np.ndarray | None = None,
     fixed_constraint_reactions: np.ndarray | None = None,
+    kinematic: tuple[np.ndarray, float] | None = None,
     load_factor: float = 1.0,
 ) -> dict[str, Any]:
-    """Summarize the solved static balance in solver sign conventions."""
+    """Balance loads, support reactions and optional physical MPC actions.
+
+    The kinematic pair contains -C_m.T @ lambda_m and -lambda_m.T @ d.
+    Final products are not path integrals. Ground spring energy is already
+    included in the internal force product.
+    """
     external = float(load_factor) * np.asarray(loads, dtype=float)
     internal = np.asarray(internal, dtype=float)
     displacement = np.asarray(displacement, dtype=float)
@@ -1239,17 +1257,40 @@ def static_equilibrium_summary(
     internal_norm = float(np.linalg.norm(internal))
     external_work = float(displacement @ external)
     secant_internal_energy = float(0.5 * displacement @ internal)
-    energy_error = abs(2.0 * secant_internal_energy - external_work) / max(abs(external_work), 1.0)
     from solveur.loads.integration import load_balance
 
     external_resultant, external_moment = load_balance(model, dofs, external)
     reaction_resultant, reaction_moment = load_balance(model, dofs, reaction)
     force_imbalance = external_resultant + reaction_resultant
     moment_imbalance = external_moment + reaction_moment
+    convention = "residual = internal_force - external_force; reactions are residuals on fixed dofs"
+    total_product = external_work
+    contributions = {}
+    if kinematic is not None:
+        action, product = kinematic
+        if action.shape != residual.shape or not np.all(np.isfinite(action)) or not np.isfinite(product):
+            raise ValueError("Invalid kinematic action or final product.")
+        resultant, moment = load_balance(model, dofs, action)
+        force_imbalance += resultant
+        moment_imbalance += moment
+        total_product += product
+        convention = (
+            "residual = internal_force - external_force; reactions = fixed supports and ground springs; "
+            "kinematic action on structure = -C_m.T @ lambda_m; final product = -lambda_m.T @ d"
+        )
+        contributions = {
+            "kinematic_resultant": resultant.tolist(),
+            "kinematic_moment_about_origin": moment.tolist(),
+            "kinematic_final_product": product,
+            "total_external_final_product": total_product,
+        }
+    # Keep the existing reference scales and acceptance thresholds.
+    energy_error = abs(2.0 * secant_internal_energy - total_product) / max(abs(external_work), 1.0)
     force_scale = max(float(np.linalg.norm(external_resultant)), float(np.linalg.norm(reaction_resultant)), 1.0)
     moment_scale = max(float(np.linalg.norm(external_moment)), float(np.linalg.norm(reaction_moment)), 1.0)
     return {
-        "sign_convention": "residual = internal_force - external_force; reactions are residuals on fixed dofs",
+        **contributions,
+        "sign_convention": convention,
         "load_factor": float(load_factor),
         "free_residual_norm": free_norm,
         "free_relative_residual": free_norm / max(float(np.linalg.norm(reduced_external)), 1.0),
