@@ -170,6 +170,27 @@ class ComplementTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ev.live(replies.__getitem__, identity, now.replace(day=2))
 
+    def test_manifest_git_read_is_exact_and_root_bound(self):
+        import shutil
+
+        root = Path.cwd().resolve()
+        git = shutil.which("git")
+        self.assertIsNotNone(git)
+        allowed = worker._permitted_process
+        command = [git, "status", "--porcelain"]
+        self.assertTrue(allowed(git, command, root, root))
+        self.assertFalse(allowed(git, command, root.parent, root))
+        for args in (["status"], ["status", "--porcelain", "--ignored"], ["status", "-s"],
+                     ["-C", str(root), "status", "--porcelain"], ["restore", "."]):
+            self.assertFalse(allowed(git, [git, *args], root, root))
+
+    def test_cli_child_uses_checked_directory(self):
+        args = list(worker.CLI[0])
+        with patch.object(worker.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as run, \
+                patch.object(worker, "save"):
+            self.assertEqual(worker._run_cli([args], Path("scratch")), 0)
+        run.assert_called_once_with([sys.executable, "-B", *args], cwd=Path.cwd(), check=False)
+
     def test_reviewed_child_commands(self):
         root = Path.cwd().resolve()
         py = sys.executable
