@@ -22,6 +22,7 @@ VERSION_RE = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*
 CANDIDATE_CONTENT = {
     "0.3.2": {
         "ref": "working_0.3.2",
+        "heading": "Performance and prismatic elements",
         "warning": "Newmark and WEDGE6 users of 0.3.1",
         "scope": (
             "rejects competing global Newmark histories",
@@ -31,6 +32,7 @@ CANDIDATE_CONTENT = {
             "whats-new/0.3.2.md",
             "whats-new/0.3.1-erratum.md",
             "whats-new/wedge6-032.md",
+            "whats-new/0.3.2-mpc-erratum.md",
             "performance/0.3.2.md",
         ),
     },
@@ -171,8 +173,18 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
             for target in ("whats-new/0.3.1.md", "whats-new/0.3.0-erratum.md", "capabilities/0.3.1.md"):
                 _require(f"]({base}{target})" in readme, f"README.md needs an absolute link to {target}", failures)
         else:
-            _require(f"QF Solver {version} is a bounded release candidate" in normalized_readme,
-                     "README.md must identify the bounded candidate", failures)
+            # METADATA and PKG-INFO survive publication. Keep the candidate
+            # state in the repository indexes, not in the installed description.
+            if version in CANDIDATE_CONTENT:
+                _require(f"QF Solver {version} is a bounded release for engineering-method development."
+                         in normalized_readme, "README.md must identify the bounded candidate scope", failures)
+                _require("https://github.com/emptiesvoid-cloud/QF_solver/releases)" in readme
+                         and not re.search(r"(?i)release candidate|published package is still|\*\*stable release\*\*",
+                                           normalized_readme),
+                         "README.md must use a publication-neutral release link and description", failures)
+            else:
+                _require(f"QF Solver {version} is a bounded release candidate" in normalized_readme,
+                         "README.md must identify the bounded candidate", failures)
             notes = rf"\]\(https://github\.com/emptiesvoid-cloud/QF_solver/blob/[^/]+/docs/whats-new/{re.escape(version)}\.md\)"
             _require(re.search(notes, readme) is not None,
                      "README.md needs an absolute link to the candidate release notes", failures)
@@ -278,6 +290,9 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
             elif version == "0.3.1":
                 _require(heading.group(1).strip() == "Corrective maintenance",
                          "PRE_PUBLICATION changelog must describe the correction without a release claim", failures)
+            elif version in CANDIDATE_CONTENT:
+                _require(heading.group(1).strip() == CANDIDATE_CONTENT[version]["heading"],
+                         "PRE_PUBLICATION changelog needs the reviewed neutral heading", failures)
             else:
                 _require(
                     "candidate" in heading.group(1).lower() and "not published" in heading.group(1).lower(),

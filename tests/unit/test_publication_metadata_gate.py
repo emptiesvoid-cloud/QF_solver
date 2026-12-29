@@ -187,7 +187,10 @@ def test_candidate_metadata_names_version_and_preserves_published_release() -> N
     assert "without asserting a release date or version DOI" in citation["message"]
     assert "doi" not in citation
     assert "date-released" not in citation
-    assert "## 0.3.2 - Performance and prismatic elements (candidate, not published)" in changelog
+    assert "## 0.3.2 - Performance and prismatic elements" in changelog.splitlines()
+    assert "Scientific qualification is pending" not in changelog
+    assert "The published package is still" not in readme
+    assert "checksums on the [corresponding GitHub release](https://github.com/emptiesvoid-cloud/QF_solver/releases)" in readme
     assert "## 0.3.1 - Released (2026-12-27)" in changelog
     assert "## 0.2.12 - Released (2026-11-08)" in changelog
     assert "The selected distributions are the" in readme
@@ -341,14 +344,20 @@ def test_current_and_future_candidates_preserve_publication_boundaries(tmp_path:
             target = root / relative
             target.parent.mkdir(exist_ok=True, parents=True)
             content = (ROOT / relative).read_text(encoding="utf-8").replace("0.3.2", version)
+            if version != "0.3.2":
+                content = content.replace("bounded release for engineering", "bounded release candidate for engineering")
+                content = content.replace("Performance and prismatic elements",
+                                          "Performance and prismatic elements (candidate, not published)")
             target.write_text(content, encoding="utf-8")
         tag = f"v{version}"
         assert check_publication_metadata(root, tag, "PRE_PUBLICATION") == []
         for relative, old, new, diagnostic in (
-            ("README.md", "bounded release candidate", "unspecified release", "bounded candidate"),
+            ("README.md", "bounded release", "unspecified release", "bounded candidate"),
             ("README.md", f"whats-new/{version}.md", "whats-new/missing.md", "absolute link"),
             ("docs/index.md", f"{version}-candidate", "0.2.0", "front matter"),
-            ("CHANGELOG.md", "candidate, not published", "available", "explicitly unpublished"),
+            (("CHANGELOG.md", "Performance and prismatic elements", "Released", "neutral heading")
+             if version == "0.3.2" else
+             ("CHANGELOG.md", "candidate, not published", "available", "explicitly unpublished")),
             ("README.md", "# QF Solver", f"# QF Solver\n{version} is available on PyPI.", "claim publication"),
             ("README.md", "# QF Solver", f"# QF Solver\npip install qf-solver=={version}", "PyPI install"),
             ("CITATION.cff", f'version: "{version}"', f'date-released: "2026-12-27"\nversion: "{version}"', "release date"),
@@ -371,13 +380,16 @@ def test_candidate_content_requires_scoped_warnings_and_exact_working_links(tmp_
     original = readme.read_text(encoding="utf-8")
     for target in (
         "whats-new/0.3.2.md", "whats-new/0.3.1-erratum.md",
-        "whats-new/wedge6-032.md", "performance/0.3.2.md",
+        "whats-new/wedge6-032.md", "performance/0.3.2.md", "whats-new/0.3.2-mpc-erratum.md",
     ):
         prefix = "https://github.com/emptiesvoid-cloud/QF_solver/blob/"
         link = f"{prefix}working_0.3.2/docs/{target}"
         assert link in original
         readme.write_text(original.replace(link, f"{prefix}v0.3.2/docs/{target}"), encoding="utf-8")
         assert any(target in error for error in check_publication_metadata(tmp_path, "v0.3.2"))
+    for stale in ("The published package is still 0.3.1.", "**Stable release** · 0.3.1", "Release candidate"):
+        readme.write_text(original + "\n" + stale, encoding="utf-8")
+        assert any("publication-neutral" in error for error in check_publication_metadata(tmp_path, "v0.3.2"))
     for old in (
         "Newmark and WEDGE6 users of 0.3.1",
         "rejects competing global Newmark histories",

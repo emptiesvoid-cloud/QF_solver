@@ -18,8 +18,7 @@ can trace how a result was obtained and decide whether the evidence fits your mo
 [Examples](https://github.com/emptiesvoid-cloud/QF_solver/tree/v0.3.1/examples) ·
 [Changelog](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CHANGELOG.md)
 
-**Stable release** · [QF Solver 0.3.1](https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.3.1)
-· 27 December 2026 · Python 3.10+
+**Python 3.10+** · [Published versions and checksums](https://github.com/emptiesvoid-cloud/QF_solver/releases)
 
 > **Newmark and WEDGE6 users of 0.3.1** · Use only one global load history.
 > If you supplied both a table and a factor sequence, the recorded source can
@@ -27,13 +26,14 @@ can trace how a result was obtained and decide whether the evidence fits your mo
 > Recheck mass-dependent results for tapered or warped prisms against the
 > [WEDGE6 mass analysis](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/wedge6-032.md).
 
-**Release candidate** · [0.3.2 changes and examples](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2.md)
+[0.3.2 changes and examples](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2.md)
 · [Single-thread benchmarks across eight element families](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/performance/0.3.2.md).
 The initial study covered 135 to 1,188 degrees of freedom. A separate static
 study reached 23,808 on the same Windows host. Both measured development
 builds before the final validation changes. Neither shows a general memory saving.
-The candidate rejects competing global Newmark histories and corrects the
-consistent WEDGE6 mass for non-affine prisms. The published package is still 0.3.1.
+QF Solver 0.3.2 rejects competing global Newmark histories and corrects the
+consistent WEDGE6 mass for non-affine prisms. For earlier static analyses
+with multi-point constraints, review the [balance erratum](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2-mpc-erratum.md).
 
 > **Using historical results?** QF Solver 0.3.1 corrects stress recovery, nonlinear
 > convergence and dynamic load validation. Review earlier TET10 nodal fields and
@@ -267,7 +267,7 @@ export remain closed for MITC4D-N/D.
 [Experimental formulations and exclusions](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#controls-and-exclusions) ·
 [HCT3 records](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/index.md#hct3-bounded-evidence)
 
-QF Solver 0.3.2 is a bounded release candidate for engineering-method development.
+QF Solver 0.3.2 is a bounded release for engineering-method development.
 General finite-strain plasticity, nonlinear transient analysis, general
 postbuckling, thermal analysis and a general explicit time integrator are
 outside the documented scope. QF Solver has no general physical validation
@@ -318,7 +318,7 @@ versions have separate DOIs for [0.2.12](https://doi.org/10.5281/zenodo.24053923
 ## Project and distribution
 
 The selected distributions are the wheel and source distribution, with
-checksums on the [GitHub release](https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.3.1).
+checksums on the [corresponding GitHub release](https://github.com/emptiesvoid-cloud/QF_solver/releases).
 The whole-repository archive remains outside the cleared scope, including the
 automatically generated GitHub source archives. Some comparison data require
 separate permission. [Public release policy](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/PUBLIC_RELEASE_POLICY.md)
