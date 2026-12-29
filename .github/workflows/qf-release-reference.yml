@@ -134,7 +134,7 @@ jobs:
     if: github.run_attempt == '1' && needs.reference.result == 'success'
     environment: qf-fem-ci-approval
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 16
     outputs:
       ledger: ${{ steps.segment.outputs.ledger }}
     steps:
@@ -338,7 +338,7 @@ jobs:
     if: github.run_attempt == '1' && needs.win313.result == 'success'
     environment: qf-fem-ci-approval
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     outputs:
       ledger: ${{ steps.segment.outputs.ledger }}
     steps:
