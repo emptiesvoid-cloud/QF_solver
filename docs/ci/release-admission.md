@@ -126,11 +126,12 @@ approvals and retirement in advance. Bind the original private mandate to
 `reviewed_sha256.mandate` in the request. Before approving the exact head,
 the Owner checks the mandate and its digest, including the repository, release,
 source and tests, producer, plan, catalogue, thresholds, validity window,
-remaining machine budget, zero M2-J and delegated actions. Require human
-CODEOWNER approval and the Owner's ready action. A local file, a digest alone
-or a successful check grants no authority. The first matching ready event
-consumes that request for one run and attempt 1. No retry, publication,
-scientific waiver or change to protections is delegated by this procedure.
+remaining machine budget, zero M2-J and delegated actions. The Owner must
+personally approve the exact head as CODEOWNER before marking the PR ready.
+A local file, a digest alone or a successful check grants no authority.
+The first matching ready event consumes that request for one run and
+attempt 1. No retry, publication, scientific waiver or change to protections
+is delegated by this procedure.
 
 Reconstruct the live event and reconcile all five probes before signing.
 Check for pytest import name collisions within each planned batch. Use a
