@@ -13,6 +13,7 @@ from scripts import run_wp13_02b2_evidence as wp13_02b2
 def _model(initial_displacements: object) -> object:
     model = transient_tet4_model()
     model.loads = []
+    model.analysis.parameters.pop("load_function")
     model.analysis.parameters.update(
         {
             "steps": 1,
@@ -57,8 +58,9 @@ def test_non_list_initial_conditions_are_rejected(initial_displacements: object)
 def test_malformed_initial_conditions_are_rejected(
     initial_displacements: object, message: str | None
 ) -> None:
-    expected = pytest.raises(InputValidationError, match=message) if message else pytest.raises(InputValidationError)
-    with expected:
+    # NaN fails strict JSON encoding of the checkpoint identity before vector creation.
+    expected = message or "Dynamic checkpoint signature payload is not JSON serializable"
+    with pytest.raises(InputValidationError, match=expected):
         solve_model(_model(initial_displacements), enforce_policy=False)
 
 
