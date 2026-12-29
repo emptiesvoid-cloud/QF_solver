@@ -49,6 +49,51 @@ def checkout(governance, version, base, head, merge):
     clean(governance)
 
 
+# Historical audits can predate the published ancestry. Never fetch a ref
+# supplied by a PR, a receipt or a test. Keep these pins in the reviewed producer.
+WP04F_COMMIT = "70e1bf953c8e6f37b8070e78ca97e58b21499291"
+WP04F_TREE = "bada96e690bfede36bec9fa6dfae61038be92d29"
+WP04F_AUDIT = "qualification/0_2_9/wp04f/wp04_final_closure_audit.json"
+WP04F_SHA256 = "3bb1bbf9e0e0d9252bec3bc28d64174546484a913c19b7d926aafa61620c7533"
+
+
+def ensure_history(root, commit, tree):
+    """Restore a reviewed detached object without changing refs or checking it out."""
+    require((commit, tree) == (WP04F_COMMIT, WP04F_TREE), "unreviewed historical pin")
+    args = ["git", "--no-replace-objects"]
+    exists = subprocess.run([*args, "cat-file", "-e", commit+"^{commit}"], cwd=root,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    if exists.returncode:
+        # Use the public canonical repository only. No persisted checkout credentials.
+        subprocess.run([*args, "-c", "credential.helper=", "-c", "http.extraHeader=", "fetch",
+                        "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules",
+                        "--no-auto-maintenance", "https://github.com/"+REPOSITORY+".git", commit],
+                       cwd=root, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, timeout=120,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    require(rev(root, commit+"^{commit}") == commit and rev(root, commit+"^{tree}") == tree,
+            "historical identity mismatch")
+
+
+def check_wp04f(root):
+    raw = (root / WP04F_AUDIT).read_bytes()
+    require(digest(raw) == WP04F_SHA256, "historical audit changed")
+    audit = decode(raw)
+    require(audit["audit_sha"] == WP04F_COMMIT, "unexpected historical revision")
+    ensure_history(root, WP04F_COMMIT, WP04F_TREE)
+    prefix = WP04F_COMMIT+":"
+    origin = audit["provenance"]["original_failure_preservation"]
+    expected = {item["path"]: item["git_blob_sha"] for item in audit["source_audit"]["source_files"]}
+    expected["qualification/0_2_9/wp04_c_tet4_structural_summary.json"] = origin["summary_git_blob_at_audit_sha"]
+    for path, blob in expected.items():
+        require(rev(root, prefix+path) == blob, "historical blob mismatch")
+        git(root, "cat-file", "-e", blob+"^{blob}")
+    paths = set(audit["source_audit"]["evidence_record_digests"])
+    entries = git(root, "ls-tree", "-r", "--name-only", "-z", WP04F_COMMIT, "--", *sorted(paths))
+    # Verify the exact historical inventory, including the one originally absent payload.
+    equal(sorted(paths - set(entries.decode().split("\0"))), ["qualification/0_2_9/wp04d/h3_raw.npz"],
+          "historical evidence inventory")
+
+
 def prepare_checkout(destination):
     event = decode(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
     pr = event["pull_request"]
@@ -63,6 +108,8 @@ def prepare_checkout(destination):
     require(not destination.exists(), "science checkout already present")
     git(ROOT, "-c", "core.autocrlf=false", "worktree", "add", "--detach", str(destination), science)
     require(rev(destination, "HEAD") == science, "science identity")
+    check_wp04f(destination)
+    require(rev(destination, "HEAD") == science, "historical lookup moved science checkout")
     clean(destination)
 
 
