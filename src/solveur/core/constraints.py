@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
+from math import hypot
 
 import numpy as np
 from scipy.sparse import csr_matrix, hstack, vstack
@@ -150,6 +152,33 @@ def validate_constraint_definitions(
     return equations, relations
 
 
+def _compatibility_residuals(
+    matrix: csr_matrix, displacement: np.ndarray, values: np.ndarray, pivots: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Evaluate the original binary64 rows before scaling by the dependent coefficient.
+
+    Scaling the terms first introduces errors amplified by a small pivot.
+    Summing rounded products can also erase a genuine incompatibility.
+    Keep products and subtraction exact until each diagnostic is rounded.
+    """
+    raw = np.empty_like(values)
+    scaled = np.empty_like(values)
+    try:
+        for i, pivot in enumerate(pivots):
+            error = -Fraction(float(values[i]))
+            for j in range(matrix.indptr[i], matrix.indptr[i + 1]):
+                error += Fraction(float(matrix.data[j])) * Fraction(float(displacement[matrix.indices[j]]))
+            raw[i] = float(error)
+            scaled[i] = float(error / Fraction(float(pivot)))
+    except (ValueError, OverflowError) as exc:
+        raise NumericalConvergenceError("Non-finite MPC compatibility residual.") from exc
+    # Fixed rows are homogeneous with one unit coefficient.
+    n = len(pivots)
+    raw[n:] = displacement[matrix.indices[matrix.indptr[n]:]]
+    scaled[n:] = raw[n:]
+    return raw, scaled
+
+
 def recover_constraint_forces(
     stiffness: csr_matrix,
     loads: np.ndarray,
@@ -202,7 +231,6 @@ def recover_constraint_forces(
     forces = np.asarray(normalized.T @ dual).ravel()
     if not np.all(np.isfinite(multipliers)) or not np.all(np.isfinite(forces)):
         raise NumericalConvergenceError("Constraint-force recovery produced non-finite values.")
-    violation = np.asarray(matrix @ displacement - values).ravel()
     kinematic: dict[str, float] = {}
     if constraints:
         # Measure compatibility in the dependent DOF's units, as in
@@ -212,15 +240,18 @@ def recover_constraint_forces(
         pivots = np.abs([row.dependent.coefficient for row in constraints])
         if np.any(pivots <= 1.0e-14 * scales[:n]):
             raise InputValidationError("Invalid dependent coefficient in constraint recovery.")
-        compatibility = np.asarray(normalized @ displacement - rhs).ravel()
-        compatibility[:n] /= pivots / scales[:n]
+        violation, compatibility = _compatibility_residuals(matrix, displacement, values, pivots)
+        raw_norm = hypot(*violation)
         # All rows contribute, including those outside the display limit.
         kinematic = {
-            "row_normalized_violation_norm": float(np.linalg.norm(compatibility)),
+            "row_normalized_violation_norm": hypot(*compatibility),
             "kinematic_final_product": -float(dual[:n] @ rhs[:n]),
         }
-        if not all(np.isfinite(value) for value in kinematic.values()):
+        if not np.isfinite(raw_norm) or not all(np.isfinite(value) for value in kinematic.values()):
             raise NumericalConvergenceError("Non-finite kinematic balance.")
+    else:
+        violation = np.asarray(matrix @ displacement - values).ravel()
+        raw_norm = float(np.linalg.norm(violation))
     residual_norm = float(np.linalg.norm(residual))
     closure_norm = float(np.linalg.norm(residual + forces))
     equilibrium_error = closure_norm / max(residual_norm, 1.0)
@@ -244,7 +275,7 @@ def recover_constraint_forces(
         "equation_count": int(matrix.shape[0]),
         "kinematic_equation_count": len(constraints),
         "fixed_equation_count": int(fixed.size),
-        "constraint_violation_norm": float(np.linalg.norm(violation)),
+        "constraint_violation_norm": raw_norm,
         "constraint_violation_max_abs": float(np.max(np.abs(violation), initial=0.0)),
         **kinematic,
         "equilibrium_relative_error": equilibrium_error,
