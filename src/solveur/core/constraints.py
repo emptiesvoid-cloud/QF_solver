@@ -184,12 +184,31 @@ def recover_constraint_forces(
             "sign_convention": "K u - f + C.T lambda = 0",
             "largest_multipliers": [],
         }
-    solution = lsmr(matrix.T, -residual, atol=1.0e-12, btol=1.0e-12)
-    multipliers = np.asarray(solution[0], dtype=float)
-    forces = np.asarray(matrix.T @ multipliers).ravel()
+    # Equilibrate only the recovery equations. A change of units on one
+    # row must not hide that row from LSMR alongside unit support rows.
+    # K, the elimination transform and the solved displacements are untouched.
+    if constraints:
+        scales = abs(matrix).max(axis=1).toarray().ravel()
+        if not np.all(np.isfinite(scales)) or np.any(scales == 0.0):
+            raise InputValidationError("Invalid constraint row in force recovery.")
+        normalized = matrix.copy()
+        normalized.data /= np.repeat(scales, np.diff(matrix.indptr))
+        rhs = values / scales
+    else:
+        normalized, rhs = matrix, values
+    solution = lsmr(normalized.T, -residual, atol=1.0e-12, btol=1.0e-12)
+    dual = np.asarray(solution[0], dtype=float)
+    multipliers = dual / scales if constraints else dual
+    forces = np.asarray(normalized.T @ dual).ravel()
     if not np.all(np.isfinite(multipliers)) or not np.all(np.isfinite(forces)):
         raise NumericalConvergenceError("Constraint-force recovery produced non-finite values.")
     violation = np.asarray(matrix @ displacement - values).ravel()
+    compatibility = np.asarray(normalized @ displacement - rhs).ravel()
+    # Contract all prescribed offsets, even when a multiplier falls outside
+    # the list shown in the report. Fixed support rows have zero RHS.
+    final_product = -float(dual @ rhs)
+    if not np.all(np.isfinite(compatibility)) or not np.isfinite(final_product):
+        raise NumericalConvergenceError("Non-finite kinematic balance.")
     residual_norm = float(np.linalg.norm(residual))
     closure_norm = float(np.linalg.norm(residual + forces))
     equilibrium_error = closure_norm / max(residual_norm, 1.0)
@@ -215,6 +234,10 @@ def recover_constraint_forces(
         "fixed_equation_count": int(fixed.size),
         "constraint_violation_norm": float(np.linalg.norm(violation)),
         "constraint_violation_max_abs": float(np.max(np.abs(violation), initial=0.0)),
+        **({
+            "row_normalized_violation_norm": float(np.linalg.norm(compatibility)),
+            "kinematic_final_product": final_product,
+        } if constraints else {}),
         "equilibrium_relative_error": equilibrium_error,
         "lsmr_stop_code": int(solution[1]),
         "sign_convention": "K u - f + C.T lambda = 0",

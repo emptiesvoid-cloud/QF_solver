@@ -6,8 +6,19 @@ import json
 
 import numpy as np
 import pytest
+from scipy.sparse import csr_matrix
 
 from solveur.api.public import save_result, solve_model
+from solveur.core.audit import static_equilibrium_summary
+from solveur.core.audit_checks import _equilibrium_checks
+from solveur.core.constraints import (
+    ConstraintReduction,
+    ConstraintTerm,
+    LinearConstraint,
+    recover_constraint_forces,
+    validate_constraint_definitions,
+)
+from solveur.core.dofs import DofManager
 from solveur.core.solver import LinearStaticSolver
 from solveur.io.json_reader import JsonModelReader
 
@@ -152,3 +163,109 @@ def test_eccentric_weighted_rbe3_transfers_a_couple():
     assert eq["kinematic_resultant"] == pytest.approx([0, 0, 0], abs=1e-11)
     assert eq["kinematic_moment_about_origin"] == pytest.approx([0, 0, 10.], abs=1e-11)
     assert eq["kinematic_final_product"] == 0.0
+
+
+def _row(i, j, a, d, scale=1.0):
+    return LinearConstraint(
+        (ConstraintTerm(i, "UX", scale), ConstraintTerm(j, "UX", -a * scale)),
+        value=d * scale,
+    )
+
+
+def test_inconsistent_solution_is_not_masked():
+    # Deliberately wrong, yet kinematically admissible. Loads plus supports
+    # alone sum to zero. The least-squares MPC action must not bury the error.
+    model = _bars()
+    dofs = model.dof_manager()
+    free = np.array([dofs.index(i, "UX") for i in (1, 3)])
+    fixed = np.setdiff1d(np.arange(dofs.ndof), free)
+    displacement, loads, internal = np.zeros((3, dofs.ndof))
+    displacement[free] = [0., 1e-4]
+    loads[free] = [100., 200.]
+    internal[[dofs.index(i, "UX") for i in (2, 3)]] = [-300., 300.]
+    k = csr_matrix((dofs.ndof, dofs.ndof))
+    rows = model.linear_constraints()
+    reduction = ConstraintReduction.from_system(dofs, k, loads, rows, fixed)
+    forces, supports, summary = recover_constraint_forces(
+        k, loads, displacement, dofs, rows, fixed, residual_override=internal - loads
+    )
+    eq = static_equilibrium_summary(
+        model=model, dofs=dofs, loads=loads, internal=internal, displacement=displacement,
+        fixed=fixed, free=free, constraint_transform=reduction.transform,
+        fixed_constraint_reactions=supports, kinematic=(-forces - supports, summary["kinematic_final_product"]),
+    )
+    assert eq["external_resultant"][0] + eq["reaction_resultant"][0] == pytest.approx(0., abs=1e-10)
+    assert eq["force_imbalance"][0] == pytest.approx(-60., abs=1e-10)
+    assert eq["free_residual_norm"] == pytest.approx(100., abs=1e-10)
+    assert summary["equilibrium_relative_error"] > 0.1
+    checks = {c.name: c.status for c in _equilibrium_checks("linear_static", eq)}
+    for key in ("free_relative_residual", "global_force_balance", "global_moment_balance", "linear_energy_identity"):
+        assert checks["equilibrium:" + key] == "FAIL"
+
+
+def test_equivalent_chained_constraints_and_row_order():
+    # u0 = 0, u1 = 0.1, u2 = 3*u1 - 0.2. The residual is a known
+    # superposition of physical actions (+5, -5, 0), (0, -6, +2) and support +4.
+    dofs = DofManager.from_node_requirements({i: {"UX"} for i in range(3)})
+    u = np.array([0., .1, .1])
+    residual = np.array([9., -11., 2.])
+    for rows in ([_row(1, 0, 1, .1), _row(2, 1, 3, -.2)],
+                 [_row(2, 1, 3, -.2, -1e-15), _row(1, 0, 1, .1, 1e15)]):
+        forces, fixed, report = recover_constraint_forces(
+            csr_matrix((3, 3)), -residual, u, dofs, rows, np.array([0])
+        )
+        np.testing.assert_allclose(forces, -residual, atol=1e-11, rtol=0)
+        np.testing.assert_allclose(fixed, [4., 0., 0.], atol=1e-11, rtol=0)
+        assert report["kinematic_final_product"] == pytest.approx(-0.9, abs=1e-12)
+        assert report["row_normalized_violation_norm"] < 1e-14
+
+
+def test_invalid_relations_are_rejected():
+    dofs = DofManager.from_node_requirements({i: {"UX"} for i in range(3)})
+    row = _row(1, 0, 1, .1)
+    for equations, reason in (
+        ([row, _row(1, 0, 1, .1, -2)], "redundant"),
+        ([row, _row(1, 0, 1, .2)], "conflicts"),
+        ([row, _row(0, 1, 1, -.1)], "cycle"),
+        ([_row(1, 1, 1, 0.)], "repeats"),
+        ([_row(1, 0, 1, 0., 0.)], "negligible"),
+    ):
+        with pytest.raises(ValueError, match=reason):
+            validate_constraint_definitions(dofs, equations, np.array([], dtype=int))
+    # A tiny input scale must not turn a real incompatibility into a pass.
+    _, _, report = recover_constraint_forces(
+        csr_matrix((3, 3)), np.zeros(3), np.zeros(3), dofs,
+        [_row(1, 0, 1., .1, 1e-20)], np.array([], dtype=int),
+    )
+    assert report["constraint_violation_norm"] < 1e-20
+    eq = {"constraint_forces": report}
+    checks = {c.name: c.status for c in _equilibrium_checks("linear_static", eq)}
+    assert checks["equilibrium:constraint_compatibility"] == "FAIL"
+
+
+def test_all_rows_contribute_beyond_display_limit():
+    dofs = DofManager.from_node_requirements({i: {"UX"} for i in range(22)})
+    rows = [_row(i, 0, 1., float(i == 1)) for i in range(1, 22)]
+    u = np.zeros(22)
+    u[1] = 1.
+    loads = np.arange(22, dtype=float)
+    loads[0] = -np.sum(loads)
+    _, _, report = recover_constraint_forces(csr_matrix((22, 22)), loads, u, dofs, rows, np.array([], dtype=int))
+    assert len(report["largest_multipliers"]) == 20
+    assert all(m["index"] != 0 for m in report["largest_multipliers"])
+    assert report["kinematic_final_product"] == pytest.approx(-1., abs=1e-11)
+
+
+def test_mpc_free_legacy_balance():
+    model = JsonModelReader().from_dict({
+        "nodes": [[0., 0., 0.], [1., 0., 0.]], "elements": [], "materials": {},
+        "springs": [{"node_a": n, "dofs": ["UX"], "stiffness": 100.} for n in (0, 1)],
+    })
+    eq = static_equilibrium_summary(
+        model=model, dofs=model.dof_manager(), loads=np.array([0., 10.]), internal=np.array([0., 10.]),
+        displacement=np.array([0., .1]), fixed=np.array([], dtype=int), free=np.array([0, 1]),
+        ground_spring_reactions=np.array([0., -10.]),
+    )
+    assert eq["force_imbalance"] == [0., 0., 0.]
+    assert eq["linear_energy_identity_relative_error"] == 0.
+    assert "kinematic_final_product" not in eq

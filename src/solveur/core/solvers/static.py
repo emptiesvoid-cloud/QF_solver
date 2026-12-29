@@ -347,12 +347,13 @@ class LinearStaticSolver:
         reactions[fixed] = residual[fixed]
         ground_reactions = -self.assembler.ground_spring_internal_force(model, dofs, displacement)
         reactions += ground_reactions
+        constraints = model.linear_constraints()
         constraint_forces, fixed_constraint_reactions, constraint_summary = recover_constraint_forces(
             stiffness,
             loads,
             displacement,
             dofs,
-            model.linear_constraints(),
+            constraints,
             fixed,
             residual_override=(
                 residual
@@ -360,6 +361,14 @@ class LinearStaticSolver:
                 else quadrature_residual
             ),
         )
+        # Recovery returns C.T @ lambda (all rows). Remove the physical
+        # support action once, including at a DOF shared with an MPC.
+        kinematic = None
+        if constraints:
+            kinematic = (
+                -constraint_forces - fixed_constraint_reactions,
+                float(constraint_summary["kinematic_final_product"]),
+            )
         equilibrium = static_equilibrium_summary(
             model=model,
             dofs=dofs,
@@ -371,6 +380,7 @@ class LinearStaticSolver:
             constraint_transform=constraint_transform,
             ground_spring_reactions=ground_reactions,
             fixed_constraint_reactions=fixed_constraint_reactions,
+            kinematic=kinematic,
         )
         from solveur.loads.integration import load_balance
 
