@@ -241,6 +241,12 @@ def test_invalid_relations_are_rejected():
     eq = {"constraint_forces": report}
     checks = {c.name: c.status for c in _equilibrium_checks("linear_static", eq)}
     assert checks["equilibrium:constraint_compatibility"] == "FAIL"
+    # Dividing a violation by the largest row entry would hide this error.
+    _, _, long_arm = recover_constraint_forces(
+        csr_matrix((3, 3)), np.zeros(3), np.array([0., 1e-4, 0.]), dofs,
+        [_row(1, 0, 1.e9, 0.)], np.array([], dtype=int),
+    )
+    assert long_arm["row_normalized_violation_norm"] == pytest.approx(1e-4, abs=1e-15)
 
 
 def test_all_rows_contribute_beyond_display_limit():

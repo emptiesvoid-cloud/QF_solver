@@ -203,12 +203,24 @@ def recover_constraint_forces(
     if not np.all(np.isfinite(multipliers)) or not np.all(np.isfinite(forces)):
         raise NumericalConvergenceError("Constraint-force recovery produced non-finite values.")
     violation = np.asarray(matrix @ displacement - values).ravel()
-    compatibility = np.asarray(normalized @ displacement - rhs).ravel()
-    # Contract all prescribed offsets, even when a multiplier falls outside
-    # the list shown in the report. Fixed support rows have zero RHS.
-    final_product = -float(dual @ rhs)
-    if not np.all(np.isfinite(compatibility)) or not np.isfinite(final_product):
-        raise NumericalConvergenceError("Non-finite kinematic balance.")
+    kinematic: dict[str, float] = {}
+    if constraints:
+        # Measure compatibility in the dependent DOF's units, as in
+        # substitution. Scaling by the largest coefficient here could
+        # hide a real displacement error on a long rigid arm.
+        n = len(constraints)
+        pivots = np.abs([row.dependent.coefficient for row in constraints])
+        if np.any(pivots <= 1.0e-14 * scales[:n]):
+            raise InputValidationError("Invalid dependent coefficient in constraint recovery.")
+        compatibility = np.asarray(normalized @ displacement - rhs).ravel()
+        compatibility[:n] /= pivots / scales[:n]
+        # All rows contribute, including those outside the display limit.
+        kinematic = {
+            "row_normalized_violation_norm": float(np.linalg.norm(compatibility)),
+            "kinematic_final_product": -float(dual[:n] @ rhs[:n]),
+        }
+        if not all(np.isfinite(value) for value in kinematic.values()):
+            raise NumericalConvergenceError("Non-finite kinematic balance.")
     residual_norm = float(np.linalg.norm(residual))
     closure_norm = float(np.linalg.norm(residual + forces))
     equilibrium_error = closure_norm / max(residual_norm, 1.0)
@@ -234,10 +246,7 @@ def recover_constraint_forces(
         "fixed_equation_count": int(fixed.size),
         "constraint_violation_norm": float(np.linalg.norm(violation)),
         "constraint_violation_max_abs": float(np.max(np.abs(violation), initial=0.0)),
-        **({
-            "row_normalized_violation_norm": float(np.linalg.norm(compatibility)),
-            "kinematic_final_product": final_product,
-        } if constraints else {}),
+        **kinematic,
         "equilibrium_relative_error": equilibrium_error,
         "lsmr_stop_code": int(solution[1]),
         "sign_convention": "K u - f + C.T lambda = 0",
