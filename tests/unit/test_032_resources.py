@@ -1,6 +1,7 @@
 """Reject drift in the selected original examples and historical resources."""
 
 import json
+import re
 from pathlib import Path
 import shutil
 
@@ -36,7 +37,13 @@ def test_candidate_inventory_rejects_resource_drift(tmp_path: Path) -> None:
         with pytest.raises(ValueError, match="changed 0.3.2 resource"):
             resolve_distribution_resources(tmp_path, config)
         path.unlink()
-        with pytest.raises(ValueError, match="missing|Missing"):
+        if name.endswith("/q12.npz"):
+            reason = "Empty resource pattern data/q12.npz"
+        elif name.endswith("/experimental_shells.md"):
+            reason = "Unreviewed or missing resource for qf_solver"
+        else:
+            reason = f"Declared distribution resource missing or unsafe: {name}"
+        with pytest.raises(ValueError, match=f"^{re.escape(reason)}$"):
             resolve_distribution_resources(tmp_path, config)
         path.write_bytes(raw)
     extra = tmp_path / "examples/extra.json"
