@@ -67,7 +67,8 @@ def _selection(batch: dict) -> tuple[str, list]:
 def _run_cli(commands: list, scratch: Path) -> int:
     records = []
     for args in commands:
-        status = subprocess.run([sys.executable, "-B", *args], check=False).returncode
+        # Bind the child to the same checkout validated by _context and the audit hook.
+        status = subprocess.run([sys.executable, "-B", *args], cwd=Path.cwd(), check=False).returncode
         records.append(dict(argv=args, code=status))
         if status:
             break
@@ -122,6 +123,8 @@ def _permitted_process(executable, args, cwd, root):
                 len(tail) == 2 and tail[0] == "rev-parse"
                 and (tail[1] in {"HEAD", "HEAD^{tree}"} or ":" in tail[1])
                 or len(tail) == 3 and tail[:2] == ["cat-file", "-e"] and ":" in tail[2]
+                # Exact read used by solveur.io.manifest.git_source_state.
+                or tail == ["status", "--porcelain"]
                 or tail == ["status", "--porcelain=v1", "-z", "--untracked-files=all"]
                 or tail == ["ls-files", "-v", "-z", "--cached"]
                 or tail == ["ls-files", "--others", "--exclude-standard", "-z"]
