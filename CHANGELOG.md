@@ -1,12 +1,13 @@
 # Changelog
 
-## 0.3.2 - Performance and prismatic elements (candidate, not published)
+## 0.3.2 - Performance and prismatic elements
 
 - Generate the sealed HCT3 Q12 rule independently from Legendre polynomials.
   The [construction and reproducibility notes](src/qf_solver/docs/experimental_shells.md#hct3-q12-quadrature)
   describe the new resource and the limits of historical evidence.
 - Include kinematic actions in linear static force, moment and energy
-  checks. Review previous MPC and rigid-link diagnostics using the
+  checks. Evaluate MPC compatibility before row scaling to preserve small
+  residuals and avoid spurious failures. Review previous MPC and rigid-link diagnostics using the
   [static balance erratum](docs/whats-new/0.3.2-mpc-erratum.md).
 - Reject conflicting global Newmark histories and empty or invalid sequences.
   Preserve the chirp duration in modal Newmark, reject overrides with no
@@ -26,7 +27,7 @@
   stress recovery cost, resource searches and duplicate audit evaluations.
   See the [timings and limits](docs/performance/0.3.2.md).
 - Add [bounded witnesses and examples](docs/whats-new/0.3.2.md) and an
-  eight-family benchmark generator. Scientific qualification is pending.
+  eight-family benchmark generator.
 
 ## 0.3.1 - Released (2026-12-27)
 

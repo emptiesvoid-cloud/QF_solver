@@ -275,3 +275,43 @@ def test_mpc_free_legacy_balance():
     assert eq["force_imbalance"] == [0., 0., 0.]
     assert eq["linear_energy_identity_relative_error"] == 0.
     assert "kinematic_final_product" not in eq
+
+def test_affine_compatibility_before_row_scaling():
+    # The row and state are exactly representable. Independent rounding
+    # of 333333360/A and (A + 333333360)/A used to create a false FAIL.
+    dofs = DofManager.from_node_requirements({i: {"UX"} for i in range(3)})
+    fixed = np.array([], dtype=int)
+    k = csr_matrix(np.eye(3))
+    a, b = 1000000007, 333333360
+    for scale in (1., -(2.**-40), 2.**40):
+        terms = tuple(ConstraintTerm(i, "UX", scale * c) for i, c in enumerate((1, a, b)))
+        row = LinearConstraint(terms, scale * (a + b))
+        for error, expected in ((0., "PASS"), (1e-10, "PASS"), (1e-8, "WARNING"),
+                                (np.nextafter(1e-8, np.inf), "FAIL")):
+            u = np.array([error, 1., 1.])
+            force, support, summary = recover_constraint_forces(k, u, u, dofs, [row], fixed)
+            assert not force.any() and not support.any()
+            assert summary["kinematic_final_product"] == 0.
+            assert summary["row_normalized_violation_norm"] == error
+            assert summary["constraint_violation_norm"] == abs(scale) * error
+            assert summary["largest_multipliers"][0]["violation"] == scale * error
+            eq = {"constraint_forces": json.loads(json.dumps(summary, allow_nan=False))}
+            checks = {c.name: c.status for c in _equilibrium_checks("linear_static", eq)}
+            assert checks["equilibrium:constraint_compatibility"] == expected
+
+
+def test_compatibility_keeps_small_terms_and_exact_products():
+    dofs = DofManager.from_node_requirements({i: {"UX"} for i in range(3)})
+    # A small addend before cancellation, then (1+x)(1-x)-1 = -x**2
+    # where the rounded product is exactly one. Both violations exceed 1e-8.
+    for coefficients, values, expected in (
+        ((1., 2.**30, -(2.**30)), (2.**-25, 1., 1.), 2.**-25),
+        ((2.**-32, 1. + 2.**-27, -1.), (0., 1. - 2.**-27, 1.), 2.**-22),
+    ):
+        row = LinearConstraint(tuple(ConstraintTerm(i, "UX", c) for i, c in enumerate(coefficients)), 0.)
+        _, _, summary = recover_constraint_forces(
+            csr_matrix((3, 3)), np.zeros(3), np.array(values), dofs, [row], np.array([], dtype=int)
+        )
+        assert summary["row_normalized_violation_norm"] == expected
+        checks = _equilibrium_checks("linear_static", {"constraint_forces": summary})
+        assert next(c.status for c in checks if c.name == "equilibrium:constraint_compatibility") == "FAIL"
