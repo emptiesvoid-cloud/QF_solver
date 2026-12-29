@@ -20,9 +20,9 @@ from ..contracts import CheckEvidence, OperandRef
 from .dofs import check_plan, constraints
 from .geometry import Triangle, certify
 
-RULE_SHA = "0b43be510d37c39b261c87ef1fe021573f8a45b084cf8dcfd2ad5b6ca50a339c"
-L_SHA = "a7d4ae7bb2060ae6a0fd5b42b04bc5f005964e3e6cb0786ba69310e45156a797"
-W_SHA = "34c1ef1b851ce50f4a1082457cd79d5d7b61a72d1532ae4cc73559a2f6f1c973"
+RULE_SHA = "7bce5ac7bb3b0c0d2b4ff77059070c9714d6234419ce6b901f19ae31ba246c4e"
+L_SHA = "b81ea1439de14ed2175c4c92ded31383bd6418443b3f8c01fbbb0929aeb55cec"
+W_SHA = "b41cbfc3b5e394147a79ef7e27387c03dec4fcacdec8fcbb7957c755024de007"
 LIMIT = Q(1, 100000000)
 HISTORICAL = Q.from_float(1e-8)
 AC80_MARGIN = Q("4.33179297051e-12")  # warning only, rounded upward

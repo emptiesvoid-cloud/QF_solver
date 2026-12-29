@@ -2,6 +2,9 @@
 
 ## 0.3.2 - Performance and prismatic elements (candidate, not published)
 
+- Generate the sealed HCT3 Q12 rule independently from Legendre polynomials.
+  The [construction and reproducibility notes](src/qf_solver/docs/experimental_shells.md#hct3-q12-quadrature)
+  describe the new resource and the limits of historical evidence.
 - Include kinematic actions in linear static force, moment and energy
   checks. Review previous MPC and rigid-link diagnostics using the
   [static balance erratum](docs/whats-new/0.3.2-mpc-erratum.md).

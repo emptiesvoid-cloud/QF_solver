@@ -9,7 +9,7 @@ from solveur.experimental.shells.hct3 import q12, resources
 
 def test_packaged_q12_preserves_sealed_archive_and_arrays():
     data = resources.sealed_q12_bytes()
-    assert len(data) == 2385
+    assert len(data) == 5058
     assert hashlib.sha256(data).hexdigest() == q12.RULE_SHA
     rule = q12.Rule.load(data)
     assert rule.L.shape == (144, 3)

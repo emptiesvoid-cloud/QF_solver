@@ -102,13 +102,92 @@ attestations do not enable execution. N03 is rejected
 before assembly for both variants. An installed wheel can expose this guide via
 `importlib.resources.files("qf_solver").joinpath("docs").joinpath("experimental_shells.md")`.
 
-The bundled Q12 resource retains the original SHA-256
-`0b43be510d37c39b261c87ef1fe021573f8a45b084cf8dcfd2ad5b6ca50a339c`.
 The HCT3 AC80 warning and failed alternative stiffness representation remain;
 REC-T and QUATER limits apply. MITC4D Scordelis–Lo 20×20 remains a failure,
 40×40 is limited to the recorded signed displacements, curved local shear is
 inconclusive, and B2a recovery masks and provenance remain required. These
 statements do not qualify any new formulation or wheel.
+
+## HCT3 Q12 quadrature
+
+From 0.3.2 the project generates this resource from the mathematical rule.
+The generator reads no earlier table, research archive or solver output.
+The resource is shipped in the wheel and source distribution. The generator
+is included in the repository and source distribution. The reader checks
+the archive and both arrays before use. It never regenerates them at runtime.
+
+### Construction and degree
+
+Let P₀ = 1, P₁ = x and n Pₙ = (2n − 1) x Pₙ₋₁ − (n − 1) Pₙ₋₂.
+For each root x of P₁₂ on (−1, 1), take the node t = (1 + x)/2 and the
+weight a = 1/((1 − x²) P′₁₂(x)²) on (0, 1). The derivative follows from
+(1 − x²) P′₁₂(x) = 12 (P₁₁(x) − x P₁₂(x)). The implementation isolates
+twelve sign changes on a mesh of width 1/64 and bisects each interval 128
+times using rational arithmetic. The roots are distinct and the degree
+bounds their number. Each final bracket has width 2⁻¹³⁴.
+
+For each pair r, s of interval nodes in ascending order, r outermost, use
+
+- barycentric coordinates L = (1 − r, r(1 − s), rs),
+- Cartesian coordinates (X, Y) = (L₂, L₃) on the unit right triangle,
+- weight w = r aᵣ aₛ, including the positive Jacobian r.
+
+The points are interior. The 144 positive weights sum to 1/2 in exact
+arithmetic. Each HCT3 triangle is split into three counterclockwise
+triangles with the centroid as their third vertex. Each physical weight
+is multiplied by the signed determinant of that subtriangle, so their sum
+on each third is the parent area divided by three. Reversed and degenerate
+parents are rejected. Cyclic relabelling preserves exact polynomial
+integrals. It need not preserve individual physical sample points.
+
+The one-dimensional Gauss rule integrates polynomials through degree 23.
+A total-degree d polynomial on the triangle has transformed degrees at
+most d + 1 in r and d in s after the Jacobian. Thus total degree 22 is
+guaranteed in exact arithmetic. The integral of L₁ⁱ L₂ʲ L₃ᵏ is
+i! j! k! / (i + j + k + 2)!. The tests check all 2,300 such moments up
+to degree 22, the physical mapping, and a local HCT3 contraction against
+closed moments. This guarantee does not cover arbitrary load functions.
+
+### Rebuild and provenance
+
+Run from the root of a source checkout or an unpacked source distribution.
+
+```console
+python -I -S -B scripts/generate_hct3_quadrature.py --check
+python -I -S -B scripts/generate_hct3_quadrature.py --output new-rule.npz
+```
+
+The second command requires a new output file. Conversion to IEEE 754
+binary64 occurs after the rational products. The archive stores L.npy
+and w.npy in that order, uncompressed with fixed metadata. Both arrays use
+little-endian binary64, C order and NPY 1.0 headers. SHA-256 values follow.
+
+| Object | SHA-256 |
+| --- | --- |
+| q12.npz | `7bce5ac7bb3b0c0d2b4ff77059070c9714d6234419ce6b901f19ae31ba246c4e` |
+| L, raw 144 × 3 array | `b81ea1439de14ed2175c4c92ded31383bd6418443b3f8c01fbbb0929aeb55cec` |
+| w, raw 144-vector | `b41cbfc3b5e394147a79ef7e27387c03dec4fcacdec8fcbb7957c755024de007` |
+
+This is an original implementation of standard mathematics for QF Solver.
+See NIST DLMF on [Gaussian quadrature](https://dlmf.nist.gov/3.5#v) and
+[recurrence and derivative identities](https://dlmf.nist.gov/18.9).
+The generator uses only the [Python standard library](https://docs.python.org/3/license.html).
+The existing reader uses [NumPy](https://numpy.org/doc/stable/license.html).
+No third-party source code or numerical table is embedded in the generator.
+The generator and the newly generated resource follow the project's
+[Apache-2.0 terms](https://www.apache.org/licenses/LICENSE-2.0). Retain
+the applicable license, notices and modification information in redistribution.
+The project documentation retains its CC BY 4.0 terms.
+
+This change covers the resource shipped from 0.3.2 onward. Earlier tables
+and the evidence bound to them keep their original identities and status.
+The new ordering and rounding can change floating-point sums. The HCT3
+moment contraction uses exact arithmetic on the supplied binary values
+after mapping. Changes to the rounded inputs can still affect the result.
+Check evidence against its original inputs. Do not silently substitute
+the new table in historical replays. The 1e-8 acceptance threshold,
+AC80 warning, DAM80 and free-virtual failures and public exclusions remain.
+
 
 ## HCT3 operator and energy checks
 
