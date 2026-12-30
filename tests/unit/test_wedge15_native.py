@@ -378,3 +378,28 @@ def test_recovery_dispatch_uses_local_order_on_doubles(monkeypatch):
         assert row["element"] == i and row["ids"] == ids
         assert row["coords"] == [model.nodes[j].tolist() for j in ids]
         assert row["labels"] == [3 * j + k for j in ids for k in range(3)]
+
+
+def test_router_preflight_is_experimental_and_fail_closed():
+    from solveur.compatibility.descriptors import get_element_descriptor
+    from solveur.compatibility.preflight import check_compatibility, preflight_model
+
+    descriptor = get_element_descriptor("WEDGE15")
+    assert descriptor.face_topology == ("TRI6", "TRI6", "QUAD8", "QUAD8", "QUAD8")
+    assert descriptor.registry_capability_refs == () and descriptor.mass_availability == "none"
+    data = grid()
+    data["distributed_loads"] = [dict(type="surface_traction_nodal", element=0, face=0,
+                                      nodal_values=[[0, 0, 1]] * 6)]
+    model = JsonModelReader().from_dict(data)
+    report = preflight_model(model)
+    assert report.ok and report.status == "EXPERIMENTAL_ROUTE"
+    assert report.qualified_scope is None and report.mesh_quality is None
+    assert len(report.results) == 4 and all(r.reason == "WEDGE15_NATIVE_PENDING" for r in report.results)
+    model.nodes[6, 0] += 2**-40
+    assert not preflight_model(model).ok
+    for option in (dict(analysis="modal"), dict(material_model="nonlinear_isotropic_3d"),
+                   dict(formulation_or_route="arc_length"), dict(backend="scipy_dense"),
+                   dict(load_categories=("gravity",))):
+        args = dict(element_family="WEDGE15", analysis="linear_static", material_model="isotropic_3d")
+        args.update(option)
+        assert not check_compatibility(**args).ok

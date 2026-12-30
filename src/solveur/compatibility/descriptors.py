@@ -124,6 +124,15 @@ DESCRIPTORS: dict[str, ElementCapabilityDescriptor] = {
         "consistent", "Gauss-point stress", "Gmsh hexahedron20", ("scipy_sparse",),
         ("finite_kinematic_j2 is not qualified",), ("ELE-HEX20",),
     ),
+    "WEDGE15": ElementCapabilityDescriptor(
+        "WEDGE15", ("WEDGE15",), 3, 15, ("UX", "UY", "UZ"), "affine quadratic triangular prism",
+        ("TRI6", "TRI6", "QUAD8", "QUAD8", "QUAD8"), "TRI6_DEG4_X_GAUSS3",
+        ("isotropic_3d",), ("linear_static",),
+        ("nodal", "body_force", "pressure", "surface_traction", "surface_traction_nodal"), "none",
+        "18 samples, volume averages, element-side nodal values", "none", ("scipy_sparse",),
+        ("Experimental direct statics only. Strict affine WEDGE15 meshes, no mixed families.",),
+        (),
+    ),
     "WEDGE6": ElementCapabilityDescriptor(
         "WEDGE6", ("WEDGE6", "PRISM6"), 3, 6, ("UX", "UY", "UZ"), "linear triangular prism",
         ("TRI3", "TRI3", "QUAD4", "QUAD4", "QUAD4"), "TRI3_X_GAUSS2",
