@@ -13,7 +13,9 @@ from solveur.mesh.wedge15 import integer, real
 
 
 def vector(values: Any) -> Vector3:
-    if not isinstance(values, (tuple, list, np.ndarray)) or len(values) != 3:
+    if not isinstance(values, (tuple, list, np.ndarray)) or (
+        isinstance(values, np.ndarray) and values.ndim != 1
+    ) or len(values) != 3:
         raise InputValidationError("WEDGE15_LOAD: expected three global components.")
     x, y, z = (real(v, "traction or force component") for v in values)
     return x, y, z
@@ -21,7 +23,9 @@ def vector(values: Any) -> Vector3:
 
 def face_vectors(face: int, values: Any) -> tuple[Vector3, ...]:
     count = len(FACES[integer(face, "face", 5)])
-    if not isinstance(values, (list, tuple, np.ndarray)) or len(values) != count:
+    if not isinstance(values, (list, tuple, np.ndarray)) or (
+        isinstance(values, np.ndarray) and values.ndim != 2
+    ) or len(values) != count:
         raise InputValidationError(f"WEDGE15_LOAD: face {face} requires {count} vectors in face order.")
     return tuple(vector(row) for row in values)
 

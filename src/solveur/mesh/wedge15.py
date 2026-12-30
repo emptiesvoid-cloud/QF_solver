@@ -60,7 +60,9 @@ def coordinates(nodes: Any) -> np.ndarray:
 
 
 def connectivity(nodes: Any, limit: int | None = None) -> tuple[int, ...]:
-    if not isinstance(nodes, (tuple, list, np.ndarray)) or len(nodes) != 15:
+    if not isinstance(nodes, (tuple, list, np.ndarray)) or (
+        isinstance(nodes, np.ndarray) and nodes.ndim != 1
+    ) or len(nodes) != 15:
         raise InputValidationError("WEDGE15_CONNECTIVITY: expected exactly 15 nodes.")
     ids = tuple(integer(n, f"nodes[{j}]", limit) for j, n in enumerate(nodes))
     if len(set(ids)) != 15:
@@ -98,8 +100,10 @@ def mesh_contract(points: np.ndarray, cells: Sequence[tuple[int, ...]]) -> dict[
             identity = frozenset(cycle)
             if identity in paired:
                 raise InputValidationError("WEDGE15_INTERFACE: more than two cells on a face.")
-            previous = faces.setdefault(identity, cycle)
-            if previous is not cycle:
+            if identity not in faces:
+                faces[identity] = cycle
+            else:
+                previous = faces[identity]
                 # The reverse corner loop fixes all midpoints via the edge table.
                 start = previous.index(cycle[0])
                 if any(v != previous[(start - j) % len(cycle)] for j, v in enumerate(cycle)):
@@ -142,10 +146,12 @@ def require_static(model: FiniteElementModel, *, mass: bool = False) -> None:
         return
     if mass or model.analysis.type != "linear_static":
         raise InputValidationError("WEDGE15_SCOPE: linear_static only, no mass or dynamic analysis.")
+    if model.analysis.method != "direct" or set(model.analysis.parameters) - {"kinematics"}:
+        raise InputValidationError("WEDGE15_SCOPE: direct static method with default controls only.")
     if model.analysis.parameters.get("kinematics", "small_strain") != "small_strain":
         raise InputValidationError("WEDGE15_SCOPE: small_strain only.")
-    if model.verification_profile == "qualification":
-        raise InputValidationError("WEDGE15_SCOPE: no qualification profile.")
+    if model.verification_profile != "engineering":
+        raise InputValidationError("WEDGE15_SCOPE: engineering profile only, no qualification.")
     if any(el.type != FAMILY for el in model.elements):
         raise InputValidationError("WEDGE15_SCOPE: mixed or noncanonical element families.")
     if any((model.springs, model.contacts, model.rbe2, model.rbe3, model.concentrated_masses)):
@@ -179,6 +185,7 @@ def require_model(model: FiniteElementModel) -> dict[str, int] | None:
         integer(load.node, "loads.node", model.node_count)
         dof(load.dof)
         real(load.value, "loads.value")
+    dependent = set()
     for constraint in model.multipoint_constraints:
         terms = constraint.terms
         if len(terms) != 2:
@@ -188,6 +195,10 @@ def require_model(model: FiniteElementModel) -> dict[str, int] | None:
             integer(term.node, "constraint.node", model.node_count)
             dof(term.dof)
             real(term.coefficient, "constraint.coefficient")
+        key = (terms[0].node, dof(terms[0].dof))
+        if key in fixed or key in dependent:
+            raise InputValidationError("WEDGE15_SCOPE: multiple prescriptions of a dependent DOF.")
+        dependent.add(key)
         if (terms[1].node, dof(terms[1].dof)) not in fixed or [t.coefficient for t in terms] != [1, -1]:
             raise InputValidationError("WEDGE15_SCOPE: expected u_i - u_fixed = prescribed value.")
     from solveur.loads.wedge15 import validate_load

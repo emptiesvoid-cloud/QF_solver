@@ -162,6 +162,10 @@ class FiniteElementModel:
         if prism:
             if any(str(item["type"]).upper() != wedge15.FAMILY for item in elements):
                 raise InputValidationError("WEDGE15_SCOPE: mixed element families.")
+            if any(set(item) - {"nodes", "type", "material"} for item in elements):
+                raise InputValidationError("WEDGE15_SCOPE: unexpected element options.")
+            if any((springs, concentrated_masses, rbe2, rbe3, contacts)):
+                raise InputValidationError("WEDGE15_SCOPE: discrete entities, contact and RBE are unsupported.")
             nodes = wedge15.coordinates(nodes).tolist()
             wedge15.check_raw_references(loads, multipoint_constraints, len(nodes))
         parsed_elements = []
