@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="644" viewBox="0 0 1160 644" role="img" aria-labelledby="title desc">
+<title id="title">WEDGE15 outward face order</title>
+<desc id="desc">All five faces in zero-based input order, viewed from outside. Teal numbers are midside nodes. The bottom and top outlines run in opposite directions in the reference plane.</desc>
+<rect width="1160" height="644" fill="#f3f7fa"/>
+<g font-family="Segoe UI, sans-serif">
+<text x="34" y="40" text-anchor="start" font-size="17" fill="#006d69" font-weight="700">WEDGE15    /    LOAD INPUT</text>
+<text x="34" y="88" text-anchor="start" font-size="38" fill="#153652" font-weight="700">Outward face order</text>
+<text x="1126" y="82" text-anchor="end" font-size="19" fill="#153652" font-weight="500">Zero-based indices  ·  view from outside</text>
+<rect x="32" y="113" width="531" height="218" rx="14" fill="white" stroke="#cfdee7"/>
+<text x="52" y="144" text-anchor="start" font-size="21" fill="#153652" font-weight="700">Face 0</text>
+<text x="544" y="143" text-anchor="end" font-size="16" fill="#006d69" font-weight="700">TRI6</text>
+<polygon fill="#eef8f7" stroke="#153652" stroke-width="2.5" points="189,268 405,268 297,162"/>
+<circle cx="189" cy="268" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="189" y="273" text-anchor="middle" font-size="15" fill="white" font-weight="700">0</text>
+<circle cx="405" cy="268" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="405" y="273" text-anchor="middle" font-size="15" fill="white" font-weight="700">2</text>
+<circle cx="297" cy="162" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="297" y="167" text-anchor="middle" font-size="15" fill="white" font-weight="700">1</text>
+<circle cx="297" cy="268" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="297" y="273" text-anchor="middle" font-size="15" fill="white" font-weight="700">8</text>
+<circle cx="351" cy="215" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="351" y="220" text-anchor="middle" font-size="15" fill="white" font-weight="700">7</text>
+<circle cx="243" cy="215" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="243" y="220" text-anchor="middle" font-size="15" fill="white" font-weight="700">6</text>
+<path d="M 335 268 h 29 m -8 -7 l 9 7 -9 7" fill="none" stroke="#a84013" stroke-width="3"/>
+<text x="297" y="314" text-anchor="middle" font-size="17" fill="#153652" font-weight="600">0   2   1     /     8   7   6</text>
+<rect x="595" y="113" width="531" height="218" rx="14" fill="white" stroke="#cfdee7"/>
+<text x="615" y="144" text-anchor="start" font-size="21" fill="#153652" font-weight="700">Face 1</text>
+<text x="1107" y="143" text-anchor="end" font-size="16" fill="#006d69" font-weight="700">TRI6</text>
+<polygon fill="#eef8f7" stroke="#153652" stroke-width="2.5" points="752,268 968,268 860,162"/>
+<circle cx="752" cy="268" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="752" y="273" text-anchor="middle" font-size="15" fill="white" font-weight="700">3</text>
+<circle cx="968" cy="268" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="968" y="273" text-anchor="middle" font-size="15" fill="white" font-weight="700">4</text>
+<circle cx="860" cy="162" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="860" y="167" text-anchor="middle" font-size="15" fill="white" font-weight="700">5</text>
+<circle cx="860" cy="268" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="860" y="273" text-anchor="middle" font-size="15" fill="white" font-weight="700">9</text>
+<circle cx="914" cy="215" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="914" y="220" text-anchor="middle" font-size="15" fill="white" font-weight="700">10</text>
+<circle cx="806" cy="215" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="806" y="220" text-anchor="middle" font-size="15" fill="white" font-weight="700">11</text>
+<path d="M 898 268 h 29 m -8 -7 l 9 7 -9 7" fill="none" stroke="#a84013" stroke-width="3"/>
+<text x="860" y="314" text-anchor="middle" font-size="17" fill="#153652" font-weight="600">3   4   5     /     9   10   11</text>
+<rect x="32" y="352" width="350" height="218" rx="14" fill="white" stroke="#cfdee7"/>
+<text x="52" y="383" text-anchor="start" font-size="21" fill="#153652" font-weight="700">Face 2</text>
+<text x="363" y="382" text-anchor="end" font-size="16" fill="#006d69" font-weight="700">QUAD8</text>
+<polygon fill="#eef8f7" stroke="#153652" stroke-width="2.5" points="107,505 307,505 307,413 107,413"/>
+<circle cx="107" cy="505" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="107" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">0</text>
+<circle cx="307" cy="505" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="307" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">1</text>
+<circle cx="307" cy="413" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="307" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">4</text>
+<circle cx="107" cy="413" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="107" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">3</text>
+<circle cx="207" cy="505" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="207" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">6</text>
+<circle cx="307" cy="459" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="307" y="464" text-anchor="middle" font-size="15" fill="white" font-weight="700">13</text>
+<circle cx="207" cy="413" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="207" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">9</text>
+<circle cx="107" cy="459" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="107" y="464" text-anchor="middle" font-size="15" fill="white" font-weight="700">12</text>
+<path d="M 245 505 h 29 m -8 -7 l 9 7 -9 7" fill="none" stroke="#a84013" stroke-width="3"/>
+<text x="207" y="553" text-anchor="middle" font-size="17" fill="#153652" font-weight="600">0   1   4   3     /     6   13   9   12</text>
+<rect x="404" y="352" width="350" height="218" rx="14" fill="white" stroke="#cfdee7"/>
+<text x="424" y="383" text-anchor="start" font-size="21" fill="#153652" font-weight="700">Face 3</text>
+<text x="735" y="382" text-anchor="end" font-size="16" fill="#006d69" font-weight="700">QUAD8</text>
+<polygon fill="#eef8f7" stroke="#153652" stroke-width="2.5" points="479,505 679,505 679,413 479,413"/>
+<circle cx="479" cy="505" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="479" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">1</text>
+<circle cx="679" cy="505" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="679" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">2</text>
+<circle cx="679" cy="413" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="679" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">5</text>
+<circle cx="479" cy="413" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="479" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">4</text>
+<circle cx="579" cy="505" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="579" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">7</text>
+<circle cx="679" cy="459" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="679" y="464" text-anchor="middle" font-size="15" fill="white" font-weight="700">14</text>
+<circle cx="579" cy="413" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="579" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">10</text>
+<circle cx="479" cy="459" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="479" y="464" text-anchor="middle" font-size="15" fill="white" font-weight="700">13</text>
+<path d="M 617 505 h 29 m -8 -7 l 9 7 -9 7" fill="none" stroke="#a84013" stroke-width="3"/>
+<text x="579" y="553" text-anchor="middle" font-size="17" fill="#153652" font-weight="600">1   2   5   4     /     7   14   10   13</text>
+<rect x="776" y="352" width="350" height="218" rx="14" fill="white" stroke="#cfdee7"/>
+<text x="796" y="383" text-anchor="start" font-size="21" fill="#153652" font-weight="700">Face 4</text>
+<text x="1107" y="382" text-anchor="end" font-size="16" fill="#006d69" font-weight="700">QUAD8</text>
+<polygon fill="#eef8f7" stroke="#153652" stroke-width="2.5" points="851,505 1051,505 1051,413 851,413"/>
+<circle cx="851" cy="505" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="851" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">2</text>
+<circle cx="1051" cy="505" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="1051" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">0</text>
+<circle cx="1051" cy="413" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="1051" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">3</text>
+<circle cx="851" cy="413" r="16" fill="#153652" stroke="white" stroke-width="2"/>
+<text x="851" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">5</text>
+<circle cx="951" cy="505" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="951" y="510" text-anchor="middle" font-size="15" fill="white" font-weight="700">8</text>
+<circle cx="1051" cy="459" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="1051" y="464" text-anchor="middle" font-size="15" fill="white" font-weight="700">12</text>
+<circle cx="951" cy="413" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="951" y="418" text-anchor="middle" font-size="15" fill="white" font-weight="700">11</text>
+<circle cx="851" cy="459" r="16" fill="#006d69" stroke="white" stroke-width="2"/>
+<text x="851" y="464" text-anchor="middle" font-size="15" fill="white" font-weight="700">14</text>
+<path d="M 989 505 h 29 m -8 -7 l 9 7 -9 7" fill="none" stroke="#a84013" stroke-width="3"/>
+<text x="951" y="553" text-anchor="middle" font-size="17" fill="#153652" font-weight="600">2   0   3   5     /     8   12   11   14</text>
+<text x="35" y="613" text-anchor="start" font-size="19" fill="#153652" font-weight="600">Read the corners first, then the edge midpoints in the same direction.</text>
+<text x="1126" y="613" text-anchor="end" font-size="19" fill="#a84013" font-weight="700">Pressure acts inward.</text>
+</g></svg>

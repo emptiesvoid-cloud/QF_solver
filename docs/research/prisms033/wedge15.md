@@ -1,5 +1,9 @@
 # WEDGE15 · Affine prism for linear statics
 
+> This note records the isolated kernel at d8d773a6. For the later
+> experimental interface and the evidence boundary, see the
+> [native development guide](wedge15-native.md).
+
 Private development candidate. No registry entry, public input, global assembly,
 mixed mesh, time integration, modal analysis or nonlinear response is enabled.
 The local operators await separate physical verification. No qualification is claimed.
