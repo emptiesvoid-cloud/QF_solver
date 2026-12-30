@@ -5,7 +5,10 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
-from solveur.core.analyses.settings import DEFAULT_METHODS, SUPPORTED_METHODS, reduced_damping_projection_errors
+from solveur.core.analyses.settings import (
+    DEFAULT_METHODS, HARMONIC_DAMPING_KEYS, SUPPORTED_METHODS,
+    harmonic_damping_route_errors, reduced_damping_projection_errors, reduced_harmonic_damping_errors,
+)
 from solveur.core.analyses.dynamic_controls import (
     newmark_minimum_beta, validate_load_function, validate_newmark_declarations,
 )
@@ -228,6 +231,10 @@ class JsonSchemaAnalysisMixin:
             analysis_type = raw_type.lower()
             method = raw_method.lower() if raw_method is not None else None
             params = dict(value.get("parameters", {})) if isinstance(value.get("parameters", {}), Mapping) else {}
+            if analysis_type == "harmonic_response":
+                duplicates = sorted(HARMONIC_DAMPING_KEYS.intersection(params).intersection(value))
+                if duplicates:
+                    errors.append("Declare harmonic damping settings only once: " + ", ".join(duplicates) + ".")
             if "load_factors_by_load" in params and "load_factors_by_load" in value:
                 errors.append("Declare load_factors_by_load only once in analysis or analysis.parameters.")
             if analysis_type == "transient_dynamic":
@@ -268,6 +275,9 @@ class JsonSchemaAnalysisMixin:
         method: str | None = None,
     ) -> None:
         errors.extend(reduced_damping_projection_errors(analysis_type, method, dict(params)))
+        errors.extend(harmonic_damping_route_errors(analysis_type, method, dict(params)))
+        if analysis_type == "harmonic_response" and method == "modal_superposition":
+            errors.extend(reduced_harmonic_damping_errors(dict(params)))
         factorized_mitc3 = params.get("experimental_mitc3_factorized_static_action")
         if factorized_mitc3 is not None:
             if not isinstance(factorized_mitc3, bool):

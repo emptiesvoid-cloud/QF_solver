@@ -12,6 +12,7 @@ from solveur.core.assembly.assembler import GlobalAssembler
 from solveur.core.audit import SolverAudit
 from solveur.core.analyses.dynamic_reduction import DynamicDofReducer
 from solveur.core.analyses.dynamic_controls import rayleigh_damping_definition
+from solveur.core.analyses.settings import harmonic_damping_route_errors
 from solveur.core.analyses.mitc4_harmonic_exact import SweepExactResidual, witness_requested
 from solveur.core.errors import InputValidationError, MeshValidationError, NumericalConvergenceError
 from solveur.core.solvers.linear import (
@@ -40,8 +41,12 @@ class HarmonicResponseSolver:
         self.linear_solver = LinearSystemSolver()
 
     def solve(self, model: FiniteElementModel) -> HarmonicResult:
-        if model.analysis.method not in self.supported_methods:
+        if model.analysis.type != "harmonic_response" or model.analysis.method not in self.supported_methods:
             raise InputValidationError(f"Unsupported harmonic method {model.analysis.method!r}.")
+        damping_errors = harmonic_damping_route_errors(model.analysis.type, model.analysis.method, model.analysis.parameters)
+        if damping_errors:
+            raise InputValidationError(" ".join(damping_errors))
+        damping_definition = rayleigh_damping_definition(model.analysis.parameters)
         exact_check = SweepExactResidual() if witness_requested(model) else None
         residual_limit = validate_residual_failure_tolerance(
             model.analysis.parameters,
@@ -58,7 +63,6 @@ class HarmonicResponseSolver:
             raise MeshValidationError("Mesh validation failed: " + "; ".join(report.errors))
         dofs = model.dof_manager()
         stiffness, mass, _, _ = self.assembler.assemble_stiffness_and_mass(model, dofs)
-        damping_definition = rayleigh_damping_definition(model.analysis.parameters)
         damping = (
             damping_definition.alpha * mass + damping_definition.beta * stiffness
         ).tocsr()
