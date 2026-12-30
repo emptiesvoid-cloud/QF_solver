@@ -164,3 +164,80 @@ def test_benchmark_manifest_cannot_invent_independent_field_payloads(tmp_path, s
         run = run_vnv_study(path, tmp_path / "out", oracle_sha256=pin)
         assert run.status == ("ACCEPTED" if scenario == "verified" else "INCONCLUSIVE")
         assert run.convergence[0]["observed_order"] == (2 if scenario == "verified" else None)
+
+
+@pytest.mark.parametrize("scenario", [
+    "repeated_pair", "nonadjacent", "opaque_pair", "reformatted", "only_field_changed", "mesh_not_delivered",
+    "field_not_delivered", "unpaired_first", "unpaired_last", "repeated_gmsh", "fresh", "status_only", "opaque_index",
+    "same_result_without_mesh", "mixed_numbers", "fresh_without_mesh", "duplicate_mesh_key", "duplicate_source_key",
+])
+def test_imported_mesh_evidence_is_independent_of_primary_format(tmp_path, scenario):
+    folder = tmp_path / "in"
+    path, pin = _prepare(folder, "separate")
+    manifest = {"benchmark_id": "SOURCE", "levels": []}
+    eligible = scenario in ("fresh", "status_only", "opaque_index", "fresh_without_mesh")
+    sizes = [4, 2, 1] if eligible else [4, 4, 4]
+    if scenario == "nonadjacent":
+        sizes[1] = 2
+    if scenario == "mixed_numbers":
+        sizes[2] = 1
+    for i, level in enumerate(json.loads(path.read_bytes())["levels"]):
+        source = folder / level["qf_result"]
+        qf = json.loads(source.read_bytes())
+        result = source.with_suffix(".status.json")
+        indent = None if scenario in ("opaque_index", "status_only") else i + 1
+        result.write_text(json.dumps({"status": "ok", "tip_uz": 1.0}, indent=indent), encoding="utf-8")
+        if scenario == "duplicate_source_key":
+            result.write_bytes(b'{"status":"FAIL","status":"ok"}')
+        mesh = source.with_suffix(".mesh")
+        field = source.with_suffix(".vtu")
+        size = sizes[i]
+        content = {"nodes": [[0, 0, 0], [size, 0, 0]], "segments": [[0, 1]]}
+        if scenario in ("opaque_pair", "opaque_index", "unpaired_first", "unpaired_last"):
+            mesh.write_bytes(b"shared container")
+        elif scenario == "repeated_gmsh":
+            mesh.write_bytes(b"$Nodes\n2\n1 0 0 0\n2 4 0 0\n$EndNodes\n$Elements\n1\n1 1 0 1 2\n$EndElements\n")
+        elif scenario == "duplicate_mesh_key":
+            mesh.write_bytes(b'{"nodes":[0,1],"nodes":[0,4],"segments":[[0,1]]}')
+        elif scenario == "mixed_numbers":
+            value = [4, 4.0, 1][i]
+            mesh.write_text(json.dumps({"nodes": [[0, 0, 0], [value, 0, 0]], "segments": [[0, 1]]}), encoding="utf-8")
+        elif scenario == "reformatted":
+            content["label"] = str(i)
+            mesh.write_text(json.dumps(content, indent=i + 1, sort_keys=bool(i % 2)), encoding="utf-8")
+        else:
+            mesh.write_text(json.dumps(content), encoding="utf-8")
+        distinct = scenario in ("reformatted", "only_field_changed", "repeated_gmsh", "unpaired_first", "unpaired_last")
+        field.write_bytes(f"field {size} {i if distinct else 0}".encode("ascii"))
+        row = {
+            "id": level["id"], "source_result_sha256": _digest(result),
+            "mesh_sha256": _digest(mesh), "source_vtu_sha256": _digest(field),
+        }
+        if scenario in ("same_result_without_mesh", "fresh_without_mesh"):
+            row.pop("mesh_sha256")
+        manifest["levels"].append(row)
+        qf["diagnostics"]["source_result_sha256"] = _digest(result)
+        qf["artifacts"].update(source_manifest="manifest.json", source_result=result.name)
+        if scenario != "mesh_not_delivered" and "mesh_sha256" in row:
+            qf["artifacts"]["source_mesh"] = mesh.name
+        if not (scenario == "field_not_delivered" or (scenario, i) in {("unpaired_first", 0), ("unpaired_last", 2)}):
+            qf["artifacts"]["deformation_vtu"] = field.name
+        source.write_text(json.dumps(qf), encoding="utf-8")
+    (folder / "results" / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    output = tmp_path / "out"
+    if scenario in ("duplicate_mesh_key", "duplicate_source_key"):
+        with pytest.raises(InputValidationError):
+            run_vnv_study(path, output, oracle_sha256=pin)
+        return
+    run = run_vnv_study(path, output, oracle_sha256=pin)
+    check = next(c for c in run.checks if c["id"] == "OBSERVATIONS")
+    fit = run.convergence[0]
+    assert run.oracle["status"] == "PASS"
+    assert len({r["run_id"] for r in check["value"]}) == 3
+    if eligible:
+        assert check["status"] == run.automated_verdict == "PASS"
+        assert run.status == "ACCEPTED" and fit["observed_order"] == 2
+    else:
+        assert check["status"] == run.status == run.automated_verdict == "INCONCLUSIVE"
+        assert all(fit[k] is None for k in ("observed_order", "monotonic", "finest_error"))
+        assert not (output / "convergence.png").exists()

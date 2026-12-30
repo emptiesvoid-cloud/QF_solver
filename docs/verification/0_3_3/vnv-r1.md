@@ -43,10 +43,31 @@ producer or diagnostics must agree with their other declarations.
 The two bundled benchmark importers copy their source VTU unchanged.
 Some status-only result files are identical across levels. In these imports
 the primary digest and the field digest identify the observation together.
-The field must be present and match its unique manifest row to distinguish
-repeated primary records. Missing distinct field evidence cannot establish
-independence. A source digest supplied without a retained source is a claim
-about that source. It does not authenticate the producer.
+The field must be present and match its unique manifest row. A mesh named by
+a row digest must also be available. Reusing the same mesh and field under a
+different run identifier or reformatting the primary JSON leaves the order
+unresolved. A repeated mesh with missing field evidence cannot establish
+independence in either input order.
+
+For a retained JSON result object, `result_content_sha256` records the
+content digest independently of the raw digest. Duplicate JSON keys are
+invalid. A file with the same parsed result and the same measured field
+cannot serve as a new observation, even without a separate mesh file.
+The content comparison follows the V&V binary64 reader for real tokens.
+Integral real values compare like their exact integer equivalents.
+
+Inspect `mesh_sha256` for the supplied bytes and `mesh_support_sha256` for
+a recognized standalone mesh. For JSON node arrays paired with segments,
+elements, cells or connectivity arrays, this second check compares the
+serialized geometry after JSON parsing, ignoring formatting, object key order
+and unrelated top-level labels. A Gmsh mesh carrying node and element
+sections is compared by file digest. Repeated standalone geometry cannot
+demonstrate refinement by changing only the field. Opaque containers shared
+across runs require distinct verified fields. A header alone does not identify
+the geometry. No equivalence under node renumbering, unit changes or general
+geometry transformations is inferred. A source digest supplied without a
+retained source is a claim about that source. It does not authenticate the
+producer.
 
 These checks establish consistency within the supplied evidence. They cannot
 detect an invented history with mutually consistent identifiers and sizes,

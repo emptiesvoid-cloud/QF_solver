@@ -10,7 +10,7 @@ from typing import Any
 
 from solveur.core.errors import InputValidationError
 from solveur.core.evidence_status import INCOMPLETE, STATUS_FIELDS
-from solveur.verification.vnv_schema import _read_object
+from solveur.verification.vnv_schema import _json_number, _read_object, _unique_pairs
 from solveur.verification.vnv_types import VnvConvergenceSpec, VnvNormalizedResult, VnvStudy
 
 
@@ -86,7 +86,7 @@ def _source_field(result: VnvNormalizedResult, key: str) -> str | None:
 
 
 def _source_payload(
-    result: VnvNormalizedResult, level: str, digests: dict[str, str]
+    result: VnvNormalizedResult, level: str, digests: dict[str, str], issues: list[str]
 ) -> tuple[str | None, str | None]:
     """Bind the primary result and, for imported benchmark records, its field payload."""
     primary = _source_field(result, "source_result_sha256")
@@ -119,6 +119,8 @@ def _source_payload(
     for key in ("source_mesh", "source_model", "source_setup"):
         names = (key + "_sha256", key.removeprefix("source_") + "_sha256")
         expected = [entry[name] for name in names if name in entry]
+        if key == "source_mesh" and expected and key not in digests:
+            issues.append(f"{level} benchmark mesh missing from observation")
         if key in digests and (not expected or any(value != digests[key] for value in expected)):
             raise InputValidationError(f"Benchmark {key} digest differs from the declared level.")
     field = entry.get("source_vtu_sha256")
@@ -127,9 +129,51 @@ def _source_payload(
     # Both benchmark importers copy this VTU byte for byte. A declared
     # hash alone cannot disambiguate repeated status-only JSON files.
     payload = digests.get("deformation_vtu")
-    if payload is not None and payload != field:
+    if payload is None:
+        issues.append(f"{level} benchmark field missing from observation")
+    elif payload != field:
         raise InputValidationError("Benchmark field digest differs from the observed VTU.")
     return source, payload
+
+
+def _support_number(token: str) -> int | float:
+    """Compare integral coordinates consistently after the V&V binary64 read."""
+    value = _json_number(token)
+    return int(value) if value.is_integer() else value
+
+
+def _support_digest(result: VnvNormalizedResult, key: str, digest: str) -> str | None:
+    """Bind recognizable content independently of JSON layout and producer labels."""
+    path = result.artifacts[key]
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise InputValidationError(f"Cannot read QF {key} {path}: {exc}") from exc
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise InputValidationError(f"QF {key} changed during observation binding.")
+    if not raw.removeprefix(b"\xef\xbb\xbf").lstrip().startswith(b"{"):
+        if key == "source_mesh" and b"$Nodes" in raw and b"$Elements" in raw:
+            return digest
+        return None
+
+    try:
+        data = json.loads(raw, object_pairs_hook=_unique_pairs, parse_float=_support_number, parse_constant=_json_number)
+    except (ValueError, RecursionError) as exc:
+        raise InputValidationError(f"Malformed QF {key} {path}: {exc}") from exc
+    if key == "source_mesh":
+        # h is defined by the study protocol, not necessarily by edge lengths.
+        nodes = data.get("nodes")
+        if not isinstance(nodes, list) or not nodes:
+            return None
+        for name in ("segments", "elements", "cells", "connectivity"):
+            cells = data.get(name)
+            if isinstance(cells, list) and cells:
+                data = [nodes, cells]
+                break
+        else:
+            return None
+    content = json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(content.encode("ascii")).hexdigest()
 
 
 def observation_check(
@@ -143,6 +187,7 @@ def observation_check(
     runs = Counter(qf.producer["run_id"] for qf in sources)
     seen: set[tuple[str, ...]] = set()
     issues: list[str] = []
+    mesh_fields: dict[str, set[str | None]] = {}
     records = []
     for level, qf in zip(study.levels, sources, strict=True):
         tag = level.identifier
@@ -164,7 +209,7 @@ def observation_check(
                 raise InputValidationError(f"Unmatched source mesh digest at {tag!r}.")
         observation = _source_field(qf, "observation_id")
         mesh_id = _source_field(qf, "mesh_id")
-        primary, field = _source_payload(qf, tag, digests)
+        primary, field = _source_payload(qf, tag, digests, issues)
         keys: list[tuple[str, ...]] = []
         if runs[run] > 1:
             if not observation or not mesh:
@@ -175,11 +220,22 @@ def observation_check(
                     keys.append(("batch mesh", run, mesh))
         if mesh_id:
             keys.append(("mesh", mesh_id))
-        # A standalone mesh file has no independent per-level inventory.
-        if mesh and field is None:
-            keys.append(("mesh artifact", mesh))
+        # A new producer label or primary JSON layout cannot turn the
+        # same mesh and field into independent refinement evidence.
+        support = _support_digest(qf, "source_mesh", mesh) if mesh else None
+        raw_result = digests.get("source_result")
+        content = _support_digest(qf, "source_result", raw_result) if raw_result else None
+        if mesh:
+            previous = mesh_fields.setdefault(mesh, set())
+            if previous and (field is None or None in previous or field in previous):
+                issues.append(f"{tag} reused mesh without a distinct verified field")
+            previous.add(field)
+        if support:
+            keys.append(("mesh geometry", support))
         if primary:
             keys.append(("source payload", primary, field or ""))
+        if content:
+            keys.append(("result content and field", content, field or ""))
         for key in keys:
             if key in seen:
                 issues.append(f"{tag} reused {key[0]}")
@@ -187,6 +243,7 @@ def observation_check(
         records.append({
             "level": tag, "case_id": qf.case_id, "run_id": run, "observation_id": observation,
             "observed_h": observed, "mesh": qf.mesh, "mesh_id": mesh_id, "mesh_sha256": mesh,
+            "mesh_support_sha256": support, "result_content_sha256": content,
             "qf_sha256": qf.source_sha256, "source_result_sha256": primary, "source_vtu_sha256": field,
             "units_system": qf.units_system,
             "quantities": {k: {"value": v.value, "unit": v.unit} for k, v in qf.quantities.items()},
