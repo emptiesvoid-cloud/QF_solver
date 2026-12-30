@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from functools import cached_property
-from math import atan2, degrees, isfinite
+from math import atan2, degrees, fsum, isfinite
 
 import numpy as np
 
@@ -158,7 +158,7 @@ class ClassicalLaminate:
 
     def _integrated_matrix(self, *, power: int, factor: float) -> np.ndarray:
         interfaces = self.interfaces
-        matrix = np.zeros((3, 3), dtype=float)
+        matrix: np.ndarray = np.zeros((3, 3), dtype=float)
         for index, ply in enumerate(self.plies):
             lower = interfaces[index]
             upper = interfaces[index + 1]
@@ -244,6 +244,30 @@ class LaminateShellMaterial:
         return float(sum(ply.material.density * ply.thickness for ply in self.laminate.plies))
 
     @cached_property
+    def first_moment_density(self) -> float:
+        """Mass first moment about the geometric mid-plane, bottom to top (kg/m)."""
+        plies = self.laminate.plies
+        densities = tuple(p.material.density for p in plies)
+        # Uniform density and exactly mirrored mass distributions have zero
+        # first moment about the geometric mid-plane, even for decimal thicknesses.
+        if len(set(densities)) == 1 or all(
+            a.thickness == b.thickness and a.material.density == b.material.density
+            for a, b in zip(plies, reversed(plies))
+        ):
+            return 0.0
+        interfaces = self.laminate.interfaces
+        # A constant density has zero moment about the geometric mid-plane.
+        # Integrate only density contrasts to reduce cancellation for nearly
+        # uniform stacks. No tolerance removes a physical asymmetry.
+        reference = densities[0]
+        return fsum(
+            (ply.material.density - reference)
+            * (interfaces[index + 1] - interfaces[index])
+            * (interfaces[index + 1] + interfaces[index]) / 2.0
+            for index, ply in enumerate(plies)
+        )
+
+    @cached_property
     def rotary_density(self) -> float:
         interfaces = self.laminate.interfaces
         return float(
@@ -267,7 +291,7 @@ class LaminateShellMaterial:
 
     @cached_property
     def shear_matrix(self) -> np.ndarray:
-        matrix = np.zeros((2, 2), dtype=float)
+        matrix: np.ndarray = np.zeros((2, 2), dtype=float)
         for ply in self.laminate.plies:
             matrix += ply.material.transformed_transverse_shear(ply.angle_deg) * ply.thickness
         return self.shear_factor * 0.5 * (matrix + matrix.T)
