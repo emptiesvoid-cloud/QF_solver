@@ -403,3 +403,34 @@ def test_router_preflight_is_experimental_and_fail_closed():
         args = dict(element_family="WEDGE15", analysis="linear_static", material_model="isotropic_3d")
         args.update(option)
         assert not check_compatibility(**args).ok
+
+
+def test_public_audit_probes_preserve_identity_before_indexing():
+    # The negative fraction would target 0 under truncation. For each value
+    # keep the rest of the connectivity valid under that historical cast.
+    for value, position in ((-0.75, 0), (1.9, 1), (1.0, 1), ("1", 1), (False, 0),
+                            (True, 1), (np.bool_(True), 1), (None, 1)):
+        data = raw()
+        ids = data["elements"][0]["nodes"]
+        ids[position] = value
+        rejected(data)
+        with pytest.raises(ValueError, match="INDEX"):
+            ElementDefinition("WEDGE15", tuple(ids), "m")
+        for key in ("face", "edge"):
+            for kind in ("pressure", "surface_traction", "surface_traction_nodal"):
+                row = dict(type=kind, element=0, face=0)
+                if kind == "surface_traction_nodal":
+                    row["nodal_values"] = [[1, 0, 0]] * 6
+                else:
+                    row["value"] = 1 if kind == "pressure" else [1, 0, 0]
+                row[key] = value
+                rejected(dict(raw(), distributed_loads=[row]))
+        model = FiniteElementModel.from_raw(**raw())
+        model.distributed_loads.append(SurfaceLoad(0, "pressure", 1, value))
+        report = MeshValidator().validate(model)
+        assert report.status == "FAIL" and "WEDGE15_INDEX" in report.errors[0]
+    for face in range(5):
+        row = dict(type="pressure", element=0, face=face, value=1)
+        data = dict(raw(), distributed_loads=[row])
+        for model in (FiniteElementModel.from_raw(**data), JsonModelReader().from_dict(data)):
+            assert model.distributed_loads[0].face == face
