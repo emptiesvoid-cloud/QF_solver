@@ -25,6 +25,7 @@ from solveur.core.analyses.excitation_channels import (
     ExcitationChannelSet,
 )
 from solveur.core.analyses.harmonic import frequency_grid
+from solveur.core.analyses.settings import reduced_harmonic_damping_errors
 from solveur.core.analyses.modal_basis import ModalBasis
 from solveur.core.analyses.modal_residual_validation import modal_response_status
 from solveur.core.analyses.prepared_dynamic_system import PreparedDynamicSystem
@@ -93,6 +94,9 @@ class ReducedHarmonicResponseSolver:
                 "ReducedHarmonicResponseSolver requires analysis='harmonic_response', method='modal_superposition'."
             )
 
+        damping_errors = reduced_harmonic_damping_errors(model.analysis.parameters)
+        if damping_errors:
+            raise InputValidationError(" ".join(damping_errors))
         mesh_report = self.mesh_validator.validate(model)
         if mesh_report.status == "FAIL":
             raise MeshValidationError("Mesh validation failed: " + "; ".join(mesh_report.errors))
@@ -775,6 +779,8 @@ class ReducedHarmonicResponseSolver:
         )
         if residual_corrector is None:
             return wp05_result
+        # Constructing the corrector above already requires physical damping.
+        assert physical_rayleigh is not None
 
         residual_frequency_results = [
             ResidualFlexibilityFrequencyResult(
