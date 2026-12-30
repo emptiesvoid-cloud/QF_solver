@@ -78,7 +78,12 @@ def test_quantization_and_unresolved_direction():
         assert inspect_affine_import(x, CELL, unit="m")["classification"] == "C"
     far = oblique(Q(1, 10**6), Q(10**9))
     report = inspect_affine_import(exported(far), CELL, design=far, unit="m")
-    assert report["classification"] == "C"
+    # The M2 1um_m_skew1 far witness still resolves all three directions.
+    assert report["classification"] == "B" and not report["strict_binary"]
+    assert report["rows"][0]["quality"]["lower_ratio_estimate"] > 0
+    unresolved = oblique(Q(1, 10**8), Q(10**9))
+    lost = inspect_affine_import(exported(unresolved), CELL, design=unresolved, unit="m")
+    assert lost["classification"] == "C" and "coincident" in lost["reason"]
 
 
 def test_shared_nodes_have_one_design_and_one_delta():
