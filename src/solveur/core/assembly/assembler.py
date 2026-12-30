@@ -11,6 +11,7 @@ from solveur.core.assembly.plan import AssemblyElementPlan, AssemblyPlan
 from solveur.core.dofs import DOF_ORDER, DofManager, normalize_dof_name
 from solveur.core.errors import InputValidationError
 from solveur.core.model import FiniteElementModel
+from solveur.mesh.wedge15 import require_model, require_static
 from solveur.core.assembly.sparse import SparseCsrAccumulator
 from solveur.core.assembly.mitc3_factorized import (
     FactorizedMitc3ElementAction,
@@ -98,6 +99,7 @@ class GlobalAssembler:
         state-dependent materials without retaining a global dense-like
         assembly pattern.
         """
+        require_static(model, mass=True)
         require_linear_solid_response(model)
         require_hex8_eas_scope(model)
         chunk_size = self._configured_chunk_size(model)
@@ -232,6 +234,7 @@ class GlobalAssembler:
         *,
         keep_vectors: bool,
     ) -> tuple[np.ndarray, list[np.ndarray]]:
+        require_model(model)
         vectors: list[np.ndarray] = []
         details: list[dict[str, object]] = []
         total = np.zeros(dofs.ndof, dtype=float)
@@ -317,6 +320,10 @@ class GlobalAssembler:
         plan: AssemblyPlan | None,
         factorized_actions: list[FactorizedMitc3ElementAction] | None = None,
     ) -> csr_matrix:
+        if matrix_name != "stiffness":
+            require_static(model, mass=True)
+        elif plan is not None:
+            require_model(model)
         require_hex8_eas_scope(model)
         chunk_size = self._configured_chunk_size(model)
         plan_reused = plan is not None

@@ -10,6 +10,7 @@ from typing import Any
 import numpy as np
 
 from solveur.core.dofs import DofManager
+from solveur.mesh.wedge15 import require_model
 from solveur.core.model import ElementDefinition, FiniteElementModel
 from solveur.elements.registry import ElementRegistry, ElementSpec
 from solveur.elements.solid.hex8_eas_experimental import require_hex8_eas_scope
@@ -50,6 +51,7 @@ class AssemblyPlan:
         """Prepare element specs, coordinates and global DDL maps once."""
         if chunk_size <= 0:
             raise ValueError("Assembly chunk_size must be positive.")
+        require_model(model)
         require_hex8_eas_scope(model)
         elements: list[AssemblyElementPlan] = []
         for definition in model.elements:

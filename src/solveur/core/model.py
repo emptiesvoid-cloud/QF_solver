@@ -98,6 +98,8 @@ class FiniteElementModel:
         requirements: dict[int, set[str]] = {node: set() for node in range(self.node_count)}
         for element in self.elements:
             spec = ElementRegistry.get(element.type)
+            if element.type == wedge15.FAMILY:
+                wedge15.connectivity(element.nodes, self.node_count)
             for node in element.nodes:
                 requirements[int(node)].update(spec.dofs)
         for spring in self.springs:
