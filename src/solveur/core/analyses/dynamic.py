@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict
+from typing import Any, SupportsFloat, cast
 
 import numpy as np
 from scipy.sparse import csr_matrix
@@ -17,8 +18,16 @@ from solveur.core.analyses.dynamic_checkpoint import (
     DynamicCheckpointStore,
 )
 from solveur.core.analyses.dynamic_controls import (
+    NEWMARK_DEFAULT_DT,
+    NEWMARK_DEFAULT_STEPS,
     component_load_factors,
+    global_load_source,
+    interpolate_history,
+    newmark_minimum_beta,
+    validate_newmark_declarations,
+    normalized_load_histories,
     rayleigh_damping_definition,
+    serializable_load_controls,
     validate_load_function as _validate_load_function,
     validate_per_load_factors,
 )
@@ -67,18 +76,19 @@ class NewmarkDynamicSolver:
             model.analysis.parameters,
             "dynamic_residual_failure_tolerance",
         )
-        _validate_load_function(model.analysis.parameters)
+        params = model.analysis.parameters
+        _validate_load_function(params)
+        validate_per_load_factors(params.get("load_factors_by_load"), len(model.loads) + len(model.distributed_loads))
+        dt, steps, beta, gamma = _validated_newmark_parameters(params)
         report = self.validator.validate(model)
         if report.status == "FAIL":
             raise MeshValidationError("Mesh validation failed: " + "; ".join(report.errors))
 
         dofs = model.dof_manager()
         stiffness, mass, stiffness_assembly, mass_assembly = self.assembler.assemble_stiffness_and_mass(model, dofs)
-        params = model.analysis.parameters
         damping_definition = rayleigh_damping_definition(params)
         damping = (damping_definition.alpha * mass + damping_definition.beta * stiffness).tocsr()
         load_vectors = self.assembler.assemble_load_vectors(model, dofs)
-        validate_per_load_factors(params.get("load_factors_by_load"), len(load_vectors))
         loads = np.zeros(dofs.ndof, dtype=float)
         for vector in load_vectors:
             loads += vector
@@ -86,8 +96,6 @@ class NewmarkDynamicSolver:
         reducer = DynamicDofReducer.from_system(model, dofs, mass, stiffness, fixed)
         free = reducer.free
 
-        dt, steps, beta, gamma = _validated_newmark_parameters(params)
-        _validate_load_table(params.get("load_table"))
         history_probes = validated_history_probes(dofs, params.get("history_probes", []))
         shell_stress_probes = validated_shell_stress_probes(
             model,
@@ -185,9 +193,9 @@ class NewmarkDynamicSolver:
         for step in range(restart_step + 1, steps + 1):
             time = step * dt
             factor = self._load_factor(params, step, time, steps, dt)
-            component_factors = self._component_load_factors(params, step, time, steps, dt, len(load_vectors))
+            component_factors = component_load_factors(params.get("load_factors_by_load"), len(load_vectors), step, factor)
             force = sum(
-                (factor * vector for factor, vector in zip(component_factors, load_vectors, strict=True)),
+                (amplitude * vector for amplitude, vector in zip(component_factors, load_vectors, strict=True)),
                 np.zeros_like(loads),
             )
             reduced_force = reducer.reduce_load(force)
@@ -394,6 +402,7 @@ class NewmarkDynamicSolver:
                 "rayleigh_beta": rayleigh_beta,
                 "damping_definition": damping_definition.to_dict(),
                 "load_definition": self._load_definition(params),
+                "global_load_definition": self._global_load_definition(params),
                 "load_component_count": len(load_vectors),
                 "residual_history": residual_history,
                 "time_history": history,
@@ -488,9 +497,10 @@ class NewmarkDynamicSolver:
 
     @staticmethod
     def _load_factor(params: dict[str, object], step: int, time: float, steps: int, dt: float) -> float:
-        if "load_factors" in params:
+        source = global_load_source(params)
+        if source == "load_factors":
             return _factor_from_sequence(params["load_factors"], step)
-        if "load_table" in params:
+        if source == "load_table":
             return _factor_from_table(params["load_table"], time)
         kind = str(params.get("load_function", "constant")).lower()
         if kind == "linear_ramp":
@@ -498,17 +508,17 @@ class NewmarkDynamicSolver:
         if kind == "sine":
             if "load_frequency_hz" not in params:
                 raise InputValidationError("Dynamic load_function sine requires load_frequency_hz.")
-            frequency = float(params["load_frequency_hz"])
+            frequency = float(cast(SupportsFloat, params["load_frequency_hz"]))
             return math.sin(2.0 * math.pi * frequency * time)
         if kind == "half_sine_pulse":
-            duration = float(params["pulse_duration"])
+            duration = float(cast(SupportsFloat, params["pulse_duration"]))
             return math.sin(math.pi * time / duration) if 0.0 <= time <= duration else 0.0
         if kind == "linear_chirp":
-            duration = float(params["chirp_duration"])
+            duration = float(cast(SupportsFloat, params["chirp_duration"]))
             if not 0.0 <= time <= duration:
                 return 0.0
-            start = float(params["chirp_start_hz"])
-            stop = float(params["chirp_end_hz"])
+            start = float(cast(SupportsFloat, params["chirp_start_hz"]))
+            stop = float(cast(SupportsFloat, params["chirp_end_hz"]))
             sweep_rate = (stop - start) / duration
             phase = 2.0 * math.pi * (start * time + 0.5 * sweep_rate * time**2)
             return math.sin(phase)
@@ -546,13 +556,17 @@ class NewmarkDynamicSolver:
 
     @staticmethod
     def _load_definition(params: dict[str, object]) -> str:
-        if "load_factors_by_load" in params:
+        if normalized_load_histories(params.get("load_factors_by_load")):
+            global_load_source(params)
             return "per_load_factors"
-        if "load_table" in params:
-            return "load_table"
-        if "load_factors" in params:
-            return "load_factors"
-        return str(params.get("load_function", "constant"))
+        return NewmarkDynamicSolver._global_load_definition(params)
+
+    @staticmethod
+    def _global_load_definition(params: dict[str, object]) -> str:
+        source = global_load_source(params)
+        if source != "load_function":
+            return source
+        return str(params.get("load_function", "constant")).lower()
 
 
 def _reduced_matrices(
@@ -631,44 +645,44 @@ def _total_energy(displacement: np.ndarray, velocity: np.ndarray, stiffness: csr
 
 
 def _factor_from_sequence(values: object, step: int) -> float:
-    factors = list(values)
-    if not factors:
-        return 0.0
-    if step < len(factors):
-        return float(factors[step])
-    return float(factors[-1])
+    if not isinstance(values, (tuple, list, np.ndarray)) or not len(values):
+        raise InputValidationError("Dynamic load_factors must be a non-empty sequence.")
+    return float(values[min(step, len(values) - 1)])
 
 
 def _factor_from_table(values: object, time: float) -> float:
-    table = sorted(
-        (float(item["time"]), float(item["factor"]))
-        for item in values
-        if isinstance(item, dict) and "time" in item and "factor" in item
-    )
-    if not table:
-        return 0.0
+    if not isinstance(values, list) or not values:
+        raise InputValidationError("Dynamic load_table must be a non-empty list.")
+    # Validation checks the declared order, including for the legacy adapter.
+    table = [(float(item["time"]), float(item["factor"])) for item in values]
     if time <= table[0][0]:
         return table[0][1]
     if time >= table[-1][0]:
         return table[-1][1]
     for left, right in zip(table, table[1:]):
         if left[0] <= time <= right[0]:
-            ratio = (time - left[0]) / max(right[0] - left[0], 1.0e-30)
-            return float(left[1] + ratio * (right[1] - left[1]))
+            return interpolate_history(left[0], left[1], right[0], right[1], time)
     return table[-1][1]
 
 
-def _validated_newmark_parameters(params: dict[str, object]) -> tuple[float, int, float, float]:
+def _validated_newmark_parameters(params: dict[str, Any]) -> tuple[float, int, float, float]:
+    validate_newmark_declarations(params)
+    for key in ("time_step", "dt", "newmark_beta", "newmark_gamma"):
+        if isinstance(params.get(key), (bool, np.bool_)):
+            raise InputValidationError(f"Newmark {key} must be numeric.")
+    raw_steps = params.get("steps", params.get("time_steps", NEWMARK_DEFAULT_STEPS))
+    if isinstance(raw_steps, (bool, np.bool_)) or not isinstance(raw_steps, (int, np.integer)):
+        raise InputValidationError("Newmark steps must be a positive integer.")
     try:
-        dt = float(params.get("time_step", params.get("dt", 0.01)))
-        steps = int(params.get("steps", params.get("time_steps", 1)))
+        dt = float(params.get("time_step", params.get("dt", NEWMARK_DEFAULT_DT)))
+        steps = int(raw_steps)
         beta = float(params.get("newmark_beta", 0.25))
         gamma = float(params.get("newmark_gamma", 0.5))
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise InputValidationError("Newmark time_step, steps, beta and gamma must be numeric.") from exc
     if not np.isfinite(dt) or dt <= 0.0 or steps <= 0:
         raise InputValidationError("Newmark time_step and steps must be positive.")
-    minimum_beta = 0.25 * (gamma + 0.5) ** 2
+    minimum_beta = newmark_minimum_beta(gamma)
     if not np.isfinite(beta) or not np.isfinite(gamma) or gamma < 0.5 or beta < minimum_beta:
         raise InputValidationError(
             "Unstable Newmark parameters: require gamma >= 0.5 and beta >= 0.25 * (gamma + 0.5)^2."
@@ -677,28 +691,23 @@ def _validated_newmark_parameters(params: dict[str, object]) -> tuple[float, int
 
 
 def _validate_load_table(value: object | None) -> None:
-    if value is None:
-        return
-    if not isinstance(value, list) or not value:
-        raise InputValidationError("Dynamic load_table must be a non-empty list.")
-    previous = -np.inf
-    for index, item in enumerate(value):
-        if not isinstance(item, dict) or set(item) != {"time", "factor"}:
-            raise InputValidationError(f"Dynamic load_table[{index}] must contain exactly time and factor.")
-        try:
-            time = float(item["time"])
-            factor = float(item["factor"])
-        except (TypeError, ValueError) as exc:
-            raise InputValidationError(f"Dynamic load_table[{index}] values must be numeric.") from exc
-        if not np.isfinite(time) or not np.isfinite(factor) or time < 0.0 or time <= previous:
-            raise InputValidationError("Dynamic load_table times must be finite, non-negative and strictly increasing.")
-        previous = time
+    if value is not None:
+        _validate_load_function({"load_table": value})
 
 
 def _checkpoint_signature_payload(model: FiniteElementModel) -> dict[str, object]:
     excluded = {"checkpoint_path", "checkpoint_interval", "checkpoint_keep_steps", "restart_from"}
     parameters = {key: value for key, value in model.analysis.parameters.items() if key not in excluded}
+    # Previous checkpoints can encode a different mass or load path
+    # for the same model data. Keep unrelated explicit-grid identities intact.
+    contracts: dict[str, str] = {}
+    if any(element.type in {"WEDGE6", "PRISM6"} for element in model.elements):
+        contracts["wedge6_mass"] = "affine-6-nonaffine-18"
+    table = parameters.get("load_table")
+    if isinstance(table, list) and len(table) > 1:
+        contracts["table_interpolation"] = "linear-nearest-endpoint-v1"
     return {
+        **contracts,
         "checkpoint_identity_schema": "qf-newmark-physical-resume/v2",
         "schema_version": model.schema_version,
         "units": model.units,
@@ -714,7 +723,11 @@ def _checkpoint_signature_payload(model: FiniteElementModel) -> dict[str, object
         "contacts": [asdict(contact) for contact in model.contacts],
         "loads": [asdict(load) for load in model.loads],
         "distributed_loads": [asdict(load) for load in model.distributed_loads],
-        "analysis": {"type": model.analysis.type, "method": model.analysis.method, "parameters": parameters},
+        "analysis": {
+            "type": model.analysis.type,
+            "method": model.analysis.method,
+            "parameters": serializable_load_controls(parameters, include_time_grid=True),
+        },
     }
 
 

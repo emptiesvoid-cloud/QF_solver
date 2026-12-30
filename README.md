@@ -18,8 +18,22 @@ can trace how a result was obtained and decide whether the evidence fits your mo
 [Examples](https://github.com/emptiesvoid-cloud/QF_solver/tree/v0.3.1/examples) ·
 [Changelog](https://github.com/emptiesvoid-cloud/QF_solver/blob/main/CHANGELOG.md)
 
-**Stable release** · [QF Solver 0.3.1](https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.3.1)
-· 27 December 2026 · Python 3.10+
+**Python 3.10+** · [Published versions and checksums](https://github.com/emptiesvoid-cloud/QF_solver/releases)
+
+> **Newmark and WEDGE6 users of 0.3.1** · Use only one global load history.
+> If you supplied both a table and a factor sequence, the recorded source can
+> disagree with the applied force. [Check affected histories](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.1-erratum.md).
+> Recheck mass-dependent results for tapered or warped prisms against the
+> [WEDGE6 mass analysis](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/wedge6-032.md).
+
+[0.3.2 changes and examples](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2.md)
+· [Single-thread benchmarks across eight element families](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/performance/0.3.2.md).
+The initial study covered 135 to 1,188 degrees of freedom. A separate static
+study reached 23,808 on the same Windows host. Both measured development
+builds before the final validation changes. Neither shows a general memory saving.
+QF Solver 0.3.2 rejects competing global Newmark histories and corrects the
+consistent WEDGE6 mass for non-affine prisms. For earlier static analyses
+with multi-point constraints, review the [balance erratum](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/docs/whats-new/0.3.2-mpc-erratum.md).
 
 > **Using historical results?** QF Solver 0.3.1 corrects stress recovery, nonlinear
 > convergence and dynamic load validation. Review earlier TET10 nodal fields and
@@ -50,7 +64,7 @@ wheel or source distribution against the corresponding release checksums.
 Optional extras include `hdf5` for selected storage workflows and `mesh` for
 Gmsh tooling. PETSc and SLEPc require a compatible environment and an applicable
 analysis route. [Installation notes](https://qfsolver.org/getting-started) ·
-[Package metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/pyproject.toml)
+[Package metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/pyproject.toml)
 
 The wheel installs [`tet4_static.json`](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/examples/tet4_static.json)
 under the environment's `examples` directory. This single tetrahedron carries
@@ -104,7 +118,7 @@ gives the baseline inventory through 0.3.0. Read it with the
 | --- | --- |
 | [TET4 and TET10](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c001) | Four-node constant-strain and ten-node quadratic tetrahedra. Curved TET10 requires valid geometry and route-specific quadrature. |
 | [HEX8 and HEX20](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c003) | Trilinear and quadratic serendipity bricks. Check distortion, locking and through-thickness refinement. The regular HEX20 pure-bending acceptance covers one mesh and load vector. |
-| [WEDGE6 and mixed solids](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c005) | Six-node prism with bounded modal evidence and an experimental static route. Selected conforming TET4/WEDGE6/HEX8 meshes have their own records. |
+| [WEDGE6 and mixed solids](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c005) | Six-node prism with bounded modal evidence and an experimental static route. Selected conforming TET4/WEDGE6/HEX8 meshes have their own records. Check sensitivity to shear locking in bending. |
 | [BEAM2](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c018) | Two-node spatial Timoshenko beam with axial strain, bending, transverse shear and torsion for compatible prismatic isotropic sections. Check local section axes. Uniform torsion has no warping degree of freedom. |
 | [MITC3 and MITC4](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c020) | Three-node triangular MITC3+ with condensed bubble rotations, and four-node quadrilateral MITC4. Both are Reissner–Mindlin plate and shell formulations. Generic MITC3 routes remain experimental. Review shell normals, drilling constraints and rigid-motion energy on warped MITC4 facets. |
 
@@ -144,7 +158,7 @@ constraints before analysis.
 | [Linear statics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c033) | Constrained stiffness equations with recovery of support reactions. |
 | [Normal modes](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c036) | Generalized stiffness–mass eigenproblem. Bounded residual and mass-metric checks can be inconclusive. The retained eigenpairs do not establish spectral completeness. |
 | [Harmonic response](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c040) | Direct complex frequency response with compatible damping. Experimental modal superposition uses a compatible prepared system and retained basis. |
-| [Transient dynamics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c042) | Linear Newmark time integration in physical coordinates. Experimental modal Newmark advances the reduced system. Check time step, modal cutoff and load histories. |
+| [Transient dynamics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c042) | Linear Newmark time integration in physical coordinates. Experimental modal Newmark advances the reduced system. Check time step, modal cutoff and load histories. Per-load factor sequences override the global fallback for the specified loads. |
 | [Linear buckling](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c045) | Linearized eigenvalue stability analysis gives load factors and modes on supported models. Postbuckling requires a separate equilibrium path study. |
 | [Nonlinear statics](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c046) | Residual and tangent assembly, full or modified Newton, line search and adaptive increments on supported routes. Trial material states commit on acceptance and roll back on rejection. Selected restart and experimental arc-length workflows have separate contracts. |
 
@@ -194,8 +208,9 @@ and compatible iterative methods such as CG, GMRES, BiCGSTAB and MINRES.
 Inspect the matrix assumptions, convergence criteria and free-degree-of-freedom
 residual. Specialized large-model tools support structured TET4 generation,
 chunked operations and post-processing. Optional PETSc/MPI evidence covers
-specific linear-static workloads and environments. It gives no general scaling
-guarantee, and generic mixed distributed execution remains `NOT_VALIDATED`.
+specific linear-static workloads and environments. These results support
+no general HPC or nonlinear distributed claim. Generic mixed distributed
+execution remains `NOT_VALIDATED`.
 [Assembly and solvers](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/fondements/assemblage.md) ·
 [Backend and large-model scopes](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#c064)
 
@@ -217,7 +232,11 @@ equilibrium and energy balances, mesh and time-step studies, regression tests
 and selected external solver comparisons. A small algebraic residual measures
 agreement with the discrete equations. Discretization error and physical
 validation require different evidence. `QUALIFIED_BOUNDED` applies only to
-the recorded inputs, settings, observables and tolerances.
+the recorded inputs, settings, observables and tolerances. The
+[0.2.8 registry](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.2.8/qualification/0_2_8/consolidated_registry.json)
+preserves the original 46 combinations. A successful software check cannot
+establish physical validation, certification or general equivalence to another
+solver.
 
 | Evidence example | What the record supports |
 | --- | --- |
@@ -248,7 +267,7 @@ export remain closed for MITC4D-N/D.
 [Experimental formulations and exclusions](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/0.3.0.md#controls-and-exclusions) ·
 [HCT3 records](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/docs/capabilities/index.md#hct3-bounded-evidence)
 
-QF Solver 0.3.1 is a bounded release for engineering-method development.
+QF Solver 0.3.2 is a bounded release for engineering-method development.
 General finite-strain plasticity, nonlinear transient analysis, general
 postbuckling, thermal analysis and a general explicit time integrator are
 outside the documented scope. QF Solver has no general physical validation
@@ -293,13 +312,13 @@ version, source revision and distribution digest you used. Earlier software
 versions have separate DOIs for [0.2.12](https://doi.org/10.5281/zenodo.24053923),
 [0.2.11](https://doi.org/10.5281/zenodo.23214487) and
 [0.2.10](https://doi.org/10.5281/zenodo.23106744).
-[Software citation](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/CITATION.cff) ·
+[Software citation](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/CITATION.cff) ·
 [Report bibliography](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/CITATION_REPORTS.bib)
 
 ## Project and distribution
 
 The selected distributions are the wheel and source distribution, with
-checksums on the [GitHub release](https://github.com/emptiesvoid-cloud/QF_solver/releases/tag/v0.3.1).
+checksums on the [corresponding GitHub release](https://github.com/emptiesvoid-cloud/QF_solver/releases).
 The whole-repository archive remains outside the cleared scope, including the
 automatically generated GitHub source archives. Some comparison data require
 separate permission. [Public release policy](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/PUBLIC_RELEASE_POLICY.md)

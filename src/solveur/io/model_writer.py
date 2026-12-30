@@ -5,7 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from solveur.core.analyses.dynamic_controls import normalized_load_histories
+from solveur.core.analyses.dynamic_controls import (
+    normalized_load_histories,
+    serializable_load_controls,
+)
 from solveur.core.model import FiniteElementModel
 from solveur.contact.entities import FrictionlessContact
 from solveur.core.constraints import LinearConstraint
@@ -25,9 +28,9 @@ class JsonModelWriter:
 def model_to_dict(model: FiniteElementModel) -> dict[str, Any]:
     """Return a JSON-compatible representation accepted by JsonModelReader."""
     parameters = dict(model.analysis.parameters)
-    # Parameters can be edited in place after model creation. Reject key
-    # collisions before the JSON encoder turns both 0 and "0" into "0".
-    if parameters.get("load_factors_by_load") is not None:
+    if model.analysis.type == "transient_dynamic":
+        parameters = serializable_load_controls(parameters, include_time_grid=True)
+    elif parameters.get("load_factors_by_load") is not None:
         parameters["load_factors_by_load"] = normalized_load_histories(parameters["load_factors_by_load"])
     return {
         "schema_version": model.schema_version,

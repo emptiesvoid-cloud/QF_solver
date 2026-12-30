@@ -165,15 +165,65 @@ def wedge6_detj_quadratic_coefficients(coords: Any) -> tuple[tuple[float, float,
     return tuple(coefficients)
 
 
+def _wedge6_exact_minimum(values: np.ndarray) -> float:
+    """Minimize det J on the stored binary64 geometry before rounding the result.
+
+    At each triangular vertex, let u = (1 + t) / 2. The two in-plane
+    derivatives are linear in u. The third is half a vertical edge.
+    Scale all coordinates by one common power of two, so that the signs
+    of the endpoint and stationary determinants use integer arithmetic.
+    """
+    coords: list[float] = values.ravel().tolist()
+    ratios = [x.as_integer_ratio() for x in coords]
+    scale = max(d for _, d in ratios)
+    xyz = [n * (scale // d) for n, d in ratios]
+    nodes = [xyz[i:i + 3] for i in range(0, 18, 3)]
+
+    def sub(x: list[int], y: list[int]) -> list[int]:
+        return [x[i] - y[i] for i in range(3)]
+
+    def det(x: list[int], y: list[int], z: list[int]) -> int:
+        return (
+            x[0] * (y[1] * z[2] - y[2] * z[1])
+            + x[1] * (y[2] * z[0] - y[0] * z[2])
+            + x[2] * (y[0] * z[1] - y[1] * z[0])
+        )
+
+    r0, s0 = sub(nodes[1], nodes[0]), sub(nodes[2], nodes[0])
+    r1, s1 = sub(nodes[4], nodes[3]), sub(nodes[5], nodes[3])
+    dr, ds = sub(r1, r0), sub(s1, s0)
+    candidates: list[tuple[int, int]] = []
+    for i in range(3):
+        edge = sub(nodes[i + 3], nodes[i])
+        c = det(r0, s0, edge)
+        end = det(r1, s1, edge)
+        a = det(dr, ds, edge)
+        b = end - c - a
+        candidates.append((min(c, end), 1))
+        if a > 0 and -2 * a < b < 0:
+            candidates.append((4 * a * c - b * b, 4 * a))
+    numerator, denominator = candidates[0]
+    for n, d in candidates[1:]:
+        if n * denominator < numerator * d:
+            numerator, denominator = n, d
+    try:
+        return numerator / (denominator * 2 * scale**3)
+    except OverflowError as exc:
+        raise ValueError("WEDGE6 minimum determinant is outside the finite range.") from exc
+
+
 def wedge6_jacobian_certificate(coords: Any) -> dict[str, Any]:
     """Certify the minimum WEDGE6 Jacobian determinant.
 
     The certificate checks the exact polynomial reduction implied by the
     linear shape functions.  The additional quadrature, face and interior
     samples remain diagnostics and are deliberately not the validity proof.
+    The candidates yield floating_minimum_detJ. An independent sign check on
+    the stored coordinates can only lower this bound before acceptance.
     """
 
-    coefficients = wedge6_detj_quadratic_coefficients(coords)
+    values = _wedge6_coordinates(coords)
+    coefficients = wedge6_detj_quadratic_coefficients(values)
     candidates: list[dict[str, float | str]] = []
     for vertex_index, (a, b, c) in enumerate(coefficients):
         scale = max(abs(a), abs(b), abs(c))
@@ -193,6 +243,13 @@ def wedge6_jacobian_certificate(coords: Any) -> dict[str, Any]:
     determinant_scale = max((abs(float(item["determinant"])) for item in candidates), default=0.0)
     tolerance = _WEDGE6_MACHINE_EPSILON * determinant_scale
     minimum = min((float(item["determinant"]) for item in candidates), default=float("nan"))
+    # Retain all original refusals. A positive roundoff residue must not
+    # certify a singular or inverted geometry, even if its own scale is tiny.
+    if not np.isfinite(coefficients).all() or not np.isfinite(determinant_scale):
+        raise ValueError("WEDGE6 determinant coefficients and scale must be finite.")
+    floating_minimum = minimum
+    if minimum > tolerance:
+        minimum = min(minimum, _wedge6_exact_minimum(values))
     ratio = minimum / determinant_scale if determinant_scale > 0.0 else 0.0
     if not np.isfinite(minimum) or minimum <= tolerance:
         classification = INVALID
@@ -204,6 +261,7 @@ def wedge6_jacobian_certificate(coords: Any) -> dict[str, Any]:
         "method": "triangular-vertex reduction plus quadratic t minimization",
         "coefficients": [list(item) for item in coefficients],
         "candidates": candidates,
+        "floating_minimum_detJ": floating_minimum,
         "minimum_detJ": minimum,
         "detJ_scale": determinant_scale,
         "geometry_tolerance": tolerance,
@@ -247,11 +305,12 @@ def _base_metrics(
     maximum = float(np.max(finite_determinants)) if finite_determinants.size else None
     ratio = None
     degeneracy = None
-    if finite_determinants.size and maximum is not None and maximum != 0.0:
+    if minimum is not None and maximum is not None and maximum != 0.0:
         ratio = float(minimum / maximum)
-        degeneracy = float(np.min(np.abs(finite_determinants)) / np.max(np.abs(finite_determinants)))
+        magnitudes = np.abs(finite_determinants)
+        degeneracy = float(magnitudes.min() / magnitudes.max())
     positive_edges = edge_lengths[edge_lengths > 0.0]
-    aspect = float(np.max(positive_edges) / np.min(positive_edges)) if positive_edges.size else None
+    aspect = float(positive_edges.max() / positive_edges.min()) if positive_edges.size else None
     orientation, _ = _orientation_state(determinants) if finite_determinants.size else ("UNAVAILABLE", False)
     return {
         "signed_volume": float(signed_volume),
@@ -301,8 +360,7 @@ def _family_data(
         determinants = np.asarray([6.0 * signed_volume], dtype=float)
         edges = _edge_lengths(coords, _TET4_EDGES)
         distortion = float(1.0 - MeshQuality.tet4_quality(coords))
-        warnings: tuple[str, ...] = ()
-        return signed_volume, determinants, edges, distortion, warnings
+        return signed_volume, determinants, edges, distortion, ()
     if family == "TET10":
         determinants = np.asarray(Tet10Element.jacobian_determinants(coords), dtype=float)
         integration_determinants = np.asarray(
@@ -310,27 +368,30 @@ def _family_data(
         )
         signed_volume = float(np.sum(integration_determinants) * Tet10Element.integration_weight)
         edges = _edge_lengths(coords, _TET10_EDGES)
-        ratio = float(np.min(determinants) / np.max(determinants)) if np.max(determinants) > 0.0 else None
+        maximum = determinants.max()
+        ratio = float(determinants.min() / maximum) if maximum > 0.0 else None
         diagnostics = Tet10Element.geometry_diagnostics(coords)
-        warnings = []
+        mid_edge_warnings: list[str] = []
         if diagnostics["mid_edge_deviation_ratio_max"] > MeshQualityThresholds().tet10_max_mid_edge_deviation_ratio:
-            warnings.append("MID_EDGE_DEVIATION_ABOVE_LEGACY_WARNING")
+            mid_edge_warnings.append("MID_EDGE_DEVIATION_ABOVE_LEGACY_WARNING")
         if ratio is not None and ratio < MeshQualityThresholds().tet10_min_jacobian_ratio:
-            warnings.append("JACOBIAN_RATIO_BELOW_LEGACY_WARNING")
-        return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, tuple(warnings)
+            mid_edge_warnings.append("JACOBIAN_RATIO_BELOW_LEGACY_WARNING")
+        return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, tuple(mid_edge_warnings)
     if family in {"HEX8", "HEX8_L1_EXPERIMENTAL", "HEX8_EAS_EXPERIMENTAL"}:
         points = Hex8Element.integration_points
         determinants = np.asarray([Hex8Element.jacobian_determinant(coords, point) for point in points], dtype=float)
         signed_volume = float(np.sum(determinants))
         edges = _edge_lengths(coords, _HEX8_EDGES)
-        ratio = float(np.min(determinants) / np.max(determinants)) if np.max(determinants) > 0.0 else None
+        maximum = determinants.max()
+        ratio = float(determinants.min() / maximum) if maximum > 0.0 else None
         return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, ()
     if family == "HEX20":
         points = Hex20Element.integration_points
         determinants = np.asarray([Hex20Element.jacobian_determinant(coords, point) for point in points], dtype=float)
         signed_volume = float(np.dot(np.asarray(Hex20Element.integration_weights), determinants))
         edges = _edge_lengths(coords, _HEX20_EDGES)
-        ratio = float(np.min(determinants) / np.max(determinants)) if np.max(determinants) > 0.0 else None
+        maximum = determinants.max()
+        ratio = float(determinants.min() / maximum) if maximum > 0.0 else None
         return signed_volume, determinants, edges, float(1.0 - ratio) if ratio is not None else None, ()
     if family == "WEDGE6":
         determinants = np.asarray(
@@ -398,7 +459,10 @@ def assess_element(
     if family in {"TET4", "TET10"}:
         selected_thresholds = thresholds or MeshQualityThresholds()
         if family == "TET4":
-            if float(metrics["aspect_ratio"]) > selected_thresholds.tet_max_aspect_ratio:
+            aspect = metrics["aspect_ratio"]
+            if aspect is None:
+                return _invalid_assessment(element_id, family, "GEOMETRY_EVALUATION_FAILED", metrics=metrics)
+            if float(aspect) > selected_thresholds.tet_max_aspect_ratio:
                 warnings.append("ASPECT_ABOVE_LEGACY_WARNING")
             if MeshQuality.tet4_quality(values) < selected_thresholds.tet_min_quality:
                 warnings.append("QUALITY_BELOW_LEGACY_WARNING")

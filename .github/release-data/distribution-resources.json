@@ -1,0 +1,47 @@
+{
+  "schema": "qf-candidate-resources/1",
+  "releases": {
+    "0.3.2": {
+      "base": "0.3.1",
+      "data_files": {
+        "examples": {
+          "patterns": ["examples/*.json", "examples/wp_d02_dynamic_stress.py"],
+          "added": ["examples/newmark_history_contract.json", "examples/wedge6_032.json"],
+          "removed": []
+        }
+      },
+      "package_data": {},
+      "hash_changes": {
+        "examples/newmark_history_contract.json": {
+          "before": null,
+          "after": "9d4cf7aa2bc3e464ec1078f1466be0e5b3fea84db6b6e6b977a79205bf6a53e4"
+        },
+        "examples/wedge6_032.json": {
+          "before": null,
+          "after": "58f3afb93a373e1ef1a7eee4e521dae67bc722c538a5b93d5da00c2b820555fd"
+        },
+        "scripts/check_installed_distribution.py": {
+          "before": "7cfe00d719de590a0f51be7e820401472137882547efe5c5a40e75cafb6df0dd",
+          "after": "49c8cb01271cbfcb4508d3dc459db697b0a864a6b4efe478d4ed9df1211f0807"
+        },
+        "scripts/generate_hct3_quadrature.py": {
+          "before": null,
+          "after": "25ff47c5cc24be1e29e88f777b98598d99706811cc6bec97458931692736137c"
+        },
+        "src/qf_solver/docs/experimental_shells.md": {
+          "before": "999d982e02c3bcaaf891c6947c9dcbb303a8f2a7a66dc331e28a4c043fe761b1",
+          "after": "5474f0b8245f8f480ab247e97505740acf0ec73430621851ac37c52b4eb909e9"
+        },
+        "src/solveur/experimental/shells/hct3/data/q12.npz": {
+          "before": "0b43be510d37c39b261c87ef1fe021573f8a45b084cf8dcfd2ad5b6ca50a339c",
+          "after": "7bce5ac7bb3b0c0d2b4ff77059070c9714d6234419ce6b901f19ae31ba246c4e"
+        }
+      },
+      "sdist_only": [
+        "scripts/check_distribution_cell.py",
+        "scripts/check_installed_distribution.py",
+        "scripts/generate_hct3_quadrature.py"
+      ]
+    }
+  }
+}

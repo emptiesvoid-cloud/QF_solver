@@ -17,7 +17,11 @@ from scipy.sparse import csc_matrix
 
 from solveur.core.analyses.prepared_dynamic_system import PreparedDynamicSystem
 from solveur.core.assembly.assembler import GlobalAssembler
-from solveur.core.analyses.dynamic_controls import validate_per_load_factors
+from solveur.core.analyses.dynamic_controls import (
+    interpolate_history,
+    serializable_load_controls,
+    validate_per_load_factors,
+)
 from solveur.core.dofs import DOF_ORDER, DofManager, normalize_dof_name
 from solveur.core.errors import InputValidationError
 from solveur.core.model import FiniteElementModel
@@ -31,6 +35,7 @@ _LEGACY_CONTROL_KEYS = (
     "load_frequency_hz",
     "chirp_start_hz",
     "chirp_end_hz",
+    "chirp_duration",
     "load_table",
     "load_factors",
     "load_factors_by_load",
@@ -250,8 +255,7 @@ class ExcitationChannel:
             return self.time_history[-1].value
         for left, right in zip(self.time_history, self.time_history[1:]):
             if left.time_s <= time <= right.time_s:
-                fraction = (time - left.time_s) / (right.time_s - left.time_s)
-                return left.value + fraction * (right.value - left.value)
+                return interpolate_history(left.time_s, left.value, right.time_s, right.value, time)
         raise AssertionError("validated time history did not contain the requested interval")
 
     def to_dict(self) -> dict[str, object]:
@@ -558,7 +562,7 @@ class ExcitationChannelSet:
         return cls(
             channels,
             source_mode="legacy_adapter",
-            legacy_controls=controls,
+            legacy_controls=serializable_load_controls(controls),
             legacy_operator_identity=prepared.operator_identity,
         )
 
@@ -586,6 +590,7 @@ class ExcitationChannelSet:
             )
         if legacy_present:
             return cls.from_legacy_model(model, prepared, assembler=assembler)
+        validate_per_load_factors(model.analysis.parameters.get("load_factors_by_load"), 0)
         prepared.require_compatible(model)
         return cls(explicit_channels if explicit_channels is not None else ())
 

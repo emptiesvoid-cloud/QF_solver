@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
 from solveur.mesh.validation import MeshReport
+
+if TYPE_CHECKING:
+    from solveur.core.audit import ElementAudit, MatrixAudit
 
 
 @dataclass(frozen=True)
@@ -35,8 +38,8 @@ def build_audit_checks(
     analysis: str,
     report: MeshReport,
     boundary: dict[str, Any],
-    matrices: list[object],
-    elements: list[object],
+    matrices: list[MatrixAudit],
+    elements: list[ElementAudit],
     equilibrium: dict[str, Any],
     post_results: list[dict[str, Any]] | None = None,
 ) -> list[AuditCheck]:
@@ -106,7 +109,7 @@ def _boundary_checks(boundary: dict[str, Any]) -> list[AuditCheck]:
     ]
 
 
-def _matrix_checks(matrix: object, *, scope: str) -> list[AuditCheck]:
+def _matrix_checks(matrix: MatrixAudit, *, scope: str) -> list[AuditCheck]:
     checks = [
         AuditCheck(
             f"{scope}:finite_norm",
@@ -149,7 +152,7 @@ def _matrix_checks(matrix: object, *, scope: str) -> list[AuditCheck]:
     return checks
 
 
-def _element_checks(element: object) -> list[AuditCheck]:
+def _element_checks(element: ElementAudit) -> list[AuditCheck]:
     prefix = f"element:{element.index}:{element.type}"
     geometry = element.geometry
     checks: list[AuditCheck] = []
@@ -315,6 +318,7 @@ def _equilibrium_checks(analysis: str, equilibrium: dict[str, Any]) -> list[Audi
             "Free dofs should satisfy the solved equilibrium equations.",
         )
     ]
+    has_kinematics = "kinematic_final_product" in equilibrium
     if "force_balance_relative_error" in equilibrium:
         force_error = float(equilibrium["force_balance_relative_error"])
         checks.append(
@@ -323,7 +327,8 @@ def _equilibrium_checks(analysis: str, equilibrium: dict[str, Any]) -> list[Audi
                 _threshold_status(force_error, 1.0e-10, 1.0e-8),
                 force_error,
                 "<= 1e-10 PASS, <= 1e-8 WARNING",
-                "Applied forces and support reactions should have a zero global resultant.",
+                "Applied forces, reactions and kinematic actions should have a zero global resultant."
+                if has_kinematics else "Applied forces and support reactions should have a zero global resultant.",
             )
         )
     if "moment_balance_relative_error" in equilibrium:
@@ -334,12 +339,17 @@ def _equilibrium_checks(analysis: str, equilibrium: dict[str, Any]) -> list[Audi
                 _threshold_status(moment_error, 1.0e-10, 1.0e-8),
                 moment_error,
                 "<= 1e-10 PASS, <= 1e-8 WARNING",
-                "Applied loads and support reactions should have a zero global moment about the origin.",
+                "Loads, reactions and kinematic actions should have a zero global moment about the origin."
+                if has_kinematics else "Applied loads and support reactions should have a zero global moment about the origin.",
             )
         )
     constraints = equilibrium.get("constraint_forces")
     if isinstance(constraints, dict) and int(constraints.get("equation_count", 0)):
-        violation = float(constraints.get("constraint_violation_norm", float("inf")))
+        metric = (
+            "row_normalized_violation_norm"
+            if "row_normalized_violation_norm" in constraints else "constraint_violation_norm"
+        )
+        violation = float(constraints.get(metric, float("inf")))
         closure = float(constraints.get("equilibrium_relative_error", float("inf")))
         checks.extend(
             [
@@ -348,7 +358,9 @@ def _equilibrium_checks(analysis: str, equilibrium: dict[str, Any]) -> list[Audi
                     _threshold_status(violation, 1.0e-10, 1.0e-8),
                     violation,
                     "<= 1e-10 PASS, <= 1e-8 WARNING",
-                    "Kinematic constraint equations must be satisfied after reconstruction.",
+                    "Constraint equations must be satisfied in the dependent DOF units."
+                    if "row_normalized_violation_norm" in constraints
+                    else "Kinematic constraint equations must be satisfied after reconstruction.",
                 ),
                 AuditCheck(
                     "equilibrium:constraint_force_closure",
@@ -392,7 +404,8 @@ def _equilibrium_checks(analysis: str, equilibrium: dict[str, Any]) -> list[Audi
                 ),
                 equilibrium.get("linear_energy_identity_relative_error", float("inf")),
                 "<= 1e-8 PASS, <= 1e-6 WARNING",
-                "For linear statics, external work should equal twice the strain energy.",
+                "For linear statics, applied and kinematic final products should sum to twice the strain energy."
+                if has_kinematics else "For linear statics, external work should equal twice the strain energy.",
             )
         )
     return checks

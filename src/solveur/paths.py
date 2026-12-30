@@ -31,14 +31,15 @@ def project_root() -> Path:
     return _root_for_package(PACKAGE_ROOT, sites, Path(sys.prefix))
 
 
-def project_path(relative: str | Path) -> Path:
+def project_resource_roots() -> tuple[Path, ...]:
+    """Bind the search order once for a batch of lookups, never the lookup results."""
+    return project_root(), Path(sys.prefix).resolve(), PACKAGE_PARENT
+
+
+def project_path(relative: str | Path, *, roots: tuple[Path, ...] | None = None) -> Path:
     """Resolve a controlled project resource in source and wheel layouts."""
     value = Path(relative)
     if value.is_absolute():
         return value
-    candidates = (
-        project_root() / value,
-        Path(sys.prefix).resolve() / value,
-        PACKAGE_PARENT / value,
-    )
+    candidates = tuple(root / value for root in (roots or project_resource_roots()))
     return next((candidate for candidate in candidates if candidate.exists()), candidates[0])

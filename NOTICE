@@ -6,3 +6,8 @@ The source code is distributed under the Apache License, Version 2.0.
 Documentation and original examples are distributed under CC BY 4.0; see
 LICENSE-DOCS. Third-party components and reference materials retain their
 own licenses; see THIRD_PARTY_LICENSES.md.
+
+The Q12 resource shipped with this version is a numerical output of the
+project's independent scripts/generate_hct3_quadrature.py. The project
+includes the generator and its generated table under Apache-2.0.
+This notice does not cover historical quadrature tables.

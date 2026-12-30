@@ -19,6 +19,7 @@ from solveur.core.analyses.dynamic import (
     _validated_newmark_parameters,
 )
 from solveur.core.analyses.dynamic_checkpoint import DynamicCheckpointSettings
+from solveur.core.analyses.dynamic_controls import serializable_load_controls, validate_per_load_factors
 from solveur.core.analyses.dynamic_history import validated_history_probes
 from solveur.core.analyses.excitation_channels import BoundExcitationChannels, ExcitationChannelSet
 from solveur.core.analyses.modal_basis import ModalBasis
@@ -101,6 +102,9 @@ class ModalNewmarkTransientSolver:
         parameters = model.analysis.parameters
         modal_validation_policy = parameters.get("modal_validation_policy", "strict")
         _validate_modal_newmark_scope(parameters)
+        validate_per_load_factors(
+            parameters.get("load_factors_by_load"), len(model.loads) + len(model.distributed_loads)
+        )
         mesh_report = self.mesh_validator.validate(model)
         if mesh_report.status == "FAIL":
             raise MeshValidationError("Mesh validation failed: " + "; ".join(mesh_report.errors))
@@ -232,7 +236,7 @@ class ModalNewmarkTransientSolver:
             alpha, rayleigh_beta = physical_rayleigh
             full_damping = (alpha * full_mass + rayleigh_beta * full_stiffness).tocsr()
 
-        physical_parameters = _execution_parameters(parameters)
+        physical_parameters = serializable_load_controls(_execution_parameters(parameters), include_time_grid=True)
         identity: dict[str, Any] = {
             "schema_version": 1,
             "case_contract_version": MODAL_NEWMARK_CONTRACT,
@@ -279,6 +283,9 @@ class ModalNewmarkTransientSolver:
         }
         if base_specification is not None:
             identity["uniform_base_acceleration_identity"] = base_specification.identity
+        table = physical_parameters.get("load_table")
+        if (isinstance(table, list) and len(table) > 1) or any(len(c.time_history) > 1 for c in channels.channels):
+            identity["table_interpolation"] = "linear-nearest-endpoint-v1"
         execution_key = self.checkpoint_store.signature(identity)
         checkpoint_settings = DynamicCheckpointSettings.from_parameters(parameters, steps)
         restart_step = 0
@@ -924,6 +931,7 @@ def _resolve_transient_channels(
         "load_frequency_hz",
         "chirp_start_hz",
         "chirp_end_hz",
+        "chirp_duration",
         "load_table",
         "load_factors",
         "load_factors_by_load",

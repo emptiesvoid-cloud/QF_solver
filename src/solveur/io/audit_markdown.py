@@ -358,10 +358,18 @@ class AuditMarkdownWriter:
             ("Norme reactions", equilibrium.get("fixed_reaction_norm", 0.0)),
             ("Norme force externe", equilibrium.get("external_load_norm", 0.0)),
             ("Norme force interne", equilibrium.get("internal_force_norm", 0.0)),
-            ("Travail externe final", equilibrium.get("external_work_at_final_load", 0.0)),
+            ("Produit final des charges appliquees" if "kinematic_final_product" in equilibrium
+             else "Travail externe final", equilibrium.get("external_work_at_final_load", 0.0)),
             ("Energie interne secante", equilibrium.get("secant_internal_energy", 0.0)),
             ("Erreur energie lineaire", equilibrium.get("linear_energy_identity_relative_error", 0.0)),
         ]
+        if "kinematic_final_product" in equilibrium:
+            rows.extend([
+                ("Produit final des liaisons", equilibrium["kinematic_final_product"]),
+                ("Produit final total", equilibrium["total_external_final_product"]),
+                ("Erreur relative de force", equilibrium["force_balance_relative_error"]),
+                ("Erreur relative de moment", equilibrium["moment_balance_relative_error"]),
+            ])
         lines.extend(["## Equilibre", "", equilibrium.get("sign_convention", ""), ""])
         lines.extend(["| Grandeur | Valeur |", "| --- | ---: |"])
         lines.extend(f"| {label} | {_sci(value)} |" for label, value in rows)

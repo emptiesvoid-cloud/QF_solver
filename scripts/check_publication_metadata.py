@@ -16,7 +16,27 @@ except ModuleNotFoundError:  # Python 3.10 compatibility.
 
 
 CONCEPT_DOI = "10.5281/zenodo.22697897"
-VERSION_RE = re.compile(r"\d+\.\d+\.\d+\Z")
+VERSION_RE = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
+# Candidate-specific editorial obligations live in data. Common publication
+# state checks apply to every candidate.
+CANDIDATE_CONTENT = {
+    "0.3.2": {
+        "ref": "working_0.3.2",
+        "heading": "Performance and prismatic elements",
+        "warning": "Newmark and WEDGE6 users of 0.3.1",
+        "scope": (
+            "rejects competing global Newmark histories",
+            "corrects the consistent WEDGE6 mass for non-affine prisms",
+        ),
+        "links": (
+            "whats-new/0.3.2.md",
+            "whats-new/0.3.1-erratum.md",
+            "whats-new/wedge6-032.md",
+            "whats-new/0.3.2-mpc-erratum.md",
+            "performance/0.3.2.md",
+        ),
+    },
+}
 DOI_RE = re.compile(r"10\.5281/zenodo\.(\d+)\Z")
 PUBLIC_PAGES = (
     "README.md",
@@ -134,7 +154,9 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
     capabilities = contents["docs/capabilities/index.md"]
     roadmap = " ".join(contents["docs/reference/feuille_de_route.md"].split())
 
-    candidate = phase == "PRE_PUBLICATION" and version in {"0.3.0", "0.3.1"}
+    # Earlier snapshots have separate historical source-only contracts.
+    # Candidates from 0.3.0 onward share publication-state checks.
+    candidate = phase == "PRE_PUBLICATION" and tuple(map(int, version.split("."))) >= (0, 3, 0)
     if candidate:
         published = _released_versions(changelog)
         current = re.findall(r"(?i)current QF Solver release is\s+`([^`]+)`", readme)
@@ -142,13 +164,38 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
         if version == "0.3.0":
             _require(f"QF Solver {version} is a bounded release" in normalized_readme,
                      "README.md must identify the bounded release scope", failures)
-        else:
+        elif version == "0.3.1":
             _require(f"QF Solver {version} corrects stress recovery" in normalized_readme
                      and f"QF Solver {version} is a bounded release" in normalized_readme
                      and "unpublished corrective candidate" not in normalized_readme,
                      "README.md must identify the corrective maintenance scope", failures)
             base = f"https://github.com/emptiesvoid-cloud/QF_solver/blob/{tag}/docs/"
             for target in ("whats-new/0.3.1.md", "whats-new/0.3.0-erratum.md", "capabilities/0.3.1.md"):
+                _require(f"]({base}{target})" in readme, f"README.md needs an absolute link to {target}", failures)
+        else:
+            # METADATA and PKG-INFO survive publication. Keep the candidate
+            # state in the repository indexes, not in the installed description.
+            if version in CANDIDATE_CONTENT:
+                _require(f"QF Solver {version} is a bounded release for engineering-method development."
+                         in normalized_readme, "README.md must identify the bounded candidate scope", failures)
+                _require("https://github.com/emptiesvoid-cloud/QF_solver/releases)" in readme
+                         and not re.search(r"(?i)release candidate|published package is still|\*\*stable release\*\*",
+                                           normalized_readme),
+                         "README.md must use a publication-neutral release link and description", failures)
+            else:
+                _require(f"QF Solver {version} is a bounded release candidate" in normalized_readme,
+                         "README.md must identify the bounded candidate", failures)
+            notes = rf"\]\(https://github\.com/emptiesvoid-cloud/QF_solver/blob/[^/]+/docs/whats-new/{re.escape(version)}\.md\)"
+            _require(re.search(notes, readme) is not None,
+                     "README.md needs an absolute link to the candidate release notes", failures)
+        contract = CANDIDATE_CONTENT.get(version)
+        if contract is not None:
+            _require(f"> **{contract['warning']}**" in readme,
+                     "README.md must retain the candidate's historical user warnings", failures)
+            for phrase in contract["scope"]:
+                _require(phrase in normalized_readme, f"README.md must describe {phrase}", failures)
+            base = f"https://github.com/emptiesvoid-cloud/QF_solver/blob/{contract['ref']}/docs/"
+            for target in contract["links"]:
                 _require(f"]({base}{target})" in readme, f"README.md needs an absolute link to {target}", failures)
         _require(bool(published) and version not in published and not current,
                  "README.md must avoid an unverified current release claim and retain the released history", failures)
@@ -243,6 +290,9 @@ def _check_current_publication_claims(contents: dict[str, str], version: str, ta
             elif version == "0.3.1":
                 _require(heading.group(1).strip() == "Corrective maintenance",
                          "PRE_PUBLICATION changelog must describe the correction without a release claim", failures)
+            elif version in CANDIDATE_CONTENT:
+                _require(heading.group(1).strip() == CANDIDATE_CONTENT[version]["heading"],
+                         "PRE_PUBLICATION changelog needs the reviewed neutral heading", failures)
             else:
                 _require(
                     "candidate" in heading.group(1).lower() and "not published" in heading.group(1).lower(),
@@ -549,7 +599,7 @@ def check_publication_metadata(
 ) -> list[str]:
     """Validate release metadata against the explicitly selected publication phase."""
     failures: list[str] = []
-    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+    if not tag.startswith("v") or len(tag) > 65 or not VERSION_RE.fullmatch(tag[1:]):
         return ["release tag must be a stable vMAJOR.MINOR.PATCH tag"]
     version = tag[1:]
     if not VERSION_RE.fullmatch(version):

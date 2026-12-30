@@ -3,6 +3,8 @@
 import json
 import re
 from pathlib import Path
+
+from tests.helpers.release_expectations import RELEASE_INTENT
 from urllib.parse import unquote, urlparse
 
 from scripts.git_tools import git_object_exists
@@ -114,8 +116,8 @@ def test_active_lu2_views_do_not_present_old_accounting_as_current() -> None:
 
     roadmap = (ROOT / "docs/reference/feuille_de_route.md").read_text(encoding="utf-8")
     normalized_roadmap = " ".join(roadmap.split())
-    assert "QF Solver 0.3.1 is the current documentation baseline for this corrective candidate." in normalized_roadmap
-    assert "QF Solver 0.3.0 is the current published release." in normalized_roadmap
+    assert f"QF Solver {RELEASE_INTENT.candidate} is the current documentation baseline for this candidate." in normalized_roadmap
+    assert f"QF Solver {RELEASE_INTENT.published} is the current published release." in normalized_roadmap
     assert (
         "Version 0.2.9 was a development/source snapshot, not a PyPI package, "
         "GitHub Release, or version DOI."

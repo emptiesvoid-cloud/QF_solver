@@ -1,0 +1,44 @@
+{
+  "source": "a00a1df2dcfdce5270da206d14e85732c3650ec1",
+  "source_tree": "54cc24e6f8e83f531d81c46d6848607965406c9f",
+  "stage": {
+    "commit": "1e1ff283ff4928833b656d8fa41bd34afb577e10",
+    "tree": "88a01f13f4fd1c31999f32cbd8e645754ace3e23",
+    "files": {
+      "qf032-sealed/manifest.json": {
+        "bytes": 510,
+        "sha256": "a88bf568bb0e8629600d1eda77a61213e51839f82c9a86bc0beea49d7f418247",
+        "blob": "8b11ac8a82369a173fdb9cd272aea43141241a20"
+      },
+      "qf032-sealed/qf_solver-0.3.2-py3-none-any.whl": {
+        "bytes": 2180063,
+        "sha256": "d3a389994e1daec751cb28ff2b76719e22750c60e02fa6c0303d40b40b43c2a5",
+        "blob": "b4a996118145de23e69271e420d3123545d08f7a"
+      },
+      "qf032-sealed/qf_solver-0.3.2.tar.gz": {
+        "bytes": 1721460,
+        "sha256": "309356b1a6decb17cff7d03932cccde90c898b4ebe5481667e26e00c610f4867",
+        "blob": "57576a801a631a42565b59f45ff5558d70b7c72a"
+      }
+    }
+  },
+  "base": "43fd3ec8c96d3671faccf5683b89153d18ad7887",
+  "version": "0.3.2",
+  "matrix": "19217d7a9367ce36df033dafb1f0f4d983c16add7b83ea22fc8d9f5323384961",
+  "build_source": "b248befd299a43e997954d3a16468979187dd0e8",
+  "build_tree": "5ca11a8ddc100c261fff31e5d5ad123dd8afefc7",
+  "qualification": [
+    [
+      52689921359,
+      "qf-release-reference.yml",
+      "9a5b3878375521343ecc55948691d3aa02dc5533",
+      "8cebd127e38cd062cb28c00b8b5557ad934511e44eb6e842dfe7d3bee0e7a6de"
+    ],
+    [
+      52699602437,
+      "release-complement.yml",
+      "2a8c0c8648429f2b54bab5d2245a528f5d259bc5",
+      "3188928fd292f82d605827b94d4d53d6f5ff814b3095dc08bebfefc71c478b00"
+    ]
+  ]
+}

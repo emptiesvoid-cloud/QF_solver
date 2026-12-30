@@ -1,0 +1,115 @@
+name: QF protected release complement
+on:
+  pull_request:
+    branches: ['working_*']
+    types: [ready_for_review]
+    paths: ['.github/release-data/*/complement.json']
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+concurrency:
+  group: qf-protected-release-reference
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: >-
+      github.repository == 'emptiesvoid-cloud/QF_solver' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'release/complement-') &&
+      github.event.pull_request.user.login == 'qf-solver-pr-emptiesvoid[bot]' &&
+      github.actor == github.repository_owner && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.preflight.outputs.probe }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Reconstruct the frozen checkout and install the two reviewed profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C governance config core.autocrlf false
+          python -B governance/scripts/ci_release_engineering.py checkout
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1
+          python -m pip install -r science/requirements/baseline-standard.txt -r science/requirements/baseline-docs.txt
+          python -m pip install -e ./science --no-deps
+          python -m pip check
+          python -B -c "import gmsh; assert gmsh.__version__ == '4.15.2'"
+          mkdir "$RUNNER_TEMP/qf-complement"
+      - name: Review the actual runtime and collect without running test cases
+        id: preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B governance/scripts/ci_release_engineering.py probe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qf-complement-probe-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf-complement/probe.json
+          if-no-files-found: error
+          retention-days: 14
+
+  engineering:
+    needs: probe
+    if: github.run_attempt == '1' && needs.probe.result == 'success'
+    environment: qf-fem-ci-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: governance
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Reconstruct the frozen checkout and install the two reviewed profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C governance config core.autocrlf false
+          python -B governance/scripts/ci_release_engineering.py checkout
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1
+          python -m pip install -r science/requirements/baseline-standard.txt -r science/requirements/baseline-docs.txt
+          python -m pip install -e ./science --no-deps
+          python -m pip check
+          python -B -c "import gmsh; assert gmsh.__version__ == '4.15.2'"
+          mkdir "$RUNNER_TEMP/qf-complement"
+      - name: Authenticate the independent complement and supervise its batches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QF_PROBE_SHA256: ${{ needs.probe.outputs.digest }}
+          QF_APPROVED_IDENTITY_MANIFEST_JSON: ${{ secrets.QF_REFERENCE_MANIFEST_JSON }}
+          QF_MANIFEST_AUTH_SECRET: ${{ secrets.QF_REFERENCE_MANIFEST_AUTH_SECRET }}
+          QF_MANIFEST_SIGNATURE: ${{ secrets.QF_REFERENCE_MANIFEST_SIGNATURE }}
+        run: python -B governance/scripts/ci_release_engineering.py execute
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qf-complement-engineering-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/qf-complement/proof/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

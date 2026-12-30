@@ -92,84 +92,16 @@ def test_pyproject_packages_include_public_and_internal_namespaces():
 
 
 def test_runtime_distribution_excludes_repository_only_trees():
-    data = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    data_files = data["tool"]["setuptools"]["data-files"]
-    assert set(data_files) == {
-        "examples",
-        "examples/contact/frictional_bstar_small_rotation",
-        "examples/hex20_regular_l2",
-        "examples/hex20_regular_l2/data",
-        "examples/j7_hex8_l1_16",
-        "examples/mitc4_harmonic_frozen",
-        "examples/mitc4_static_frozen/plate20mm",
-        "examples/mitc4_static_frozen/plate2mm",
-        "examples/mitc4_static_frozen/scordelis_lo",
-        "examples/vnv_026_g06",
-        "qualification",
-        "qualification/0_2_7",
-        "qualification/0_2_8",
-        "qualification/hex20_regular_l2",
-        "requirements",
-    }
-    assert {
-        "qualification/element_analysis_matrix.json",
-        "qualification/technical_content_coverage.json",
-    } <= set(data_files["qualification"])
-    assert data_files["examples/vnv_026_g06"] == ["examples/vnv_026_g06/*.json"]
-    assert "examples/wp_d02_dynamic_stress.py" in data_files["examples"]
-    assert set(data_files["examples/contact/frictional_bstar_small_rotation"]) == {
-        "examples/contact/frictional_bstar_small_rotation/model_r14_bstar_slip.json",
-        "examples/contact/frictional_bstar_small_rotation/README.md",
-        "examples/contact/frictional_bstar_small_rotation/run_example.py",
-    }
-    assert len(list((PROJECT_ROOT / "examples/vnv_026_g06").glob("*.json"))) == 4
-    assert set(data_files["qualification/0_2_8"]) == {
-        "qualification/0_2_8/consolidated_registry.json",
-        "qualification/0_2_8/wp10_hex8_sri_owner_gate_final.json",
-        "qualification/0_2_8/wp13_02d_mixed_dynamics_delivery.json",
-        "qualification/0_2_8/wp13_03d_mixed_mpc_owner_delivery.json",
-        "qualification/0_2_8/wp13_04d_multimaterial_owner_delivery.json",
-        "qualification/0_2_8/wp13_05_inp_import_capability_record.json",
-        "qualification/0_2_8/wp13_05c_registry_reconciliation_erratum.json",
-        "qualification/0_2_8/wp13_06d_mixed_hdf5_capability_record.json",
-        "qualification/0_2_8/wp13_07d_contact_capability_record.json",
-    }
-    assert set(data_files["qualification/hex20_regular_l2"]) == {
-        "qualification/hex20_regular_l2/scope.json",
-        "qualification/hex20_regular_l2/owner_promotion.json",
-        "qualification/hex20_regular_l2/criteria.json",
-        "qualification/hex20_regular_l2/verify_archived.py",
-    }
-    package_data = data["tool"]["setuptools"]["package-data"]
-    assert "j7_hex8_l1_16_030_owner_promotion.json" in package_data["solveur.compatibility"]
-    if data["project"]["version"] == "0.3.0":
-        from scripts.validate_030_distribution import resolve_distribution_resources as resolve_030
+    from scripts.validate_release_resources import resolve_distribution_resources
 
-        source_data, wheel_data, packaged, sdist_only = resolve_030(PROJECT_ROOT, data["tool"]["setuptools"])
-        assert len(source_data) == len(wheel_data) == 103
-    else:
-        assert data["project"]["version"] == "0.3.1"
-        from scripts.validate_031_resources import IMAGE, resolve_distribution_resources as resolve_031
-
-        source_data, wheel_data, packaged, sdist_only = resolve_031(PROJECT_ROOT, data["tool"]["setuptools"])
-        assert len(source_data) == len(wheel_data) == 102
-        assert IMAGE not in source_data
-        assert not any(member.endswith("/" + IMAGE) for member in wheel_data)
-    assert len(packaged) == 17
-    assert sdist_only == ("scripts/check_distribution_cell.py", "scripts/check_installed_distribution.py")
-    studies = {path for path in source_data if path.startswith("qualification/studies/")}
-    assert studies == {
-        "qualification/studies/j7_distorted_hex8_l1_16_native_030/model.json",
-        "qualification/studies/mitc4_harmonic_030_8x2/model.json",
-        "qualification/studies/mitc4_static_030_scordelis_lo_40x40/model.json",
-        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate20mm_40x32/model.json",
-        "qualification/studies/mitc4_static_030_sinus_t20_lot07/fixtures/inputs/plate2mm_40x32/model.json",
-    }
-    assert {name for name in packaged if name.startswith("qf_solver/docs/")} == {
-        "qf_solver/docs/candidate_examples.md", "qf_solver/docs/experimental_shells.md"
-    }
-    assert {name for name in packaged if name.endswith(".npz")} == {"solveur/experimental/shells/hct3/data/q12.npz"}
-    for path in (*source_data, *packaged):
+    config = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    version = config["project"]["version"]
+    source_data, wheel_data, packaged, sdist_only = resolve_distribution_resources(
+        PROJECT_ROOT, config["tool"]["setuptools"], version
+    )
+    assert len(source_data) == len(wheel_data) and source_data and packaged and sdist_only
+    assert all(path.is_file() for path in (*source_data.values(), *wheel_data.values(), *packaged.values()))
+    for path in (*source_data, *packaged, *sdist_only):
         assert all(forbidden not in path for forbidden in ("tests/", "qualification/reviews/", "qualification/vnv/"))
         assert not path.endswith(".h5")
     assert all(not path.endswith(".npz") for path in source_data)

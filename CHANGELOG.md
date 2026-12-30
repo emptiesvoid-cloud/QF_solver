@@ -1,6 +1,35 @@
 # Changelog
 
-## 0.3.1 - Corrective maintenance
+## 0.3.2 - Performance and prismatic elements
+
+- Generate the sealed HCT3 Q12 rule independently from Legendre polynomials.
+  The [construction and reproducibility notes](src/qf_solver/docs/experimental_shells.md#hct3-q12-quadrature)
+  describe the new resource and the limits of historical evidence.
+- Include kinematic actions in linear static force, moment and energy
+  checks. Evaluate MPC compatibility before row scaling to preserve small
+  residuals and avoid spurious failures. Review previous MPC and rigid-link diagnostics using the
+  [static balance erratum](docs/whats-new/0.3.2-mpc-erratum.md).
+- Reject conflicting global Newmark histories and empty or invalid sequences.
+  Preserve the chirp duration in modal Newmark, reject overrides with no
+  corresponding load and serialize numeric Python histories consistently.
+  Trace the global fallback separately from the factors applied to each load.
+  Preserve tabulated values at knots, use consistent time-grid defaults
+  and reject incompatible restart identities. Reject conflicting time-grid
+  aliases and include pulse and chirp durations in the excitation identity.
+  See the [0.3.1 erratum](docs/whats-new/0.3.1-erratum.md).
+- Integrate the consistent WEDGE6 mass on non-affine prisms using a higher-order
+  rule. Keep the six-point stiffness and recovery rule. Review mass-dependent
+  results on tapered and warped meshes. Guard against falsely positive
+  prism certificates and reject nonpositive or nonfinite mass determinants.
+- Isolate cached mesh diagnostics from edits to a returned report. Review
+  shell quality decisions if earlier reports were modified in memory.
+- Reduce repeated geometry checks, TET10 lattice work, HEX20 derivative and
+  stress recovery cost, resource searches and duplicate audit evaluations.
+  See the [timings and limits](docs/performance/0.3.2.md).
+- Add [bounded witnesses and examples](docs/whats-new/0.3.2.md) and an
+  eight-family benchmark generator.
+
+## 0.3.1 - Released (2026-12-27)
 
 - Evaluate memoryless TET10 nodal fields on Duffy routes at the physical
   nodes and bound the Jacobian sign throughout the tetrahedron.

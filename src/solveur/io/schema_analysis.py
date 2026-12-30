@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from solveur.core.analyses.settings import DEFAULT_METHODS, SUPPORTED_METHODS, reduced_damping_projection_errors
+from solveur.core.analyses.dynamic_controls import (
+    newmark_minimum_beta, validate_load_function, validate_newmark_declarations,
+)
+from solveur.core.errors import InputValidationError
 from solveur.core.analyses.residual_flexibility_config import validate_residual_flexibility_schema
 from solveur.io.laminate_schema import validate_laminate_plies
 from solveur.io.schema_values import (
@@ -19,6 +23,45 @@ from solveur.materials.beam import resolve_beam_shear_modulus
 
 
 class JsonSchemaAnalysisMixin:
+    if TYPE_CHECKING:
+        # Hooks provided by JsonSchemaValidator when this mixin is composed.
+        _material_fields: dict[str, set[str]]
+
+        @staticmethod
+        def _reject_unknown(
+            path: str, value: Mapping[str, Any], allowed: set[str], errors: list[str], *, allow_extra: bool = False
+        ) -> None: ...
+
+        @staticmethod
+        def _require_fields(path: str, value: Mapping[str, Any], required: tuple[str, ...], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _require_any(path: str, value: Mapping[str, Any], names: tuple[str, ...], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _positive_number(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _nonnegative_number(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _positive_int(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _nonnegative_int(path: str, value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_rayleigh(params: Mapping[str, Any], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_modal_damping_targets(params: Mapping[str, Any], errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_load_table(value: Any, errors: list[str]) -> None: ...
+
+        @staticmethod
+        def _validate_load_factors_by_load(value: Any, errors: list[str]) -> None: ...
+
     def _validate_materials(self, value: Any, errors: list[str]) -> set[str]:
         if not isinstance(value, Mapping):
             errors.append("materials must be an object keyed by material name.")
@@ -40,7 +83,7 @@ class JsonSchemaAnalysisMixin:
                 continue
             self._reject_unknown(path, material, allowed_fields, errors)
             if material_type == "beam_isotropic":
-                required = ("type", "E", "A", "Iy", "Iz", "J")
+                required: tuple[str, ...] = ("type", "E", "A", "Iy", "Iz", "J")
             elif material_type == "shell_isotropic":
                 required = ("type", "E", "nu", "t")
             elif material_type == "orthotropic_lamina":
@@ -187,6 +230,14 @@ class JsonSchemaAnalysisMixin:
             params = dict(value.get("parameters", {})) if isinstance(value.get("parameters", {}), Mapping) else {}
             if "load_factors_by_load" in params and "load_factors_by_load" in value:
                 errors.append("Declare load_factors_by_load only once in analysis or analysis.parameters.")
+            if analysis_type == "transient_dynamic":
+                try:
+                    validate_newmark_declarations(value, params)
+                except InputValidationError as exc:
+                    errors.append(str(exc))
+                for key in ("load_function", "load_table", "load_factors"):
+                    if key in params and key in value:
+                        errors.append(f"Declare {key} only once in analysis or analysis.parameters.")
             params.update({str(key): item for key, item in value.items() if key not in allowed})
         else:
             errors.append("analysis must be a string or an object.")
@@ -195,8 +246,8 @@ class JsonSchemaAnalysisMixin:
             errors.append(f"analysis.type {analysis_type!r} is unsupported.")
             return
         if method is not None and method not in SUPPORTED_METHODS[analysis_type]:
-            allowed = ", ".join(SUPPORTED_METHODS[analysis_type])
-            errors.append(f"analysis.method {method!r} is unsupported for {analysis_type}; allowed: {allowed}.")
+            allowed_methods = ", ".join(SUPPORTED_METHODS[analysis_type])
+            errors.append(f"analysis.method {method!r} is unsupported for {analysis_type}; allowed: {allowed_methods}.")
         effective_method = method or DEFAULT_METHODS.get(analysis_type)
         errors.extend(
             validate_residual_flexibility_schema(
@@ -306,7 +357,7 @@ class JsonSchemaAnalysisMixin:
             beta = params.get("newmark_beta", 0.25)
             gamma = params.get("newmark_gamma", 0.5)
             if _is_number(beta) and _is_number(gamma):
-                minimum_beta = 0.25 * (float(gamma) + 0.5) ** 2
+                minimum_beta = newmark_minimum_beta(float(gamma))
                 if float(gamma) < 0.5 or float(beta) < minimum_beta:
                     errors.append(
                         "analysis Newmark parameters are not unconditionally stable; require "
@@ -478,28 +529,7 @@ class JsonSchemaAnalysisMixin:
 
 
     def _validate_dynamic_load_function(self, params: Mapping[str, Any], errors: list[str]) -> None:
-        if any(key in params for key in ("load_table", "load_factors")):
-            return
-        kind = params.get("load_function", "constant")
-        allowed = {"constant", "linear_ramp", "sine", "half_sine_pulse", "linear_chirp"}
-        if not isinstance(kind, str) or kind.lower() not in allowed:
-            errors.append(
-                "analysis.load_function must be one of constant, linear_ramp, sine, half_sine_pulse or linear_chirp."
-            )
-            return
-        required = {
-            "sine": (("load_frequency_hz", False),),
-            "half_sine_pulse": (("pulse_duration", True),),
-            "linear_chirp": (
-                ("chirp_start_hz", False),
-                ("chirp_end_hz", True),
-                ("chirp_duration", True),
-            ),
-        }.get(kind.lower(), ())
-        for key, strictly_positive in required:
-            if key not in params:
-                errors.append(f"analysis.{key} is required for load_function {kind!r}.")
-            elif strictly_positive:
-                self._positive_number(f"analysis.{key}", params[key], errors)
-            else:
-                self._nonnegative_number(f"analysis.{key}", params[key], errors)
+        try:
+            validate_load_function(dict(params))
+        except InputValidationError as exc:
+            errors.extend(str(exc).splitlines())

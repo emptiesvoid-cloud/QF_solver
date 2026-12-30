@@ -25,17 +25,21 @@ except ModuleNotFoundError:
 if __package__:
     from scripts.git_tools import git_run
     from scripts.plan_public_package import _relative_path, package_input_gaps, scan_selected_payloads, select_paths
+    from scripts.public_package_diagnostics import diagnose_inherited_findings
+    from scripts.public_package_layout import data_file_layout
 else:
-    from git_tools import git_run
-    from plan_public_package import (
+    from git_tools import git_run  # type: ignore[no-redef]
+    from plan_public_package import (  # type: ignore[no-redef]
         _relative_path, package_input_gaps, scan_selected_payloads, select_paths,
     )
+    from public_package_diagnostics import diagnose_inherited_findings  # type: ignore[no-redef]
+    from public_package_layout import data_file_layout  # type: ignore[no-redef]
 
 
 REQUIRED_TOOLS = frozenset({
     "scripts/verify_public_package.py", "scripts/probe_installed_package.py", "scripts/plan_public_package.py",
     "scripts/git_tools.py", "scripts/audit_public_release.py", "scripts/audit_release_archive.py",
-    "scripts/review_vocabulary.py",
+    "scripts/review_vocabulary.py", "scripts/public_package_layout.py", "scripts/public_package_diagnostics.py",
 })
 
 
@@ -149,7 +153,9 @@ def archive_payloads(path: Path, *, wheel: bool) -> dict[str, bytes]:
     return result
 
 
-def verify_archives(dist: Path, selected: dict[str, bytes], version: str) -> dict[str, Any]:
+def verify_archives(
+    dist: Path, selected: dict[str, bytes], version: str, *, review_inherited: bool = False,
+) -> dict[str, Any]:
     wheels, sources = list(dist.glob("*.whl")), list(dist.glob("*.tar.gz"))
     if len(wheels) != 1 or len(sources) != 1:
         raise ValueError("Exactly one wheel and one source distribution are required.")
@@ -162,11 +168,17 @@ def verify_archives(dist: Path, selected: dict[str, bytes], version: str) -> dic
         raise ValueError("Wheel metadata version mismatch.")
     if BytesParser().parsebytes(sdist.get("PKG-INFO", b""))["Version"] != version:
         raise ValueError("Source metadata version mismatch.")
-    for name, payload in selected.items():
-        if name.startswith(("examples/", "qualification/", "requirements/")):
-            matches = [data for path, data in wheel.items() if path.endswith(".data/data/" + name)]
-            if matches != [payload]:
-                missing.append(name)
+    if "pyproject.toml" in selected:
+        project = tomllib.loads(selected["pyproject.toml"].decode("utf-8"))
+        layout = data_file_layout(selected, project)
+    else:
+        # Synthetic and historical callers without build metadata use the
+        # original identity layout. Real frozen inputs require pyproject.toml.
+        layout = {name: name for name in selected if name.startswith(("examples/", "qualification/", "requirements/"))}
+    data_prefix = f"qf_solver-{version}.data/data/"
+    for target, source in layout.items():
+        if wheel.get(data_prefix + target) != selected[source]:
+            missing.append(f"{source} -> {target}")
     generated_sdist = {"PKG-INFO", "setup.cfg"} | {
         "src/qf_solver.egg-info/" + name for name in (
             "PKG-INFO", "SOURCES.txt", "dependency_links.txt", "entry_points.txt", "requires.txt", "top_level.txt",
@@ -175,17 +187,37 @@ def verify_archives(dist: Path, selected: dict[str, bytes], version: str) -> dic
     extras = sorted(set(sdist) - selected.keys() - generated_sdist)
     unexpected_wheel = [name for name in wheel if name not in modules
                         and not name.startswith(("qf_solver-" + version + ".dist-info/", "qf_solver-" + version + ".data/data/"))]
-    data_inputs = {name for name in selected if name.startswith(("examples/", "qualification/", "requirements/"))}
+    data_inputs = {data_prefix + target for target in layout}
     for name in wheel:
-        if ".data/data/" in name and name.split(".data/data/", 1)[1] not in data_inputs:
+        if ".data/data/" in name and name not in data_inputs:
             unexpected_wheel.append(name)
     scans = {"wheel": scan_selected_payloads(wheel), "sdist": scan_selected_payloads(sdist)}
-    if missing or extras or unexpected_wheel or any(scan["status"] != "PASS" for scan in scans.values()):
+    reviews: dict[str, Any] = {}
+    if review_inherited:
+        names = {
+            "wheel": {name.removeprefix("src/"): name for name in selected if name.startswith("src/")},
+            "sdist": {name: name for name in selected},
+        }
+        for label, payloads in (("wheel", wheel), ("sdist", sdist)):
+            reviews[label] = diagnose_inherited_findings(payloads, scans[label], names[label])
+    unresolved = any(scan["status"] != "PASS" for scan in scans.values())
+    matched_only = bool(reviews) and all(review["technical_status"] in ("MATCHED", "NO_FINDINGS") for review in reviews.values())
+    if missing or extras or unexpected_wheel or (unresolved and not matched_only):
         raise ValueError(f"Package content mismatch: missing={missing}, sdist extras={extras}, wheel extras={unexpected_wheel}, scans={scans}")
-    return {"status": "PASS", "wheel": wheels[0].name, "sdist": sources[0].name,
+    result = {"status": "HOLD_INDEPENDENT_REVIEW" if unresolved else "PASS", "wheel": wheels[0].name, "sdist": sources[0].name,
             "selected_files": len(selected), "wheel_modules": len(modules), "scans": scans,
             "binaries": [{"path": path.name, "bytes": path.stat().st_size, "sha256": digest(path.read_bytes())}
                          for path in [wheels[0], sources[0]]]}
+    if reviews:
+        result["inherited_findings"] = reviews
+    return result
+
+
+def review_selected_source(selected: dict[str, bytes]) -> dict[str, Any]:
+    """Report source diagnostics without changing the strict scan or its gate."""
+    scan = scan_selected_payloads(selected)
+    review = diagnose_inherited_findings(selected, scan, {name: name for name in selected})
+    return {"scan": scan, "inherited_findings": review}
 
 
 def verify_expected_artifacts(package_check: dict[str, Any], expected: Any) -> None:

@@ -95,6 +95,11 @@ def classify(path: str) -> set[str]:
         profiles.add("research")
     if path.startswith("src/solveur/"):
         module = path.removeprefix("src/solveur/")
+        # Public exports can redirect any formulation to a different implementation.
+        if module in {"api/public.py", "api/__init__.py"}:
+            profiles.update(MECHANICS)
+        if module.startswith("compat/mitc4/"):
+            profiles.add("structures")
         for profile, prefixes in MECHANICS.items():
             if module.startswith(prefixes):
                 profiles.add(profile)
@@ -102,6 +107,10 @@ def classify(path: str) -> set[str]:
             profiles.update(MECHANICS)
     if path.startswith(("src/qf_solver/experimental/", "tests/verification/")):
         profiles.update(MECHANICS)
+    if path == "qf_solver.py":
+        profiles.update(MECHANICS)
+    if path == "mitc4_solver.py":
+        profiles.add("structures")
     if path.startswith("tests/unit/test_"):
         name = path.removeprefix("tests/unit/test_")
         if name.startswith(("hex", "tet", "wedge", "solid_material", "composite_material")):
