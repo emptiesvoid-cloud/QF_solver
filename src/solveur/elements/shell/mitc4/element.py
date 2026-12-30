@@ -5,12 +5,19 @@ from __future__ import annotations
 import math
 import warnings
 from dataclasses import dataclass
-from typing import Literal
+from typing import TYPE_CHECKING, TypeAlias, Literal
 
 import numpy as np
 
 from .constants import DOF_PER_NODE, RX, RY, RZ, UX, UY, UZ
 from .material import ShellMaterial
+
+if TYPE_CHECKING:
+    from solveur.materials.laminate import LaminateShellMaterial
+
+    _ShellSection: TypeAlias = ShellMaterial | LaminateShellMaterial
+else:
+    _ShellSection = object
 
 ShearScheme = Literal["mitc", "full"]
 
@@ -29,7 +36,7 @@ class MITC4Element:
 
     name = "MITC4"
 
-    def __init__(self, material: ShellMaterial, shear_scheme: ShearScheme = "mitc"):
+    def __init__(self, material: _ShellSection, shear_scheme: ShearScheme = "mitc"):
         self.material = material
         self.shear_scheme = shear_scheme
         g = 1.0 / math.sqrt(3.0)
@@ -99,7 +106,7 @@ class MITC4Element:
 
     @staticmethod
     def transform_dofs(local_frame: np.ndarray) -> np.ndarray:
-        T6 = np.zeros((6, 6), dtype=float)
+        T6: np.ndarray = np.zeros((6, 6), dtype=float)
         T6[:3, :3] = local_frame
         T6[3:, 3:] = local_frame
         return np.kron(np.eye(4), T6)
@@ -139,7 +146,7 @@ class MITC4Element:
             N, dN = self.shape_functions(xi, eta)
             J = dN.T @ coords_2d
             alpha = 0 if key in ("A", "C") else 1
-            B = np.zeros(24, dtype=float)
+            B: np.ndarray = np.zeros(24, dtype=float)
             for i in range(4):
                 c = i * DOF_PER_NODE
                 # gamma_alpha = dw/dalpha + ry * dx/dalpha - rx * dy/dalpha.
@@ -164,9 +171,9 @@ class MITC4Element:
         invJ = np.linalg.inv(J)
         dN_dx = dN @ invJ.T
 
-        Bm = np.zeros((3, 24), dtype=float)
-        Bb = np.zeros((3, 24), dtype=float)
-        Bd = np.zeros((1, 24), dtype=float)
+        Bm: np.ndarray = np.zeros((3, 24), dtype=float)
+        Bb: np.ndarray = np.zeros((3, 24), dtype=float)
+        Bd: np.ndarray = np.zeros((1, 24), dtype=float)
 
         for i in range(4):
             c = i * DOF_PER_NODE
@@ -191,7 +198,7 @@ class MITC4Element:
                 tying = self.shear_tying_vectors(coords_2d)
             g_xi = 0.5 * ((1.0 - eta) * tying["A"] + (1.0 + eta) * tying["C"])
             g_eta = 0.5 * ((1.0 - xi) * tying["D"] + (1.0 + xi) * tying["B"])
-            Bs = np.zeros((2, 24), dtype=float)
+            Bs: np.ndarray = np.zeros((2, 24), dtype=float)
             Bs[0, :] = invJ[0, 0] * g_xi + invJ[0, 1] * g_eta
             Bs[1, :] = invJ[1, 0] * g_xi + invJ[1, 1] * g_eta
         elif self.shear_scheme == "full":
@@ -210,16 +217,16 @@ class MITC4Element:
     def stiffness_local_components(
         self,
         coords_2d: np.ndarray,
-        material: object | None = None,
+        material: _ShellSection | None = None,
     ) -> dict[str, np.ndarray]:
         self._check_jacobian(coords_2d)
         active_material = self.material if material is None else material
         tying = self.shear_tying_vectors(coords_2d) if self.shear_scheme == "mitc" else None
-        Km = np.zeros((24, 24), dtype=float)
-        Kb = np.zeros((24, 24), dtype=float)
-        Kmb = np.zeros((24, 24), dtype=float)
-        Ks = np.zeros((24, 24), dtype=float)
-        Kd = np.zeros((24, 24), dtype=float)
+        Km: np.ndarray = np.zeros((24, 24), dtype=float)
+        Kb: np.ndarray = np.zeros((24, 24), dtype=float)
+        Kmb: np.ndarray = np.zeros((24, 24), dtype=float)
+        Ks: np.ndarray = np.zeros((24, 24), dtype=float)
+        Kd: np.ndarray = np.zeros((24, 24), dtype=float)
 
         for xi, eta in self.gauss_pts:
             mats = self.strain_matrices_local(coords_2d, xi, eta, tying)
@@ -242,9 +249,9 @@ class MITC4Element:
             components["coupling"] = Kmb
         return {key: 0.5 * (value + value.T) for key, value in components.items()}
 
-    def stiffness_local(self, coords_2d: np.ndarray, material: object | None = None) -> np.ndarray:
+    def stiffness_local(self, coords_2d: np.ndarray, material: _ShellSection | None = None) -> np.ndarray:
         components = self.stiffness_local_components(coords_2d, material)
-        Ke = sum(components.values(), start=np.zeros((24, 24), dtype=float))
+        Ke: np.ndarray = sum(components.values(), start=np.zeros((24, 24), dtype=float))
         return 0.5 * (Ke + Ke.T)
 
     def stiffness(self, coords_3d: np.ndarray) -> np.ndarray:
@@ -265,13 +272,14 @@ class MITC4Element:
         self._check_jacobian(coords_2d)
         if self.material.density <= 0.0:
             raise ValueError("MITC4 dynamic analysis requires a positive material density.")
-        mass = np.zeros((24, 24), dtype=float)
+        mass: np.ndarray = np.zeros((24, 24), dtype=float)
         translational_density = float(
             getattr(self.material, "surface_density", self.material.density * self.material.t)
         )
         rotary_density = float(
             getattr(self.material, "rotary_density", self.material.density * self.material.t**3 / 12.0)
         )
+        first_moment = float(getattr(self.material, "first_moment_density", 0.0))
         inertias = (translational_density,) * 3 + (rotary_density,) * 2 + (0.0,)
         for xi, eta in self.gauss_pts:
             shape, derivatives = self.shape_functions(xi, eta)
@@ -284,6 +292,17 @@ class MITC4Element:
                     continue
                 indices = np.arange(component, 24, DOF_PER_NODE)
                 mass[np.ix_(indices, indices)] += inertia * nodal_mass
+            # omega cross (z e3) gives (z omega_y, -z omega_x, 0).
+            if first_moment != 0.0:
+                ux = np.arange(UX, 24, DOF_PER_NODE)
+                uy = np.arange(UY, 24, DOF_PER_NODE)
+                rx = np.arange(RX, 24, DOF_PER_NODE)
+                ry = np.arange(RY, 24, DOF_PER_NODE)
+                coupling = first_moment * nodal_mass
+                mass[np.ix_(ux, ry)] += coupling
+                mass[np.ix_(ry, ux)] += coupling.T
+                mass[np.ix_(uy, rx)] -= coupling
+                mass[np.ix_(rx, uy)] -= coupling.T
         return 0.5 * (mass + mass.T)
 
     def mass(self, coords_3d: np.ndarray) -> np.ndarray:
@@ -300,7 +319,7 @@ class MITC4Element:
         components = self.stiffness_local_components(coords_2d, self._material_for_frame(T))
         return {key: Tdof.T @ value @ Tdof for key, value in components.items()}
 
-    def _material_for_frame(self, local_frame: np.ndarray) -> object:
+    def _material_for_frame(self, local_frame: np.ndarray) -> _ShellSection:
         orient = getattr(self.material, "oriented_for_frame", None)
         return orient(local_frame) if callable(orient) else self.material
 

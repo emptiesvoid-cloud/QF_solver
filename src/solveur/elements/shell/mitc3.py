@@ -7,12 +7,21 @@ Computers & Structures 138 (2014), equations (7), (13), and (15)-(17).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, TypeAlias
 
 import numpy as np
 
 from solveur.elements.shell.mitc4.constants import DOF_PER_NODE, RX, RY, RZ, UX, UY, UZ
 
 from solveur.elements.shell.mitc3_condensation import condense_matrix, condensation_transform
+
+if TYPE_CHECKING:
+    from solveur.elements.shell.mitc4.material import ShellMaterial
+    from solveur.materials.laminate import LaminateShellMaterial
+
+    _ShellSection: TypeAlias = ShellMaterial | LaminateShellMaterial
+else:
+    _ShellSection = object
 
 RETAINED_DOF_COUNT = 18
 EXPANDED_DOF_COUNT = 20
@@ -58,7 +67,7 @@ class Mitc3ShellElement:
 
     name = "MITC3"
 
-    def __init__(self, material: object, *, tying_distance: float = TWIST_TYING_DISTANCE):
+    def __init__(self, material: _ShellSection, *, tying_distance: float = TWIST_TYING_DISTANCE):
         if not 0.0 < float(tying_distance) <= 1.0 / 6.0:
             raise ValueError("MITC3+ tying_distance must be in (0, 1/6].")
         self.material = material
@@ -111,7 +120,7 @@ class Mitc3ShellElement:
 
     @staticmethod
     def transform_dofs(local_frame: np.ndarray) -> np.ndarray:
-        block = np.zeros((6, 6), dtype=float)
+        block: np.ndarray = np.zeros((6, 6), dtype=float)
         block[:3, :3] = local_frame
         block[3:, 3:] = local_frame
         return np.kron(np.eye(3), block)
@@ -147,7 +156,7 @@ class Mitc3ShellElement:
         jacobian, _, _ = Mitc3ShellElement._jacobian(coords_2d)
         rows = []
         for natural_direction in range(2):
-            row = np.zeros(EXPANDED_DOF_COUNT, dtype=float)
+            row: np.ndarray = np.zeros(EXPANDED_DOF_COUNT, dtype=float)
             dx = jacobian[natural_direction, 0]
             dy = jacobian[natural_direction, 1]
             for node in range(3):
@@ -190,9 +199,9 @@ class Mitc3ShellElement:
         _, determinant, inverse = self._jacobian(coords_2d)
         translation_xy = translation_derivatives @ inverse.T
         rotation_xy = rotation_derivatives @ inverse.T
-        membrane = np.zeros((3, EXPANDED_DOF_COUNT), dtype=float)
-        bending = np.zeros((3, EXPANDED_DOF_COUNT), dtype=float)
-        drilling = np.zeros((1, EXPANDED_DOF_COUNT), dtype=float)
+        membrane: np.ndarray = np.zeros((3, EXPANDED_DOF_COUNT), dtype=float)
+        bending: np.ndarray = np.zeros((3, EXPANDED_DOF_COUNT), dtype=float)
+        drilling: np.ndarray = np.zeros((1, EXPANDED_DOF_COUNT), dtype=float)
         for node in range(3):
             offset = node * DOF_PER_NODE
             dx, dy = translation_xy[node]
@@ -221,9 +230,9 @@ class Mitc3ShellElement:
     def _expanded_stiffness_components(
         self,
         coords_2d: np.ndarray,
-        material: object,
+        material: _ShellSection,
     ) -> dict[str, np.ndarray]:
-        components = {
+        components: dict[str, np.ndarray] = {
             key: np.zeros((EXPANDED_DOF_COUNT, EXPANDED_DOF_COUNT), dtype=float)
             for key in ("membrane", "bending", "shear", "drilling")
         }
@@ -248,19 +257,19 @@ class Mitc3ShellElement:
         return {key: 0.5 * (value + value.T) for key, value in components.items()}
 
     def _condensed_local_data(
-        self, coords_2d: np.ndarray, material: object
+        self, coords_2d: np.ndarray, material: _ShellSection
     ) -> tuple[dict[str, np.ndarray], np.ndarray]:
         expanded = self._expanded_stiffness_components(coords_2d, material)
         total = sum(expanded.values(), start=np.zeros((EXPANDED_DOF_COUNT, EXPANDED_DOF_COUNT)))
         transform = condensation_transform(total, RETAINED_DOF_COUNT)
         return {key: condense_matrix(value, transform) for key, value in expanded.items()}, transform
 
-    def stiffness_local_components(self, coords_2d: np.ndarray, material: object | None = None) -> dict[str, np.ndarray]:
+    def stiffness_local_components(self, coords_2d: np.ndarray, material: _ShellSection | None = None) -> dict[str, np.ndarray]:
         active = self.material if material is None else material
         components, _ = self._condensed_local_data(coords_2d, active)
         return components
 
-    def stiffness_local(self, coords_2d: np.ndarray, material: object | None = None) -> np.ndarray:
+    def stiffness_local(self, coords_2d: np.ndarray, material: _ShellSection | None = None) -> np.ndarray:
         components = self.stiffness_local_components(coords_2d, material)
         result = sum(components.values(), start=np.zeros((RETAINED_DOF_COUNT, RETAINED_DOF_COUNT)))
         return 0.5 * (result + result.T)
@@ -285,7 +294,7 @@ class Mitc3ShellElement:
         if coords.shape != (3, 3):
             raise ValueError("MITC3 factorized stiffness requires three 3D nodal coordinates.")
         stiffness = self.stiffness(coords)
-        q_r = np.zeros((12, 6), dtype=float)
+        q_r: np.ndarray = np.zeros((12, 6), dtype=float)
         origin = coords[0]
         for node in range(1, 3):
             offset = coords[node] - origin
@@ -307,12 +316,13 @@ class Mitc3ShellElement:
         components = self.stiffness_local_components(coords_2d, self._material_for_frame(frame))
         return {key: transform.T @ value @ transform for key, value in components.items()}
 
-    def _expanded_mass_local(self, coords_2d: np.ndarray, material: object) -> np.ndarray:
+    def _expanded_mass_local(self, coords_2d: np.ndarray, material: _ShellSection) -> np.ndarray:
         if material.density <= 0.0:
             raise ValueError("MITC3 dynamic analysis requires a positive material density.")
-        result = np.zeros((EXPANDED_DOF_COUNT, EXPANDED_DOF_COUNT), dtype=float)
+        result: np.ndarray = np.zeros((EXPANDED_DOF_COUNT, EXPANDED_DOF_COUNT), dtype=float)
         surface_density = float(getattr(material, "surface_density", material.density * material.t))
         rotary_density = float(getattr(material, "rotary_density", material.density * material.t**3 / 12.0))
+        first_moment = float(getattr(material, "first_moment_density", 0.0))
         _, determinant, _ = self._jacobian(coords_2d)
         for r, s, weight in self.gauss_points:
             translations, _ = self.shape_functions(r, s)
@@ -327,11 +337,22 @@ class Mitc3ShellElement:
                 [RY, 6 + RY, 12 + RY, BUBBLE_RY],
             )
             rotation_mass = np.outer(rotations, rotations) * rotary_density * scale
-            for indices in rotation_indices:
-                result[np.ix_(indices, indices)] += rotation_mass
+            for rotation_dofs in rotation_indices:
+                result[np.ix_(rotation_dofs, rotation_dofs)] += rotation_mass
+            # Translation uses linear N; rotations use enriched [N-b/3, b].
+            # The cross term must use both interpolations before condensation.
+            if first_moment != 0.0:
+                cross = np.outer(translations, rotations) * first_moment * scale
+                ux = [UX, 6 + UX, 12 + UX]
+                uy = [UY, 6 + UY, 12 + UY]
+                rx, ry = rotation_indices
+                result[np.ix_(ux, ry)] += cross
+                result[np.ix_(ry, ux)] += cross.T
+                result[np.ix_(uy, rx)] -= cross
+                result[np.ix_(rx, uy)] -= cross.T
         return 0.5 * (result + result.T)
 
-    def mass_local(self, coords_2d: np.ndarray, material: object | None = None) -> np.ndarray:
+    def mass_local(self, coords_2d: np.ndarray, material: _ShellSection | None = None) -> np.ndarray:
         active = self.material if material is None else material
         _, transform = self._condensed_local_data(coords_2d, active)
         return condense_matrix(self._expanded_mass_local(coords_2d, active), transform)
@@ -366,6 +387,6 @@ class Mitc3ShellElement:
             "drilling": matrices.drilling @ complete,
         }
 
-    def _material_for_frame(self, local_frame: np.ndarray) -> object:
+    def _material_for_frame(self, local_frame: np.ndarray) -> _ShellSection:
         orient = getattr(self.material, "oriented_for_frame", None)
         return orient(local_frame) if callable(orient) else self.material
