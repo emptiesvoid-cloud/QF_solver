@@ -25,7 +25,7 @@ from solveur.elements.solid.wedge6 import Wedge6Element
 from solveur.elements.solid.wedge15 import Wedge15Element
 from solveur.loads.entities import Wedge15NodalTraction
 from solveur.loads.wedge15 import validate_load as validate_prism_load
-from solveur.mesh.wedge15 import require_static as require_prism_scope
+from solveur.mesh.wedge15 import has_prism, require_static as require_prism_scope
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.loads.entities import (
     BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad,
@@ -99,6 +99,9 @@ class DistributedLoadIntegrator:
         This direct interface does not replace full model or mesh validation.
         An explicitly empty body-load target list remains an empty contribution.
         """
+        if has_prism(model):
+            require_prism_scope(model)
+            validate_prism_load(load, len(model.elements))
         contributions: list[tuple[int, np.ndarray]] = []
         if isinstance(load, (GravityLoad, BodyLoad)):
             element_indices = load.elements if load.elements is not None else tuple(range(len(model.elements)))
@@ -165,8 +168,6 @@ class DistributedLoadIntegrator:
     ) -> np.ndarray:
         definition = model.elements[element_index]
         if definition.type == "WEDGE15":
-            require_prism_scope(model)
-            validate_prism_load(load, len(model.elements))
             if not isinstance(load, BodyLoad):
                 raise InputValidationError("WEDGE15_LOAD: a force per unit volume is required.")
             return Wedge15Element.body_force_vector(model.nodes[list(definition.nodes)], np.asarray(load.value))
@@ -216,8 +217,6 @@ class DistributedLoadIntegrator:
         definition = model.elements[load.element]
         coords = model.nodes[list(definition.nodes)]
         if definition.type == "WEDGE15":
-            require_prism_scope(model)
-            validate_prism_load(load, len(model.elements))
             if isinstance(load, Wedge15NodalTraction):
                 return Wedge15Element.face_load_vector(coords, load.face, traction=np.asarray(load.nodal_values))
             if not isinstance(load, SurfaceLoad) or load.face is None:
