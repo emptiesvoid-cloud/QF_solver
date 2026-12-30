@@ -8,12 +8,19 @@ of drilling inertia.
 
 The reducer keeps the boundary-compatible free space. For each candidate
 director d and free column j it checks the magnitude of dᵀM[:,j] divided
-by the sum of the absolute contributions to that same scalar. The test
-also runs on the transpose. An exact zero needs no division. A lone
-nonzero contribution has ratio one independently of its units. Rescaling
-an entire conjugate column preserves the ratio. A separate check verifies
-the transformed coupling rows against the corresponding absolute matrix
-product before the stiffness Schur complement.
+by the sum of the absolute entries of column j over the **free rotations
+of that node**. The test also runs on the transpose. This is a bound on
+the change of the projection under a componentwise perturbation of d.
+It includes components whose exact director entry is zero. Such a column
+can carry a full tangential moment plus tiny rounded off-axis entries.
+Using only terms multiplied by nonzero entries of d would misclassify
+some planar facets under a change of tangent axes.
+
+An exact zero needs no division. An isolated axial inertia along a
+coordinate axis has ratio one at every scale. Rescaling an entire
+conjugate column preserves the ratio. A separate check verifies the
+transformed coupling rows against the same nodal bound propagated
+through the absolute transpose before the stiffness Schur complement.
 
 A resolved change of incident facet normal or an independent point
 inertia in the drilling direction prevents condensation. A protected

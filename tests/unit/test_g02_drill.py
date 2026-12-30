@@ -176,3 +176,26 @@ def test_flat_rigid_rotations(kind, first):
         result = _reduce(model, dofs, mass, stiff, fixed)
         assert result.reduced_size == 5
         assert result.diagnostics["condensed_mass_coupling_ratio"] <= 1e-10
+
+
+@pytest.mark.parametrize("kind", ["MITC3", "MITC4"])
+@pytest.mark.parametrize("first", [-1, 0, 1])
+@pytest.mark.parametrize("tilt", [0.4, 1.3])
+def test_flat_director_in_coordinate_plane(kind, first, tilt):
+    # The director lies in XZ. A rotation within the facet should not
+    # change the null space even when a tiny off-diagonal entry survives.
+    cy, sy, cz, sz = np.cos(tilt), np.sin(tilt), np.cos(0.22), np.sin(0.22)
+    axes = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) @ np.array(
+        [[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]
+    )
+    model, dofs, mass, stiff, fixed, u, _ = _problem(kind, 0, axes)
+    # Construct the prescribed tensor from the two tangent vectors.
+    mass[3:6, 3:6] = 1.6e-10 * (axes[:, :2] @ axes[:, :2].T)
+    block = -2.4e-7 * first * np.cross(axes[:, 2], np.eye(3)).T
+    mass[:3, 3:6] = block
+    mass[3:6, :3] = block.T
+    assert np.linalg.norm(mass[3:6, 3:6] @ u[3:6]) <= 8 * np.finfo(float).eps * 1.6e-10
+    reduced = _reduce(model, dofs, mass, stiff, fixed)
+    print("director", u[3:6], "mass column", mass[3:6, 4], reduced.diagnostics)
+    assert reduced.reduced_size == 5
+    assert np.linalg.eigvalsh(reduced.mass.toarray())[0] > 0

@@ -55,7 +55,9 @@ class DynamicDofReducer:
         tolerance = _positive_tolerance(model, "drilling_mass_tolerance", 1.0e-10)
         if tolerance >= 1.0:
             raise InputValidationError("drilling_mass_tolerance must be less than one for a relative null test.")
-        transform, drilling_candidates, protected = _free_nodal_transform(model, dofs, free, fixed, tolerance)
+        transform, drilling_candidates, protected, support = _free_nodal_transform(
+            model, dofs, free, fixed, tolerance
+        )
         restricted = mass[free, :][:, free].tocsr()
         if not np.all(np.isfinite(restricted.data)):
             raise NumericalConvergenceError("Dynamic reduction requires finite mass entries.")
@@ -63,7 +65,7 @@ class DynamicDofReducer:
         if not np.all(np.isfinite(mass_free.data)):
             raise NumericalConvergenceError("Dynamic reduction requires finite transformed inertia.")
         stiffness_free = (transform @ stiffness[free, :][:, free] @ transform.T).tocsr()
-        ratios = _drilling_residuals(restricted, transform, drilling_candidates)
+        ratios = _drilling_residuals(restricted, transform, support, drilling_candidates)
         # A resolved fold or an independently resolved point inertia must
         # survive even when adding it to a much larger block loses digits.
         diagonal = mass_free.diagonal()
@@ -99,7 +101,7 @@ class DynamicDofReducer:
 
         # Cross-check the actual transformed rows against the aligned
         # absolute product, after both sparse matrix multiplications.
-        bound = (abs(transform[massless, :]) @ abs(restricted) @ abs(transform.T)).tocsr()
+        bound = (support[massless, :] @ abs(restricted) @ abs(transform.T)).tocsr()
         coupling_ratio = float(_projection_ratios(mass_free[massless, :], bound).max())
         if coupling_ratio > 10.0 * tolerance:
             raise NumericalConvergenceError(
@@ -242,12 +244,16 @@ class DynamicDofReducer:
         return result
 
 
-def _drilling_residuals(mass: csr_matrix, transform: csr_matrix, candidates: list[int]) -> np.ndarray:
+def _drilling_residuals(
+    mass: csr_matrix, transform: csr_matrix, support: csr_matrix, candidates: list[int]
+) -> np.ndarray:
     """Check both projections before changing the conjugate column basis.
 
     For each candidate d and each free column j, scale |d^T M[:,j]|
-    by sum_k |d_k M[k,j]|. A lone nonzero contribution has ratio one
-    regardless of units. An exact zero needs no division. No dense block.
+    by the one-norm of that column on this node's free rotation block.
+    Include axes with zero d_k. The director and the tangent projector
+    are computed separately and rotate with independent rounding errors.
+    An isolated axial inertia still has ratio one at any scale.
     """
     ratios = np.zeros(mass.shape[0])
     if not candidates:
@@ -257,7 +263,7 @@ def _drilling_residuals(mass: csr_matrix, transform: csr_matrix, candidates: lis
     for block in (mass, mass.T):
         projected = (directions @ block).tocsr()
         if np.any(projected.data):
-            scale = (abs(directions) @ abs(block)).tocsr()
+            scale = (support[candidates, :] @ abs(block)).tocsr()
             maxima = np.maximum(maxima, _projection_ratios(projected, scale))
     ratios[candidates] = maxima
     return ratios
@@ -283,7 +289,7 @@ def _free_nodal_transform(
     free: np.ndarray,
     fixed: np.ndarray,
     tolerance: float,
-) -> tuple[csr_matrix, list[int], set[int]]:
+) -> tuple[csr_matrix, list[int], set[int], csr_matrix]:
     transform = lil_matrix(eye(free.size, format="csr"))
     free_position = {int(global_index): local for local, global_index in enumerate(free)}
     fixed_set = {int(index) for index in fixed}
@@ -291,6 +297,8 @@ def _free_nodal_transform(
     protected: set[int] = set()
     drill_by_node: dict[int, int] = {}
     candidates: list[int] = []
+    support_rows: list[int] = []
+    support_cols: list[int] = []
     for node, director in directors.items():
         indices = [dofs.index(node, name) for name in ("RX", "RY", "RZ")]
         fixed_flags = [index in fixed_set for index in indices]
@@ -309,6 +317,8 @@ def _free_nodal_transform(
         if 2 in free_components:
             index = positions[free_components.index(2)]
             candidates.append(index)
+            support_rows.extend([index] * len(positions))
+            support_cols.extend(positions)
             drill_by_node[node] = index
             if node in folded:
                 protected.add(index)
@@ -318,9 +328,10 @@ def _free_nodal_transform(
         inertia = point.matrix()[3:, 3:]
         if inertia.size:
             director = directors[point.node]
-            if np.any(np.abs(director @ inertia) > tolerance * (np.abs(director) @ np.abs(inertia))):
+            if np.any(np.abs(director @ inertia) > tolerance * np.sum(np.abs(inertia), axis=0)):
                 protected.add(drill_by_node[point.node])
-    return transform.tocsr(), candidates, protected
+    support = csr_matrix((np.ones(len(support_cols)), (support_rows, support_cols)), shape=transform.shape)
+    return transform.tocsr(), candidates, protected, support
 
 
 def _shell_node_directors(
@@ -431,7 +442,7 @@ def _diagnostics(
         "condensed_drilling_dof_count": int(massless.size),
         "retained_dof_count": int(stiffness.shape[0]),
         "drilling_mass_tolerance": tolerance,
-        "drilling_null_test": "two_sided_componentwise_projection",
+        "drilling_null_test": "two_sided_nodal_column_projection",
         "protected_inertial_rotation_count": len(protected),
         "maximum_candidate_mass_row_ratio": max(candidate_ratios, default=0.0),
         "condensed_mass_coupling_ratio": coupling_ratio,
