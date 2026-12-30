@@ -25,7 +25,8 @@ from solveur.elements.solid.wedge6 import Wedge6Element
 from solveur.elements.solid.wedge15 import Wedge15Element
 from solveur.loads.entities import Wedge15NodalTraction
 from solveur.loads.wedge15 import validate_load as validate_prism_load
-from solveur.mesh.wedge15 import has_prism, require_static as require_prism_scope
+from solveur.mesh.wedge15 import has_prism, integer as prism_index, real as prism_value
+from solveur.mesh.wedge15 import require_static as require_prism_scope
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.loads.entities import (
     BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad,
@@ -154,7 +155,7 @@ class DistributedLoadIntegrator:
             "nonzero_dof_count": _significant_entry_count(values),
         }
         if isinstance(load, (SurfaceLoad, Wedge15NodalTraction)) and model.elements[load.element].type == "WEDGE15":
-            details.update(face=int(load.face), formulation="WEDGE15", geometry="affine",
+            details.update(face=prism_index(load.face, "face", 5), formulation="WEDGE15", geometry="affine",
                            trace="TRI6" if load.face in (0, 1) else "QUAD8")
         if not np.all(np.isfinite(resultant)) or not np.all(np.isfinite(moment)):
             raise InputValidationError("Distributed load balance produced non-finite resultants or moments.")
@@ -222,7 +223,7 @@ class DistributedLoadIntegrator:
             if not isinstance(load, SurfaceLoad) or load.face is None:
                 raise InputValidationError("WEDGE15_LOAD: expected a prism face load.")
             if load.kind == "pressure":
-                return Wedge15Element.face_load_vector(coords, load.face, pressure=float(load.value))
+                return Wedge15Element.face_load_vector(coords, load.face, pressure=prism_value(load.value, "pressure"))
             return Wedge15Element.face_load_vector(coords, load.face, traction=np.asarray(load.value))
         if isinstance(load, Wedge15NodalTraction):
             raise InputValidationError("Prism nodal traction requires WEDGE15.")

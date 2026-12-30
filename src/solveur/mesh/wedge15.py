@@ -25,9 +25,10 @@ def integer(value: object, path: str, limit: int | None = None) -> int:
     """Check identity before any coercion, including NumPy scalar inputs."""
     if isinstance(value, (bool, np.bool_)) or not isinstance(value, Integral):
         raise InputValidationError(f"WEDGE15_INDEX: {path} must be an integer.")
-    if value < 0 or (limit is not None and value >= limit):
+    index = int(value)
+    if index < 0 or (limit is not None and index >= limit):
         raise InputValidationError(f"WEDGE15_INDEX: {path} outside the allowed range.")
-    return int(value)
+    return index
 
 
 def real(value: object, path: str) -> float:

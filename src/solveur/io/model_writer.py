@@ -10,6 +10,7 @@ from solveur.core.analyses.dynamic_controls import (
     serializable_load_controls,
 )
 from solveur.core.model import FiniteElementModel
+from solveur.mesh.wedge15 import real as prism_value
 from solveur.contact.entities import FrictionlessContact
 from solveur.core.constraints import LinearConstraint
 from solveur.core.rbe import Rbe2Definition, Rbe3Definition
@@ -173,7 +174,7 @@ def _distributed_load(load: object, *, prism: bool = False) -> dict[str, Any]:
             "nodal_values": [list(vector) for vector in load.nodal_values],
         }
     if isinstance(load, SurfaceLoad):
-        value = (float(load.value) if prism and load.kind == "pressure"
+        value = (prism_value(load.value, "pressure") if prism and load.kind == "pressure"
                  else load.value if isinstance(load.value, float) else list(load.value))
         item = {
             "type": load.type,
