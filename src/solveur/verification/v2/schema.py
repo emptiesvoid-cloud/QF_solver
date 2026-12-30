@@ -91,12 +91,13 @@ class ExpectedFailureContract:
         missing = required - set(data)
         if missing:
             raise VnvSchemaError(f"expected_failure is missing fields: {sorted(missing)}.")
-        values: dict[str, str | None] = {}
+        fields: dict[str, str] = {}
         for name in required:
             value = data[name]
             if not isinstance(value, str) or not value.strip():
                 raise VnvSchemaError(f"expected_failure.{name} must be a non-empty string.")
-            values[name] = value.strip()
+            fields[name] = value.strip()
+        values: dict[str, str | None] = {}
         for name in ("expected_error_code", "optional_message_pattern"):
             value = data.get(name)
             if value is not None and (not isinstance(value, str) or not value.strip()):
@@ -108,7 +109,13 @@ class ExpectedFailureContract:
                 re.compile(pattern)
             except re.error as exc:
                 raise VnvSchemaError(f"Invalid expected_failure.optional_message_pattern: {exc}.") from exc
-        return cls(**values)
+        return cls(
+            expected_stage=fields["expected_stage"],
+            expected_error_type=fields["expected_error_type"],
+            expected_reason=fields["expected_reason"],
+            expected_error_code=values["expected_error_code"],
+            optional_message_pattern=pattern,
+        )
 
     def to_dict(self) -> dict[str, str | None]:
         return asdict(self)
@@ -134,9 +141,15 @@ def _mapping(value: Any, name: str) -> dict[str, Any]:
 
 
 def _finite_number(value: Any, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise VnvSchemaError(f"Field {name!r} must be finite numeric data.")
-    return float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise VnvSchemaError(f"Field {name!r} is out of range.") from exc
+    if not math.isfinite(number) or number != value:
+        raise VnvSchemaError(f"Field {name!r} must be finite and representable.")
+    return number
 
 
 @dataclass(frozen=True)

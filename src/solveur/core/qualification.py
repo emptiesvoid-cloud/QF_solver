@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
+from solveur.core.evidence_status import audit_evidence
 from solveur.version import __version__
 
 
@@ -207,13 +209,26 @@ def model_qualification_domain(model: object) -> dict[str, Any]:
     }
 
 
-def qualification_summary(result: object, model: object | None = None) -> dict[str, Any]:
+def qualification_summary(
+    result: object,
+    model: object | None = None,
+    *,
+    required_checks: Iterable[str] | None = None,
+    optional_checks: Iterable[str] = (),
+) -> dict[str, Any]:
     """Return a machine-readable trust verdict for a result or audit."""
     audit = getattr(result, "audit", result)
     data = audit.to_dict() if hasattr(audit, "to_dict") else {}
-    checks = data.get("checks", [])
-    fail_count = sum(1 for check in checks if check.get("status") == "FAIL")
-    warning_count = sum(1 for check in checks if check.get("status") == "WARNING")
+    evidence = audit_evidence(
+        data,
+        # Do not evaluate result.run_verdict here. It can call this function.
+        numerical_status=getattr(result, "numerical_status", None),
+        result_status=getattr(result, "status", None),
+        required_checks=required_checks,
+        optional_checks=optional_checks,
+    )
+    fail_count = evidence["counts"].get("FAIL", 0)
+    warning_count = evidence["counts"].get("WARNING", 0)
     metadata = data.get("qualification", {})
     if model is not None:
         metadata = qualification_metadata(model)
@@ -242,7 +257,13 @@ def qualification_summary(result: object, model: object | None = None) -> dict[s
             warnings.append(message)
     if profile.name == "qualification":
         blocking_errors.extend(_qualification_unit_errors(units))
-    if qualification_domain.get("status") == "WARNING":
+    domain_status = qualification_domain.get("status")
+    if domain_status in {"FAIL", "FAILED", "ERROR", "REJECTED"}:
+        blocking_errors.append("The declared qualification domain failed.")
+    elif qualification_domain and domain_status not in {"PASS", "NOT_APPLICABLE", "WARNING"}:
+        message = "No conclusive qualification domain status was supplied."
+        (blocking_errors if profile.fail_on_warning else warnings).append(message)
+    elif domain_status == "WARNING":
         domain_messages = list(qualification_domain.get("violations", []))
         message = "Qualification domain violation: " + "; ".join(domain_messages)
         if profile.fail_on_warning:
@@ -256,10 +277,17 @@ def qualification_summary(result: object, model: object | None = None) -> dict[s
             blocking_errors.append(message)
         else:
             warnings.append(message)
+    if evidence["status"] == "FAIL" and not fail_count:
+        blocking_errors.append("Failed numerical status or invalid audit evidence. See evidence_assessment.")
+    if evidence["status"] == "INCONCLUSIVE" or (evidence["status"] == "WARNING" and not warning_count):
+        message = f"Audit evidence is {evidence['status']}. See evidence_assessment."
+        (blocking_errors if profile.fail_on_warning else warnings).append(message)
+        warning_count += 1
     status = RunVerdict.FAIL if blocking_errors else (RunVerdict.WARNING if warnings else RunVerdict.PASS)
     return {
         "status": status.value,
         "run_verdict": status.value,
+        "evidence_assessment": evidence,
         "blocking_errors": blocking_errors,
         "warnings": warnings,
         "trust_score": _trust_score(status.value, fail_count, warning_count, maturity),
