@@ -143,3 +143,40 @@ def inspect_affine_import(
     except (ValueError, OverflowError, TypeError, ZeroDivisionError, np.linalg.LinAlgError) as exc:
         record["reason"] = str(exc)
     return record
+
+
+def inspect_json_import(
+    raw: bytes, *, unit: str, literals_are_design: bool = False,
+    design: list[list[str]] | None = None, quantum: str = "0", protected_nodes: tuple[int, ...] = (),
+) -> dict[str, Any]:
+    """Inspect UTF-8 input without building a model or losing its decimal tokens.
+
+    Decimal spellings can be explicit design data or a transport encoding
+    for doubles. Only the caller can distinguish those meanings.
+    """
+    from solveur.io.json_reader import _reject_duplicate_keys
+
+    if type(literals_are_design) is not bool or not isinstance(raw, bytes):
+        raise InputValidationError("WEDGE15_IMPORT: expected bytes and a boolean interpretation.")
+    if literals_are_design and (design is not None or quantum != "0"):
+        raise InputValidationError("WEDGE15_IMPORT: conflicting source claims.")
+    text = raw.decode("utf8")
+    payload = json.loads(text, object_pairs_hook=_reject_duplicate_keys)
+    tokens = json.loads(text, parse_float=str, parse_int=str, object_pairs_hook=_reject_duplicate_keys)
+    if not isinstance(payload, dict) or not isinstance(payload.get("elements"), list) or "nodes" not in payload:
+        raise InputValidationError("WEDGE15_IMPORT: expected nodes and elements.")
+    units = payload.get("units", {})
+    if not isinstance(units, dict) or units.get("length", unit) != unit:
+        raise InputValidationError("WEDGE15_IMPORT: inconsistent length unit.")
+    cells = []
+    for item in payload["elements"]:
+        if not isinstance(item, dict) or item.get("type") != "WEDGE15" or "nodes" not in item:
+            raise InputValidationError("WEDGE15_IMPORT: expected only canonical prism cells.")
+        cells.append(item["nodes"])
+    report = inspect_affine_import(
+        payload["nodes"], cells, unit=unit, protected_nodes=protected_nodes,
+        design=tokens["nodes"] if literals_are_design else design, quantum=quantum,
+    )
+    report.update(file_sha256=sha256(raw).hexdigest(), coordinate_tokens=tokens["nodes"],
+                  literals_are_design=literals_are_design)
+    return report

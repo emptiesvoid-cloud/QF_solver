@@ -102,3 +102,21 @@ def test_shared_nodes_have_one_design_and_one_delta():
     assert inspect_affine_import(x, cells, design=table, unit="m")["classification"] == "C"
     with pytest.raises(ValueError):
         inspect_affine_import(x, cells, unit="m", protected_nodes=(True,))
+
+
+def test_json_preserves_lexemes_and_separates_declared_intent():
+    from solveur.mesh.wedge15_import import inspect_json_import
+
+    data = {"nodes": NODES, "elements": [{"type": "WEDGE15", "nodes": CELL[0]}], "units": {"length": "mm"}}
+    body = json.dumps(data).replace("[0.5, 0.0, -1.0]", "[0.50000000000000000001, 0.0, -1.0]", 1).encode()
+    report = inspect_json_import(body, unit="mm")
+    assert report["classification"] == "A" and report["coordinate_tokens"][6][0] == "0.50000000000000000001"
+    design = inspect_json_import(body, unit="mm", literals_are_design=True)
+    assert report["file_sha256"] == design["file_sha256"]
+    assert design["strict_binary"] and design["classification"] == "C"
+    assert "non-affine" in design["reason"]
+    for raw in (body.replace(b'"nodes":', b'"nodes": [], "nodes":', 1),
+                body.replace(b"[0, 1, 2,", b"[0, 1.0, 2,"),
+                body.replace(b'"mm"', b'"m"')):
+        with pytest.raises(ValueError):
+            inspect_json_import(raw, unit="mm")
