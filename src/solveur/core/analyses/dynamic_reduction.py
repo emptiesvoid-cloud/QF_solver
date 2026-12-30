@@ -52,19 +52,27 @@ class DynamicDofReducer:
         free = np.setdiff1d(np.arange(dofs.ndof, dtype=int), fixed)
         if free.size == 0:
             raise InputValidationError("No free degree of freedom remains after boundary conditions.")
-        transform, drilling_candidates = _free_nodal_transform(model, dofs, free, fixed)
-        mass_free = (transform @ mass[free, :][:, free] @ transform.T).tocsr()
-        stiffness_free = (transform @ stiffness[free, :][:, free] @ transform.T).tocsr()
-        row_mass = np.asarray(abs(mass_free).sum(axis=1)).ravel()
-        reference = max(float(row_mass.max(initial=0.0)), 1.0)
-        # Faceted curved shells can leave round-off-level inertia in the
-        # nodal drilling direction after the director-frame transformation.
-        # Condense that leakage instead of turning it into a badly conditioned
-        # physical modal coordinate; the element mass formulation remains
-        # exactly massless in drilling.
         tolerance = _positive_tolerance(model, "drilling_mass_tolerance", 1.0e-10)
+        if tolerance >= 1.0:
+            raise InputValidationError("drilling_mass_tolerance must be less than one for a relative null test.")
+        transform, drilling_candidates, protected = _free_nodal_transform(model, dofs, free, fixed, tolerance)
+        restricted = mass[free, :][:, free].tocsr()
+        if not np.all(np.isfinite(restricted.data)):
+            raise NumericalConvergenceError("Dynamic reduction requires finite mass entries.")
+        mass_free = (transform @ restricted @ transform.T).tocsr()
+        if not np.all(np.isfinite(mass_free.data)):
+            raise NumericalConvergenceError("Dynamic reduction requires finite transformed inertia.")
+        stiffness_free = (transform @ stiffness[free, :][:, free] @ transform.T).tocsr()
+        ratios = _drilling_residuals(restricted, transform, drilling_candidates)
+        # A resolved fold or an independently resolved point inertia must
+        # survive even when adding it to a much larger block loses digits.
+        diagonal = mass_free.diagonal()
+        if any(not diagonal[i] > 0.0 for i in protected):
+            raise NumericalConvergenceError(
+                "Inertial shell rotation is unresolved in the assembled mass. Check units, inertia and fold geometry."
+            )
         massless = np.array(
-            [index for index in drilling_candidates if row_mass[index] <= tolerance * reference], dtype=int
+            [i for i in drilling_candidates if i not in protected and ratios[i] <= tolerance], dtype=int
         )
         physical = np.setdiff1d(np.arange(free.size, dtype=int), massless)
         if physical.size == 0:
@@ -86,11 +94,13 @@ class DynamicDofReducer:
                 empty.T.tocsr(),
                 None,
                 None,
-                _diagnostics(drilling_candidates, massless, row_mass, reference, tolerance, stiffness_pp),
+                _diagnostics(drilling_candidates, massless, ratios, protected, tolerance, stiffness_pp),
             )
 
-        mass_coupling = mass_free[massless, :]
-        coupling_ratio = float(abs(mass_coupling).sum()) / max(float(abs(mass_free).sum()), 1.0)
+        # Cross-check the actual transformed rows against the aligned
+        # absolute product, after both sparse matrix multiplications.
+        bound = (abs(transform[massless, :]) @ abs(restricted) @ abs(transform.T)).tocsr()
+        coupling_ratio = float(_projection_ratios(mass_free[massless, :], bound).max())
         if coupling_ratio > 10.0 * tolerance:
             raise NumericalConvergenceError(
                 "A candidate shell drilling direction carries non-negligible mass; "
@@ -134,8 +144,8 @@ class DynamicDofReducer:
             _diagnostics(
                 drilling_candidates,
                 massless,
-                row_mass,
-                reference,
+                ratios,
+                protected,
                 tolerance,
                 condensed_stiffness,
                 coupling_ratio,
@@ -232,16 +242,54 @@ class DynamicDofReducer:
         return result
 
 
+def _drilling_residuals(mass: csr_matrix, transform: csr_matrix, candidates: list[int]) -> np.ndarray:
+    """Check both projections before changing the conjugate column basis.
+
+    For each candidate d and each free column j, scale |d^T M[:,j]|
+    by sum_k |d_k M[k,j]|. A lone nonzero contribution has ratio one
+    regardless of units. An exact zero needs no division. No dense block.
+    """
+    ratios = np.zeros(mass.shape[0])
+    if not candidates:
+        return ratios
+    directions = transform[candidates, :]
+    maxima = np.zeros(len(candidates))
+    for block in (mass, mass.T):
+        projected = (directions @ block).tocsr()
+        if np.any(projected.data):
+            scale = (abs(directions) @ abs(block)).tocsr()
+            maxima = np.maximum(maxima, _projection_ratios(projected, scale))
+    ratios[candidates] = maxima
+    return ratios
+
+
+def _projection_ratios(projected: csr_matrix, scale: csr_matrix) -> np.ndarray:
+    values = projected.tocoo()
+    maxima = np.zeros(projected.shape[0])
+    mask = values.data != 0
+    if mask.any():
+        rows, cols = values.row[mask], values.col[mask]
+        bounds = np.asarray(scale[rows, cols]).ravel()
+        residual = np.abs(values.data[mask])
+        if not (np.all(np.isfinite(residual)) and np.all(np.isfinite(bounds)) and np.all(bounds > 0)):
+            raise NumericalConvergenceError("Cannot establish a finite shell inertia projection.")
+        np.maximum.at(maxima, rows, residual / bounds)
+    return maxima
+
+
 def _free_nodal_transform(
     model: FiniteElementModel,
     dofs: DofManager,
     free: np.ndarray,
     fixed: np.ndarray,
-) -> tuple[csr_matrix, list[int]]:
+    tolerance: float,
+) -> tuple[csr_matrix, list[int], set[int]]:
     transform = lil_matrix(eye(free.size, format="csr"))
     free_position = {int(global_index): local for local, global_index in enumerate(free)}
     fixed_set = {int(index) for index in fixed}
-    directors = _shell_node_directors(model)
+    directors, folded = _shell_node_directors(model, tolerance)
+    protected: set[int] = set()
+    drill_by_node: dict[int, int] = {}
     candidates: list[int] = []
     for node, director in directors.items():
         indices = [dofs.index(node, name) for name in ("RX", "RY", "RZ")]
@@ -259,11 +307,27 @@ def _free_nodal_transform(
         subframe = frame[np.ix_(free_components, free_components)]
         transform[np.ix_(positions, positions)] = subframe
         if 2 in free_components:
-            candidates.append(positions[free_components.index(2)])
-    return transform.tocsr(), candidates
+            index = positions[free_components.index(2)]
+            candidates.append(index)
+            drill_by_node[node] = index
+            if node in folded:
+                protected.add(index)
+    for point in getattr(model, "concentrated_masses", ()):
+        if point.node not in drill_by_node:
+            continue
+        inertia = point.matrix()[3:, 3:]
+        if inertia.size:
+            director = directors[point.node]
+            if np.any(np.abs(director @ inertia) > tolerance * (np.abs(director) @ np.abs(inertia))):
+                protected.add(drill_by_node[point.node])
+    return transform.tocsr(), candidates, protected
 
 
-def _shell_node_directors(model: FiniteElementModel) -> dict[int, np.ndarray]:
+def _shell_node_directors(
+    model: FiniteElementModel, tolerance: float
+) -> tuple[dict[int, np.ndarray], set[int]]:
+    first: dict[int, np.ndarray] = {}
+    folded: set[int] = set()
     weighted: dict[int, np.ndarray] = {}
     for definition in model.elements:
         if definition.type not in {"MITC3", "MITC4"}:
@@ -282,6 +346,11 @@ def _shell_node_directors(model: FiniteElementModel) -> dict[int, np.ndarray]:
                 1.0e-30,
             )
         for node in definition.nodes:
+            # A common drilling axis must be normal to every incident
+            # facet. Test its tangent components, never 1 - cos(angle).
+            normal = first.setdefault(int(node), frame[2])
+            if np.linalg.norm(frame[:2] @ normal) > tolerance:
+                folded.add(int(node))
             weighted[int(node)] = weighted.get(int(node), np.zeros(3)) + weight * frame[2]
     directors: dict[int, np.ndarray] = {}
     for node, value in weighted.items():
@@ -289,7 +358,7 @@ def _shell_node_directors(model: FiniteElementModel) -> dict[int, np.ndarray]:
         if norm <= 1.0e-14:
             raise InputValidationError(f"Cannot construct a consistent shell nodal director at node {node}.")
         directors[node] = value / norm
-    return directors
+    return directors, folded
 
 
 def _positive_tolerance(model: FiniteElementModel, name: str, default: float) -> float:
@@ -347,21 +416,23 @@ class LazyCondensedStiffness(LinearOperator):
 def _diagnostics(
     candidates: list[int],
     massless: np.ndarray,
-    row_mass: np.ndarray,
-    reference: float,
+    ratios: np.ndarray,
+    protected: set[int],
     tolerance: float,
     stiffness: object,
     coupling_ratio: float = 0.0,
     *,
     lazy: bool = False,
 ) -> dict[str, object]:
-    candidate_ratios = [float(row_mass[index] / reference) for index in candidates]
+    candidate_ratios = [float(ratios[index]) for index in candidates]
     return {
         "strategy": "consistent_mass_static_drilling_condensation",
         "candidate_drilling_dof_count": len(candidates),
         "condensed_drilling_dof_count": int(massless.size),
         "retained_dof_count": int(stiffness.shape[0]),
         "drilling_mass_tolerance": tolerance,
+        "drilling_null_test": "two_sided_componentwise_projection",
+        "protected_inertial_rotation_count": len(protected),
         "maximum_candidate_mass_row_ratio": max(candidate_ratios, default=0.0),
         "condensed_mass_coupling_ratio": coupling_ratio,
         "condensed_stiffness_nnz": None if lazy else int(stiffness.nnz),
