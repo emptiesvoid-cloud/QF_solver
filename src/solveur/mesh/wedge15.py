@@ -74,6 +74,19 @@ def mesh_contract(points: np.ndarray, cells: Sequence[tuple[int, ...]]) -> dict[
     """Check complete incidences. This does not detect arbitrary geometric intersections."""
     if len(np.unique(points, axis=0)) != len(points):
         raise InputValidationError("WEDGE15_CONNECTIVITY: coincident node identities.")
+    for i, raw in enumerate(cells):
+        cell = connectivity(raw, len(points))
+        try:
+            affine_geometry(points[list(cell)])
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            raise InputValidationError(f"Element {i}: {exc}") from exc
+    return incidence(len(points), cells)
+
+
+def incidence(count: int, cells: Sequence[tuple[int, ...]]) -> dict[str, int]:
+    """Combinatorial checks only. These cannot admit geometry to a solver."""
+    if not cells:
+        raise InputValidationError("WEDGE15_CONNECTIVITY: expected at least one prism.")
     edges: dict[tuple[int, int], int] = {}
     owners: dict[int, tuple[int, int]] = {}
     corners: set[int] = set()
@@ -81,15 +94,11 @@ def mesh_contract(points: np.ndarray, cells: Sequence[tuple[int, ...]]) -> dict[
     faces: dict[frozenset[int], tuple[int, ...]] = {}
     paired: set[frozenset[int]] = set()
     for i, raw in enumerate(cells):
-        cell = connectivity(raw, len(points))
+        cell = connectivity(raw, count)
         key = frozenset(cell[:6])
         if key in elements:
             raise InputValidationError(f"WEDGE15_CONNECTIVITY: duplicate prism {i}.")
         elements.add(key)
-        try:
-            affine_geometry(points[list(cell)])
-        except (ValueError, np.linalg.LinAlgError) as exc:
-            raise InputValidationError(f"Element {i}: {exc}") from exc
         corners.update(cell[:6])
         for mid, (a, b) in zip(cell[6:], EDGES):
             edge = (min(cell[a], cell[b]), max(cell[a], cell[b]))
@@ -111,7 +120,7 @@ def mesh_contract(points: np.ndarray, cells: Sequence[tuple[int, ...]]) -> dict[
                 paired.add(identity)
     if corners.intersection(owners):
         raise InputValidationError("WEDGE15_INTERFACE: midpoint used as a corner.")
-    if len(corners) + len(owners) != len(points):
+    if len(corners) + len(owners) != count:
         raise InputValidationError("WEDGE15_CONNECTIVITY: unreferenced node.")
     return {"shared_tri6": sum(len(f) == 3 for f in paired),
             "shared_quad8": sum(len(f) == 4 for f in paired), "boundary_faces": len(faces) - len(paired)}
