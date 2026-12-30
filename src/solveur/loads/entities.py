@@ -108,7 +108,27 @@ class LineLoad:
     type: str = "line_load"
 
 
-DistributedLoad: TypeAlias = GravityLoad | BodyLoad | SurfaceLoad | Quad8NodalTraction | EdgeLoad | LineLoad
+@dataclass(frozen=True)
+class Wedge15NodalTraction:
+    """Global vectors in the outward TRI6 or QUAD8 loop of one WEDGE15 face."""
+
+    element: int
+    face: int
+    nodal_values: tuple[Vector3, ...]
+    type: str = field(default="surface_traction_nodal", init=False)
+
+    def __post_init__(self) -> None:
+        from solveur.loads.wedge15 import face_vectors
+        from solveur.mesh.wedge15 import integer
+
+        object.__setattr__(self, "element", integer(self.element, "element"))
+        object.__setattr__(self, "face", integer(self.face, "face", 5))
+        object.__setattr__(self, "nodal_values", face_vectors(self.face, self.nodal_values))
+
+
+DistributedLoad: TypeAlias = (
+    GravityLoad | BodyLoad | SurfaceLoad | Quad8NodalTraction | Wedge15NodalTraction | EdgeLoad | LineLoad
+)
 
 
 def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[DistributedLoad]:
