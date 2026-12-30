@@ -64,8 +64,8 @@ and unrelated top-level labels. A Gmsh mesh carrying node and element
 sections is compared by file digest. Repeated standalone geometry cannot
 demonstrate refinement by changing only the field. Opaque containers shared
 across runs require distinct verified fields. A header alone does not identify
-the geometry. No equivalence under node renumbering, unit changes or general
-geometry transformations is inferred. A source digest supplied without a
+the geometry. No equivalence under unit changes or general geometry
+transformations is inferred. A source digest supplied without a
 retained source is a claim about that source. It does not authenticate the
 producer.
 
@@ -74,6 +74,41 @@ detect an invented history with mutually consistent identifiers and sizes,
 recompute the mesh metric from an arbitrary model or establish chain of
 custody. For a certification decision, verify original results, jobs, mesh
 metrics, units and reduction methods independently.
+
+### Geometry carried by a benchmark model
+
+Both bundled importers retain the model that supplied the mesh. The
+cantilever route uses `source_model`. Torsion also supplies a separate
+`source_mesh`. Compare the raw `model_sha256` with the digest in the
+manifest. `model_support_sha256` identifies the mesh inside the model. A
+level can have two descriptions of its mesh. A support present in either
+role at another level cannot establish a second spatial resolution. A
+missing declared model leaves the observation unresolved. A mismatched
+digest invalidates the input.
+
+For QF TET4 models, the identity uses the node coordinates and the
+connectivity of the tetrahedra. It ignores element names, material labels,
+cell order and local vertex order. Sorting by XYZ handles a consistent
+renumbering of distinct nodes. Coincident nodes remain separate, with ties
+in input order. This comparison uses no geometric tolerance. It checks
+reuse, not element quality or orientation. Other cell formats keep the
+ordered JSON representation described above.
+
+For example, consider three tip displacement errors of 1/4, 1/16 and 1/64.
+Pairing them with declared axial steps of 4, 2 and 1 m gives a slope of
+two. If all three retained models contain the same 4 m discretization,
+there is only one resolution. The slope is unavailable even when the
+displacements and all three result files differ. Repeating a status-only
+JSON is admissible when the retained supports and measured fields are
+genuinely distinct.
+
+The importer reads the size convention from the benchmark summary.
+Distinct support digests alone do not prove the reported size, common
+physical domain, consistent units or authenticity of the computation.
+Check those against the study protocol and primary files. The software
+fixtures use the longitudinal step of a fixed triangular bar. They are
+synthetic observations for the two import routes, with no mechanical
+accuracy claim for the bar or the reference solutions.
 
 ## Callback and replay contracts
 

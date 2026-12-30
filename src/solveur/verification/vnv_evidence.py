@@ -104,6 +104,9 @@ def _source_payload(
         raise InputValidationError("Source manifest changed during observation binding.")
     if "benchmark_id" not in manifest:
         return primary, None
+    benchmark_id = manifest["benchmark_id"]
+    if not isinstance(benchmark_id, str) or not benchmark_id.strip():
+        raise InputValidationError("Invalid benchmark identifier.")
     levels = manifest.get("levels")
     if not isinstance(levels, list) or not all(isinstance(item, dict) for item in levels):
         raise InputValidationError("Invalid benchmark source inventory.")
@@ -119,8 +122,14 @@ def _source_payload(
     for key in ("source_mesh", "source_model", "source_setup"):
         names = (key + "_sha256", key.removeprefix("source_") + "_sha256")
         expected = [entry[name] for name in names if name in entry]
-        if key == "source_mesh" and expected and key not in digests:
-            issues.append(f"{level} benchmark mesh missing from observation")
+        role = key.removeprefix("source_")
+        declared = bool(expected) or key in entry or role in entry
+        if key == "source_model" and benchmark_id in {
+            "BM-SOL-CANTILEVER-001", "BM-SOL-TET4-TORSION-001"
+        }:
+            declared = True
+        if key in ("source_mesh", "source_model") and declared and key not in digests:
+            issues.append(f"{level} benchmark {role} missing from observation")
         if key in digests and (not expected or any(value != digests[key] for value in expected)):
             raise InputValidationError(f"Benchmark {key} digest differs from the declared level.")
     field = entry.get("source_vtu_sha256")
@@ -142,6 +151,26 @@ def _support_number(token: str) -> int | float:
     return int(value) if value.is_integer() else value
 
 
+def _tet4_support(nodes: list[Any], cells: list[Any]) -> list[Any] | None:
+    """Identify a linear tetrahedral mesh independently of numbering and material tags."""
+    if not all(
+        isinstance(node, list) and len(node) == 3 and all(type(x) in (float, int) for x in node)
+        for node in nodes
+    ):
+        return None
+    # Compare incidence on the sorted node list, preserving coincident nodes
+    # individually. No equivalence under a coordinate tolerance is assumed.
+    order = sorted(range(len(nodes)), key=nodes.__getitem__)
+    rank = {old: new for new, old in enumerate(order)}
+    connectivity = []
+    for item in cells:
+        cell = item.get("nodes")
+        if not isinstance(cell, list) or len(cell) != 4 or any(type(i) is not int or i not in rank for i in cell):
+            return None
+        connectivity.append(sorted(rank[i] for i in cell))
+    return [[nodes[i] for i in order], sorted(connectivity)]
+
+
 def _support_digest(result: VnvNormalizedResult, key: str, digest: str) -> str | None:
     """Bind recognizable content independently of JSON layout and producer labels."""
     path = result.artifacts[key]
@@ -160,15 +189,22 @@ def _support_digest(result: VnvNormalizedResult, key: str, digest: str) -> str |
         data = json.loads(raw, object_pairs_hook=_unique_pairs, parse_float=_support_number, parse_constant=_json_number)
     except (ValueError, RecursionError) as exc:
         raise InputValidationError(f"Malformed QF {key} {path}: {exc}") from exc
-    if key == "source_mesh":
+    if key in ("source_mesh", "source_model"):
         # h is defined by the study protocol, not necessarily by edge lengths.
         nodes = data.get("nodes")
         if not isinstance(nodes, list) or not nodes:
             return None
-        for name in ("segments", "elements", "cells", "connectivity"):
+        for name in ("elements", "cells", "connectivity", "segments"):
             cells = data.get(name)
             if isinstance(cells, list) and cells:
-                data = [nodes, cells]
+                # A material, region name or element label is not a refinement.
+                # Compare the same connectivity representation in either role.
+                if all(isinstance(c, dict) and str(c.get("type", "")).upper() == "TET4" for c in cells):
+                    data = _tet4_support(nodes, cells)
+                    if data is None:
+                        return None
+                else:
+                    data = [nodes, cells]
                 break
         else:
             return None
@@ -201,12 +237,14 @@ def observation_check(
         elif observed != level.characteristic_size:
             raise InputValidationError(f"Mesh size does not match study level {tag!r} for qf.")
         mesh = digests.get("source_mesh")
-        claimed = _source_field(qf, "source_mesh_sha256")
-        if claimed is not None:
-            if mesh is None:
-                issues.append(f"{tag} declared source mesh digest without its artifact")
-            elif claimed != mesh:
-                raise InputValidationError(f"Unmatched source mesh digest at {tag!r}.")
+        model = digests.get("source_model")
+        for role, actual in (("mesh", mesh), ("model", model)):
+            claimed = _source_field(qf, f"source_{role}_sha256")
+            if claimed is not None:
+                if actual is None:
+                    issues.append(f"{tag} declared source {role} digest without its artifact")
+                elif claimed != actual:
+                    raise InputValidationError(f"Unmatched source {role} digest at {tag!r}.")
         observation = _source_field(qf, "observation_id")
         mesh_id = _source_field(qf, "mesh_id")
         primary, field = _source_payload(qf, tag, digests, issues)
@@ -223,6 +261,9 @@ def observation_check(
         # A new producer label or primary JSON layout cannot turn the
         # same mesh and field into independent refinement evidence.
         support = _support_digest(qf, "source_mesh", mesh) if mesh else None
+        model_support = _support_digest(qf, "source_model", model) if model else None
+        if model and not model_support and not support:
+            issues.append(f"{tag} no recognizable mesh in supplied model or mesh")
         raw_result = digests.get("source_result")
         content = _support_digest(qf, "source_result", raw_result) if raw_result else None
         if mesh:
@@ -230,8 +271,11 @@ def observation_check(
             if previous and (field is None or None in previous or field in previous):
                 issues.append(f"{tag} reused mesh without a distinct verified field")
             previous.add(field)
-        if support:
-            keys.append(("mesh geometry", support))
+        # A model and a mesh may describe the same level. Count that support
+        # once here, but compare both roles against every other level.
+        for geometry in dict.fromkeys((support, model_support)):
+            if geometry:
+                keys.append(("mesh geometry", geometry))
         if primary:
             keys.append(("source payload", primary, field or ""))
         if content:
@@ -243,7 +287,8 @@ def observation_check(
         records.append({
             "level": tag, "case_id": qf.case_id, "run_id": run, "observation_id": observation,
             "observed_h": observed, "mesh": qf.mesh, "mesh_id": mesh_id, "mesh_sha256": mesh,
-            "mesh_support_sha256": support, "result_content_sha256": content,
+            "mesh_support_sha256": support, "model_sha256": model,
+            "model_support_sha256": model_support, "result_content_sha256": content,
             "qf_sha256": qf.source_sha256, "source_result_sha256": primary, "source_vtu_sha256": field,
             "units_system": qf.units_system,
             "quantities": {k: {"value": v.value, "unit": v.unit} for k, v in qf.quantities.items()},
