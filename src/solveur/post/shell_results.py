@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from math import isfinite
+
 import numpy as np
 
 from solveur.elements.shell.mitc4 import ShellMaterial
@@ -156,7 +158,13 @@ def laminate_ply_results(
 def laminate_failure_summary(
     ply_results: list[dict[str, object]],
 ) -> dict[str, object] | None:
+    """Keep the peak-index site and first proportional limit separate.
+
+    The legacy ply fields locate the maximum current index. Ties use the
+    first point in recovery order. A zero load has no finite reserve site.
+    """
     critical: dict[str, dict[str, object]] = {}
+    minima: dict[str, float] = {}
     for point in ply_results:
         indices = point.get("failure_indices")
         if not isinstance(indices, dict):
@@ -165,16 +173,29 @@ def laminate_failure_summary(
             if not isinstance(raw, dict):
                 continue
             index = float(raw["index"])
-            if criterion not in critical or index > float(critical[criterion]["index"]):
-                critical[criterion] = {
-                    "index": index,
-                    "reserve_factor": raw.get("reserve_factor"),
-                    "passed": bool(raw["passed"]),
-                    "ply_index": int(point["ply_index"]),
-                    "ply_name": str(point["ply_name"]),
-                    "location": str(point["location"]),
-                    "z": float(point["z"]),
-                }
+            if not isfinite(index):
+                raise ValueError("A laminate failure index must be finite.")
+            site = {
+                "ply_index": int(point["ply_index"]),
+                "ply_name": str(point["ply_name"]),
+                "location": str(point["location"]),
+                "z": float(point["z"]),
+            }
+            item = critical.setdefault(criterion, {"reserve_factor": None, "reserve_location": None})
+            if "index" not in item or index > float(item["index"]):
+                item.update(site)
+                item.update(index=index, passed=bool(raw["passed"]))
+            rf = raw.get("reserve_factor")
+            if rf is None:
+                if index != 0.0:
+                    raise ValueError("A nonzero laminate failure index requires a reserve factor.")
+                continue
+            reserve = float(rf)
+            if not isfinite(reserve) or reserve <= 0.0:
+                raise ValueError("A finite reserve factor must be positive.")
+            if criterion not in minima or reserve < minima[criterion]:
+                minima[criterion] = reserve
+                item.update(reserve_factor=reserve, reserve_location=site)
     if not critical:
         return None
     return {
