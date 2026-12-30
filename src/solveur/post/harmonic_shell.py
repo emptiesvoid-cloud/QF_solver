@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, TypeAlias
 
 import numpy as np
 
@@ -19,7 +19,7 @@ from solveur.materials.laminate import LaminateShellMaterial
 NATURAL_NODE_COORDINATES = ((-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0))
 MITC3_NATURAL_NODE_COORDINATES = ((0.0, 0.0), (1.0, 0.0), (0.0, 1.0))
 STRESS_COMPONENTS = ("S11", "S22", "S12")
-ShellLikeMaterial = ShellMaterial | LaminateShellMaterial
+ShellLikeMaterial: TypeAlias = ShellMaterial | LaminateShellMaterial
 
 
 class HarmonicShellStressPostProcessor:
@@ -66,7 +66,7 @@ class HarmonicShellStressPostProcessor:
             material = MaterialFactory.create(model.materials[definition.material])
             if not isinstance(material, (ShellMaterial, LaminateShellMaterial)):
                 continue
-            element, frame, coords_2d, local_u, global_u, coords = _local_state(
+            element, material, frame, coords_2d, local_u, global_u, coords = _local_state(
                 model,
                 dofs,
                 response,
@@ -124,7 +124,7 @@ class HarmonicShellStressPostProcessor:
             material = MaterialFactory.create(model.materials[definition.material])
             if not isinstance(material, (ShellMaterial, LaminateShellMaterial)):
                 continue
-            element, frame, coords_2d, local_u, global_u, coords = _local_state(
+            element, material, frame, coords_2d, local_u, global_u, coords = _local_state(
                 model,
                 dofs,
                 response,
@@ -188,7 +188,8 @@ def _local_state(
     nodes: tuple[int, ...],
     material: ShellLikeMaterial,
     element_type: str,
-) -> tuple[object, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[object, ShellLikeMaterial, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Return one facet-oriented section for kinematics, faces, plies and probes."""
     element = Mitc3ShellElement(material) if element_type == "MITC3" else MITC4Element(material)
     coords = model.nodes[list(nodes)]
     frame, coords_2d = element.project_to_local_midplane(coords)
@@ -202,7 +203,7 @@ def _local_state(
         element_dofs.extend(dofs.node_indices(node, spec.dofs))
     global_u = np.asarray(response[element_dofs], dtype=complex)
     local_u = transform @ global_u
-    return element, frame, coords_2d, local_u, global_u, coords
+    return element, material, frame, coords_2d, local_u, global_u, coords
 
 
 def _face_stress(
