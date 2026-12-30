@@ -257,7 +257,24 @@ def test_only_executor_failures_can_meet_the_legacy_contract():
 
         return execute
 
-    assert runner.run(contract, exception("EXPECTED")).verdict == "EXPECTED_FAILURE_PASS"
+    from solveur.verification.v2.runner import VnvExecutionError
+
+    # Archive readability does not make an untyped message a mechanical rejection.
+    for exc in (
+        KeyError("EXPECTED"),
+        RuntimeError("EXPECTED"),
+        VnvExecutionError(stage="load", reason="EXPECTED", error_code="GEOMETRY"),
+        VnvExecutionError(stage="geometry", reason="EXPECTED", error_code="OTHER"),
+    ):
+        def fail_before_proof(_):
+            raise exc
+
+        evidence = runner.run(contract, fail_before_proof)
+        assert evidence.verdict == "INVALID_EVIDENCE"
+        assert evidence.failure_reason == str(exc)
+        assert replay_case(contract, fail_before_proof, evidence, source_sha="1234567")[:2] == (
+            False, "INVALID_EVIDENCE"
+        )
     assert runner.run(contract, exception("UNEXPECTED")).verdict == "INVALID_EVIDENCE"
     malformed = {**contract, "expected_failure": "observables"}
     assert runner.run(malformed, lambda _: {}).verdict == "INVALID_EVIDENCE"

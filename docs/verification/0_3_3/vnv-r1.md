@@ -135,9 +135,11 @@ make invalid evidence valid.
 
 Once a caller has converted duplicate entries into an ordinary dictionary,
 overwritten entries are unrecoverable. Use the strict JSON reader at the
-original boundary. Legacy schema-1 expected failures still match textual
-messages. Reserve structured schema-2 expectations for identifying a stage,
-error type and reason in new campaigns.
+original boundary. Legacy schema-1 archives remain readable. A new execution with a text-only
+expectation retains the exception message as INVALID_EVIDENCE, even for an
+exact match. A replay of an old favourable record cannot attest to a physical
+rejection. Use a schema-2 contract identifying stage, exception type, reason
+and the expected code. Recheck that the intended guard actually ran.
 
 ## Named checks
 

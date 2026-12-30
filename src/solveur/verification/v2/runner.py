@@ -413,11 +413,9 @@ class VnvRunner:
             ):
                 failure_reason = str(getattr(exc, "reason", failure_reason))
                 verdict = "EXPECTED_FAILURE_PASS"
-            elif isinstance(case.expected_failure, str) and re.search(
-                rf"(?<!\w){re.escape(case.expected_failure)}(?!\w)", failure_reason
-            ):
-                verdict = "EXPECTED_FAILURE_PASS"
             else:
+                # Schema-1 text can match a loader error before any mechanical
+                # guard. Preserve the reason without endorsing its origin.
                 verdict = "FAIL" if case.expected_failure is None else "INVALID_EVIDENCE"
         else:
             # Malformed output is never a successful expected *executor* failure.
