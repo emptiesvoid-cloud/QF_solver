@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1010" viewBox="0 0 1360 1010" role="img" aria-labelledby="title desc">
+<title id="title">WEDGE15 · Reference prism</title>
+<desc id="desc">Fifteen nodes, two TRI6 and three QUAD8 faces. Dashed edges are hidden.</desc>
+<rect width="1360" height="1010" fill="#fcfcfa"/><g font-family="Segoe UI, Arial, sans-serif">
+<text x="58" y="54" text-anchor="start" font-size="19" font-weight="700" fill="#00796E">QF SOLVER    /    0.3.3     •     A2</text>
+<text x="57" y="114" text-anchor="start" font-size="54" font-weight="700" fill="#163854">WEDGE15</text>
+<text x="351" y="110" text-anchor="start" font-size="34" font-weight="500" fill="#163854">Reference prism</text>
+<text x="1300" y="106" text-anchor="end" font-size="26" font-weight="700" fill="#00796E">45 DOF</text>
+<line x1="58" y1="144" x2="1302" y2="144" stroke="#adc4c8" stroke-width="2" stroke-dasharray="none"/>
+<line x1="767" y1="183" x2="767" y2="949" stroke="#c4d2d7" stroke-width="1.5" stroke-dasharray="none"/>
+<polygon points="664,763 108,791 108,389 664,361" fill="#dcecef"/>
+<polygon points="340,259 664,361 108,389" fill="#b2ddd3"/>
+<line x1="340" y1="661" x2="664" y2="763" stroke="#486378" stroke-width="2.4" stroke-dasharray="9 8"/>
+<line x1="664" y1="763" x2="108" y2="791" stroke="#163854" stroke-width="3.2" stroke-dasharray="none"/>
+<line x1="108" y1="791" x2="340" y2="661" stroke="#486378" stroke-width="2.4" stroke-dasharray="9 8"/>
+<line x1="340" y1="259" x2="664" y2="361" stroke="#163854" stroke-width="3.2" stroke-dasharray="none"/>
+<line x1="664" y1="361" x2="108" y2="389" stroke="#163854" stroke-width="3.2" stroke-dasharray="none"/>
+<line x1="108" y1="389" x2="340" y2="259" stroke="#163854" stroke-width="3.2" stroke-dasharray="none"/>
+<line x1="340" y1="661" x2="340" y2="259" stroke="#486378" stroke-width="2.4" stroke-dasharray="9 8"/>
+<line x1="664" y1="763" x2="664" y2="361" stroke="#163854" stroke-width="3.2" stroke-dasharray="none"/>
+<line x1="108" y1="791" x2="108" y2="389" stroke="#163854" stroke-width="3.2" stroke-dasharray="none"/>
+<circle cx="340" cy="661" r="19.5" fill="#163854" stroke="white" stroke-width="2.8"/>
+<text x="340" y="667.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">1</text>
+<circle cx="664" cy="763" r="19.5" fill="#163854" stroke="white" stroke-width="2.8"/>
+<text x="664" y="769.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">2</text>
+<circle cx="108" cy="791" r="19.5" fill="#163854" stroke="white" stroke-width="2.8"/>
+<text x="108" y="797.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">3</text>
+<circle cx="340" cy="259" r="19.5" fill="#163854" stroke="white" stroke-width="2.8"/>
+<text x="340" y="265.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">4</text>
+<circle cx="664" cy="361" r="19.5" fill="#163854" stroke="white" stroke-width="2.8"/>
+<text x="664" y="367.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">5</text>
+<circle cx="108" cy="389" r="19.5" fill="#163854" stroke="white" stroke-width="2.8"/>
+<text x="108" y="395.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">6</text>
+<circle cx="502.0" cy="712.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="502.0" y="718.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">7</text>
+<circle cx="386.0" cy="777.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="386.0" y="783.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">8</text>
+<circle cx="224.0" cy="726.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="224.0" y="732.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">9</text>
+<circle cx="502.0" cy="310.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="502.0" y="316.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">10</text>
+<circle cx="386.0" cy="375.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="386.0" y="381.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">11</text>
+<circle cx="224.0" cy="324.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="224.0" y="330.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">12</text>
+<circle cx="340.0" cy="460.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="340.0" y="466.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">13</text>
+<circle cx="664.0" cy="562.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="664.0" y="568.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">14</text>
+<circle cx="108.0" cy="590.0" r="19.5" fill="#00796E" stroke="white" stroke-width="2.8"/>
+<text x="108.0" y="596.6" text-anchor="middle" font-size="18.6" font-weight="700" fill="#FFFFFF">15</text>
+<line x1="340" y1="236" x2="340" y2="179" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="340" y1="179" x2="345.0" y2="189.0" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="340" y1="179" x2="335.0" y2="189.0" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="356" y="181" text-anchor="middle" font-size="23" font-weight="700" fill="#00796E">t</text>
+<line x1="683" y1="367" x2="731" y2="382" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="731" y1="382" x2="719.96382525397" y2="383.7896499588157" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="731" y1="382" x2="722.9465751853295" y2="374.24485017846536" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="731" y="409" text-anchor="middle" font-size="23" font-weight="700" fill="#00796E">r</text>
+<line x1="91" y1="402" x2="48" y2="426" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="48" y1="426" x2="54.29514622382844" y2="416.7603498972841" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="48" y1="426" x2="59.16880781646981" y2="425.4923269174332" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="48" y="453" text-anchor="middle" font-size="23" font-weight="700" fill="#00796E">s</text>
+<text x="107" y="244" text-anchor="start" font-size="21" font-weight="600" fill="#486378">t = +1</text>
+<text x="142" y="690" text-anchor="start" font-size="21" font-weight="600" fill="#486378">t = −1</text>
+<text x="490" y="563" text-anchor="middle" font-size="22" font-weight="600" fill="#486378">QUAD8  ·  F4</text>
+<text x="407" y="329" text-anchor="middle" font-size="18" font-weight="600" fill="#00796E">TRI6  ·  F2</text>
+<text x="58" y="877" text-anchor="start" font-size="21" font-weight="700" fill="#163854">●  Vertices  1–6</text>
+<text x="300" y="877" text-anchor="start" font-size="21" font-weight="700" fill="#00796E">●  Edge midpoints  7–15</text>
+<text x="58" y="922" text-anchor="start" font-size="19" font-weight="400" fill="#486378">The three hidden edges are dashed.</text>
+<text x="810" y="201" text-anchor="start" font-size="27" font-weight="700" fill="#163854">Natural coordinates</text>
+<text x="810" y="242" text-anchor="start" font-size="21" font-weight="400" fill="#486378">r ≥ 0     s ≥ 0     r + s ≤ 1     −1 ≤ t ≤ 1</text>
+<text x="810" y="295" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">(r, s)</text>
+<text x="996" y="295" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">t = −1</text>
+<text x="1104" y="295" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">t = 0</text>
+<text x="1217" y="295" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">t = +1</text>
+<line x1="810" y1="310" x2="1300" y2="310" stroke="#d5e0e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="810" y="338" text-anchor="start" font-size="21" font-weight="400" fill="#13334C">(0, 0)</text>
+<text x="1024" y="338" text-anchor="middle" font-size="21" font-weight="600" fill="#163854">1</text>
+<text x="1126" y="338" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">13</text>
+<text x="1247" y="338" text-anchor="middle" font-size="21" font-weight="600" fill="#163854">4</text>
+<line x1="810" y1="354" x2="1300" y2="354" stroke="#d5e0e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="810" y="382" text-anchor="start" font-size="21" font-weight="400" fill="#13334C">(1, 0)</text>
+<text x="1024" y="382" text-anchor="middle" font-size="21" font-weight="600" fill="#163854">2</text>
+<text x="1126" y="382" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">14</text>
+<text x="1247" y="382" text-anchor="middle" font-size="21" font-weight="600" fill="#163854">5</text>
+<line x1="810" y1="398" x2="1300" y2="398" stroke="#d5e0e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="810" y="426" text-anchor="start" font-size="21" font-weight="400" fill="#13334C">(0, 1)</text>
+<text x="1024" y="426" text-anchor="middle" font-size="21" font-weight="600" fill="#163854">3</text>
+<text x="1126" y="426" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">15</text>
+<text x="1247" y="426" text-anchor="middle" font-size="21" font-weight="600" fill="#163854">6</text>
+<line x1="810" y1="442" x2="1300" y2="442" stroke="#d5e0e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="810" y="470" text-anchor="start" font-size="21" font-weight="400" fill="#13334C">(½, 0)</text>
+<text x="1024" y="470" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">7</text>
+<text x="1126" y="470" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">—</text>
+<text x="1247" y="470" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">10</text>
+<line x1="810" y1="486" x2="1300" y2="486" stroke="#d5e0e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="810" y="514" text-anchor="start" font-size="21" font-weight="400" fill="#13334C">(½, ½)</text>
+<text x="1024" y="514" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">8</text>
+<text x="1126" y="514" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">—</text>
+<text x="1247" y="514" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">11</text>
+<line x1="810" y1="530" x2="1300" y2="530" stroke="#d5e0e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="810" y="558" text-anchor="start" font-size="21" font-weight="400" fill="#13334C">(0, ½)</text>
+<text x="1024" y="558" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">9</text>
+<text x="1126" y="558" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">—</text>
+<text x="1247" y="558" text-anchor="middle" font-size="21" font-weight="600" fill="#00796E">12</text>
+<text x="810" y="636" text-anchor="start" font-size="25" font-weight="700" fill="#163854">Outward face ordering</text>
+<text x="810" y="684" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">F1</text>
+<text x="874" y="684" text-anchor="start" font-size="21" font-weight="500" fill="#163854">1  3  2     /     9  8  7</text>
+<text x="810" y="729" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">F2</text>
+<text x="874" y="729" text-anchor="start" font-size="21" font-weight="500" fill="#163854">4  5  6     /     10  11  12</text>
+<text x="810" y="774" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">F3</text>
+<text x="874" y="774" text-anchor="start" font-size="21" font-weight="500" fill="#163854">1  2  5  4     /     7  14  10  13</text>
+<text x="810" y="819" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">F4</text>
+<text x="874" y="819" text-anchor="start" font-size="21" font-weight="500" fill="#163854">2  3  6  5     /     8  15  11  14</text>
+<text x="810" y="864" text-anchor="start" font-size="20" font-weight="700" fill="#00796E">F5</text>
+<text x="874" y="864" text-anchor="start" font-size="21" font-weight="500" fill="#163854">3  1  4  6     /     9  13  12  15</text>
+<text x="810" y="922" text-anchor="start" font-size="19" font-weight="400" fill="#486378">Corners  /  midpoints in matching order</text>
+</g></svg>
