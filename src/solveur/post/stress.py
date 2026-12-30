@@ -54,6 +54,9 @@ from solveur.post.solid_results import hex8_result as _hex8_result
 from solveur.post.solid_results import hex8_eas_experimental_result as _hex8_eas_experimental_result
 from solveur.post.solid_results import hex20_result as _hex20_result
 from solveur.post.solid_results import wedge6_result as _wedge6_result
+from solveur.core.errors import InputValidationError
+from solveur.post.wedge15 import wedge15_result
+from solveur.mesh.wedge15 import require_model as require_prism_model
 from solveur.post.solid_results import pyramid5_result as _pyramid5_result
 from solveur.post.solid_results import tet10_result
 from solveur.post.solid_recovery import (
@@ -108,6 +111,7 @@ class StressPostProcessor:
         if model.analysis.type not in {"nonlinear_static", "geometric_nonlinear_static"}:
             require_linear_solid_response(model)
         require_hex8_eas_scope(model)
+        require_prism_model(model)
         for index, definition in enumerate(model.elements):
             spec = ElementRegistry.get(definition.type)
             edofs = []
@@ -196,6 +200,10 @@ class StressPostProcessor:
                 results.append(
                     _hex20_result(index, definition.type, definition.nodes, material, coords, local_u, states)
                 )
+            elif definition.type == "WEDGE15":
+                if states is not None:
+                    raise InputValidationError("WEDGE15_SCOPE: nonlinear state recovery is unsupported.")
+                results.append(wedge15_result(index, definition.nodes, material, coords, local_u))
             elif definition.type == "WEDGE6" and isinstance(material, SolidConstitutiveMaterial):
                 results.append(
                     _wedge6_result(index, definition.type, definition.nodes, material, coords, local_u, states)
