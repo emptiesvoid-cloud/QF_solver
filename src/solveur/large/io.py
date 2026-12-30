@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -29,19 +32,31 @@ def load_large_model(path: str | Path) -> LargeModel:
 def save_large_model(model: LargeModel, path: str | Path) -> Path:
     """Save a large-scale model to HDF5 or NPZ."""
     target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.suffix.lower() in {".h5", ".hdf5"}:
-        _save_hdf5(model, target)
-    elif target.suffix.lower() == ".npz":
-        _save_npz(model, target)
-    else:
+    suffix = target.suffix.lower()
+    if suffix not in {".h5", ".hdf5", ".npz"}:
         raise InputValidationError(f"Unsupported large model format {target.suffix!r}; expected .h5, .hdf5 or .npz.")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Serialize completely on the target volume. Never truncate an existing
+    # artifact if the codec fails, including on an optional HDF5 dependency.
+    with tempfile.NamedTemporaryFile(dir=target.parent, suffix=suffix, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        if suffix == ".npz":
+            _save_npz(model, temporary)
+        else:
+            _save_hdf5(model, temporary)
+        os.replace(temporary, target)
+    finally:
+        temporary.unlink(missing_ok=True)
     return target
 
 
 def convert_model_to_large(input_path: str | Path, output_path: str | Path) -> LargeModel:
     """Convert a standard JSON model to large-scale HDF5/NPZ format."""
-    model = JsonModelReader().read(input_path)
+    source, target = Path(input_path), Path(output_path)
+    if source.resolve() == target.resolve() or (source.exists() and target.exists() and source.samefile(target)):
+        raise InputValidationError("Conversion requires a different destination from the source model.")
+    model = JsonModelReader().read(source)
     large = from_finite_element_model(model)
     save_large_model(large, output_path)
     return large
@@ -64,30 +79,51 @@ def from_finite_element_model(model: FiniteElementModel) -> LargeModel:
     load_components = [component_from_dof(load.dof) for load in model.loads]
     load_values = [float(load.value) for load in model.loads]
     return LargeModel(
-        nodes=np.asarray(model.nodes, dtype=float),
+        nodes=np.array(model.nodes, dtype=float, copy=True),
         tet4=tet4,
         material_ids=material_ids,
-        materials=model.materials,
+        materials=deepcopy(model.materials),
         material_names=material_names,
         fixed_nodes=np.asarray(fixed_nodes, dtype=np.int64),
         fixed_components=np.asarray(fixed_components, dtype=np.int8),
         load_nodes=np.asarray(load_nodes, dtype=np.int64),
         load_components=np.asarray(load_components, dtype=np.int8),
         load_values=np.asarray(load_values, dtype=float),
-        analysis={"type": model.analysis.type, "method": model.analysis.method, "parameters": model.analysis.parameters},
+        analysis={
+            "type": model.analysis.type,
+            "method": model.analysis.method,
+            "parameters": deepcopy(model.analysis.parameters),
+        },
         schema_version=model.schema_version,
-        units=model.units,
+        units=deepcopy(model.units),
         verification_profile=model.verification_profile,
     )
+
+
+# The large v1 file has no records for these entities. In particular, a
+# static analysis is not permission to discard inertia or a constraint.
+_UNREPRESENTED = (
+    "distributed_loads",
+    "springs",
+    "concentrated_masses",
+    "multipoint_constraints",
+    "rbe2",
+    "rbe3",
+    "contacts",
+    "connectors",
+)
 
 
 def _validate_large_scope(model: FiniteElementModel) -> None:
     if model.analysis.type != "linear_static":
         raise InputValidationError("Large-scale v1 supports only linear_static analysis.")
-    if model.distributed_loads:
-        raise InputValidationError(
-            "Large-scale v1 does not support distributed loads; conversion would lose load data."
-        )
+    for name in _UNREPRESENTED:
+        entries = getattr(model, name, ())
+        if not isinstance(entries, (tuple, list)) or entries:
+            label = "distributed loads" if name == "distributed_loads" else name
+            raise InputValidationError(
+                f"Large-scale v1 does not support {label}. Conversion would lose mechanical data ({name})."
+            )
     for index, element in enumerate(model.elements):
         if element.type != "TET4":
             raise InputValidationError(
