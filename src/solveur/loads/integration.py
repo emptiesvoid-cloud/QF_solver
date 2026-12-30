@@ -362,16 +362,29 @@ def _tet10_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
 
 
 def _hex8_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndarray:
-    require_positive_jacobian(coords)
+    coords = np.asarray(coords, dtype=float)
+    force_density = np.asarray(force_density, dtype=float)
+    if coords.shape != (8, 3) or not np.all(np.isfinite(coords)):
+        raise InputValidationError("HEX8 body load requires eight finite nodal coordinates.")
+    if force_density.shape != (3,) or not np.all(np.isfinite(force_density)):
+        raise InputValidationError("HEX8 body load requires three finite force-density components.")
+    try:
+        # Keep the element's relative test and its closed-cube certificate.
+        Hex8Element.validate_geometry(coords)
+    except (ValueError, ArithmeticError) as exc:
+        raise InputValidationError(f"Invalid HEX8 Jacobian during body load integration. {exc}") from exc
     local = np.zeros(24, dtype=float)
     for point in Hex8Element.integration_points:
         weight = 1.0
         shape = Hex8Element.shape_functions(point)
         determinant = Hex8Element.jacobian_determinant(coords, point)
-        if determinant <= 1.0e-14:
+        # As for HEX20, reject weights too small for normal precision.
+        if not np.isfinite(determinant) or determinant < np.finfo(float).tiny:
             raise InputValidationError(f"Invalid HEX8 Jacobian {determinant:.6e} during body load integration.")
         for node, value in enumerate(shape):
             local[3 * node : 3 * node + 3] += weight * determinant * value * force_density
+    if not np.all(np.isfinite(local)):
+        raise InputValidationError("HEX8 body load integration produced non-finite nodal values.")
     return local
 
 
@@ -382,13 +395,17 @@ def _hex20_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
         raise InputValidationError("HEX20 body load requires twenty finite nodal coordinates.")
     if force_density.shape != (3,) or not np.all(np.isfinite(force_density)):
         raise InputValidationError("HEX20 body load requires three finite force-density components.")
-    require_positive_jacobian(coords)
+    try:
+        # HEX20 uses det(J / ||J||_2) and checks raw representability.
+        Hex20Element.validate_geometry(coords)
+    except (ValueError, ArithmeticError) as exc:
+        raise InputValidationError(f"Invalid HEX20 Jacobian during body load integration. {exc}") from exc
     local = np.zeros(60, dtype=float)
     for point, weight in zip(Hex20Element.integration_points, Hex20Element.integration_weights):
         shape = Hex20Element.shape_functions(point)
         with np.errstate(over="ignore", invalid="ignore", under="ignore"):
             determinant = Hex20Element.jacobian_determinant(coords, point)
-        if not np.isfinite(determinant) or determinant <= 1.0e-14:
+        if not np.isfinite(determinant) or determinant < np.finfo(float).tiny:
             raise InputValidationError(f"Invalid HEX20 Jacobian {determinant:.6e} during body load integration.")
         with np.errstate(over="ignore", invalid="ignore", under="ignore"):
             for node, value in enumerate(shape):
