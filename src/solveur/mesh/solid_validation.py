@@ -12,6 +12,7 @@ from solveur.elements.solid.hex_jacobian import hex_jacobian_status
 from solveur.elements.solid.hex8_eas_experimental import Hex8EASExperimentalElement
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.mesh.quality import MeshQuality
+from solveur.elements.solid.wedge15_reference import affine_geometry
 from solveur.mesh.quality_contract import assess_element, wedge6_jacobian_certificate
 
 
@@ -19,6 +20,17 @@ def quality_details(
     index: int, element_type: str, coords: np.ndarray
 ) -> tuple[dict[str, Any], list[str]] | None:
     """Return family-specific details that need more than the legacy metrics."""
+    if element_type == "WEDGE15":
+        try:
+            jac, determinant = affine_geometry(coords)
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            return {"index": index, "type": element_type, "jacobian_certificate": "UNRESOLVED"}, [str(exc)]
+        return {
+            "index": index, "type": element_type, "jacobian_certificate": "AFFINE_POSITIVE",
+            "constant_detJ": determinant, "jacobian_condition": float(np.linalg.cond(jac)),
+            "geometry_contract": "exact_binary64_translates_and_midpoints",
+            "integration_rule": "TRI6_DEG4_X_GAUSS3", "qualification": False,
+        }, []
     if element_type == "WEDGE6":
         assessment = assess_element(index, element_type, coords)
         warnings = [f"Element {index}: {warning}." for warning in assessment.warnings]
@@ -61,6 +73,12 @@ def quality_details(
 
 def geometry_error(index: int, element_type: str, coords: np.ndarray) -> str | None:
     """Return a portable geometry error for supported solid families, if any."""
+    if element_type == "WEDGE15":
+        try:
+            affine_geometry(coords)
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            return f"Element {index}: {exc}"
+        return None
     if element_type == "WEDGE6":
         try:
             certificate = wedge6_jacobian_certificate(coords)
@@ -95,7 +113,7 @@ def maximum_surface_face(element_type: str) -> int | None:
         return 5
     if element_type in {"TET4", "TET10"}:
         return 3
-    if element_type == "WEDGE6":
+    if element_type in {"WEDGE6", "WEDGE15"}:
         return 4
     if element_type == "PYRAMID5":
         return 4
