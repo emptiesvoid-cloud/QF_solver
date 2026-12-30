@@ -22,7 +22,7 @@ from solveur.io.manifest import (
 )
 from solveur.paths import project_root
 from solveur.verification.vnv_comparison import metric_error, order_fit
-from solveur.verification.vnv_evidence import bind_oracle, convergence_ids, required_ids, source_check
+from solveur.verification.vnv_evidence import bind_oracle, convergence_ids, observation_check, required_ids, source_check
 from solveur.verification.vnv_report import write_vnv_report
 from solveur.verification.vnv_schema import VnvResultLoader, VnvStudyLoader
 from solveur.verification.vnv_types import VnvNormalizedResult, VnvQuantitySpec, VnvStudy, VnvStudyRun
@@ -83,7 +83,13 @@ class VnvStudyRunner:
             artifacts.extend(level_artifacts)
             if _deformation_required(study, index):
                 checks.extend(_deformation_checks(level.identifier, level_artifacts))
-        convergence, convergence_checks = _convergence(study, comparison_by_quantity)
+        linked = True
+        if len(study.levels) > 1:
+            sources = [result for _, role, result in loaded if role == "qf_result"]
+            binding = observation_check(study, sources, artifacts)
+            checks.append(binding)
+            linked = binding["status"] == "PASS"
+        convergence, convergence_checks = _convergence(study, comparison_by_quantity, linked=linked)
         checks.extend(convergence_checks)
         artifacts.extend(_copy_source_inputs(output, study, loaded))
         oracle, binding_check = bind_oracle(study, references, oracle_sha256)
@@ -161,6 +167,8 @@ def _sample_error(row: dict[str, Any]) -> Fraction | float | None:
 def _convergence(
     study: VnvStudy,
     rows_by_quantity: dict[str, list[dict[str, Any]]],
+    *,
+    linked: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     records: list[dict[str, Any]] = []
     checks: list[dict[str, Any]] = []
@@ -169,10 +177,13 @@ def _convergence(
         rows = rows_by_quantity.get(spec.quantity, [])
         errors = [row.get("metric_value") for row in rows]
         sizes = [row["h"] for row in rows]
-        fit = order_fit(
-            sizes, [_sample_error(row) for row in rows], getattr(spec, "error_resolution", 1.0e-15), spec.minimum_order
-        )
-        finest = errors[-1] if errors else None
+        # No regression, trend or claim about the finest mesh is possible
+        # without the mapping between the measurements and the levels.
+        samples = [_sample_error(row) if linked else None for row in rows]
+        fit = order_fit(sizes, samples, getattr(spec, "error_resolution", 1.0e-15), spec.minimum_order)
+        if not linked:
+            fit["order_reason"] = "unverified_observations"
+        finest = errors[-1] if linked and errors else None
         finest_status = "INCONCLUSIVE"
         if finest is not None and math.isfinite(finest) and finest >= 0:
             finest_status = "PASS" if finest <= spec.finest_error_limit else "FAIL"
@@ -426,6 +437,7 @@ def _write_manifest(
         "runtime": runtime_fingerprint(),
         "command": command_line(),
         "source_inputs": source_inputs,
+        "qf_observations": next((row["value"] for row in run.checks if row["id"] == "OBSERVATIONS"), []),
         "oracle_binding": run.oracle,
         "evidence_assessment": run.evidence,
         "files": discovered_file_entries(

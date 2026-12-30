@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import MISSING, asdict, dataclass
+from dataclasses import MISSING, asdict, dataclass, fields as dataclass_fields
 from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from fractions import Fraction
@@ -24,6 +24,8 @@ from solveur.verification.v2.schema import (
     VnvCase,
     VnvSchemaError,
     VERDICTS,
+    _finite_number,
+    _mapping,
 )
 
 
@@ -212,7 +214,20 @@ def _matches_expected_failure(expected: ExpectedFailureContract, exc: Exception)
 
 
 def validate_case(data: VnvCase | Mapping[str, Any]) -> VnvCase:
-    return VnvCase.from_dict(data.to_dict() if isinstance(data, VnvCase) else data)
+    if not isinstance(data, VnvCase):
+        return VnvCase.from_dict(data)
+    # asdict() reconstructs dictionaries recursively, so a custom producer
+    # mapping could have silently overwritten a repeated key before validation.
+    raw = vars(data).copy()
+    raw["oracle"] = vars(data.oracle)
+    if isinstance(data.expected_failure, ExpectedFailureContract):
+        raw["expected_failure"] = vars(data.expected_failure)
+    for name in ("capability_refs", "observables"):
+        if isinstance(raw[name], tuple):
+            raw[name] = list(raw[name])
+    if data.execution_identity is None:
+        raw.pop("execution_identity", None)
+    return VnvCase.from_dict(raw)
 
 
 def _default_environment() -> dict[str, str]:
@@ -223,19 +238,52 @@ def _default_environment() -> dict[str, str]:
     }
 
 
+def _labels(value: Any, name: str) -> dict[str, str]:
+    labels = _mapping(value, name)
+    for key, label in labels.items():
+        if not isinstance(label, str) or not label.strip():
+            raise VnvSchemaError(f"Expected nonempty text in {name}.{key}.")
+    return labels
+
+
+def _provenance(value: Any) -> dict[str, Any]:
+    fields = _mapping(value, "provenance")
+    for key in ("observable_units", "artifacts"):
+        if key in fields:
+            fields[key] = _labels(fields[key], key)
+    return fields
+
+
+def _measurement(value: Any, name: str) -> float:
+    number = _finite_number(value, name)
+    if number < 0:
+        raise VnvSchemaError(f"Negative execution measurement {name!r}.")
+    return number
+
+
 def _coerce_output(value: ExecutionOutput | Mapping[str, Any]) -> ExecutionOutput:
+    # Preserve the typed optional defaults. In a dictionary a supplied block
+    # must be an object, including empty blocks. Never call dict on pairs.
     if isinstance(value, ExecutionOutput):
-        return value
-    if not isinstance(value, Mapping) or not isinstance(value.get("observables"), Mapping):
-        raise VnvSchemaError("Executor must return ExecutionOutput or an object with observables.")
-    _require_complete(value)
+        fields = {item.name: getattr(value, item.name) for item in dataclass_fields(value)}
+        for name in ("artifacts", "provenance", "units"):
+            if fields[name] is None:
+                del fields[name]
+    else:
+        fields = _mapping(value, "executor output")
+    _require_complete(fields)
+    allowed = set(ExecutionOutput.__dataclass_fields__) | set(STATUS_FIELDS) | {"warnings", "errors"}
+    extra = set(fields) - allowed
+    if extra:
+        raise VnvSchemaError(f"Unknown executor fields: {sorted(extra)}.")
+    peak = fields.get("peak_memory_mb")
     return ExecutionOutput(
-        observables=dict(value["observables"]),
-        runtime_seconds=value.get("runtime_seconds", 0.0),
-        peak_memory_mb=value.get("peak_memory_mb"),
-        artifacts=dict(value.get("artifacts", {})),
-        provenance=dict(value.get("provenance", {})),
-        units=dict(value["units"]) if "units" in value else None,
+        observables=_mapping(fields.get("observables"), "observables"),
+        runtime_seconds=_measurement(fields.get("runtime_seconds", 0.0), "runtime_seconds"),
+        peak_memory_mb=None if peak is None else _measurement(peak, "peak_memory_mb"),
+        artifacts=_labels(fields["artifacts"], "artifacts") if "artifacts" in fields else None,
+        provenance=_provenance(fields["provenance"]) if "provenance" in fields else None,
+        units=_labels(fields["units"], "units") if "units" in fields else None,
     )
 
 
@@ -258,8 +306,11 @@ def _require_executable(case: VnvCase) -> None:
         raise VnvSchemaError("Duplicate observable in the V&V contract.")
     if case.tolerance != oracle.tolerance:
         raise VnvSchemaError("The case and scalar oracle must declare the same tolerance.")
-    _require_complete(case.provenance)
-    _require_complete(oracle.provenance)
+    for declaration in (case.provenance, oracle.provenance):
+        source = _provenance(declaration)
+        _require_complete(source)
+        if "observable_units" in source and source["observable_units"].get(oracle.observable) != oracle.unit:
+            raise VnvSchemaError("Provenance contradicts the oracle unit.")
     if str(oracle.provenance.get("verification", "")).strip().lower() == "unverified":
         raise VnvSchemaError("An explicitly unverified oracle cannot support a scalar verdict.")
     if case.expected_failure is not None:
@@ -330,7 +381,7 @@ class VnvRunner:
         if not isinstance(source_sha, str) or len(source_sha) < 7:
             raise ValueError("source_sha must identify the executed source revision.")
         self.source_sha = source_sha
-        self.environment = dict(environment or _default_environment())
+        self.environment = _default_environment() if environment is None else _mapping(environment, "environment")
 
     def run(self, data: VnvCase | Mapping[str, Any], executor: Executor) -> VnvEvidence:
         case = validate_case(data)
@@ -372,29 +423,25 @@ class VnvRunner:
             # Malformed output is never a successful expected *executor* failure.
             try:
                 output = _coerce_output(supplied)
-                if not isinstance(output.observables, Mapping):
-                    raise VnvSchemaError("Expected an object with named observations.")
                 canonical_json_bytes(output.observables)
                 observables = deepcopy(dict(output.observables))
                 runtime_seconds = output.runtime_seconds
                 peak_memory_mb = output.peak_memory_mb
-                if not _numeric(runtime_seconds) or runtime_seconds < 0 or (
-                    peak_memory_mb is not None and (not _numeric(peak_memory_mb) or peak_memory_mb < 0)
-                ):
-                    raise VnvSchemaError("Invalid execution measurements.")
-                if output.provenance is not None and not isinstance(output.provenance, Mapping):
-                    raise VnvSchemaError("Executor provenance must be an object.")
                 for key, value in (output.provenance or {}).items():
                     if key in provenance and canonical_json_bytes(provenance[key]) != canonical_json_bytes(value):
                         raise VnvSchemaError(f"Executor contradicted provenance field {key!r}.")
                     provenance[key] = deepcopy(value)
                 _require_complete(provenance)
+                if output.artifacts is not None:
+                    if "artifacts" in provenance and provenance["artifacts"] != output.artifacts:
+                        raise VnvSchemaError("Contradictory executor artifact declarations.")
+                    provenance["artifacts"] = output.artifacts
                 declared = provenance.get("observable_units")
                 if declared is not None and output.units is not None and declared != output.units:
                     raise VnvSchemaError("Contradictory executor unit declarations.")
                 units = output.units if output.units is not None else declared
                 if units is not None:
-                    if not isinstance(units, Mapping) or units.get(case.oracle.observable) != case.oracle.unit:
+                    if units.get(case.oracle.observable) != case.oracle.unit:
                         raise VnvSchemaError("Observable unit differs from the declared oracle unit.")
                     provenance["observable_units"] = dict(units)
                 canonical_json_bytes(provenance)
@@ -469,13 +516,7 @@ def load_prospective_cases(path: str | Path) -> tuple[VnvCase, ...]:
 
 
 def load_evidence(path: str | Path) -> VnvEvidence:
-    payload = load_json_strict(path)
-    required = _required_evidence_fields()
-    missing = required - set(payload)
-    if missing:
-        raise VnvSchemaError(f"Evidence is missing fields: {sorted(missing)}.")
-    allowed = {field.name for field in VnvEvidence.__dataclass_fields__.values()}
-    return VnvEvidence(**{key: value for key, value in payload.items() if key in allowed})
+    return load_evidence_from_dict(load_json_strict(path))
 
 
 def replay_case(
@@ -489,7 +530,15 @@ def replay_case(
     """Replay a case and explicitly classify source, input or result mismatches."""
 
     case = validate_case(data)
-    prior = previous if isinstance(previous, VnvEvidence) else load_evidence_from_dict(previous)
+    try:
+        # Validate both representations before trusting their fields or invoking
+        # an executor. A frozen dataclass can still contain mutable dictionaries.
+        if isinstance(previous, VnvEvidence):
+            prior = load_evidence_from_dict(vars(previous))
+        else:
+            prior = load_evidence_from_dict(previous)
+    except (TypeError, ValueError, OverflowError):
+        return False, "INVALID_PRIOR_EVIDENCE", None
     if prior.source_sha != source_sha:
         return False, "SOURCE_SHA_MISMATCH", None
     input_digest = canonical_sha256(case.model_input)
@@ -510,10 +559,14 @@ def replay_case(
         or prior.tolerance != case.tolerance
     ):
         return False, "ORACLE_CONTRACT_MISMATCH", None
-    if not isinstance(prior.provenance, Mapping):
-        return False, "INVALID_PRIOR_PROVENANCE", None
     try:
         _require_complete(prior.provenance)
+        units = prior.provenance.get("observable_units")
+        if units is not None and units.get(case.oracle.observable) != case.oracle.unit:
+            return False, "OBSERVABLE_UNITS_MISMATCH", None
+        for key, value in case.provenance.items():
+            if key not in prior.provenance or canonical_json_bytes(value) != canonical_json_bytes(prior.provenance[key]):
+                return False, "INVALID_PRIOR_PROVENANCE", None
     except VnvSchemaError:
         return False, "INVALID_PRIOR_PROVENANCE", None
     if prior.result_digest != _result_digest(case, prior.observables, prior.verdict, prior.failure_reason):
@@ -529,12 +582,27 @@ def replay_case(
 
 
 def load_evidence_from_dict(payload: Mapping[str, Any]) -> VnvEvidence:
-    required = _required_evidence_fields()
-    missing = required - set(payload)
+    fields = _mapping(payload, "evidence")
+    missing = _required_evidence_fields() - set(fields)
     if missing:
         raise VnvSchemaError(f"Evidence is missing fields: {sorted(missing)}.")
-    allowed = {field.name for field in VnvEvidence.__dataclass_fields__.values()}
-    return VnvEvidence(**{key: value for key, value in payload.items() if key in allowed})
+    extra = set(fields) - set(VnvEvidence.__dataclass_fields__)
+    if extra:
+        raise VnvSchemaError(f"Unexpected evidence fields: {sorted(extra)}.")
+    for name in ("environment", "observables", "oracle"):
+        fields[name] = _mapping(fields[name], name)
+    fields["provenance"] = _provenance(fields["provenance"])
+    _measurement(fields["runtime_seconds"], "runtime_seconds")
+    if fields["peak_memory_mb"] is not None:
+        _measurement(fields["peak_memory_mb"], "peak_memory_mb")
+    _measurement(fields["tolerance"], "tolerance")
+    if fields.get("identity_schema_version") is not None and type(fields["identity_schema_version"]) is not int:
+        raise VnvSchemaError("Invalid identity schema version.")
+    try:
+        canonical_json_bytes(fields)
+        return VnvEvidence(**fields)
+    except (ValueError, TypeError, OverflowError) as exc:
+        raise VnvSchemaError("Malformed V&V evidence.") from exc
 
 
 def _required_evidence_fields() -> set[str]:

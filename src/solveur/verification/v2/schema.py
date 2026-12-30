@@ -82,8 +82,7 @@ class ExpectedFailureContract:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "ExpectedFailureContract":
-        if not isinstance(data, Mapping):
-            raise VnvSchemaError("expected_failure must be an object.")
+        data = _mapping(data, "expected_failure")
         unknown = set(data) - _EXPECTED_FAILURE_FIELDS
         if unknown:
             raise VnvSchemaError(f"Unknown expected_failure fields: {sorted(unknown)}.")
@@ -135,9 +134,17 @@ def _text(data: Mapping[str, Any], name: str) -> str:
 
 
 def _mapping(value: Any, name: str) -> dict[str, Any]:
+    """Read an object without accepting pair sequences or discarding duplicate fields."""
     if not isinstance(value, Mapping):
         raise VnvSchemaError(f"Field {name!r} must be an object.")
-    return dict(value)
+    fields: dict[str, Any] = {}
+    for key, item in value.items():
+        if not isinstance(key, str) or not key or key.strip() != key or key in fields:
+            raise VnvSchemaError(f"Invalid or duplicate key {key!r} in {name}.")
+        fields[key] = item
+    if len(fields) != len(value):
+        raise VnvSchemaError(f"Inconsistent field count in {name}.")
+    return fields
 
 
 def _finite_number(value: Any, name: str) -> float:
@@ -167,6 +174,7 @@ class VnvOracle:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "VnvOracle":
+        data = _mapping(data, "oracle")
         unknown = set(data) - _ORACLE_FIELDS
         if unknown:
             raise VnvSchemaError(f"Unknown oracle fields: {sorted(unknown)}.")
@@ -220,8 +228,7 @@ class VnvCase:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "VnvCase":
-        if not isinstance(data, Mapping):
-            raise VnvSchemaError("V&V case must be an object.")
+        data = _mapping(data, "case")
         unknown = set(data) - _CASE_FIELDS
         if unknown:
             raise VnvSchemaError(f"Unknown case fields: {sorted(unknown)}.")
@@ -277,7 +284,7 @@ class VnvCase:
             material=_text(data, "material").lower(),
             route=_text(data, "route").lower(),
             model_input=data.get("model_input"),
-            oracle=VnvOracle.from_dict(_mapping(_required(data, "oracle"), "oracle")),
+            oracle=VnvOracle.from_dict(_required(data, "oracle")),
             observables=tuple(item.strip() for item in observables),
             tolerance=tolerance,
             expected_failure=expected_failure,

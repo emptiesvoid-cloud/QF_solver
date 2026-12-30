@@ -94,13 +94,19 @@ def _centered_logs(samples: list[Fraction]) -> tuple[list[Fraction], Fraction]:
 
 
 def _equal_at_bound(x: list[Fraction], y: list[Fraction], bound: Fraction) -> bool:
-    """Certify common exact powers, including three equally log-spaced sizes."""
+    """Certify exact powers and reflected log samples by rational identities."""
     p, q = bound.as_integer_ratio()
     if max(p, q) > 32:
         return False  # Avoid huge integer powers for non-dyadic input thresholds.
-    if len(x) == 3 and x[1] ** 2 == x[0] * x[-1]:
-        # The middle observation has zero weight in the slope numerator.
-        return (y[0] / y[-1]) ** q == (x[0] / x[-1]) ** p
+    # If log(h) is symmetric about its mean, reflected samples have
+    # opposite weights. Certify equality by testing that their residuals
+    # q*log(e) - p*log(h) coincide, without evaluating any logarithms.
+    # This includes the zero-weight centre of an odd-length series.
+    if all(a * b == x[0] * x[-1] for a, b in zip(x, reversed(x), strict=True)):
+        return all(
+            (y[i] / y[-1 - i]) ** q == (x[i] / x[-1 - i]) ** p
+            for i in range(len(x) // 2)
+        )
     return all((v / y[0]) ** q == (u / x[0]) ** p for u, v in zip(x[1:], y[1:], strict=True))
 
 

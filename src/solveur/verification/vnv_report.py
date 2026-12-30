@@ -139,7 +139,7 @@ def _markdown(run: VnvStudyRun, convergence_plot: Path | None) -> str:
         ]
     )
     for check in run.checks:
-        value = _number(check.get("value"))
+        value = _number(check.get("value")) if check["id"] != "OBSERVATIONS" else str(len(check["value"]))
         expected = _cell(str(check.get("limit", check.get("expected", ""))))
         lines.append(
             f"| `{check['id']}` | {value} | {expected} | {check['status']} | {_cell(check.get('detail', ''))} |"
@@ -237,6 +237,8 @@ def _plot_convergence(rows: list[dict[str, Any]], output: Path) -> Path | None:
     figure, axis = plt.subplots(figsize=(8.4, 5.2))
     plotted = False
     for row in rows:
+        if row.get("order_reason") == "unverified_observations":
+            continue
         series = row["series"]
         sizes = [item["h"] for item in series]
         errors = [item["error"] if item["error"] else float("nan") for item in series]

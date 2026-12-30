@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import hashlib
 import json
 import re
@@ -9,6 +10,7 @@ from typing import Any
 
 from solveur.core.errors import InputValidationError
 from solveur.core.evidence_status import INCOMPLETE, STATUS_FIELDS
+from solveur.verification.vnv_schema import _read_object
 from solveur.verification.vnv_types import VnvConvergenceSpec, VnvNormalizedResult, VnvStudy
 
 
@@ -24,6 +26,8 @@ def convergence_ids(spec: VnvConvergenceSpec) -> list[str]:
 def required_ids(study: VnvStudy) -> list[str]:
     """Build the full inventory from the study before looking at any result."""
     keys = ["REFERENCE"]
+    if len(study.levels) > 1:
+        keys.append("OBSERVATIONS")
     for index, level in enumerate(study.levels):
         tag = level.identifier
         keys.extend(f"SOURCE-{tag}-{role}" for role in ("qf", "reference"))
@@ -46,7 +50,7 @@ def required_ids(study: VnvStudy) -> list[str]:
 
 def source_check(level: str, h: float, role: str, result: VnvNormalizedResult) -> dict[str, Any]:
     """Honor explicit upstream refusals. Unmarked legacy files supply only data."""
-    if result.mesh.get("characteristic_size", h) != h:
+    if "characteristic_size" in result.mesh and result.mesh["characteristic_size"] != h:
         raise InputValidationError(f"Mesh size does not match study level {level!r} for {role}.")
     declared = {key: result.diagnostics[key] for key in STATUS_FIELDS if key in result.diagnostics}
     states = []
@@ -67,6 +71,129 @@ def source_check(level: str, h: float, role: str, result: VnvNormalizedResult) -
         "status": outcome,
         "value": declared,
         "detail": "Source diagnostics and level consistency only. No execution attestation.",
+    }
+
+
+def _source_field(result: VnvNormalizedResult, key: str) -> str | None:
+    values = [block[key] for block in (result.producer, result.diagnostics) if key in block]
+    if not values:
+        return None
+    if any(not isinstance(v, str) or not v or v != v.strip() or v != values[0] for v in values):
+        raise InputValidationError(f"Invalid or conflicting QF observation field {key!r}.")
+    if key.endswith("_sha256") and not re.fullmatch(r"[a-f0-9]{64}", values[0]):
+        raise InputValidationError(f"Invalid QF observation digest {key!r}.")
+    return str(values[0])
+
+
+def _source_payload(
+    result: VnvNormalizedResult, level: str, digests: dict[str, str]
+) -> tuple[str | None, str | None]:
+    """Bind the primary result and, for imported benchmark records, its field payload."""
+    primary = _source_field(result, "source_result_sha256")
+    if "source_result" in digests:
+        if primary is not None and primary != digests["source_result"]:
+            raise InputValidationError("QF result digest differs from its source artifact.")
+        primary = digests["source_result"]
+    if "source_manifest" not in digests:
+        return primary, None
+
+    # Some benchmark result JSON files contain only a status. Their field
+    # payload lives in a separate VTU identified by the same manifest row.
+    manifest, digest = _read_object(result.artifacts["source_manifest"], "QF source manifest")
+    if digest != digests["source_manifest"]:
+        raise InputValidationError("Source manifest changed during observation binding.")
+    if "benchmark_id" not in manifest:
+        return primary, None
+    levels = manifest.get("levels")
+    if not isinstance(levels, list) or not all(isinstance(item, dict) for item in levels):
+        raise InputValidationError("Invalid benchmark source inventory.")
+    matches = [item for item in levels if item.get("id") == level]
+    if len(matches) != 1:
+        raise InputValidationError("Ambiguous benchmark observation.")
+    entry = matches[0]
+    source = entry.get("source_result_sha256")
+    if not isinstance(source, str) or not re.fullmatch(r"[a-f0-9]{64}", source):
+        raise InputValidationError("Missing or invalid benchmark result digest.")
+    if primary is not None and source != primary:
+        raise InputValidationError("Benchmark source result digest differs from the declared level.")
+    for key in ("source_mesh", "source_model", "source_setup"):
+        names = (key + "_sha256", key.removeprefix("source_") + "_sha256")
+        expected = [entry[name] for name in names if name in entry]
+        if key in digests and (not expected or any(value != digests[key] for value in expected)):
+            raise InputValidationError(f"Benchmark {key} digest differs from the declared level.")
+    field = entry.get("source_vtu_sha256")
+    if not isinstance(field, str) or not re.fullmatch(r"[a-f0-9]{64}", field):
+        raise InputValidationError("Missing or invalid benchmark field digest.")
+    # Both benchmark importers copy this VTU byte for byte. A declared
+    # hash alone cannot disambiguate repeated status-only JSON files.
+    payload = digests.get("deformation_vtu")
+    if payload is not None and payload != field:
+        raise InputValidationError("Benchmark field digest differs from the observed VTU.")
+    return source, payload
+
+
+def observation_check(
+    study: VnvStudy, sources: list[VnvNormalizedResult], artifacts: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Require observed refinement evidence, independently of reference agreement."""
+    files: dict[str, dict[str, str]] = {}
+    for entry in artifacts:
+        if entry["producer_role"] == "qf":
+            files.setdefault(entry["level"], {})[entry["artifact_key"]] = entry["sha256"]
+    runs = Counter(qf.producer["run_id"] for qf in sources)
+    seen: set[tuple[str, ...]] = set()
+    issues: list[str] = []
+    records = []
+    for level, qf in zip(study.levels, sources, strict=True):
+        tag = level.identifier
+        digests = files.get(tag, {})
+        run = qf.producer["run_id"]
+        observed = qf.mesh.get("characteristic_size")
+        if _source_field(qf, "level_id") not in (None, tag) or _source_field(qf, "run_id") != run:
+            raise InputValidationError(f"Contradictory QF observation at level {tag!r}.")
+        if observed is None:
+            issues.append(f"{tag} missing observed mesh size")
+        elif observed != level.characteristic_size:
+            raise InputValidationError(f"Mesh size does not match study level {tag!r} for qf.")
+        mesh = digests.get("source_mesh")
+        claimed = _source_field(qf, "source_mesh_sha256")
+        if claimed is not None:
+            if mesh is None:
+                issues.append(f"{tag} declared source mesh digest without its artifact")
+            elif claimed != mesh:
+                raise InputValidationError(f"Unmatched source mesh digest at {tag!r}.")
+        observation = _source_field(qf, "observation_id")
+        mesh_id = _source_field(qf, "mesh_id")
+        primary, field = _source_payload(qf, tag, digests)
+        keys: list[tuple[str, ...]] = []
+        if runs[run] > 1:
+            if not observation or not mesh:
+                issues.append(f"{tag} shared run without a separate observation and mesh artifact")
+            else:
+                keys.append(("observation", run, observation))
+                if field is not None:
+                    keys.append(("batch mesh", run, mesh))
+        if mesh_id:
+            keys.append(("mesh", mesh_id))
+        # A standalone mesh file has no independent per-level inventory.
+        if mesh and field is None:
+            keys.append(("mesh artifact", mesh))
+        if primary:
+            keys.append(("source payload", primary, field or ""))
+        for key in keys:
+            if key in seen:
+                issues.append(f"{tag} reused {key[0]}")
+            seen.add(key)
+        records.append({
+            "level": tag, "case_id": qf.case_id, "run_id": run, "observation_id": observation,
+            "observed_h": observed, "mesh": qf.mesh, "mesh_id": mesh_id, "mesh_sha256": mesh,
+            "qf_sha256": qf.source_sha256, "source_result_sha256": primary, "source_vtu_sha256": field,
+            "units_system": qf.units_system,
+            "quantities": {k: {"value": v.value, "unit": v.unit} for k, v in qf.quantities.items()},
+        })
+    return {
+        "id": "OBSERVATIONS", "status": "INCONCLUSIVE" if issues else "PASS", "value": records,
+        "detail": ". ".join(issues) or "Distinct normalized observations with matching reported mesh sizes.",
     }
 
 

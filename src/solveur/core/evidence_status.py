@@ -12,6 +12,16 @@ STATUSES = INCOMPLETE | {"PASS", "WARNING", "FAIL"}
 STATUS_FIELDS = ("status", "numerical_status", "automated_verdict", "execution_status", "run_verdict", "verdict")
 
 
+def _identifier(row: Mapping[str, Any]) -> str | None:
+    """A named plan has one exact key per row, regardless of the spelling used."""
+    key = row.get("id", row.get("name"))
+    if not isinstance(key, str) or not key or key != key.strip():
+        return None
+    if "name" in row and (not isinstance(row["name"], str) or row["name"] != key):
+        return None
+    return key
+
+
 def aggregate_checks(
     checks: Iterable[Mapping[str, Any]],
     *,
@@ -28,7 +38,10 @@ def aggregate_checks(
     required_ids = tuple(required)
     optional_ids = tuple(optional)
     planned = required_ids + optional_ids
-    if any(not isinstance(key, str) or not key.strip() for key in planned) or len(set(planned)) != len(planned):
+    if (
+        any(not isinstance(key, str) or not key or key.strip() != key for key in planned)
+        or len(set(planned)) != len(planned)
+    ):
         raise ValueError("Check identifiers must be nonempty and unique across the plan.")
     mandatory = set(required_ids)
     known = set(planned)
@@ -37,16 +50,28 @@ def aggregate_checks(
     failed: list[str] = []
     unresolved: list[str] = []
     warnings: list[str] = []
+    # Resolve the full relation before assigning a status. An ambiguous row
+    # supplies no requirement, even if a favourable duplicate occurs first.
+    entries: dict[str, list[Mapping[str, Any]]] = {}
     for row in checks:
-        key, status = row.get("id"), row.get("status")
-        if not isinstance(key, str) or key not in known or key in seen:
-            invalid.append(str(key))
+        key = _identifier(row)
+        if key is None:
+            invalid.append(f"id={row.get('id')!r}, name={row.get('name')!r}")
             continue
+        entries.setdefault(key, []).append(row)
+    for key, matches in entries.items():
+        if key not in known or len(matches) != 1:
+            invalid.append(key)
+            continue
+        row = matches[0]
+        status = row.get("status")
         seen.add(key)
         if not isinstance(status, str) or status not in STATUSES:
             invalid.append(key)
         elif status == "FAIL":
             failed.append(key)
+        elif any(row[field] not in (status, "COMPLETED", "SUCCESS") for field in STATUS_FIELDS if field in row):
+            invalid.append(key)
         elif key in mandatory and status in INCOMPLETE:
             unresolved.append(key)
         elif status in {"WARNING", "INCONCLUSIVE", "PENDING_REVIEW"}:
@@ -96,7 +121,7 @@ def audit_evidence(
     plan = None
     if required_checks is not None:
         plan = aggregate_checks(
-            ({"id": row.get("name", row.get("id")), "status": row.get("status")} for row in checks),
+            checks,
             required=required_checks,
             optional=optional_checks,
         )
@@ -127,6 +152,8 @@ def audit_evidence(
             def issue_keys(rows: list[Mapping[str, Any]]) -> Counter[tuple[str, str]]:
                 return Counter((str(row.get("name", row.get("id"))), str(row.get("status"))) for row in rows)
 
+            if plan is not None and any(_identifier(row) is None for row in reported):
+                issues.append("invalid diagnostic check identity")
             if issue_keys(reported) != issue_keys([row for row in checks if row.get("status") != "PASS"]):
                 issues.append("diagnostic issues differ from audit rows")
     states = [data[k] for k in STATUS_FIELDS if k in data]
