@@ -22,6 +22,10 @@ from solveur.elements.solid.quadrature import tetra_duffy_rule, triangle_duffy_r
 from solveur.elements.solid.tet4 import Tet4Element
 from solveur.elements.solid.tet10 import Tet10Element
 from solveur.elements.solid.wedge6 import Wedge6Element
+from solveur.elements.solid.wedge15 import Wedge15Element
+from solveur.loads.entities import Wedge15NodalTraction
+from solveur.loads.wedge15 import validate_load as validate_prism_load
+from solveur.mesh.wedge15 import require_static as require_prism_scope
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.loads.entities import (
     BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad,
@@ -102,7 +106,7 @@ class DistributedLoadIntegrator:
                 element_index = _validated_element_index(element_index, len(model.elements))
                 local = self._body_vector(model, element_index, load)
                 contributions.append((element_index, local))
-        elif isinstance(load, (SurfaceLoad, Quad8NodalTraction)):
+        elif isinstance(load, (SurfaceLoad, Quad8NodalTraction, Wedge15NodalTraction)):
             element_index = _validated_element_index(load.element, len(model.elements))
             local = self._surface_vector(model, load)
             contributions.append((element_index, local))
@@ -146,6 +150,9 @@ class DistributedLoadIntegrator:
             "vector_norm": vector_norm,
             "nonzero_dof_count": _significant_entry_count(values),
         }
+        if isinstance(load, (SurfaceLoad, Wedge15NodalTraction)) and model.elements[load.element].type == "WEDGE15":
+            details.update(face=int(load.face), formulation="WEDGE15", geometry="affine",
+                           trace="TRI6" if load.face in (0, 1) else "QUAD8")
         if not np.all(np.isfinite(resultant)) or not np.all(np.isfinite(moment)):
             raise InputValidationError("Distributed load balance produced non-finite resultants or moments.")
         return SparseIntegratedLoad(indices, values, details)
@@ -157,6 +164,12 @@ class DistributedLoadIntegrator:
         load: GravityLoad | BodyLoad,
     ) -> np.ndarray:
         definition = model.elements[element_index]
+        if definition.type == "WEDGE15":
+            require_prism_scope(model)
+            validate_prism_load(load, len(model.elements))
+            if not isinstance(load, BodyLoad):
+                raise InputValidationError("WEDGE15_LOAD: a force per unit volume is required.")
+            return Wedge15Element.body_force_vector(model.nodes[list(definition.nodes)], np.asarray(load.value))
         material = MaterialFactory.create(model.materials[definition.material])
         coords = model.nodes[list(definition.nodes)]
         if isinstance(load, GravityLoad):
@@ -197,9 +210,23 @@ class DistributedLoadIntegrator:
         raise InputValidationError(f"Body loads are unsupported for element {definition.type}.")
 
     @staticmethod
-    def _surface_vector(model: FiniteElementModel, load: SurfaceLoad | Quad8NodalTraction) -> np.ndarray:
+    def _surface_vector(
+        model: FiniteElementModel, load: SurfaceLoad | Quad8NodalTraction | Wedge15NodalTraction
+    ) -> np.ndarray:
         definition = model.elements[load.element]
         coords = model.nodes[list(definition.nodes)]
+        if definition.type == "WEDGE15":
+            require_prism_scope(model)
+            validate_prism_load(load, len(model.elements))
+            if isinstance(load, Wedge15NodalTraction):
+                return Wedge15Element.face_load_vector(coords, load.face, traction=np.asarray(load.nodal_values))
+            if not isinstance(load, SurfaceLoad) or load.face is None:
+                raise InputValidationError("WEDGE15_LOAD: expected a prism face load.")
+            if load.kind == "pressure":
+                return Wedge15Element.face_load_vector(coords, load.face, pressure=float(load.value))
+            return Wedge15Element.face_load_vector(coords, load.face, traction=np.asarray(load.value))
+        if isinstance(load, Wedge15NodalTraction):
+            raise InputValidationError("Prism nodal traction requires WEDGE15.")
         if definition.type in {"HEX8", "HEX8_EAS_EXPERIMENTAL", "HEX20"}:
             require_positive_jacobian(coords)
         if isinstance(load, Quad8NodalTraction):
