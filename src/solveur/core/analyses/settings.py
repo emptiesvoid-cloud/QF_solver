@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field, replace
+from numbers import Real
 from typing import Any
 
+import numpy as np
+
 from solveur.core.analyses.dynamic_controls import (
+    rayleigh_damping_definition,
     normalized_load_histories, validate_load_function, validate_newmark_declarations,
 )
 from solveur.core.errors import InputValidationError
@@ -36,6 +41,101 @@ SUPPORTED_METHODS = {
 }
 
 DYNAMIC_ANALYSIS_TYPES = {"modal", "transient_dynamic", "harmonic_response"}
+
+
+HARMONIC_DAMPING_KEYS = frozenset({
+    "damping_model", "rayleigh_alpha", "rayleigh_beta", "modal_damping_targets",
+    "reduced_damping_model", "reduced_damping_projection", "modal_damping_ratios",
+})
+
+
+def _harmonic_numeric_errors(parameters: dict[str, Any]) -> tuple[str, ...]:
+    """Reject booleans and non-finite modal ratios without a modal basis."""
+    for key in ("rayleigh_alpha", "rayleigh_beta"):
+        if key in parameters and (isinstance(parameters[key], (bool, np.bool_)) or not isinstance(parameters[key], Real)):
+            return (f"{key} must be a finite non-negative real number.",)
+    targets = parameters.get("modal_damping_targets")
+    if isinstance(targets, (list, tuple)):
+        for target in targets:
+            if isinstance(target, dict) and any(
+                isinstance(target.get(key), (bool, np.bool_)) or not isinstance(target.get(key), Real)
+                for key in ("frequency_hz", "damping_ratio")
+            ):
+                return ("Modal Rayleigh targets must be real numbers.",)
+    if "modal_damping_ratios" in parameters:
+        try:
+            values = np.asarray(parameters["modal_damping_ratios"], dtype=object)
+            if values.ndim > 1 or values.size == 0:
+                return ("Modal damping ratios must be a finite non-negative scalar or vector.",)
+            for value in values.flat:
+                if isinstance(value, (bool, np.bool_)) or not isinstance(value, Real):
+                    return ("Modal damping ratios must be finite non-negative real numbers.",)
+                if not math.isfinite(float(value)) or float(value) < 0:
+                    return ("Modal damping ratios must be finite non-negative real numbers.",)
+        except (TypeError, ValueError, OverflowError):
+            return ("Modal damping ratios must be finite non-negative real numbers.",)
+    return ()
+
+
+def _physical_harmonic_damping_errors(parameters: dict[str, Any]) -> tuple[str, ...]:
+    if "damping_model" in parameters and parameters["damping_model"] is None:
+        return ("An explicit damping_model must be 'rayleigh'.",)
+    if "modal_damping_targets" in parameters and parameters["modal_damping_targets"] is None:
+        return ("Explicit modal_damping_targets must contain two Rayleigh calibration targets.",)
+    numeric_errors = _harmonic_numeric_errors(parameters)
+    if numeric_errors:
+        return numeric_errors
+    try:
+        rayleigh_damping_definition(parameters)
+    except InputValidationError as exc:
+        return (str(exc),)
+    return ()
+
+
+def harmonic_damping_route_errors(
+    analysis_type: str, method: str | None, parameters: dict[str, Any],
+) -> tuple[str, ...]:
+    """Reject explicit damping prescriptions that the selected harmonic route cannot use."""
+    if analysis_type != "harmonic_response":
+        return ()
+    if method in {"direct_frequency", "harmonic_direct"}:
+        incompatible = sorted(
+            {"reduced_damping_model", "reduced_damping_projection", "modal_damping_ratios"}.intersection(parameters)
+        )
+        errors = []
+        if incompatible:
+            errors.append(
+                "Direct harmonic analysis cannot use reduced/modal damping settings: "
+                + ", ".join(incompatible) + ". Use modal_superposition or specify physical Rayleigh damping."
+            )
+        return tuple(errors) or _physical_harmonic_damping_errors(parameters)
+    # Reduced conflicts are checked at solver entry and mode counts on the basis.
+    # Preserve construction of intermediate Python settings, whose parameters
+    # may be edited before solve. The reduced resolver checks conflicts.
+    return ()
+
+
+def reduced_harmonic_damping_errors(parameters: dict[str, Any]) -> tuple[str, ...]:
+    """Check route conflicts without requiring a modal basis or assembling a system."""
+    model = parameters.get("reduced_damping_model", "rayleigh_physical_projected")
+    if not isinstance(model, str) or model.strip().lower() not in {"rayleigh_physical_projected", "prescribed_modal"}:
+        return ("reduced_damping_model must be 'rayleigh_physical_projected' or 'prescribed_modal'.",)
+    if model.strip().lower() == "prescribed_modal":
+        if "reduced_damping_projection" in parameters:
+            return ("reduced_damping_projection applies only to physical Rayleigh damping.",)
+        conflicts = sorted({"rayleigh_alpha", "rayleigh_beta", "modal_damping_targets", "damping_model"}.intersection(parameters))
+        if conflicts:
+            return ("Prescribed modal damping cannot be combined with physical Rayleigh settings: "
+                    + ", ".join(conflicts) + ".",)
+        numeric_errors = _harmonic_numeric_errors(parameters)
+        if numeric_errors:
+            return numeric_errors
+        if parameters.get("modal_damping_ratios") is None:
+            return ("prescribed_modal damping requires modal_damping_ratios.",)
+        return ()
+    if "modal_damping_ratios" in parameters:
+        return ("modal_damping_ratios require reduced_damping_model='prescribed_modal'.",)
+    return _physical_harmonic_damping_errors(parameters)
 
 
 def reduced_damping_projection_errors(
@@ -86,6 +186,10 @@ class AnalysisSettings:
         analysis_type = str(raw.get("type", "linear_static")).lower()
         method = str(raw.get("method", DEFAULT_METHODS.get(analysis_type, "direct"))).lower()
         parameters = dict(raw.get("parameters", {}))
+        if analysis_type == "harmonic_response":
+            duplicates = sorted(HARMONIC_DAMPING_KEYS.intersection(parameters).intersection(raw))
+            if duplicates:
+                raise InputValidationError("Declare harmonic damping settings only once: " + ", ".join(duplicates) + ".")
         if analysis_type != "transient_dynamic" and "load_factors_by_load" in parameters and "load_factors_by_load" in raw:
             raise InputValidationError("Declare load_factors_by_load only once in analysis or analysis.parameters.")
         if analysis_type == "transient_dynamic":
@@ -131,6 +235,9 @@ class AnalysisSettings:
                 raise ValueError(
                     "analysis.modal_validation_policy must be 'strict' or 'allow_inconclusive'."
                 )
+        damping_errors = harmonic_damping_route_errors(self.type, self.method, self.parameters)
+        if damping_errors:
+            raise ValueError(" ".join(damping_errors))
         projection_errors = reduced_damping_projection_errors(self.type, self.method, self.parameters)
         if projection_errors:
             raise ValueError(" ".join(projection_errors))
