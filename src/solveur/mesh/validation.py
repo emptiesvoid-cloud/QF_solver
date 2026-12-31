@@ -5,12 +5,15 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field
 import hashlib
-from typing import Any, TypedDict
+from typing import Any, TypedDict, cast
+from solveur.elements.beam.beam2 import Beam2Element
 
 import numpy as np
 
 from solveur.core.dofs import DofManager, normalize_dof_name
 from solveur.core.model import FiniteElementModel
+from solveur.loads.entities import Wedge15NodalTraction
+from solveur.mesh.wedge15 import require_model
 from solveur.elements.registry import ElementRegistry
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
 from solveur.elements.shell.frames import director_frame, rotation_subspace_is_invariant
@@ -73,6 +76,13 @@ class MeshValidator:
         warnings: list[str] = []
         details = self._base_details(model)
         details["quality_thresholds"] = self.thresholds.to_dict()
+        try:
+            prism = require_model(model)
+        except ValueError as exc:
+            details.update(error_count=1, warning_count=0)
+            return MeshReport(status="FAIL", errors=[str(exc)], details=details)
+        if prism is not None:
+            details["wedge15"] = {**prism, "scope": "affine_linear_static", "qualified": False}
         errors.extend(hex8_eas_scope_errors(model))
         if any(element.type == "HEX8_EAS_EXPERIMENTAL" for element in model.elements):
             warnings.append(
@@ -459,7 +469,7 @@ class MeshValidator:
                         model.materials[element.material],
                         coordinates=model.nodes[list(element.nodes)],
                     )
-                    ElementRegistry.get(element.type).factory(material).local_frame(
+                    cast(Beam2Element, ElementRegistry.get(element.type).factory(material)).local_frame(
                         model.nodes[list(element.nodes)]
                     )
                 except (KeyError, TypeError, ValueError) as exc:
@@ -548,6 +558,12 @@ class MeshValidator:
                             errors.append(
                                 f"{path}: gravity requires positive density on element {element_index}."
                             )
+                continue
+            if isinstance(load, Wedge15NodalTraction):
+                if not _valid_element_index(load.element, len(model.elements)) or (
+                    model.elements[load.element].type != "WEDGE15"
+                ):
+                    errors.append(f"{path}: prism nodal traction requires WEDGE15.")
                 continue
             if isinstance(load, Quad8NodalTraction):
                 if not _valid_element_index(load.element, len(model.elements)):
@@ -706,9 +722,9 @@ class MeshValidator:
             component = node_to_component.get(int(load.node))
             if component is not None:
                 counts[component]["load_count"] += 1
-        for load_index, load in enumerate(model.distributed_loads):
+        for load_index, distributed in enumerate(model.distributed_loads):
             target_components: set[int] = set()
-            for element_index in _distributed_element_indices(load, len(model.elements)):
+            for element_index in _distributed_element_indices(distributed, len(model.elements)):
                 if not _valid_element_index(element_index, len(model.elements)):
                     continue
                 definition = model.elements[element_index]

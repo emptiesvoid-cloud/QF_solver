@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol, Iterable, cast
 
 import numpy as np
 
-from solveur.core.dofs import TRANSLATION_DOFS
+from solveur.core.dofs import TRANSLATION_DOFS, DofManager
 from solveur.core.model import FiniteElementModel
+from solveur.mesh.wedge15 import has_prism, require_model
 
 
 VTK_CELL_TYPES = {
@@ -21,6 +22,7 @@ VTK_CELL_TYPES = {
     "TET10": 24,
     "HEX20": 25,
     "WEDGE6": 13,
+    "WEDGE15": 26,  # vtkQuadraticWedge, same corner and edge order
     "PYRAMID5": 14,
 }
 
@@ -34,6 +36,7 @@ class VtuResultWriter:
         target = Path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
         connectivity, offsets, cell_types = self._cells(model)
+        encode = _prism_array if has_prism(model) else _array
         target.write_text(
             "\n".join(
                 [
@@ -42,7 +45,7 @@ class VtuResultWriter:
                     "  <UnstructuredGrid>",
                     f'    <Piece NumberOfPoints="{model.node_count}" NumberOfCells="{len(model.elements)}">',
                     "      <Points>",
-                    f'        <DataArray type="Float64" NumberOfComponents="3" format="ascii">{_array(model.nodes.ravel())}</DataArray>',
+                    f'        <DataArray type="Float64" NumberOfComponents="3" format="ascii">{encode(model.nodes.ravel())}</DataArray>',
                     "      </Points>",
                     "      <Cells>",
                     f'        <DataArray type="Int32" Name="connectivity" format="ascii">{_array(connectivity)}</DataArray>',
@@ -50,7 +53,7 @@ class VtuResultWriter:
                     f'        <DataArray type="UInt8" Name="types" format="ascii">{_array(cell_types)}</DataArray>',
                     "      </Cells>",
                     '      <PointData Vectors="Displacement">',
-                    f'        <DataArray type="Float64" Name="Displacement" NumberOfComponents="3" format="ascii">{_array(_displacement_vectors(result, model))}</DataArray>',
+                    f'        <DataArray type="Float64" Name="Displacement" NumberOfComponents="3" format="ascii">{encode(_displacement_vectors(result, model))}</DataArray>',
                     f'        <DataArray type="Float64" Name="DisplacementMagnitude" format="ascii">{_array(_displacement_magnitudes(result, model))}</DataArray>',
                     f'        <DataArray type="Float64" Name="NodalVonMises" format="ascii">{_array(_nodal_scalar(result, model, "von_mises"))}</DataArray>',
                     f'        <DataArray type="Float64" Name="NodalStressTrace" format="ascii">{_array(_nodal_scalar(result, model, "stress_trace"))}</DataArray>',
@@ -60,6 +63,7 @@ class VtuResultWriter:
                     *_shell_face_masks(result, model, nodal=True),
                     "      </PointData>",
                     '      <CellData Scalars="VonMises">',
+                    *_prism_fields(result, model),
                     f'        <DataArray type="Int32" Name="ElementIndex" format="ascii">{_array(range(len(model.elements)))}</DataArray>',
                     f'        <DataArray type="Float64" Name="VonMises" format="ascii">{_array(_von_mises(result, model))}</DataArray>',
                     f'        <DataArray type="Int32" Name="HasVonMises" format="ascii">{_array(_has_von_mises(result, model))}</DataArray>',
@@ -89,6 +93,7 @@ class VtuResultWriter:
 
     @staticmethod
     def _cells(model: FiniteElementModel) -> tuple[list[int], list[int], list[int]]:
+        require_model(model)
         connectivity: list[int] = []
         offsets: list[int] = []
         cell_types: list[int] = []
@@ -104,10 +109,45 @@ class VtuResultWriter:
         return connectivity, offsets, cell_types
 
 
+def _prism_array(values: object) -> str:
+    """Preserve binary64 round trips even for cells far from the origin."""
+    array = np.asarray(values, dtype=float)
+    if not np.all(np.isfinite(array)):
+        raise ValueError("WEDGE15 export requires finite data.")
+    return " ".join(format(float(v), ".17g") for v in array.ravel())
+
+
+def _prism_fields(result: object, model: FiniteElementModel) -> list[str]:
+    if not has_prism(model):
+        return []
+    rows = getattr(result, "element_results", None)
+    if not rows or len(rows) != len(model.elements):
+        raise ValueError("WEDGE15 VTU requires full results, including cell averages.")
+    if any(row.get("element") != i or row.get("type") != "WEDGE15" or
+           row.get("location") != "integration_average" for i, row in enumerate(rows)):
+        raise ValueError("WEDGE15 VTU: inconsistent cell identities or field locations.")
+    fields = []
+    for key, label in (("stress", "AverageStress"), ("strain", "AverageEngineeringStrain")):
+        values = np.asarray([row[key] for row in rows], dtype=float)
+        if values.shape != (len(rows), 6):
+            raise ValueError(f"WEDGE15 VTU requires six {key} components per cell.")
+        fields.append(
+            f'        <DataArray type="Float64" Name="{label}" NumberOfComponents="6" '
+            f'format="ascii">{_prism_array(values)}</DataArray>'
+        )
+    return fields
+
+
+class _Displaced(Protocol):
+    dofs: DofManager
+    displacements: np.ndarray
+
+
 def _displacement_vectors(result: object, model: FiniteElementModel) -> np.ndarray:
-    dofs = result.dofs
-    values = np.asarray(result.displacements, dtype=float)
-    vectors = np.zeros((model.node_count, 3), dtype=float)
+    state = cast(_Displaced, result)  # guarded by write()
+    dofs = state.dofs
+    values = np.asarray(state.displacements, dtype=float)
+    vectors: np.ndarray = np.zeros((model.node_count, 3), dtype=float)
     for node in range(model.node_count):
         for component, dof in enumerate(TRANSLATION_DOFS):
             if dofs.has(node, dof):
@@ -160,7 +200,7 @@ def _shell_face_scalar(result: object, model: FiniteElementModel, face_name: str
 
 def _shell_face_masks(result: object, model: FiniteElementModel, *, nodal: bool) -> list[str]:
     """Distinguish unavailable face scalars from physical zeros."""
-    if not any(element.type in {"MITC3", "MITC4"} for element in model.elements):
+    if not any(element.type in {"MITC3", "MITC4", "WEDGE15"} for element in model.elements):
         return []
     output = []
     rows = _nodal_result_map(result) if nodal else _element_result_map(result)
@@ -221,7 +261,7 @@ def _nodal_result_map(result: object) -> dict[int, dict[str, Any]]:
     return mapped
 
 
-def _array(values: object) -> str:
+def _array(values: Iterable[object]) -> str:
     array = np.asarray(list(values) if not isinstance(values, np.ndarray) else values)
     if array.size == 0:
         return ""

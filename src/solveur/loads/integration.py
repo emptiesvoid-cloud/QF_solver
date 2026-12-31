@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import cast
 import math
 from dataclasses import dataclass
 
@@ -22,6 +23,11 @@ from solveur.elements.solid.quadrature import tetra_duffy_rule, triangle_duffy_r
 from solveur.elements.solid.tet4 import Tet4Element
 from solveur.elements.solid.tet10 import Tet10Element
 from solveur.elements.solid.wedge6 import Wedge6Element
+from solveur.elements.solid.wedge15 import Wedge15Element
+from solveur.loads.entities import Wedge15NodalTraction
+from solveur.loads.wedge15 import validate_load as validate_prism_load
+from solveur.mesh.wedge15 import has_prism, integer as prism_index, real as prism_value
+from solveur.mesh.wedge15 import require_static as require_prism_scope
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.loads.entities import (
     BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad,
@@ -96,6 +102,9 @@ class DistributedLoadIntegrator:
         This direct interface does not replace full model or mesh validation.
         An explicitly empty body-load target list remains an empty contribution.
         """
+        if has_prism(model):
+            require_prism_scope(model)
+            validate_prism_load(load, len(model.elements))
         contributions: list[tuple[int, np.ndarray]] = []
         if isinstance(load, (GravityLoad, BodyLoad)):
             element_indices = load.elements if load.elements is not None else tuple(range(len(model.elements)))
@@ -103,7 +112,7 @@ class DistributedLoadIntegrator:
                 element_index = _validated_element_index(element_index, len(model.elements))
                 local = self._body_vector(model, element_index, load)
                 contributions.append((element_index, local))
-        elif isinstance(load, (SurfaceLoad, Quad8NodalTraction)):
+        elif isinstance(load, (SurfaceLoad, Quad8NodalTraction, Wedge15NodalTraction)):
             element_index = _validated_element_index(load.element, len(model.elements))
             local = self._surface_vector(model, load)
             contributions.append((element_index, local))
@@ -147,6 +156,9 @@ class DistributedLoadIntegrator:
             "vector_norm": vector_norm,
             "nonzero_dof_count": _significant_entry_count(values),
         }
+        if isinstance(load, (SurfaceLoad, Wedge15NodalTraction)) and model.elements[load.element].type == "WEDGE15":
+            details.update(face=prism_index(load.face, "face", 5), formulation="WEDGE15", geometry="affine",
+                           trace="TRI6" if load.face in (0, 1) else "QUAD8")
         if not np.all(np.isfinite(resultant)) or not np.all(np.isfinite(moment)):
             raise InputValidationError("Distributed load balance produced non-finite resultants or moments.")
         return SparseIntegratedLoad(indices, values, details)
@@ -158,6 +170,10 @@ class DistributedLoadIntegrator:
         load: GravityLoad | BodyLoad,
     ) -> np.ndarray:
         definition = model.elements[element_index]
+        if definition.type == "WEDGE15":
+            if not isinstance(load, BodyLoad):
+                raise InputValidationError("WEDGE15_LOAD: a force per unit volume is required.")
+            return Wedge15Element.body_force_vector(model.nodes[list(definition.nodes)], np.asarray(load.value))
         material = MaterialFactory.create(model.materials[definition.material])
         coords = model.nodes[list(definition.nodes)]
         if isinstance(load, GravityLoad):
@@ -213,9 +229,21 @@ class DistributedLoadIntegrator:
         raise InputValidationError(f"Body loads are unsupported for element {definition.type}.")
 
     @staticmethod
-    def _surface_vector(model: FiniteElementModel, load: SurfaceLoad | Quad8NodalTraction) -> np.ndarray:
+    def _surface_vector(
+        model: FiniteElementModel, load: SurfaceLoad | Quad8NodalTraction | Wedge15NodalTraction
+    ) -> np.ndarray:
         definition = model.elements[load.element]
         coords = model.nodes[list(definition.nodes)]
+        if definition.type == "WEDGE15":
+            if isinstance(load, Wedge15NodalTraction):
+                return Wedge15Element.face_load_vector(coords, load.face, traction=np.asarray(load.nodal_values))
+            if not isinstance(load, SurfaceLoad) or load.face is None:
+                raise InputValidationError("WEDGE15_LOAD: expected a prism face load.")
+            if load.kind == "pressure":
+                return Wedge15Element.face_load_vector(coords, load.face, pressure=prism_value(load.value, "pressure"))
+            return Wedge15Element.face_load_vector(coords, load.face, traction=np.asarray(load.value))
+        if isinstance(load, Wedge15NodalTraction):
+            raise InputValidationError("Prism nodal traction requires WEDGE15.")
         if definition.type in {"HEX8", "HEX8_EAS_EXPERIMENTAL", "HEX20"}:
             require_positive_jacobian(coords)
         if isinstance(load, Quad8NodalTraction):
@@ -227,20 +255,20 @@ class DistributedLoadIntegrator:
                 coords, HEX20_FACES[load.face], None, None, "global",
                 nodal_traction=np.asarray(load.nodal_values, dtype=float),
             )
-        pressure = float(load.value) if load.kind == "pressure" else None
+        pressure = float(cast(float, load.value)) if load.kind == "pressure" else None
         traction = None if pressure is not None else np.asarray(load.value, dtype=float)
         if definition.type == "TET4":
-            return _solid_face_vector(coords, TET4_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, TET4_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "TET10":
-            return _solid_face_vector(coords, TET10_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, TET10_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type in {"HEX8", "HEX8_EAS_EXPERIMENTAL"}:
-            return _solid_face_vector(coords, HEX8_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, HEX8_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "HEX20":
-            return _solid_face_vector(coords, HEX20_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, HEX20_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "WEDGE6":
-            return _solid_face_vector(coords, WEDGE6_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, WEDGE6_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "PYRAMID5":
-            return _solid_face_vector(coords, PYRAMID5_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, PYRAMID5_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "MITC4":
             if traction is not None and load.coordinate_system == "local":
                 traction = MITC4Element.local_frame(coords).T @ traction
@@ -608,12 +636,12 @@ def load_balance(model: FiniteElementModel, dofs: DofManager, vector: np.ndarray
         forces = values.reshape(node_count, 3)
         return np.sum(forces, axis=0), np.sum(np.cross(model.nodes, forces), axis=0)
 
-    indices = np.full((node_count, len(DOF_ORDER)), -1, dtype=int)
+    indices: np.ndarray = np.full((node_count, len(DOF_ORDER)), -1, dtype=int)
     for (node, name), index in dofs._indices.items():
         if 0 <= node < node_count:
             indices[node, DOF_ORDER.index(name)] = index
     active = indices >= 0
-    components = np.zeros((node_count, len(DOF_ORDER)), dtype=float)
+    components: np.ndarray = np.zeros((node_count, len(DOF_ORDER)), dtype=float)
     components[active] = values[indices[active]]
     forces = components[:, :3]
     couples = components[:, 3:]

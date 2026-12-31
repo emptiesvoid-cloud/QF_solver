@@ -184,6 +184,17 @@ def _route_status(
             material,
             route,
         )
+    if element == "WEDGE15":
+        if route not in (None, "linear_static", "direct"):
+            return _result(
+                "UNSUPPORTED_ROUTE", "WEDGE15_SCOPE", "WEDGE15 requires direct static analysis.",
+                element, analysis, material, route,
+            )
+        return _result(
+            "EXPERIMENTAL_ROUTE", "WEDGE15_NATIVE_PENDING",
+            "Strict affine WEDGE15, direct linear statics only. Native verification pending.",
+            element, analysis, material, route, "EXPERIMENTAL",
+        )
     if material in NONLINEAR_SOLID_LAWS and analysis != "nonlinear_static":
         return _result(
             "UNSUPPORTED_ROUTE", "NONLINEAR_SOLID_REQUIRES_NONLINEAR_STATIC",
@@ -404,6 +415,23 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
                 route,
             )
             return ModelCompatibilityReport((failure,))
+    from solveur.mesh.wedge15 import require_model as require_prism_model
+
+    if any(str(e.type).upper() == "WEDGE15" for e in getattr(model, "elements", [])):
+        try:
+            require_prism_model(model)
+        except ValueError as exc:
+            failure = _result("UNSUPPORTED_ROUTE", "WEDGE15_SCOPE", str(exc),
+                              "WEDGE15", _normalize_analysis(analysis), None, route)
+            return ModelCompatibilityReport((failure,))
+        # The generic quality catalogue has no WEDGE15 metric. Avoid reporting an
+        # empty VALID assessment. The dedicated mesh report contains its checks.
+        loads = _load_categories(model)
+        return ModelCompatibilityReport(tuple(
+            check_compatibility(e.type, analysis, model.materials[e.material]["type"],
+                                formulation_or_route=route, load_categories=loads)
+            for e in model.elements
+        ))
     loads = _load_categories(model)
     nodal_traction_targets = {
         load.element for load in getattr(model, "distributed_loads", []) if isinstance(load, Quad8NodalTraction)

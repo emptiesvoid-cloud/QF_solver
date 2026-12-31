@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from math import isfinite
-from typing import Any
+from typing import Any, TypeGuard
 
 from solveur.loads.entities import quad8_nodal_vectors
 
@@ -44,6 +44,14 @@ class DistributedLoadSchemaValidator:
                 fields = {"type", "element", "face", "nodal_values"}
                 self._fields(path, item, fields, fields, errors)
                 element_type = self._element(path, item.get("element"), definitions, errors)
+                if element_type == "WEDGE15":
+                    from solveur.loads.wedge15 import parse_loads
+
+                    try:
+                        parse_loads([item], len(definitions))
+                    except ValueError as exc:
+                        errors.append(f"{path}: {exc}")
+                    continue
                 if element_type is not None and element_type != "HEX20":
                     errors.append(f"{path} requires a HEX20 QUAD8 face.")
                 face = item.get("face")
@@ -78,6 +86,8 @@ class DistributedLoadSchemaValidator:
             not _is_int(face) or not 0 <= int(face) <= 5
         ):
             errors.append(f"{path}.face must be an integer from 0 to 5 for {element_type}.")
+        if element_type == "WEDGE15" and (not _is_int(face) or not isinstance(face, int) or not 0 <= face <= 4):
+            errors.append(f"{path}.face must be an integer from 0 to 4 for WEDGE15.")
         if element_type == "WEDGE6" and (not _is_int(face) or not 0 <= int(face) <= 4):
             errors.append(f"{path}.face must be an integer from 0 to 4 for WEDGE6.")
         if element_type == "PYRAMID5" and (not _is_int(face) or not 0 <= int(face) <= 4):
@@ -170,5 +180,5 @@ def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(float(value))
 
 
-def _is_int(value: Any) -> bool:
+def _is_int(value: Any) -> TypeGuard[int]:
     return isinstance(value, int) and not isinstance(value, bool)

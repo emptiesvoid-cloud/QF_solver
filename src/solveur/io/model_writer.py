@@ -10,11 +10,13 @@ from solveur.core.analyses.dynamic_controls import (
     serializable_load_controls,
 )
 from solveur.core.model import FiniteElementModel
+from solveur.mesh.wedge15 import real as prism_value
 from solveur.contact.entities import FrictionlessContact
 from solveur.core.constraints import LinearConstraint
 from solveur.core.rbe import Rbe2Definition, Rbe3Definition
 from solveur.elements.discrete import ConcentratedMass, RotatingDisk, SpringDefinition
 from solveur.io.manifest import write_json_file
+from solveur.loads.entities import Wedge15NodalTraction
 from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad
 
 
@@ -27,6 +29,11 @@ class JsonModelWriter:
 
 def model_to_dict(model: FiniteElementModel) -> dict[str, Any]:
     """Return a JSON-compatible representation accepted by JsonModelReader."""
+    from solveur.mesh.wedge15 import has_prism, require_model
+
+    prism = has_prism(model)
+    if prism:
+        require_model(model)
     parameters = dict(model.analysis.parameters)
     if model.analysis.type == "transient_dynamic":
         parameters = serializable_load_controls(parameters, include_time_grid=True)
@@ -49,7 +56,7 @@ def model_to_dict(model: FiniteElementModel) -> dict[str, Any]:
         "materials": model.materials,
         "fixed_dofs": [{"node": condition.node, "dofs": list(condition.dofs)} for condition in model.fixed_dofs],
         "loads": [{"node": load.node, "dof": load.dof, "value": load.value} for load in model.loads],
-        "distributed_loads": [_distributed_load(load) for load in model.distributed_loads],
+        "distributed_loads": [_distributed_load(load, prism=prism) for load in model.distributed_loads],
         "springs": [_spring(spring) for spring in model.springs],
         "concentrated_masses": [_concentrated_mass(mass) for mass in model.concentrated_masses],
         "multipoint_constraints": [_constraint(constraint) for constraint in model.multipoint_constraints],
@@ -148,7 +155,7 @@ def _contact(contact: FrictionlessContact) -> dict[str, Any]:
     return result
 
 
-def _distributed_load(load: object) -> dict[str, Any]:
+def _distributed_load(load: object, *, prism: bool = False) -> dict[str, Any]:
     if isinstance(load, GravityLoad):
         item: dict[str, Any] = {"type": load.type, "acceleration": list(load.acceleration)}
         if load.elements is not None:
@@ -159,7 +166,7 @@ def _distributed_load(load: object) -> dict[str, Any]:
         if load.elements is not None:
             item["elements"] = list(load.elements)
         return item
-    if isinstance(load, Quad8NodalTraction):
+    if isinstance(load, (Quad8NodalTraction, Wedge15NodalTraction)):
         return {
             "type": load.type,
             "element": load.element,
@@ -167,7 +174,8 @@ def _distributed_load(load: object) -> dict[str, Any]:
             "nodal_values": [list(vector) for vector in load.nodal_values],
         }
     if isinstance(load, SurfaceLoad):
-        value = load.value if isinstance(load.value, float) else list(load.value)
+        value = (prism_value(load.value, "pressure") if prism and load.kind == "pressure"
+                 else load.value if isinstance(load.value, float) else list(load.value))
         item = {
             "type": load.type,
             "element": load.element,

@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from math import isfinite
 from numbers import Integral, Real
-from typing import Any, TypeAlias
+from typing import Any, TypeAlias, Iterable, SupportsFloat, cast
 
 Vector3 = tuple[float, float, float]
 
@@ -108,7 +108,27 @@ class LineLoad:
     type: str = "line_load"
 
 
-DistributedLoad: TypeAlias = GravityLoad | BodyLoad | SurfaceLoad | Quad8NodalTraction | EdgeLoad | LineLoad
+@dataclass(frozen=True)
+class Wedge15NodalTraction:
+    """Global vectors in the outward TRI6 or QUAD8 loop of one WEDGE15 face."""
+
+    element: int
+    face: int
+    nodal_values: tuple[Vector3, ...]
+    type: str = field(default="surface_traction_nodal", init=False)
+
+    def __post_init__(self) -> None:
+        from solveur.loads.wedge15 import face_vectors
+        from solveur.mesh.wedge15 import integer
+
+        object.__setattr__(self, "element", integer(self.element, "element"))
+        object.__setattr__(self, "face", integer(self.face, "face", 5))
+        object.__setattr__(self, "nodal_values", face_vectors(self.face, self.nodal_values))
+
+
+DistributedLoad: TypeAlias = (
+    GravityLoad | BodyLoad | SurfaceLoad | Quad8NodalTraction | Wedge15NodalTraction | EdgeLoad | LineLoad
+)
 
 
 def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[DistributedLoad]:
@@ -172,14 +192,14 @@ def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[Distrib
     return parsed
 
 
-def _vector(value: object) -> Vector3:
-    return tuple(float(component) for component in value)  # type: ignore[return-value]
+def _vector(value: Iterable[SupportsFloat | str]) -> Vector3:
+    return cast(Vector3, tuple(float(component) for component in value))
 
 
-def _targets(value: object | None) -> tuple[int, ...] | None:
+def _targets(value: Iterable[object] | None) -> tuple[int, ...] | None:
     if value is None or value == "all":
         return None
-    return tuple(_element_index(index) for index in value)  # type: ignore[arg-type]
+    return tuple(_element_index(index) for index in value)
 
 
 def _element_index(value: object) -> int:

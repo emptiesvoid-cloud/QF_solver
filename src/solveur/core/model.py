@@ -19,6 +19,7 @@ from solveur.elements.registry import ElementRegistry
 from solveur.elements.discrete import ConcentratedMass, RotatingDisk, SpringDefinition
 from solveur.loads.entities import DistributedLoad, parse_distributed_loads
 from solveur.experimental.shells.catalog import RESERVED_TYPES
+from solveur.mesh import wedge15
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,9 @@ class ElementDefinition:
     material: str
 
     def __post_init__(self) -> None:
+        if str(self.type).upper() == wedge15.FAMILY:
+            object.__setattr__(self, "type", wedge15.FAMILY)
+            object.__setattr__(self, "nodes", wedge15.connectivity(self.nodes))
         if str(self.type).upper() in RESERVED_TYPES:
             raise InputValidationError("Experimental shell identities require the experimental model API.")
 
@@ -73,7 +77,8 @@ class FiniteElementModel:
     verification_profile: str = "engineering"
 
     def __post_init__(self) -> None:
-        self.nodes = np.asarray(self.nodes, dtype=float)
+        prism = wedge15.has_prism(self)
+        self.nodes = wedge15.coordinates(self.nodes) if prism else np.asarray(self.nodes, dtype=float)
         if self.nodes.ndim != 2 or self.nodes.shape[1] != 3:
             raise ValueError("nodes must have shape (n, 3).")
         if not isinstance(self.analysis, AnalysisSettings):
@@ -82,6 +87,8 @@ class FiniteElementModel:
         self.schema_version = int(self.schema_version or 1)
         self.units = dict(self.units or {"system": "SI"})
         self.verification_profile = str(self.verification_profile or "engineering").lower()
+        if prism:
+            wedge15.require_model(self)
 
     @property
     def node_count(self) -> int:
@@ -91,6 +98,8 @@ class FiniteElementModel:
         requirements: dict[int, set[str]] = {node: set() for node in range(self.node_count)}
         for element in self.elements:
             spec = ElementRegistry.get(element.type)
+            if element.type == wedge15.FAMILY:
+                wedge15.connectivity(element.nodes, self.node_count)
             for node in element.nodes:
                 requirements[int(node)].update(spec.dofs)
         for spring in self.springs:
@@ -147,6 +156,18 @@ class FiniteElementModel:
         """
         # As in v1, only "type" selects the element. Keep historical raw
         # metadata legal, but make an ineffective experimental hint visible.
+        if not isinstance(elements, (list, tuple)):
+            elements = list(elements)
+        prism = any(str(item["type"]).upper() == wedge15.FAMILY for item in elements)
+        if prism:
+            if any(str(item["type"]).upper() != wedge15.FAMILY for item in elements):
+                raise InputValidationError("WEDGE15_SCOPE: mixed element families.")
+            if any(set(item) - {"nodes", "type", "material"} for item in elements):
+                raise InputValidationError("WEDGE15_SCOPE: unexpected element options.")
+            if any((springs, concentrated_masses, rbe2, rbe3, contacts)):
+                raise InputValidationError("WEDGE15_SCOPE: discrete entities, contact and RBE are unsupported.")
+            nodes = wedge15.coordinates(nodes).tolist()
+            wedge15.check_raw_references(loads, multipoint_constraints, len(nodes))
         parsed_elements = []
         for index, item in enumerate(elements):
             kind = str(item["type"]).upper()
@@ -166,7 +187,8 @@ class FiniteElementModel:
             parsed_elements.append(
                 ElementDefinition(
                     type=kind,
-                    nodes=tuple(int(node) for node in item["nodes"]),
+                    nodes=(wedge15.connectivity(item["nodes"], len(nodes)) if prism
+                           else tuple(int(node) for node in item["nodes"])),
                     material=str(item["material"]),
                 )
             )
@@ -221,7 +243,12 @@ class FiniteElementModel:
                 )
             )
         try:
-            parsed_distributed_loads = parse_distributed_loads(distributed_loads)
+            if prism:
+                from solveur.loads.wedge15 import parse_loads
+
+                parsed_distributed_loads = parse_loads(distributed_loads, len(parsed_elements))
+            else:
+                parsed_distributed_loads = parse_distributed_loads(distributed_loads)
         except ValueError as exc:
             raise InputValidationError(str(exc)) from exc
         parsed_springs = [_parse_spring(item) for item in springs or []]

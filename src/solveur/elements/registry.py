@@ -16,6 +16,7 @@ from solveur.elements.solid.tet4 import Tet4Element
 from solveur.elements.solid.hex8 import Hex8Element
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.wedge6 import Wedge6Element
+from solveur.elements.solid.wedge15 import Wedge15Element
 from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.elements.solid.hex8_eas_experimental import (
     HEX8_EAS_EXPERIMENTAL,
@@ -111,6 +112,7 @@ class ElementRegistry:
             ),
             Hex20Element,
         ),
+        "WEDGE15": ElementSpec("WEDGE15", 15, SOLID_DOFS, ("isotropic_3d",), Wedge15Element),
         "WEDGE6": ElementSpec(
             "WEDGE6",
             6,
