@@ -81,9 +81,9 @@ def _match(nodes, cells, points, tets, *, digits=12):
     eids = []
     for tet in tets:
         mapped = [ids[j] for j in _indices(tet, n)]
-        key = frozenset(mapped)
-        _require(key in lookup, "connectivity differs")
-        k = lookup[key]
+        cell_key = frozenset(mapped)
+        _require(cell_key in lookup, "connectivity differs")
+        k = lookup[cell_key]
         perm = [cells[k].index(j) for j in mapped]
         _require(sum(a > b for i, a in enumerate(perm) for b in perm[i+1:]) % 2 == 0,
                  "reversed tetrahedron")
@@ -102,7 +102,9 @@ def _gmsh41(a, b, nodes, cells):
 
     nb, n, lo, hi = header(a)
     _require(n == len(nodes), "Gmsh point count")
-    labels, points, tets, seen = {}, [], [], set()
+    labels: dict[int, int] = {}
+    points: list[tuple[float, ...]] = []
+    tets, seen = [], set()
     k = 1
     for _ in range(nb):
         dim, entity, parametric, size = map(int, a[k].split())
@@ -150,7 +152,9 @@ def _gmsh(raw, nodes, cells):
     _require(block("MeshFormat") == ["2.2 0 8"], "unsupported Gmsh encoding")
     a, b = block("Nodes"), block("Elements")
     _require(int(a[0]) == len(a)-1 and int(b[0]) == len(b)-1, "Gmsh counts")
-    labels, points, elements, seen = {}, [], [], set()
+    labels: dict[int, int] = {}
+    points: list[tuple[float, ...]] = []
+    elements, seen = [], set()
     for line in a[1:]:
         label, x, y, z = line.split()
         tag = int(label)
@@ -299,11 +303,14 @@ def _verify(qf, digests, torsion):
     else:
         raise ValueError("unverified nominal generator size on non-layered mesh")
     end = np.isclose(x, x.max())
+    value: np.floating
     if torsion:
         y, z = xyz[end, 1], xyz[end, 2]
         uy, uz = vectors[end, 1], vectors[end, 2]
         quantity, unit = "end_twist", "rad"
-        value = np.sum(y*uz-z*uy) / np.sum(y*y+z*z)
+        numerator: np.float64 = np.sum(y*uz-z*uy)
+        denominator: np.float64 = np.sum(y*y+z*z)
+        value = numerator / denominator
     else:
         quantity, unit = "tip_uz", "m"
         value = np.mean(vectors[end, 2])

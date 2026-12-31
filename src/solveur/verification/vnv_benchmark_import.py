@@ -349,7 +349,8 @@ def _write_reference_vtu(path: Path, length: float, width: float, height: float,
 def _dimensions(model: dict[str, Any]) -> tuple[float, float, float]:
     nodes = np.asarray(model["nodes"], dtype=float)
     extent = np.max(nodes, axis=0) - np.min(nodes, axis=0)
-    return tuple(float(value) for value in extent)
+    dx, dy, dz = extent
+    return float(dx), float(dy), float(dz)
 
 
 def _normalized_timoshenko_shape(x: np.ndarray, length: float, tip: float) -> np.ndarray:

@@ -146,7 +146,9 @@ def _load_level(source: Path, row: dict[str, Any], reference_twist: float) -> di
 
 def _saint_venant_displacements(nodes: np.ndarray, end_twist: float) -> np.ndarray:
     x = nodes[:, 0]
-    length = float(np.max(x) - np.min(x))
+    upper: np.float64 = np.max(x)
+    lower: np.float64 = np.min(x)
+    length = float(upper - lower)
     if length <= 0.0:
         raise InputValidationError("Torsion V&V model must have a positive X extent.")
     angle = end_twist * (x - float(np.min(x))) / length
