@@ -588,6 +588,14 @@ def _mitc4_surface_vector(
     traction: np.ndarray | None,
     pressure: float | None,
 ) -> np.ndarray:
+    # This route can be called without a preceding mesh or element check.
+    # Reject the same invalid projected MITC4 maps before integrating loads.
+    shell = MITC4Element(ShellMaterial(E=1.0, nu=0.3, t=1.0))
+    try:
+        _, projected = shell.project_to_local_midplane(coords)
+        shell._check_jacobian(projected)
+    except ValueError as exc:
+        raise InputValidationError(f"Invalid MITC4 surface load geometry: {exc}") from exc
     local: np.ndarray = np.zeros(24, dtype=float)
     point = 1.0 / math.sqrt(3.0)
     for xi, eta in ((-point, -point), (point, -point), (point, point), (-point, point)):
