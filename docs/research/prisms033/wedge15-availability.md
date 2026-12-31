@@ -1,0 +1,3 @@
+# WEDGE15 VTU availability
+
+The experimental affine solid has no shell top or bottom. Existing VTU float arrays are retained for readers that expect a fixed field list. For WEDGE15, the paired UInt8 arrays HasShellTopNodalVonMises and HasShellBottomNodalVonMises in PointData and HasShellTopVonMises and HasShellBottomVonMises in CellData encode availability. A mask of 0 means absent. Ignore the corresponding placeholder even if it is zero. A mask of 1 allows a physical zero. Older readers that ignore masks must hide both shell channels on solid prisms. A missing mask on an older WEDGE15 file does not establish availability. JSON keeps coordinates by element incidence. No qualification is implied.

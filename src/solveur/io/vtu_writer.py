@@ -194,7 +194,7 @@ def _shell_face_scalar(result: object, model: FiniteElementModel, face_name: str
 
 def _shell_face_masks(result: object, model: FiniteElementModel, *, nodal: bool) -> list[str]:
     """Distinguish unavailable face scalars from physical zeros."""
-    if not any(element.type in {"MITC3", "MITC4"} for element in model.elements):
+    if not any(element.type in {"MITC3", "MITC4", "WEDGE15"} for element in model.elements):
         return []
     output = []
     rows = _nodal_result_map(result) if nodal else _element_result_map(result)
