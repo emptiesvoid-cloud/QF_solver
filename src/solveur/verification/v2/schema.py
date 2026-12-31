@@ -82,8 +82,7 @@ class ExpectedFailureContract:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "ExpectedFailureContract":
-        if not isinstance(data, Mapping):
-            raise VnvSchemaError("expected_failure must be an object.")
+        data = _mapping(data, "expected_failure")
         unknown = set(data) - _EXPECTED_FAILURE_FIELDS
         if unknown:
             raise VnvSchemaError(f"Unknown expected_failure fields: {sorted(unknown)}.")
@@ -91,12 +90,13 @@ class ExpectedFailureContract:
         missing = required - set(data)
         if missing:
             raise VnvSchemaError(f"expected_failure is missing fields: {sorted(missing)}.")
-        values: dict[str, str | None] = {}
+        fields: dict[str, str] = {}
         for name in required:
             value = data[name]
             if not isinstance(value, str) or not value.strip():
                 raise VnvSchemaError(f"expected_failure.{name} must be a non-empty string.")
-            values[name] = value.strip()
+            fields[name] = value.strip()
+        values: dict[str, str | None] = {}
         for name in ("expected_error_code", "optional_message_pattern"):
             value = data.get(name)
             if value is not None and (not isinstance(value, str) or not value.strip()):
@@ -108,7 +108,13 @@ class ExpectedFailureContract:
                 re.compile(pattern)
             except re.error as exc:
                 raise VnvSchemaError(f"Invalid expected_failure.optional_message_pattern: {exc}.") from exc
-        return cls(**values)
+        return cls(
+            expected_stage=fields["expected_stage"],
+            expected_error_type=fields["expected_error_type"],
+            expected_reason=fields["expected_reason"],
+            expected_error_code=values["expected_error_code"],
+            optional_message_pattern=pattern,
+        )
 
     def to_dict(self) -> dict[str, str | None]:
         return asdict(self)
@@ -128,15 +134,29 @@ def _text(data: Mapping[str, Any], name: str) -> str:
 
 
 def _mapping(value: Any, name: str) -> dict[str, Any]:
+    """Read an object without accepting pair sequences or discarding duplicate fields."""
     if not isinstance(value, Mapping):
         raise VnvSchemaError(f"Field {name!r} must be an object.")
-    return dict(value)
+    fields: dict[str, Any] = {}
+    for key, item in value.items():
+        if not isinstance(key, str) or not key or key.strip() != key or key in fields:
+            raise VnvSchemaError(f"Invalid or duplicate key {key!r} in {name}.")
+        fields[key] = item
+    if len(fields) != len(value):
+        raise VnvSchemaError(f"Inconsistent field count in {name}.")
+    return fields
 
 
 def _finite_number(value: Any, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise VnvSchemaError(f"Field {name!r} must be finite numeric data.")
-    return float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise VnvSchemaError(f"Field {name!r} is out of range.") from exc
+    if not math.isfinite(number) or number != value:
+        raise VnvSchemaError(f"Field {name!r} must be finite and representable.")
+    return number
 
 
 @dataclass(frozen=True)
@@ -154,6 +174,7 @@ class VnvOracle:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "VnvOracle":
+        data = _mapping(data, "oracle")
         unknown = set(data) - _ORACLE_FIELDS
         if unknown:
             raise VnvSchemaError(f"Unknown oracle fields: {sorted(unknown)}.")
@@ -207,8 +228,7 @@ class VnvCase:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "VnvCase":
-        if not isinstance(data, Mapping):
-            raise VnvSchemaError("V&V case must be an object.")
+        data = _mapping(data, "case")
         unknown = set(data) - _CASE_FIELDS
         if unknown:
             raise VnvSchemaError(f"Unknown case fields: {sorted(unknown)}.")
@@ -264,7 +284,7 @@ class VnvCase:
             material=_text(data, "material").lower(),
             route=_text(data, "route").lower(),
             model_input=data.get("model_input"),
-            oracle=VnvOracle.from_dict(_mapping(_required(data, "oracle"), "oracle")),
+            oracle=VnvOracle.from_dict(_required(data, "oracle")),
             observables=tuple(item.strip() for item in observables),
             tolerance=tolerance,
             expected_failure=expected_failure,

@@ -32,6 +32,7 @@ def _markdown(run: VnvStudyRun, convergence_plot: Path | None) -> str:
         f"scope: {study.scope}",
         f"automated_verdict: {run.automated_verdict}",
         f"owner_decision: {run.owner_decision}",
+        f"status: {run.status}",
         "---",
         "",
         f"# {study.title}",
@@ -50,6 +51,7 @@ def _markdown(run: VnvStudyRun, convergence_plot: Path | None) -> str:
         f"| Mode de revue | `{validation['mode']}` ({validation['independence']}) |",
         f"| Verdict automatique | **{run.automated_verdict}** |",
         f"| Decision Owner | **{run.owner_decision}** |",
+        f"| Statut combine | **{run.status}** |",
         "",
         "## Reference",
         "",
@@ -59,6 +61,11 @@ def _markdown(run: VnvStudyRun, convergence_plot: Path | None) -> str:
         f"| Solveur/reference | {_cell(study.reference['solver'])} {_cell(study.reference['version'])} |",
         f"| Cas | {_cell(study.reference['case'])} |",
         f"| Citation | {_cell(study.reference['manual_citation'])} |",
+        "",
+        f"Portee de la comparaison : `{run.oracle.get('scope', 'non renseignee')}`.",
+        f"Empreinte du protocole et des references : `{run.oracle.get('sha256', '-')}`.",
+        "Cette empreinte ne certifie ni la validite physique ni l'independance de l'oracle.",
+        "Les informations de revue sont declaratives. Aucune qualification officielle.",
         "",
         "## Comparaison quantitative",
         "",
@@ -78,17 +85,23 @@ def _markdown(run: VnvStudyRun, convergence_plot: Path | None) -> str:
         "",
         "### Resultats",
         "",
-        "| Maillage | h | Grandeur | QF_solver | Reference | Unite | Erreur absolue | Erreur relative | Limite | Verdict |",
-        "| --- | ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |",
+        "| Maillage | h | Grandeur | QF_solver | Reference | Unite | Erreur absolue | Erreur relative brute | "
+        "Metrique appliquee | Denominateur | Erreur comparee | Limite | Verdict |",
+        "| --- | ---: | --- | ---: | ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |",
         ]
     )
     for row in run.comparisons:
         lines.append(
-            "| {level} | {h:.6e} | {label} | {qf:.9e} | {reference:.9e} | {unit} | "
-            "{absolute_error:.6e} | {relative_error:.6e} | {limit:.6e} | {status} |".format(
-                **{**row, "label": _cell(row["label"]), "unit": _cell(row["unit"])}
-            )
+            f"| {row['level']} | {row['h']:.6e} | {_cell(row['label'])} | {row['qf']:.9e} | "
+            f"{row['reference']:.9e} | {_cell(row['unit'])} | {_number(row['absolute_error'])} | "
+            f"{_number(row['relative_error'])} | {row['metric_reason']} | {_number(row['normalization'])} | "
+            f"{_number(row['metric_value'])} | {row['limit']:.6e} | {row['status']} |"
         )
+    lines.extend([
+        "",
+        "Le tiret indique une valeur non applicable, indefinie ou hors domaine numerique. "
+        "Une erreur relative normalisee par un plancher est distincte de l'erreur relative brute.",
+    ])
     lines.extend(["", "## Etude de convergence", ""])
     if run.convergence:
         lines.extend(
@@ -98,11 +111,18 @@ def _markdown(run: VnvStudyRun, convergence_plot: Path | None) -> str:
             ]
         )
         for row in run.convergence:
-            order = "exact" if row["observed_order"] is None else f"{row['observed_order']:.6f}"
+            order = _number(row["observed_order"])
+            trend = {True: "oui", False: "non", None: "-"}[row["monotonic"]]
             lines.append(
-                f"| `{row['quantity']}` | {row['finest_error']:.6e} | {order} | "
-                f"{'oui' if row['monotonic'] else 'non'} | {row['status']} |"
+                f"| `{row['quantity']}` | {_number(row['finest_error'])} | {order} "
+                f"({row['order_reason']}, {row['resolved_count']}/{row['sample_count']} niveaux resolus, "
+                f"resolution {_number(row['error_resolution'])}) | {trend} | {row['status']} |"
             )
+        lines.extend([
+            "",
+            "Une erreur numeriquement nulle ne demontre ni un ordre ni une solution analytique. "
+            "Les points nuls ou sans mesure sont exclus du trace logarithmique et coupent la courbe.",
+        ])
         if convergence_plot is not None:
             lines.extend(["", "![Courbes de convergence](convergence.png)"])
     else:
@@ -119,13 +139,16 @@ def _markdown(run: VnvStudyRun, convergence_plot: Path | None) -> str:
         ]
     )
     for check in run.checks:
-        value = _number(check.get("value"))
+        value = _number(check.get("value")) if check["id"] != "OBSERVATIONS" else str(len(check["value"]))
         expected = _cell(str(check.get("limit", check.get("expected", ""))))
         lines.append(
             f"| `{check['id']}` | {value} | {expected} | {check['status']} | {_cell(check.get('detail', ''))} |"
         )
     lines.extend(
         [
+            "",
+            f"Controles obligatoires absents : {_cell(run.evidence.get('missing', []))}",
+            f"Controles non conclusifs : {_cell(run.evidence.get('unresolved', []))}",
             "",
             "## Owner review",
             "",
@@ -186,7 +209,9 @@ def _append_deformations(lines: list[str], run: VnvStudyRun) -> None:
         if not any((qf_png, ref_png, qf_vtu, ref_vtu)):
             continue
         lines.extend([f"### {level.identifier} - h = {level.characteristic_size:.6e}", ""])
-        metadata = next((item.get("visualization", {}) for item in run.artifacts if item["level"] == level.identifier), {})
+        metadata: dict[str, Any] = next(
+            (item.get("visualization", {}) for item in run.artifacts if item["level"] == level.identifier), {}
+        )
         if metadata:
             lines.append(
                 f"Amplification : `{metadata['deformation_scale']:.6g}`; champ : `{metadata['field']}`; "
@@ -210,11 +235,19 @@ def _plot_convergence(rows: list[dict[str, Any]], output: Path) -> Path | None:
     if not rows:
         return None
     figure, axis = plt.subplots(figsize=(8.4, 5.2))
+    plotted = False
     for row in rows:
+        if row.get("order_reason") == "unverified_observations":
+            continue
         series = row["series"]
-        sizes = [float(item["h"]) for item in series]
-        errors = [max(float(item["error"]), 1.0e-300) for item in series]
-        axis.loglog(sizes, errors, marker="o", linewidth=1.5, label=str(row["quantity"]))
+        sizes = [item["h"] for item in series]
+        errors = [item["error"] if item["error"] else float("nan") for item in series]
+        if any(value > 0 for value in errors):
+            axis.loglog(sizes, errors, marker="o", linewidth=1.5, label=str(row["quantity"]))
+            plotted = True
+    if not plotted:
+        plt.close(figure)
+        return None
     axis.invert_xaxis()
     axis.set_xlabel("Taille caracteristique h")
     axis.set_ylabel("Erreur par rapport a la reference")

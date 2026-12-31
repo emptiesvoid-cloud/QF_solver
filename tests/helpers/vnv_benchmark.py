@@ -15,15 +15,17 @@ def build_cantilever_benchmark_source(root: Path) -> Path:
     for level, (size, error) in enumerate(((0.4, 0.16), (0.2, 0.04), (0.1, 0.01), (0.05, 0.0025)), start=1):
         prefix = f"tet4_h{level}"
         tip = -(1.0 - error)
-        _write_json(source / f"{prefix}.model.json", _model())
-        _write_json(source / f"{prefix}.json", _result(tip))
-        (source / f"{prefix}.vtu").write_text("<VTKFile type=\"UnstructuredGrid\"/>", encoding="utf-8")
+        model = _model(level)
+        _write_json(source / f"{prefix}.model.json", model)
+        vectors = [(0.0, 0.0, tip * x / LENGTH) for x, _, _ in model["nodes"]]
+        _write_json(source / f"{prefix}.json", _result(vectors))
+        _write_tiny_vtu(source / f"{prefix}.vtu", model, vectors)
         rows.append(
             {
                 "level": level,
                 "mesh_size": size,
-                "node_count": 4,
-                "element_count": 1,
+                "node_count": len(model["nodes"]),
+                "element_count": len(model["elements"]),
                 "tip_uz": tip,
                 "relative_error": error,
                 "free_relative_residual": 1.0e-12,
@@ -45,21 +47,22 @@ def build_torsion_benchmark_source(root: Path) -> Path:
     source.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, Any]] = []
     reference_twist = 1.0
-    model = _torsion_model()
     for level, (size, error) in enumerate(((0.4, 0.16), (0.2, 0.08), (0.1, 0.04), (0.05, 0.02)), start=1):
         prefix = f"h{level}"
+        model = _model(level)
         twist = reference_twist * (1.0 - error)
         _write_json(source / f"{prefix}.model.json", model)
         _write_json(source / f"{prefix}.json", {"status": "ok"})
         _write_json(source / f"{prefix}.setup.json", {"analysis": {"type": "linear_static"}})
-        (source / f"{prefix}.msh").write_text("$MeshFormat\n4.1 0 8\n$EndMeshFormat\n", encoding="utf-8")
-        _write_tiny_vtu(source / f"{prefix}.vtu", model, twist)
+        _write_gmsh(source / f"{prefix}.msh", model)
+        vectors = [(0.0, -twist * x / LENGTH * z, twist * x / LENGTH * y) for x, y, z in model["nodes"]]
+        _write_tiny_vtu(source / f"{prefix}.vtu", model, vectors)
         rows.append(
             {
                 "level": level,
                 "mesh_size": size,
-                "node_count": 4,
-                "element_count": 1,
+                "node_count": len(model["nodes"]),
+                "element_count": len(model["elements"]),
                 "twist_angle": twist,
                 "reference_twist_angle": reference_twist,
                 "relative_twist_error": error,
@@ -84,49 +87,64 @@ def build_torsion_benchmark_source(root: Path) -> Path:
     return source
 
 
-def _model() -> dict[str, Any]:
-    return {
-        "nodes": [[0.0, 0.0, 0.0], [2.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
-        "elements": [{"type": "TET4", "nodes": [0, 1, 2, 3], "material": "solid"}],
-    }
+LENGTH = 0.4
 
 
-def _torsion_model() -> dict[str, Any]:
-    return {
-        "nodes": [[0.0, 0.0, 0.0], [1.0, 0.5, 0.0], [1.0, 0.0, 0.5], [0.0, 0.3, 0.2]],
-        "elements": [{"type": "TET4", "nodes": [0, 1, 2, 3], "material": "solid"}],
-    }
+def _model(level: int) -> dict[str, Any]:
+    """Subdivide the same triangular bar along X. Here h is the axial step."""
+    n = 2 ** (level - 1)
+    section = ((0.0, 0.0), (0.1, 0.0), (0.0, 0.1))
+    nodes = [[LENGTH * i / n, y, z] for i in range(n + 1) for y, z in section]
+    elements = [
+        {"type": "TET4", "nodes": [3 * i + j for j in tet], "material": "solid"}
+        for i in range(n)
+        for tet in ((0, 1, 2, 5), (0, 1, 5, 4), (0, 3, 4, 5))
+    ]
+    return {"nodes": nodes, "elements": elements}
 
 
-def _write_tiny_vtu(path: Path, model: dict[str, Any], twist: float) -> None:
-    nodes = model["nodes"]
-    displacement: list[float] = []
-    for x, y, z in nodes:
-        angle = twist * x
-        displacement.extend((0.0, -angle * z, angle * y))
-    vectors = " ".join(str(value) for value in displacement)
-    coordinates = " ".join(str(value) for node in nodes for value in node)
+def _write_gmsh(path: Path, model: dict[str, Any]) -> None:
+    nodes, elements = model["nodes"], model["elements"]
+    lines = ["$MeshFormat", "2.2 0 8", "$EndMeshFormat", "$Nodes", str(len(nodes))]
+    lines.extend(f"{i} {x} {y} {z}" for i, (x, y, z) in enumerate(nodes, 1))
+    lines.extend(("$EndNodes", "$Elements", str(len(elements))))
+    for index, cell in enumerate(elements, 1):
+        ids = " ".join(str(node + 1) for node in cell["nodes"])
+        lines.append(f"{index} 4 0 {ids}")
+    path.write_text("\n".join([*lines, "$EndElements", ""]), encoding="utf-8")
+
+
+def _write_tiny_vtu(
+    path: Path, model: dict[str, Any], vectors: list[tuple[float, float, float]]
+) -> None:
+    nodes, elements = model["nodes"], model["elements"]
+    coordinates = " ".join(str(x) for node in nodes for x in node)
+    displacement = " ".join(str(x) for vector in vectors for x in vector)
+    cells = " ".join(str(i) for item in elements for i in item["nodes"])
+    offsets = " ".join(str(4 * i) for i in range(1, len(elements) + 1))
+    types = " ".join("10" for _ in elements)
     path.write_text(
-        "<?xml version=\"1.0\"?>\n"
-        "<VTKFile type=\"UnstructuredGrid\"><UnstructuredGrid>"
-        "<Piece NumberOfPoints=\"4\" NumberOfCells=\"1\">"
-        f"<Points><DataArray NumberOfComponents=\"3\">{coordinates}</DataArray></Points>"
-        f"<PointData><DataArray Name=\"Displacement\" NumberOfComponents=\"3\">{vectors}</DataArray></PointData>"
-        "<Cells><DataArray Name=\"connectivity\">0 1 2 3</DataArray>"
-        "<DataArray Name=\"offsets\">4</DataArray><DataArray Name=\"types\">10</DataArray></Cells>"
-        "</Piece></UnstructuredGrid></VTKFile>\n",
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian"><UnstructuredGrid>'
+        f'<Piece NumberOfPoints="{len(nodes)}" NumberOfCells="{len(elements)}">'
+        '<Points><DataArray type="Float64" NumberOfComponents="3" format="ascii">'
+        f'{coordinates}</DataArray></Points>'
+        '<PointData><DataArray type="Float64" Name="Displacement" NumberOfComponents="3" format="ascii">'
+        f'{displacement}</DataArray></PointData>'
+        f'<Cells><DataArray type="Int32" Name="connectivity" format="ascii">{cells}</DataArray>'
+        f'<DataArray type="Int32" Name="offsets" format="ascii">{offsets}</DataArray>'
+        f'<DataArray type="UInt8" Name="types" format="ascii">{types}</DataArray></Cells>'
+        '</Piece></UnstructuredGrid></VTKFile>\n',
         encoding="utf-8",
     )
 
 
-def _result(tip: float) -> dict[str, Any]:
+def _result(vectors: list[tuple[float, float, float]]) -> dict[str, Any]:
     return {
-        "ndof": 12,
+        "ndof": 3 * len(vectors),
         "displacements": [
-            {"node": 0, "dofs": {"UX": 0.0, "UY": 0.0, "UZ": 0.0}},
-            {"node": 1, "dofs": {"UX": 0.0, "UY": 0.0, "UZ": tip}},
-            {"node": 2, "dofs": {"UX": 0.0, "UY": 0.0, "UZ": 0.0}},
-            {"node": 3, "dofs": {"UX": 0.0, "UY": 0.0, "UZ": 0.0}},
+            {"node": i, "dofs": {"UX": ux, "UY": uy, "UZ": uz}}
+            for i, (ux, uy, uz) in enumerate(vectors)
         ],
     }
 

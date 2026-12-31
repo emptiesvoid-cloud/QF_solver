@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from solveur.paths import project_root
-
 import math
 import shutil
+from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 from solveur.core.errors import InputValidationError
+from solveur.core.evidence_status import aggregate_checks
 from solveur.io.manifest import (
     command_line,
     discovered_file_entries,
@@ -19,6 +20,9 @@ from solveur.io.manifest import (
     utc_timestamp,
     write_json_file,
 )
+from solveur.paths import project_root
+from solveur.verification.vnv_comparison import metric_error, order_fit
+from solveur.verification.vnv_evidence import bind_oracle, convergence_ids, observation_check, required_ids, source_check
 from solveur.verification.vnv_report import write_vnv_report
 from solveur.verification.vnv_schema import VnvResultLoader, VnvStudyLoader
 from solveur.verification.vnv_types import VnvNormalizedResult, VnvQuantitySpec, VnvStudy, VnvStudyRun
@@ -28,10 +32,16 @@ from solveur.version import DISPLAY_NAME, __version__
 class VnvStudyRunner:
     """Compare QF_solver to normalized references and create an auditable Markdown study."""
 
-    def run(self, study_path: str | Path, output_dir: str | Path) -> VnvStudyRun:
+    def run(
+        self, study_path: str | Path, output_dir: str | Path, *, oracle_sha256: str | None = None
+    ) -> VnvStudyRun:
         study = VnvStudyLoader().load(study_path)
+        required = required_ids(study)
+        references: dict[str, str] = {}
         output = Path(output_dir).resolve()
         output.mkdir(parents=True, exist_ok=True)
+        if any(output.iterdir()):
+            raise InputValidationError("Use an empty V&V output directory to avoid mixing evidence from different runs.")
         comparisons: list[dict[str, Any]] = []
         checks: list[dict[str, Any]] = []
         loaded: list[tuple[str, str, VnvNormalizedResult]] = []
@@ -39,13 +49,25 @@ class VnvStudyRunner:
             item.identifier: [] for item in study.quantities
         }
         artifacts: list[dict[str, Any]] = []
+        observed_units: dict[str, str] = {}
+        qf_inputs: set[str] = set()
         for index, level in enumerate(study.levels):
             qf = VnvResultLoader().load(level.qf_result, study=study, role="qf")
             reference = VnvResultLoader().load(level.reference_result, study=study, role="reference")
+            if qf.source_sha256 == reference.source_sha256:
+                raise InputValidationError("QF result and reference must be distinct inputs.")
+            if qf.source_sha256 in qf_inputs:
+                raise InputValidationError("Different mesh levels cannot reuse one normalized QF result.")
+            qf_inputs.add(qf.source_sha256)
             loaded.extend(((level.identifier, "qf_result", qf), (level.identifier, "reference_result", reference)))
+            references[level.identifier] = reference.source_sha256
+            checks.append(source_check(level.identifier, level.characteristic_size, "qf", qf))
+            checks.append(source_check(level.identifier, level.characteristic_size, "reference", reference))
             checks.extend(_visualization_checks(level.identifier, qf, reference))
             for spec in study.quantities:
                 row = _compare(level.identifier, level.characteristic_size, spec, qf, reference)
+                if observed_units.setdefault(spec.identifier, row["unit"]) != row["unit"]:
+                    raise InputValidationError(f"Unit mismatch across levels for {spec.identifier!r}.")
                 comparisons.append(row)
                 comparison_by_quantity[spec.identifier].append(row)
                 checks.append(
@@ -54,17 +76,26 @@ class VnvStudyRunner:
                         row["metric_value"],
                         row["limit"],
                         row["status"],
-                        f"{spec.metric}; unit={row['unit']}",
+                        f"{spec.metric}, {row['metric_reason']}, metric unit={row['metric_unit']}",
                     )
                 )
             level_artifacts = _copy_artifacts(output, level.identifier, qf, reference)
             artifacts.extend(level_artifacts)
             if _deformation_required(study, index):
                 checks.extend(_deformation_checks(level.identifier, level_artifacts))
-        convergence, convergence_checks = _convergence(study, comparison_by_quantity)
+        linked = True
+        if len(study.levels) > 1:
+            sources = [result for _, role, result in loaded if role == "qf_result"]
+            binding = observation_check(study, sources, artifacts)
+            checks.append(binding)
+            linked = binding["status"] == "PASS"
+        convergence, convergence_checks = _convergence(study, comparison_by_quantity, linked=linked)
         checks.extend(convergence_checks)
         artifacts.extend(_copy_source_inputs(output, study, loaded))
-        automated_verdict = "PASS" if all(item["status"] == "PASS" for item in checks) else "FAIL"
+        oracle, binding_check = bind_oracle(study, references, oracle_sha256)
+        checks.append(binding_check)
+        evidence = aggregate_checks(checks, required=required)
+        automated_verdict = evidence["status"]
         owner_decision = str(study.validation["decision"])
         status = _overall_status(automated_verdict, owner_decision)
         run = VnvStudyRun(
@@ -81,6 +112,8 @@ class VnvStudyRunner:
                 "report": "study_report.md",
                 "manifest": "vnv_manifest.json",
             },
+            evidence=evidence,
+            oracle=oracle,
         )
         plot_path = write_vnv_report(run, output / run.files["report"])
         if plot_path is not None:
@@ -101,13 +134,11 @@ def _compare(
         raise InputValidationError(f"Quantity {spec.identifier!r} is missing from one normalized result.")
     qf_value = qf.quantities[spec.identifier]
     reference_value = reference.quantities[spec.identifier]
-    if qf_value.unit != reference_value.unit:
+    if qf_value.unit != reference_value.unit or (spec.unit is not None and qf_value.unit != spec.unit):
         raise InputValidationError(
-            f"Unit mismatch for {spec.identifier}: QF_solver={qf_value.unit!r}, reference={reference_value.unit!r}."
+            f"Unit mismatch for {spec.identifier}: QF_solver={qf_value.unit!r}, "
+            f"reference={reference_value.unit!r}, required={spec.unit!r}."
         )
-    absolute_error = abs(qf_value.value - reference_value.value)
-    relative_error = absolute_error / max(abs(reference_value.value), spec.absolute_floor)
-    metric_value = relative_error if spec.metric == "relative_error" else absolute_error
     return {
         "level": level,
         "h": characteristic_size,
@@ -116,90 +147,94 @@ def _compare(
         "qf": qf_value.value,
         "reference": reference_value.value,
         "unit": qf_value.unit,
-        "absolute_error": absolute_error,
-        "relative_error": relative_error,
         "metric": spec.metric,
-        "metric_value": metric_value,
+        "metric_unit": "1" if spec.metric == "relative_error" else qf_value.unit,
         "limit": spec.limit,
-        "status": "PASS" if metric_value <= spec.limit else "FAIL",
+        **metric_error(qf_value.value, reference_value.value, spec),
     }
+
+
+def _sample_error(row: dict[str, Any]) -> Fraction | float | None:
+    """Retain the unrounded scalar metric for trend and regression."""
+    if row.get("metric_value") is None or "qf" not in row:
+        return row.get("metric_value")
+    difference = abs(Fraction(row["qf"]) - Fraction(row["reference"]))
+    if row["metric"] == "absolute_error":
+        return difference
+    return difference / Fraction(row["normalization"])
 
 
 def _convergence(
     study: VnvStudy,
     rows_by_quantity: dict[str, list[dict[str, Any]]],
+    *,
+    linked: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     records: list[dict[str, Any]] = []
     checks: list[dict[str, Any]] = []
+    quantities = {item.identifier: item for item in getattr(study, "quantities", ())}
     for spec in study.convergence:
-        rows = rows_by_quantity[spec.quantity]
-        errors = [float(row["metric_value"]) for row in rows]
-        sizes = [float(row["h"]) for row in rows]
-        monotonic = all(fine <= coarse + 1.0e-15 for coarse, fine in zip(errors, errors[1:]))
-        order = _observed_order(sizes, errors)
-        finest = errors[-1]
-        statuses = [finest <= spec.finest_error_limit]
-        checks.append(
-            _check(
-                f"CONV-{spec.quantity}-finest",
-                finest,
-                spec.finest_error_limit,
-                "PASS" if statuses[-1] else "FAIL",
-                "finest-mesh error",
-            )
-        )
+        rows = rows_by_quantity.get(spec.quantity, [])
+        errors = [row.get("metric_value") for row in rows]
+        sizes = [row["h"] for row in rows]
+        # No regression, trend or claim about the finest mesh is possible
+        # without the mapping between the measurements and the levels.
+        samples = [_sample_error(row) if linked else None for row in rows]
+        fit = order_fit(sizes, samples, getattr(spec, "error_resolution", 1.0e-15), spec.minimum_order)
+        if not linked:
+            fit["order_reason"] = "unverified_observations"
+        finest = errors[-1] if linked and errors else None
+        finest_status = "INCONCLUSIVE"
+        if finest is not None and math.isfinite(finest) and finest >= 0:
+            finest_status = "PASS" if finest <= spec.finest_error_limit else "FAIL"
+            if spec.quantity in quantities:
+                # The displayed error may have rounded to the limit.
+                finest_spec = replace(quantities[spec.quantity], limit=spec.finest_error_limit)
+                finest_status = metric_error(rows[-1]["qf"], rows[-1]["reference"], finest_spec)["status"]
+        tag = f"CONV-{spec.quantity}"
+        criteria = [_check(f"{tag}-finest", finest, spec.finest_error_limit, finest_status, "finest-mesh error")]
         if spec.require_monotonic:
-            statuses.append(monotonic)
-            checks.append(
+            monotonic = fit["monotonic"]
+            criteria.append(
                 {
-                    "id": f"CONV-{spec.quantity}-monotonic",
+                    "id": f"{tag}-monotonic",
                     "value": monotonic,
                     "expected": True,
-                    "status": "PASS" if monotonic else "FAIL",
-                    "detail": "error must not increase under h-refinement",
+                    "status": "INCONCLUSIVE" if monotonic is None else ("PASS" if monotonic else "FAIL"),
+                    "detail": f"non-increasing within metric resolution {fit['error_resolution']}",
                 }
             )
         if spec.minimum_order is not None:
-            order_passed = order is None or order >= spec.minimum_order
-            statuses.append(order_passed)
-            checks.append(
+            order = fit["observed_order"]
+            criteria.append(
                 {
-                    "id": f"CONV-{spec.quantity}-order",
+                    "id": f"{tag}-order",
                     "value": order,
                     "limit": spec.minimum_order,
                     "operator": "greater_equal",
-                    "status": "PASS" if order_passed else "FAIL",
-                    "detail": "None means exact agreement at numerical precision",
+                    "status": fit["order_status"],
+                    "detail": f"{fit['order_reason']}, {fit['order_comparison']}",
                 }
             )
+        checks.extend(criteria)
         records.append(
             {
                 "quantity": spec.quantity,
-                "metric": rows[0]["metric"],
-                "series": [{"level": row["level"], "h": row["h"], "error": row["metric_value"]} for row in rows],
+                "metric": rows[0]["metric"] if rows else None,
+                "series": [{"level": row["level"], "h": row["h"], "error": row.get("metric_value")} for row in rows],
                 "finest_error": finest,
                 "finest_error_limit": spec.finest_error_limit,
-                "observed_order": order,
                 "minimum_order": spec.minimum_order,
-                "monotonic": monotonic,
-                "status": "PASS" if all(statuses) else "FAIL",
+                **fit,
+                "status": aggregate_checks(criteria, required=convergence_ids(spec))["status"],
             }
         )
     return records, checks
 
 
 def _observed_order(sizes: list[float], errors: list[float]) -> float | None:
-    if all(error <= 1.0e-15 for error in errors):
-        return None
-    positive = [(math.log(size), math.log(error)) for size, error in zip(sizes, errors) if error > 0.0]
-    if len(positive) < 2:
-        return None
-    mean_x = sum(item[0] for item in positive) / len(positive)
-    mean_y = sum(item[1] for item in positive) / len(positive)
-    denominator = sum((item[0] - mean_x) ** 2 for item in positive)
-    if denominator == 0.0:
-        return None
-    return sum((x - mean_x) * (y - mean_y) for x, y in positive) / denominator
+    """Compatibility helper. Only complete and resolved samples have a slope."""
+    return order_fit(sizes, errors, 1.0e-15)["observed_order"]
 
 
 def _copy_artifacts(
@@ -213,11 +248,16 @@ def _copy_artifacts(
         for key, source in sorted(result.artifacts.items()):
             if not source.is_file():
                 raise InputValidationError(f"Declared V&V artifact does not exist: {source}")
+            if source.stat().st_size == 0:
+                raise InputValidationError(f"Declared V&V artifact is empty: {source}")
+            digest = sha256(source)
             suffix = "".join(source.suffixes) or ".dat"
             destination = output / "artifacts" / level / f"{producer_role}_{key}{suffix}"
             destination.parent.mkdir(parents=True, exist_ok=True)
             if source.resolve() != destination.resolve():
                 shutil.copy2(source, destination)
+            if sha256(destination) != digest:
+                raise InputValidationError(f"V&V artifact changed during comparison: {source}")
             records.append(
                 {
                     "level": level,
@@ -226,7 +266,7 @@ def _copy_artifacts(
                     "role": f"{producer_role}_{key}",
                     "path": destination.relative_to(output).as_posix(),
                     "size_bytes": destination.stat().st_size,
-                    "sha256": sha256(destination),
+                    "sha256": digest,
                     "visualization": result.visualization,
                 }
             )
@@ -245,12 +285,16 @@ def _copy_source_inputs(
     for level, role, result in loaded:
         producer = "qf" if role == "qf_result" else "reference"
         sources.append((level, producer, "normalized_result", result.source_path, result.visualization))
+    expected = {study.source_path: study.source_sha256}
+    expected.update({result.source_path: result.source_sha256 for _, _, result in loaded})
     for level, producer, key, source, visualization in sources:
-        filename = "study.json" if level == "study" else f"{level}_{producer}.json"
+        filename = "study.json" if key == "study_definition" else f"{level}_{producer}.json"
         destination = output / "inputs" / filename
         destination.parent.mkdir(parents=True, exist_ok=True)
         if source.resolve() != destination.resolve():
             shutil.copy2(source, destination)
+        if sha256(destination) != expected[source]:
+            raise InputValidationError(f"V&V input changed during comparison: {source}")
         records.append(
             {
                 "level": level,
@@ -299,31 +343,40 @@ def _visualization_checks(
 ) -> list[dict[str, Any]]:
     qf_scale = float(qf.visualization["deformation_scale"])
     reference_scale = float(reference.visualization["deformation_scale"])
-    scale_error = abs(qf_scale - reference_scale) / max(abs(reference_scale), 1.0e-15)
+    # The historic visualization policy has a fixed, explicit floor.
+    scale = metric_error(
+        qf_scale, reference_scale, VnvQuantitySpec("scale", "scale", "relative_error", 1.0e-12, 1.0e-15, {})
+    )
     checks = [
         _check(
             f"VIS-{level}-scale",
-            scale_error,
+            scale["metric_value"],
             1.0e-12,
-            "PASS" if scale_error <= 1.0e-12 else "FAIL",
-            f"QF={qf_scale:.6e}; reference={reference_scale:.6e}",
+            scale["status"],
+            f"QF={qf_scale:.6e}, reference={reference_scale:.6e}, {scale['metric_reason']}",
         )
     ]
     for key in ("field", "view"):
         matches = qf.visualization[key] == reference.visualization[key]
+        detail = "visual comparison metadata must match"
+        if key == "view":
+            overlay = qf.visualization["undeformed_overlay"]
+            expected_overlay = reference.visualization["undeformed_overlay"]
+            matches = matches and overlay == expected_overlay
+            detail += f", undeformed overlay QF={overlay}, reference={expected_overlay}"
         checks.append(
             {
                 "id": f"VIS-{level}-{key}",
                 "value": qf.visualization[key],
                 "expected": reference.visualization[key],
                 "status": "PASS" if matches else "FAIL",
-                "detail": "visual comparison metadata must match",
+                "detail": detail,
             }
         )
     return checks
 
 
-def _check(identifier: str, value: float, limit: float, status: str, detail: str) -> dict[str, Any]:
+def _check(identifier: str, value: float | None, limit: float, status: str, detail: str) -> dict[str, Any]:
     return {
         "id": identifier,
         "value": value,
@@ -339,6 +392,8 @@ def _overall_status(automated: str, owner_decision: str) -> str:
         return "FAIL"
     if owner_decision == "rejected":
         return "REJECTED"
+    if automated != "PASS":
+        return automated
     if owner_decision == "accepted":
         return "ACCEPTED"
     if owner_decision == "accepted_with_reservations":
@@ -356,7 +411,7 @@ def _write_manifest(
             "role": "study_definition",
             "path": str(run.study.source_path),
             "size_bytes": run.study.source_path.stat().st_size,
-            "sha256": sha256(run.study.source_path),
+            "sha256": run.study.source_sha256,
         }
     ]
     for level, role, result in loaded:
@@ -367,7 +422,7 @@ def _write_manifest(
                 "path": str(result.source_path),
                 "producer": result.producer,
                 "size_bytes": result.source_path.stat().st_size,
-                "sha256": sha256(result.source_path),
+                "sha256": result.source_sha256,
             }
         )
     payload = {
@@ -382,6 +437,9 @@ def _write_manifest(
         "runtime": runtime_fingerprint(),
         "command": command_line(),
         "source_inputs": source_inputs,
+        "qf_observations": next((row["value"] for row in run.checks if row["id"] == "OBSERVATIONS"), []),
+        "oracle_binding": run.oracle,
+        "evidence_assessment": run.evidence,
         "files": discovered_file_entries(
             output,
             lambda relative: "vnv_artifact" if relative.startswith("artifacts/") else Path(relative).stem,
