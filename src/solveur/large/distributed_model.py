@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,6 +14,7 @@ from solveur.large.audit import LargeAuditReport
 from solveur.large.dofs import dof_index
 from solveur.large.mpi_diagnostics import communication_diagnostics
 from solveur.large.partitioning import repartition_tet4_graph
+from solveur.large.validation import check_extensions, decode_metadata, input_error, numeric_array
 
 
 @dataclass
@@ -67,6 +67,56 @@ class DistributedLargeModel:
         return 3 * self.global_node_count
 
 
+def _check_input_numbers(handle: Any, comm: Any, material_count: int) -> None:
+    """Check disjoint chunks before partitioning, including unreferenced nodes.
+
+    All ranks must finish the same collective before any can reject the
+    model. Do not copy all arrays onto every rank or narrow indices first.
+    """
+    error = ""
+    name = "layout"
+    try:
+        # Validate before routing entries by owner. An out-of-range target
+        # can otherwise be dropped by every partition or alias a valid DOF.
+        n = len(handle["nodes"])
+        ne = len(handle["tet4"])
+        nf = len(handle["fixed_nodes"])
+        nl = len(handle["load_nodes"])
+        shapes = {
+            "nodes": (n, 3),
+            "tet4": (ne, 4),
+            "material_ids": (ne,),
+            "fixed_nodes": (nf,),
+            "fixed_dofs": (nf,),
+            "load_nodes": (nl,),
+            "load_dofs": (nl,),
+            "load_values": (nl,),
+        }
+        limits = {
+            "tet4": n,
+            "fixed_nodes": n,
+            "load_nodes": n,
+            "material_ids": material_count,
+            "load_dofs": 3,
+            "fixed_dofs": 3,
+        }
+        for name, expected in shapes.items():
+            dataset = handle[name]
+            if getattr(dataset, "shape", None) != expected:
+                raise InputValidationError(f"Expected shape {expected} for {name}.")
+            start, end = _partition_range(len(dataset), comm.rank, comm.size)
+            for offset in range(start, end, 65536):
+                chunk = numeric_array(name, dataset[offset : min(end, offset + 65536)])
+                if name in limits and (np.any(chunk < 0) or np.any(chunk >= limits[name])):
+                    raise InputValidationError(f"Index outside [0, {limits[name]}) in {name}.")
+    except (OSError, KeyError, TypeError, ValueError, OverflowError) as exc:
+        error = f"{name} on rank {comm.rank}: {exc}"
+    errors = comm.allgather(error) if comm.size > 1 else [error]
+    for problem in errors:
+        if problem:
+            raise InputValidationError(f"Invalid distributed data: {problem}")
+
+
 def load_distributed_large_model(
     path: str | Path,
     comm: Any | None = None,
@@ -82,7 +132,10 @@ def load_distributed_large_model(
     h5py = _h5py()
     try:
         with h5py.File(source, "r") as handle:
-            metadata = json.loads(handle.attrs.get("metadata_json", "{}"))
+            check_extensions(handle)
+            check_extensions(handle.attrs)
+            metadata = decode_metadata(handle.attrs["metadata_json"])
+            _check_input_numbers(handle, comm, len(metadata["material_names"]))
             global_node_count = int(handle["nodes"].shape[0])
             global_element_count = int(handle["tet4"].shape[0])
             start, stop = _partition_range(global_element_count, comm.rank, comm.size)
@@ -176,7 +229,7 @@ def load_distributed_large_model(
                 units=dict(metadata.get("units", {"system": "SI"})),
                 verification_profile=str(metadata.get("verification_profile", "engineering")),
             )
-    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, KeyError, TypeError, ValueError, OverflowError) as exc:
         raise InputValidationError(f"Invalid distributed HDF5 model {source}: {exc}") from exc
 
 
@@ -187,12 +240,19 @@ def inspect_distributed_large_model(
     solution_metrics: dict[str, float] | None = None,
 ) -> LargeAuditReport:
     """Build a global audit from local partition statistics."""
+    local_error = input_error(model, solution_metrics=solution_metrics)
+    problems = comm.allgather(local_error) if comm.size > 1 else [local_error]
+    if any(problems):
+        return LargeAuditReport("FAIL", tuple(reason for reason in problems if reason), (), {"invalid_input": True})
     coords = model.nodes[model.tet4]
-    volumes = np.einsum(
-        "ij,ij->i",
-        np.cross(coords[:, 1] - coords[:, 0], coords[:, 2] - coords[:, 0]),
-        coords[:, 3] - coords[:, 0],
-    ) / 6.0
+    volumes = (
+        np.einsum(
+            "ij,ij->i",
+            np.cross(coords[:, 1] - coords[:, 0], coords[:, 2] - coords[:, 0]),
+            coords[:, 3] - coords[:, 0],
+        )
+        / 6.0
+    )
     local_invalid = int(np.count_nonzero(volumes <= 1.0e-14))
     invalid = int(comm.allreduce(local_invalid))
     local_min = float(np.min(volumes)) if volumes.size else float("inf")
@@ -238,7 +298,9 @@ def inspect_distributed_large_model(
         "local_owned_node_counts": owned_node_counts,
         "local_halo_node_counts": halo_node_counts,
         "max_halo_node_count": int(max(halo_node_counts)) if halo_node_counts else 0,
-        "halo_node_ratio_max": float(max(halo_node_counts) / max(node_counts)) if node_counts and max(node_counts) else 0.0,
+        "halo_node_ratio_max": float(max(halo_node_counts) / max(node_counts))
+        if node_counts and max(node_counts)
+        else 0.0,
         "mpi_communication": communication,
         "replicated_connectivity": False,
         "replicated_global_nodes": False,

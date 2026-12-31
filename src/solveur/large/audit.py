@@ -11,6 +11,7 @@ from scipy.sparse import spmatrix
 from solveur.large.assembler import fixed_dof_indices
 from solveur.large.materials import create_large_material
 from solveur.large.model import LargeModel
+from solveur.large.validation import finite_metadata, input_error
 from solveur.mesh.quality import MeshQualityThresholds
 
 
@@ -41,6 +42,14 @@ def inspect_large_model(
     sample_size: int = 32,
 ) -> LargeAuditReport:
     """Return an aggregated audit without dense matrix conversion."""
+    problem = input_error(
+        model,
+        loads=loads,
+        displacement=displacement,
+        stiffness=None if stiffness is None else stiffness.tocsr().data,
+    )
+    if problem:
+        return LargeAuditReport("FAIL", (problem,), (), {"invalid_input": True})
     errors: list[str] = []
     warnings: list[str] = []
     _validate_scope(model, errors)
@@ -72,6 +81,13 @@ def inspect_large_model(
         details["load_norm"] = float(np.linalg.norm(loads))
     if stiffness is not None and loads is not None and displacement is not None:
         details["solution"] = _solution_summary(stiffness, loads, displacement, fixed)
+    # Finite components may still overflow a derived norm or dot product.
+    for key in ("matrix", "load_norm", "solution", "tet4_quality"):
+        try:
+            finite_metadata(details.get(key), key)
+        except ValueError as exc:
+            errors.append(str(exc))
+            details[key] = None
     status = "FAIL" if errors else "WARNING" if warnings else "PASS"
     details["error_count"] = len(errors)
     details["warning_count"] = len(warnings)
@@ -155,11 +171,14 @@ def _finalize_stats(stats: dict[str, float], count: int) -> dict[str, float]:
 
 
 def _signed_volumes(coords: np.ndarray) -> np.ndarray:
-    return np.einsum(
-        "ij,ij->i",
-        np.cross(coords[:, 1] - coords[:, 0], coords[:, 2] - coords[:, 0]),
-        coords[:, 3] - coords[:, 0],
-    ) / 6.0
+    return (
+        np.einsum(
+            "ij,ij->i",
+            np.cross(coords[:, 1] - coords[:, 0], coords[:, 2] - coords[:, 0]),
+            coords[:, 3] - coords[:, 0],
+        )
+        / 6.0
+    )
 
 
 def _edge_lengths(coords: np.ndarray) -> np.ndarray:
@@ -187,7 +206,9 @@ def _matrix_summary(matrix: spmatrix) -> dict[str, Any]:
     }
 
 
-def _solution_summary(matrix: spmatrix, loads: np.ndarray, displacement: np.ndarray, fixed: np.ndarray) -> dict[str, float]:
+def _solution_summary(
+    matrix: spmatrix, loads: np.ndarray, displacement: np.ndarray, fixed: np.ndarray
+) -> dict[str, float]:
     internal = matrix @ displacement
     residual = internal - loads
     free = np.setdiff1d(np.arange(loads.size, dtype=np.int64), fixed)
