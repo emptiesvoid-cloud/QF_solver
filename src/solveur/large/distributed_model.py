@@ -10,7 +10,7 @@ from typing import Any
 import numpy as np
 
 from solveur.core.errors import InfrastructureError, InputValidationError
-from solveur.large.audit import LargeAuditReport
+from solveur.large.audit import LargeAuditReport, _signed_volumes
 from solveur.large.dofs import dof_index
 from solveur.large.mpi_diagnostics import communication_diagnostics
 from solveur.large.partitioning import repartition_tet4_graph
@@ -245,18 +245,15 @@ def inspect_distributed_large_model(
     if any(problems):
         return LargeAuditReport("FAIL", tuple(reason for reason in problems if reason), (), {"invalid_input": True})
     coords = model.nodes[model.tet4]
-    volumes = (
-        np.einsum(
-            "ij,ij->i",
-            np.cross(coords[:, 1] - coords[:, 0], coords[:, 2] - coords[:, 0]),
-            coords[:, 3] - coords[:, 0],
-        )
-        / 6.0
-    )
-    local_invalid = int(np.count_nonzero(volumes <= 1.0e-14))
-    invalid = int(comm.allreduce(local_invalid))
-    local_min = float(np.min(volumes)) if volumes.size else float("inf")
-    global_min = float(comm.allreduce(local_min, op=_mpi_op("MIN")))
+    # All ranks take the same reductions, including empty partitions.
+    with np.errstate(over="ignore", invalid="ignore"):
+        volumes = _signed_volumes(coords)
+    bad = ~np.isfinite(volumes)
+    invalid = int(comm.allreduce(int(np.count_nonzero(bad | (volumes <= 1.0e-14)))))
+    nonfinite = int(comm.allreduce(int(np.count_nonzero(bad))))
+    local_min = float(np.min(volumes, where=~bad, initial=np.inf))
+    reduced_min = float(comm.allreduce(local_min, op=_mpi_op("MIN")))
+    global_min = None if nonfinite or not np.isfinite(reduced_min) else reduced_min
     partition_counts = [int(value) for value in comm.allgather(model.local_element_count)]
     node_counts = [int(value) for value in comm.allgather(model.local_node_count)]
     owned_node_start, owned_node_stop = _partition_range(model.global_node_count, comm.rank, comm.size)
@@ -279,6 +276,8 @@ def inspect_distributed_large_model(
         partition_details=model.partition_details,
     )
     errors = (f"{invalid} TET4 elements have invalid signed volume.",) if invalid else ()
+    if global_min is None:
+        errors += ("Non-finite or unavailable global signed volume minimum.",)
     warnings = ("No fixed degree of freedom is defined; solve may be singular.",) if global_fixed_count == 0 else ()
     details: dict[str, Any] = {
         "node_count": model.node_count,
@@ -308,6 +307,7 @@ def inspect_distributed_large_model(
         "partition": dict(model.partition_details or {}),
         "minimum_signed_volume": global_min,
         "invalid_volume_count": invalid,
+        "nonfinite_volume_count": nonfinite,
     }
     if solution_metrics:
         details["solution"] = solution_metrics
