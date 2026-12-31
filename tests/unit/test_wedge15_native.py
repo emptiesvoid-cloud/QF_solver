@@ -345,7 +345,10 @@ def test_other_solid_families_keep_their_own_decoders():
                                               nodal_values=[[0, 1, 2]] * 8)]
         model = JsonModelReader().from_dict(data)
         assert require_model(model) is None
-        assert VtuResultWriter._cells(model) == (list(range(count)), [count], [vtk])
+        expected = list(range(count))
+        if name == "HEX20":
+            expected = expected[:8] + [8, 11, 13, 9, 16, 18, 19, 17, 10, 12, 14, 15]
+        assert VtuResultWriter._cells(model) == (expected, [count], [vtk])
         assert model_to_dict(model)["elements"] == data["elements"]
         if name == "HEX20":
             assert type(model.distributed_loads[0]).__name__ == "Quad8NodalTraction"

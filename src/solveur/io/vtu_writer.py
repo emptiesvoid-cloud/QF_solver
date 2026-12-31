@@ -26,6 +26,10 @@ VTK_CELL_TYPES = {
     "PYRAMID5": 14,
 }
 
+# VTK_QUADRATIC_HEXAHEDRON uses a different edge ordering from QF/Gmsh.
+# Entries index the unchanged QF element connectivity in VTK node order.
+_HEX20_VTK_ORDER = (0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 9, 16, 18, 19, 17, 10, 12, 14, 15)
+
 
 class VtuResultWriter:
     """Write a minimal ASCII VTU unstructured grid for displacement results."""
@@ -102,6 +106,10 @@ class VtuResultWriter:
             if element.type not in VTK_CELL_TYPES:
                 raise ValueError(f"VTU export does not support element type {element.type!r}.")
             nodes = [int(node) for node in element.nodes]
+            if element.type == "HEX20":
+                if len(nodes) != len(_HEX20_VTK_ORDER):
+                    raise ValueError("VTU HEX20 connectivity requires exactly 20 nodes.")
+                nodes = [nodes[index] for index in _HEX20_VTK_ORDER]
             connectivity.extend(nodes)
             offset += len(nodes)
             offsets.append(offset)
