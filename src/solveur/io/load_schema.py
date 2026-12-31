@@ -92,7 +92,7 @@ class DistributedLoadSchemaValidator:
             errors.append(f"{path}.face must be an integer from 0 to 4 for WEDGE6.")
         if element_type == "PYRAMID5" and (not _is_int(face) or not 0 <= int(face) <= 4):
             errors.append(f"{path}.face must be an integer from 0 to 4 for PYRAMID5.")
-        if element_type in {"MITC3", "MITC4"} and face is not None and face != 0:
+        if element_type in {"MITC3", "MITC4"} and face is not None and (not _is_int(face) or face != 0):
             errors.append(f"{path}.face must be omitted or zero for {element_type}.")
         if load_type == "pressure":
             if not _is_number(item.get("value")):

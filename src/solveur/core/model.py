@@ -34,6 +34,9 @@ class ElementDefinition:
         if str(self.type).upper() == wedge15.FAMILY:
             object.__setattr__(self, "type", wedge15.FAMILY)
             object.__setattr__(self, "nodes", wedge15.connectivity(self.nodes))
+        if any(isinstance(i, bool) or not isinstance(i, (int, np.integer)) for i in self.nodes):
+            raise InputValidationError("Element connectivity must contain integer node indices.")
+        object.__setattr__(self, "nodes", tuple(int(i) for i in self.nodes))
         if str(self.type).upper() in RESERVED_TYPES:
             raise InputValidationError("Experimental shell identities require the experimental model API.")
 
@@ -188,7 +191,7 @@ class FiniteElementModel:
                 ElementDefinition(
                     type=kind,
                     nodes=(wedge15.connectivity(item["nodes"], len(nodes)) if prism
-                           else tuple(int(node) for node in item["nodes"])),
+                           else tuple(item["nodes"])),
                     material=str(item["material"]),
                 )
             )

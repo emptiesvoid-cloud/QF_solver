@@ -594,7 +594,9 @@ class MeshValidator:
                     if not isinstance(load.face, int) or isinstance(load.face, bool) or not 0 <= load.face <= maximum_face:
                         errors.append(f"{path}: {definition.type} face must be an integer from 0 to {maximum_face}.")
                 elif definition.type in {"MITC3", "MITC4"}:
-                    if load.face is not None and load.face != 0:
+                    if load.face is not None and (
+                        isinstance(load.face, bool) or not isinstance(load.face, (int, np.integer)) or load.face != 0
+                    ):
                         errors.append(f"{path}: {definition.type} face must be omitted or zero.")
                 else:
                     errors.append(f"{path}: surface loads are unsupported for {definition.type}.")

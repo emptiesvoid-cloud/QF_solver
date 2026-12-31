@@ -159,7 +159,7 @@ def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[Distrib
                         element=_element_index(item["element"]),
                         kind=load_type,
                         value=value,
-                        face=int(item["face"]) if item.get("face") is not None else None,
+                        face=_target_index(item["face"], "face") if item.get("face") is not None else None,
                         coordinate_system=str(item.get("coordinate_system", "global")).lower(),
                         follower=bool(item.get("follower", False)),
                     )
@@ -172,7 +172,7 @@ def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[Distrib
                 parsed.append(
                     EdgeLoad(
                         element=_element_index(item["element"]),
-                        edge=int(item["edge"]),
+                        edge=_target_index(item["edge"], "edge"),
                         value=_vector(item["value"]),
                         coordinate_system=str(item.get("coordinate_system", "global")).lower(),
                     )
@@ -202,8 +202,12 @@ def _targets(value: Iterable[object] | None) -> tuple[int, ...] | None:
     return tuple(_element_index(index) for index in value)
 
 
+def _target_index(value: object, label: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, Integral):
+        raise TypeError(f"{label} index must be an integer")
+    return int(value)
+
+
 def _element_index(value: object) -> int:
     """Preserve target identity; do not truncate or coerce model indices."""
-    if isinstance(value, bool) or not isinstance(value, Integral):
-        raise TypeError("element index must be an integer")
-    return int(value)
+    return _target_index(value, "element")
