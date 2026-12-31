@@ -214,6 +214,13 @@ def record(report, ledger):
         db.execute("CREATE TABLE IF NOT EXISTS reports(batch TEXT PRIMARY KEY, sha TEXT UNIQUE, body BLOB)")
         db.execute("CREATE TABLE IF NOT EXISTS used(event TEXT PRIMARY KEY, execution TEXT UNIQUE, "
                    "receipt TEXT UNIQUE, result TEXT UNIQUE, seconds INTEGER, batch TEXT)")
+        db.execute("CREATE TABLE IF NOT EXISTS reserved(event TEXT PRIMARY KEY, execution TEXT UNIQUE, batch TEXT)")
+        db.execute("CREATE TABLE IF NOT EXISTS admissions(batch TEXT PRIMARY KEY, sha TEXT UNIQUE, body BLOB)")
+        require(not db.execute("SELECT 1 FROM admissions WHERE batch=?", (report["batch"],)).fetchone(),
+                "batch already admitted")
+        for row in report["rows"]:
+            require(not db.execute("SELECT 1 FROM reserved WHERE event=? OR execution=?",
+                                   (row["event"], row["execution"])).fetchone(), "already reserved")
         data = encode(report)
         db.execute("INSERT INTO reports VALUES (?,?,?)", (report["batch"], digest(data), data))
         db.executemany("INSERT INTO used VALUES (?,?,?,?,?,?)",
