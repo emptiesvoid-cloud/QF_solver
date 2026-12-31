@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+from datetime import date as calendar_date
+from decimal import Decimal, InvalidOperation
 import math
 import re
 from pathlib import Path
@@ -31,7 +34,7 @@ class VnvStudyLoader:
 
     def load(self, path: str | Path) -> VnvStudy:
         source = Path(path).resolve()
-        data = _read_object(source, "V&V study")
+        data, digest = _read_object(source, "V&V study")
         _reject_unknown(
             data,
             {
@@ -66,11 +69,14 @@ class VnvStudyLoader:
         )
         if any("A_RENSEIGNER" in item for item in reference.values()):
             raise InputValidationError("V&V reference contains an A_RENSEIGNER placeholder.")
+        verification = reference.get("verification")
+        if verification is not None and verification not in {"unverified", "verified", "required"}:
+            raise InputValidationError("Unknown reference.verification policy.")
         quantities = self._quantities(data.get("quantities"))
         levels = self._levels(data.get("levels"), source.parent)
         convergence = self._convergence(data.get("convergence", []), quantities, levels)
         acceptance = _object(data.get("acceptance", {}), "acceptance")
-        _reject_unknown(acceptance, {"deformation_requirement"}, "acceptance")
+        _reject_unknown(acceptance, {"deformation_requirement", "require_oracle"}, "acceptance")
         deformation_requirement = str(acceptance.get("deformation_requirement", "finest"))
         if deformation_requirement not in {"none", "finest", "all"}:
             raise InputValidationError("acceptance.deformation_requirement must be none, finest or all.")
@@ -88,6 +94,8 @@ class VnvStudyLoader:
             levels,
             convergence,
             deformation_requirement,
+            _boolean(acceptance.get("require_oracle", False), "acceptance.require_oracle") or verification is not None,
+            digest,
         )
 
     @staticmethod
@@ -107,13 +115,20 @@ class VnvStudyLoader:
         date = data.get("date")
         if decision != "pending" and (not isinstance(date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)):
             raise InputValidationError("A YYYY-MM-DD validation.date is required for a completed owner decision.")
-        comments = str(data.get("comments", ""))
+        if date is not None:
+            try:
+                calendar_date.fromisoformat(date)
+            except (TypeError, ValueError) as exc:
+                raise InputValidationError("Invalid validation.date.") from exc
+        comments = data.get("comments", "")
+        if not isinstance(comments, str):
+            raise InputValidationError("validation.comments must be text.")
         if decision == "accepted_with_reservations" and not comments.strip():
             raise InputValidationError("accepted_with_reservations requires explicit validation.comments.")
         return {
             "validator": validator,
             "mode": mode,
-            "independence": "not_independent" if same_person else "independent",
+            "independence": "not_independent" if mode == "self_review" else "independent",
             "decision": decision,
             "date": date,
             "comments": comments,
@@ -126,7 +141,7 @@ class VnvStudyLoader:
         identifiers: set[str] = set()
         for index, raw in enumerate(rows):
             data = _object(raw, f"quantities[{index}]")
-            _reject_unknown(data, {"id", "label", "metric", "limit", "absolute_floor", "extraction"}, f"quantities[{index}]")
+            _reject_unknown(data, {"id", "label", "metric", "limit", "absolute_floor", "extraction", "unit"}, f"quantities[{index}]")
             identifier = _identifier(data.get("id"), f"quantities[{index}].id", upper=False)
             if identifier in identifiers:
                 raise InputValidationError(f"Duplicate V&V quantity {identifier!r}.")
@@ -145,6 +160,8 @@ class VnvStudyLoader:
                         f"quantities[{index}].extraction",
                         required=("location", "component", "reduction"),
                     ),
+                    _text(data["unit"], f"quantities[{index}].unit") if "unit" in data else None,
+                    "absolute_floor" in data,
                 )
             )
             identifiers.add(identifier)
@@ -199,7 +216,7 @@ class VnvStudyLoader:
             data = _object(raw, f"convergence[{index}]")
             _reject_unknown(
                 data,
-                {"quantity", "require_monotonic", "minimum_order", "finest_error_limit"},
+                {"quantity", "require_monotonic", "minimum_order", "finest_error_limit", "error_resolution"},
                 f"convergence[{index}]",
             )
             quantity = _identifier(data.get("quantity"), f"convergence[{index}].quantity", upper=False)
@@ -209,9 +226,10 @@ class VnvStudyLoader:
             records.append(
                 VnvConvergenceSpec(
                     quantity,
-                    bool(data.get("require_monotonic", True)),
-                    None if minimum is None else _finite(minimum, f"convergence[{index}].minimum_order"),
+                    _boolean(data.get("require_monotonic", True), f"convergence[{index}].require_monotonic"),
+                    None if minimum is None else _nonnegative(minimum, f"convergence[{index}].minimum_order"),
                     _positive(data.get("finest_error_limit"), f"convergence[{index}].finest_error_limit"),
+                    _nonnegative(data.get("error_resolution", 1.0e-15), f"convergence[{index}].error_resolution"),
                 )
             )
             seen.add(quantity)
@@ -223,7 +241,7 @@ class VnvResultLoader:
 
     def load(self, path: str | Path, *, study: VnvStudy, role: str) -> VnvNormalizedResult:
         source = Path(path).resolve()
-        data = _read_object(source, f"{role} normalized result")
+        data, digest = _read_object(source, f"{role} normalized result")
         _reject_unknown(
             data,
             {
@@ -247,6 +265,8 @@ class VnvResultLoader:
         expected = "QF_solver" if role == "qf" else study.reference["solver"]
         if producer["name"].casefold() != expected.casefold():
             raise InputValidationError(f"{role} producer must be {expected!r}, got {producer['name']!r}.")
+        if role == "reference" and producer["version"] != study.reference["version"]:
+            raise InputValidationError("Reference producer version does not match the study protocol.")
         units_system = _text(data.get("units_system"), "units_system")
         if units_system != study.units_system:
             raise InputValidationError(
@@ -265,6 +285,7 @@ class VnvResultLoader:
             _object(data.get("diagnostics", {}), "diagnostics"),
             self._visualization(data.get("visualization")),
             artifacts,
+            digest,
         )
 
     @staticmethod
@@ -275,6 +296,8 @@ class VnvResultLoader:
         records: dict[str, VnvQuantityValue] = {}
         for identifier, raw in data.items():
             key = _identifier(identifier, "quantity id", upper=False)
+            if key in records:
+                raise InputValidationError(f"Duplicate normalized quantity {key!r}.")
             row = _object(raw, f"quantities.{key}")
             _reject_unknown(row, {"value", "unit"}, f"quantities.{key}")
             records[key] = VnvQuantityValue(
@@ -301,21 +324,50 @@ class VnvResultLoader:
             "deformation_scale": _positive(data.get("deformation_scale"), "visualization.deformation_scale"),
             "field": _text(data.get("field"), "visualization.field"),
             "view": _text(data.get("view"), "visualization.view"),
-            "undeformed_overlay": bool(data.get("undeformed_overlay", True)),
+            "undeformed_overlay": _boolean(data.get("undeformed_overlay", True), "visualization.undeformed_overlay"),
         }
 
 
-def _read_object(path: Path, label: str) -> dict[str, Any]:
+def _boolean(value: Any, label: str) -> bool:
+    if type(value) is not bool:
+        raise InputValidationError(f"{label} must be a boolean.")
+    return value
+
+
+def _unique_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise InputValidationError(f"Duplicate V&V JSON key {key!r}.")
+        obj[key] = value
+    return obj
+
+
+def _json_number(token: str) -> float:
+    return _finite(token, "V&V JSON number")
+
+
+def _read_object(path: Path, label: str) -> tuple[dict[str, Any], str]:
     try:
-        return _object(json.loads(path.read_text(encoding="utf-8")), label)
+        raw = path.read_bytes()
+        data = _object(
+            json.loads(
+                raw.decode("utf-8"),
+                object_pairs_hook=_unique_pairs,
+                parse_constant=_json_number,
+                parse_float=_json_number,
+            ),
+            label,
+        )
+        return data, hashlib.sha256(raw).hexdigest()
     except OSError as exc:
         raise InputValidationError(f"Cannot read {label} {path}: {exc}") from exc
-    except json.JSONDecodeError as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise InputValidationError(f"Malformed JSON in {label} {path}: {exc}") from exc
 
 
 def _schema_version(data: dict[str, Any], label: str) -> None:
-    if data.get("schema_version") != 1:
+    if type(data.get("schema_version")) is not int or data.get("schema_version") != 1:
         raise InputValidationError(f"{label} schema_version must be 1.")
 
 
@@ -358,10 +410,21 @@ def _finite(value: Any, label: str) -> float:
         raise InputValidationError(f"{label} must be numeric.")
     try:
         number = float(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise InputValidationError(f"{label} must be numeric.") from exc
     if not math.isfinite(number):
         raise InputValidationError(f"{label} must be finite.")
+    if isinstance(value, int) and value != number:
+        raise InputValidationError(f"{label} is not representable as a binary64 integer.")
+    if isinstance(value, str):
+        try:
+            original = Decimal(value)
+        except InvalidOperation as exc:
+            raise InputValidationError(f"{label} must be numeric.") from exc
+        if original and not number:
+            raise InputValidationError(f"{label} underflows binary64.")
+        if re.fullmatch(r"[+-]?[0-9]+", value.strip()) and original != Decimal(number):
+            raise InputValidationError(f"{label} is not representable as a binary64 integer.")
     return number
 
 
