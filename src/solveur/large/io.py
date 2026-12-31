@@ -3,7 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
+from dataclasses import replace
+from zipfile import BadZipFile
+from copy import deepcopy
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 import numpy as np
@@ -14,6 +20,8 @@ from solveur.io.json_reader import JsonModelReader
 from solveur.large.dofs import component_from_dof
 from solveur.large.materials import create_large_material
 from solveur.large.model import LargeModel
+from solveur.large.validation import UNREPRESENTED as _UNREPRESENTED
+from solveur.large.validation import check_extensions, decode_metadata, finite_metadata
 
 
 def load_large_model(path: str | Path) -> LargeModel:
@@ -29,19 +37,34 @@ def load_large_model(path: str | Path) -> LargeModel:
 def save_large_model(model: LargeModel, path: str | Path) -> Path:
     """Save a large-scale model to HDF5 or NPZ."""
     target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.suffix.lower() in {".h5", ".hdf5"}:
-        _save_hdf5(model, target)
-    elif target.suffix.lower() == ".npz":
-        _save_npz(model, target)
-    else:
+    suffix = target.suffix.lower()
+    if suffix not in {".h5", ".hdf5", ".npz"}:
         raise InputValidationError(f"Unsupported large model format {target.suffix!r}; expected .h5, .hdf5 or .npz.")
+    # Revalidate mutable arrays and metadata on a shallow copy before opening any output.
+    check_extensions(vars(model))
+    model = replace(model)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Serialize completely on the target volume. Never truncate an existing
+    # artifact if the codec fails, including on an optional HDF5 dependency.
+    with tempfile.NamedTemporaryFile(dir=target.parent, suffix=suffix, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        if suffix == ".npz":
+            _save_npz(model, temporary)
+        else:
+            _save_hdf5(model, temporary)
+        os.replace(temporary, target)
+    finally:
+        temporary.unlink(missing_ok=True)
     return target
 
 
 def convert_model_to_large(input_path: str | Path, output_path: str | Path) -> LargeModel:
     """Convert a standard JSON model to large-scale HDF5/NPZ format."""
-    model = JsonModelReader().read(input_path)
+    source, target = Path(input_path), Path(output_path)
+    if source.resolve() == target.resolve() or (source.exists() and target.exists() and source.samefile(target)):
+        raise InputValidationError("Conversion requires a different destination from the source model.")
+    model = JsonModelReader().read(source)
     large = from_finite_element_model(model)
     save_large_model(large, output_path)
     return large
@@ -52,31 +75,35 @@ def from_finite_element_model(model: FiniteElementModel) -> LargeModel:
     _validate_large_scope(model)
     material_names = tuple(sorted(model.materials))
     material_index = {name: index for index, name in enumerate(material_names)}
-    tet4 = np.asarray([element.nodes for element in model.elements], dtype=np.int64)
+    tet4 = np.asarray([element.nodes for element in model.elements])
     material_ids = np.asarray([material_index[element.material] for element in model.elements], dtype=np.int64)
     fixed_nodes: list[int] = []
     fixed_components: list[int] = []
     for condition in model.fixed_dofs:
         for dof in condition.dofs:
-            fixed_nodes.append(int(condition.node))
+            fixed_nodes.append(condition.node)
             fixed_components.append(component_from_dof(dof))
-    load_nodes = [int(load.node) for load in model.loads]
+    load_nodes = [load.node for load in model.loads]
     load_components = [component_from_dof(load.dof) for load in model.loads]
-    load_values = [float(load.value) for load in model.loads]
+    load_values = [load.value for load in model.loads]
     return LargeModel(
-        nodes=np.asarray(model.nodes, dtype=float),
+        nodes=np.array(model.nodes, copy=True),
         tet4=tet4,
         material_ids=material_ids,
-        materials=model.materials,
+        materials=deepcopy(model.materials),
         material_names=material_names,
-        fixed_nodes=np.asarray(fixed_nodes, dtype=np.int64),
+        fixed_nodes=np.asarray(fixed_nodes),
         fixed_components=np.asarray(fixed_components, dtype=np.int8),
-        load_nodes=np.asarray(load_nodes, dtype=np.int64),
+        load_nodes=np.asarray(load_nodes),
         load_components=np.asarray(load_components, dtype=np.int8),
-        load_values=np.asarray(load_values, dtype=float),
-        analysis={"type": model.analysis.type, "method": model.analysis.method, "parameters": model.analysis.parameters},
+        load_values=np.asarray(load_values),
+        analysis={
+            "type": model.analysis.type,
+            "method": model.analysis.method,
+            "parameters": deepcopy(model.analysis.parameters),
+        },
         schema_version=model.schema_version,
-        units=model.units,
+        units=deepcopy(model.units),
         verification_profile=model.verification_profile,
     )
 
@@ -84,10 +111,14 @@ def from_finite_element_model(model: FiniteElementModel) -> LargeModel:
 def _validate_large_scope(model: FiniteElementModel) -> None:
     if model.analysis.type != "linear_static":
         raise InputValidationError("Large-scale v1 supports only linear_static analysis.")
-    if model.distributed_loads:
-        raise InputValidationError(
-            "Large-scale v1 does not support distributed loads; conversion would lose load data."
-        )
+    for name in _UNREPRESENTED:
+        entries = getattr(model, name, ())
+        if not isinstance(entries, (tuple, list)) or entries:
+            label = "distributed loads" if name == "distributed_loads" else name
+            raise InputValidationError(
+                f"Large-scale v1 does not support {label}. Conversion would lose mechanical data ({name})."
+            )
+    finite_metadata(model.materials, "materials")
     for index, element in enumerate(model.elements):
         if element.type != "TET4":
             raise InputValidationError(
@@ -113,31 +144,33 @@ def _save_hdf5(model: LargeModel, path: Path) -> None:
         handle.create_dataset("load_nodes", data=model.load_nodes, chunks=True)
         handle.create_dataset("load_dofs", data=model.load_components, chunks=True)
         handle.create_dataset("load_values", data=model.load_values, chunks=True)
-        handle.attrs["metadata_json"] = json.dumps(_metadata(model))
+        handle.attrs["metadata_json"] = json.dumps(_metadata(model), allow_nan=False)
 
 
 def _load_hdf5(path: Path) -> LargeModel:
     h5py = _h5py()
     try:
         with h5py.File(path, "r") as handle:
-            metadata = json.loads(handle.attrs.get("metadata_json", "{}"))
+            check_extensions(handle)
+            check_extensions(handle.attrs)
+            metadata = decode_metadata(handle.attrs["metadata_json"])
             return LargeModel(
-                nodes=np.asarray(handle["nodes"], dtype=float),
-                tet4=np.asarray(handle["tet4"], dtype=np.int64),
-                material_ids=np.asarray(handle["material_ids"], dtype=np.int64),
+                nodes=np.asarray(handle["nodes"]),
+                tet4=np.asarray(handle["tet4"]),
+                material_ids=np.asarray(handle["material_ids"]),
                 materials=metadata["materials"],
                 material_names=tuple(metadata["material_names"]),
-                fixed_nodes=np.asarray(handle["fixed_nodes"], dtype=np.int64),
-                fixed_components=np.asarray(handle["fixed_dofs"], dtype=np.int8),
-                load_nodes=np.asarray(handle["load_nodes"], dtype=np.int64),
-                load_components=np.asarray(handle["load_dofs"], dtype=np.int8),
-                load_values=np.asarray(handle["load_values"], dtype=float),
+                fixed_nodes=np.asarray(handle["fixed_nodes"]),
+                fixed_components=np.asarray(handle["fixed_dofs"]),
+                load_nodes=np.asarray(handle["load_nodes"]),
+                load_components=np.asarray(handle["load_dofs"]),
+                load_values=np.asarray(handle["load_values"]),
                 analysis=metadata.get("analysis", {"type": "linear_static", "method": "cg"}),
                 schema_version=int(metadata.get("schema_version", 1)),
                 units=dict(metadata.get("units", {"system": "SI"})),
                 verification_profile=str(metadata.get("verification_profile", "engineering")),
             )
-    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, KeyError, TypeError, ValueError, OverflowError, BadZipFile, EOFError) as exc:
         raise InputValidationError(f"Invalid or corrupted HDF5 large model {path}: {exc}") from exc
 
 
@@ -152,14 +185,17 @@ def _save_npz(model: LargeModel, path: Path) -> None:
         load_nodes=model.load_nodes,
         load_dofs=model.load_components,
         load_values=model.load_values,
-        metadata_json=np.asarray(json.dumps(_metadata(model))),
+        metadata_json=np.asarray(json.dumps(_metadata(model), allow_nan=False)),
     )
 
 
 def _load_npz(path: Path) -> LargeModel:
     try:
         with np.load(path, allow_pickle=False) as data:
-            metadata = json.loads(str(data["metadata_json"].item()))
+            check_extensions(data.files)
+            if len(set(data.files)) != len(data.files):
+                raise InputValidationError("Ambiguous NPZ dataset names.")
+            metadata = decode_metadata(data["metadata_json"].item())
             return LargeModel(
                 nodes=data["nodes"],
                 tet4=data["tet4"],
@@ -176,7 +212,7 @@ def _load_npz(path: Path) -> LargeModel:
                 units=dict(metadata.get("units", {"system": "SI"})),
                 verification_profile=str(metadata.get("verification_profile", "engineering")),
             )
-    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, KeyError, TypeError, ValueError, OverflowError, BadZipFile, EOFError) as exc:
         raise InputValidationError(f"Invalid or corrupted NPZ large model {path}: {exc}") from exc
 
 
@@ -191,7 +227,7 @@ def _metadata(model: LargeModel) -> dict[str, Any]:
     }
 
 
-def _h5py() -> object:
+def _h5py() -> ModuleType:
     try:
         import h5py
     except ImportError as exc:

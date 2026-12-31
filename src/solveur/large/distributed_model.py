@@ -2,19 +2,19 @@
 
 from __future__ import annotations
 
-import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
 from solveur.core.errors import InfrastructureError, InputValidationError
-from solveur.large.audit import LargeAuditReport
+from solveur.large.audit import LargeAuditReport, _signed_volumes
 from solveur.large.dofs import dof_index
 from solveur.large.mpi_diagnostics import communication_diagnostics
 from solveur.large.partitioning import repartition_tet4_graph
+from solveur.large.validation import check_extensions, decode_metadata, input_error, numeric_array
 
 
 @dataclass
@@ -67,6 +67,56 @@ class DistributedLargeModel:
         return 3 * self.global_node_count
 
 
+def _check_input_numbers(handle: Any, comm: Any, material_count: int) -> None:
+    """Check disjoint chunks before partitioning, including unreferenced nodes.
+
+    All ranks must finish the same collective before any can reject the
+    model. Do not copy all arrays onto every rank or narrow indices first.
+    """
+    error = ""
+    name = "layout"
+    try:
+        # Validate before routing entries by owner. An out-of-range target
+        # can otherwise be dropped by every partition or alias a valid DOF.
+        n = len(handle["nodes"])
+        ne = len(handle["tet4"])
+        nf = len(handle["fixed_nodes"])
+        nl = len(handle["load_nodes"])
+        shapes = {
+            "nodes": (n, 3),
+            "tet4": (ne, 4),
+            "material_ids": (ne,),
+            "fixed_nodes": (nf,),
+            "fixed_dofs": (nf,),
+            "load_nodes": (nl,),
+            "load_dofs": (nl,),
+            "load_values": (nl,),
+        }
+        limits = {
+            "tet4": n,
+            "fixed_nodes": n,
+            "load_nodes": n,
+            "material_ids": material_count,
+            "load_dofs": 3,
+            "fixed_dofs": 3,
+        }
+        for name, expected in shapes.items():
+            dataset = handle[name]
+            if getattr(dataset, "shape", None) != expected:
+                raise InputValidationError(f"Expected shape {expected} for {name}.")
+            start, end = _partition_range(len(dataset), comm.rank, comm.size)
+            for offset in range(start, end, 65536):
+                chunk = numeric_array(name, dataset[offset : min(end, offset + 65536)])
+                if name in limits and (np.any(chunk < 0) or np.any(chunk >= limits[name])):
+                    raise InputValidationError(f"Index outside [0, {limits[name]}) in {name}.")
+    except (OSError, KeyError, TypeError, ValueError, OverflowError) as exc:
+        error = f"{name} on rank {comm.rank}: {exc}"
+    errors = comm.allgather(error) if comm.size > 1 else [error]
+    for problem in errors:
+        if problem:
+            raise InputValidationError(f"Invalid distributed data: {problem}")
+
+
 def load_distributed_large_model(
     path: str | Path,
     comm: Any | None = None,
@@ -82,13 +132,16 @@ def load_distributed_large_model(
     h5py = _h5py()
     try:
         with h5py.File(source, "r") as handle:
-            metadata = json.loads(handle.attrs.get("metadata_json", "{}"))
+            check_extensions(handle)
+            check_extensions(handle.attrs)
+            metadata = decode_metadata(handle.attrs["metadata_json"])
+            _check_input_numbers(handle, comm, len(metadata["material_names"]))
             global_node_count = int(handle["nodes"].shape[0])
             global_element_count = int(handle["tet4"].shape[0])
             start, stop = _partition_range(global_element_count, comm.rank, comm.size)
             global_tet4 = np.asarray(handle["tet4"][start:stop], dtype=np.int64)
             material_ids = np.asarray(handle["material_ids"][start:stop], dtype=np.int64)
-            global_element_ids = np.arange(start, stop, dtype=np.int64)
+            global_element_ids: np.ndarray = np.arange(start, stop, dtype=np.int64)
             strategy = str(partition_strategy).lower()
             partition_details: dict[str, Any]
             if strategy == "graph":
@@ -149,7 +202,8 @@ def load_distributed_large_model(
                 "loads_owned_by_dof_range": True,
                 "fixed_kept_for_element_halo_or_dof_owner": True,
             }
-            local_tet4 = np.searchsorted(global_node_ids, global_tet4)
+            # The partition supplies a 2-D connectivity array, never a scalar query.
+            local_tet4 = cast(np.ndarray, np.searchsorted(global_node_ids, global_tet4))
             return DistributedLargeModel(
                 nodes=nodes,
                 tet4=local_tet4,
@@ -176,7 +230,7 @@ def load_distributed_large_model(
                 units=dict(metadata.get("units", {"system": "SI"})),
                 verification_profile=str(metadata.get("verification_profile", "engineering")),
             )
-    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, KeyError, TypeError, ValueError, OverflowError) as exc:
         raise InputValidationError(f"Invalid distributed HDF5 model {source}: {exc}") from exc
 
 
@@ -187,16 +241,20 @@ def inspect_distributed_large_model(
     solution_metrics: dict[str, float] | None = None,
 ) -> LargeAuditReport:
     """Build a global audit from local partition statistics."""
+    local_error = input_error(model, solution_metrics=solution_metrics)
+    problems = comm.allgather(local_error) if comm.size > 1 else [local_error]
+    if any(problems):
+        return LargeAuditReport("FAIL", tuple(reason for reason in problems if reason), (), {"invalid_input": True})
     coords = model.nodes[model.tet4]
-    volumes = np.einsum(
-        "ij,ij->i",
-        np.cross(coords[:, 1] - coords[:, 0], coords[:, 2] - coords[:, 0]),
-        coords[:, 3] - coords[:, 0],
-    ) / 6.0
-    local_invalid = int(np.count_nonzero(volumes <= 1.0e-14))
-    invalid = int(comm.allreduce(local_invalid))
-    local_min = float(np.min(volumes)) if volumes.size else float("inf")
-    global_min = float(comm.allreduce(local_min, op=_mpi_op("MIN")))
+    # All ranks take the same reductions, including empty partitions.
+    with np.errstate(over="ignore", invalid="ignore"):
+        volumes = _signed_volumes(coords)
+    bad = ~np.isfinite(volumes)
+    invalid = int(comm.allreduce(int(np.count_nonzero(bad | (volumes <= 1.0e-14)))))
+    nonfinite = int(comm.allreduce(int(np.count_nonzero(bad))))
+    local_min = float(np.min(volumes, where=~bad, initial=np.inf))
+    reduced_min = float(comm.allreduce(local_min, op=_mpi_op("MIN")))
+    global_min = None if nonfinite or not np.isfinite(reduced_min) else reduced_min
     partition_counts = [int(value) for value in comm.allgather(model.local_element_count)]
     node_counts = [int(value) for value in comm.allgather(model.local_node_count)]
     owned_node_start, owned_node_stop = _partition_range(model.global_node_count, comm.rank, comm.size)
@@ -218,7 +276,9 @@ def inspect_distributed_large_model(
         load_counts=local_load_counts,
         partition_details=model.partition_details,
     )
-    errors = (f"{invalid} TET4 elements have invalid signed volume.",) if invalid else ()
+    errors: tuple[str, ...] = (f"{invalid} TET4 elements have invalid signed volume.",) if invalid else ()
+    if global_min is None:
+        errors += ("Non-finite or unavailable global signed volume minimum.",)
     warnings = ("No fixed degree of freedom is defined; solve may be singular.",) if global_fixed_count == 0 else ()
     details: dict[str, Any] = {
         "node_count": model.node_count,
@@ -238,7 +298,9 @@ def inspect_distributed_large_model(
         "local_owned_node_counts": owned_node_counts,
         "local_halo_node_counts": halo_node_counts,
         "max_halo_node_count": int(max(halo_node_counts)) if halo_node_counts else 0,
-        "halo_node_ratio_max": float(max(halo_node_counts) / max(node_counts)) if node_counts and max(node_counts) else 0.0,
+        "halo_node_ratio_max": float(max(halo_node_counts) / max(node_counts))
+        if node_counts and max(node_counts) != 0
+        else 0.0,
         "mpi_communication": communication,
         "replicated_connectivity": False,
         "replicated_global_nodes": False,
@@ -246,6 +308,7 @@ def inspect_distributed_large_model(
         "partition": dict(model.partition_details or {}),
         "minimum_signed_volume": global_min,
         "invalid_volume_count": invalid,
+        "nonfinite_volume_count": nonfinite,
     }
     if solution_metrics:
         details["solution"] = solution_metrics

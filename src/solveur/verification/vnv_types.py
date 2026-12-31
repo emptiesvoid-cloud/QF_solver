@@ -17,6 +17,8 @@ class VnvQuantitySpec:
     limit: float
     absolute_floor: float
     extraction: dict[str, str]
+    unit: str | None = None
+    floor_declared: bool = True
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,7 @@ class VnvConvergenceSpec:
     require_monotonic: bool
     minimum_order: float | None
     finest_error_limit: float
+    error_resolution: float = 1.0e-15
 
 
 @dataclass(frozen=True)
@@ -56,6 +59,8 @@ class VnvStudy:
     levels: tuple[VnvLevel, ...]
     convergence: tuple[VnvConvergenceSpec, ...]
     deformation_requirement: str
+    require_oracle: bool = False
+    source_sha256: str = ""
 
 
 @dataclass(frozen=True)
@@ -79,6 +84,7 @@ class VnvNormalizedResult:
     diagnostics: dict[str, Any]
     visualization: dict[str, Any]
     artifacts: dict[str, Path]
+    source_sha256: str = ""
 
 
 @dataclass
@@ -94,10 +100,15 @@ class VnvStudyRun:
     checks: list[dict[str, Any]]
     artifacts: list[dict[str, Any]]
     files: dict[str, str] = field(default_factory=dict)
+    evidence: dict[str, Any] = field(default_factory=dict)
+    oracle: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "schema_version": 2,
+            "comparison_policy": "bounded-scalar-v1",
+            "evidence_assessment": self.evidence,
+            "oracle_binding": self.oracle,
             "study": {
                 "id": self.study.identifier,
                 "title": self.study.title,
@@ -108,6 +119,8 @@ class VnvStudyRun:
                 "validation": self.study.validation,
                 "reference": self.study.reference,
                 "quantities": [asdict(item) for item in self.study.quantities],
+                "convergence": [asdict(item) for item in self.study.convergence],
+                "require_oracle": self.study.require_oracle,
                 "levels": [
                     {"id": item.identifier, "characteristic_size": item.characteristic_size}
                     for item in self.study.levels

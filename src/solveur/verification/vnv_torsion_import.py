@@ -146,7 +146,9 @@ def _load_level(source: Path, row: dict[str, Any], reference_twist: float) -> di
 
 def _saint_venant_displacements(nodes: np.ndarray, end_twist: float) -> np.ndarray:
     x = nodes[:, 0]
-    length = float(np.max(x) - np.min(x))
+    upper: np.float64 = np.max(x)
+    lower: np.float64 = np.min(x)
+    length = float(upper - lower)
     if length <= 0.0:
         raise InputValidationError("Torsion V&V model must have a positive X extent.")
     angle = end_twist * (x - float(np.min(x))) / length
@@ -175,6 +177,7 @@ def _write_source_records(
     for index, level in enumerate(levels, start=1):
         level_id = f"h{index}"
         paths = level["paths"]
+        shutil.copy2(paths["json"], output / "source" / f"{level_id}.result.json")
         copied: dict[str, Path] = {}
         for key, suffix in (("model", "model.json"), ("mesh", "msh"), ("setup", "setup.json")):
             destination = output / "source" / f"{level_id}.{suffix}"
@@ -264,6 +267,8 @@ def _write_normalized_qf(
         "artifacts": {
             "deformation_png": f"{level_id}_qf_deformation.png",
             "deformation_vtu": f"{level_id}_qf_deformation.vtu",
+            "source_summary": "../source/benchmark_summary.json",
+            "source_result": f"../source/{level_id}.result.json",
             "source_model": f"../source/{level_id}.model.json",
             "source_mesh": f"../source/{level_id}.msh",
             "source_setup": f"../source/{level_id}.setup.json",
