@@ -171,3 +171,21 @@ N1 must still compare the native scatter, force vectors, constraint
 reduction, solved states, equilibrium, recovery and exports with the
 archived measurements. No performance comparison or general validation
 follows from these software checks.
+
+## Coordinates in recovered results
+
+Read global positions from x, y and z on each row of nodal_results.
+A WEDGE15 contribution supplies no natural_coordinates to this aggregate,
+even at a node with only one incidence. Joining two elements can change
+both the local numbering and the reference chart. An arithmetic average
+of their local coordinates does not locate the physical node.
+
+For an element-side trace, select the element in element_results and
+then its nodal_results entry by node and local_node. The entry retains
+natural_coordinates and the associated global coordinates. Keep the
+element identity when exporting that trace. Python and JSON consumers
+that previously read the optional aggregate key must switch to this
+lookup. Integration-point coordinates and stress averaging are unchanged.
+No new VTU array is introduced. On a solid-only result, shell scalars
+filled with zero are unavailable quantities and must not be interpreted
+as measured stresses.

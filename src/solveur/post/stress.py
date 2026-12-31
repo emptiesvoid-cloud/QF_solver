@@ -240,6 +240,9 @@ class StressPostProcessor:
                 if isinstance(item, dict) and "node" in item:
                     node = int(item["node"])
                     if geometry is None:
+                        if result.get("type") == "WEDGE15" and "natural_coordinates" in item:
+                            # This chart belongs to the element incidence, even at a boundary node.
+                            item = {key: value for key, value in item.items() if key != "natural_coordinates"}
                         contributions[node].append(item)
                     else:
                         shell_contributions.setdefault(node, []).append((geometry, item))
