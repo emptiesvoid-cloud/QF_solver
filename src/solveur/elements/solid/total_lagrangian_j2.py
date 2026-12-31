@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 
 from solveur.core.nonlinear.contracts import evaluate_constitutive
+from solveur.elements.solid.current_geometry import require_current_geometry
 from solveur.elements.solid.hex8 import Hex8Element
 from solveur.elements.solid.hex20 import Hex20Element
 from solveur.elements.solid.tet4 import Tet4Element
@@ -117,12 +118,13 @@ class TotalLagrangianJ2Element:
         updated_states: list[dict[str, Any]] = []
         local = local_displacement.reshape(self.node_count, 3)
         # Partition of unity makes H depend only on nodal displacement differences.
+        require_current_geometry(coords, local)
         relative = local - local[0]
         for point_index, (measure, gradients) in enumerate(self._cached_reference_data(coords)):
             gradient = relative.T @ gradients
             deformation = np.eye(3) + gradient
             determinant = float(np.linalg.det(deformation))
-            if determinant <= 1.0e-10 or not np.all(np.isfinite(deformation)):
+            if not np.isfinite(determinant) or determinant <= 1.0e-10 or not np.all(np.isfinite(deformation)):
                 raise ValueError(f"Invalid finite deformation gradient determinant {determinant:.6e}.")
             green = _green_strain(gradient)
             response = evaluate_constitutive(
@@ -157,13 +159,14 @@ class TotalLagrangianJ2Element:
         """Return objective finite-kinematic fields for evidence/post-processing."""
         coords = validate_coords_shape(coords, (self.node_count, 3), self.__class__.__name__)
         local = np.asarray(local_displacement, dtype=float).reshape(self.node_count, 3)
+        require_current_geometry(coords, local)
         relative = local - local[0]
         rows: list[dict[str, Any]] = []
         for point_index, (measure, gradients) in enumerate(self._cached_reference_data(coords)):
             gradient = relative.T @ gradients
             deformation = np.eye(3) + gradient
             determinant = float(np.linalg.det(deformation))
-            if determinant <= 1.0e-10:
+            if not np.isfinite(determinant) or determinant <= 1.0e-10:
                 raise ValueError(f"Invalid finite deformation gradient determinant {determinant:.6e}.")
             green = _green_strain(gradient)
             response = evaluate_constitutive(

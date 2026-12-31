@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix
 
+from solveur.elements.solid.current_geometry import require_current_geometry
 from solveur.elements.solid.hex8 import Hex8Element
 from solveur.materials.solid import SolidMaterial
 
@@ -31,7 +32,7 @@ class TotalLagrangianHex8Assembly:
     ) -> tuple[np.ndarray, csr_matrix | None]:
         """Assemble internal force and, optionally, the sparse consistent tangent."""
         local_displacements = self._local_displacements(displacement)
-        internal = np.zeros(self.ndof, dtype=float)
+        internal: np.ndarray = np.zeros(self.ndof, dtype=float)
         local_tangents: list[np.ndarray] = []
         for element_index, local_u in enumerate(local_displacements):
             local_internal, local_tangent = self._element_force_tangent(
@@ -54,7 +55,7 @@ class TotalLagrangianHex8Assembly:
         local_tangents: list[np.ndarray] = []
         identity = np.eye(3)
         for element_index, local_u in enumerate(local_displacements):
-            local_tangent = np.zeros((24, 24), dtype=float)
+            local_tangent: np.ndarray = np.zeros((24, 24), dtype=float)
             for _, weight, gradients, determinant in self._reference_data[element_index]:
                 deformation = self._deformation_gradient(local_u, gradients)
                 green = 0.5 * (deformation.T @ deformation - identity)
@@ -99,7 +100,7 @@ class TotalLagrangianHex8Assembly:
     def element_states(self, displacement: np.ndarray) -> dict[str, np.ndarray]:
         """Return volume-weighted Gauss-point states for post-processing."""
         local_displacements = self._local_displacements(displacement)
-        fields = {
+        fields: dict[str, list[np.ndarray]] = {
             key: []
             for key in ("deformation_gradient", "green_lagrange_strain", "second_piola_stress", "cauchy_stress")
         }
@@ -107,7 +108,7 @@ class TotalLagrangianHex8Assembly:
         determinants: list[float] = []
         for element_index, local_u in enumerate(local_displacements):
             weighted = 0.0
-            averages = {key: np.zeros((3, 3), dtype=float) for key in fields}
+            averages: dict[str, np.ndarray] = {key: np.zeros((3, 3), dtype=float) for key in fields}
             energy = 0.0
             element_dets: list[float] = []
             for point, weight, gradients, determinant in self._reference_data[element_index]:
@@ -148,8 +149,8 @@ class TotalLagrangianHex8Assembly:
     def _element_force_tangent(
         self, element_index: int, local_u: np.ndarray, *, tangent_required: bool
     ) -> tuple[np.ndarray, np.ndarray]:
-        internal = np.zeros(24, dtype=float)
-        tangent = np.zeros((24, 24), dtype=float)
+        internal: np.ndarray = np.zeros(24, dtype=float)
+        tangent: np.ndarray = np.zeros((24, 24), dtype=float)
         for point, weight, gradients, determinant in self._reference_data[element_index]:
             deformation = self._deformation_gradient(local_u, gradients)
             green = 0.5 * (deformation.T @ deformation - np.eye(3))
@@ -172,7 +173,7 @@ class TotalLagrangianHex8Assembly:
         material = np.einsum("iI,IJKL,kK->iJkL", deformation, elasticity, deformation)
         geometric = np.einsum("ik,LJ->iJkL", identity, stress)
         constitutive = material + geometric
-        tangent = np.zeros((24, 24), dtype=float)
+        tangent: np.ndarray = np.zeros((24, 24), dtype=float)
         for node_a, gradient_a in enumerate(gradients):
             for node_b, gradient_b in enumerate(gradients):
                 tangent[3 * node_a : 3 * node_a + 3, 3 * node_b : 3 * node_b + 3] = np.einsum(
@@ -211,7 +212,10 @@ class TotalLagrangianHex8Assembly:
         values = np.asarray(displacement, dtype=float)
         if values.shape != (self.ndof,) or not np.all(np.isfinite(values)):
             raise ValueError(f"HEX8-TL displacement must be a finite vector of size {self.ndof}.")
-        return values[self.element_dofs].reshape(-1, 8, 3)
+        local = values[self.element_dofs].reshape(-1, 8, 3)
+        for nodes, delta in zip(self.elements, local, strict=True):
+            require_current_geometry(self.nodes[nodes], delta)
+        return local
 
     def _validate_mesh(self) -> None:
         if self.nodes.ndim != 2 or self.nodes.shape[1] != 3 or not np.all(np.isfinite(self.nodes)):
