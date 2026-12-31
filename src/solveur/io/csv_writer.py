@@ -11,6 +11,7 @@ import numpy as np
 
 from solveur.core.dofs import DOF_ORDER, TRANSLATION_DOFS
 from solveur.core.model import FiniteElementModel
+from solveur.core.result_serialization import safe_legacy_history, max_signature_component
 
 
 class CsvResultWriter:
@@ -24,15 +25,38 @@ class CsvResultWriter:
             written["nodal_displacements"] = target / "nodal_displacements.csv"
             self._write_nodal_displacements(result, written["nodal_displacements"], model)
         self._write_table(getattr(result, "element_results", []), written["element_results"])
-        time_history = getattr(result, "solver", {}).get("time_history", [])
+        payload = result.to_dict() if hasattr(result, "to_dict") else {}
+        time_history = payload.get("time_history", payload.get("solver", {}).get("time_history", []))
+        if time_history:
+            dofs = getattr(result, "dofs", None)
+            if dofs is None:
+                raise ValueError("CSV history export requires its DOF map.")
+            time_history = safe_legacy_history(dofs, list(time_history))
         if time_history:
             written["time_history"] = target / "time_history.csv"
             self._write_table(time_history, written["time_history"])
         if hasattr(result, "to_dict"):
-            frequency_response = result.to_dict().get("frequency_response", [])
+            from solveur.core.analyses.residual_flexibility_results import ResidualFlexibilityHarmonicResult
+            from solveur.core.results import _reduced_complex_nodal_state
+
+            signature = getattr(result, "dof_signature", None)
+            dofs = getattr(result, "dofs", None)
+            if dofs is not None:
+                signature = tuple((int(node), tuple(names)) for node, names in sorted(dofs.node_dofs.items()))
+            if isinstance(result, ResidualFlexibilityHarmonicResult):
+                signature = result.wp05_result.dof_signature
+                frequency_response = [
+                    {"index": i, "frequency_hz": float(frequency), "omega_rad_s": float(2 * np.pi * frequency),
+                     "max_displacement_amplitude": max_signature_component(signature, response),
+                     "max_rotation_amplitude": max_signature_component(signature, response, rotation=True),
+                     "displacements": _reduced_complex_nodal_state(signature, response)}
+                    for i, (frequency, response) in enumerate(zip(result.frequencies_hz, result.responses, strict=True))
+                ]
+            else:
+                frequency_response = payload.get("frequency_response", [])
             if frequency_response:
                 written["frequency_response"] = target / "frequency_response.csv"
-                self._write_table(_frequency_rows(frequency_response), written["frequency_response"])
+                self._write_table(_frequency_rows(frequency_response, signature), written["frequency_response"])
         nodal_results = getattr(result, "nodal_results", [])
         if nodal_results:
             written["nodal_results"] = target / "nodal_results.csv"
@@ -103,16 +127,42 @@ def _flatten_value(prefix: str, value: Any, output: dict[str, Any]) -> None:
     output[prefix] = value
 
 
-def _frequency_rows(response: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _frequency_rows(response: list[dict[str, Any]], signature: tuple[tuple[int, tuple[str, ...]], ...] | None = None) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
+    expected = None if signature is None else {(node, name) for node, names in signature for name in names}
+    if signature is not None and expected is not None and (len(expected) != sum(len(names) for _, names in signature) or any(name not in DOF_ORDER for _, name in expected)):
+        raise ValueError("Frequency response has an invalid DOF signature.")
     for item in response:
+        amplitudes: dict[tuple[int, str], float] = {}
+        entries = []
+        for node in item.get("displacements", []):
+            for name, values in node.get("dofs", {}).items():
+                key = (node["node"], name)
+                if name not in DOF_ORDER or key in amplitudes or (expected is not None and key not in expected):
+                    raise ValueError("Frequency response contains an unknown or duplicate DOF.")
+                if any(key in values for key in ("node", "dof", "index", "frequency_hz", "omega_rad_s", "max_displacement_amplitude", "max_rotation_amplitude")):
+                    raise ValueError("Frequency response contains conflicting reserved fields.")
+                value = float(values["amplitude"])
+                if not np.isfinite(value) or value < 0:
+                    raise ValueError("Frequency amplitudes must be finite and non-negative.")
+                if "real" in values and "imag" in values and not np.isclose(value, abs(complex(values["real"], values["imag"])), rtol=1e-14, atol=0):
+                    raise ValueError("Frequency amplitude contradicts its complex components.")
+                amplitudes[key] = value
+                entries.append((node["node"], name, values))
+        complete = expected is not None and set(amplitudes) == expected
+        max_translation = max((v for (_, n), v in amplitudes.items() if n in TRANSLATION_DOFS), default=0.0) if complete else None
+        max_rotation = max((v for (_, n), v in amplitudes.items() if n in DOF_ORDER[3:]), default=0.0) if complete else None
+        if complete and "max_rotation_amplitude" in item:
+            for field, actual in (("max_displacement_amplitude", max_translation), ("max_rotation_amplitude", max_rotation)):
+                if actual is None or not np.isclose(float(item[field]), actual, rtol=1e-14, atol=0):
+                    raise ValueError("Frequency aggregate contradicts its component amplitudes.")
         base = {
             "index": item["index"],
             "frequency_hz": item["frequency_hz"],
             "omega_rad_s": item["omega_rad_s"],
-            "max_displacement_amplitude": item["max_displacement_amplitude"],
+            "max_displacement_amplitude": max_translation,
+            "max_rotation_amplitude": max_rotation,
         }
-        for node in item.get("displacements", []):
-            for dof, values in node.get("dofs", {}).items():
-                rows.append({"node": node["node"], "dof": dof, **base, **values})
+        for node, dof, values in entries:
+            rows.append({"node": node, "dof": dof, **base, **{key: values[key] for key in ("real", "imag", "amplitude", "phase_degrees") if key in values}})
     return rows

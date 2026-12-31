@@ -15,6 +15,9 @@ from solveur.core.qualification import RunVerdict, qualification_summary, run_ve
 from solveur.core.result_serialization import (
     complex_nodal_state,
     legacy_six_dof_vector,
+    max_dof_component,
+    max_signature_component,
+    safe_legacy_history,
     modal_shape,
     nodal_state,
 )
@@ -54,15 +57,20 @@ class SolveResult(QualificationAwareResult):
 
     @property
     def max_displacement(self) -> float:
-        if self.displacements.size == 0:
-            return 0.0
-        return float(np.max(np.abs(self.displacements)))
+        return max_dof_component(self.dofs, self.displacements)
+
+    @property
+    def max_rotation(self) -> float:
+        return max_dof_component(self.dofs, self.displacements, rotation=True)
 
     def displacements_for_plot(self) -> np.ndarray:
         """Return a legacy 6-dof-per-node vector for MITC4 plotting."""
         return legacy_six_dof_vector(self.dofs, self.displacements, self.node_count)
 
     def to_dict(self) -> dict[str, Any]:
+        solver = deepcopy(self.solver)
+        if isinstance(solver.get("time_history"), (list, tuple)):
+            solver["time_history"] = safe_legacy_history(self.dofs, list(solver["time_history"]))
         data = {
             "status": self.status,
             "run_verdict": self.run_verdict.value,
@@ -73,10 +81,12 @@ class SolveResult(QualificationAwareResult):
             "element_count": self.element_count,
             "ndof": self.ndof,
             "max_displacement": self.max_displacement,
+            "max_rotation": self.max_rotation,
+            "maxima_convention": "maximum absolute component, translations in model length units, rotations in radians",
             "displacements": nodal_state(self.dofs, self.displacements),
             "element_results": self.element_results,
             "nodal_results": self.nodal_results,
-            "solver": self.solver,
+            "solver": solver,
             "mesh_report": self.mesh_report.to_dict(),
         }
         if self.material_states:
@@ -332,14 +342,19 @@ class DynamicResult(QualificationAwareResult):
 
     @property
     def max_displacement(self) -> float:
-        if self.displacements.size == 0:
-            return 0.0
-        return float(np.max(np.abs(self.displacements)))
+        return max_dof_component(self.dofs, self.displacements)
+
+    @property
+    def max_rotation(self) -> float:
+        return max_dof_component(self.dofs, self.displacements, rotation=True)
 
     def displacements_for_plot(self) -> np.ndarray:
         return legacy_six_dof_vector(self.dofs, self.displacements, self.node_count)
 
     def to_dict(self) -> dict[str, Any]:
+        solver = deepcopy(self.solver)
+        if isinstance(solver.get("time_history"), (list, tuple)):
+            solver["time_history"] = safe_legacy_history(self.dofs, list(solver["time_history"]))
         data = {
             "status": self.status,
             "run_verdict": self.run_verdict.value,
@@ -350,12 +365,18 @@ class DynamicResult(QualificationAwareResult):
             "element_count": self.element_count,
             "ndof": self.ndof,
             "max_displacement": self.max_displacement,
+            "max_rotation": self.max_rotation,
+            "max_velocity": max_dof_component(self.dofs, self.velocities),
+            "max_angular_velocity": max_dof_component(self.dofs, self.velocities, rotation=True),
+            "max_acceleration": max_dof_component(self.dofs, self.accelerations),
+            "max_angular_acceleration": max_dof_component(self.dofs, self.accelerations, rotation=True),
+            "maxima_convention": "maximum absolute component, translations in model length units, rotations in radians",
             "displacements": nodal_state(self.dofs, self.displacements),
             "velocities": nodal_state(self.dofs, self.velocities),
             "accelerations": nodal_state(self.dofs, self.accelerations),
             "element_results": self.element_results,
             "nodal_results": self.nodal_results,
-            "solver": self.solver,
+            "solver": solver,
             "mesh_report": self.mesh_report.to_dict(),
         }
         if self.audit is not None:
@@ -387,9 +408,11 @@ class HarmonicResult(QualificationAwareResult):
 
     @property
     def max_displacement(self) -> float:
-        if not self.responses:
-            return 0.0
-        return float(max(np.max(np.abs(response)) for response in self.responses))
+        return max((max_dof_component(self.dofs, response) for response in self.responses), default=0.0)
+
+    @property
+    def max_rotation(self) -> float:
+        return max((max_dof_component(self.dofs, response, rotation=True) for response in self.responses), default=0.0)
 
     def to_dict(self) -> dict[str, Any]:
         if len(self.frequencies_hz) != len(self.responses):
@@ -408,8 +431,11 @@ class HarmonicResult(QualificationAwareResult):
             "element_count": self.element_count,
             "ndof": self.ndof,
             "max_displacement": self.max_displacement,
+            "max_rotation": self.max_rotation,
+            "maxima_convention": "maximum absolute complex component amplitude, translations in model length units, rotations in radians",
             "frequency_response": rows,
-            "peak_response": max(rows, key=lambda item: item["max_displacement_amplitude"]) if rows else {},
+            "peak_response": max(rows, key=lambda item: item["max_displacement_amplitude"]) if rows and any(name in ("UX", "UY", "UZ") for active in self.dofs.node_dofs.values() for name in active) else {},
+            "peak_rotation_response": max(rows, key=lambda item: item["max_rotation_amplitude"]) if rows and any(name in ("RX", "RY", "RZ") for active in self.dofs.node_dofs.values() for name in active) else {},
             "shell_stress_response": self.shell_stress_response,
             "peak_shell_stress": _peak_shell_stress(self.shell_stress_response),
             "solver": self.solver,
@@ -487,7 +513,7 @@ class ModalNewmarkResult(QualificationAwareResult):
             object.__setattr__(self, name, value)
         object.__setattr__(self, "reactions", reactions)
         object.__setattr__(self, "absolute_accelerations", absolute_accelerations)
-        object.__setattr__(self, "time_history", tuple(deepcopy(dict(row)) for row in self.time_history))
+        object.__setattr__(self, "time_history", tuple(safe_legacy_history(self.dofs, deepcopy(list(self.time_history)))))
         object.__setattr__(self, "modal_history", tuple(deepcopy(dict(row)) for row in self.modal_history))
         object.__setattr__(self, "solver", deepcopy(self.solver))
         object.__setattr__(self, "provenance", deepcopy(self.provenance))
@@ -523,7 +549,11 @@ class ModalNewmarkResult(QualificationAwareResult):
 
     @property
     def max_displacement(self) -> float:
-        return float(np.max(np.abs(self.displacements), initial=0.0))
+        return max_dof_component(self.dofs, self.displacements)
+
+    @property
+    def max_rotation(self) -> float:
+        return max_dof_component(self.dofs, self.displacements, rotation=True)
 
     def to_dict(self) -> dict[str, Any]:
         final_state = {
@@ -556,6 +586,9 @@ class ModalNewmarkResult(QualificationAwareResult):
             "node_count": self.node_count,
             "element_count": self.element_count,
             "ndof": self.ndof,
+            "max_displacement": self.max_displacement,
+            "max_rotation": self.max_rotation,
+            "maxima_convention": "maximum absolute component, translations in model length units, rotations in radians",
             "dof_map": [
                 {"node": int(node), "dofs": list(names)} for node, names in sorted(self.dofs.node_dofs.items())
             ],
@@ -630,6 +663,10 @@ class ModalNewmarkResult(QualificationAwareResult):
             ),
             "modal Newmark",
         )
+        canonical = result.to_dict()
+        for name in ("max_displacement", "max_rotation", "maxima_convention"):
+            if name in payload and payload[name] != canonical[name]:
+                raise ValueError(f"Serialized modal Newmark result has inconsistent {name!r} metadata.")
         return result
 
 
@@ -692,6 +729,11 @@ class ReducedHarmonicResult:
             "absolute reduced harmonic acceleration response",
         )
         dof_signature = tuple((int(node), tuple(str(name) for name in names)) for node, names in self.dof_signature)
+        nodes = [node for node, _ in dof_signature]
+        if len(set(nodes)) != len(nodes) or any(len(set(names)) != len(names) for _, names in dof_signature):
+            raise ValueError("Reduced harmonic DOF signature contains duplicate nodes or components.")
+        if any(name not in ("UX", "UY", "UZ", "RX", "RY", "RZ") for _, names in dof_signature for name in names):
+            raise ValueError("Reduced harmonic DOF signature contains an unsupported component.")
         response_size = sum(len(names) for _, names in dof_signature)
         if any(value.size != response_size for value in responses):
             raise ValueError("Reduced harmonic response vectors do not match the serialized DOF map.")
@@ -763,7 +805,11 @@ class ReducedHarmonicResult:
 
     @property
     def max_displacement(self) -> float:
-        return float(max((np.max(np.abs(row), initial=0.0) for row in self.responses), default=0.0))
+        return max((max_signature_component(self.dof_signature, row) for row in self.responses), default=0.0)
+
+    @property
+    def max_rotation(self) -> float:
+        return max((max_signature_component(self.dof_signature, row, rotation=True) for row in self.responses), default=0.0)
 
     @staticmethod
     def _encode_complex(values: np.ndarray) -> dict[str, Any]:
@@ -787,7 +833,7 @@ class ReducedHarmonicResult:
         return values
 
     def to_dict(self) -> dict[str, Any]:
-        rows = []
+        rows: list[dict[str, Any]] = []
         for index, (frequency, response, coordinates) in enumerate(
             zip(self.frequencies_hz, self.responses, self.modal_coordinates, strict=True)
         ):
@@ -795,7 +841,8 @@ class ReducedHarmonicResult:
                 "index": index,
                 "frequency_hz": float(frequency),
                 "omega_rad_s": float(2.0 * np.pi * frequency),
-                "max_displacement_amplitude": float(np.max(np.abs(response), initial=0.0)),
+                "max_displacement_amplitude": max_signature_component(self.dof_signature, response),
+                "max_rotation_amplitude": max_signature_component(self.dof_signature, response, rotation=True),
                 "displacements": _reduced_complex_nodal_state(self.dof_signature, response),
                 "modal_coordinates": self._encode_complex(coordinates),
             }
@@ -848,7 +895,12 @@ class ReducedHarmonicResult:
             "response_dof_count": sum(len(names) for _, names in self.dof_signature),
             "dof_map": [{"node": node, "dofs": list(names)} for node, names in self.dof_signature],
             "frequencies_hz": self.frequencies_hz.tolist(),
+            "max_displacement": self.max_displacement,
+            "max_rotation": self.max_rotation,
             "frequency_response": rows,
+            "peak_response": max(rows, key=lambda row: row["max_displacement_amplitude"]) if rows and any(name in ("UX", "UY", "UZ") for active in (active for _, active in self.dof_signature) for name in active) else {},
+            "peak_rotation_response": max(rows, key=lambda row: row["max_rotation_amplitude"]) if rows and any(name in ("RX", "RY", "RZ") for active in (active for _, active in self.dof_signature) for name in active) else {},
+            "maxima_convention": "maximum absolute complex component amplitude, translations in model length units, rotations in radians",
             "raw_complex_response_vectors": [self._encode_complex(row) for row in self.responses],
             "raw_complex_modal_coordinates": [self._encode_complex(row) for row in self.modal_coordinates],
             "execution_identity": deepcopy(self.execution_identity),
@@ -949,9 +1001,24 @@ class ReducedHarmonicResult:
             relative_acceleration_responses=relative_acceleration_responses,
             absolute_acceleration_responses=absolute_acceleration_responses,
         )
+        canonical = result.to_dict()
+        raw_rows = payload.get("frequency_response")
+        is_legacy = "maxima_convention" not in payload
+        if is_legacy and any(name in payload for name in ("max_displacement", "max_rotation", "peak_response", "peak_rotation_response")):
+            raise ValueError("Serialized reduced harmonic result mixes historical and current maxima conventions.")
+        if is_legacy and isinstance(raw_rows, list) and all(
+            isinstance(row, dict) and "max_rotation_amplitude" not in row for row in raw_rows
+        ):
+            # Validate the legacy alias against its historical convention.
+            # The returned DTO serializes the recomputed separate maxima.
+            for row, response in zip(canonical["frequency_response"], result.responses, strict=True):
+                row.pop("max_rotation_amplitude")
+                row["max_displacement_amplitude"] = float(np.max(np.abs(response), initial=0.0))
+        elif is_legacy:
+            raise ValueError("Serialized reduced harmonic result mixes historical and current frequency rows.")
         _validate_serialized_result_metadata(
             payload,
-            result.to_dict(),
+            canonical,
             (
                 "status",
                 "numerical_status",
@@ -964,6 +1031,10 @@ class ReducedHarmonicResult:
             ),
             "reduced harmonic",
         )
+        current = result.to_dict()
+        for name in ("max_displacement", "max_rotation", "peak_response", "peak_rotation_response", "maxima_convention"):
+            if name in payload and payload[name] != current[name]:
+                raise ValueError(f"Serialized reduced harmonic result has inconsistent {name!r} metadata.")
         return result
 
 
@@ -1046,7 +1117,8 @@ def _frequency_response_row(index: int, frequency: float, response: np.ndarray, 
         "index": index,
         "frequency_hz": float(frequency),
         "omega_rad_s": float(2.0 * np.pi * frequency),
-        "max_displacement_amplitude": float(np.max(np.abs(response))) if response.size else 0.0,
+        "max_displacement_amplitude": max_dof_component(dofs, response),
+        "max_rotation_amplitude": max_dof_component(dofs, response, rotation=True),
         "displacements": complex_nodal_state(dofs, response),
     }
 

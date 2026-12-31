@@ -8,6 +8,7 @@ from scipy.sparse import csr_matrix
 from solveur.core.dofs import DofManager
 from solveur.core.errors import InputValidationError
 from solveur.core.model import FiniteElementModel
+from solveur.core.result_serialization import history_maxima_convention, max_dof_component
 from solveur.post.harmonic_shell import HarmonicShellStressPostProcessor, STRESS_COMPONENTS
 
 
@@ -38,9 +39,13 @@ def history_row(
         "step": step,
         "time": float(time),
         "load_factor": float(load_factor),
-        "max_displacement": float(np.max(np.abs(displacement))),
-        "max_velocity": float(np.max(np.abs(velocity))),
-        "max_acceleration": float(np.max(np.abs(acceleration))),
+        "max_displacement": max_dof_component(dofs, displacement),
+        "maxima_convention": history_maxima_convention(),
+        "max_rotation": max_dof_component(dofs, displacement, rotation=True),
+        "max_velocity": max_dof_component(dofs, velocity),
+        "max_angular_velocity": max_dof_component(dofs, velocity, rotation=True),
+        "max_acceleration": max_dof_component(dofs, acceleration),
+        "max_angular_acceleration": max_dof_component(dofs, acceleration, rotation=True),
         "strain_energy": strain_energy,
         "kinetic_energy": kinetic_energy,
         "total_energy": total_energy,

@@ -45,6 +45,7 @@ from solveur.core.analyses.uniform_base_acceleration import (
 from solveur.core.dofs import DofManager
 from solveur.core.errors import InputValidationError, MeshValidationError, NumericalConvergenceError
 from solveur.core.model import FiniteElementModel
+from solveur.core.result_serialization import history_maxima_convention, max_dof_component
 from solveur.core.results import ModalNewmarkResult
 from solveur.core.solvers.linear import LinearSystemSolver
 from solveur.core.solvers.policy import LinearSolverPolicy, linear_execution_settings
@@ -389,9 +390,13 @@ class ModalNewmarkTransientSolver:
                 row: dict[str, Any] = {
                     "step": step,
                     "time_s": float(time_value),
-                    "max_displacement": float(np.max(np.abs(full_u), initial=0.0)),
-                    "max_velocity": float(np.max(np.abs(full_v), initial=0.0)),
-                    "max_acceleration": float(np.max(np.abs(full_a), initial=0.0)),
+                    "max_displacement": max_dof_component(dofs, full_u),
+                    "maxima_convention": history_maxima_convention(),
+                    "max_rotation": max_dof_component(dofs, full_u, rotation=True),
+                    "max_velocity": max_dof_component(dofs, full_v),
+                    "max_angular_velocity": max_dof_component(dofs, full_v, rotation=True),
+                    "max_acceleration": max_dof_component(dofs, full_a),
+                    "max_angular_acceleration": max_dof_component(dofs, full_a, rotation=True),
                     "kinetic_energy": float(0.5 * qdot @ (mr @ qdot)),
                     "strain_energy": float(0.5 * q @ (kr @ q)),
                     "total_energy": float(0.5 * qdot @ (mr @ qdot) + 0.5 * q @ (kr @ q)),
@@ -409,7 +414,8 @@ class ModalNewmarkTransientSolver:
                         "acceleration": "RELATIVE_RESPONSE",
                         "absolute_acceleration": "ABSOLUTE_RESPONSE",
                     }
-                    row["max_absolute_acceleration"] = float(np.max(np.abs(full_absolute_a), initial=0.0))
+                    row["max_absolute_acceleration"] = max_dof_component(dofs, full_absolute_a)
+                    row["max_absolute_angular_acceleration"] = max_dof_component(dofs, full_absolute_a, rotation=True)
                 if probe_indices:
                     row["probes"] = {
                         label: {
