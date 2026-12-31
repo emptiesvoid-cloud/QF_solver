@@ -32,6 +32,7 @@ from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.loads.entities import (
     BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad,
 )
+from solveur.loads.shell_gravity import laminate_gravity_density
 from solveur.materials.factory import MaterialFactory
 from solveur.materials.laminate import LaminateShellMaterial
 from solveur.mesh.topology import (
@@ -177,6 +178,21 @@ class DistributedLoadIntegrator:
         coords = model.nodes[list(definition.nodes)]
         if isinstance(load, GravityLoad):
             density = float(getattr(material, "density", 0.0))
+            if definition.type in {"MITC3", "MITC4"} and isinstance(material, LaminateShellMaterial):
+                density = laminate_gravity_density(model.materials[definition.material], material)
+                if material.first_moment_density != 0.0:
+                    # In the retained coordinates a uniform translational
+                    # acceleration does work through M a. This includes the
+                    # MITC3 bubble projection and the signs of both couples.
+                    if definition.type == "MITC3":
+                        _mitc3_load_area(coords)
+                    shell = Mitc3ShellElement(material) if definition.type == "MITC3" else MITC4Element(material)
+                    vector = np.asarray(load.acceleration, dtype=float)
+                    if vector.shape != (3,) or not np.all(np.isfinite(vector)):
+                        raise InputValidationError("Gravity requires three finite acceleration components.")
+                    acceleration = np.zeros((len(definition.nodes), 6))
+                    acceleration[:, :3] = vector
+                    return shell.mass(coords) @ acceleration.ravel()
             if density <= 0.0:
                 raise InputValidationError(
                     f"Gravity load requires positive density on element {element_index} ({definition.type})."
@@ -390,16 +406,29 @@ def _tet10_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
 
 
 def _hex8_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndarray:
-    require_positive_jacobian(coords)
+    coords = np.asarray(coords, dtype=float)
+    force_density = np.asarray(force_density, dtype=float)
+    if coords.shape != (8, 3) or not np.all(np.isfinite(coords)):
+        raise InputValidationError("HEX8 body load requires eight finite nodal coordinates.")
+    if force_density.shape != (3,) or not np.all(np.isfinite(force_density)):
+        raise InputValidationError("HEX8 body load requires three finite force-density components.")
+    try:
+        # Keep the element's relative test and its closed-cube certificate.
+        Hex8Element.validate_geometry(coords)
+    except (ValueError, ArithmeticError) as exc:
+        raise InputValidationError(f"Invalid HEX8 Jacobian during body load integration. {exc}") from exc
     local: np.ndarray = np.zeros(24, dtype=float)
     for point in Hex8Element.integration_points:
         weight = 1.0
         shape = Hex8Element.shape_functions(point)
         determinant = Hex8Element.jacobian_determinant(coords, point)
-        if determinant <= 1.0e-14:
+        # As for HEX20, reject weights too small for normal precision.
+        if not np.isfinite(determinant) or determinant < np.finfo(float).tiny:
             raise InputValidationError(f"Invalid HEX8 Jacobian {determinant:.6e} during body load integration.")
         for node, value in enumerate(shape):
             local[3 * node : 3 * node + 3] += weight * determinant * value * force_density
+    if not np.all(np.isfinite(local)):
+        raise InputValidationError("HEX8 body load integration produced non-finite nodal values.")
     return local
 
 
@@ -410,13 +439,17 @@ def _hex20_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
         raise InputValidationError("HEX20 body load requires twenty finite nodal coordinates.")
     if force_density.shape != (3,) or not np.all(np.isfinite(force_density)):
         raise InputValidationError("HEX20 body load requires three finite force-density components.")
-    require_positive_jacobian(coords)
+    try:
+        # HEX20 uses det(J / ||J||_2) and checks raw representability.
+        Hex20Element.validate_geometry(coords)
+    except (ValueError, ArithmeticError) as exc:
+        raise InputValidationError(f"Invalid HEX20 Jacobian during body load integration. {exc}") from exc
     local: np.ndarray = np.zeros(60, dtype=float)
     for point, weight in zip(Hex20Element.integration_points, Hex20Element.integration_weights):
         shape = Hex20Element.shape_functions(point)
         with np.errstate(over="ignore", invalid="ignore", under="ignore"):
             determinant = Hex20Element.jacobian_determinant(coords, point)
-        if not np.isfinite(determinant) or determinant <= 1.0e-14:
+        if not np.isfinite(determinant) or determinant < np.finfo(float).tiny:
             raise InputValidationError(f"Invalid HEX20 Jacobian {determinant:.6e} during body load integration.")
         with np.errstate(over="ignore", invalid="ignore", under="ignore"):
             for node, value in enumerate(shape):
@@ -571,6 +604,14 @@ def _mitc4_surface_vector(
     return local
 
 
+def _mitc3_load_area(coords: np.ndarray) -> tuple[np.ndarray, float]:
+    area_vector = 0.5 * np.cross(coords[1] - coords[0], coords[2] - coords[0])
+    area = float(np.linalg.norm(area_vector))
+    if not np.isfinite(area) or area <= 1.0e-14:
+        raise InputValidationError("Degenerate MITC3 surface load geometry.")
+    return area_vector, area
+
+
 def _mitc3_surface_vector(
     coords: np.ndarray,
     traction: np.ndarray | None,
@@ -578,10 +619,7 @@ def _mitc3_surface_vector(
 ) -> np.ndarray:
     """Return the exact consistent vector for a constant load on a flat TRI3."""
     local: np.ndarray = np.zeros(18, dtype=float)
-    area_vector = 0.5 * np.cross(coords[1] - coords[0], coords[2] - coords[0])
-    area = float(np.linalg.norm(area_vector))
-    if area <= 1.0e-14:
-        raise InputValidationError("Degenerate MITC3 surface load geometry.")
+    area_vector, area = _mitc3_load_area(coords)
     total_force = -float(pressure) * area_vector if pressure is not None else np.asarray(traction) * area
     for node in range(3):
         local[6 * node : 6 * node + 3] = total_force / 3.0

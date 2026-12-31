@@ -18,6 +18,7 @@ from solveur.elements.registry import ElementRegistry
 from solveur.elements.solid.hex8_eas_experimental import hex8_eas_scope_errors
 from solveur.elements.shell.frames import director_frame, rotation_subspace_is_invariant
 from solveur.loads.entities import BodyLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad
+from solveur.loads.shell_gravity import laminate_gravity_density
 from solveur.materials.factory import MaterialFactory
 from solveur.materials.solid_routes import require_linear_solid_response
 from solveur.mesh.constraint_validation import multipoint_constraint_errors
@@ -545,7 +546,14 @@ class MeshValidator:
                         errors.append(f"{path}: local body force is supported for shell elements only.")
                     if isinstance(load, GravityLoad):
                         material = model.materials.get(definition.material, {})
-                        density = _finite_float_or_nan(material.get("density", material.get("rho", 0.0)))
+                        if str(material.get("type", "")).lower() == "shell_laminate":
+                            try:
+                                density = laminate_gravity_density(material, MaterialFactory.create(material))
+                            except (KeyError, TypeError, ValueError, ArithmeticError) as exc:
+                                errors.append(f"{path}: invalid gravity section on element {element_index}: {exc}")
+                                continue
+                        else:
+                            density = _finite_float_or_nan(material.get("density", material.get("rho", 0.0)))
                         if not np.isfinite(density) or density <= 0.0:
                             errors.append(
                                 f"{path}: gravity requires positive density on element {element_index}."

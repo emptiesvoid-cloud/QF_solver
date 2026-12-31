@@ -8,6 +8,7 @@ import numpy as np
 
 from solveur.core.dofs import DOF_ORDER, TRANSLATION_DOFS
 from solveur.core.errors import InputValidationError
+from solveur.elements.discrete_validation import passive_matrix
 
 ROTATION_DOFS = DOF_ORDER[3:]
 
@@ -39,11 +40,8 @@ class SpringDefinition:
         expected = (len(self.dofs), len(self.dofs))
         if local.shape != expected:
             raise InputValidationError(f"Spring stiffness matrix must have shape {expected}.")
-        if not np.all(np.isfinite(local)) or not np.allclose(local, local.T, rtol=0.0, atol=1.0e-12):
-            raise InputValidationError("Spring stiffness matrix must be finite and symmetric.")
-        if np.min(np.linalg.eigvalsh(local)) < -1.0e-12:
-            raise InputValidationError("Spring stiffness matrix must be positive semidefinite.")
-        basis = np.zeros((6, len(self.dofs)), dtype=float)
+        local = passive_matrix(local, "Spring stiffness matrix")
+        basis: np.ndarray = np.zeros((6, len(self.dofs)), dtype=float)
         rotation = self.rotation_matrix()
         for column, name in enumerate(self.dofs):
             component = DOF_ORDER.index(name)
@@ -80,29 +78,22 @@ class ConcentratedMass:
     inertia: tuple[tuple[float, float, float], ...] | None = None
 
     def active_dofs(self) -> tuple[str, ...]:
-        rotational = self.inertia is not None or np.linalg.norm(self.center_of_mass) > 0.0
+        rotational = self.inertia is not None or np.any(np.asarray(self.center_of_mass) != 0.0)
         return DOF_ORDER if rotational else TRANSLATION_DOFS
 
     def matrix(self) -> np.ndarray:
         """Return translational or 6x6 spatial inertia at the attachment node."""
         if self.mass <= 0.0 or not np.isfinite(self.mass):
             raise InputValidationError("Concentrated mass must be finite and strictly positive.")
-        if self.active_dofs() == TRANSLATION_DOFS:
-            return self.mass * np.eye(3)
         center = np.asarray(self.center_of_mass, dtype=float)
         if center.shape != (3,) or not np.all(np.isfinite(center)):
             raise InputValidationError("Concentrated-mass center_of_mass must contain three finite values.")
+        if self.active_dofs() == TRANSLATION_DOFS:
+            return self.mass * np.eye(3)
         inertia = np.zeros((3, 3), dtype=float) if self.inertia is None else np.asarray(self.inertia, dtype=float)
-        if inertia.shape != (3, 3) or not np.allclose(inertia, inertia.T, rtol=0.0, atol=1.0e-12):
+        if inertia.shape != (3, 3):
             raise InputValidationError("Concentrated-mass inertia must be a symmetric 3x3 matrix.")
-        moments = np.linalg.eigvalsh(inertia)
-        if np.min(moments) < -1.0e-12:
-            raise InputValidationError("Concentrated-mass inertia must be positive semidefinite.")
-        tolerance = max(1.0, float(np.max(abs(moments)))) * 1.0e-12
-        if moments[-1] > moments[0] + moments[1] + tolerance:
-            raise InputValidationError(
-                "Concentrated-mass inertia violates the principal-moment triangle inequality."
-            )
+        inertia = passive_matrix(inertia, "Concentrated-mass inertia", inertia=True)
         skew = np.array(
             [
                 [0.0, -center[2], center[1]],
@@ -110,11 +101,13 @@ class ConcentratedMass:
                 [-center[1], center[0], 0.0],
             ]
         )
-        matrix = np.zeros((6, 6), dtype=float)
+        matrix: np.ndarray = np.zeros((6, 6), dtype=float)
         matrix[:3, :3] = self.mass * np.eye(3)
         matrix[:3, 3:] = -self.mass * skew
         matrix[3:, :3] = self.mass * skew
         matrix[3:, 3:] = inertia + self.mass * skew.T @ skew
+        if np.any((skew != 0.0) & (matrix[:3, 3:] == 0.0)) or np.any(matrix[np.diag(matrix) == 0.0]):
+            raise InputValidationError("Concentrated-mass offset exceeds the floating-point range.")
         return _symmetrize(matrix)
 
 
@@ -156,7 +149,7 @@ class RotatingDisk:
         axis = np.asarray(self.axis_global, dtype=float)
         inertia = self.diametral_inertia * (np.eye(3) - np.outer(axis, axis))
         inertia += self.polar_inertia * np.outer(axis, axis)
-        matrix = np.zeros((6, 6), dtype=float)
+        matrix: np.ndarray = np.zeros((6, 6), dtype=float)
         matrix[:3, :3] = self.mass * np.eye(3)
         matrix[3:, 3:] = inertia
         return matrix
@@ -165,10 +158,12 @@ class RotatingDisk:
         """Return the unit-speed rotational gyroscopic block (Omega excluded)."""
         x, y, z = self.axis_global
         cross = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]], dtype=float)
-        matrix = np.zeros((6, 6), dtype=float)
+        matrix: np.ndarray = np.zeros((6, 6), dtype=float)
         matrix[3:, 3:] = -self.polar_inertia * cross
         return matrix
 
 
 def _symmetrize(matrix: np.ndarray) -> np.ndarray:
-    return 0.5 * (matrix + matrix.T)
+    if not np.all(np.isfinite(matrix)):
+        raise InputValidationError("Discrete operator exceeds the floating-point range.")
+    return np.where(matrix == matrix.T, matrix, 0.5 * matrix + 0.5 * matrix.T)

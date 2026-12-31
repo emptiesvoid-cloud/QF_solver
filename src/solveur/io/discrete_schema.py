@@ -8,6 +8,8 @@ from typing import Any
 import numpy as np
 
 from solveur.core.dofs import DOF_ORDER
+from solveur.core.errors import InputValidationError
+from solveur.elements.discrete_validation import passive_matrix
 from solveur.io.schema_values import is_int, is_number, is_numeric_matrix, is_numeric_vector, reject_unknown
 
 
@@ -70,7 +72,10 @@ class DiscreteEntitySchemaValidator:
                 continue
             matrix = self._spring_matrix(path, item, len(dofs), errors)
             if matrix is not None:
-                self._positive_semidefinite(f"{path}.stiffness", matrix, errors)
+                try:
+                    passive_matrix(matrix, f"{path}.stiffness")
+                except InputValidationError as exc:
+                    errors.append(str(exc))
             system = str(item.get("coordinate_system", "global")).lower()
             if system not in {"global", "local"}:
                 errors.append(f"{path}.coordinate_system must be 'global' or 'local'.")
@@ -120,14 +125,10 @@ class DiscreteEntitySchemaValidator:
                     errors.append(f"{path}.inertia must be a finite 3x3 matrix.")
                 else:
                     inertia = np.asarray(item["inertia"], dtype=float)
-                    if not np.allclose(inertia, inertia.T, rtol=0.0, atol=1.0e-12):
-                        errors.append(f"{path}.inertia must be symmetric.")
-                    else:
-                        self._positive_semidefinite(f"{path}.inertia", inertia, errors)
-                        moments = np.linalg.eigvalsh(inertia)
-                        tolerance = max(1.0, float(np.max(abs(moments)))) * 1.0e-12
-                        if moments[-1] > moments[0] + moments[1] + tolerance:
-                            errors.append(f"{path}.inertia violates the principal-moment triangle inequality.")
+                    try:
+                        passive_matrix(inertia, f"{path}.inertia", inertia=True)
+                    except InputValidationError as exc:
+                        errors.append(str(exc))
 
     @staticmethod
     def _spring_matrix(
@@ -143,11 +144,7 @@ class DiscreteEntitySchemaValidator:
             if len(value) == size and all(is_number(component) for component in value):
                 return np.diag(np.asarray(value, dtype=float))
             if is_numeric_matrix(value, size, size):
-                matrix = np.asarray(value, dtype=float)
-                if not np.allclose(matrix, matrix.T, rtol=0.0, atol=1.0e-12):
-                    errors.append(f"{path}.stiffness_matrix must be symmetric.")
-                    return None
-                return matrix
+                return np.asarray(value, dtype=float)
         errors.append(f"{path}.stiffness must be a scalar, a {size}-vector or a symmetric {size}x{size} matrix.")
         return None
 
@@ -161,12 +158,6 @@ class DiscreteEntitySchemaValidator:
             errors.append(f"{path}.orientation must be orthonormal.")
         if np.linalg.det(rotation) <= 0.0:
             errors.append(f"{path}.orientation must be right-handed.")
-
-    @staticmethod
-    def _positive_semidefinite(path: str, matrix: np.ndarray, errors: list[str]) -> None:
-        scale = max(1.0, float(np.max(np.abs(matrix))))
-        if np.min(np.linalg.eigvalsh(matrix)) < -1.0e-12 * scale:
-            errors.append(f"{path} must be positive semidefinite.")
 
     @staticmethod
     def _node(path: str, value: Any, node_count: int, errors: list[str]) -> None:

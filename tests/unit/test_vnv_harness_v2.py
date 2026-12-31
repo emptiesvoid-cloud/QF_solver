@@ -121,7 +121,8 @@ def test_expected_failure_is_classified_without_silent_pass() -> None:
         raise AssertionError("unknown element unexpectedly reached a solver")
 
     evidence = VnvRunner(source_sha=SOURCE_SHA, environment={"python": "test"}).run(case, execute)
-    assert evidence.verdict == "EXPECTED_FAILURE_PASS"
+    # UNKNOWN_ELEMENT is a historical string expectation. Its text cannot prove the rejection stage.
+    assert evidence.verdict == "INVALID_EVIDENCE"
     assert evidence.failure_reason == "UNKNOWN_ELEMENT"
 
 
