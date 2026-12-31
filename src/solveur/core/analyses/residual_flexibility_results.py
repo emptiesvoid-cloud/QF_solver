@@ -11,6 +11,7 @@ from typing import Any, Mapping
 import numpy as np
 
 from solveur.core.results import ReducedHarmonicResult
+from solveur.core.result_serialization import max_signature_component
 from solveur.io.checkpoint_common import checkpoint_signature
 
 
@@ -44,7 +45,7 @@ class ResidualFlexibilityFrequencyResult:
             arrays.append(value)
         if not (arrays[0].shape == arrays[1].shape == arrays[2].shape):
             raise ValueError("WP-D01 uncorrected, correction and corrected vectors must have matching shapes.")
-        scale = max(float(np.linalg.norm(arrays[2])), float(np.linalg.norm(arrays[0])), np.finfo(float).tiny)
+        scale = max(float(np.linalg.norm(arrays[2])), float(np.linalg.norm(arrays[0])), float(np.finfo(float).tiny))
         if not np.allclose(
             arrays[0] + arrays[1],
             arrays[2],
@@ -134,7 +135,11 @@ class ResidualFlexibilityHarmonicResult:
 
     @property
     def max_displacement(self) -> float:
-        return float(max((np.max(np.abs(row), initial=0.0) for row in self.responses), default=0.0))
+        return max((max_signature_component(self.wp05_result.dof_signature, row) for row in self.responses), default=0.0)
+
+    @property
+    def max_rotation(self) -> float:
+        return max((max_signature_component(self.wp05_result.dof_signature, row, rotation=True) for row in self.responses), default=0.0)
 
     @property
     def execution_identity(self) -> dict[str, Any]:
