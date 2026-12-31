@@ -97,16 +97,44 @@ class CompositeFailureEvaluator:
 
     @staticmethod
     def tsai_hill(stress: np.ndarray, strengths: PlyStrengths) -> FailureCriterionResult:
-        sigma1, sigma2, tau12 = _vector3(stress, "stress")
+        sigma1, sigma2, tau12 = map(float, _vector3(stress, "stress"))
         x = strengths.Xt if sigma1 >= 0.0 else strengths.Xc
         y = strengths.Yt if sigma2 >= 0.0 else strengths.Yc
+        # In a same-sign quadrant the documented quadratic has a nonpositive
+        # direction when Y >= 2 X. Do not turn that unsupported domain into a
+        # favorable index. Avoid 2*X, which can overflow for finite inputs.
+        same_sign = (sigma1 > 0.0 and sigma2 > 0.0) or (sigma1 < 0.0 and sigma2 < 0.0)
+        if same_sign and y >= x and y - x >= x:
+            raise ValueError("Tsai-Hill same-sign quadrant requires Y < 2 X.")
+        u, v, shear = sigma1 / x, sigma2 / y, tau12 / strengths.S12
+        # A vanishing normal stress makes the interaction exactly zero even
+        # when the unused ratio sigma2 / X would overflow.
+        interaction = 0.0 if sigma1 == 0.0 or sigma2 == 0.0 else -u * (sigma2 / x)
         components = {
-            "sigma1_squared": (sigma1 / x) ** 2,
-            "interaction": -sigma1 * sigma2 / x**2,
-            "sigma2_squared": (sigma2 / y) ** 2,
-            "shear_squared": (tau12 / strengths.S12) ** 2,
+            "sigma1_squared": u * u,
+            "interaction": interaction,
+            "sigma2_squared": v * v,
+            "shear_squared": shear * shear,
         }
-        index = max(sum(components.values()), 0.0)
+        if not all(map(isfinite, components.values())):
+            raise ValueError("Tsai-Hill index exceeds the floating-point range.")
+        if same_sign:
+            # Complete the square without subtracting nearly equal O(stress²)
+            # terms. Near Y=2X compute the gap as X-(Y-X) to retain it when
+            # Y/X would round to 2.0. This is the documented quadratic, not
+            # a different failure criterion.
+            gap = 0.5 * ((x - (y - x)) / x) if y >= x else 1.0 - 0.5 * (y / x)
+            if gap <= 0.0:
+                raise ValueError("Tsai-Hill same-sign quadrant requires Y < 2 X.")
+            root = hypot((sigma1 - 0.5 * sigma2) / x, sqrt(gap) * sqrt(2.0 - gap) * v, shear)
+            index = root * root
+        else:
+            try:
+                index = fsum(components.values())
+            except OverflowError as error:
+                raise ValueError("Tsai-Hill index exceeds the floating-point range.") from error
+        if not isfinite(index) or (index <= 0.0 and any((sigma1, sigma2, tau12))):
+            raise ValueError("Tsai-Hill index is not resolvable for the nonzero stress.")
         reserve = None if index == 0.0 else 1.0 / sqrt(index)
         return _result("tsai_hill", index, reserve, components)
 

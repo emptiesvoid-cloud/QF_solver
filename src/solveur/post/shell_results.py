@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from fractions import Fraction
 from math import isfinite
 from typing import SupportsFloat, SupportsInt, cast
 
@@ -10,7 +11,7 @@ import numpy as np
 from solveur.elements.shell.mitc4 import ShellMaterial
 
 from solveur.materials.failure import CompositeFailureEvaluator
-from solveur.materials.laminate import LaminateShellMaterial
+from solveur.materials.laminate import LaminaPly, LaminateShellMaterial, PlyPointResult
 from solveur.materials.orthotropic import validate_material_orientation
 
 
@@ -124,38 +125,33 @@ def laminate_ply_results(
     membrane_strain: np.ndarray,
     curvature: np.ndarray,
 ) -> list[dict[str, object]]:
-    results: list[dict[str, object]] = []
-    for point in material.laminate.ply_results(membrane_strain, curvature):
-        ply = material.laminate.plies[point.ply_index]
-        stress = np.asarray(point.stress_element, dtype=float)
-        stress_tensor = np.array(
-            [[stress[0], stress[2]], [stress[2], stress[1]]],
-            dtype=float,
+    return [
+        _laminate_point_row(material.laminate.plies[point.ply_index], point)
+        for point in material.laminate.ply_results(membrane_strain, curvature)
+    ]
+
+
+def _laminate_point_row(ply: LaminaPly, point: PlyPointResult) -> dict[str, object]:
+    stress = np.asarray(point.stress_element, dtype=float)
+    stress_tensor = np.array([[stress[0], stress[2]], [stress[2], stress[1]]], dtype=float)
+    row: dict[str, object] = {
+        "ply_index": int(point.ply_index),
+        "ply_name": point.ply_name,
+        "location": point.location,
+        "z": float(point.z),
+        "strain": point.strain_element.tolist(),
+        "stress": point.stress_element.tolist(),
+        "material_strain": point.strain_material.tolist(),
+        "material_stress": point.stress_material.tolist(),
+        "principal_stress": np.linalg.eigvalsh(stress_tensor).tolist(),
+        "von_mises": plane_stress_von_mises(point.stress_element),
+    }
+    if ply.strengths is not None:
+        evaluated = CompositeFailureEvaluator.evaluate(
+            point.stress_material, point.strain_material, ply.strengths, ply.strain_allowables
         )
-        row: dict[str, object] = {
-            "ply_index": int(point.ply_index),
-            "ply_name": point.ply_name,
-            "location": point.location,
-            "z": float(point.z),
-            "strain": point.strain_element.tolist(),
-            "stress": point.stress_element.tolist(),
-            "material_strain": point.strain_material.tolist(),
-            "material_stress": point.stress_material.tolist(),
-            "principal_stress": np.linalg.eigvalsh(stress_tensor).tolist(),
-            "von_mises": plane_stress_von_mises(point.stress_element),
-        }
-        if ply.strengths is not None:
-            evaluated = CompositeFailureEvaluator.evaluate(
-                point.stress_material,
-                point.strain_material,
-                ply.strengths,
-                ply.strain_allowables,
-            )
-            row["failure_indices"] = {
-                item.criterion: item.to_dict() for item in evaluated
-            }
-        results.append(row)
-    return results
+        row["failure_indices"] = {item.criterion: item.to_dict() for item in evaluated}
+    return row
 
 
 def laminate_failure_summary(
@@ -230,6 +226,9 @@ def laminate_outer_faces(
 
 def laminate_section_results(
     ply_results: list[dict[str, object]],
+    material: LaminateShellMaterial,
+    membrane_strain: np.ndarray,
+    curvature: np.ndarray,
 ) -> dict[str, object]:
     """Expose unambiguous through-thickness shell extraction positions.
 
@@ -238,19 +237,32 @@ def laminate_section_results(
     limits when the geometric mid-plane lies on an interface.
     """
     faces = laminate_outer_faces(ply_results)
-    minimum = min(abs(float(cast(SupportsFloat, item["z"]))) for item in ply_results)
-    tolerance = max(1.0e-14, 1.0e-12 * max(abs(float(cast(SupportsFloat, item["z"]))) for item in ply_results))
-    middle = [
-        {"section_position": "shell_middle", **item}
-        for item in ply_results
-        if abs(abs(float(cast(SupportsFloat, item["z"]))) - minimum) <= tolerance
-    ]
+    plies = material.laminate.plies
+    # Compare the supplied thicknesses exactly as binary64 values. A tolerance
+    # based on length could turn a nearby interface into the mid-plane.
+    thicknesses = [Fraction(float(ply.thickness)) for ply in plies]
+    half = sum(thicknesses, Fraction(0)) / 2
+    lower = -half
+    middle: list[dict[str, object]] = []
+    for index, (ply, thickness) in enumerate(zip(plies, thicknesses, strict=True)):
+        upper = lower + thickness
+        if lower <= 0 <= upper:
+            location = "lower" if lower == 0 else "upper" if upper == 0 else "midplane"
+            strain = np.asarray(membrane_strain, dtype=float) + 0.0 * np.asarray(curvature, dtype=float)
+            local_strain = ply.material.strain_in_material_axes(strain, ply.angle_deg)
+            point = PlyPointResult(
+                ply_index=index, ply_name=ply.name, location=location, z=0.0,
+                strain_element=strain, stress_element=ply.transformed_stiffness @ strain,
+                strain_material=local_strain, stress_material=ply.material.reduced_stiffness @ local_strain,
+            )
+            middle.append({"section_position": "shell_middle", **_laminate_point_row(ply, point)})
+        lower = upper
     return {
         "axis": "local_e3",
         "shell_down": faces[0],
         "shell_middle": middle,
         "shell_up": faces[1],
-        "middle_is_interface": len(middle) > 1 and minimum <= tolerance,
+        "middle_is_interface": len(middle) == 2,
     }
 
 
