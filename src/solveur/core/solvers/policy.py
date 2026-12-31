@@ -68,8 +68,10 @@ class LinearSolverPolicy:
         """Return a conservative solver recommendation for a sparse matrix."""
         reduced = matrix.tocsr()
         requested = str(method).lower()
-        symmetry = _is_symmetric(reduced)
+        relative = _relative_data(reduced)
+        symmetry = _is_symmetric(relative)
         matrix_real = _is_real(reduced)
+        del relative
         diagonal = reduced.diagonal()
         positive_diagonal = bool(
             matrix_real and diagonal.size and np.all(np.isfinite(diagonal)) and np.all(np.real(diagonal) > 0.0)
@@ -146,15 +148,6 @@ class LinearSolverPolicy:
             "block_jacobi",
             "sor",
         }
-        if preconditioner in petsc_preconditioners:
-            if str(parameters.get("backend", "auto")).lower() != "petsc":
-                raise InputValidationError(
-                    f"Preconditioner {preconditioner!r} requires backend='petsc'; "
-                    "use 'jacobi' or 'ilu' for the SciPy route."
-                )
-            # PETSc owns the PC contract and configures it in the optional
-            # adapter. Do not reject a valid PETSc KSP/PC pairing here.
-            return
         if requested in cls._CG and selection.positive_definite_evidence == "not_proven":
             raise InputValidationError(
                 "CG requires a verified real SPD reduced matrix. For matrices larger than "
@@ -164,6 +157,15 @@ class LinearSolverPolicy:
             )
         if requested == "minres" and not (selection.matrix_real and selection.matrix_symmetric):
             raise InputValidationError("MINRES requires a real symmetric reduced matrix.")
+        if preconditioner in petsc_preconditioners:
+            if str(parameters.get("backend", "auto")).lower() != "petsc":
+                raise InputValidationError(
+                    f"Preconditioner {preconditioner!r} requires backend='petsc'; "
+                    "use 'jacobi' or 'ilu' for the SciPy route."
+                )
+            # PETSc owns the PC contract and configures it in the optional
+            # adapter. Do not reject a valid PETSc KSP/PC pairing here.
+            return
         if requested in {*cls._CG, "minres"} and preconditioner not in {"", "none", "jacobi"}:
             raise InputValidationError(
                 f"{requested.upper()} accepts only 'none' or 'jacobi' preconditioning in the standard solver route."
@@ -199,19 +201,32 @@ def linear_execution_settings(
     }
 
 
+def _relative_data(matrix: csr_matrix) -> csr_matrix:
+    """Scale before squaring or subtracting, including for subnormal entries."""
+    dtype = np.complex128 if np.iscomplexobj(matrix.data) else np.float64
+    scaled = matrix.astype(dtype, copy=True)
+    data = scaled.data
+    if not np.all(np.isfinite(data)):
+        raise InputValidationError("Linear solver policy requires finite matrix entries.")
+    if data.size:
+        peak = max(float(np.max(np.abs(data.real))), float(np.max(np.abs(data.imag))))
+        if peak:
+            data.real[:] /= peak
+            if np.iscomplexobj(data):
+                data.imag[:] /= peak
+    scaled.sum_duplicates()
+    return scaled
+
+
 def _is_symmetric(matrix: csr_matrix) -> bool:
     if matrix.shape[0] != matrix.shape[1]:
         return False
-    scale = max(float(np.linalg.norm(matrix.data)), 1.0)
-    return float(np.linalg.norm((matrix - matrix.T).data)) / scale <= 1.0e-9
+    return bool(np.linalg.norm((matrix - matrix.T).data) <= 1.0e-9 * np.linalg.norm(matrix.data))
 
 
 def _is_real(matrix: csr_matrix) -> bool:
-    """Return true when complex storage contains no meaningful imaginary part."""
-    if not np.iscomplexobj(matrix.data):
-        return True
-    scale = max(float(np.linalg.norm(matrix.data)), 1.0)
-    return float(np.linalg.norm(np.imag(matrix.data))) / scale <= 1.0e-12
+    """A real Krylov contract cannot discard even a subnormal imaginary part."""
+    return not np.iscomplexobj(matrix.data) or not bool(np.any(matrix.data.imag))
 
 
 def _positive_definite_evidence(matrix: csr_matrix, parameters: dict[str, Any], eligible: bool) -> str:
@@ -222,7 +237,7 @@ def _positive_definite_evidence(matrix: csr_matrix, parameters: dict[str, Any], 
     modelling argument through ``assume_spd``; a positive diagonal is never a
     proof by itself.
     """
-    if not eligible:
+    if not eligible or not matrix.shape[0]:
         return "not_proven"
     if bool(parameters.get("assume_spd", False)):
         return "user_declared"
@@ -232,7 +247,14 @@ def _positive_definite_evidence(matrix: csr_matrix, parameters: dict[str, Any], 
     if matrix.shape[0] > maximum:
         return "not_proven"
     try:
-        np.linalg.cholesky(matrix.toarray())
+        dense = matrix.toarray()
+        # LAPACK reads only one triangle. A tolerance-based routing hint
+        # cannot certify the other triangle or discard a complex component.
+        if np.any(dense.imag) or not np.array_equal(dense, dense.T):
+            return "not_proven"
+        factor = np.linalg.cholesky(dense.real)
+        if not np.all(np.isfinite(factor)):
+            return "not_proven"
     except np.linalg.LinAlgError:
         return "not_proven"
     return "dense_cholesky"
