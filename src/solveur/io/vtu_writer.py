@@ -59,9 +59,7 @@ class VtuResultWriter:
                     '      <PointData Vectors="Displacement">',
                     f'        <DataArray type="Float64" Name="Displacement" NumberOfComponents="3" format="ascii">{encode(_displacement_vectors(result, model))}</DataArray>',
                     f'        <DataArray type="Float64" Name="DisplacementMagnitude" format="ascii">{_array(_displacement_magnitudes(result, model))}</DataArray>',
-                    f'        <DataArray type="Float64" Name="NodalVonMises" format="ascii">{_array(_nodal_scalar(result, model, "von_mises"))}</DataArray>',
-                    f'        <DataArray type="Float64" Name="NodalStressTrace" format="ascii">{_array(_nodal_scalar(result, model, "stress_trace"))}</DataArray>',
-                    f'        <DataArray type="Float64" Name="NodalPrincipalStress" NumberOfComponents="3" format="ascii">{_array(_nodal_vector(result, model, "principal_stress", 3))}</DataArray>',
+                    *_nodal_stress_fields(result, model.node_count),
                     f'        <DataArray type="Float64" Name="ShellTopNodalVonMises" format="ascii">{_array(_nodal_scalar(result, model, "shell_top_von_mises"))}</DataArray>',
                     f'        <DataArray type="Float64" Name="ShellBottomNodalVonMises" format="ascii">{_array(_nodal_scalar(result, model, "shell_bottom_von_mises"))}</DataArray>',
                     *_shell_face_masks(result, model, nodal=True),
@@ -241,15 +239,44 @@ def _nodal_scalar(result: object, model: FiniteElementModel, key: str) -> list[f
     return [float(mapped.get(node, {}).get(key, 0.0)) for node in range(model.node_count)]
 
 
-def _nodal_vector(result: object, model: FiniteElementModel, key: str, size: int) -> list[float]:
-    mapped = _nodal_result_map(result)
-    output: list[float] = []
-    for node in range(model.node_count):
-        raw = mapped.get(node, {}).get(key, [])
-        vector = [float(value) for value in raw[:size]] if isinstance(raw, list) else []
-        vector.extend([0.0] * (size - len(vector)))
-        output.extend(vector[:size])
-    return output
+def _nodal_stress_fields(result: object, count: int) -> list[str]:
+    """Pair every visual placeholder with its own availability bit."""
+    rows: dict[int, dict[str, Any]] = {}
+    for item in getattr(result, "nodal_results", []):
+        node = item.get("node")
+        if (isinstance(node, (bool, np.bool_)) or not isinstance(node, (int, np.integer))
+                or not 0 <= node < count or int(node) in rows):
+            raise ValueError("Invalid or duplicate VTU nodal result identifier.")
+        rows[int(node)] = item
+
+    fields = []
+    for name, key, width in (
+        ("NodalVonMises", "von_mises", 1),
+        ("NodalStressTrace", "stress_trace", 1),
+        ("NodalPrincipalStress", "principal_stress", 3),
+    ):
+        data = np.zeros((count, width))
+        mask: np.ndarray = np.zeros(count, dtype=np.uint8)
+        for node, row in rows.items():
+            raw = row.get(key)
+            if raw is None:
+                continue
+            if isinstance(raw, (tuple, list)) and any(isinstance(v, (bool, np.bool_)) for v in raw):
+                raise ValueError(f"Invalid {key} at VTU node {node}.")
+            values = np.asarray(raw)
+            if (values.shape != (() if width == 1 else (width,))
+                    or values.dtype.kind not in "iuf" or not np.isfinite(values).all()):
+                raise ValueError(f"Invalid {key} at VTU node {node}.")
+            data[node] = values
+            if not np.isfinite(data[node]).all():
+                raise ValueError(f"Unrepresentable {key} at VTU node {node}.")
+            mask[node] = 1
+        components = ' NumberOfComponents="3"' if width == 3 else ""
+        fields.append(
+            f'        <DataArray type="Float64" Name="{name}"{components} format="ascii">{_array(data.ravel())}</DataArray>'
+        )
+        fields.append(f'        <DataArray type="UInt8" Name="Has{name}" format="ascii">{_array(mask)}</DataArray>')
+    return fields
 
 
 def _element_result_map(result: object) -> dict[int, dict[str, Any]]:
