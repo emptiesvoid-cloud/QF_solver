@@ -16,7 +16,7 @@ from solveur.core.dofs import DOF_ORDER, DofManager, normalize_dof_name
 from solveur.core.errors import InputValidationError
 from solveur.core.rbe import Rbe2Definition, Rbe3Definition, rbe2_constraints, rbe3_constraints
 from solveur.elements.registry import ElementRegistry
-from solveur.elements.discrete import ConcentratedMass, RotatingDisk, SpringDefinition
+from solveur.elements.discrete import ConcentratedMass, RotatingDisk, SpringDefinition, _finite_numeric_array
 from solveur.loads.entities import DistributedLoad, parse_distributed_loads
 from solveur.experimental.shells.catalog import RESERVED_TYPES
 from solveur.mesh import wedge15
@@ -280,7 +280,24 @@ class FiniteElementModel:
         )
 
 
+def _three_floats(value: Any, description: str) -> tuple[float, float, float]:
+    try:
+        values = tuple(float(component) for component in value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise InputValidationError(f"{description} must contain three numeric values.") from exc
+    if len(values) != 3:
+        raise InputValidationError(f"{description} must contain three numeric values.")
+    return values[0], values[1], values[2]
+
+
 def _parse_spring(item: dict[str, Any]) -> SpringDefinition:
+    if ("stiffness" in item) == ("stiffness_matrix" in item):
+        raise InputValidationError("A spring must define exactly one of stiffness or stiffness_matrix.")
+    system = str(item.get("coordinate_system", "global")).lower()
+    if system not in {"global", "local"}:
+        raise InputValidationError("Spring coordinate_system must be 'global' or 'local'.")
+    if system == "global" and "orientation" in item:
+        raise InputValidationError("Spring orientation is only valid for a local spring.")
     dofs = tuple(normalize_dof_name(name) for name in item["dofs"])
     raw = item.get("stiffness_matrix", item.get("stiffness"))
     if isinstance(raw, (int, float)):
@@ -289,16 +306,20 @@ def _parse_spring(item: dict[str, Any]) -> SpringDefinition:
         values = np.asarray(raw, dtype=float)
         matrix = np.diag(values) if values.ndim == 1 else values
     orientation = item.get("orientation")
-    return SpringDefinition(
+    orientation_rows: tuple[tuple[float, float, float], ...] | None = None
+    if orientation is not None:
+        rotation = _finite_numeric_array(orientation, (3, 3), "Spring orientation must be a finite 3x3 matrix.")
+        orientation_rows = tuple((float(row[0]), float(row[1]), float(row[2])) for row in rotation)
+    spring = SpringDefinition(
         node_a=int(item["node_a"]),
         node_b=int(item["node_b"]) if item.get("node_b") is not None else None,
         dofs=dofs,
         stiffness=tuple(tuple(float(value) for value in row) for row in matrix),
-        coordinate_system=str(item.get("coordinate_system", "global")).lower(),
-        orientation=(
-            tuple(tuple(float(value) for value in row) for row in orientation) if orientation is not None else None
-        ),
+        coordinate_system=system,
+        orientation=orientation_rows,
     )
+    spring.rotation_matrix()
+    return spring
 
 
 def _parse_mass(item: dict[str, Any]) -> ConcentratedMass | RotatingDisk:
@@ -310,18 +331,23 @@ def _parse_mass(item: dict[str, Any]) -> ConcentratedMass | RotatingDisk:
                 mass=float(item["mass"]),
                 diametral_inertia=float(item["diametral_inertia"]),
                 polar_inertia=float(item["polar_inertia"]),
-                axis_global=tuple(float(value) for value in item["axis_global"]),
+                axis_global=_three_floats(item["axis_global"], "Rotating disk axis_global"),
             )
         except (KeyError, TypeError, ValueError) as exc:
             raise InputValidationError(f"Invalid rotating disk definition: {exc}") from exc
     if "type" in item and entity_type != "concentrated_mass":
         raise InputValidationError(f"Unsupported concentrated mass type {item['type']!r}.")
     inertia = item.get("inertia")
+    center = _finite_numeric_array(
+        item.get("center_of_mass", (0.0, 0.0, 0.0)),
+        (3,), "Concentrated-mass center_of_mass must contain three finite values.",
+    )
     return ConcentratedMass(
         node=int(item["node"]),
         mass=float(item["mass"]),
-        center_of_mass=tuple(float(value) for value in item.get("center_of_mass", (0.0, 0.0, 0.0))),
-        inertia=(tuple(tuple(float(value) for value in row) for row in inertia) if inertia is not None else None),
+        center_of_mass=(float(center[0]), float(center[1]), float(center[2])),
+        inertia=(tuple(_three_floats(row, "Concentrated-mass inertia row") for row in inertia)
+                 if inertia is not None else None),
     )
 
 
