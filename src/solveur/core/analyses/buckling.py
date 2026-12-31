@@ -185,37 +185,25 @@ class LinearBucklingSolver:
                 )
                 value = float(values[0])
                 reduced_mode = np.asarray(vectors[:, 0], dtype=float)
+            if not np.isfinite(value) or not np.isfinite(reduced_mode).all():
+                raise NumericalConvergenceError(
+                    "Non-finite buckling eigenpair.",
+                    reason=NonlinearFailureReason.BUCKLING_FAILURE,
+                    diagnostics={"factor": factor},
+                )
             pivot = int(np.argmax(np.abs(reduced_mode)))
             if reduced_mode[pivot] < 0.0:
                 reduced_mode = -reduced_mode
-            mode = np.zeros(ndof, dtype=float)
+            mode: np.ndarray = np.zeros(ndof, dtype=float)
             mode[free] = reduced_mode
             return BucklingEigenpair(value, mode)
 
-        generalized = _generalized_critical_factor(
-            initial,
-            geometric,
-            free,
-            ndof,
-            eigensolver_tolerance=eigensolver_tolerance,
-            eigensolver_maxiter=eigensolver_maxiter,
-        )
-        if generalized is not None:
-            factor, mode = generalized
-            return factor, mode, {
-                "lower": 0.0,
-                "upper": float(factor),
-                "method": "generalized_eigsh",
-                "mass_matrix": "-geometric_tangent",
-            }
-        generalized_fallback = (
-            "generalized eigsh requires a positive-definite -geometric_tangent; "
-            "the sparse bracketed tangent-eigenvalue path was retained"
-        )
-
+        for operator in (initial, geometric):
+            if not np.isfinite(operator.data).all():
+                raise InputValidationError("Buckling requires finite tangent operators.")
         lower_pair = eigenpair(0.0)
         initial_scale = max(float(abs(initial).sum(axis=1).max()), 1.0)
-        definiteness_tolerance = max(np.finfo(float).eps * initial_scale, eigensolver_tolerance * initial_scale)
+        definiteness_tolerance = max(float(np.finfo(float).eps) * initial_scale, eigensolver_tolerance * initial_scale)
         if not np.isfinite(lower_pair.value) or lower_pair.value <= definiteness_tolerance:
             raise NumericalConvergenceError(
                 "linear_buckling initial constrained tangent is not positive definite.",
@@ -225,12 +213,33 @@ class LinearBucklingSolver:
                     "positive_definiteness_tolerance": definiteness_tolerance,
                 },
             )
+        generalized = _generalized_critical_factor(
+            initial,
+            geometric,
+            free,
+            ndof,
+            eigensolver_tolerance=eigensolver_tolerance,
+            eigensolver_maxiter=eigensolver_maxiter,
+        )
+        if generalized is not None and 0.0 < generalized[0] <= maximum:
+            factor, mode = generalized
+            return factor, mode, {
+                "lower": 0.0,
+                "upper": float(factor),
+                "method": "generalized_eigsh",
+                "mass_matrix": "-geometric_tangent",
+            }
+        generalized_fallback = (
+            "generalized eigsh did not return an admissible factor within maximum_factor; it requires a positive-definite -geometric_tangent; "
+            "the sparse bracketed tangent-eigenvalue path was retained"
+        )
+
         upper = initial_factor
         while upper < maximum:
             candidate = eigenpair(upper)
             if candidate.value <= 0.0:
                 break
-            upper *= 2.0
+            upper = min(maximum, upper * 2.0)
         else:
             candidate = eigenpair(upper)
         if candidate.value > 0.0:
@@ -242,7 +251,7 @@ class LinearBucklingSolver:
         target_tolerance = _positive_float(parameters.get("factor_tolerance", 1.0e-4), "factor_tolerance")
         lower_factor = 0.0
         for _ in range(bracket_iterations):
-            middle = 0.5 * (lower_factor + upper)
+            middle = lower_factor + 0.5 * (upper - lower_factor)
             middle_pair = eigenpair(middle)
             if middle_pair.value > 0.0:
                 lower_factor = middle
@@ -251,6 +260,12 @@ class LinearBucklingSolver:
                 upper = middle
             if (upper - lower_factor) / max(abs(upper), 1.0) <= target_tolerance:
                 break
+        if (upper - lower_factor) / max(abs(upper), 1.0) > target_tolerance:
+            raise NumericalConvergenceError(
+                "Buckling bracket did not reach factor_tolerance.",
+                reason=NonlinearFailureReason.BUCKLING_FAILURE,
+                diagnostics={"lower": lower_factor, "upper": upper, "factor_tolerance": target_tolerance},
+            )
         critical = upper
         indefinite_generalized = _indefinite_generalized_critical_factor(
             initial,
@@ -262,7 +277,7 @@ class LinearBucklingSolver:
             eigensolver_tolerance=eigensolver_tolerance,
             eigensolver_maxiter=eigensolver_maxiter,
         )
-        if indefinite_generalized is not None:
+        if indefinite_generalized is not None and lower_factor <= indefinite_generalized[0] <= upper:
             factor, mode, shift, attempted_shifts = indefinite_generalized
             return factor, mode, {
                 "lower": float(lower_factor),
@@ -375,7 +390,7 @@ def _generalized_critical_factor(
     pivot = int(np.argmax(np.abs(reduced_mode)))
     if reduced_mode[pivot] < 0.0:
         reduced_mode = -reduced_mode
-    mode = np.zeros(ndof, dtype=float)
+    mode: np.ndarray = np.zeros(ndof, dtype=float)
     mode[free] = reduced_mode
     residual = initial @ reduced_mode + factor * geometric @ reduced_mode
     residual_norm = float(np.linalg.norm(residual))
@@ -449,7 +464,7 @@ def _indefinite_generalized_critical_factor(
             1.0e-5, 100.0 * eigensolver_tolerance
         ):
             continue
-        mode = np.zeros(ndof, dtype=float)
+        mode: np.ndarray = np.zeros(ndof, dtype=float)
         mode[free] = reduced_mode
         return factor, mode, shift, attempted_shifts
     return None
