@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from math import isfinite, sqrt
+from math import fsum, hypot, isfinite, sqrt
 
 import numpy as np
 
@@ -112,22 +112,28 @@ class CompositeFailureEvaluator:
 
     @staticmethod
     def tsai_wu(stress: np.ndarray, strengths: PlyStrengths) -> FailureCriterionResult:
-        sigma1, sigma2, tau12 = _vector3(stress, "stress")
-        f1 = 1.0 / strengths.Xt - 1.0 / strengths.Xc
-        f2 = 1.0 / strengths.Yt - 1.0 / strengths.Yc
-        f11 = 1.0 / (strengths.Xt * strengths.Xc)
-        f22 = 1.0 / (strengths.Yt * strengths.Yc)
-        f66 = 1.0 / strengths.S12**2
-        f12 = strengths.f12_star * sqrt(f11 * f22)
-        linear = f1 * sigma1 + f2 * sigma2
-        quadratic = f11 * sigma1**2 + f22 * sigma2**2 + 2.0 * f12 * sigma1 * sigma2 + f66 * tau12**2
+        sigma1, sigma2, tau12 = map(float, _vector3(stress, "stress"))
+        # Form sqrt(Q) without squaring a small stress first. The interaction
+        # matrix is positive definite because abs(f12_star) < 1.
+        ax = sqrt(strengths.Xt) * sqrt(strengths.Xc)
+        ay = sqrt(strengths.Yt) * sqrt(strengths.Yc)
+        x, y = sigma1 / ax, sigma2 / ay
+        c = strengths.f12_star
+        norm = hypot(x + c * y, sqrt((1 - c) * (1 + c)) * y, tau12 / strengths.S12)
+        linear = fsum((sigma1 / strengths.Xt, -sigma1 / strengths.Xc, sigma2 / strengths.Yt, -sigma2 / strengths.Yc))
+        quadratic = norm * norm
+        f12 = (c / ax) / ay
+        if not all(map(isfinite, (linear, quadratic, f12, linear + quadratic))):
+            raise ValueError("Tsai-Wu coefficients exceed the floating-point range.")
+        if norm == 0.0 and any((sigma1, sigma2, tau12)):
+            raise ValueError("Nonzero Tsai-Wu stress is below the floating-point range.")
         components = {
             "linear": linear,
             "quadratic": quadratic,
             "F12": f12,
         }
         index = linear + quadratic
-        reserve = _positive_tsai_wu_root(linear, quadratic)
+        reserve = _positive_tsai_wu_root(linear, norm)
         return _result("tsai_wu", index, reserve, components)
 
     @classmethod
@@ -174,17 +180,21 @@ def _result(
     )
 
 
-def _positive_tsai_wu_root(linear: float, quadratic: float) -> float | None:
-    if abs(linear) + abs(quadratic) <= np.finfo(float).tiny:
-        return None
-    if abs(quadratic) <= np.finfo(float).eps:
-        return 1.0 / linear if linear > 0.0 else None
-    discriminant = linear**2 + 4.0 * quadratic
-    if discriminant < 0.0:
-        return None
-    roots = (
-        (-linear + sqrt(discriminant)) / (2.0 * quadratic),
-        (-linear - sqrt(discriminant)) / (2.0 * quadratic),
-    )
-    positive = [root for root in roots if root > 0.0 and isfinite(root)]
-    return min(positive) if positive else None
+def _positive_tsai_wu_root(linear: float, sqrt_quadratic: float) -> float | None:
+    """First positive root of (sqrt_quadratic*r)**2 + linear*r = 1."""
+    if sqrt_quadratic == 0.0:
+        if linear <= 0.0:
+            return None
+        root = 1.0 / linear
+    else:
+        half = linear / 2.0
+        radius = hypot(half, sqrt_quadratic)
+        # Rationalize only the branch subject to cancellation. Keep the two
+        # divisions separate even when Q itself rounds to zero.
+        if half >= 0.0:
+            root = 1.0 / (radius + half)
+        else:
+            root = ((radius - half) / sqrt_quadratic) / sqrt_quadratic
+    if not isfinite(root) or root <= 0.0:
+        raise ValueError("Tsai-Wu reserve factor is outside the floating-point range.")
+    return root

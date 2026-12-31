@@ -146,6 +146,7 @@ def _write_source_records(output: Path, source: Path, summary: dict[str, Any], l
     for index, level in enumerate(levels, start=1):
         copied_model = output / "source" / f"h{index}_model.json"
         shutil.copy2(level["source_model"], copied_model)
+        shutil.copy2(level["source_result"], output / "source" / f"h{index}.result.json")
         records["levels"].append(
             {
                 "id": f"h{index}",
@@ -195,6 +196,8 @@ def _write_normalized_qf(
         "artifacts": {
             "deformation_png": f"{level_id}_qf_deformation.png",
             "deformation_vtu": f"{level_id}_qf_deformation.vtu",
+            "source_summary": "../source/benchmark_summary.json",
+            "source_result": f"../source/{level_id}.result.json",
             "source_model": f"../source/{level_id}_model.json",
             "source_manifest": "../source/source_manifest.json",
         },
@@ -346,7 +349,8 @@ def _write_reference_vtu(path: Path, length: float, width: float, height: float,
 def _dimensions(model: dict[str, Any]) -> tuple[float, float, float]:
     nodes = np.asarray(model["nodes"], dtype=float)
     extent = np.max(nodes, axis=0) - np.min(nodes, axis=0)
-    return tuple(float(value) for value in extent)
+    dx, dy, dz = extent
+    return float(dx), float(dy), float(dz)
 
 
 def _normalized_timoshenko_shape(x: np.ndarray, length: float, tip: float) -> np.ndarray:
