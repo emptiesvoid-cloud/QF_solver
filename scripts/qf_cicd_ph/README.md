@@ -48,3 +48,13 @@ independently pinned archives. Its output cannot launch a worker or certify
 a result. The G1 derivative records both operands of each comparison and
 retains both symmetry tests under distinct keys. It requires separate
 admission before use. The original failed rank remains failed.
+
+The optional operands module prepares separate observer derivatives by
+inserting a capture at the start of the named comparison function. A future
+controller must provide the recorder in the isolated worker namespace,
+authenticate its index independently and enforce the original units,
+sampling and model contract. The two arrays are checked point by point
+against the original reference-side tolerance. An aggregate maximum alone
+cannot establish that result. Once an upstream cast has erased types, this
+reader cannot reconstruct them. No generated derivative has been run on
+a physical model here. No historical failure is promoted by this code.

@@ -10,6 +10,18 @@ from .producer import digest
 
 def compare_pair(actual, expected, atol, rtol):
     """Match the historical, asymmetric absolute plus relative tolerance."""
+    def checked(value):
+        if type(value) is np.ndarray:
+            require(value.dtype.kind in "fiu" and value.dtype.itemsize <= 8, "array type")
+        elif type(value) in (tuple, list):
+            for item in value:
+                checked(item)
+        else:
+            require(type(value) in (int, float) and (type(value) is float or abs(value) <= 2**52),
+                    "untyped operand")
+
+    checked(actual)
+    checked(expected)
     a, b = np.asarray(actual), np.asarray(expected)
     require(a.shape == b.shape and a.size > 0 and a.dtype.kind in "fiu"
             and b.dtype.kind in "fiu" and np.isfinite(a).all() and np.isfinite(b).all(), "pair")
