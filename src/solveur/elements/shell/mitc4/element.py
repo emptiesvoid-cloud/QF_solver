@@ -129,15 +129,18 @@ class MITC4Element:
 
     def _check_jacobian(self, coords_2d: np.ndarray) -> None:
         dets = []
-        for xi, eta in self.gauss_pts:
+        # A Q4 projected Jacobian determinant is affine on the parent square.
+        # The Gauss points alone do not detect a fold near a parent corner.
+        corners = ((-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0))
+        for xi, eta in (*self.gauss_pts, *corners):
             _, dN = self.shape_functions(xi, eta)
             J = dN.T @ coords_2d
             dets.append(float(np.linalg.det(J)))
         min_det = min(dets)
-        if min_det <= 1.0e-14:
+        if not np.all(np.isfinite(dets)) or min_det <= 1.0e-14:
             raise ValueError(
                 "Invalid or inverted projected quadrilateral. "
-                f"Minimum det(J) at Gauss points = {min_det:.6e}."
+                f"Minimum det(J) at Gauss points and parent corners = {min_det:.6e}."
             )
 
     def shear_tying_vectors(self, coords_2d: np.ndarray) -> dict[str, np.ndarray]:
