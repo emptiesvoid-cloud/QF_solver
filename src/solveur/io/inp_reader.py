@@ -6,6 +6,7 @@ import math
 import re
 from collections import defaultdict
 from dataclasses import asdict, dataclass
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -184,7 +185,7 @@ def _parse_deck(cards: list[_Card]) -> dict[str, Any]:
     materials: dict[str, dict[str, float | str]] = {}
     sections: dict[str, str] = {}
     boundary: list[tuple[int, str, tuple[str, ...]]] = []
-    cloads: list[tuple[int, str, float, int]] = []
+    cloads: list[tuple[int, str, str, float]] = []
     keyword_counts: dict[str, int] = defaultdict(int)
     warnings: list[str] = []
     active_material: str | None = None
@@ -416,27 +417,38 @@ def _parse_set(card: _Card, sets: dict[str, list[int]]) -> None:
 def _parse_boundary(card: _Card) -> list[tuple[int, str, tuple[str, ...]]]:
     records: list[tuple[int, str, tuple[str, ...]]] = []
     for line_number, line in card.lines:
-        values = _split_nonempty(line)
-        if len(values) not in {2, 3, 4}:
+        # Direct *BOUNDARY is positional. In "node,1,,2" the 2 is a
+        # magnitude, never a second DOF. A missing end denotes one DOF.
+        values = [piece.strip() for piece in line.split(",")]
+        if len(values) not in {2, 3, 4} or not values[0]:
             raise InputValidationError(f"Malformed *BOUNDARY row at line {line_number}.")
         target = values[0]
         first = _parse_dof(values[1], line_number)
         last = first
-        prescribed = 0.0
-        if len(values) == 3:
-            if _INTEGER_PATTERN.fullmatch(values[2]) and 1 <= int(values[2]) <= 3:
+        magnitude = ""
+        if len(values) == 3 and values[2]:
+            if _INTEGER_PATTERN.fullmatch(values[2]) and Decimal(values[2]) in (1, 2, 3):
                 last = _parse_dof(values[2], line_number)
             else:
-                prescribed = _parse_finite_float(values[2], f"BOUNDARY value at line {line_number}")
+                # Preserve the bounded reader's legacy three-field zero.
+                magnitude = values[2]
         elif len(values) == 4:
-            last = _parse_dof(values[2], line_number)
-            prescribed = _parse_finite_float(values[3], f"BOUNDARY value at line {line_number}")
+            if values[2]:
+                last = _parse_dof(values[2], line_number)
+            magnitude = values[3]
         if last < first:
             raise InputValidationError(f"*BOUNDARY DOF range is descending at line {line_number}.")
-        if prescribed != 0.0:
-            raise InputValidationError(
-                f"Nonzero prescribed displacement {prescribed} at line {line_number} is outside the bounded QF subset."
-            )
+        if magnitude:
+            _parse_finite_float(magnitude, f"BOUNDARY value at line {line_number}")
+            # Float underflow must not silently turn a prescribed motion into a support.
+            try:
+                zero = Decimal(magnitude).is_zero()
+            except InvalidOperation as exc:
+                raise InputValidationError(f"Invalid *BOUNDARY value at line {line_number}.") from exc
+            if not zero:
+                raise InputValidationError(
+                    f"Nonzero prescribed displacement {magnitude} at line {line_number} is outside the bounded QF subset."
+                )
         records.append((line_number, target, tuple(_DOF_NAMES[index - 1] for index in range(first, last + 1))))
     return records
 
