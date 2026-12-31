@@ -80,6 +80,12 @@ class FiniteElementModel:
     verification_profile: str = "engineering"
 
     def __post_init__(self) -> None:
+        if uses_neo(self.materials):
+            if self.units != {"system": "SI"}:
+                raise InputValidationError("Only SI units are supported for Neo-Hookean solids.")
+            if type(self.schema_version) is not int or self.schema_version != 1:
+                raise InputValidationError("Expected integer schema version 1.")
+            _check_reference_nodes(self.nodes)
         prism = wedge15.has_prism(self)
         self.nodes = wedge15.coordinates(self.nodes) if prism else np.asarray(self.nodes, dtype=float)
         if self.nodes.ndim != 2 or self.nodes.shape[1] != 3:
@@ -157,6 +163,22 @@ class FiniteElementModel:
         numeric scalars); booleans and strings are rejected rather than coerced,
         matching the strict JSON model-input contract.
         """
+        if uses_neo(materials):
+            if units is not None and units != {"system": "SI"}:
+                raise InputValidationError("Only SI units are supported for Neo-Hookean solids.")
+            if isinstance(analysis, Mapping):
+                params = analysis.get("parameters", {})
+                if not isinstance(params, Mapping) or set(params).intersection(analysis):
+                    raise InputValidationError("Declare each Neo-Hookean parameter once.")
+            for item in elements:
+                if (set(item) != {"nodes", "type", "material"}
+                        or any(type(n) is not int for n in item["nodes"])):
+                    raise InputValidationError("Expected integer connectivity without extra element options.")
+            for item in loads or []:
+                if (set(item) != {"node", "dof", "value"} or type(item["node"]) is not int
+                        or not isinstance(item["dof"], str)):
+                    raise InputValidationError("Invalid Neo-Hookean load declaration.")
+            _check_reference_nodes(nodes)
         # As in v1, only "type" selects the element. Keep historical raw
         # metadata legal, but make an ineffective experimental hint visible.
         if not isinstance(elements, (list, tuple)):
@@ -442,3 +464,18 @@ def _parse_contact(item: dict[str, Any]) -> FrictionlessContact:
         ),
         tangential_stiffness_mode=str(item.get("tangential_stiffness_mode", "nodal")),
     )
+
+
+def uses_neo(materials: Mapping) -> bool:
+    return any(isinstance(v, Mapping) and v.get("type") == "compressible_neo_hookean"
+               for v in materials.values())
+
+
+def _check_reference_nodes(nodes: Any) -> None:
+    for row in nodes:
+        try:
+            if any(isinstance(v, (bool, np.bool_)) or not isinstance(v, (float, int, np.integer, np.floating))
+                   or not np.isfinite(float(v)) for v in row):
+                raise InputValidationError("Expected finite real Neo-Hookean coordinates.")
+        except (OverflowError, TypeError) as exc:
+            raise InputValidationError("Invalid Neo-Hookean coordinates.") from exc

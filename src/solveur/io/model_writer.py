@@ -34,6 +34,14 @@ def model_to_dict(model: FiniteElementModel) -> dict[str, Any]:
     prism = has_prism(model)
     if prism:
         require_model(model)
+    from solveur.core.model import uses_neo
+    materials = model.materials
+    if uses_neo(materials):
+        from solveur.core.analyses.neo_hookean import validate_neo
+
+        validate_neo(model)
+        materials = {name: {**law, "mu": float(law["mu"]), "bulk_modulus": float(law["bulk_modulus"])}
+                     for name, law in materials.items()}
     parameters = dict(model.analysis.parameters)
     if model.analysis.type == "transient_dynamic":
         parameters = serializable_load_controls(parameters, include_time_grid=True)
@@ -53,7 +61,7 @@ def model_to_dict(model: FiniteElementModel) -> dict[str, Any]:
             {"type": element.type, "nodes": list(element.nodes), "material": element.material}
             for element in model.elements
         ],
-        "materials": model.materials,
+        "materials": materials,
         "fixed_dofs": [{"node": condition.node, "dofs": list(condition.dofs)} for condition in model.fixed_dofs],
         "loads": [{"node": load.node, "dof": load.dof, "value": load.value} for load in model.loads],
         "distributed_loads": [_distributed_load(load, prism=prism) for load in model.distributed_loads],

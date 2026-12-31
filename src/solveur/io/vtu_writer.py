@@ -41,8 +41,8 @@ class VtuResultWriter:
         target.parent.mkdir(parents=True, exist_ok=True)
         connectivity, offsets, cell_types = self._cells(model)
         encode = _prism_array if has_prism(model) else _array
-        target.write_text(
-            "\n".join(
+        neo = (getattr(result, "solver", None) or {}).get("constitutive_law") == "compressible_neo_hookean"
+        lines = (
                 [
                     '<?xml version="1.0"?>',
                     '<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian">',
@@ -91,9 +91,14 @@ class VtuResultWriter:
                     "</VTKFile>",
                     "",
                 ]
-            ),
-            encoding="utf-8",
-        )
+            )
+        if neo:
+            lines = [line for line in lines if 'Name="Shell' not in line]
+            for key, name in (("stress", "CauchyStressPa"), ("strain", "GreenLagrangeEngineering")):
+                values = _array(_cell_vector(result, model, key, 6))
+                lines.insert(lines.index("      </CellData>"),
+                             f'        <DataArray type="Float64" Name="{name}" NumberOfComponents="6" format="ascii">{values}</DataArray>')
+        target.write_text("\n".join(lines), encoding="utf-8")
 
     @staticmethod
     def _cells(model: FiniteElementModel) -> tuple[list[int], list[int], list[int]]:

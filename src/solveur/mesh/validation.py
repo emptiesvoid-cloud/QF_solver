@@ -102,7 +102,18 @@ class MeshValidator:
         self._enforce_qualification_shell_domain(model, details["element_quality"], errors)
         topology = self._topology_details(model, warnings)
         details.update(topology)
-        self._check_materials(model, errors)
+        from solveur.core.model import uses_neo
+
+        neo = uses_neo(model.materials)
+        if neo:
+            from solveur.core.analyses.neo_hookean import validate_neo
+
+            try:
+                validate_neo(model)
+            except ValueError as exc:
+                errors.append(str(exc))
+        else:
+            self._check_materials(model, errors)
         self._check_analysis_requirements(model, errors)
         self._check_distributed_loads(model, errors)
         self._check_discrete_entities(model, errors)
@@ -115,7 +126,11 @@ class MeshValidator:
                 details["mechanical_rank"] = {"checked": False, "reason": "input validation failed"}
                 warnings.append("Mechanical rank and component constraints were not checked because input validation failed.")
             else:
-                self._check_mechanical_rank(model, dofs, details, warnings)
+                if neo:
+                    details["mechanical_rank"] = {"checked": False, "reason": "free tangent checked by Newton"}
+                    warnings.append("Experimental compressible Neo-Hookean route. No qualification.")
+                else:
+                    self._check_mechanical_rank(model, dofs, details, warnings)
                 self._check_component_constraints(model, dofs, details, warnings)
         if not model.fixed_dofs:
             warnings.append("No fixed degree of freedom is defined; the solve may be singular.")

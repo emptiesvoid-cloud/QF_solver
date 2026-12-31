@@ -389,6 +389,21 @@ def preflight_model(model: Any) -> ModelCompatibilityReport:
     from solveur.core.analyses.mitc4_harmonic_exact import OPTION, witness_requested
     from solveur.core.errors import InputValidationError
 
+    from solveur.core.model import uses_neo
+
+    if uses_neo(getattr(model, "materials", {})):
+        from solveur.core.analyses.neo_hookean import validate_neo
+
+        law = "compressible_neo_hookean"
+        try:
+            validate_neo(model)
+        except InputValidationError as exc:
+            return ModelCompatibilityReport((_result(
+                "UNSUPPORTED_ROUTE", "NEO_SCOPE", str(exc), None, analysis, law, route),))
+        return ModelCompatibilityReport((_result(
+            "EXPERIMENTAL_ROUTE", "NEO_EXPERIMENTAL", "Experimental compressible solids only.",
+            model.elements[0].type, analysis, law, route, "EXPERIMENTAL"),))
+
     if OPTION in getattr(analysis_settings, "parameters", {}):
         try:
             witness_requested(model)

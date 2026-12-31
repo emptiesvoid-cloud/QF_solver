@@ -47,6 +47,7 @@ MATURITY_BY_ELEMENT = {
 
 MATURITY_BY_MATERIAL = {
     "beam_isotropic": "experimental",
+    "compressible_neo_hookean": "experimental",
     "isotropic_3d": "stable",
     "shell_isotropic": "stable",
     "orthotropic_lamina": "experimental",
