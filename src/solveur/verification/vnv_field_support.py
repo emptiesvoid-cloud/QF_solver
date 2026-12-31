@@ -62,14 +62,17 @@ def _index(nodes):
     return table
 
 
-def _match(nodes, cells, points, tets):
+def _match(nodes, cells, points, tets, *, digits=12):
     n = len(nodes)
     _require(len(points) == n and len(tets) == len(cells), "mesh counts disagree")
     table = _index(nodes)
     ids = []
     for p in points:
         key = tuple(float(format(x, ".12g")) for x in p)
-        _require(key in table and all(_same(x, y) for x, y in zip(nodes[table[key]], p, strict=True)),
+        _require(key in table and all(
+            x == y or float(format(x, f".{digits}g")) == y
+            for x, y in zip(nodes[table[key]], p, strict=True)
+        ),
                  "point coordinates disagree")
         ids.append(table[key])
     _require(len(set(ids)) == n, "duplicate point")
@@ -94,7 +97,7 @@ def _gmsh41(a, b, nodes, cells):
     # Do not initialize a Gmsh session when reading an archived study.
     def header(rows):
         blocks, count, low, high = map(int, rows[0].split())
-        _require(0 < blocks <= count <= len(rows) and 0 < low <= high, "Gmsh section bounds")
+        _require(0 < blocks <= len(rows) and 0 < count <= len(rows) and 0 < low <= high, "Gmsh section bounds")
         return blocks, count, low, high
 
     nb, n, lo, hi = header(a)
@@ -104,7 +107,7 @@ def _gmsh41(a, b, nodes, cells):
     for _ in range(nb):
         dim, entity, parametric, size = map(int, a[k].split())
         k += 1
-        _require(dim in range(4) and entity > 0 and not parametric and 0 < size <= n,
+        _require(dim in range(4) and entity > 0 and not parametric and 0 <= size <= n,
                  "Gmsh node block")
         for j in range(size):
             tag = int(a[k+j])
@@ -121,7 +124,7 @@ def _gmsh41(a, b, nodes, cells):
     for _ in range(nb):
         dim, entity, kind, size = map(int, b[k].split())
         k += 1
-        _require({15: 0, 1: 1, 2: 2, 4: 3}.get(kind) == dim and entity > 0 and 0 < size <= m,
+        _require({15: 0, 1: 1, 2: 2, 4: 3}.get(kind) == dim and entity > 0 and 0 <= size <= m,
                  "unsupported Gmsh cell block")
         for j in range(size):
             tag, *vertices = map(int, b[k+j].split())
@@ -133,7 +136,7 @@ def _gmsh41(a, b, nodes, cells):
                 tets.append(indices)
         k += size
     _require(k == len(b) and (len(seen), min(seen), max(seen)) == (m, lo, hi), "Gmsh element tags")
-    _match(nodes, cells, points, tets)
+    _match(nodes, cells, points, tets, digits=16)
 
 
 def _gmsh(raw, nodes, cells):
@@ -285,9 +288,14 @@ def _verify(qf, digests, torsion):
     if len(stations) >= 2 and np.all(counts == counts[0]) and counts[0] >= 3:
         # Structured witness: independently observable uniform axial step.
         h = (stations[-1] - stations[0]) / (len(stations)-1)
-        _require(np.allclose(np.diff(stations), h, rtol=32*np.finfo(float).eps, atol=0)
-                 and math.isclose(h, qf.mesh["characteristic_size"], rel_tol=32*np.finfo(float).eps),
-                 "axial step does not match refinement")
+        declared = qf.mesh["characteristic_size"]
+        uniform = (np.allclose(np.diff(stations), h, rtol=32*np.finfo(float).eps, atol=0)
+                   and math.isclose(h, declared, rel_tol=32*np.finfo(float).eps))
+        # Subtraction of a large origin can destroy small station differences.
+        # Require exact forward reconstruction and a resolved local step.
+        generated = (max(math.ulp(v) for v in stations) < declared*math.sqrt(np.finfo(float).eps)
+                     and all(xi == stations[0] + i*declared for i, xi in enumerate(stations)))
+        _require(uniform or generated, "axial step does not match refinement")
     else:
         raise ValueError("unverified nominal generator size on non-layered mesh")
     end = np.isclose(x, x.max())
@@ -300,7 +308,13 @@ def _verify(qf, digests, torsion):
         quantity, unit = "tip_uz", "m"
         value = np.mean(vectors[end, 2])
     q = qf.quantities[quantity]
-    _require(q.unit == unit and math.isfinite(value) and _same(value, q.value), "extracted quantity")
+    # For a status-only primary, a pure end rotation can be checked in
+    # the forward direction without relaxing the scalar comparison.
+    reproduced = (torsion and "displacements" not in source
+                  and all(_same(-q.value*zi, vi) and _same(q.value*yi, wi)
+                          for yi, zi, vi, wi in zip(y, z, uy, uz, strict=True)))
+    _require(q.unit == unit and math.isfinite(value) and (_same(value, q.value) or reproduced),
+             "extracted quantity")
 
 
 def binding_issue(qf, digests, torsion):

@@ -185,3 +185,21 @@ The evidence check uses SI, zero-based model indices, a single ASCII Unstructure
 For layered witnesses the observed axial step comes from the station spacing. The roundoff comparison of spacing uses 32 binary64 epsilons relative, with zero absolute allowance. This is a geometric consistency check. It changes no order, displacement or stress criterion. A nominal mesh-generator target on an unstructured grid cannot in general be recovered from station spacing. Until its provenance is separately demonstrated, that route remains inconclusive. The check cannot authenticate a coordinated rewrite of all source artifacts. It does not validate stress recovery, screenshots, mechanical admissibility or solver correctness.
 
 Contradictory digests and malformed inputs can stop import. Missing or incoherent support makes OBSERVATIONS inconclusive and prevents attribution of an order. Independent failed checks still take precedence. No status is an official qualification.
+
+### Serialization and acquisition limits
+
+MSH 4.1 coordinates also admit the exact 16-significant-digit encoding
+of the source coordinate. VTU still uses its own 12-digit encoding.
+Neither comparison searches a neighborhood. Empty native entity blocks
+are allowed with consistent totals, tag ranges and bijective incidence.
+
+For translated grids, direct comparison of increments can lose digits.
+The alternative witness requires *every* station to be reproduced by
+origin + index × declared step in binary64, and the maximum station ulp
+to be smaller than the step times the square root of machine epsilon.
+This resolution guard applies only to the alternative witness. For
+status-only torsion records, a pure end rotation can also be checked
+by reproducing every stored transverse end displacement from the
+reported angle with the writer's precision. This is a consistency
+check, not a reconstruction of digits lost in the export or an
+inference of nominal h from an unstructured grid.

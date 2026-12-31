@@ -157,3 +157,37 @@ $EndElements
             _gmsh(raw.replace(old, new).encode(), *args)
     else:
         _gmsh(raw.encode(), *args)
+
+
+@pytest.mark.parametrize("variant", ["shift", "bad_station", "rounded_twist", "wrong_twist"])
+def test_declared_precision_witness(tmp_path, variant):
+    from tests.helpers.vnv_benchmark import _write_gmsh
+
+    model = _model(3)
+    torsion = "twist" in variant
+    angle = 0.00007123456789012345
+    if torsion:
+        vectors = [(0., -angle*x/.4*z, angle*x/.4*y) for x, y, z in model["nodes"]]
+        vectors = [tuple(float(format(v, ".12g")) for v in vector) for vector in vectors]
+        quantity = {"end_twist": SimpleNamespace(value=angle if variant == "rounded_twist" else angle*1.001,
+                                                unit="rad")}
+    else:
+        vectors = [(0., 0., -x/.4) for x, _, _ in model["nodes"]]
+        for point in model["nodes"]:
+            point[0] += 100.
+            if variant == "bad_station" and point[0] == 100.1:
+                point[0] += 1.e-7
+        quantity = {"tip_uz": SimpleNamespace(value=-1., unit="m")}
+    art = {k: tmp_path/k for k in ("source_model", "source_result", "deformation_vtu")}
+    if torsion:
+        art["source_mesh"] = tmp_path/"mesh.msh"
+        _write_gmsh(art["source_mesh"], model)
+    art["source_result"].write_text('{"status":"ok"}')
+    art["source_model"].write_text(json.dumps(model))
+    _write_tiny_vtu(art["deformation_vtu"], model, vectors)
+    hashes = {k: hashlib.sha256(f.read_bytes()).hexdigest() for k, f in art.items()}
+    qf = SimpleNamespace(artifacts=art, producer={"run_id": "native"}, units_system="SI",
+                         mesh=dict(nodes=15, elements=12, dofs=45, characteristic_size=.1),
+                         quantities=quantity)
+    issue = binding_issue(qf, hashes, torsion)
+    assert (issue is None) == (variant in ("shift", "rounded_twist")), issue
