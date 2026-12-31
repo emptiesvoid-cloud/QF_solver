@@ -69,8 +69,8 @@ class AssemblyPlan:
                 AssemblyElementPlan(
                     definition=definition,
                     spec=spec,
-                    coordinates=coordinates,
-                    global_dofs=global_dofs,
+                    coordinates=_immutable(coordinates),
+                    global_dofs=_immutable(global_dofs),
                     entry_count=int(global_dofs.size**2),
                 )
             )
@@ -103,7 +103,41 @@ class AssemblyPlan:
             and self.dof_signature == signature
             and self.chunk_size == expected_chunk_size
             and self.fingerprint == _model_fingerprint(model, signature, expected_chunk_size)
+            and all(
+                item.definition is definition
+                and _matches_arrays(definition, model, dofs, item.spec, item.coordinates, item.global_dofs)
+                and item.entry_count == item.global_dofs.size**2
+                for item, definition in zip(self.elements, model.elements, strict=True)
+            )
         )
+
+
+def _immutable(array: np.ndarray) -> np.ndarray:
+    """Use a bytes owner so callers cannot re-enable writing through a view."""
+    return np.frombuffer(array.tobytes(), dtype=array.dtype).reshape(array.shape)
+
+
+def _matches_arrays(
+    definition: ElementDefinition, model: FiniteElementModel, dofs: DofManager,
+    spec: ElementSpec, coordinates: np.ndarray, global_dofs: np.ndarray,
+) -> bool:
+    """Validate the actual gather and scatter, including replaced array headers."""
+    if spec is not ElementRegistry.get(definition.type):
+        return False
+    if type(coordinates) is not np.ndarray or type(global_dofs) is not np.ndarray:
+        return False
+    if coordinates.dtype != np.dtype(float) or global_dofs.dtype != np.dtype(np.int64):
+        return False
+    if coordinates.flags.writeable or global_dofs.flags.writeable:
+        return False
+    try:
+        expected = [i for node in definition.nodes for i in dofs.node_indices(int(node), spec.dofs)]
+        return bool(
+            np.array_equal(coordinates, model.nodes[list(definition.nodes)])
+            and np.array_equal(global_dofs, expected)
+        )
+    except (IndexError, ValueError, KeyError):
+        return False
 
 
 def _model_fingerprint(

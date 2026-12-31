@@ -14,6 +14,7 @@ from solveur.core.errors import InputValidationError, NumericalConvergenceError
 from solveur.core.nonlinear.material_state import MaterialStateTable, state_is_finite
 from solveur.core.nonlinear.contracts import NonlinearFailureReason
 from solveur.core.model import FiniteElementModel
+from solveur.core.assembly.plan import _immutable, _matches_arrays, _model_fingerprint
 from solveur.core.assembly.sparse import SparseCsrAccumulator
 from solveur.core.nonlinear.corotational_guard_diagnostics import emit_corotational_guard_event
 from solveur.contact.solver import assemble_penalty_contact
@@ -152,6 +153,9 @@ class NonlinearAssemblyPlan:
     corotational_strain_limit: float
     elements: tuple[NonlinearAssemblyElement, ...]
 
+    fingerprint: str = ""
+    kernel_tokens: tuple[tuple[object, ...], ...] = ()
+
     def matches(self, model: FiniteElementModel, dofs: DofManager) -> bool:
         """Return whether the plan is safe to reuse for ``model`` and ``dofs``."""
         kinematics = str(model.analysis.parameters.get("kinematics", "small_strain")).lower()
@@ -170,7 +174,35 @@ class NonlinearAssemblyPlan:
             and self.corotational_tangent_strategy == tangent_strategy
             and self.nonlinear_quadrature == quadrature
             and self.corotational_strain_limit == strain_limit
+            and self.fingerprint == _model_fingerprint(model, tuple(sorted(dofs.node_dofs.items())), 0)
+            and self.kernel_tokens == _kernel_tokens(self.elements)
+            and all(
+                item.definition_type == definition.type and item.material_name == definition.material
+                and _matches_arrays(definition, model, dofs, item.spec, item.coordinates, item.global_dofs)
+                for item, definition in zip(self.elements, model.elements, strict=True)
+            )
         )
+
+
+def _kernel_tokens(entries: tuple[NonlinearAssemblyElement, ...]) -> tuple[tuple[object, ...], ...]:
+    """Bind dispatch options and shared elastic tensors, excluding evolving diagnostics."""
+    tensors: dict[int, tuple[object, ...]] = {}
+    tokens: list[tuple[object, ...]] = []
+    for entry in entries:
+        kernel = entry.element
+        material = getattr(kernel, "material", None)
+        key = id(material)
+        if key not in tensors:
+            tensor = getattr(material, "elasticity_matrix", None)
+            tensors[key] = (
+                (tensor.shape, tensor.dtype.str, tensor.tobytes()) if isinstance(tensor, np.ndarray) else ()
+            )
+        options = tuple(getattr(kernel, name, None) for name in (
+            "nonlinear_quadrature", "nonlinear_integration_point_count", "integration_point_count",
+            "max_corotational_strain", "formulation_id", "corrected_tangent_strategy",
+        ))
+        tokens.append((id(kernel), key, tensors[key], options))
+    return tuple(tokens)
 
 
 def _create_nonlinear_element(
@@ -254,8 +286,8 @@ def build_nonlinear_assembly_plan(
             NonlinearAssemblyElement(
                 definition_type=str(definition.type),
                 material_name=str(definition.material),
-                coordinates=coordinates,
-                global_dofs=global_dofs,
+                coordinates=_immutable(coordinates),
+                global_dofs=_immutable(global_dofs),
                 spec=spec,
                 element=_create_nonlinear_element(
                     spec,
@@ -280,6 +312,8 @@ def build_nonlinear_assembly_plan(
         nonlinear_quadrature=nonlinear_quadrature,
         corotational_strain_limit=corotational_strain_limit,
         elements=tuple(entries),
+        fingerprint=_model_fingerprint(model, tuple(sorted(dofs.node_dofs.items())), 0),
+        kernel_tokens=_kernel_tokens(tuple(entries)),
     )
 
 
