@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pathlib import Path
 
 from solveur.benchmarks.runner import BenchmarkRunner
@@ -247,9 +248,15 @@ def run_linear_solver_verification(output_dir: str | Path) -> dict[str, object]:
     return write_linear_solver_comparison(output_dir)
 
 
-def assess_result(result: object, model: FiniteElementModel | None = None) -> dict[str, object]:
-    """Return the qualification verdict without raising a policy error."""
-    return qualification_summary(result, model)
+def assess_result(
+    result: object,
+    model: FiniteElementModel | None = None,
+    *,
+    required_checks: Iterable[str] | None = None,
+    optional_checks: Iterable[str] = (),
+) -> dict[str, object]:
+    """Assess submitted evidence, optionally against an independently supplied check plan."""
+    return qualification_summary(result, model, required_checks=required_checks, optional_checks=optional_checks)
 
 
 def save_evidence(
@@ -308,9 +315,11 @@ def run_demonstration(
     return DemonstrationRunner().run(identifier, output_dir, profile=profile)
 
 
-def run_vnv_study(study_path: str | Path, output_dir: str | Path) -> VnvStudyRun:
+def run_vnv_study(
+    study_path: str | Path, output_dir: str | Path, *, oracle_sha256: str | None = None
+) -> VnvStudyRun:
     """Compare normalized solver results and write a traceable Markdown V&V report."""
-    return VnvStudyRunner().run(study_path, output_dir)
+    return VnvStudyRunner().run(study_path, output_dir, oracle_sha256=oracle_sha256)
 
 
 def import_cantilever_vnv_study(
