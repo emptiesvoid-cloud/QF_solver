@@ -167,6 +167,13 @@ class AnalysisRouter:
 
             return CampbellSolver().solve(model)
         if model.analysis.type == "nonlinear_static":
+            from solveur.core.model import uses_neo
+
+            if uses_neo(model.materials):
+                from solveur.core.analyses.neo_hookean import solve_neo
+
+                return solve_neo(model)
+
             from solveur.io.nonlinear_checkpoint import NpzNonlinearCheckpointStore
 
             return NonlinearStaticSolver(checkpoint_store=NpzNonlinearCheckpointStore()).solve(model)

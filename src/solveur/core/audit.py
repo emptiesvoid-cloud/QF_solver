@@ -1341,6 +1341,10 @@ class ModelInspector:
     ) -> SolverAudit:
         detail = validate_audit_detail(detail)
         include_values = detail == "values"
+        from solveur.core.model import uses_neo
+        if uses_neo(model.materials):
+            from solveur.core.errors import InputValidationError
+            raise InputValidationError("Operator inspection unavailable for experimental Neo-Hookean solids.")
         report = self.validator.validate(model)
         if report.status == "FAIL":
             return SolverAudit.partial(model, report, detail=detail)

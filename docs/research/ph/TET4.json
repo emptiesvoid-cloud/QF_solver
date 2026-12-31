@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "units": {
+    "system": "SI"
+  },
+  "verification_profile": "engineering",
+  "nodes": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "elements": [
+    {
+      "type": "TET4",
+      "nodes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "material": "solid"
+    }
+  ],
+  "materials": {
+    "solid": {
+      "type": "compressible_neo_hookean",
+      "mu": 30000000000.0,
+      "bulk_modulus": 60000000000.0
+    }
+  },
+  "fixed_dofs": [
+    {
+      "node": 0,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 2,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    },
+    {
+      "node": 3,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ]
+    }
+  ],
+  "loads": [
+    {
+      "node": 1,
+      "dof": "UX",
+      "value": 100.0
+    }
+  ],
+  "analysis": {
+    "type": "nonlinear_static",
+    "method": "newton_raphson",
+    "parameters": {
+      "load_increments": 2,
+      "max_iterations": 12
+    }
+  }
+}

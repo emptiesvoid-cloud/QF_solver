@@ -89,6 +89,8 @@ class SolveResult(QualificationAwareResult):
             "solver": solver,
             "mesh_report": self.mesh_report.to_dict(),
         }
+        if self.solver.get("constitutive_law") == "compressible_neo_hookean":
+            data["qualification_summary"] = qualification_summary(self)
         if self.material_states:
             data["material_states"] = material_states_to_dict(self.material_states)
         if self.audit is not None:

@@ -87,6 +87,11 @@ class JsonSchemaAnalysisMixin:
             self._reject_unknown(path, material, allowed_fields, errors)
             if material_type == "beam_isotropic":
                 required: tuple[str, ...] = ("type", "E", "A", "Iy", "Iz", "J")
+            elif material_type == "compressible_neo_hookean":
+                required = ("type", "mu", "bulk_modulus")
+                for key in ("mu", "bulk_modulus"):
+                    if key in material:
+                        self._positive_number(f"{path}.{key}", material[key], errors)
             elif material_type == "shell_isotropic":
                 required = ("type", "E", "nu", "t")
             elif material_type == "orthotropic_lamina":

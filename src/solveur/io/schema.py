@@ -59,6 +59,7 @@ class JsonSchemaValidator(JsonSchemaAnalysisMixin, JsonSchemaEntityMixin):
             "rho",
             "reference_vector",
         },
+        "compressible_neo_hookean": {"type", "mu", "bulk_modulus"},
         "isotropic_3d": {"type", "E", "nu", "density", "rho"},
         "orthotropic_3d": {
             "type",

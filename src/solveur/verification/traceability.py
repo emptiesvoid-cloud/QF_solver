@@ -370,6 +370,8 @@ def scope_for_model(model: object) -> str | None:
         for element in elements
         if isinstance(materials, dict) and str(getattr(element, "material", "")) in materials
     }
+    if "compressible_neo_hookean" in material_types:
+        return None
     isotropic_shell_scope = not material_types or material_types == {"shell_isotropic"}
     if analysis == "nonlinear_static":
         return "material-nonlinear"
@@ -434,7 +436,7 @@ def _is_hex20_regular_l2(model: object) -> bool:
     from solveur.io.model_writer import model_to_dict
 
     try:
-        payload = model_to_dict(model)
+        payload = model_to_dict(cast("FiniteElementModel", model))
         payload.pop("verification_profile")
         serialized = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False)
     except (AttributeError, TypeError, ValueError):
