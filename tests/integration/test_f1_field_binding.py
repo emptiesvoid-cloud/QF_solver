@@ -119,3 +119,41 @@ def test_public_import_of_stale_fields_never_establishes_order(tmp_path):
     assert run.automated_verdict == "INCONCLUSIVE"
     assert run.convergence[0]["observed_order"] is None
     assert next(r for r in run.checks if r["id"] == "OBSERVATIONS")["status"] == "INCONCLUSIVE"
+
+
+@pytest.mark.parametrize("old,new", [
+    ("", ""), ("10 40", "10 30"), ("20\n30", "20\n20"), ("1 0 0", "2 0 0"),
+    ("1 8 8", "1 8 9"), ("3 2 4 1", "3 2 5 1"), ("10 20 30 40", "20 10 30 40"),
+    ("4.1 0 8", "4.1 1 8"), ("$EndNodes", "$Nodes"), ("1 4 10 40", "1 5 10 40"),
+])
+def test_native_ascii_mesh_identity(old, new):
+    from solveur.verification.vnv_field_support import _gmsh
+
+    raw = """$MeshFormat
+4.1 0 8
+$EndMeshFormat
+$Nodes
+1 4 10 40
+3 2 0 4
+10
+20
+30
+40
+0 0 0
+1 0 0
+0 1 0
+0 0 1
+$EndNodes
+$Elements
+1 1 8 8
+3 2 4 1
+8 10 20 30 40
+$EndElements
+"""
+    args = ([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 2, 3]])
+    if old:
+        assert old in raw
+        with pytest.raises(ValueError):
+            _gmsh(raw.replace(old, new).encode(), *args)
+    else:
+        _gmsh(raw.encode(), *args)

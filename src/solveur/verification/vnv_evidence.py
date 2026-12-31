@@ -159,7 +159,14 @@ def _source_payload(
         if expected_benchmark and (
             digests.get("source_summary") is None
             or manifest.get("benchmark_summary_sha256") != digests.get("source_summary")
-            or result.diagnostics.get("source_result_path") != entry.get("source_result")
+            or not isinstance(result.diagnostics.get("source_result_path"), str)
+            or not isinstance(manifest.get("benchmark_source"), str)
+            or not manifest["benchmark_source"]
+            or "/" in manifest["benchmark_source"]
+            or chr(92) in manifest["benchmark_source"]
+            or entry.get("source_result") != (
+                manifest["benchmark_source"] + "/" + result.diagnostics["source_result_path"].rsplit("/", 1)[-1]
+            )
         ):
             issues.append(f"{level} unavailable or contradictory benchmark summary or run path")
         issue = binding_issue(result, digests, benchmark_id == "BM-SOL-TET4-TORSION-001")

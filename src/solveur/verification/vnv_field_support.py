@@ -89,12 +89,61 @@ def _match(nodes, cells, points, tets):
     return ids, eids
 
 
+def _gmsh41(a, b, nodes, cells):
+    # Native benchmark generator: ASCII MSH 4.1, non-parametric nodes.
+    # Do not initialize a Gmsh session when reading an archived study.
+    def header(rows):
+        blocks, count, low, high = map(int, rows[0].split())
+        _require(0 < blocks <= count <= len(rows) and 0 < low <= high, "Gmsh section bounds")
+        return blocks, count, low, high
+
+    nb, n, lo, hi = header(a)
+    _require(n == len(nodes), "Gmsh point count")
+    labels, points, tets, seen = {}, [], [], set()
+    k = 1
+    for _ in range(nb):
+        dim, entity, parametric, size = map(int, a[k].split())
+        k += 1
+        _require(dim in range(4) and entity > 0 and not parametric and 0 < size <= n,
+                 "Gmsh node block")
+        for j in range(size):
+            tag = int(a[k+j])
+            _require(tag > 0 and tag not in labels, "duplicate Gmsh node")
+            labels[tag] = len(labels)
+        k += size
+        for j in range(size):
+            x, y, z = map(float, a[k+j].split())
+            points.append((x, y, z))
+        k += size
+    _require(k == len(a) and (len(labels), min(labels), max(labels)) == (n, lo, hi), "Gmsh node tags")
+    nb, m, lo, hi = header(b)
+    k = 1
+    for _ in range(nb):
+        dim, entity, kind, size = map(int, b[k].split())
+        k += 1
+        _require({15: 0, 1: 1, 2: 2, 4: 3}.get(kind) == dim and entity > 0 and 0 < size <= m,
+                 "unsupported Gmsh cell block")
+        for j in range(size):
+            tag, *vertices = map(int, b[k+j].split())
+            _require(tag > 0 and tag not in seen and len(set(vertices)) == len(vertices) == dim+1,
+                     "Gmsh cell tags")
+            seen.add(tag)
+            indices = [labels[t] for t in vertices]
+            if kind == 4:
+                tets.append(indices)
+        k += size
+    _require(k == len(b) and (len(seen), min(seen), max(seen)) == (m, lo, hi), "Gmsh element tags")
+    _match(nodes, cells, points, tets)
+
+
 def _gmsh(raw, nodes, cells):
-    # The supported auxiliary mesh is ASCII Gmsh 2.2. Tags need not be consecutive.
+    # ASCII Gmsh 2.2 and the native 4.1 writer. Tags need not be consecutive.
     lines = raw.decode().splitlines()
     def block(tag):
         _require(lines.count("$" + tag) == lines.count("$End" + tag) == 1, "mesh section")
         return lines[lines.index("$" + tag)+1:lines.index("$End" + tag)]
+    if block("MeshFormat") == ["4.1 0 8"]:
+        return _gmsh41(block("Nodes"), block("Elements"), nodes, cells)
     _require(block("MeshFormat") == ["2.2 0 8"], "unsupported Gmsh encoding")
     a, b = block("Nodes"), block("Elements")
     _require(int(a[0]) == len(a)-1 and int(b[0]) == len(b)-1, "Gmsh counts")
