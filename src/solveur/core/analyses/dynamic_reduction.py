@@ -33,7 +33,7 @@ class DynamicDofReducer:
     physical: np.ndarray
     massless: np.ndarray
     mass: csr_matrix
-    stiffness: object
+    stiffness: csr_matrix | LazyCondensedStiffness
     stiffness_pd: csr_matrix
     stiffness_dp: csr_matrix
     stiffness_dd: csc_matrix | None
@@ -119,7 +119,7 @@ class DynamicDofReducer:
             ) from exc
         lazy = _lazy_condensation_enabled(model)
         if lazy:
-            condensed_stiffness: object = LazyCondensedStiffness(
+            condensed_stiffness: csr_matrix | LazyCondensedStiffness = LazyCondensedStiffness(
                 stiffness_pp,
                 stiffness_pd,
                 stiffness_dp,
@@ -179,10 +179,10 @@ class DynamicDofReducer:
 
     def expand_state(self, reduced: np.ndarray, full_load: np.ndarray | None = None) -> np.ndarray:
         """Reconstruct a full global state, including algebraic drilling rotations."""
-        local = np.zeros(self.free.size, dtype=float)
+        local: np.ndarray = np.zeros(self.free.size, dtype=float)
         local[self.physical] = np.asarray(reduced, dtype=float)
         if self.has_condensation:
-            drilling_load = np.zeros(self.massless.size, dtype=float)
+            drilling_load: np.ndarray = np.zeros(self.massless.size, dtype=float)
             if full_load is not None:
                 transformed_load = np.asarray(
                     self.transform @ np.asarray(full_load, dtype=float)[self.free]
@@ -190,7 +190,7 @@ class DynamicDofReducer:
                 drilling_load = transformed_load[self.massless]
             rhs = drilling_load - np.asarray(self.stiffness_dp @ local[self.physical]).ravel()
             local[self.massless] = self._solve_drilling(rhs)
-        full = np.zeros(self.full_size, dtype=float)
+        full: np.ndarray = np.zeros(self.full_size, dtype=float)
         full[self.free] = np.asarray(self.transform.T @ local).ravel()
         return full
 
@@ -211,10 +211,10 @@ class DynamicDofReducer:
         factor = complex(stiffness_factor)
         if not np.isfinite(factor.real) or not np.isfinite(factor.imag) or abs(factor) <= 1.0e-30:
             raise InputValidationError("Harmonic stiffness factor must be finite and non-zero.")
-        local = np.zeros(self.free.size, dtype=complex)
+        local: np.ndarray = np.zeros(self.free.size, dtype=complex)
         local[self.physical] = np.asarray(reduced, dtype=complex)
         if self.has_condensation:
-            drilling_load = np.zeros(self.massless.size, dtype=complex)
+            drilling_load: np.ndarray = np.zeros(self.massless.size, dtype=complex)
             if full_load is not None:
                 transformed_load = np.asarray(
                     self.transform @ np.asarray(full_load, dtype=complex)[self.free]
@@ -222,7 +222,7 @@ class DynamicDofReducer:
                 drilling_load = transformed_load[self.massless]
             rhs = drilling_load / factor - np.asarray(self.stiffness_dp @ local[self.physical]).ravel()
             local[self.massless] = self._solve_drilling_complex(rhs)
-        full = np.zeros(self.full_size, dtype=complex)
+        full: np.ndarray = np.zeros(self.full_size, dtype=complex)
         full[self.free] = np.asarray(self.transform.T @ local).ravel()
         return full
 
@@ -430,7 +430,7 @@ def _diagnostics(
     ratios: np.ndarray,
     protected: set[int],
     tolerance: float,
-    stiffness: object,
+    stiffness: csr_matrix | LazyCondensedStiffness,
     coupling_ratio: float = 0.0,
     *,
     lazy: bool = False,
