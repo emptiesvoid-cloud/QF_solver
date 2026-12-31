@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from math import isfinite
+from typing import SupportsFloat, SupportsInt, cast
 
 import numpy as np
 
@@ -13,6 +14,8 @@ from solveur.materials.laminate import LaminateShellMaterial
 from solveur.materials.orthotropic import validate_material_orientation
 
 
+# Recovery rows are heterogeneous. Only the numeric fields produced by
+# the face/ply evaluators are narrowed at their existing conversion sites.
 def shell_nodal_results(
     nodes: tuple[int, ...],
     coords: np.ndarray,
@@ -34,8 +37,8 @@ def shell_nodal_results(
                 "membrane_strain": membrane_strain.tolist(),
                 "curvature": curvature.tolist(),
                 "shear_strain": shear_strain.tolist(),
-                "shell_top_von_mises": float(top.get("von_mises", 0.0)),
-                "shell_bottom_von_mises": float(bottom.get("von_mises", 0.0)),
+                "shell_top_von_mises": float(cast(SupportsFloat, top.get("von_mises", 0.0))),
+                "shell_bottom_von_mises": float(cast(SupportsFloat, bottom.get("von_mises", 0.0))),
             }
         )
     return rows
@@ -176,13 +179,13 @@ def laminate_failure_summary(
             if not isfinite(index):
                 raise ValueError("A laminate failure index must be finite.")
             site = {
-                "ply_index": int(point["ply_index"]),
+                "ply_index": int(cast(SupportsInt, point["ply_index"])),
                 "ply_name": str(point["ply_name"]),
                 "location": str(point["location"]),
-                "z": float(point["z"]),
+                "z": float(cast(SupportsFloat, point["z"])),
             }
             item = critical.setdefault(criterion, {"reserve_factor": None, "reserve_location": None})
-            if "index" not in item or index > float(item["index"]):
+            if "index" not in item or index > float(cast(SupportsFloat, item["index"])):
                 item.update(site)
                 item.update(index=index, passed=bool(raw["passed"]))
             rf = raw.get("reserve_factor")
@@ -213,7 +216,7 @@ def laminate_outer_faces(
         for item in ply_results
         if item["ply_index"] == 0 and item["location"] == "lower"
     )
-    top_index = max(int(item["ply_index"]) for item in ply_results)
+    top_index = max(int(cast(SupportsInt, item["ply_index"])) for item in ply_results)
     top = next(
         item
         for item in ply_results
@@ -235,12 +238,12 @@ def laminate_section_results(
     limits when the geometric mid-plane lies on an interface.
     """
     faces = laminate_outer_faces(ply_results)
-    minimum = min(abs(float(item["z"])) for item in ply_results)
-    tolerance = max(1.0e-14, 1.0e-12 * max(abs(float(item["z"])) for item in ply_results))
+    minimum = min(abs(float(cast(SupportsFloat, item["z"]))) for item in ply_results)
+    tolerance = max(1.0e-14, 1.0e-12 * max(abs(float(cast(SupportsFloat, item["z"]))) for item in ply_results))
     middle = [
         {"section_position": "shell_middle", **item}
         for item in ply_results
-        if abs(abs(float(item["z"])) - minimum) <= tolerance
+        if abs(abs(float(cast(SupportsFloat, item["z"]))) - minimum) <= tolerance
     ]
     return {
         "axis": "local_e3",
@@ -261,7 +264,7 @@ def plane_stress_von_mises(stress: np.ndarray) -> float:
 def _average_numeric_values(values: list[object]) -> object | None:
     first = values[0]
     if isinstance(first, (int, float)):
-        return float(np.mean([float(value) for value in values]))
+        return float(np.mean([float(cast(SupportsFloat, value)) for value in values]))
     if isinstance(first, list):
         arrays = [np.asarray(value, dtype=float) for value in values]
         if not all(array.shape == arrays[0].shape for array in arrays):
