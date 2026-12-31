@@ -26,6 +26,7 @@ from solveur.elements.solid.pyramid5 import Pyramid5Element
 from solveur.loads.entities import (
     BodyLoad, DistributedLoad, EdgeLoad, GravityLoad, LineLoad, Quad8NodalTraction, SurfaceLoad,
 )
+from solveur.loads.shell_gravity import laminate_gravity_density
 from solveur.materials.factory import MaterialFactory
 from solveur.materials.laminate import LaminateShellMaterial
 from solveur.mesh.topology import (
@@ -161,6 +162,21 @@ class DistributedLoadIntegrator:
         coords = model.nodes[list(definition.nodes)]
         if isinstance(load, GravityLoad):
             density = float(getattr(material, "density", 0.0))
+            if definition.type in {"MITC3", "MITC4"} and isinstance(material, LaminateShellMaterial):
+                density = laminate_gravity_density(model.materials[definition.material], material)
+                if material.first_moment_density != 0.0:
+                    # In the retained coordinates a uniform translational
+                    # acceleration does work through M a. This includes the
+                    # MITC3 bubble projection and the signs of both couples.
+                    if definition.type == "MITC3":
+                        _mitc3_load_area(coords)
+                    shell = Mitc3ShellElement(material) if definition.type == "MITC3" else MITC4Element(material)
+                    vector = np.asarray(load.acceleration, dtype=float)
+                    if vector.shape != (3,) or not np.all(np.isfinite(vector)):
+                        raise InputValidationError("Gravity requires three finite acceleration components.")
+                    acceleration = np.zeros((len(definition.nodes), 6))
+                    acceleration[:, :3] = vector
+                    return shell.mass(coords) @ acceleration.ravel()
             if density <= 0.0:
                 raise InputValidationError(
                     f"Gravity load requires positive density on element {element_index} ({definition.type})."
@@ -560,6 +576,14 @@ def _mitc4_surface_vector(
     return local
 
 
+def _mitc3_load_area(coords: np.ndarray) -> tuple[np.ndarray, float]:
+    area_vector = 0.5 * np.cross(coords[1] - coords[0], coords[2] - coords[0])
+    area = float(np.linalg.norm(area_vector))
+    if not np.isfinite(area) or area <= 1.0e-14:
+        raise InputValidationError("Degenerate MITC3 surface load geometry.")
+    return area_vector, area
+
+
 def _mitc3_surface_vector(
     coords: np.ndarray,
     traction: np.ndarray | None,
@@ -567,10 +591,7 @@ def _mitc3_surface_vector(
 ) -> np.ndarray:
     """Return the exact consistent vector for a constant load on a flat TRI3."""
     local: np.ndarray = np.zeros(18, dtype=float)
-    area_vector = 0.5 * np.cross(coords[1] - coords[0], coords[2] - coords[0])
-    area = float(np.linalg.norm(area_vector))
-    if area <= 1.0e-14:
-        raise InputValidationError("Degenerate MITC3 surface load geometry.")
+    area_vector, area = _mitc3_load_area(coords)
     total_force = -float(pressure) * area_vector if pressure is not None else np.asarray(traction) * area
     for node in range(3):
         local[6 * node : 6 * node + 3] = total_force / 3.0
