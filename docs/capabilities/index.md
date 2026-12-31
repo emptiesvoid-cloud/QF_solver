@@ -2,16 +2,24 @@
 doc_id: DOC-CAPABILITY-028-001
 revision: 2.0
 status: controlled_candidate
-applicable_version: 0.3.2-candidate
+applicable_version: 0.3.3-candidate
 reviewer: ""
 approver: ""
 ---
 
 # QF Solver capability index
 
-**Candidate documentation:** `0.3.2` (unpublished)<br>
-**Current published release:** `0.3.1` (2026-12-27)<br>
+**Candidate documentation:** `0.3.3` (unpublished)<br>
+**Current published release:** `0.3.2`<br>
 **Rotating modal and Campbell:** `EXPERIMENTAL`, within their declared scope.
+
+## Experimental solids in the 0.3.3 candidate
+
+WEDGE15 is experimental for linear static isotropic response on strictly affine
+prisms. The compressible neo-Hookean route is experimental for TET4 and
+affine-reference HEX8 under the documented engineering profile in SI units.
+Neither route has a release qualification. See the [candidate scope and
+limitations](../whats-new/0.3.3.md) before interpreting the historical tables.
 
 ## Selecting a route
 

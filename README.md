@@ -1,5 +1,18 @@
 # QF Solver
 
+QF Solver 0.3.3 is a bounded release candidate. See the [candidate notes](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.3/docs/whats-new/0.3.3.md). Official qualification is pending. The published
+0.3.2 distribution does not include the experimental WEDGE15 and compressible
+neo-Hookean TET4 and HEX8 paths described in the [changelog](CHANGELOG.md).
+Older versioned guides describe their respective releases.
+
+For nodal stress arrays in candidate VTU files, consult `HasNodalVonMises`,
+`HasNodalStressTrace` and `HasNodalPrincipalStress`. A mask of zero means
+unavailable, even when the visualization buffer contains zero. Only a value
+with a mask of one represents an observation. Invalid nodal stress numbers are rejected. These flags do not describe cell arrays.
+Research buckling requires a positive initial constrained tangent and a
+critical factor inside the search limit. Legacy total-Lagrangian TET10, HEX8 and HEX20 paths also
+require a positive current Jacobian throughout each supported cell.
+
 **Open-source finite element analysis for structural mechanics and dynamics in Python.**
 
 QF Solver is designed for engineering-method development, research and reproducible
@@ -64,7 +77,7 @@ wheel or source distribution against the corresponding release checksums.
 Optional extras include `hdf5` for selected storage workflows and `mesh` for
 Gmsh tooling. PETSc and SLEPc require a compatible environment and an applicable
 analysis route. [Installation notes](https://qfsolver.org/getting-started) ·
-[Package metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/pyproject.toml)
+[Package metadata](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.3/pyproject.toml)
 
 The wheel installs [`tet4_static.json`](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/examples/tet4_static.json)
 under the environment's `examples` directory. This single tetrahedron carries
@@ -257,7 +270,7 @@ retained distorted-mesh failures. Paired HEX8-L1 is limited to the fixed
 experimental J7 configuration and retains its separate distorted deflection
 failure. HEX8-EAS6 is experimental for homogeneous isotropic direct
 small-strain statics. Check single-layer bending and near-incompressibility.
-PYRAMID5 is research-only for solution and WEDGE15 is unsupported.
+PYRAMID5 is research-only for solution. WEDGE15 is experimental for affine isotropic linear statics only.
 QF-HCT3 is experimental for input inspection and separately guarded archive
 recovery. Its Q12 threshold is `1e-8` and AC80/DAM80 failures remain.
 QF-MITC4D-N/D are research input identities with explicit stabilization.
@@ -312,7 +325,7 @@ version, source revision and distribution digest you used. Earlier software
 versions have separate DOIs for [0.2.12](https://doi.org/10.5281/zenodo.24053923),
 [0.2.11](https://doi.org/10.5281/zenodo.23214487) and
 [0.2.10](https://doi.org/10.5281/zenodo.23106744).
-[Software citation](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.2/CITATION.cff) ·
+[Software citation](https://github.com/emptiesvoid-cloud/QF_solver/blob/working_0.3.3/CITATION.cff) ·
 [Report bibliography](https://github.com/emptiesvoid-cloud/QF_solver/blob/v0.3.1/CITATION_REPORTS.bib)
 
 ## Project and distribution

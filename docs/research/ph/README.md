@@ -1,6 +1,6 @@
 # Experimental compressible neo-Hookean solids
 
-This local development route is awaiting native validation. The two examples are proposed inputs. Numerical convergence is distinct from qualification. A successful numerical status carries a warning, and the qualification profile is unavailable.
+Six exploratory native checks on development revision 30cae1c3 covered selected TET4 and HEX8 responses and expected refusals. They do not qualify this release or establish general convergence. The two examples are proposed inputs. Numerical convergence is distinct from qualification. A successful numerical status carries a warning, and the qualification profile is unavailable.
 
 ## Input and scope
 

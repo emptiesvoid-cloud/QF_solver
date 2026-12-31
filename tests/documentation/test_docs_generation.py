@@ -189,8 +189,8 @@ def test_current_public_surfaces_use_consistent_version_without_promotion(relati
         assert "general qualification" in normalized
     elif relative == "capabilities/index.md":
         assert "status: controlled_candidate" in normalized
-        assert "**current published release:** `0.3.1`" in normalized
-        assert "**candidate documentation:** `0.3.2` (unpublished)" in normalized
+        assert "**current published release:** `0.3.2`" in normalized
+        assert "**candidate documentation:** `0.3.3` (unpublished)" in normalized
         assert "qf-mitc4d-n and qf-mitc4d-d | `research`; inspection only" in normalized
         assert "qf-hct3 | `experimental`; input inspection" in normalized
         assert "public resolution is refused before assembly" in normalized
