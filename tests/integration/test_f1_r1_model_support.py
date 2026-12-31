@@ -36,6 +36,16 @@ def test_model_identifies_the_spatial_support_across_levels(tmp_path, scenario):
         primary = b"ok" if scenario == "same_primary" else f"result {i}".encode()
         model = source.with_suffix(".model.json")
         data = _model(i + 1 if positive or (scenario == "first_last" and i == 1) else 1)
+        if positive:
+            from tests.helpers.vnv_benchmark import _write_tiny_vtu
+
+            tip = qf["quantities"]["tip_uz"]["value"]
+            _write_tiny_vtu(field, data, [(0., 0., tip*x/0.4) for x, _, _ in data["nodes"]])
+            qf["mesh"].update(nodes=len(data["nodes"]), elements=len(data["elements"]), dofs=3*len(data["nodes"]))
+            primary = json.dumps({"status": "ok"}, indent=1 if scenario == "same_primary" else i).encode()
+            result = source.with_suffix(".raw.json")
+            result.write_bytes(primary)
+            qf["artifacts"]["source_result"] = result.name
         if scenario == "renumbered":
             count = len(data["nodes"])
             data["nodes"] = data["nodes"][i:] + data["nodes"][:i]

@@ -94,7 +94,13 @@ def _source_payload(
         if primary is not None and primary != digests["source_result"]:
             raise InputValidationError("QF result digest differs from its source artifact.")
         primary = digests["source_result"]
+    expected_benchmark = {
+        "VNV-TET4-CANTILEVER-ANALYTIC-001": "BM-SOL-CANTILEVER-001",
+        "VNV-TET4-TORSION-ANALYTIC-001": "BM-SOL-TET4-TORSION-001",
+    }.get(result.case_id)
     if "source_manifest" not in digests:
+        if expected_benchmark:
+            issues.append(f"{level} missing benchmark manifest")
         return primary, None
 
     # Some benchmark result JSON files contain only a status. Their field
@@ -102,6 +108,11 @@ def _source_payload(
     manifest, digest = _read_object(result.artifacts["source_manifest"], "QF source manifest")
     if digest != digests["source_manifest"]:
         raise InputValidationError("Source manifest changed during observation binding.")
+    if expected_benchmark and (
+        manifest.get("benchmark_id") != expected_benchmark
+        or result.producer["run_id"] != f"{expected_benchmark}-{level}"
+    ):
+        issues.append(f"{level} benchmark identity differs from source run")
     if "benchmark_id" not in manifest:
         return primary, None
     benchmark_id = manifest["benchmark_id"]
@@ -142,6 +153,18 @@ def _source_payload(
         issues.append(f"{level} benchmark field missing from observation")
     elif payload != field:
         raise InputValidationError("Benchmark field digest differs from the observed VTU.")
+    if benchmark_id in {"BM-SOL-CANTILEVER-001", "BM-SOL-TET4-TORSION-001"}:
+        from solveur.verification.vnv_field_support import binding_issue
+
+        if expected_benchmark and (
+            digests.get("source_summary") is None
+            or manifest.get("benchmark_summary_sha256") != digests.get("source_summary")
+            or result.diagnostics.get("source_result_path") != entry.get("source_result")
+        ):
+            issues.append(f"{level} unavailable or contradictory benchmark summary or run path")
+        issue = binding_issue(result, digests, benchmark_id == "BM-SOL-TET4-TORSION-001")
+        if issue:
+            issues.append(f"{level} {issue}")
     return source, payload
 
 

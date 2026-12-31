@@ -175,3 +175,13 @@ keeps the order inconclusive. The enclosure covers arithmetic rounding of
 the comparison. It is not a statistical confidence interval. A slope from a
 finite sample does not establish an asymptotic rate or certify the quadrature
 used to measure the error.
+
+## TET4 benchmark evidence binding
+
+The cantilever and torsion importers now retain the primary JSON and benchmark summary alongside the model, manifest and undeformed-grid displacement VTU. A new run label is insufficient evidence of independent refinement. Re-import older records from their original sources if the primary or summary is missing. Keep previous reviews intact.
+
+The evidence check uses SI, zero-based model indices, a single ASCII UnstructuredGrid piece, Float64 coordinates and Displacement, and linear tetrahedra (VTK 10). It matches unique points, handles joint permutations of points, field and connectivity, and preserves local tetrahedral orientation. Explicit indices must agree. Coordinates and translations must be identical or use the native 12-significant-digit writer representation. Collisions at that precision are unresolved. The supported Gmsh sidecar is ASCII 2.2. Status-only primaries require the actual field. When nodal rows are supplied every translation must agree. The reported end value is independently extracted as the end-plane mean UZ or the sum of y·uz − z·uy divided by the sum of y² + z².
+
+For layered witnesses the observed axial step comes from the station spacing. The roundoff comparison of spacing uses 32 binary64 epsilons relative, with zero absolute allowance. This is a geometric consistency check. It changes no order, displacement or stress criterion. A nominal mesh-generator target on an unstructured grid cannot in general be recovered from station spacing. Until its provenance is separately demonstrated, that route remains inconclusive. The check cannot authenticate a coordinated rewrite of all source artifacts. It does not validate stress recovery, screenshots, mechanical admissibility or solver correctness.
+
+Contradictory digests and malformed inputs can stop import. Missing or incoherent support makes OBSERVATIONS inconclusive and prevents attribution of an order. Independent failed checks still take precedence. No status is an official qualification.
