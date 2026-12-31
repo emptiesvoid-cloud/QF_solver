@@ -129,6 +129,10 @@ class SolverCli:
         vnv_compare.add_argument("--study", required=True, type=Path)
         vnv_compare.add_argument("--output", required=True, type=Path)
         vnv_compare.add_argument(
+            "--oracle-sha256",
+            help="expected SHA-256 binding of the reviewed study and normalized references",
+        )
+        vnv_compare.add_argument(
             "--require-approval",
             action="store_true",
             help="return code 4 while the owner decision is still pending",
