@@ -25,3 +25,26 @@ Each attestation includes raw artifact references and the observer's own reducti
 serial_recipe.exercise uses only synthetic inputs and requires the directory that recipe.exercise populated. It tests controller failure modes with an in-memory double. Successful fixtures do not demonstrate a native measurement adapter, a production controller or a complete campaign.
 
 The controller must provide one normalized capture row per expected component, with exact execution and support identity. Archive the original native files as well. The producer reduces the component rows and checks them against both the measurement packet and the independent attestation. Capture decoding and scientific interpretation of solver-specific files remain responsibilities of the reviewed adapter. A durable closing intent precedes the external close call. Its response is a digest naming the receipt, which acknowledges the report before the closure field is appended. Missing receipts leave the batch held.
+
+## Native preparation adapter
+
+The controller entry for a completed pilot is
+`terminal.conclude(root, manifest_pin, receipt_pin, ledger)`. Supply a Path
+to the sealed evidence folder, two independent SHA-256 anchors and the same
+durable local ledger for the entire mission. Call it only after the external
+controller has stopped, checked the process trees and frozen the receipt.
+The inner reader is not a stand-alone decision path. Any exception, missing
+field or interrupted transaction holds the result. Never restart the solver
+as a response to an evidence failure.
+
+The only admitted preparation adapter is tet4-shear-free-ux/1. It checks a
+one-cell SI shear problem using a rational oracle, separate support and
+free residual scales, archived arrays, field exports and the controller
+receipts. The ledger references the original cost without charging it again.
+The engineering warning and inconclusive qualification assessment remain.
+
+contracts.compile_routes reconstructs the nominal route inventory from
+independently pinned archives. Its output cannot launch a worker or certify
+a result. The G1 derivative records both operands of each comparison and
+retains both symmetry tests under distinct keys. It requires separate
+admission before use. The original failed rank remains failed.
