@@ -14,7 +14,7 @@ from solveur.elements.solid.common import (
 )
 from solveur.elements.solid.quadrature import tetra_duffy_rule, tetra_lattice_points
 from solveur.elements.solid.tet10_jacobian import require_positive_jacobian
-from solveur.materials.solid import NonlinearSolidMaterial, SolidConstitutiveMaterial
+from solveur.materials.solid import NonlinearSolidMaterial, SolidConstitutiveMaterial, VonMisesElastoplasticMaterial
 
 
 class Tet10Element:
@@ -223,11 +223,21 @@ class Tet10Element:
         self,
     ) -> tuple[tuple[tuple[float, float, float, float], float], ...]:
         """Return the material rule, including the opt-in stateful J2 choice."""
+        self.require_positive_j2_rule(self.nonlinear_quadrature, self.material)
         if self._cubic_response:
             return tetra_duffy_rule(4)
         if self.nonlinear_quadrature == "code_aster_5":
             return self.code_aster_integration_rule()
         return self.hammer_integration_rule()
+
+    @staticmethod
+    def require_positive_j2_rule(quadrature: str, material: object) -> None:
+        """Signed quadrature cannot guarantee nonnegative integrated J2 dissipation."""
+        if quadrature == "code_aster_5" and isinstance(material, VonMisesElastoplasticMaterial):
+            raise ValueError(
+                "TET10 J2 requires positive quadrature weights for stateful integration; "
+                "code_aster_5 has a negative centroid weight. Select hammer4 explicitly."
+            )
 
     @property
     def _cubic_response(self) -> bool:

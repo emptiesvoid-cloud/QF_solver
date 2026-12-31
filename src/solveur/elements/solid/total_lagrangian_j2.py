@@ -43,8 +43,8 @@ def _constitutive_tensor(tangent: np.ndarray) -> np.ndarray:
     tangent = np.asarray(tangent, dtype=float)
     if tangent.shape != (6, 6):
         raise ValueError("Total-Lagrangian J2 tangent must have shape (6, 6).")
-    output_basis = np.zeros((6, 3, 3), dtype=float)
-    input_basis = np.zeros((6, 3, 3), dtype=float)
+    output_basis: np.ndarray = np.zeros((6, 3, 3), dtype=float)
+    input_basis: np.ndarray = np.zeros((6, 3, 3), dtype=float)
     for index in range(3):
         output_basis[index, index, index] = 1.0
         input_basis[index, index, index] = 1.0
@@ -112,8 +112,8 @@ class TotalLagrangianJ2Element:
         expected = 3 * self.node_count
         if local_displacement.shape != (expected,) or not np.all(np.isfinite(local_displacement)):
             raise ValueError(f"{self.__class__.__name__} displacement must have shape ({expected},).")
-        internal = np.zeros(expected, dtype=float)
-        tangent = np.zeros((expected, expected), dtype=float)
+        internal: np.ndarray = np.zeros(expected, dtype=float)
+        tangent: np.ndarray = np.zeros((expected, expected), dtype=float)
         updated_states: list[dict[str, Any]] = []
         local = local_displacement.reshape(self.node_count, 3)
         # Partition of unity makes H depend only on nodal displacement differences.
@@ -262,6 +262,7 @@ class TotalLagrangianJ2Tet10Element(TotalLagrangianJ2Element):
         self.integration_point_count = len(self._rule())
 
     def _rule(self) -> tuple[tuple[tuple[float, float, float, float], float], ...]:
+        Tet10Element.require_positive_j2_rule(self.nonlinear_quadrature, self.material)
         if self.nonlinear_quadrature == "code_aster_5":
             return Tet10Element.code_aster_integration_rule()
         return Tet10Element.hammer_integration_rule()

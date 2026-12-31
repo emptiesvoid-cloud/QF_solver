@@ -268,23 +268,24 @@ def test_tet10_nonlinear_internal_force_and_tangent():
 
 
 def test_tet10_code_aster_nonlinear_rule_is_explicit_and_stateful():
-    element = Tet10Element(
-        VonMisesElastoplasticMaterial(E=1000.0, nu=0.25, yield_stress=5.0, hardening_modulus=100.0),
-        nonlinear_quadrature="code_aster_5",
-    )
+    material = VonMisesElastoplasticMaterial(E=1000.0, nu=0.25, yield_stress=5.0, hardening_modulus=100.0)
+    with pytest.raises(ValueError, match="positive quadrature weights"):
+        Tet10Element(material, nonlinear_quadrature="code_aster_5")
+    signed = Tet10Element.code_aster_integration_rule()
+    assert len(signed) == 5 and signed[0][1] < 0
+    assert np.isclose(sum(weight for _, weight in signed), 1.0 / 6.0)
+    assert signed[0][0] == (0.25, 0.25, 0.25, 0.25)
+    element = Tet10Element(material, nonlinear_quadrature="hammer4")
     rule = element.nonlinear_integration_rule()
-
-    assert len(rule) == 5
-    assert element.nonlinear_integration_point_count == 5
-    assert np.isclose(sum(weight for _, weight in rule), 1.0 / 6.0)
-    assert rule[0][0] == (0.25, 0.25, 0.25, 0.25)
+    assert len(rule) == element.nonlinear_integration_point_count == 4
+    assert all(weight > 0 for _, weight in rule)
 
     internal, tangent, states = element.internal_force_tangent_state(
         unit_tet10_coords(), np.zeros(30)
     )
     assert internal.shape == (30,)
     assert tangent.shape == (30, 30)
-    assert len(states) == 5
+    assert len(states) == 4
 
 
 def test_tet10_rejects_unknown_nonlinear_quadrature():
