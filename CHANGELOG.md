@@ -1,6 +1,19 @@
 # Changelog
 
-## 0.3.2 - Performance and prismatic elements
+## 0.3.3 - Candidate (not published), pending qualification
+
+* Introduce experimental WEDGE15 elements for linear static isotropic analysis on affine prisms. Element-local coordinates are reported per incidence. Shared-node visualization averages do not define natural coordinates.
+* Add an experimental compressible neo-Hookean path for TET4 and affine-reference HEX8 in SI units. The engineering profile accepts the demonstrated static loading and displacement constraints. Trial states are bounded by principal stretches between 0.8 and 1.2 at the evaluated points. A converged residual does not certify the accuracy of integrated work.
+* Strengthen verification decisions, metric identity, provenance and ambiguous observation handling. A target mesh size alone cannot establish measured convergence.
+* Correct damping selection, layered shell inertia and gravity, ply recovery, discrete operators, initial conditions, distributed loads, assembly plan reuse and HEX20 connectivity export. Reject unsupported large-model conversions, incompatible signed J2 quadrature and unsupported prescribed INP support amplitudes. Keep translational and rotational peaks separate.
+* For 0.3.2 results, check whether a direct harmonic analysis specified modal damping or a laminate had a nonzero first mass moment. Reassess affected models with the appropriate damping method and mass formulation. No blanket error percentage applies.
+
+* Bound linear buckling searches and reject unresolved brackets. Check the current TET10, HEX8 and HEX20 geometry before legacy total-Lagrangian evaluations. A positive cell certificate does not guarantee global mesh injectivity.
+* Add separate UInt8 presence flags for von Mises stress, stress trace and principal stresses at nodes in VTU files. Missing fields use masked placeholders. Invalid or incomplete numeric values and ambiguous identifiers stop export.
+* WEDGE15 requires exactly represented affine geometry. Conversion between units may change admission. No automatic repair is performed. Natural coordinates remain local to each element incidence.
+* Near-incompressibility, general Newton convergence and freedom from volumetric locking remain outside the demonstrated domain. The TET4 rejection tests do not provide separate snapshots of every operator.
+
+## 0.3.2 - Released · Performance and prismatic elements
 
 - Generate the sealed HCT3 Q12 rule independently from Legendre polynomials.
   The [construction and reproducibility notes](src/qf_solver/docs/experimental_shells.md#hct3-q12-quadrature)

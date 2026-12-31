@@ -2,21 +2,21 @@
 doc_id: DOC-START-PUB-001
 revision: 1.0
 status: controlled_candidate
-applicable_version: 0.3.2-candidate
+applicable_version: 0.3.3-candidate
 reviewer: ""
 approver: ""
 ---
 
 # Installation
 
-This guide applies to QF Solver `0.3.2` as an unpublished candidate.
-The current published release is `0.3.1`. Its release contract and
+This guide applies to QF Solver `0.3.3` as an unpublished candidate.
+The current published release is `0.3.2`. Its release contract and
 checksum manifest identify the published wheel and sdist.
 GitHub's automatically generated source archives are outside that audit. See
 [What's New in 0.3.1](../whats-new/0.3.1.md) and
 [the capability index](../capabilities/index.md) for maturity boundaries.
 
-## Local 0.3.2 candidate
+## Local 0.3.3 candidate
 
 See the [installed examples](0.3.0.md) and [migration guide](../reference/api_stability.md).
 Use Python 3.10 or later. The installation matrix covers Python 3.10 through 3.13 on Windows and Linux. Record the artifact hash with each installation result.
@@ -26,7 +26,7 @@ supplied wheel against its SHA-256 manifest and record the source commit.
 Replace the path below with the path to that exact wheel.
 
 ```bash
-python -m pip install /path/to/qf_solver-0.3.2-py3-none-any.whl
+python -m pip install /path/to/qf_solver-0.3.3-py3-none-any.whl
 qf-solver --version
 ```
 
@@ -35,10 +35,10 @@ not establish scientific qualification. See the
 installed guide `qf_solver/docs/candidate_examples.md` for
 inspection commands and archive restrictions.
 
-## Published 0.3.1 release
+## Published 0.3.2 release
 
 ```bash
-python -m pip install qf-solver==0.3.1
+python -m pip install qf-solver==0.3.2
 qf-solver --version
 ```
 
@@ -85,8 +85,8 @@ print(qf_solver.__version__)
 
 For optional extras, use the same release as the solver. The following
 commands select the historical 0.2.12 distribution. For a supplied
-0.3.2 wheel, use the local wheel path with its extra, for example
-`python -m pip install "./qf_solver-0.3.2-py3-none-any.whl[hdf5]"`.
+0.3.3 wheel, use the local wheel path with its extra, for example
+`python -m pip install "./qf_solver-0.3.3-py3-none-any.whl[hdf5]"`.
 
 ```bash
 python -m pip install "qf-solver[mesh]==0.2.12"

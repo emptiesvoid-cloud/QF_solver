@@ -1,7 +1,7 @@
 {
   "schema": "qf-release-intent/1",
-  "candidate": "0.3.2",
-  "published": "0.3.1",
-  "published_commit": "3343820bfb332dae0a9b2ad8ea45f9cea6926d55",
+  "candidate": "0.3.3",
+  "published": "0.3.2",
+  "published_commit": "81318c432171cb34114bbd3d3ba7acd4af9d078a",
   "phase": "PRE_PUBLICATION"
 }
