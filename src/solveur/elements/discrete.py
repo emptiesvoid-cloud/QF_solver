@@ -13,6 +13,22 @@ from solveur.elements.discrete_validation import passive_matrix
 ROTATION_DOFS = DOF_ORDER[3:]
 
 
+def _finite_numeric_array(value: object, shape: tuple[int, ...], message: str) -> np.ndarray:
+    """Validate numeric entries before coercion, preserving supported array inputs."""
+    try:
+        raw = np.asarray(value, dtype=object)
+        if raw.shape != shape or any(
+            isinstance(item, (bool, np.bool_, str, bytes, complex, np.complexfloating)) for item in raw.flat
+        ):
+            raise InputValidationError(message)
+        values = np.asarray(raw, dtype=float)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise InputValidationError(message) from exc
+    if not np.all(np.isfinite(values)):
+        raise InputValidationError(message)
+    return values
+
+
 @dataclass(frozen=True)
 class SpringDefinition:
     """Linear generalized spring connected to ground or a second node."""
@@ -25,7 +41,9 @@ class SpringDefinition:
     orientation: tuple[tuple[float, float, float], ...] | None = None
 
     def active_dofs(self) -> tuple[str, ...]:
-        if self.coordinate_system == "global":
+        # Validate before selecting DDL, not only when the matrix is assembled.
+        self.rotation_matrix()
+        if str(self.coordinate_system).lower() == "global":
             return self.dofs
         active: list[str] = []
         if any(name in TRANSLATION_DOFS for name in self.dofs):
@@ -45,7 +63,7 @@ class SpringDefinition:
         rotation = self.rotation_matrix()
         for column, name in enumerate(self.dofs):
             component = DOF_ORDER.index(name)
-            if self.coordinate_system == "global":
+            if str(self.coordinate_system).lower() == "global":
                 basis[component, column] = 1.0
             elif component < 3:
                 basis[:3, column] = rotation[:, component]
@@ -54,13 +72,16 @@ class SpringDefinition:
         return _symmetrize(basis @ local @ basis.T)
 
     def rotation_matrix(self) -> np.ndarray:
-        if self.coordinate_system == "global":
+        system = str(self.coordinate_system).lower()
+        if system not in {"global", "local"}:
+            raise InputValidationError("Spring coordinate_system must be 'global' or 'local'.")
+        if system == "global":
+            if self.orientation is not None:
+                raise InputValidationError("Spring orientation is only valid for a local spring.")
             return np.eye(3)
         if self.orientation is None:
             raise InputValidationError("A local spring requires a 3x3 orientation matrix.")
-        rotation = np.asarray(self.orientation, dtype=float)
-        if rotation.shape != (3, 3):
-            raise InputValidationError("Spring orientation must be a 3x3 matrix.")
+        rotation = _finite_numeric_array(self.orientation, (3, 3), "Spring orientation must be a finite 3x3 matrix.")
         if not np.allclose(rotation.T @ rotation, np.eye(3), rtol=0.0, atol=1.0e-10):
             raise InputValidationError("Spring orientation must be orthonormal.")
         if np.linalg.det(rotation) <= 0.0:
@@ -77,17 +98,21 @@ class ConcentratedMass:
     center_of_mass: tuple[float, float, float] = (0.0, 0.0, 0.0)
     inertia: tuple[tuple[float, float, float], ...] | None = None
 
+    def _validated_center(self) -> np.ndarray:
+        return _finite_numeric_array(
+            self.center_of_mass, (3,), "Concentrated-mass center_of_mass must contain three finite values."
+        )
+
     def active_dofs(self) -> tuple[str, ...]:
-        rotational = self.inertia is not None or np.any(np.asarray(self.center_of_mass) != 0.0)
+        center = self._validated_center()
+        rotational = self.inertia is not None or np.any(center != 0.0)
         return DOF_ORDER if rotational else TRANSLATION_DOFS
 
     def matrix(self) -> np.ndarray:
         """Return translational or 6x6 spatial inertia at the attachment node."""
         if self.mass <= 0.0 or not np.isfinite(self.mass):
             raise InputValidationError("Concentrated mass must be finite and strictly positive.")
-        center = np.asarray(self.center_of_mass, dtype=float)
-        if center.shape != (3,) or not np.all(np.isfinite(center)):
-            raise InputValidationError("Concentrated-mass center_of_mass must contain three finite values.")
+        center = self._validated_center()
         if self.active_dofs() == TRANSLATION_DOFS:
             return self.mass * np.eye(3)
         inertia = np.zeros((3, 3), dtype=float) if self.inertia is None else np.asarray(self.inertia, dtype=float)
