@@ -32,6 +32,7 @@ def exercise(home):
 
         def open(self, authority, plan_sha, manifest):
             self.delivered = 0
+            self.seconds = 0
             self.time = 0
             self.admission = authority
             self.plan = plan_sha
@@ -61,13 +62,23 @@ def exercise(home):
             trace = get(receipt["trace"])
             trace.update(plan=self.plan, result=key)
             receipt.update(plan=self.plan, result=key, trace=put(trace))
+            if scenario == "duration" and self.delivered == 2:
+                receipt["end_ns"] += 1_000_000_000
+                receipt["charged_s"] = 2
+            self.seconds += receipt["charged_s"]
             self.time = receipt["end_ns"] + 1
             proof = dict(receipt=put(receipt), result=key)
             run = receipt["execution"]
             captured = dict(force=dict(unit="N", available=True, value=20 if scenario == "threshold" else 10))
             if scenario == "raw_mismatch":
                 captured["force"]["value"] = 9
-            evidence = put(dict(id=cid, labels=["force"], values=[captured["force"]["value"]]))
+            components = [dict(key="force", **captured["force"])]
+            if scenario == "foreign_value":
+                components[0]["value"] = 2
+            if scenario == "no_points":
+                components.clear()
+            evidence = put(dict(id=cid, execution=run, plan=self.plan, model=result["model"],
+                                mesh=result["mesh"], components=components))
             packet = put(dict(capture=evidence, id=cid, execution=run, model=result["model"],
                               mesh=result["mesh"], observations=captured))
             roles = dict(capture=evidence, measurements=packet)
@@ -95,12 +106,14 @@ def exercise(home):
             return dict(proof=proof, attestation=put(record))
 
         def close(self, report):
-            return dict(report=report, count=self.delivered, seconds=self.delivered + int(scenario == "aggregate"),
-                        state="closed")
+            if scenario == "closure_abort":
+                raise InterruptedError
+            return put(dict(report=report, count=self.delivered, seconds=self.seconds + int(scenario == "aggregate"),
+                            state="closed"))
 
     log = []
     for scenario in ("valid threshold interrupted live source tree dependencies mesh generator observer oracle "
-                     "substitution missing contradiction aggregate short rollback duplicate raw_mismatch roles").split():
+                     "substitution missing contradiction aggregate short rollback duplicate raw_mismatch roles duration no_points foreign_value closure_abort").split():
         ledger = home / (scenario + ".sqlite")
         plan = dict(original, deadline_ns=1) if scenario == "short" else original
         authority = put(dict(schema="qf-serial/1", protocol=c.digest(Path(serial.__file__).read_bytes()),
@@ -113,10 +126,26 @@ def exercise(home):
         except (c.Invalid, InterruptedError, sqlite3.IntegrityError) as exc:
             actual = "HOLD"
             output = {"reason": str(exc)}
-        expected = {"valid": "EVIDENCE_CONSISTENT", "threshold": "FAIL"}.get(scenario, "HOLD")
+        expected = {"valid": "EVIDENCE_CONSISTENT", "duration": "EVIDENCE_CONSISTENT", "threshold": "FAIL"}.get(scenario, "HOLD")
         c.require(expected == actual, scenario)
-        c.require(channel.delivered == (2 if scenario in ("valid", "aggregate") else 0 if scenario == "short" else 1),
+        c.require(channel.delivered == (2 if scenario in ("valid", "aggregate", "duration", "closure_abort") else 0 if scenario == "short" else 1),
                   "unexpected dispatch")
+        if scenario == "duration":
+            c.require(output["seconds"] == 3 and get(output["closure"])["seconds"] == 3, "cost")
+        if scenario == "closure_abort":
+            with sqlite3.connect(ledger) as db:
+                c.require(db.execute("SELECT COUNT(*) FROM closing WHERE receipt IS NULL").fetchone()[0] == 1,
+                          "missing close intent")
+        if scenario == "interrupted":
+            other = dict(original, batch="different")
+            seal = put(dict(get(authority), plan=put(other)))
+            probe = Channel()
+            try:
+                serial.run(store, seal, put(other), probe, ledger)
+            except sqlite3.IntegrityError:
+                c.require(probe.delivered == 0, "reused interrupted attempt")
+            else:
+                raise AssertionError("foreign batch replay")
         before = channel.delivered
         try:
             serial.run(store, authority, put(plan), channel, ledger)

@@ -53,6 +53,20 @@ def _observation(store, attested, authority, plan, cid, proof, run, spec, seal):
     c.require(raw["execution"] == run["execution"] and raw["id"] == cid, "foreign raw evidence")
     c.require(type(raw["artifacts"]) is dict and raw["artifacts"], "missing raw capture")
     c.require("measurements" in raw["artifacts"] and "capture" in raw["artifacts"], "capture roles")
+    capture = c.fields(c.decode(c.blob(store, raw["artifacts"]["capture"])),
+                       "execution id plan model mesh components")
+    c.require(capture["execution"] == run["execution"] and capture["id"] == cid
+              and capture["plan"] == run["intent_plan"] and capture["model"] == spec["model"]
+              and capture["mesh"] == spec["mesh"], "capture scope")
+    components = capture["components"]
+    c.require(type(components) is list and len(components) == len(spec["criteria"]), "sample cardinality")
+    reduced = {}
+    for component in components:
+        c.fields(component, "key unit value available")
+        key = c.token(component["key"])
+        c.require(key not in reduced, "duplicate sample")
+        reduced[key] = {k: component[k] for k in ("unit", "value", "available")}
+    c.require(c.encode(reduced) == c.encode(record["measurements"]), "inconsistent raw samples")
     packet = c.fields(c.decode(c.blob(store, raw["artifacts"]["measurements"])),
                       "capture execution id model mesh observations")
     c.require(packet["id"] == cid and packet["execution"] == run["execution"]
@@ -123,6 +137,7 @@ def run(store, authority, plan_sha, controller, ledger):
             observed = c.integer(channel.now(plan["clock"]))
             c.require(row["end_ns"] <= stop and row["end_ns"] <= observed <= plan["deadline_ns"],
                       "late or future receipt")
+            row["intent_plan"] = plan_sha
             row["start_ns"] = c.decode(c.blob(store, row["receipt"]))["start_ns"]
             _observation(store, response["attestation"], authority, plan, cid, proof, row, spec, seal)
             row["attestation"] = response["attestation"]
@@ -140,9 +155,15 @@ def run(store, authority, plan_sha, controller, ledger):
         report = dict(schema="qf-serial-report/1", kind=plan["kind"], batch=batch, admission=authority,
                       plan=plan_sha, rows=rows, seconds=seconds, pending=plan["order"][len(rows):],
                       decision="FAIL" if rows[-1]["decision"] == "OUT_OF_LIMIT" else "EVIDENCE_CONSISTENT")
-        closure = c.fields(channel.close(c.digest(c.encode(report))), "report count seconds state")
+        closing = c.digest(c.encode(report))
+        db.execute("CREATE TABLE IF NOT EXISTS closing(batch TEXT PRIMARY KEY, proposal TEXT, receipt TEXT)")
+        db.execute("INSERT INTO closing VALUES (?,?,NULL)", (batch, closing))
+        receipt = channel.close(closing)
+        closure = c.fields(c.decode(c.blob(store, receipt)), "report count seconds state")
+        db.execute("UPDATE closing SET receipt=? WHERE batch=?", (receipt, batch))
         c.require(c.encode(closure) == c.encode(dict(report=c.digest(c.encode(report)), count=len(rows),
                                                    seconds=seconds, state="closed")), "unreconciled aggregate")
+        report["closure"] = receipt
         _persist(db, "reports", report)
         return report
     finally:
