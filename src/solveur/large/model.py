@@ -7,6 +7,8 @@ from typing import Any
 
 import numpy as np
 
+from solveur.large.validation import numeric_array, validate_metadata
+
 
 @dataclass
 class LargeModel:
@@ -28,16 +30,26 @@ class LargeModel:
     verification_profile: str = "engineering"
 
     def __post_init__(self) -> None:
-        self.nodes = np.asarray(self.nodes, dtype=float)
-        self.tet4 = np.asarray(self.tet4, dtype=np.int64)
-        self.material_ids = np.asarray(self.material_ids, dtype=np.int64)
-        self.fixed_nodes = np.asarray(self.fixed_nodes, dtype=np.int64)
-        self.fixed_components = np.asarray(self.fixed_components, dtype=np.int8)
-        self.load_nodes = np.asarray(self.load_nodes, dtype=np.int64)
-        self.load_components = np.asarray(self.load_components, dtype=np.int8)
-        self.load_values = np.asarray(self.load_values, dtype=float)
-        self.analysis = dict(self.analysis or {"type": "linear_static", "method": "cg"})
-        self.units = dict(self.units or {"system": "SI"})
+        self.nodes = numeric_array("nodes", self.nodes)
+        self.tet4 = numeric_array("tet4", self.tet4)
+        self.material_ids = numeric_array("material_ids", self.material_ids)
+        self.fixed_nodes = numeric_array("fixed_nodes", self.fixed_nodes)
+        self.fixed_components = numeric_array("fixed_dofs", self.fixed_components)
+        self.load_nodes = numeric_array("load_nodes", self.load_nodes)
+        self.load_components = numeric_array("load_dofs", self.load_components)
+        self.load_values = numeric_array("load_values", self.load_values)
+        validate_metadata(
+            {
+                "analysis": self.analysis,
+                "units": self.units,
+                "verification_profile": self.verification_profile,
+                "schema_version": self.schema_version,
+                "materials": self.materials,
+                "material_names": self.material_names,
+            }
+        )
+        self.analysis = dict(self.analysis)
+        self.units = dict(self.units)
         self.material_names = tuple(self.material_names)
         self._validate_shapes()
 
@@ -63,13 +75,15 @@ class LargeModel:
             raise ValueError("LargeModel tet4 connectivity must have shape (n_elements, 4).")
         if self.material_ids.shape != (self.element_count,):
             raise ValueError("LargeModel material_ids must have one entry per element.")
-        if self.fixed_nodes.shape != self.fixed_components.shape:
+        if self.fixed_nodes.ndim != 1 or self.fixed_nodes.shape != self.fixed_components.shape:
             raise ValueError("LargeModel fixed_nodes and fixed_components must have same length.")
-        if not (self.load_nodes.shape == self.load_components.shape == self.load_values.shape):
+        if self.load_nodes.ndim != 1 or not (
+            self.load_nodes.shape == self.load_components.shape == self.load_values.shape
+        ):
             raise ValueError("LargeModel load arrays must have the same length.")
-        if np.any(self.tet4 < 0) or np.any(self.tet4 >= max(self.node_count, 1)):
+        if np.any(self.tet4 < 0) or np.any(self.tet4 >= self.node_count):
             raise ValueError("LargeModel tet4 connectivity references invalid node indices.")
-        if np.any(self.material_ids < 0) or np.any(self.material_ids >= max(len(self.material_names), 1)):
+        if np.any(self.material_ids < 0) or np.any(self.material_ids >= len(self.material_names)):
             raise ValueError("LargeModel material_ids reference unknown material names.")
         _check_node_components(self.fixed_nodes, self.fixed_components, self.node_count, "fixed")
         _check_node_components(self.load_nodes, self.load_components, self.node_count, "load")

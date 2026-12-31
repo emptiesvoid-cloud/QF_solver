@@ -10,12 +10,13 @@ from solveur.core.errors import ExitCode
 
 def command_vnv_compare(args: argparse.Namespace) -> int:
     """Compare QF_solver outputs to normalized references and write Markdown evidence."""
-    run = run_vnv_study(args.study, args.output)
+    run = run_vnv_study(args.study, args.output, oracle_sha256=getattr(args, "oracle_sha256", None))
     print(f"VNV {run.status}: {run.study.identifier} - {run.study.title}")
     print(f"automated verdict: {run.automated_verdict}")
     print(f"owner decision: {run.owner_decision}")
     print(f"report: {args.output.resolve() / run.files['report']}")
-    if run.automated_verdict == "FAIL" or run.owner_decision == "rejected":
+    print(f"oracle scope: {run.oracle['scope']}")
+    if run.automated_verdict != "PASS" or run.owner_decision == "rejected":
         return int(ExitCode.QUALIFICATION_REJECTED)
     if args.require_approval and run.owner_decision not in {"accepted", "accepted_with_reservations"}:
         return int(ExitCode.QUALIFICATION_REJECTED)
