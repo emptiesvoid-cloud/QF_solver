@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from copy import deepcopy
 from pathlib import Path
 from time import perf_counter
 from typing import Any, Iterable
 
+from solveur.core.errors import MeshValidationError
+from solveur.core.evidence_status import STATUS_FIELDS
 from solveur.core.router import AnalysisRouter
 from solveur.io.json_reader import JsonModelReader
 from solveur.verification.g06_analytical import evaluate_free_dof_oracle
@@ -92,25 +95,44 @@ class VnvRunner:
                 "use resume=False to execute the case again."
             )
         started = perf_counter()
+        stage = "input"
+        diagnostics: dict[str, Any]
         try:
             model_path = self._model_path(case)
             raw_model = json.loads(model_path.read_text(encoding="utf-8"))
             _apply_model_overrides(raw_model, case.model_overrides)
             model = JsonModelReader().from_dict(raw_model)
-            result_data = AnalysisRouter().solve(model).to_dict()
+            router = AnalysisRouter()
+            stage = "solve"
+            result = router.solve(model)
+            stage = "result"
+            result_data = result.to_dict()
             actual_status = str(result_data.get("status", "FAIL")).upper()
+            summary = result_data.get("qualification_summary", {})
+            evidence = summary.get("evidence_assessment", {})
+            states = [actual_status]
+            for record in (result_data, summary, evidence):
+                states.extend(str(record[k]).upper() for k in STATUS_FIELDS if k in record)
+                if record.get("errors"):
+                    states.append("FAIL")
+                if record.get("warnings"):
+                    states.append("WARNING")
             if case.expected_failure:
                 status = "FAIL"
                 failure_category = "UNEXPECTED_SUCCESS"
                 diagnostics = {"message": "Case was expected to fail but returned a result.", "result_status": actual_status}
-            elif actual_status in {"PASS", "SUCCESS"}:
+            elif all(value in {"PASS", "SUCCESS"} for value in states):
                 status = "PASS"
                 failure_category = None
                 diagnostics = {"result_status": actual_status}
+            elif set(states) <= {"PASS", "SUCCESS", "WARNING"}:
+                status = "BLOCKED"
+                failure_category = "REVIEW_REQUIRED"
+                diagnostics = {"result_status": actual_status, "evidence_states": states}
             else:
                 status = "FAIL"
                 failure_category = "SOLVER_REPORTED_FAILURE"
-                diagnostics = {"result_status": actual_status, "message": result_data.get("message", "")}
+                diagnostics = {"result_status": actual_status, "evidence_states": states, "message": result_data.get("message", "")}
             metrics = _metrics(result_data)
             if status == "PASS" and case.oracle_configuration:
                 oracle = evaluate_free_dof_oracle(raw_model, result_data, dict(case.oracle_configuration))
@@ -122,13 +144,13 @@ class VnvRunner:
                     status = "FAIL"
                     failure_category = "ANALYTICAL_ORACLE_MISMATCH"
         except Exception as exc:  # controlled expected-failure cases deliberately exercise this path
-            if case.expected_failure:
+            if stage == "solve" and _expected_element_failure(case.expected_failure, exc):
                 status = "EXPECTED_FAILURE"
                 failure_category = case.expected_failure
             else:
                 status = "FAIL"
                 failure_category = "UNEXPECTED_EXCEPTION"
-            diagnostics = {"exception_type": type(exc).__name__, "message": str(exc)}
+            diagnostics = {"stage": stage, "exception_type": type(exc).__name__, "message": str(exc)}
             metrics = {}
         case_payload_digest = hashlib.sha256(
             canonical_json(
@@ -176,8 +198,24 @@ class VnvRunner:
         return candidate
 
 
+def _expected_element_failure(expected: str | None, exc: Exception) -> bool:
+    """The executable legacy negative cases request invalid element geometry only."""
+    if expected != "INVALID_ELEMENT" or not isinstance(exc, MeshValidationError):
+        return False
+    cause = getattr(exc.__cause__, "result", None)
+    if cause is not None:
+        return getattr(cause, "reason", None) == "MESH_GEOMETRY_INVALID"
+    # The direct legacy validator predates structured compatibility reasons.
+    # Restrict its fallback to the signed-volume diagnostic of the inverted TET4.
+    return re.fullmatch(
+        r"Mesh validation failed: Element \d+: invalid TET4 signed corner volume -\d\.\d{6}e[+-]\d+\.",
+        str(exc),
+    ) is not None
+
+
 def _metrics(result: dict[str, Any]) -> dict[str, Any]:
-    solver = result.get("solver") if isinstance(result.get("solver"), dict) else {}
+    raw_solver = result.get("solver")
+    solver = raw_solver if isinstance(raw_solver, dict) else {}
     values = {
         "analysis": result.get("analysis"),
         "node_count": result.get("node_count"),
@@ -188,6 +226,7 @@ def _metrics(result: dict[str, Any]) -> dict[str, Any]:
         "residual_norm": solver.get("residual_norm"),
         "relative_residual_norm": solver.get("relative_residual_norm"),
     }
+    json.dumps(values, allow_nan=False)
     values["numerical_fingerprint"] = hashlib.sha256(canonical_json(values).encode("utf-8")).hexdigest()
     return values
 
