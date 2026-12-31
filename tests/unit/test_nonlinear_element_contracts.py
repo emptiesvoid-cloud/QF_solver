@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
@@ -81,9 +83,14 @@ def test_tet10_state_table_uses_selected_nonlinear_quadrature() -> None:
         },
     )
 
+    with pytest.raises(ValueError, match="positive quadrature weights"):
+        initial_material_states(model)
+    model.analysis = replace(model.analysis, parameters={
+        **model.analysis.parameters, "tet10_nonlinear_quadrature": "hammer4",
+    })
     states = initial_material_states(model)
 
-    assert len(states[0]) == 5
+    assert len(states[0]) == 4
 
 
 @pytest.mark.parametrize("element_type", [Tet4Element, Tet10Element])

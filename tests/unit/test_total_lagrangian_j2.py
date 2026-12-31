@@ -75,13 +75,19 @@ def test_total_lagrangian_j2_tet10_code_aster_quadrature_reaches_postprocessing(
             "tet10_nonlinear_quadrature": "code_aster_5",
         },
     )
+    material = VonMisesElastoplasticMaterial(E=1000.0, nu=0.25, yield_stress=5.0, hardening_modulus=100.0)
+    with pytest.raises(ValueError, match="positive quadrature weights"):
+        TotalLagrangianJ2Tet10Element(material, nonlinear_quadrature="code_aster_5")
+    model.analysis = replace(model.analysis, parameters={
+        **model.analysis.parameters, "tet10_nonlinear_quadrature": "hammer4",
+    })
     model = replace(model, loads=[replace(load, value=1.0e-4) for load in model.loads])
 
     result = solve_model(model, enforce_policy=False)
 
     assert result.status == "PASS"
-    assert len(result.element_results[0]["integration_points"]) == 5
-    assert len(result.material_states[0]) == 5
+    assert len(result.element_results[0]["integration_points"]) == 4
+    assert len(result.material_states[0]) == 4
 
 
 @pytest.mark.parametrize("family,expected_entries", [("TET10", 900), ("HEX20", 3600)])

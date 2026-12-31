@@ -100,8 +100,17 @@ def test_quartic_rule():
             assert value == pytest.approx(exact, rel=1e-13, abs=1e-16)
     assert len(Tet10Element(SolidMaterial(210000, 0)).constitutive_integration_rule(coords)) == 4
     j2 = VonMisesElastoplasticMaterial(210000, 0, yield_stress=250)
-    for name, count in (("hammer4", 4), ("code_aster_5", 5)):
-        assert len(Tet10Element(j2, name).constitutive_integration_rule(coords)) == count
+    assert len(Tet10Element(j2, "hammer4").constitutive_integration_rule(coords)) == 4
+    with pytest.raises(ValueError, match="positive quadrature weights"):
+        Tet10Element(j2, "code_aster_5")
+    # The signed rule remains a valid stateless cubic quadrature.
+    signed = Tet10Element.code_aster_integration_rule()
+    assert len(signed) == 5 and signed[0][1] < 0
+    for i, j, k in product(range(4), repeat=3):
+        if i + j + k <= 3:
+            exact = factorial(i) * factorial(j) * factorial(k) / factorial(i+j+k+3)
+            value = sum(w * x**i * y**j * z**k for (_, x, y, z), w in signed)
+            assert value == pytest.approx(exact, rel=1e-13, abs=1e-16)
 
 
 @pytest.mark.parametrize("hardening", [0.0, 3200.0])
