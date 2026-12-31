@@ -5,7 +5,8 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field
 import hashlib
-from typing import Any, TypedDict
+from typing import Any, TypedDict, cast
+from solveur.elements.beam.beam2 import Beam2Element
 
 import numpy as np
 
@@ -467,7 +468,7 @@ class MeshValidator:
                         model.materials[element.material],
                         coordinates=model.nodes[list(element.nodes)],
                     )
-                    ElementRegistry.get(element.type).factory(material).local_frame(
+                    cast(Beam2Element, ElementRegistry.get(element.type).factory(material)).local_frame(
                         model.nodes[list(element.nodes)]
                     )
                 except (KeyError, TypeError, ValueError) as exc:
@@ -713,9 +714,9 @@ class MeshValidator:
             component = node_to_component.get(int(load.node))
             if component is not None:
                 counts[component]["load_count"] += 1
-        for load_index, load in enumerate(model.distributed_loads):
+        for load_index, distributed in enumerate(model.distributed_loads):
             target_components: set[int] = set()
-            for element_index in _distributed_element_indices(load, len(model.elements)):
+            for element_index in _distributed_element_indices(distributed, len(model.elements)):
                 if not _valid_element_index(element_index, len(model.elements)):
                     continue
                 definition = model.elements[element_index]

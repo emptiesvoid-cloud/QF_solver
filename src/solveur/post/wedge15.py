@@ -1,7 +1,7 @@
 """Affine WEDGE15 raw samples, volume averages and direct element-side traces."""
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -29,6 +29,7 @@ def wedge15_result(
     average = average_solid_points(points)
     nodal = []
     for local, (node, natural) in enumerate(zip(nodes, NODES)):
+        natural = cast(tuple[float, float, float], natural)  # reference node triplet
         strain = element.strain_at(coords, local_u, natural)
         stress = element.stress_at(coords, local_u, natural)
         nodal.append({

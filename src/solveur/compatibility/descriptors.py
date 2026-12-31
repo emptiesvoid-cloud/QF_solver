@@ -24,7 +24,7 @@ class ElementCapabilityDescriptor:
     stress_result_recovery: str
     gmsh_mapping: str
     backend_restrictions: tuple[str, ...]
-    route_restrictions: tuple[str, ...]
+    route_restrictions: tuple[str, ...] | str  # BEAM2 historically emits a single string.
     registry_capability_refs: tuple[str, ...]
 
 

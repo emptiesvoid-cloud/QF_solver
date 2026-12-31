@@ -49,7 +49,7 @@ def quality_details(
     if element_type != "HEX20":
         return None
     metrics = MeshQuality.hex20_metrics(coords)
-    warnings: list[str] = []
+    warnings = []
     if metrics["mid_edge_deviation_ratio_max"] > 5.0e-2:
         warnings.append(
             f"Element {index}: curved or misplaced HEX20 midside node; maximum relative "

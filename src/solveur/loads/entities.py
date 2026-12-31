@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from math import isfinite
 from numbers import Integral, Real
-from typing import Any, TypeAlias
+from typing import Any, TypeAlias, Iterable, SupportsFloat, cast
 
 Vector3 = tuple[float, float, float]
 
@@ -192,14 +192,14 @@ def parse_distributed_loads(values: list[dict[str, Any]] | None) -> list[Distrib
     return parsed
 
 
-def _vector(value: object) -> Vector3:
-    return tuple(float(component) for component in value)  # type: ignore[return-value]
+def _vector(value: Iterable[SupportsFloat | str]) -> Vector3:
+    return cast(Vector3, tuple(float(component) for component in value))
 
 
-def _targets(value: object | None) -> tuple[int, ...] | None:
+def _targets(value: Iterable[object] | None) -> tuple[int, ...] | None:
     if value is None or value == "all":
         return None
-    return tuple(_element_index(index) for index in value)  # type: ignore[arg-type]
+    return tuple(_element_index(index) for index in value)
 
 
 def _element_index(value: object) -> int:

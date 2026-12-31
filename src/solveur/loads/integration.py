@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import cast
 import math
 from dataclasses import dataclass
 
@@ -136,8 +137,8 @@ class DistributedLoadIntegrator:
             indices, values = self._merge_contributions(model, dofs, contributions)
         if not np.all(np.isfinite(values)):
             raise InputValidationError("Distributed load assembly produced non-finite nodal values.")
-        resultant = np.zeros(3, dtype=float)
-        moment = np.zeros(3, dtype=float)
+        resultant: np.ndarray = np.zeros(3, dtype=float)
+        moment: np.ndarray = np.zeros(3, dtype=float)
         for element_index, local in contributions:
             local_resultant, local_moment = self._local_balance(model, element_index, local)
             resultant += local_resultant
@@ -238,20 +239,20 @@ class DistributedLoadIntegrator:
                 coords, HEX20_FACES[load.face], None, None, "global",
                 nodal_traction=np.asarray(load.nodal_values, dtype=float),
             )
-        pressure = float(load.value) if load.kind == "pressure" else None
+        pressure = float(cast(float, load.value)) if load.kind == "pressure" else None
         traction = None if pressure is not None else np.asarray(load.value, dtype=float)
         if definition.type == "TET4":
-            return _solid_face_vector(coords, TET4_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, TET4_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "TET10":
-            return _solid_face_vector(coords, TET10_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, TET10_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type in {"HEX8", "HEX8_EAS_EXPERIMENTAL"}:
-            return _solid_face_vector(coords, HEX8_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, HEX8_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "HEX20":
-            return _solid_face_vector(coords, HEX20_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, HEX20_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "WEDGE6":
-            return _solid_face_vector(coords, WEDGE6_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, WEDGE6_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "PYRAMID5":
-            return _solid_face_vector(coords, PYRAMID5_FACES[int(load.face)], traction, pressure, load.coordinate_system)
+            return _solid_face_vector(coords, PYRAMID5_FACES[int(cast(int, load.face))], traction, pressure, load.coordinate_system)
         if definition.type == "MITC4":
             if traction is not None and load.coordinate_system == "local":
                 traction = MITC4Element.local_frame(coords).T @ traction
@@ -279,7 +280,7 @@ class DistributedLoadIntegrator:
         edges = MITC3_EDGES if definition.type == "MITC3" else MITC4_EDGES
         first, second = edges[load.edge]
         length = float(np.linalg.norm(coords[second] - coords[first]))
-        local = np.zeros(len(definition.nodes) * 6, dtype=float)
+        local: np.ndarray = np.zeros(len(definition.nodes) * 6, dtype=float)
         local[6 * first : 6 * first + 3] = 0.5 * length * traction
         local[6 * second : 6 * second + 3] = 0.5 * length * traction
         return local
@@ -297,7 +298,7 @@ class DistributedLoadIntegrator:
         rotation = element.local_frame(coords)
         local_traction = traction if load.coordinate_system == "local" else rotation @ traction
         qx, qy, qz = local_traction
-        local = np.zeros(12, dtype=float)
+        local: np.ndarray = np.zeros(12, dtype=float)
         local[[0, 6]] = 0.5 * length * qx
         local[[1, 7]] = 0.5 * length * qy
         local[[2, 8]] = 0.5 * length * qz
@@ -358,8 +359,8 @@ class DistributedLoadIntegrator:
         definition = model.elements[element_index]
         names = ElementRegistry.get(definition.type).dofs
         width = len(names)
-        resultant = np.zeros(3, dtype=float)
-        moment = np.zeros(3, dtype=float)
+        resultant: np.ndarray = np.zeros(3, dtype=float)
+        moment: np.ndarray = np.zeros(3, dtype=float)
         force_names = ("UX", "UY", "UZ")
         moment_names = ("RX", "RY", "RZ")
         for local_node, node in enumerate(definition.nodes):
@@ -376,7 +377,7 @@ class DistributedLoadIntegrator:
 
 
 def _tet10_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndarray:
-    local = np.zeros(30, dtype=float)
+    local: np.ndarray = np.zeros(30, dtype=float)
     for point, weight in tetra_duffy_rule(5):
         shape = Tet10Element.shape_functions(point)
         derivatives = Tet10Element.shape_derivatives_reference(point)
@@ -390,7 +391,7 @@ def _tet10_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
 
 def _hex8_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndarray:
     require_positive_jacobian(coords)
-    local = np.zeros(24, dtype=float)
+    local: np.ndarray = np.zeros(24, dtype=float)
     for point in Hex8Element.integration_points:
         weight = 1.0
         shape = Hex8Element.shape_functions(point)
@@ -410,7 +411,7 @@ def _hex20_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
     if force_density.shape != (3,) or not np.all(np.isfinite(force_density)):
         raise InputValidationError("HEX20 body load requires three finite force-density components.")
     require_positive_jacobian(coords)
-    local = np.zeros(60, dtype=float)
+    local: np.ndarray = np.zeros(60, dtype=float)
     for point, weight in zip(Hex20Element.integration_points, Hex20Element.integration_weights):
         shape = Hex20Element.shape_functions(point)
         with np.errstate(over="ignore", invalid="ignore", under="ignore"):
@@ -426,7 +427,7 @@ def _hex20_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndar
 
 
 def _wedge6_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndarray:
-    local = np.zeros(18, dtype=float)
+    local: np.ndarray = np.zeros(18, dtype=float)
     for point, weight, _, determinant in Wedge6Element.integration_data(coords):
         shape = Wedge6Element.shape_functions(point)
         for node, value in enumerate(shape):
@@ -435,7 +436,7 @@ def _wedge6_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.nda
 
 
 def _pyramid5_body_vector(coords: np.ndarray, force_density: np.ndarray) -> np.ndarray:
-    local = np.zeros(15, dtype=float)
+    local: np.ndarray = np.zeros(15, dtype=float)
     for point, weight, _, determinant in Pyramid5Element.integration_data(coords):
         shape = Pyramid5Element.shape_functions(point)
         for node, value in enumerate(shape):
@@ -529,8 +530,8 @@ def _quad8_shape_data(xi: float, eta: float) -> tuple[np.ndarray, np.ndarray]:
     """Return QUAD8 shape functions and derivatives in edge-node order."""
     point = np.asarray((xi, eta), dtype=float)
     signs = np.asarray(((-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)))
-    shape = np.zeros(8, dtype=float)
-    derivatives = np.zeros((8, 2), dtype=float)
+    shape: np.ndarray = np.zeros(8, dtype=float)
+    derivatives: np.ndarray = np.zeros((8, 2), dtype=float)
     for index, sign in enumerate(signs):
         factors = 1.0 + sign * point
         product = float(np.prod(factors))
@@ -554,7 +555,7 @@ def _mitc4_surface_vector(
     traction: np.ndarray | None,
     pressure: float | None,
 ) -> np.ndarray:
-    local = np.zeros(24, dtype=float)
+    local: np.ndarray = np.zeros(24, dtype=float)
     point = 1.0 / math.sqrt(3.0)
     for xi, eta in ((-point, -point), (point, -point), (point, point), (-point, point)):
         shape, derivatives = MITC4Element.shape_functions(xi, eta)
@@ -576,7 +577,7 @@ def _mitc3_surface_vector(
     pressure: float | None,
 ) -> np.ndarray:
     """Return the exact consistent vector for a constant load on a flat TRI3."""
-    local = np.zeros(18, dtype=float)
+    local: np.ndarray = np.zeros(18, dtype=float)
     area_vector = 0.5 * np.cross(coords[1] - coords[0], coords[2] - coords[0])
     area = float(np.linalg.norm(area_vector))
     if area <= 1.0e-14:
@@ -597,12 +598,12 @@ def load_balance(model: FiniteElementModel, dofs: DofManager, vector: np.ndarray
         forces = values.reshape(node_count, 3)
         return np.sum(forces, axis=0), np.sum(np.cross(model.nodes, forces), axis=0)
 
-    indices = np.full((node_count, len(DOF_ORDER)), -1, dtype=int)
+    indices: np.ndarray = np.full((node_count, len(DOF_ORDER)), -1, dtype=int)
     for (node, name), index in dofs._indices.items():
         if 0 <= node < node_count:
             indices[node, DOF_ORDER.index(name)] = index
     active = indices >= 0
-    components = np.zeros((node_count, len(DOF_ORDER)), dtype=float)
+    components: np.ndarray = np.zeros((node_count, len(DOF_ORDER)), dtype=float)
     components[active] = values[indices[active]]
     forces = components[:, :3]
     couples = components[:, 3:]

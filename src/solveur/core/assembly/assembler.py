@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from typing import Protocol, cast
+from solveur.core.model import ElementDefinition
+from solveur.elements.registry import ElementProtocol
+from solveur.elements.shell.mitc3 import Mitc3ShellElement
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix
 from time import perf_counter
@@ -24,6 +28,10 @@ from solveur.materials.factory import MaterialFactory
 from solveur.materials.solid_routes import require_linear_solid_response
 
 
+class _MassElement(Protocol):
+    def mass(self, coords: np.ndarray) -> np.ndarray: ...
+
+
 class GlobalAssembler:
     """Assemble sparse stiffness matrices and load vectors."""
 
@@ -34,7 +42,7 @@ class GlobalAssembler:
         self.last_diagnostics: dict[str, object] = {}
         self.last_load_diagnostics: dict[str, object] = {}
         self.last_load_vectors: list[np.ndarray] = []
-        self.last_load_vector = np.zeros(0, dtype=float)
+        self.last_load_vector: np.ndarray = np.zeros(0, dtype=float)
 
     def assemble_stiffness(
         self,
@@ -118,7 +126,7 @@ class GlobalAssembler:
         stiffness_accumulator = SparseCsrAccumulator((dofs.ndof, dofs.ndof))
         mass_accumulator = SparseCsrAccumulator((dofs.ndof, dofs.ndof))
         material_cache: dict[str, object] = {}
-        element_cache: dict[tuple[str, str], object] = {}
+        element_cache: dict[tuple[str, str], ElementProtocol] = {}
         total_entries = 0
         peak_chunk_entries = 0
         chunk_count = 0
@@ -248,8 +256,8 @@ class GlobalAssembler:
                 vector[global_index] = value
                 vectors.append(vector)
             component = DOF_ORDER.index(load_dof)
-            force = np.zeros(3, dtype=float)
-            couple = np.zeros(3, dtype=float)
+            force: np.ndarray = np.zeros(3, dtype=float)
+            couple: np.ndarray = np.zeros(3, dtype=float)
             if component < 3:
                 force[component] = value
             else:
@@ -269,8 +277,8 @@ class GlobalAssembler:
                 }
             )
         integrator = DistributedLoadIntegrator()
-        for offset, load in enumerate(model.distributed_loads, start=len(model.loads)):
-            integrated = integrator.integrate_sparse(model, dofs, load, offset)
+        for offset, distributed in enumerate(model.distributed_loads, start=len(model.loads)):
+            integrated = integrator.integrate_sparse(model, dofs, distributed, offset)
             total[integrated.indices] += integrated.values
             if keep_vectors:
                 vector = np.zeros(dofs.ndof, dtype=float)
@@ -340,7 +348,7 @@ class GlobalAssembler:
         )
         accumulator = SparseCsrAccumulator((dofs.ndof, dofs.ndof))
         material_cache: dict[str, object] = {}
-        element_cache: dict[tuple[str, str], object] = {}
+        element_cache: dict[tuple[str, str], ElementProtocol] = {}
         total_entries = 0
         peak_chunk_entries = 0
         chunk_count = 0
@@ -445,18 +453,18 @@ class GlobalAssembler:
         self,
         model: FiniteElementModel,
         dofs: DofManager,
-        definitions: list[AssemblyElementPlan],
+        definitions: tuple[AssemblyElementPlan, ...],
         matrix_name: str,
         *,
         material_cache: dict[str, object],
-        element_cache: dict[tuple[str, str], object],
+        element_cache: dict[tuple[str, str], ElementProtocol],
         factorized_actions: list[FactorizedMitc3ElementAction] | None = None,
     ) -> tuple[csr_matrix, int, float, float]:
         entry_count = sum(definition.entry_count for definition in definitions)
         index_dtype = _assembly_index_dtype(dofs.ndof)
-        rows = np.empty(entry_count, dtype=index_dtype)
-        cols = np.empty(entry_count, dtype=index_dtype)
-        values = np.empty(entry_count, dtype=float)
+        rows: np.ndarray = np.empty(entry_count, dtype=index_dtype)
+        cols: np.ndarray = np.empty(entry_count, dtype=index_dtype)
+        values: np.ndarray = np.empty(entry_count, dtype=float)
         offset = 0
         kernel_started = perf_counter()
         for entry in definitions:
@@ -486,7 +494,7 @@ class GlobalAssembler:
             if factorized_actions is not None:
                 if matrix_name != "stiffness" or definition.type != "MITC3":
                     raise InputValidationError("Factorized actions are supported only for MITC3 stiffness assembly.")
-                local, q_r, complement_stiffness = element.stiffness_factorized(coords)
+                local, q_r, complement_stiffness = cast(Mitc3ShellElement, element).stiffness_factorized(coords)
                 factorized_actions.append(
                     FactorizedMitc3ElementAction(
                         global_dofs=np.asarray(edofs, dtype=int).copy(),
@@ -496,7 +504,7 @@ class GlobalAssembler:
                     )
                 )
             else:
-                local = self._element_stiffness(element, entry) if matrix_name == "stiffness" else element.mass(coords)
+                local = self._element_stiffness(element, entry) if matrix_name == "stiffness" else cast(_MassElement, element).mass(coords)
             local_size = edofs.size
             next_offset = offset + local_size**2
             rows[offset:next_offset] = np.repeat(edofs, local_size)
@@ -517,15 +525,15 @@ class GlobalAssembler:
         definitions: tuple[AssemblyElementPlan, ...],
         *,
         material_cache: dict[str, object],
-        element_cache: dict[tuple[str, str], object],
+        element_cache: dict[tuple[str, str], ElementProtocol],
     ) -> tuple[csr_matrix, csr_matrix, int, float, float]:
         """Build stiffness and mass chunks with one row/column motif."""
         entry_count = sum(entry.entry_count for entry in definitions)
         index_dtype = _assembly_index_dtype(dofs.ndof)
-        rows = np.empty(entry_count, dtype=index_dtype)
-        cols = np.empty(entry_count, dtype=index_dtype)
-        stiffness_values = np.empty(entry_count, dtype=float)
-        mass_values = np.empty(entry_count, dtype=float)
+        rows: np.ndarray = np.empty(entry_count, dtype=index_dtype)
+        cols: np.ndarray = np.empty(entry_count, dtype=index_dtype)
+        stiffness_values: np.ndarray = np.empty(entry_count, dtype=float)
+        mass_values: np.ndarray = np.empty(entry_count, dtype=float)
         offset = 0
         kernel_started = perf_counter()
         for entry in definitions:
@@ -552,7 +560,7 @@ class GlobalAssembler:
             if not hasattr(element, "mass"):
                 raise InputValidationError(f"Element {definition.type} does not provide a mass matrix.")
             local_stiffness = np.asarray(element.stiffness(coords), dtype=float)
-            local_mass = np.asarray(element.mass(coords), dtype=float)
+            local_mass = np.asarray(cast(_MassElement, element).mass(coords), dtype=float)
             edofs = entry.global_dofs
             local_size = edofs.size
             next_offset = offset + local_size**2
@@ -618,7 +626,7 @@ class GlobalAssembler:
             if budget <= 0:
                 raise InputValidationError("assembly_memory_budget_mb must be positive.")
         exceeded = budget is not None and estimate > budget
-        if exceeded:
+        if exceeded and budget is not None:
             message = (
                 "Estimated sparse assembly chunk memory exceeds assembly_memory_budget_mb: "
                 f"estimated={estimate / 1024**2:.1f} MiB, budget={budget / 1024**2:.1f} MiB."
@@ -629,7 +637,7 @@ class GlobalAssembler:
         return estimate, budget, exceeded
 
     @staticmethod
-    def _local_entry_count(definition: object) -> int:
+    def _local_entry_count(definition: ElementDefinition) -> int:
         spec = ElementRegistry.get(definition.type)
         local_dof_count = len(definition.nodes) * len(spec.dofs)
         return local_dof_count**2

@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol, Iterable, cast
 
 import numpy as np
 
-from solveur.core.dofs import TRANSLATION_DOFS
+from solveur.core.dofs import TRANSLATION_DOFS, DofManager
 from solveur.core.model import FiniteElementModel
 from solveur.mesh.wedge15 import has_prism, require_model
 
@@ -138,10 +138,16 @@ def _prism_fields(result: object, model: FiniteElementModel) -> list[str]:
     return fields
 
 
+class _Displaced(Protocol):
+    dofs: DofManager
+    displacements: np.ndarray
+
+
 def _displacement_vectors(result: object, model: FiniteElementModel) -> np.ndarray:
-    dofs = result.dofs
-    values = np.asarray(result.displacements, dtype=float)
-    vectors = np.zeros((model.node_count, 3), dtype=float)
+    state = cast(_Displaced, result)  # guarded by write()
+    dofs = state.dofs
+    values = np.asarray(state.displacements, dtype=float)
+    vectors: np.ndarray = np.zeros((model.node_count, 3), dtype=float)
     for node in range(model.node_count):
         for component, dof in enumerate(TRANSLATION_DOFS):
             if dofs.has(node, dof):
@@ -255,7 +261,7 @@ def _nodal_result_map(result: object) -> dict[int, dict[str, Any]]:
     return mapped
 
 
-def _array(values: object) -> str:
+def _array(values: Iterable[object]) -> str:
     array = np.asarray(list(values) if not isinstance(values, np.ndarray) else values)
     if array.size == 0:
         return ""
