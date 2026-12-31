@@ -9,6 +9,7 @@ from dataclasses import replace
 from zipfile import BadZipFile
 from copy import deepcopy
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 import numpy as np
@@ -226,7 +227,7 @@ def _metadata(model: LargeModel) -> dict[str, Any]:
     }
 
 
-def _h5py() -> object:
+def _h5py() -> ModuleType:
     try:
         import h5py
     except ImportError as exc:

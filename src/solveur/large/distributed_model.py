@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -141,7 +141,7 @@ def load_distributed_large_model(
             start, stop = _partition_range(global_element_count, comm.rank, comm.size)
             global_tet4 = np.asarray(handle["tet4"][start:stop], dtype=np.int64)
             material_ids = np.asarray(handle["material_ids"][start:stop], dtype=np.int64)
-            global_element_ids = np.arange(start, stop, dtype=np.int64)
+            global_element_ids: np.ndarray = np.arange(start, stop, dtype=np.int64)
             strategy = str(partition_strategy).lower()
             partition_details: dict[str, Any]
             if strategy == "graph":
@@ -202,7 +202,8 @@ def load_distributed_large_model(
                 "loads_owned_by_dof_range": True,
                 "fixed_kept_for_element_halo_or_dof_owner": True,
             }
-            local_tet4 = np.searchsorted(global_node_ids, global_tet4)
+            # The partition supplies a 2-D connectivity array, never a scalar query.
+            local_tet4 = cast(np.ndarray, np.searchsorted(global_node_ids, global_tet4))
             return DistributedLargeModel(
                 nodes=nodes,
                 tet4=local_tet4,
@@ -275,7 +276,7 @@ def inspect_distributed_large_model(
         load_counts=local_load_counts,
         partition_details=model.partition_details,
     )
-    errors = (f"{invalid} TET4 elements have invalid signed volume.",) if invalid else ()
+    errors: tuple[str, ...] = (f"{invalid} TET4 elements have invalid signed volume.",) if invalid else ()
     if global_min is None:
         errors += ("Non-finite or unavailable global signed volume minimum.",)
     warnings = ("No fixed degree of freedom is defined; solve may be singular.",) if global_fixed_count == 0 else ()
@@ -298,7 +299,7 @@ def inspect_distributed_large_model(
         "local_halo_node_counts": halo_node_counts,
         "max_halo_node_count": int(max(halo_node_counts)) if halo_node_counts else 0,
         "halo_node_ratio_max": float(max(halo_node_counts) / max(node_counts))
-        if node_counts and max(node_counts)
+        if node_counts and max(node_counts) != 0
         else 0.0,
         "mpi_communication": communication,
         "replicated_connectivity": False,
