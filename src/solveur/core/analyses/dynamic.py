@@ -18,6 +18,7 @@ from solveur.core.analyses.dynamic_checkpoint import (
     DynamicCheckpointStore,
 )
 from solveur.core.analyses.dynamic_controls import (
+    initial_state_entries,
     NEWMARK_DEFAULT_DT,
     NEWMARK_DEFAULT_STEPS,
     component_load_factors,
@@ -593,29 +594,15 @@ def _initial_vector(
     """
     vector = np.zeros(dofs.ndof, dtype=float)
     fixed_set = {int(item) for item in fixed_indices} if fixed_indices is not None else set()
-    if not isinstance(entries, list):
-        raise InputValidationError("Initial conditions must be provided as a list of {node, dof, value} entries.")
-    for position, entry in enumerate(entries):
-        if not isinstance(entry, dict):
-            raise InputValidationError(
-                f"Initial-condition entry {position} must be an object with node, dof and value."
-            )
-        missing = {"node", "dof", "value"}.difference(entry)
-        if missing:
-            names = ", ".join(sorted(missing))
-            raise InputValidationError(f"Initial-condition entry {position} is missing required field(s): {names}.")
+    for position, ((node, dof), value) in enumerate(initial_state_entries(entries, field_name).items()):
         try:
-            node = int(entry["node"])
-            value = float(entry["value"])
-            if not np.isfinite(value):
-                raise ValueError("value must be finite")
-            index = dofs.index(node, entry["dof"])
-        except (TypeError, ValueError, OverflowError, KeyError) as exc:
+            index = dofs.index(node, dof)
+        except (TypeError, ValueError, KeyError) as exc:
             raise InputValidationError(f"Invalid initial-condition entry {position}: {exc}.") from exc
         if index in fixed_set and value != 0.0:
             raise InputValidationError(
                 f"{field_name} entry {position} sets a nonzero value on fixed DOF "
-                f"{entry['node']}:{entry['dof']}; constrained initial states must be zero."
+                f"{node}:{dof}; constrained initial states must be zero."
             )
         vector[index] = value
     return vector

@@ -9,6 +9,7 @@ from typing import Any, Mapping, SupportsFloat, cast
 
 import numpy as np
 
+from solveur.core.dofs import normalize_dof_name
 from solveur.core.errors import InputValidationError
 
 
@@ -124,11 +125,47 @@ def _finite_factor(value: object) -> bool:
         return False
 
 
+def initial_state_entries(entries: object, field_name: str) -> dict[tuple[int, str], float]:
+    """Resolve named and numeric aliases before flattening or mapping to active DOFs."""
+    if not isinstance(entries, list):
+        raise InputValidationError("Initial conditions must be provided as a list of {node, dof, value} entries.")
+    state: dict[tuple[int, str], float] = {}
+    for position, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise InputValidationError(f"Initial-condition entry {position} must be an object with node, dof and value.")
+        missing = {"node", "dof", "value"}.difference(entry)
+        if missing:
+            names = ", ".join(sorted(missing))
+            raise InputValidationError(f"Initial-condition entry {position} is missing required field(s): {names}.")
+        try:
+            raw_node, dof, raw_value = entry["node"], entry["dof"], entry["value"]
+            if isinstance(raw_node, bool) or not isinstance(raw_node, (int, np.integer)) or raw_node < 0:
+                raise ValueError("node must be a nonnegative integer")
+            if not isinstance(dof, str):
+                if isinstance(dof, bool) or not isinstance(dof, (int, np.integer)) or dof < 0:
+                    raise ValueError("dof must be a name or nonnegative integer")
+                dof = int(dof)
+            if not _finite_factor(raw_value):
+                raise ValueError("value must be finite and real")
+            key = (int(raw_node), normalize_dof_name(dof))
+            value = float(raw_value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise InputValidationError(f"Invalid initial-condition entry {position}: {exc}.") from exc
+        if key in state and state[key] != value:
+            raise InputValidationError(f"Conflicting {field_name} at entry {position} for {key}.")
+        state[key] = value
+    return state
+
+
 def validate_newmark_declarations(
     parameters: Mapping[str, Any], nested: Mapping[str, Any] | None = None,
 ) -> None:
     """Check time and load scalars before flattening and again on mutable input."""
     sources = (parameters,) if nested is None else (parameters, nested)
+    for field in ("initial_velocities", "initial_displacements"):
+        if nested is not None and field in parameters and field in nested:
+            if initial_state_entries(parameters[field], field) != initial_state_entries(nested[field], field):
+                raise InputValidationError(f"Conflicting Newmark declarations for {field}.")
     for keys in (
         ("time_step", "dt"), ("steps", "time_steps"), ("newmark_beta",), ("newmark_gamma",),
         ("load_frequency_hz",), ("pulse_duration",), ("chirp_start_hz",), ("chirp_end_hz",), ("chirp_duration",),
