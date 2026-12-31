@@ -41,7 +41,7 @@ class SpringDefinition:
         if local.shape != expected:
             raise InputValidationError(f"Spring stiffness matrix must have shape {expected}.")
         local = passive_matrix(local, "Spring stiffness matrix")
-        basis = np.zeros((6, len(self.dofs)), dtype=float)
+        basis: np.ndarray = np.zeros((6, len(self.dofs)), dtype=float)
         rotation = self.rotation_matrix()
         for column, name in enumerate(self.dofs):
             component = DOF_ORDER.index(name)
@@ -101,7 +101,7 @@ class ConcentratedMass:
                 [-center[1], center[0], 0.0],
             ]
         )
-        matrix = np.zeros((6, 6), dtype=float)
+        matrix: np.ndarray = np.zeros((6, 6), dtype=float)
         matrix[:3, :3] = self.mass * np.eye(3)
         matrix[:3, 3:] = -self.mass * skew
         matrix[3:, :3] = self.mass * skew
@@ -149,7 +149,7 @@ class RotatingDisk:
         axis = np.asarray(self.axis_global, dtype=float)
         inertia = self.diametral_inertia * (np.eye(3) - np.outer(axis, axis))
         inertia += self.polar_inertia * np.outer(axis, axis)
-        matrix = np.zeros((6, 6), dtype=float)
+        matrix: np.ndarray = np.zeros((6, 6), dtype=float)
         matrix[:3, :3] = self.mass * np.eye(3)
         matrix[3:, 3:] = inertia
         return matrix
@@ -158,7 +158,7 @@ class RotatingDisk:
         """Return the unit-speed rotational gyroscopic block (Omega excluded)."""
         x, y, z = self.axis_global
         cross = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]], dtype=float)
-        matrix = np.zeros((6, 6), dtype=float)
+        matrix: np.ndarray = np.zeros((6, 6), dtype=float)
         matrix[3:, 3:] = -self.polar_inertia * cross
         return matrix
 
