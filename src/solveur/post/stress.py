@@ -688,7 +688,7 @@ class StressPostProcessor:
         if isinstance(material, LaminateShellMaterial):
             center_point["ply_results"] = ply_results
             result["ply_results"] = ply_results
-            sections = _laminate_section_results(ply_results)
+            sections = _laminate_section_results(ply_results, material, membrane_strain, curvature)
             center_point["shell_sections"] = sections
             result["shell_sections"] = sections
             if source_material.reference_direction is not None:
@@ -768,7 +768,7 @@ class StressPostProcessor:
         if isinstance(material, LaminateShellMaterial):
             center_point["ply_results"] = ply_results
             result["ply_results"] = ply_results
-            sections = _laminate_section_results(ply_results)
+            sections = _laminate_section_results(ply_results, material, membrane_strain, curvature)
             center_point["shell_sections"] = sections
             result["shell_sections"] = sections
             if source_material.reference_direction is not None:
