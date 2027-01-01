@@ -6,10 +6,11 @@ import pytest
 import numpy as np
 
 from solveur.api import solve_model
-from solveur.core.errors import InputValidationError
+from solveur.core.errors import InputValidationError, NonlinearFailureReason, NumericalConvergenceError
 from solveur.core.geometric_assembly import build_total_lagrangian_assembly
 from solveur.core.model import FiniteElementModel
 from solveur.core.nonlinear import NonlinearStaticSolver
+from solveur.core.nonlinear.state import NonlinearStateTransaction
 from solveur.elements.solid.total_lagrangian_j2 import (
     TotalLagrangianJ2Hex20Element,
     TotalLagrangianJ2Hex8Element,
@@ -49,12 +50,42 @@ def test_total_lagrangian_j2_uses_common_newton_and_objective_postprocessing(
 
 
 @pytest.mark.parametrize("family", ["TET10", "HEX20"])
-def test_total_lagrangian_j2_supports_high_order_element_families(family: str) -> None:
+def test_total_lagrangian_j2_supports_high_order_element_families(
+    family: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
     model = _high_order_model(family)
     model.analysis = replace(
         model.analysis,
         parameters={**model.analysis.parameters, "kinematics": "total_lagrangian_j2", "load_steps": 3},
     )
+
+    if family == "TET10":
+        rollback = NonlinearStateTransaction.rollback
+        restored_loads: list[float] = []
+
+        def observe_rollback(transaction: NonlinearStateTransaction) -> None:
+            accepted = transaction.accepted_digest
+            rollback(transaction)
+            assert transaction.trial_state is None
+            assert transaction.accepted_digest == accepted
+            restored_loads.append(transaction.accepted_state.load_factor)
+
+        with monkeypatch.context() as context:
+            context.setattr(NonlinearStateTransaction, "rollback", observe_rollback)
+            with pytest.raises(NumericalConvergenceError, match="Invalid TET10 Jacobian .*NONPOSITIVE") as exc:
+                solve_model(model, enforce_policy=False)
+        assert restored_loads == pytest.approx([2.0 / 3.0])
+        assert exc.value.reason is NonlinearFailureReason.INVALID_ELEMENT
+        assert exc.value.diagnostics["element_index"] == 0
+        assert exc.value.diagnostics["element_type"] == "TET10"
+
+        # Exercise the original first two absolute targets (1/3 and 2/3 N)
+        # without requiring the inadmissible 1 N path to succeed.
+        model = replace(
+            model,
+            loads=[replace(load, value=load.value * (2.0 / 3.0)) for load in model.loads],
+            analysis=replace(model.analysis, parameters={**model.analysis.parameters, "load_steps": 2}),
+        )
 
     result = solve_model(model, enforce_policy=False)
 
@@ -63,6 +94,19 @@ def test_total_lagrangian_j2_supports_high_order_element_families(family: str) -
     assert result.element_results[0]["type"] == f"{family}_TOTAL_LAGRANGIAN_J2"
     assert result.element_results[0]["equivalent_plastic_strain"] > 0.0
     assert len(result.element_results[0]["integration_points"]) > 1
+    if family == "TET10":
+        steps = result.solver["steps"]
+        assert [step["load_factor"] for step in steps] == [0.5, 1.0]
+        assert all(step["relative_residual"] < 1.0e-7 for step in steps)
+        assert len(result.material_states[0]) == 4
+        assert all(state["equivalent_plastic_strain"] > 0.0 for state in result.material_states[0])
+        assert result.audit is not None
+        reactions = next(vector for vector in result.audit.vectors if vector["name"] == "reactions")
+        nodal = np.zeros_like(result.displacements)
+        for entry in reactions["nonzero_entries"]:
+            nodal[entry["index"]] = entry["value"]
+        balanced = nodal.reshape(-1, 3).sum(axis=0) + np.array([2.0 / 3.0, 0.0, 0.0])
+        np.testing.assert_allclose(balanced, 0.0, atol=1.0e-7)
 
 
 def test_total_lagrangian_j2_tet10_code_aster_quadrature_reaches_postprocessing() -> None:
