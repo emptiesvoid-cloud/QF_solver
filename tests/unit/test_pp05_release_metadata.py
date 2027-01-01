@@ -50,7 +50,10 @@ def test_028_changelog_is_structured_released_and_bounded() -> None:
 def test_security_policy_identifies_current_and_older_release_channels() -> None:
     security = _text("SECURITY.md")
     assert "Latest published release" in security
-    assert "Current `0.3.1` release" in security
+    published = RELEASE_INTENT.published
+    assert f"Current `{published}` release" in security
+    assert f"Current release: `{published}` / `v{published}`" in security
+    assert f"Current `{RELEASE_INTENT.candidate}` release" not in security
     assert "Older releases" in security
     assert "0.2.7 = supported" not in security
     assert "best-effort basis" in security
