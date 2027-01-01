@@ -7,7 +7,7 @@ A successful comparison establishes a specific claim about the supplied records.
 ## Reading a study
 
 ```python
-from solveur.api import run_vnv_study
+from qf_solver import run_vnv_study
 
 result = run_vnv_study("study.json", "new-output")
 print(result.automated_verdict, result.owner_decision, result.status)
