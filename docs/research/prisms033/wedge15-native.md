@@ -1,9 +1,8 @@
 # WEDGE15 in the native static solver
 
 **Development branch only.** The input and output interfaces are experimental.
-The native physical pilot N1 awaits separate admission. The results below come
-from the isolated kernel and the research assembly. They carry no release or
-qualification status.
+The kernel and research assembly results below have since been supplemented
+by native development checks. Official qualification is pending.
 
 ## Inspect an input without running a physical analysis
 
@@ -168,10 +167,14 @@ the native 18-point rule underestimated the **squared** L² error by 12.19%.
 Use independently integrated errors on the actual meshes, such as the
 Duffy rules with four and five Gauss points per parameter used in M2.
 
-N1 must still compare the native scatter, force vectors, constraint
-reduction, solved states, equilibrium, recovery and exports with the
-archived measurements. No performance comparison or general validation
-follows from these software checks.
+N1 covered six native cases. N2 verified six of eight cases. Its original
+P6 and P8 evidence capture failures remain recorded. The separate N2b
+checks on 2ca3dbba verified the prescribed interface work and the oblique
+face loads and exports. These results apply to the tested affine meshes
+and direct linear isotropic statics only. The route remains experimental.
+The diagnostic WEDGE15_NATIVE_PENDING refers to the pending admission.
+No result here establishes mass, dynamics, nonlinear response or support
+for curved elements.
 
 ## Coordinates in recovered results
 

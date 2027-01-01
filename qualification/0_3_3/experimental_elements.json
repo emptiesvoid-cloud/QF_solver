@@ -1,0 +1,33 @@
+{
+  "version": "0.3.3",
+  "experimental_elements": [
+    {
+      "family": "WEDGE15",
+      "maturity": "EXPERIMENTAL",
+      "qualification": "NOT_FORMALLY_QUALIFIED",
+      "geometry": "AFFINE_CLASS_A",
+      "nodes": 15,
+      "dofs": [
+        "UX",
+        "UY",
+        "UZ"
+      ],
+      "analyses": [
+        "linear_static"
+      ],
+      "method": "direct",
+      "materials": [
+        "isotropic_3d"
+      ],
+      "faces": [
+        "TRI6",
+        "TRI6",
+        "QUAD8",
+        "QUAD8",
+        "QUAD8"
+      ],
+      "mass": "none",
+      "legacy_capability_refs": []
+    }
+  ]
+}
