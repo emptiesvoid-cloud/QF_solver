@@ -72,6 +72,10 @@ def worker(name, plan_hash):
             "worker import origin")
     profile = stage["selection"].get("profile")
     omissions = profiles[profile].get("optional_skips", {}) if profile else {}
+    if name == "approved-fem" and any(n.startswith("tests/integration/test_wedge15_pilot.py::")
+                                      for n in selections[name]):
+        from qf_cicd_ph.reference import run_approved
+        return run_approved(source, stage, selections[name], omissions, scratch)
     return run_tests(selections[name], omissions, name, scratch)
 
 

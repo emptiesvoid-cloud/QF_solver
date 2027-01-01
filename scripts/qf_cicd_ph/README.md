@@ -37,7 +37,7 @@ The inner reader is not a stand-alone decision path. Any exception, missing
 field or interrupted transaction holds the result. Never restart the solver
 as a response to an evidence failure.
 
-The only admitted preparation adapter is tet4-shear-free-ux/1. It checks a
+The initial preparation adapter is tet4-shear-free-ux/1. It checks a
 one-cell SI shear problem using a rational oracle, separate support and
 free residual scales, archived arrays, field exports and the controller
 receipts. The ledger references the original cost without charging it again.
@@ -50,11 +50,50 @@ retains both symmetry tests under distinct keys. It requires separate
 admission before use. The original failed rank remains failed.
 
 The optional operands module prepares separate observer derivatives by
-inserting a capture at the start of the named comparison function. A future
+inserting a capture at the start of the named comparison function. The supervising
 controller must provide the recorder in the isolated worker namespace,
 authenticate its index independently and enforce the original units,
 sampling and model contract. The two arrays are checked point by point
 against the original reference-side tolerance. An aggregate maximum alone
 cannot establish that result. Once an upstream cast has erased types, this
-reader cannot reconstruct them. No generated derivative has been run on
-a physical model here. No historical failure is promoted by this code.
+reader cannot reconstruct them. The ledger never promotes a historical failure.
+
+## Queue and native control
+
+Use `programme.build` with an independently pinned request, source tree,
+Git identities and a complete ordered catalogue. Bind the input bytes,
+generator tests, observer code, contract, units, rules, support and
+resource limits to the queue. An identical input file can serve multiple
+proposals. Each still needs its own rank, witness, intent and charge.
+
+A supervised process calls `programme.receive` once for its registered
+selector. It requires the queue digest in the authorized manifest, the
+exact wrapper and working tree, and a fresh rank directory with a recorded
+intent. Each rank runs in its own interpreter. The adapter must supply the
+sealed common module, pinned external files and both process guards.
+The generator path checks the original pytest item and a separate trace.
+The comparison path records numeric operands and preserves native
+predicates. The G1 observer keeps separate symmetry checks. Review the
+original checks wherever the evidence contains no numeric pair.
+
+Use `programme.reconcile` from the independent controller with the
+externally trusted manifest and final receipt digests, mandate, dependency
+digest, reviewer, complete order and durable ledger. It rereads both
+process receipts, charges, raw data, units and checks. A historical subset
+requires explicit pilot mode, records missing proposals and can only yield
+PILOT_ONLY. A complete queue can yield COMPLETE_FOR_REVIEW. Neither result
+is certification. Never reissue a consumed attempt after an exception.
+A new authorization must identify any new work and the previous stop.
+
+`programme.replay` exercises the provider handshake. Its channel is a
+trust boundary. A channel supplied by the worker, a test double, or an
+unauthenticated report cannot substitute for independent reconciliation.
+The Windows profile requires separately authorized supervision and an
+external store. No workflow is dispatched by this package.
+
+## Reference worker
+
+`reference.Fixture` binds exactly the registered WEDGE15 pilot items
+inside the authenticated approved-fem partition. The original pytest
+test bodies, limits and skip rules remain unchanged. The fixture cannot
+authorize an individual invocation outside the approved worker.
