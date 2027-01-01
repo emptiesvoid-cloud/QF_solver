@@ -7,6 +7,7 @@ import sqlite3
 from xml.etree import ElementTree
 
 from .routes import control, load, require
+from .support import check_points
 
 
 def sha(path):
@@ -135,6 +136,7 @@ def field_evidence(trace, checks, rank):
         require(len(rows) == 18 and np.array_equal(item["inputs"]["coords"],x)
                 and [z["index"] for z in rows] == list(range(18))
                 and all(z["location"] == "gauss" for z in rows), "field sample substitution")
+        check_points(rows, rank)
         u = np.asarray(item["inputs"]["local_displacement"])
         if rank == 4:
             g = np.zeros((3,3))
