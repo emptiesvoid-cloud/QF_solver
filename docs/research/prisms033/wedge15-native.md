@@ -8,25 +8,26 @@ qualification status.
 ## Inspect an input without running a physical analysis
 
 The examples use N, mm and N/mm². Start in the repository root with this
-checkout's package on the Python path. This example only decodes, checks
-compatibility and prepares indices.
+checkout's package on the Python path. This example reads the model and
+checks the compatibility route without assembling a stiffness matrix.
 
 ```python
 from pathlib import Path
-from solveur.compatibility.preflight import preflight_model
-from solveur.core.assembly.plan import AssemblyPlan
-from solveur.io.json_reader import JsonModelReader
-from solveur.mesh.wedge15_import import inspect_json_import
+
+from qf_solver import load_model, preflight_model
 
 folder = Path("docs/research/prisms033/examples")
 path = folder / "axial-tension.json"
-report = inspect_json_import(path.read_bytes(), unit="mm", literals_are_design=True)
-assert report["classification"] == "A"
-model = JsonModelReader().read(path)
+model = load_model(path)
+assert len(model.nodes) == 35 and len(model.elements) == 4
 assert preflight_model(model).status == "EXPERIMENTAL_ROUTE"
-plan = AssemblyPlan.build(model, model.dof_manager())
-assert plan.ndof == 105 and len(plan.elements) == 4
 ```
+
+The research checks make two additional observations for this input.
+The internal import inspector classifies the original JSON bytes as class A
+when the decimal literals specify the design coordinates in millimetres.
+The internal assembly plan maps the four elements to 105 degrees of freedom.
+The public compatibility report alone establishes neither result.
 
 [Axial tension](examples/axial-tension.json) uses transverse contraction and
 an axial end traction. [Pure bending](examples/pure-bending.json) uses a linear

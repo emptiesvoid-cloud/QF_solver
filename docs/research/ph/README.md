@@ -12,7 +12,7 @@ Use `nonlinear_static`, `newton_raphson`, zero fixed translations and nodal dead
 * [HEX8 input](HEX8.json) applies a point force on the opposite face. It is a routing example and has no uniform-stress interpretation.
 
 ```python
-from solveur.api.public import load_model, solve_model, save_result
+from qf_solver import load_model, solve_model, save_result
 model = load_model("TET4.json")
 result = solve_model(model)
 save_result(result, "response.json")
