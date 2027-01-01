@@ -14,8 +14,20 @@ AUDIT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(AUDIT)
 
 
-def test_controlled_capability_registry_passes_its_contract() -> None:
-    assert AUDIT.validate_registry(AUDIT.load_registry()) == []
+def test_controlled_capability_registry_passes_its_contract(monkeypatch, tmp_path) -> None:
+    legacy = AUDIT.load_registry()
+    assert AUDIT.validate_registry(legacy) == []
+    assert all(row["ELEMENT"] != "WEDGE15" for row in legacy["capabilities"])
+    original = AUDIT.load_registry(AUDIT.EXPERIMENTAL_ELEMENTS)
+    path = tmp_path / "experimental.json"
+    monkeypatch.setattr(AUDIT, "EXPERIMENTAL_ELEMENTS", path)
+    assert "Public element family is unregistered: WEDGE15." in AUDIT.validate_registry(legacy)
+    for update in ({"qualification": "QUALIFIED"}, {"mass": "consistent"},
+                   {"analyses": ["modal"]}, {"geometry": "CURVED"}, {"family": "PYRAMID5"}):
+        record = copy.deepcopy(original)
+        record["experimental_elements"][0].update(update)
+        path.write_text(AUDIT.json.dumps(record), encoding="utf-8")
+        assert "Public element family is unregistered: WEDGE15." in AUDIT.validate_registry(legacy)
 
 
 def test_rotating_routes_are_prospective_and_not_promoted_in_legacy_registry() -> None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +15,8 @@ from solveur.elements.solid.wedge6 import Wedge6Element
 from solveur.materials.solid import SolidMaterial
 from solveur.mesh.quality_contract import INVALID, VALID, VALID_WITH_WARNING, assess_element
 from solveur.post.solid_results import wedge6_result
-from solveur.verification.v2 import ExecutionOutput, VnvRunner, load_cases, replay_case
+from scripts.wp_catalogue_contracts import WP07, bound_cases
+from solveur.verification.v2 import ExecutionOutput, VnvExecutionError, VnvRunner, load_json_strict, replay_case
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -181,25 +183,41 @@ def test_descriptor_registry_and_preflight_reflect_wedge6_route_maturity() -> No
 
 
 def test_wp07_catalog_runs_through_v2_and_replays_deterministically() -> None:
-    catalog = ROOT / "qualification/0_2_7/vnv_v2/wp07_cases.json"
-    cases = load_cases(catalog)
-    assert len(cases) == 8
-    source_sha = "69b7d01beb81263fc2b87cfacb83985db10e3a82"
+    # Offline protocol exercise only. No stiffness or stress is computed here.
+    cases = bound_cases(WP07, archive_double=True)
+    path = WP07.with_name("wp07_evidence.json")
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == "d5906dc9e5fef5233b6fb6eaa6366a9744abfb4105aeb2c3b159541ffe7ca96c"
+    archive = load_json_strict(path)
+    assert len(cases) == len(archive) == 8
+    assert [row["case_id"] for row in archive] == [case.case_id for case in cases]
+    assert {row["source_sha"] for row in archive} == {"9c23706e952262ab8ee71d85c809e46d7abab8b7"}
+    samples = {row["case_id"]: row for row in archive}
 
     def execute(case):
-        if case.expected_failure:
-            raise ValueError(case.expected_failure)
-        return ExecutionOutput({case.oracle.observable: case.oracle.expected})
+        row = samples[case.case_id]
+        if case.case_id == "WP07-JACOBIAN-TERRA-ADVERSARIAL":
+            assert row["verdict"] == "EXPECTED_FAILURE_PASS"
+            assert "certified minimum detJ -1.000000e-01" in row["failure_reason"]
+            code = "WEDGE6_JACOBIAN_ORIENTATION_INVALID"
+            raise VnvExecutionError(stage="geometry", reason=code, error_code=code)
+        assert row["verdict"] == "PASS"
+        assert set(row["observables"]) == set(case.observables)
+        return ExecutionOutput(row["observables"])
 
-    runner = VnvRunner(source_sha=source_sha, environment={"test": "wp07"})
+    source_sha = "9c23706e952262ab8ee71d85c809e46d7abab8b7"
+    runner = VnvRunner(source_sha=source_sha, environment={"test": "wp07_archive_double"})
     evidence = [runner.run(case, execute) for case in cases]
     assert [item.verdict for item in evidence].count("EXPECTED_FAILURE_PASS") == 1
     assert [item.verdict for item in evidence].count("PASS") == 7
-    replayed, reason, current = replay_case(cases[0], execute, evidence[0], source_sha=source_sha, environment={"test": "wp07"})
-    assert replayed
-    assert reason == "PASS"
-    assert current is not None
+    for case, prior in zip(cases, evidence, strict=True):
+        ok, reason, current = replay_case(case, execute, prior, source_sha=source_sha)
+        assert ok and reason == "PASS" and current is not None
+        assert current.provenance["observation_origin"] == "archive_double"
     rejected, reason, current = replay_case(cases[0], execute, evidence[0], source_sha="different-source")
-    assert not rejected
-    assert reason == "SOURCE_SHA_MISMATCH"
-    assert current is None
+    assert not rejected and reason == "SOURCE_SHA_MISMATCH" and current is None
+
+    def unrelated_loader_error(case):
+        raise ValueError("WEDGE6_JACOBIAN_ORIENTATION_INVALID")
+
+    assert runner.run(cases[2], unrelated_loader_error).verdict == "INVALID_EVIDENCE"
+    assert runner.run(cases[0], lambda _: ExecutionOutput({"max_identity_error": 2e-14})).verdict == "FAIL"

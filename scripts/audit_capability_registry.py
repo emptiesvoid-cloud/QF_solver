@@ -23,6 +23,7 @@ ACTIVE_V2_REGISTRY = ROOT / "qualification" / "0_2_7" / "capability_registry_v2.
 CONSOLIDATED_028_REGISTRY = ROOT / "qualification" / "0_2_8" / "consolidated_registry.json"
 WP05_GYRO_CONTRACT = ROOT / "qualification" / "0_2_11" / "wp05_gyroscopic_contract.json"
 WP06_CAMPBELL_CONTRACT = ROOT / "qualification" / "0_2_11" / "wp06_campbell_contract.json"
+EXPERIMENTAL_ELEMENTS = ROOT / "qualification" / "0_3_3" / "experimental_elements.json"
 REQUIRED_FIELDS = {
     "CAPABILITY_ID", "DOMAIN", "ELEMENT", "ANALYSIS", "MATERIAL_PHYSICS",
     "PRESENT_IN_CODE", "PUBLIC", "MATURITY", "TESTS", "VNV_LEVEL",
@@ -199,6 +200,30 @@ def _prospective_analysis_routes() -> tuple[set[str], list[str]]:
     return routes, errors
 
 
+def _experimental_elements() -> tuple[set[str], list[str]]:
+    """Check current, bounded registrations separately from the 0.2.6 baseline."""
+    def unique(pairs):
+        if len(pairs) != len(dict(pairs)):
+            raise ValueError("Duplicate experimental element field.")
+        return dict(pairs)
+
+    try:
+        record = json.loads(EXPERIMENTAL_ELEMENTS.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    except (OSError, ValueError) as error:
+        return set(), [f"Experimental element inventory unavailable: {error}."]
+    expected = {
+        "family": "WEDGE15", "nodes": 15, "dofs": ["UX", "UY", "UZ"],
+        "maturity": "EXPERIMENTAL", "qualification": "NOT_FORMALLY_QUALIFIED",
+        "geometry": "AFFINE_CLASS_A", "method": "direct", "mass": "none",
+        "analyses": ["linear_static"], "materials": ["isotropic_3d"],
+        "faces": ["TRI6", "TRI6", "QUAD8", "QUAD8", "QUAD8"],
+        "legacy_capability_refs": [],
+    }
+    if record != {"version": "0.3.3", "experimental_elements": [expected]}:
+        return set(), ["Missing or inconsistent experimental WEDGE15 registration."]
+    return {"WEDGE15"}, []
+
+
 def validate_registry(registry: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     rows = registry.get("capabilities", [])
@@ -240,7 +265,13 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
         row["ELEMENT"] for row in rows if row.get("DOMAIN") == "ELEMENT" and row.get("ELEMENT") in current_elements
     }
     technical_only_elements = _technical_only_current_elements()
-    for element in sorted(current_elements - registered_elements - technical_only_elements):
+    experimental, issues = _experimental_elements()
+    errors.extend(issues)
+    for element in sorted(experimental - current_elements):
+        errors.append(f"Experimental element missing from source: {element}.")
+    for element in sorted(experimental & (registered_elements | technical_only_elements)):
+        errors.append(f"Conflicting experimental element registration: {element}.")
+    for element in sorted(current_elements - registered_elements - technical_only_elements - experimental):
         errors.append(f"Public element family is unregistered: {element}.")
     current_routes = _analysis_routes(_current_source("src/solveur/core/router.py"))
     prospective_routes, prospective_errors = _prospective_analysis_routes()

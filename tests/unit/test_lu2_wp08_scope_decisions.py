@@ -45,12 +45,21 @@ def test_scope_state_and_boundary_are_consistent() -> None:
 
 
 def test_candidate_families_are_not_active_descriptors() -> None:
-    descriptors = (ROOT / "src" / "solveur" / "compatibility" / "descriptors.py").read_text(encoding="utf-8")
-    element_registry = (ROOT / "src" / "solveur" / "elements" / "registry.py").read_text(encoding="utf-8")
+    from solveur.compatibility import DESCRIPTORS, check_compatibility
+    from solveur.elements.registry import ElementRegistry
 
-    assert '"WEDGE15"' not in descriptors
-    assert '"PYRAMID5"' not in descriptors
-    assert '"WEDGE15"' not in element_registry
+    historical = _load("lu2_wp08_decision_matrix.json")
+    assert historical["source_sha"] == "8ef34e345f970879548a4dfdce4ac5ba32c11bda"
+    assert historical["implementation_performed"] is False
+    assert {row["axis"]: row["decision"] for row in historical["decisions"]}["WEDGE15"] == "DEFER"
+    assert "PYRAMID5" not in DESCRIPTORS
+    assert check_compatibility("PYRAMID5", "linear_static", "isotropic_3d").reason == "UNKNOWN_ELEMENT"
+    # The decision deferred the prism beyond WP08. Track its later addition
+    # without transferring a historical qualification to this new family.
+    assert ElementRegistry.get("WEDGE15").node_count == DESCRIPTORS["WEDGE15"].node_count == 15
+    route = check_compatibility("WEDGE15", "linear_static", "isotropic_3d")
+    assert (route.status, route.registry_maturity) == ("EXPERIMENTAL_ROUTE", "EXPERIMENTAL")
+    assert not check_compatibility("WEDGE15", "modal", "isotropic_3d").ok
     # WP09 may register an internal PYRAMID5 feasibility kernel. It remains
     # absent from the public compatibility descriptor, preserving the 0.2.7
     # historical scope decision without making the new kernel public.

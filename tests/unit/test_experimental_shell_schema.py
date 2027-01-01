@@ -419,8 +419,10 @@ def test_all_legacy_identifiers_and_default_selection_are_untouched():
         "WEDGE6",
         "PYRAMID5",
     )
-    assert set(ElementRegistry._specs) == set(names)
-    for name in names:
+    # The prism is an explicit addition. No default or shell alias is added.
+    assert set(ElementRegistry._specs) == {*names, "WEDGE15"}
+    assert ElementRegistry.get("WEDGE15").node_count == 15
+    for name in (*names, "WEDGE15"):
         assert ElementRegistry.get(name.lower()) is ElementRegistry.get(name)
     for name in (*IDENTITIES, "QF-MITC4D"):
         with pytest.raises(ValueError):

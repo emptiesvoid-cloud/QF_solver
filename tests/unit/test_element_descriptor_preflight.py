@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from solveur.compatibility import (
     DESCRIPTORS,
     check_compatibility,
@@ -16,13 +19,26 @@ from solveur.core.model import FiniteElementModel
 def test_all_existing_element_descriptors_are_complete() -> None:
     assert set(DESCRIPTORS) == {
         "BEAM2", "MITC3", "MITC4", "TET4", "TET10", "HEX8", "HEX8_EAS_EXPERIMENTAL",
-        "HEX8_L1_EXPERIMENTAL", "HEX20", "WEDGE6", "DISCRETE",
+        "HEX8_L1_EXPERIMENTAL", "HEX20", "WEDGE6", "WEDGE15", "DISCRETE",
     }
     for descriptor in DESCRIPTORS.values():
         assert descriptor.canonical_name
         assert descriptor.aliases
         assert descriptor.topology
-        assert descriptor.registry_capability_refs
+        if descriptor.canonical_name == "WEDGE15":
+            path = Path(__file__).resolve().parents[2] / "qualification/0_3_3/experimental_elements.json"
+            [route] = json.loads(path.read_bytes())["experimental_elements"]
+            assert route["family"] == descriptor.canonical_name
+            assert route["legacy_capability_refs"] == list(descriptor.registry_capability_refs) == []
+            assert route["nodes"] == descriptor.node_count == 15
+            assert tuple(route["dofs"]) == descriptor.dofs == ("UX", "UY", "UZ")
+            assert tuple(route["faces"]) == descriptor.face_topology
+            assert tuple(route["analyses"]) == descriptor.supported_analyses == ("linear_static",)
+            assert tuple(route["materials"]) == descriptor.supported_material_families == ("isotropic_3d",)
+            assert route["mass"] == descriptor.mass_availability == "none"
+            assert route["maturity"] == "EXPERIMENTAL" and route["qualification"] == "NOT_FORMALLY_QUALIFIED"
+        else:
+            assert descriptor.registry_capability_refs
         assert descriptor.supported_analyses
         assert descriptor.supported_load_categories
 
