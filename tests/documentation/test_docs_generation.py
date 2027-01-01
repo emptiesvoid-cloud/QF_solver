@@ -79,14 +79,21 @@ def test_public_release_status_copy_distinguishes_release_and_tagged_source() ->
         comparison_snapshot.replace(">", "").split()
     )
 
-    # The README also ships as the package description and outlives the candidate phase.
-    assert (
-        f"QF Solver {RELEASE_INTENT.candidate} is a bounded release "
-        "for engineering-method development."
-    ) in normalized_readme
+    # The candidate is unpublished. Keep the public distribution and its source distinct.
+    candidate = RELEASE_INTENT.candidate
+    published = RELEASE_INTENT.published
+    assert f"QF Solver {candidate} is a bounded release candidate." in normalized_readme
+    assert "Official qualification is pending." in normalized_readme
+    assert f"The published {published} distribution" in normalized_readme
+    assert "QF Solver is designed for engineering-method development" in normalized_readme
     assert "[Published versions and checksums](https://github.com/emptiesvoid-cloud/QF_solver/releases)" in readme
-    for stale in ("release candidate", "published package is still", "**stable release**"):
-        assert stale not in normalized_readme.casefold()
+    for stale in (
+        f"QF Solver {candidate} is a bounded release for engineering-method development.",
+        f"QF Solver {candidate} is the current published release",
+        "published package is still",
+        "**stable release**",
+    ):
+        assert stale.casefold() not in normalized_readme.casefold()
     assert 'qf-solver==0.2.12' in readme
     assert "git+https://github.com/emptiesvoid-cloud/QF_solver.git@v0.2.12" in readme
     assert "https://qfsolver.org/" in readme
