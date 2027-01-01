@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
+from solveur.core.model import FiniteElementModel
+from solveur.verification import robustness_buckling
 from solveur.verification.robustness_nonlinear_solids import (
     ELEMENT_TYPES,
     mesh_refinement_mesh,
@@ -233,14 +237,35 @@ def test_high_order_large_rotation_mesh_sensitivity_is_bounded_at_low_load() -> 
     assert all(level["maximum_relative_residual"] < 1.0e-7 for row in result["rows"] for level in row["levels"])
 
 
-def test_bounded_buckling_campaign_records_sparse_tangent_factors() -> None:
+def test_bounded_buckling_campaign_records_sparse_tangent_factors(monkeypatch: pytest.MonkeyPatch) -> None:
+    original_model = robustness_buckling._buckling_model
+
+    def bounded_model(family: str) -> FiniteElementModel:
+        model = original_model(family)
+        assert model.analysis.parameters["maximum_factor"] == 100.0
+        if family == "HEX8":
+            # Use a 2 N preload witness at the same cap. The 1 N HEX8
+            # refusal is verified separately with the original model.
+            return replace(model, loads=[replace(load, value=2.0 * load.value) for load in model.loads])
+        return model
+
+    monkeypatch.setattr(robustness_buckling, "_buckling_model", bounded_model)
     result = run_linear_buckling_benchmark()
 
     assert result["status"] == "PASS_INTERNAL_RESEARCH"
-    assert {row["element"] for row in result["rows"]} == {"TET4", "HEX8"}
-    assert all(row["critical_factor"] > 0.0 for row in result["rows"])
-    assert all(row["initial_tangent_nnz"] > 0 for row in result["rows"])
-    assert all(row["relative_bracket_width"] < 1.0e-3 for row in result["rows"])
+    rows = result["rows"]
+    assert [row["element"] for row in rows] == ["TET4", "HEX8"]
+    expected = {"TET4": 63.814916650176, "HEX8": 51.416249320237}
+    free_dof_counts = {"TET4": 3, "HEX8": 12}
+    for row in rows:
+        assert row["status"] == "PASS"
+        assert 0.0 < row["critical_factor"] <= 100.0
+        assert row["critical_factor"] == pytest.approx(expected[row["element"]], rel=1.0e-4)
+        assert row["initial_tangent_nnz"] > 0 and row["geometric_tangent_nnz"] > 0
+        assert row["critical_mode_free_dof_count"] == free_dof_counts[row["element"]]
+        assert 0.0 <= row["critical_mode_residual_relative"] < 1.0e-3
+        assert 0.0 <= row["relative_bracket_width"] < 1.0e-3
+        assert 0.0 <= row["bracket"]["lower"] <= row["critical_factor"] <= row["bracket"]["upper"] <= 100.0
     assert {row["eigen_formulation"] for row in result["rows"]} <= {
         "generalized_eigsh",
         "generalized_eigs_shift_invert",

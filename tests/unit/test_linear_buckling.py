@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from scipy.linalg import eigh
 from scipy.sparse import csr_matrix
 
 from solveur.api import list_methods, solve_model
 from solveur.compatibility.preflight import CompatibilityError
 from solveur.core.buckling import LinearBucklingSolver, _indefinite_generalized_critical_factor
-from solveur.core.errors import InputValidationError, NumericalConvergenceError
+from solveur.core.errors import InputValidationError, NonlinearFailureReason, NumericalConvergenceError
 from solveur.core.geometric_assembly import build_total_lagrangian_assembly
 from solveur.core.model import FiniteElementModel
 
@@ -52,7 +53,7 @@ def test_linear_buckling_is_routed_through_sparse_eigensolver() -> None:
     assert result.solver["critical_mode_residual_relative"] < 1.0e-3
 
 
-def test_linear_buckling_supports_the_hex8_geometric_tangent_path() -> None:
+def test_linear_buckling_supports_the_hex8_geometric_tangent_path(monkeypatch: pytest.MonkeyPatch) -> None:
     nodes = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]
     model = FiniteElementModel.from_raw(
         nodes=nodes,
@@ -62,11 +63,41 @@ def test_linear_buckling_supports_the_hex8_geometric_tangent_path() -> None:
         loads=[{"node": 1, "dof": "UX", "value": -1.0}],
         analysis={"type": "linear_buckling", "load_increments": 4, "maximum_factor": 100.0},
     )
-    result = solve_model(model, enforce_policy=False)
-    assert result.status == "PASS"
-    assert result.solver["critical_factor"] > 0.0
-    assert result.solver["critical_mode_free_dof_count"] > 0
-    assert result.solver["critical_mode_residual_relative"] < 1.0e-3
+    critical_factor = LinearBucklingSolver._critical_factor
+    cap_minima: list[float] = []
+
+    def check_pencil(initial, geometric, free, ndof, parameters):
+        maximum = float(parameters["maximum_factor"])
+        assert maximum == 100.0
+        assert ndof == 24
+        np.testing.assert_array_equal(free, [3, 4, 5, 6, 7, 8, 15, 16, 17, 18, 19, 20])
+        initial_dense = initial.toarray()
+        geometric_dense = geometric.toarray()
+        for matrix in (initial_dense, geometric_dense):
+            assert np.isfinite(matrix).all()
+            np.testing.assert_allclose(matrix, matrix.T, atol=1.0e-12, rtol=1.0e-12)
+        assert np.linalg.eigvalsh(initial_dense)[0] > 0.0
+        minimum_at_cap = float(np.linalg.eigvalsh(initial_dense + maximum * geometric_dense)[0])
+        assert minimum_at_cap > 0.0
+        values, modes = eigh(-geometric_dense, initial_dense)
+        assert values[-1] > 0.0
+        factor = 1.0 / values[-1]
+        assert factor > maximum
+        assert factor == pytest.approx(103.078224926616, rel=1.0e-4)
+        mode = modes[:, -1]
+        residual = (initial_dense + factor * geometric_dense) @ mode
+        assert np.linalg.norm(residual) / np.linalg.norm(initial_dense @ mode) < 1.0e-3
+        cap_minima.append(minimum_at_cap)
+        return critical_factor(initial, geometric, free, ndof, parameters)
+
+    monkeypatch.setattr(LinearBucklingSolver, "_critical_factor", staticmethod(check_pencil))
+    with pytest.raises(NumericalConvergenceError, match="could not bracket a loss of tangent positive definiteness") as exc:
+        solve_model(model, enforce_policy=False)
+
+    assert exc.value.reason is NonlinearFailureReason.BUCKLING_FAILURE
+    assert len(cap_minima) == 1
+    assert exc.value.diagnostics["maximum_factor"] == 100.0
+    assert exc.value.diagnostics["eigenvalue"] == pytest.approx(cap_minima[0], rel=1.0e-4)
 
 
 @pytest.mark.parametrize("family", ["TET10", "HEX20"])
