@@ -285,3 +285,5 @@ ci-dessus pour cette implementation et ce perimetre uniquement. La branche
 d'integration n'est pas encore fusionnee dans une branche v0.2.12 faisant
 autorite; aucune publication publique ni promotion d'autres routes n'est
 autorisee.
+
+Voir [la limite de restitution MPC 0.3.3](../whats-new/0.3.3-mpc-erratum.md).
