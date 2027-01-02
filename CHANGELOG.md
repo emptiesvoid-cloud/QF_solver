@@ -12,6 +12,7 @@
 * Add separate UInt8 presence flags for von Mises stress, stress trace and principal stresses at nodes in VTU files. Missing fields use masked placeholders. Invalid or incomplete numeric values and ambiguous identifiers stop export.
 * WEDGE15 requires exactly represented affine geometry. Conversion between units may change admission. No automatic repair is performed. Natural coordinates remain local to each element incidence.
 * Near-incompressibility, general Newton convergence and freedom from volumetric locking remain outside the demonstrated domain. The TET4 rejection tests do not provide separate snapshots of every operator.
+* Document the separate MPC reaction closure and physical moment checks. See [the 0.3.3 erratum](docs/whats-new/0.3.3-mpc-erratum.md).
 
 ## 0.3.2 - Released · Performance and prismatic elements
 
